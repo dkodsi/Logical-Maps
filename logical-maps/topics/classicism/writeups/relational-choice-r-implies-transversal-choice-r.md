@@ -192,7 +192,7 @@ propositions therefore admits the injection and the proper self-injection
 above. A boxed choice instance gives the corresponding necessary conclusion.
 
 This restriction and the represented iteration are due to OpenAI Codex
-(GPT-6), prompted by Daniel Kodsi, 26 November 2026. A second OpenAI Codex
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026. A second OpenAI Codex
 agent independently checked the argument. The finite representative argument
 appears in the [October research notes, §13](https://github.com/dkodsi/Logical-Maps/blob/67b116acaf7cee286614307468f5361f6a195c6e/submissions/classicism-results-2026-10-24-v2/source/research/2026-10-22/notes/quotient-abstraction-lane.md).
 
@@ -246,7 +246,7 @@ Apply this construction to $E=H\cdot x$, for any $x\in D_\sigma(o)$. The unique 
 
 The full-profile admission hypothesis matters: a more restricted Henkin domain need not contain the property constructed on matching coefficient maps. The unrestricted implication remains open.
 
-Proof by OpenAI Codex (GPT-6), prompted by Daniel Kodsi, extending the symmetric-model argument earlier on this page, 26 November 2026. Two other OpenAI Codex agents independently checked the extension to noninvertible arrows.
+Proof by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extending the symmetric-model argument earlier on this page, 26 November 2026. Two other OpenAI Codex agents independently checked the extension to noninvertible arrows.
 
 A represented well-order on the quotient gives a further restriction. Relational Choice supplies a transversal whenever the quotient has computable external order type, and more generally when the same order type is represented on a domain of available labels. [Comparison of quotient orders and the standard Frege cut](#relational-choice-for-well-ordered-quotients)
 
@@ -283,7 +283,7 @@ The actual predicate $T$ contains zero and is closed under successor. The impred
 
 There is a related distinction in constructive type theory. Carlström proves that intensional choice, excluded middle and a weak extensionality principle yield extensional choice for setoids. The extensionality hypothesis concerns boolean-valued functions. His theorem is in a different theory from C. [Jesper Carlström, *EM + Ext⁻ + ACint ⇔ ACext*](https://www2.math.su.se/reports/2003/14/2003-14.pdf)
 
-OpenAI Codex (GPT-6), prompted by Daniel Kodsi, obtained this restriction on 27 November 2026. Two other GPT-6 research agents independently checked the fixed-point construction, the standard-number argument and the use of local choice.
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, obtained this restriction on 27 November 2026. Two other GPT-6 research agents independently checked the fixed-point construction, the standard-number argument and the use of local choice.
 
 ## Well-foundedness at a point with an unselectable well-ordered quotient
 
@@ -318,4 +318,4 @@ There is a further cofinality restriction. In a given set-sized point, take an u
 
 There is no represented cofinal family of classes indexed by a represented well-order of labels. Such a family need only be functional modulo the equivalence relation. For each label $i$, the segment through its assigned class has a transversal. Apply Relational Choice to select one whole such predicate $T_i$ for each $i$, allowing arbitrary outputs off the label domain. For each class use the first index whose segment covers it, and retain the member of the class selected by this $T_i$. This defines an admitted transversal of $Q$, a contradiction.
 
-The external well-order on the original quotient is an additional hypothesis. The unrestricted Relational Choice conjecture remains open. These restrictions were obtained by OpenAI Codex (GPT-6), prompted by Daniel Kodsi, on 27 November 2026. Two additional GPT-6 researchers independently checked the order comparison on ill-founded inputs and the numerical tree argument. The hierarchy and cofinality refinements were checked separately.
+The external well-order on the original quotient is an additional hypothesis. The unrestricted Relational Choice conjecture remains open. These restrictions were obtained by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, on 27 November 2026. Two additional GPT-6 researchers independently checked the order comparison on ill-founded inputs and the numerical tree argument. The hierarchy and cofinality refinements were checked separately.
