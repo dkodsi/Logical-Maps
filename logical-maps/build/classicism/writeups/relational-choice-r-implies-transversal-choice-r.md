@@ -327,13 +327,192 @@ The external well-order on the original quotient is an additional hypothesis. Th
 Daniel Kodsi and GPT-6.2 Astra (OpenAI), December 2026. Separate checks of finite-menu lemmas on December 3 used
 GPT-6.2 Sol and Lean.
 
-The unrestricted implication remains open. Two reductions isolate what would decide it. If a proof exists, one
-finite-type instance of Relational Choice (RC) already suffices for transversals on individuals. Alternatively, it
-suffices to nominate finitely many people on each side of a request about two classes, provided every four
-requests can be served together. A counterexample must give a single site with RC for all admitted relations at
-every pair of types, including relations defined using the selectors themselves, and an admitted equivalence with
-no transversal there. Throughout, choice is local and unboxed unless a stronger hypothesis is stated. The model
-constructions use ordinary ZFC except for the example explicitly based on determinacy.
+Seventeen Choice questions on the November map have the same truth value as unrestricted local Relational Choice
+(RC) ⇒ Transversal Choice (TC). A proof that Modalized RC implies even the *possibility* of well-ordering the
+individuals would settle them all. Their common answer remains open.
+
+There is a model showing how much choice can still fall short. Starting from a countable transitive model of ZFC,
+one obtains a C model with necessary selectors on every necessarily well-orderable input domain, at every pair of
+types and for well-orders of arbitrary ordinal length. Yet one fixed equivalence on graphs has no transversal.
+In that same model a single serial relation has selectors on each of its well-orderable restrictions and none
+on its whole domain.
+
+Throughout, RC and TC are local and unboxed unless qualified. An *admitted* relation is one available to
+quantification at the indicated type in the model. A counterexample to the unrestricted implication requires
+one site with RC for every admitted relation at every type pair, including relations defined using selectors,
+and an admitted equivalence lacking a transversal there.
+
+### Seventeen Choice questions stand or fall together
+
+The model construction behind the equivalence applies to any local extensional second-order theory $\Sigma$ of
+the individuals. If $\Sigma$ holds at a C point with local RC, some model of Modalized RC satisfies every member
+of $\Sigma$ at every accessible site. Here relation quantifiers range over admitted current extensions of
+finitary individual relations, and equality of such extensions means current coextension.
+
+**Restrict to a true guard.** Fix finitely many sentences of $\Sigma$ and finitely many required instances of
+Modalized RC. At the original point choose, for each required output type, one membership selector that picks
+an element of every inhabited property and has a unique default on empty ones. Let $p$ be the conjunction of
+the chosen selector laws and sentences. Use arrows from the designated point as addresses, retaining the ones
+where the transported $p$ is true. Keep all continuations between retained addresses, including composites
+that pass through discarded addresses. Leave individuals unchanged. Recursively normalize relations by
+
+$$
+N(F)(\bar x)=p\land F(N\bar x),
+$$
+
+using the image at each type as its new domain. Normalization is idempotent and commutes with transport.
+Two unequal image relations still have a distinguishing tuple. They vanish at discarded addresses, and the
+tuple at a retained address can be normalized without changing the answer. Abstraction uses the same masking
+and normalization, and quantifiers range over the images. The new box is interpreted by
+$p\land\Box(p\to\varphi')$, where $\varphi'$ is the translation of its scope. This gives a C model even when new arguments appear at later sites.
+
+At a retained address the individuals and the available current rows on their tuples are exactly the old ones.
+Induction on extensional second-order formulas therefore preserves the designated sentences. A normalized
+property $P$ satisfies $P(x)\leftrightarrow P(Nx)$ there. Applying the old selector to $P$ and projecting
+its answer by $N$ gives one admitted graph which selects at *every* retained address. Apply it to the fibres
+of any necessarily serial relation to obtain the corresponding modalized instance. Name the projected selectors
+and include their boxed selection laws in the compactness theory. Every finite part is realized by the preceding
+construction. Its model satisfies full Modalized RC and $\Box\varphi$ for every $\varphi\in\Sigma$.
+
+**Apply the construction to a failed equivalence.** Retype its domain as individuals. The assertion that the
+specified $E$ is an equivalence without a transversal is extensional second-order, with $E$ as a parameter.
+The same finite-guard proof transports the parameter. It yields a model $A$ of Modalized RC where $E$ lacks
+a transversal everywhere. In particular, individual well-ordering fails everywhere, since a well-order would
+select the least member of each class.
+
+For the questions which already assume local TC, place a new root before the designated site of $A$. The entrance is the identity on
+its individual carrier. At each relational type, pair an arbitrary current row on the new argument carriers with
+an old whole name at the designated site. The entrance projects onto the old component. The two
+components of an abstraction are its actual row and its old interpretation on projected parameters. Distinct
+pairs are distinguished here or after the entrance. This root has TC by external choice on its unrestricted
+rows. For Modalized RC, pair a selecting subgraph of each necessarily serial relation's current row
+with the old necessarily selecting subgraph. Call this pointed model $B$. Its accessible old site still
+fails TC.
+
+The November count comprises the following seventeen sequents. Each listed conclusion gives a separate sequent.
+$\mathrm{Tr}$ is Sun's Transversal for current coextension, $\mathrm{IC}$ is Intensional Choice, $\mathrm{MRC}$ is
+Modalized Relational Choice, and $\mathrm{MWO}$ is Modal Well-Ordering. A box on a schema boxes each instance.
+
+| Premises | Conclusions |
+| --- | --- |
+| $\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr}$ |
+| $\Box\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr}$ |
+| $\mathrm{MRC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr},\ \mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\mathrm{IC}$ | $\mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\Box\mathrm{IC}$ | $\mathrm{MWO}$ |
+| $\mathrm{MRC}+\mathrm{TC}$ | $\mathrm{MWO}$ |
+| $\mathrm{MRC}+\mathrm{Tr}$ | $\mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\mathrm{TC}$ | $\Box\mathrm{TC}$ |
+| $\Box\mathrm{RC}+\mathrm{Tr}$ | $\Box\mathrm{TC}$ |
+
+If RC implies TC, each local derivation uses finitely many RC instances. Discharge them and necessitate the
+result to obtain the corresponding derivation from boxed RC. TC gives Transversal and Well-Ordering. Modalized RC
+gives both boxed RC and Intensional Choice, and necessary Well-Ordering together with Intensional Choice gives
+Modal Well-Ordering. These implications yield every conclusion in the table. Conversely, in $A$, local Transversal
+fails by Sun's result that it gives TC together with RC. Both $A$ and $B$ fail necessary Transversal, necessary
+TC and Modal Well-Ordering, since each would give the missing choice principle at the bad accessible point.
+Of the seventeen implications, six fail only in $A$, four only in $B$, and seven in both. This proves the
+equivalence in validity. [November 27 map snapshot](https://github.com/dkodsi/Logical-Maps/tree/29780df0a4dbc970a96d79ef19cd112c2d1d2051/logical-maps/topics/classicism)
+
+### Choice on all well-orderable input domains
+
+Assume there is a countable transitive model of ZFC. There is a single C model in which, at **every pair of
+types**, a necessarily serial relation on a necessarily well-orderable domain has a single necessarily correct
+selector. This allows well-orders of arbitrary ordinal length and different domains at different addresses. Yet
+the parameter-free equivalence $\Gamma_e$ on graphs from true propositions to individuals has no transversal. In
+the same model a serial relation at $T_2=(et)t$ with countable output fibres has selectors on every well-orderable
+restriction and no selector on its whole domain.
+
+The construction has two parts. First build a universe of sets with choice for ordinal-indexed families and no
+transversal for eventual equality of reals. Then interpret C so that its choice problems on well-orderable domains
+can be solved in that universe, while a transversal for $\Gamma_e$ would give the missing set of reals.
+
+**The universe of sets.** In the countable transitive ground $M$, let $I=\omega_1^M$ and force with finite partial
+functions $I\times\omega\to 2$. Write $c_i$ for the Cohen real at coordinate $i$. Use the group of permutations of
+$I$ together with translations changing finitely many bits at each coordinate. A ground-countable $H\subseteq I$
+supports a name if every group element fixing the coordinates of $H$ pointwise and leaving their bits unchanged
+fixes the name. Interpret the hereditarily supported names in an $M$-generic filter. The stabilizers generate a
+normal filter of subgroups, since supports are closed under finite unions and images under the group. The
+symmetric extension theorem therefore gives a transitive model $N\models\mathsf{ZF}$. All material sets and
+functions below are taken in $N$. [Symmetric extension theorem](https://pmc.ncbi.nlm.nih.gov/articles/PMC7426041/)
+
+Here is why choice holds in $N$ for **every ordinal-indexed family**. Take a name $\dot X$ supported by $H$ for a
+family $(X_\xi)_{\xi<\theta}$ of nonempty sets. Fix a disjoint ground-countably-infinite reserve $J\subset I$ and
+put $L=H\cup J$. One ground ordinal bounds the ranks of names needed for potential witnesses at all indices. On
+unpacking a member of $X_\xi$ through the ordered pair $(\xi,X_\xi)$ in the family graph, it is the value of a
+hereditary subname of $\dot X$. In $M$ well-order all hereditarily supported names below a larger rank bound which
+have $L$ as a support. The list of their **values** belongs to $N$, since its list name is supported by $L$ and
+its entries are hereditarily supported.
+
+For any particular $\xi$, take a witness name $\tau$ of bounded rank and a condition in the generic forcing
+$\tau\in\dot X_\xi$. A ground permutation fixing $H$ moves the rest of a countable support of $\tau$, together
+with the condition's finitely many coordinates outside $H$, into $J$. At the image of those finitely many
+coordinates, flip the finitely many bits needed to put the translated condition in the actual generic. This
+additional ground symmetry still fixes $H$. Together the changes fix the family name and the ordinal, and send
+$\tau$ to a witness supported by $L$ of the same rank. Hence the one list meets every $X_\xi$. Taking its first
+eligible entry at each $\xi$ gives a choice function in $N$ by Replacement.
+
+Eventual equality $E_0$ on $2^\omega$ has no transversal in $N$. If a name supported by $H$ supplied one, choose
+$i\notin H$. Strengthen a condition to prescribe that its unique member in $[c_i]_{E_0}$ is $c_i$ with a specified
+finite set of bits flipped. Flipping one more bit of coordinate $i$ outside the strengthened condition fixes that
+condition and the transversal name. The same condition now gives two distinct marks in the class. The flip
+preserves the entire class, including all its finite modifications.
+
+**The C model.** Work inside $N$. Take a single object with arrow group $K=(2^\omega,\oplus)$ and two stationary
+individuals, $0,1$. At each relational type with argument carriers $D_1,\ldots,D_m$, take the tables $P$ assigning
+each address $g\in K$ a subset of $D_1\times\cdots\times D_m$, where $P(g)$ depends only on a finite initial
+segment of $g$ of length fixed for the whole table. At arity zero these tables are the clopen propositions. An
+arrow $h$ sends $P$ to the table $g\mapsto P(g\oplus h)$. Current predication reads the row at the identity. Thus
+at address $h$, a transported tuple belongs to the transported predicate exactly when $h\bar x\in P(h)$.
+
+These carriers support the full native language. For an abstraction with parameters $\bar a$, its row at $h$ is
+the set of local argument tuples satisfying its body with parameters $h\bar a$. Quantification ranges over the
+entire indicated carrier and necessity checks every further translation. These are set quantifications in $N$. Two
+addresses agreeing through a common prefix length for the parameters have identical translated parameters, hence
+give the same whole row. The abstraction is therefore an admitted table. Translation composes and commutes with
+evaluation by this same definition. Distinct relation tables differ on a tuple at some address, which witnesses
+native Intensionality there. Conversely every material subset of an argument product occurs as the current row of
+its constant table. Reading this set-sized action externally gives the same term evaluations because the domains
+and addresses are exactly the ones specified in $N$.
+
+Now let $A$ be a domain and $R$ a relation necessarily serial on $A$. Suppose that at each address $A$ admits a
+well-order in the native interpretation. Its domain row there is well-orderable in $N$. The displayed order must
+pass the least-element test on **every** material nonempty subset of the row, because the constant table on that
+subset is an allowed test. The tables for $A,R$ have a common finite address partition. For each occupied cell its
+domain row $A_j$ and relation row $R_j$ are fixed. Choose a material well-order of each $A_j$ (only finitely many
+choices), reindex its nonempty $R_j$-fibres by the corresponding ordinal, and apply the ordinal-indexed choice
+just proved. Put the resulting graph on that cell. The finite table so obtained selects throughout $A$ at every
+address, including on all higher-type arguments there. The same one-row argument proves local choice on any
+currently well-orderable restriction.
+
+**Failure at the fixed germ and at rank two.** For the definition of $\Gamma_e$, two currently functional, total
+graphs on true propositions are equivalent if their outputs agree on every true $q\le p$ for some true $p$. Here
+$\le$ is whole Boolean entailment. Each invalid graph gets a singleton class. Let $p_n$ be the identity cylinder
+of length $n$. For a true clopen $q$, put $k(q)=\max\{n:q\subseteq p_n\}$. Represent each real $u\in N$ by the
+constant table of the graph $q\mapsto u(k(q))$ on true clopens. Since $k(p_n)=n$ and every true $q$ contains all
+sufficiently small $p_n$, two such graphs agree on a tail of true clopens exactly when their reals are
+$E_0$-equivalent. A current transversal for $\Gamma_e$ would assign a unique whole representing graph to each such
+germ. Reading that graph at every $p_n$ gives a real eventually equal to $u$ and identical for all inputs in its
+$E_0$-class. The current transversal row and these evaluations are sets in $N$, so the range of this assignment
+would be an $E_0$-transversal there.
+
+For the rank-two failure let $B=\bigcup_{i\in I}[c_i]_{E_0}$. The family of these classes has an empty-support
+name, since both coordinate permutations and finite flips preserve it. On input a real $x$, request a $y\in B$
+such that $x=y\oplus z$ for some $z\in B$ with $y\not\mathrel{E_0}z$ whenever such a decomposition exists. Use the
+single default $0^\omega$ otherwise. The unordered pair of coordinate classes in any decomposition is unique. The
+XOR of any nonempty finite set of distinct coordinate reals has infinitely many ones, by Cohen genericity. Each
+nondefault output fibre is exactly the union of those two classes, since a finite flip of one factor can be
+applied to the other. Each class is countable by listing all finite flips of any one member.
+
+A material selector with support $H$ would, at $x=c_i\oplus c_j$ for distinct $i,j\notin H$, choose a specified
+finite modification of $c_i$ or $c_j$. Take a condition deciding which coordinate and which modification. Flip one
+fresh bit simultaneously at both coordinates. This fixes $x$, the selector name and the condition, and changes the
+selected value. To embed the reals in $T_2$, choose the distinct $et$-labels whose predicates ignore their
+individual argument and have truth value $p_n$. Send a real to the constant $T_2$ table on the labels for its positive bits. Transport the material request to that copy, allow a fixed default elsewhere, and use its constant
+relation table. The current row of a local $T_2$ selector would give the impossible material selector. Choice on
+well-orderable subfamilies follows from the preceding construction. Thus the model separates the domain
+restriction at every type from full Relational Choice, which fails at $T_2$ here. The two-individual model itself
+satisfies $\mathrm{TC}_e$.
 
 ### One choice instance or one equivalence relation
 
@@ -360,10 +539,8 @@ pure proof of $R_n\to\mathrm{TC}_e$. The countermodel formulation follows by com
 paired-atoms example rules out $n=0$. No positive $n$ is known to suffice for this implication.
 [Paired-atoms construction](https://github.com/dkodsi/Logical-Maps/blob/67b116acaf7cee286614307468f5361f6a195c6e/submissions/classicism-results-2026-10-24-v2/source/research/2026-10-22/followup/choice-paired-atoms-type-fragment.md)
 
-There is also **one parameter-free equivalence to test**. On whole names for graphs from true propositions to
-individuals let $\Gamma_e$ be eventual agreement. Two currently total, single-valued graphs agree eventually if
-their outputs agree at every true $q\le p$ for some true $p$, where $\le$ is whole Boolean entailment. Give each
-invalid graph a singleton class. For any individual equivalence $E$, fix a local membership selector $S$, write
+The fixed graph equivalence $\Gamma_e$ from the well-orderable-domain model also suffices as a proof target.
+For any individual equivalence $E$, fix a local membership selector $S$, write
 $E_x=\lambda z.E(x,z)$, and send $x$ to the graph $G_x$ of $q\mapsto S(q\land E_x)$ on true $q$. Here $S(P)$
 denotes the unique current answer to the literal predicate $P$. For $xEy$, the current coextension of $E_x$ and
 $E_y$ is itself a true proposition $p$. At every $q\le p$ the two masked predicates are literally equal. People in
@@ -443,53 +620,42 @@ example allows a reporter comparing two inputs to avoid the finite lists that ea
 its partner, on all four pairings of two inputs per side. That obstruction concerns prediction of the reporter's
 own class. The four-request condition allows any of the listed people to serve.
 
+### Compact scattered classes
+
+Suppose one admitted incidence relation supplies a neighbourhood basis on each current class of $E$.
+Assume that each resulting space is compact, scattered and Hausdorff in the ambient mathematics. Then one
+admitted predicate meets every class in a nonempty finite set. Local membership choice on $X$ therefore gives
+a transversal. The classes can have different Cantor–Bendixson ranks.
+
+The finite set to select is the last nonempty derivative of each class. To define it uniformly, work within
+one class at a time. For a binary predicate $P$, let $L_P(x,y)$ say that every basic neighbourhood of $y$
+contains some $y'\ne y$ with $P(x,y')$. Let $\Phi(P)(x,y)$ say that some basic neighbourhood of $x$ has
+$L_P(x',y)$ for every $x'\ne x$ in it. Put
+
+$$
+R(x,y)\quad\longleftrightarrow\quad
+\forall P\,\bigl(\Phi(P)\subseteq P\ \to\ P(x,y)\bigr),
+$$
+
+where inclusion compares current rows on pairs in the same class. Quantification over admitted binary
+predicates defines an admitted $R$. Monotonicity gives $\Phi(R)\subseteq R$. Applying $\Phi$ once more
+shows that $\Phi(R)$ itself occurs among the rows being intersected, so $R=\Phi(R)$ as current rows.
+
+Write $r(x)$ for the external point rank. Induction on $r(x)$ gives $R(x,y)$ exactly when $r(x)\le r(y)$,
+and $L_R(x,y)$ exactly when $r(x)<r(y)$. Indeed, shrink the neighbourhood in $\Phi(R)$ to one isolating
+$x$ among points of rank at least $r(x)$. By induction the condition on its other points is that all have
+rank below $r(y)$. Such a neighbourhood exists exactly when $x$ lies outside derivative $r(y)+1$.
+Substituting the resulting comparison in $L_R$ gives the strict comparison by the same derivative test.
+
+Thus $\forall y\,(E(x,y)\to R(y,x))$ picks the points of greatest rank in each class. Scatteredness guarantees
+an empty derivative. The first empty derivative cannot occur at a limit, since a nested family of nonempty
+closed subsets of a compact space has nonempty intersection. The preceding derivative is compact and discrete,
+hence finite and nonempty. Its members’ haecceities have a finite disjunction, giving a rigid name for this
+row. The name is specified uniformly as the unique rigid predicate coextensive with the selected row of the
+presenter's class. Applying membership choice to that name gives the same answer at every presentation of the
+class. The range of these answers is the required transversal.
+
 ### Changing the model and testing counterexamples
-
-**Guarded interpretation.** If the unrestricted implication fails, there is a model of Modalized RC with a single
-individual equivalence lacking a transversal at every accessible site. Retype a failed equivalence on any sort as
-one on individuals. For finitely many required selector laws take as a true guard $p$ their conjunction with the
-assertion that $E$ is an equivalence lacking a transversal. Retain the addresses where $p$ holds. Normalize
-individuals by the identity and relations recursively by
-
-$$
-N(F)(\bar x)=p\land F(N\bar x).
-$$
-
-Use the images as the new typed domains, including for arguments first available at later sites. The admitted
-current rows on tuples of individuals are preserved at retained sites. Each of the chosen selectors works there on
-normalized inputs after its output is projected by $N$. In detail, a normalized input $P$ has
-$P(x)\leftrightarrow P(Nx)$ at every retained address, so projecting the selected member preserves membership.
-Quantifiers in the interpretation range over the fixed points of $N$, and a box checks all retained continuations,
-even when their arrows factor through a discarded address. Compactness supplies the full modalized schema with
-persistent failure. Adjoining a predecessor whose current rows are unrestricted and whose future components are
-supplied by this model gives a second root with Modalized RC and local TC from which the original failing site is
-accessible. Together with the map's positive implications these constructions give the same **validity** to
-seventeen Choice questions in the November 27 snapshot. For example, a proof that Modalized RC implies *possible*
-individual well-ordering would settle the original local question.
-[Map snapshot](https://github.com/dkodsi/Logical-Maps/tree/29780df0a4dbc970a96d79ef19cd112c2d1d2051/logical-maps/topics/classicism)
-
-The November count comprises the following seventeen sequents. Each listed conclusion gives a separate sequent.
-$\mathrm{Tr}$ is Sun's Transversal for current coextension, $\mathrm{IC}$ is Intensional Choice, $\mathrm{MRC}$ is
-Modalized Relational Choice, and $\mathrm{MWO}$ is Modal Well-Ordering. A box on a schema boxes each instance.
-
-| Premises | Conclusions |
-| --- | --- |
-| $\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr}$ |
-| $\Box\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr}$ |
-| $\mathrm{MRC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr},\ \mathrm{MWO}$ |
-| $\Box\mathrm{RC}+\mathrm{IC}$ | $\mathrm{MWO}$ |
-| $\Box\mathrm{RC}+\Box\mathrm{IC}$ | $\mathrm{MWO}$ |
-| $\mathrm{MRC}+\mathrm{TC}$ | $\mathrm{MWO}$ |
-| $\mathrm{MRC}+\mathrm{Tr}$ | $\mathrm{MWO}$ |
-| $\Box\mathrm{RC}+\mathrm{TC}$ | $\Box\mathrm{TC}$ |
-| $\Box\mathrm{RC}+\mathrm{Tr}$ | $\Box\mathrm{TC}$ |
-
-For the positive direction a proof of any TC instance uses finitely many RC instances. Discharge them and
-necessitate the theorem to obtain the corresponding boxed implication. The map implications to Transversal and to
-Well-Ordering, and the implication from necessary Well-Ordering plus Intensional Choice to Modal Well-Ordering,
-then yield all the displayed conclusions. For the negative direction the necessarily failing model witnesses the
-six implications with unboxed $\mathrm{TC}$ or $\mathrm{Tr}$ as conclusion. Its predecessor witnesses the four
-implications with one of these principles as an extra premise. Both witness the other seven.
 
 **Frames.** On a partially ordered frame (one arrow for each ordered pair of comparable sites), local membership
 choice at $X$ and failure of TC at $X$ force either an infinite antichain or a chain of order type $\mathbb Q$. In
@@ -525,6 +691,48 @@ Conjugation by $s$ at the new root and identity at the old objects acts on the w
 a full-RC action had a transversal, applying the fixed higher membership selector to the invariant whole property
 of transversals would yield a fixed transversal. Its unique member in $D$ would be fixed.
 [Bacon and Dorr, *Classicism*, Proposition 3.22](https://andrew-bacon.github.io/papers/Classicism.pdf#page=72)
+
+**Infinitely many classes escaping partial transversals.** If local RC fails to imply TC, there is a countable,
+strongly connected C action with a named individual equivalence $E$ that necessarily lacks a transversal and
+necessarily correct membership selectors at every output type. At one root there are distinct current classes
+$D_0,D_1,\ldots$ such that **each admitted partial transversal misses all sufficiently late $D_i$**. In fact,
+there are invertible root arrows $s_i$ preserving current truth. Each preserves $D_i$ and has no periodic point in
+it, while each entity of every type at the root is fixed by all sufficiently late $s_i$. The sequence is indexed
+externally.
+
+First take the guarded failing model above, naming $E$ and the selectors. To arrange an arrow between every
+ordered pair of sites, preserve these names as constants. In the addressed cone, solvability of a finite system of
+term equations with the named constants persists along arrows. For finitely many such systems, move to a site
+maximizing the number solvable. Throughout its cone exactly the same systems are solvable. Compactness gives a
+countable cone with agreement for every system and with the named laws still necessary. For each pair of sites the
+positive equational diagram of the source is therefore finitely realizable in the target. Compactness gives a
+homomorphism into an elementary enlargement of the target, enlarging the whole action diagram at the same time.
+Previously started maps extend because a finite system over a tuple in the earlier source, solvable in the
+enlarged source, has a solution already in the earlier one. Its image solves the target system with the prescribed
+old values. Performing these steps for all pairs over a countable elementary chain and closing under composition
+gives strong connectivity. All maps preserve the named constants, and the original arrows in the union still
+separate unequal names on target arguments.
+
+Let $M_n$ be the current root fibre at stage $n$. Apply the one-class argument above with **every element of $M_n$
+named**, at every type. For any finite list of formulas over these parameters and a class, and finite positive
+bounds on their numbers of solutions in the class, some class escapes all the corresponding tests. Otherwise the
+first successful test in each class gives a nonempty finite row there, and membership on its rigid name gives a
+transversal. Compactness yields a class in an elementary extension with no member algebraic over that class and
+$M_n$. Duby's theorem, with the class named as a predicate, gives a valued automorphism $s_n$ fixing $M_n$
+pointwise and having only infinite orbits in that class.
+
+Combine this expanded fibre with the elementary diagram of the entire action so far, including the earlier shifts
+and their inverses. In their shared language both have the complete theory of the valued root fibre with $M_n$
+named. Robinson joint consistency and downward Löwenheim–Skolem thus give a countable next stage. Name a presenter
+of the new class. For each positive integer $k$, the assertion that no member of its class is fixed by $s_n^k$ is
+first-order, so it holds also for members first appearing later. At the elementary union adjoin all the shifts and
+their inverses as arrows and close under composition. They preserve the term operations and the named selectors.
+The arrows already in the union supply separation, so the same action representation theorem used above preserves
+current truth and the necessary selector laws.
+
+Each earlier class has a presenter fixed by the new shift, so the classes are distinct. Any partial transversal
+$P$ belongs to some $M_n$. For $i\ge n$, $s_i$ fixes $P$. If $P$ met $D_i$, its unique marked member there would
+be fixed by $s_i$. This proves the claim.
 
 **Why a necessary selector forces growth.** Fix a necessarily correct membership selector $S$ for $X$ and call a
 site bad if $X$ has no admitted well-order there. On bad sites consider all internal well-orders on fields in $Xt$
