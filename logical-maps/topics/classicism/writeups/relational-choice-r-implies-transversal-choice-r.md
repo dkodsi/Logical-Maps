@@ -5,6 +5,8 @@ without proof. Zachary Goodsell passed the observation on and raised the
 question here on 25 September 2026. The analysis below is by Claude Fable 5.1
 (Anthropic) and has not been independently checked.
 
+[December 2026 progress and proofs](#december-2026-progress-on-relational-choice-and-transversal-choice)
+
 **Transversal Choice.** For every type $\sigma$ and every $R^{\sigma\sigma t}$
 that is an equivalence relation,
 $\exists F^{\sigma t}\, .\,\forall x\, .\,\exists y\, .\,(Rx)y\land Fy\land
@@ -319,3 +321,345 @@ There is a further cofinality restriction. In a given set-sized point, take an u
 There is no represented cofinal family of classes indexed by a represented well-order of labels. Such a family need only be functional modulo the equivalence relation. For each label $i$, the segment through its assigned class has a transversal. Apply Relational Choice to select one whole such predicate $T_i$ for each $i$, allowing arbitrary outputs off the label domain. For each class use the first index whose segment covers it, and retain the member of the class selected by this $T_i$. This defines an admitted transversal of $Q$, a contradiction.
 
 The external well-order on the original quotient is an additional hypothesis. The unrestricted Relational Choice conjecture remains open. These restrictions were obtained by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, on 27 November 2026. Two additional GPT-6 researchers independently checked the order comparison on ill-founded inputs and the numerical tree argument. The hierarchy and cofinality refinements were checked separately.
+
+## December 2026 progress on Relational Choice and Transversal Choice
+
+Daniel Kodsi and GPT-6.2 Astra (OpenAI), December 2026. Separate checks of finite-menu lemmas on December 3 used
+GPT-6.2 Sol and Lean.
+
+The unrestricted implication remains open. Two reductions isolate what would decide it. If a proof exists, one
+finite-type instance of Relational Choice (RC) already suffices for transversals on individuals. Alternatively, it
+suffices to nominate finitely many people on each side of a request about two classes, provided every four
+requests can be served together. A counterexample must give a single site with RC for all admitted relations at
+every pair of types, including relations defined using the selectors themselves, and an admitted equivalence with
+no transversal there. Throughout, choice is local and unboxed unless a stronger hypothesis is stated. The model
+constructions use ordinary ZFC except for the example explicitly based on determinacy.
+
+### One choice instance or one equivalence relation
+
+Put $T_0=e$, $T_{n+1}=T_nt$, and $R_n=\mathrm{RC}(T_n,T_n)$. Write $\mathrm{TC}_e$ for Transversal Choice on
+individuals. Then
+
+$$
+\mathrm{RC}\vdash_C\mathrm{TC}
+\quad\Longleftrightarrow\quad
+(\exists n<\omega)\ C\vdash R_n\to\mathrm{TC}_e .
+$$
+
+Here $n$ is an ordinary finite number. Equivalently, for a negative answer it suffices to produce, for each
+ordinary $n$, a C point with $R_n$ and failure of $\mathrm{TC}_e$. The points may differ.
+
+To see this, every finite collection of types embeds by pure terms into a common $T_n$. Lift an object by its
+singleton, encode a proposition by a constant individual predicate, and encode a tuple by iterated ordered pairs.
+For an injective tuple code $J$, encode a relation $F$ by the predicate
+$z\mapsto\exists\bar x\,(z=J(\bar x)\land F(\bar x))$. Reading this predicate at $J(\bar x)$ recovers the original
+truth value at every visit, including on new arguments. Intensionality recovers $F$ itself. Thus one $R_n$
+supplies any prescribed finite list of RC instances by choosing on codes and reading back the chosen outputs. A
+proof of $\mathrm{TC}_e$ uses only finitely many instances. Conversely, substitute any type for $e$ throughout a
+pure proof of $R_n\to\mathrm{TC}_e$. The countermodel formulation follows by compactness and $R_{n+1}\to R_n$. The
+paired-atoms example rules out $n=0$. No positive $n$ is known to suffice for this implication.
+[Paired-atoms construction](https://github.com/dkodsi/Logical-Maps/blob/67b116acaf7cee286614307468f5361f6a195c6e/submissions/classicism-results-2026-10-24-v2/source/research/2026-10-22/followup/choice-paired-atoms-type-fragment.md)
+
+There is also **one parameter-free equivalence to test**. On whole names for graphs from true propositions to
+individuals let $\Gamma_e$ be eventual agreement. Two currently total, single-valued graphs agree eventually if
+their outputs agree at every true $q\le p$ for some true $p$, where $\le$ is whole Boolean entailment. Give each
+invalid graph a singleton class. For any individual equivalence $E$, fix a local membership selector $S$, write
+$E_x=\lambda z.E(x,z)$, and send $x$ to the graph $G_x$ of $q\mapsto S(q\land E_x)$ on true $q$. Here $S(P)$
+denotes the unique current answer to the literal predicate $P$. For $xEy$, the current coextension of $E_x$ and
+$E_y$ is itself a true proposition $p$. At every $q\le p$ the two masked predicates are literally equal. People in
+different classes have disjoint ranges of answers. Hence $xEy$ exactly when $G_x\mathrel{\Gamma_e}G_y$. For a
+chosen representative $G$ of this germ, the predicate $\lambda z.(G\mathrel{\Gamma_e}G_z)$ presents the original
+class. Applying $S$ to this one input returns the same member for all its presenters. A derivation from RC of
+transversality for $\Gamma_e$ would therefore settle the full schema by type substitution.
+
+Vicinity gives a sharp benchmark for this graph test. Under Vicinity, $R_3$ suffices. For true $q$ the individual
+predicate $\lambda z.(q\land z=x)$ encodes $(q,x)$, so a $T_2$ predicate encodes the relevant part of a graph.
+Apply the Vicinity theorem to equivalence of these codes, using the membership choice on $T_2$ supplied by $R_3$.
+Relative to $\mathsf{ZF}+\mathsf{AD}_{\mathbb R}$, a Cantor-group action satisfies Vicinity and $R_2$ while
+$\Gamma_e$ has no transversal. Use two individuals and locally constant profiles on $2^\omega$. The carriers
+through $T_2$ are real-codeable, so real determinacy gives the required uniformizations. Write $p_n$ for the
+cylinder of $n$ initial zeros. For a true clopen $q$, read the bit at the least $n$ with $p_n\le q$. At $p_n$ this
+reads precisely bit $n$, and shrinking $q$ can only increase its index. Two resulting graphs agree on a tail
+exactly when their sequences differ at finitely many bits. A transversal would select representatives for this
+last equivalence, contradicting the Baire property under determinacy. Individual TC holds in this two-individual
+example. The lower bound concerns $\Gamma_e$, whose elements have higher type.
+[Vicinity proof](https://github.com/zwlgzwlg/Logical-Maps/blob/4ee7566427f6438f420a29688fc22f1eeefa3aec/logical-maps/topics/classicism/writeups/vicinity-and-relational-choice-imply-transversal-choice.md)
+· [Kechris on determinacy and uniformization](https://doi.org/10.1007/BFb0084971)
+
+### Four requests suffice
+
+Fix an admitted equivalence $E$. A *request* is an ordered pair $(x,y)$ in distinct classes. Give it two nonempty
+internally finite menus, one in $[x]$ and the other in $[y]$. A partial transversal serves the request if it
+contains anyone in either menu.
+
+**Under full local RC, $E$ has a transversal if and only if there are two admitted menu assignments such that
+every four requests can be served by one partial transversal.** The menus are fixed before the four requests are
+given. The marking can be chosen after all four are known. There is no common bound on menu size. A transversal
+gives singleton menus, so the substantive direction is sufficiency.
+
+Here is the finite fact that carries the proof. Let a family of nonempty finite packets have a bound on the number
+of pairwise disjoint packets. A largest disjoint subfamily gives a finite hitting set by taking its union. The
+union of **all** minimum-size hitting sets is still finite. Indeed, fix one packet. Every minimum hitting set
+contains some member $b$ of it, and its remaining members form a minimum hitting set for the packets omitting $b$.
+Induction on the minimum size proves the claim. This argument uses internal finite induction. For an inhabited
+family determined by the current class, the resulting nonempty finite row has the same rigid finite name at every
+presentation of that class. Membership choice on that name marks the class.
+
+Suppose now that $E$ lacks a transversal. Call a collection of classes *small* if an admitted partial transversal
+covers it. For a represented numerically indexed family of small collections, RC chooses a covering partial at
+each index. Using the mark at the least successful index covers the union. The numerical field needed here is
+available in a counterexample by iterating membership choice on the complement of a rigid finite history of
+distinct individuals. Exhaustion at a finite stage would already give a well-order and a transversal.
+
+In a class $C$, call a nonempty finite $K\subseteq C$ protected if, outside a small collection of opponents, every
+request from $C$ has its first menu meeting $K$. For some internal $k$, the opponents admitting a request with
+first menu of size at most $k$ form a nonsmall collection. If they were small at every $k$, combining their covers
+and adding one member of $C$ would give a transversal. Given $k+1$ disjoint protected packets, pool their
+exceptional covers and take one such request outside the pool. Its first menu would have to meet all $k+1$
+packets, an impossibility. The finite fact therefore supplies one partial $M$ marking every class with a protected
+packet.
+
+Apply the original membership selector to the people in classes missed by $M$, and call its answer's class $C$.
+For any finite $K\subseteq C$, the opponents admitting a request whose first menu avoids $K$ form a nonsmall
+family. Otherwise $K$ would be protected (with $K=\varnothing$, the opponents themselves would be small). Among
+these opponents, those whose second menus on such requests have a finite hitting set form a small collection. The
+finite construction above marks them by one partial with $C,K$ as parameters. Choose an opponent $D$ among the
+remainder and take two requests with disjoint second menus. Start with $K=\varnothing$, then repeat with $K$ the
+union of the first two central menus, excluding $D$ as well. The resulting four requests go from $C$ to two
+distinct opponents. Each opposing pair forces at least one of its requests to be served in $C$. The two sets of
+possible marks in $C$ are disjoint. This contradicts the four-request condition.
+
+For this three-class configuration there is an exact test. A marking exists if either opposing pair has
+intersecting menus on its own side, or a central menu from the first pair intersects a central menu from the
+second. A shared opposing mark serves its entire pair and leaves two requests that can be served at opposite ends.
+A shared central mark leaves at most one request at each opponent. Conversely, disjoint opposing menus on both
+sides force a common central mark. The open inference is constructing an assignment that passes on *every*
+quadruple. One sufficient condition allows the requests themselves to have finite nonempty rows of labels. For
+each label suppose one partial covers the first endpoint classes of all requests carrying it. Suppose also that
+every four requests share a label when each may be read in either orientation. RC chooses a partial for each
+literal label. Collect its marks at the corresponding endpoints to form the menus. The partial for a common label
+serves the four. Obtaining the admitted labels and their coverage from RC remains open. A separate conditional
+example allows a reporter comparing two inputs to avoid the finite lists that each input submitted before seeing
+its partner, on all four pairings of two inputs per side. That obstruction concerns prediction of the reporter's
+own class. The four-request condition allows any of the listed people to serve.
+
+### Changing the model and testing counterexamples
+
+**Guarded interpretation.** If the unrestricted implication fails, there is a model of Modalized RC with a single
+individual equivalence lacking a transversal at every accessible site. Retype a failed equivalence on any sort as
+one on individuals. For finitely many required selector laws take as a true guard $p$ their conjunction with the
+assertion that $E$ is an equivalence lacking a transversal. Retain the addresses where $p$ holds. Normalize
+individuals by the identity and relations recursively by
+
+$$
+N(F)(\bar x)=p\land F(N\bar x).
+$$
+
+Use the images as the new typed domains, including for arguments first available at later sites. The admitted
+current rows on tuples of individuals are preserved at retained sites. Each of the chosen selectors works there on
+normalized inputs after its output is projected by $N$. In detail, a normalized input $P$ has
+$P(x)\leftrightarrow P(Nx)$ at every retained address, so projecting the selected member preserves membership.
+Quantifiers in the interpretation range over the fixed points of $N$, and a box checks all retained continuations,
+even when their arrows factor through a discarded address. Compactness supplies the full modalized schema with
+persistent failure. Adjoining a predecessor whose current rows are unrestricted and whose future components are
+supplied by this model gives a second root with Modalized RC and local TC from which the original failing site is
+accessible. Together with the map's positive implications these constructions give the same **validity** to
+seventeen Choice questions in the November 27 snapshot. For example, a proof that Modalized RC implies *possible*
+individual well-ordering would settle the original local question.
+[Map snapshot](https://github.com/dkodsi/Logical-Maps/tree/29780df0a4dbc970a96d79ef19cd112c2d1d2051/logical-maps/topics/classicism)
+
+The November count comprises the following seventeen sequents. Each listed conclusion gives a separate sequent.
+$\mathrm{Tr}$ is Sun's Transversal for current coextension, $\mathrm{IC}$ is Intensional Choice, $\mathrm{MRC}$ is
+Modalized Relational Choice, and $\mathrm{MWO}$ is Modal Well-Ordering. A box on a schema boxes each instance.
+
+| Premises | Conclusions |
+| --- | --- |
+| $\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr}$ |
+| $\Box\mathrm{RC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr}$ |
+| $\mathrm{MRC}$ | $\mathrm{TC},\ \mathrm{Tr},\ \Box\mathrm{TC},\ \Box\mathrm{Tr},\ \mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\mathrm{IC}$ | $\mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\Box\mathrm{IC}$ | $\mathrm{MWO}$ |
+| $\mathrm{MRC}+\mathrm{TC}$ | $\mathrm{MWO}$ |
+| $\mathrm{MRC}+\mathrm{Tr}$ | $\mathrm{MWO}$ |
+| $\Box\mathrm{RC}+\mathrm{TC}$ | $\Box\mathrm{TC}$ |
+| $\Box\mathrm{RC}+\mathrm{Tr}$ | $\Box\mathrm{TC}$ |
+
+For the positive direction a proof of any TC instance uses finitely many RC instances. Discharge them and
+necessitate the theorem to obtain the corresponding boxed implication. The map implications to Transversal and to
+Well-Ordering, and the implication from necessary Well-Ordering plus Intensional Choice to Modal Well-Ordering,
+then yield all the displayed conclusions. For the negative direction the necessarily failing model witnesses the
+six implications with unboxed $\mathrm{TC}$ or $\mathrm{Tr}$ as conclusion. Its predecessor witnesses the four
+implications with one of these principles as an extra premise. Both witness the other seven.
+
+**Frames.** On a partially ordered frame (one arrow for each ordered pair of comparable sites), local membership
+choice at $X$ and failure of TC at $X$ force either an infinite antichain or a chain of order type $\mathbb Q$. In
+the guarded failing model, Vicinity fails on every further guarded region. Thus a true $q$ at its root becomes
+impossible somewhere accessible. The $q$-true region and a region where $q$ is impossible can both be guarded
+again, and no site in the second can reach the first. Repeated splitting gives markers indexed by $\mathbb Q$ with
+no reversed comparisons. Colour a pair by whether its markers are incomparable. The Erdős–Rado partition theorem
+gives the asserted antichain or rational chain. This excludes scattered partially ordered futures without infinite
+antichains even when the higher domains are restricted.
+[Erdős and Rado, Theorem 4](https://www.cs.umd.edu/users/gasarch/TOPICS/canramsey/ErdosRado2.pdf#page=11)
+
+**A symmetry test.** Start with a sufficiently saturated elementary extension of the current typed structure of a
+counterexample. Include the term operations, current truth, its bad individual equivalence $E$, and a named
+membership selector at every output type. Some class $D$ has no element algebraic over these constants and the
+class itself. Indeed, to say a formula over the class singles out between one and $k$ people in it is a
+first-order test on a presenter, for each standard finite $k$. If such tests covered all classes, saturation would
+give a finite subcover. At each class take the first applicable test. The rigid union of the haecceities of its
+finitely many solutions is the same name at each presentation. Membership choice on these names would give a
+transversal. Name $D$ as a unary predicate. Duby's theorem gives an elementary extension with an automorphism $s$
+all of whose orbits on nonalgebraic elements are infinite. Naming $D$ adds precisely the definability of its class
+parameter, and finite definable sets acquire no new solutions in an elementary extension. Hence $s$ preserves $D$
+and acts on it with only infinite orbits. Take a countable elementary substructure in the language with
+$s,s^{-1}$.
+[Duby, *Automorphisms with only infinite orbits on non-algebraic elements*](https://doi.org/10.1007/s00153-002-0146-y)
+
+To make $s$ an actual root arrow, embed the resulting fibre $H$ elementarily by $i$ into the root of a countable
+action. This is compactness applied to the elementary diagram of $H$ and the original action theory over their
+common root theory. Adjoin a fresh root with fibre $H$, loops $s^n$, and exits $h i s^n$ where $h$ ranges over old
+continuations. Use the old action on all other objects. Each new arrow preserves the term operations. The
+unshifted exits already distinguish every pair of unequal relation names, including distinctions witnessed on
+fresh target tuples. Thus the category gives a C action by the intensional-category representation theorem.
+Conjugation by $s$ at the new root and identity at the old objects acts on the whole category. Conversely, if such
+a full-RC action had a transversal, applying the fixed higher membership selector to the invariant whole property
+of transversals would yield a fixed transversal. Its unique member in $D$ would be fixed.
+[Bacon and Dorr, *Classicism*, Proposition 3.22](https://andrew-bacon.github.io/papers/Classicism.pdf#page=72)
+
+**Why a necessary selector forces growth.** Fix a necessarily correct membership selector $S$ for $X$ and call a
+site bad if $X$ has no admitted well-order there. On bad sites consider all internal well-orders on fields in $Xt$
+with these hereditary properties. Membership and strict order persist between bad sites. Each strict predecessor
+segment is weakly inextensible there: any admitted test necessarily holding of each of its current elements holds
+of every element of the segment at every later bad site. At a position $i$ enumerate a new $X$-member with $S$ on
+the complement of the earlier outputs, masking that input to empty away from bad sites. Here is why this recursion
+gives an admitted graph, even on new indices. Let $\Phi(A)$ be the successor rule on a proposed history $A$. Call
+$A$ good through $i$ if it obeys the rule through $i$ at every later bad site, including the present one.
+Induction on $i$ proves that any two good histories agree there: weak inextensibility of the strict cut promotes
+agreement at its old positions to agreement throughout the later cut, so the two masked inputs are whole-equal.
+Let $V(i,x)$ hold when some good history through $i$ outputs $x$ there. For existence induct on $i$ again. If each
+earlier position has a good history throughout the bad cone, cut inextensibility gives this also at all fresh
+earlier positions. Uniqueness shows $V=\Phi(V)$ on these earlier rows throughout the cone. Consequently $\Phi(V)$
+is good through $i$, proving the step. Every prefix misses an $X$-member, since a surjection from a well-order
+would well-order $X$ by least preimages.
+
+Code each position by the whole $Xt$-predicate of its earlier outputs, again empty away from bad sites.
+Initial-segment isomorphism between positions persists: induct through their matched predecessors and apply weak
+inextensibility to the test “has a match in the other cut” on **both** cuts. At every bad continuation the
+admitted matching then covers both cuts. The same induction applied to the recursion shows that matched positions
+have whole-equal prefix codes, while strictly ordered positions have properly nested current rows. The field $W$
+of all such codes, ordered by their represented cuts, is itself one of the admitted well-orders just considered.
+Below any code presented by $i$, all codes are exactly those of its predecessors. This supplies least elements of
+admitted subrows and proves weak inextensibility of that cut by pulling tests back along the coding map. If the
+*entire* field of $W$ were weakly inextensible everywhere on the bad cone, adjoining the unused label $X$ as a top
+would give another qualifying clock. The code of that top would identify all of $W$ with a proper initial segment
+of itself. Hence at some bad site a test necessarily accepts every old position but fails at a position at a later
+bad site. Weak inextensibility of each strict predecessor segment places this new position above the images of
+**all** the old ones. Transport on positions, understood as initial segments up to admitted isomorphism, is an
+increasing injection, independently of the selector used to code them. For a growth arrow $g$, an arrow $h$ with
+$ghg=g$ would give $hg=1$ and then $gh=1$ on positions by injectivity, contradicting the new position. Thus
+regular one-object monoids cannot realize this modalized countermodel.
+
+**A purely propositional target.** It suffices to show that local RC at the purely propositional types gives an
+admitted current well-order of $t$. In a phase interpretation, let old individuals index phases and let an old
+unary predicate $P$ be a new proposition, true at phase $i$ just when $P(i)$. Abstracting over the extra phase
+argument interprets the higher types. Old membership selection supplies local RC on the resulting inputs. The
+ideal of predicates with empty old current extension identifies two literal predicates modulo their symmetric
+difference exactly when they have the same extension here. A well-order of the new proposition names picks a least
+presentation of each class row. Old membership choice on these presentations gives the missing transversal.
+Conversely a counterexample to pure well-ordering under pure RC expands using a singleton individual type. Full TC
+would well-order $t$ by the map's implications through Zorn's Lemma. Starting with an equivalence that holds
+necessarily, a related interpretation retains only phase rows saturated under it. At a specified phase the old
+selector can be applied to the relation specialized to that phase and extended constantly across phases. This
+proves local RC at each chosen phase. Each old class then has a name that continues to denote an atom. One
+admitted roster giving each current atom a nonempty internally finite fibre of *literal names* suffices by rigid
+finite choice. An old transversal supplies a roster with singleton fibres.
+
+The associated Boolean mixing question asks for one thin element of full support. Let $I$ be an admitted proper
+Boolean ideal of scalar names and let an admitted operation induce a monadic Boolean closure $L$ on the current
+quotient $t/I$. Assume that for each admitted scalar predicate $U$ the classes $[u]$ of its current members have a
+supremum in the quotient. An element $a$ is thin if $L(a\wedge u)\wedge L(a\wedge\neg u)=0$ for all $u$. In the
+partition interpretation this means that $a$ marks at most one member of each class, and $La$ describes the
+classes it meets. Suppose the supports of thin elements are dense among nonzero $L$-closed elements. A covering
+family of thin witnesses with an admitted well-order on its literal indices suffices. Remove the union of earlier
+supports from each support in turn, restrict its thin witness to the resulting piece, and take the represented
+join. It is thin on each piece and has support $1$. Producing a single full-support witness from local RC and the
+density hypothesis alone remains an equivalent validity question.
+
+**A limit on the tower argument.** For an equivalence $E$ and a membership policy $S$, advance a currently partial
+predicate by adding the policy’s choice from its missed classes, if any. Order these predicates by whole
+inclusion. If the tower of stages has a least upper bound $m$ among the currently partial predicates, the
+Bourbaki–Witt tower argument gives $\operatorname{advance}(m)\le m$. A missed class would force a new mark outside
+$m$, so $m$ is a transversal. The example below tests this bound for equality.
+[Bourbaki–Witt for admissible chains](https://github.com/zwlgzwlg/Logical-Maps/blob/4ee7566427f6438f420a29688fc22f1eeefa3aec/logical-maps/topics/classicism/background/relations.md#L240)
+
+### Why an accessible fixed point need not give a bound here
+
+Write $W$ for $\forall p\, .\,\Box_5p\to\hat{\hat\Box}p$ and $V$ for Vicinity. In ZFC there is a C model whose
+root satisfies full local Relational Choice, Transversal Choice, $W$, $\Diamond V$ and $\Diamond W$. For equality
+on individuals, **every root membership policy has a tower without a least whole upper bound**. One and the same
+policy has a tower supremum at an accessible classical point. The example separates these modal assumptions from
+the tower-bound criterion. All three proposed implications to Transversal Choice remain open.
+
+**The tower.** A membership policy $S(P,x)$ is total and single-valued on predicate entities here and picks a
+member whenever the current extension is inhabited. For equality the residual of $F$ is $\neg F$. Start at
+$F_0=\bot$ and apply $F\mapsto\lambda x\, .\,Fx\lor(\neg Fx\land S(\neg F,x))$. The tower is the least admitted
+current family closed under this operation and under existing suprema of admitted chains, including the empty
+chain. Bounds use *whole inclusion* $F\le G$, meaning inclusion at every accessible address on all individuals
+there. For equality every current predicate is partial.
+[Tower definition](https://github.com/zwlgzwlg/Logical-Maps/blob/4ee7566427f6438f420a29688fc22f1eeefa3aec/logical-maps/topics/classicism/lean/Classicism/Background/BourbakiWitt.lean)
+
+**The model.** Use the map’s
+[iterated ultrafilter fronts](https://github.com/zwlgzwlg/Logical-Maps/blob/4ee7566427f6438f420a29688fc22f1eeefa3aec/logical-maps/topics/classicism/writeups/iterated-ultrafilter-fronts.md),
+with the following changes. The root has an uncountable set $A$ of individuals. At each internal node of a
+well-founded tree choose an axis $i\in\mathbb N$. Its children $(i,k)$, $k\in\mathbb N$, are measured by a fixed
+free ultrafilter on $\mathbb N$. A front $T$ carries the resulting iterated ultrafilter on its leaves. Arrows
+graft further fronts on the leaves. Individuals are stationary along each word before taking the ultrapower. Add
+one exit from every front to a common classical one-individual terminal object. Composition with any old arrow
+gives the same exit.
+
+Inductively an old root predicate entity is specified by its terminal extension and a table $s\mapsto X_s$ of rows
+on tuples of root entities of its argument types. Require $X_s$ to depend on the subword on some finite set of
+axes, in its original order. For propositions the rows are truth values. Identify tables with equal terminal data
+whose rows agree on almost every leaf of each front. At $T$ take the full ultrapowers of these root carriers.
+Refinement uses sections $X^u_v=X_{uv}$, retaining terminal data. The exit reads the almost-everywhere constant
+terminal value, which exists because each terminal type is finite.
+
+The front substitution proof applies with this support restriction. If almost everywhere agreement fails for
+sections on a positive set of leaves, graft one distinguishing test front at each such leaf. This contradicts
+equivalence of the original tables. Unequal old rows likewise give a distinguishing tuple in a further ultrapower,
+and unequal terminal extensions are distinguished at the exit. To abstract a formula at word $s$, evaluate its
+body on the shifted parameters and each tuple of local arguments. These parameters depend only on the projection
+of $s$ to the union of their finite supports. The quantified local carriers are fixed, so this is an admitted
+table. Its terminal component is the ordinary terminal interpretation on the terminal parameter values. Section
+composition and Łoś’s theorem give term evaluation at every front, including fresh quantified arguments. This
+verifies C. Taking a constant table realizes *every* material current row at the root, also at the graph types.
+Metatheoretic choice therefore supplies root RC and TC at every allowed type.
+
+For a true scalar $p$ supported on $I$, let $q_I$ mean that no letter on $I$ has occurred, with false terminal
+value. If $q_I$ is possible at a front, almost every leaf there has avoided $I$, since extensions cannot erase a
+letter. At those leaves $p$ has its root truth. Thus $q_I$ is true and $\Diamond q_I\le p$, giving $\Box_{\ne}p$.
+The C inequalities $\Box_5p\to p$ and $\Box_{\ne}p\to\hat{\hat\Box}p$ yield $W$. The classical terminal satisfies
+both $V$ and $W$. Vicinity fails at the root itself, since any proposed true witness on $I$ remains true at a
+one-step front on $i\notin I$, where the root truth $q_{\{i\}}$ has become impossible.
+[Modal inequalities](https://github.com/zwlgzwlg/Logical-Maps/blob/4ee7566427f6438f420a29688fc22f1eeefa3aec/logical-maps/topics/classicism/background/varieties.md)
+
+**Deleting one fresh individual.** Fix any root policy $S$. Its ordinary finite iterates $F_n$ have
+representatives supported on the same finite axes as $S$. Their current rows are $\{a_0,\ldots,a_{n-1}\}$ for
+distinct $a_k$, by the root policy law. Let $B$ be any whole upper bound. Choose $I$ supporting both $B$ and $S$,
+and take $i\notin I$. At words avoiding $I$ whose first axis-$i$ letter is $(i,k)$, delete $a_k$ from the row of
+$B$. Keep every other row and its terminal extension. The resulting $B'$ is admitted on $I\cup\{i\}$ and is
+strictly smaller. Indeed at the one-step $i$-front the ultrapower individual $[k\mapsto a_k]$ belonged to $B$ and
+has been deleted.
+
+For fixed $n$ the deletion could affect $F_n$ only where the first $i$-letter has $k<n$, because the modified
+words have the root row of $F_n$. Such leaves are null on every front. At the first $i$-node just finitely many
+children qualify, and nodes on other axes preserve nullity by well-founded induction. Hence $F_n\le B'$ for every
+$n$. No upper bound is least.
+
+The set of the literal $F_n$ is itself an admitted current family. A nonempty subfamily bounded in $n$ has a
+largest member, and an unbounded subfamily has the same upper bounds as the whole sequence. The empty subfamily
+has supremum $\bot$. This family is therefore closed, and every closed family contains its finite iterates. It is
+exactly the tower. Its current union is countable and misses individuals of $A$, although $A$ itself is an
+admitted transversal for equality. For the same-policy assertion, give a constant root policy table any valid
+terminal policy as its terminal component. Its terminal tower reaches the sole individual in one step. The
+deletion argument applies to this policy at the root too.
