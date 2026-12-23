@@ -41,9 +41,9 @@ references:
     choice function by a functional relation. It adapts the argument to preorders, and uses Transversal
     to make the step invariant under coextension, which for sets is automatic.
 notes: >-
-  Only the invariance of the step goes beyond Relational Choice. Since Zorn's Lemma implies Well-Ordering
-  and so Transversal Choice, proving it from Relational Choice alone would settle whether Relational Choice
-  implies Transversal Choice, which is open. The Lean certificate formalizes an earlier proof of the
+  Only the invariance of the step goes beyond Relational Choice. Zorn's Lemma implies Well-Ordering and so
+  Transversal Choice. So it does not follow from Relational Choice alone, by the model
+  [[realizability-two-stack-bottoms]]. The Lean certificate formalizes an earlier proof of the
   record, which followed Lewin's proof by conforming subsets.
 changes:
 - date: '2026-10-27'
@@ -52,3 +52,7 @@ changes:
     At Cian Dorr's request, the proof following Lewin (American Mathematical Monthly 98, 1991) was
     replaced by one following Lang, through the Bourbaki–Witt lemma for preorders. The Lean certificate
     is unchanged.
+- date: '2026-12-23'
+  by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson
+  summary: Notes and write-up say that Relational Choice alone is not enough, in place of the open question.
+  minor: true

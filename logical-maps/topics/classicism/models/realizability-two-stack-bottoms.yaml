@@ -1,0 +1,108 @@
+id: realizability-two-stack-bottoms
+name: 'Realizability: two stack bottoms'
+certificate:
+  source_id: misc
+  produced_by: Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), construction,
+    proofs and Isabelle/HOL verification, 23 December 2026
+  recorded_by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson, 23 December 2026
+  checked_by: []
+  date: '2026-12-23'
+sources:
+- Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice without
+  Transversal Choice in C, and Modalized Relational Choice without Transversal Choice in C, two notes of
+  23 December 2026.
+- Isabelle/HOL verification at github.com/fitelson/hom-isabelle, commit ae95a56, Applications/relational-choice.
+- Jean-Louis Krivine, Realizability algebras III, §4, the construction with two stack bottoms that this one
+  adapts.
+- Christopher Sun, observation communicated by Zachary Goodsell on 25 September 2026, the question that this
+  model answers.
+source_names:
+- Fitelson 23 Dec
+- Isabelle 23 Dec
+- Krivine 2018
+- Sun via Goodsell 25 Sep
+references:
+- paper: fitelson-rc-without-tc
+  role: proof
+  locator: Theorem 1
+  note: □Relational Choice holds and Transversal Choice fails, at every type.
+- paper: fitelson-mrc-without-tc
+  role: proof
+  locator: Theorem 2
+  note: □Modalized Relational Choice holds and Transversal fails, at every type.
+- paper: fitelson-relational-choice-isabelle
+  role: proof
+  locator: theory Choice_Results_R
+  note: Verifies the theorems of both notes, for every signature. The Axiom of Infinity is not formalized there.
+- paper: krivine-realizability-algebras-iii
+  role: background
+  locator: §4
+  note: The model of the write-up's sections 1–3 adapts this construction.
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §3.1, Definition 3.1
+  note: The definition of a BBK-model.
+definition: >-
+  A BBK-model, built in ZFC from a realizability model in the style of Krivine.
+  Programs are closed $\lambda$-terms with constants for control and for search along
+  $W=\omega_1+1$, and countably many of them are called standard. They run on stacks that end in one of two
+  bottoms $b_0,b_1$. Every process in which both bottoms occur succeeds, and a constant $h_l$ succeeds on
+  every stack in which $b_l$ occurs. A formula over the ground sets, with names for all ground functions
+  and a predicate $\mathbf T$ on sets of stacks, is called valid if one standard program realizes it at all
+  arguments. Let $M$ be any first-order model of the valid sentences. In $M$, $\Box A$ says that some
+  standard program realizes $A$. The ground sets are the functions from ordinals below $\omega_2$ to
+  sets of stacks at type $e$, the sets of stacks at type $t$, and all functions at the other types. Let
+  $\approx$ be necessary identity at $e$ and necessary equivalence under $\mathbf T$ at $t$, and let
+  $f\approx g$ at $\sigma\tau$ say that necessarily $f$ and $g$ take related arguments to related
+  values. The domain of type $\sigma$ consists of the elements $x$ of $M$ of that type with $x\approx x$,
+  modulo $\approx$. Truth is given by $\mathbf T$ in $M$. Each constant of Σ of relational type denotes
+  the top element of its type, and those of type $e$ denote one fixed individual. The write-up gives the
+  details in sections 1–7 and 10.
+purpose: >-
+  Refutes [[relational-choice-r-implies-transversal-choice-r]]. Even
+  [[necessary-modalized-relational-choice-r]] is compatible with the failure of
+  [[transversal-choice-r]] at every type.
+sigma_scope: "any Σ"
+arguments:
+- id: choice
+  choice: uses
+  holds: [necessary-modalized-relational-choice-r]
+  writeup: realizability-two-stack-bottoms
+  text: >-
+    That two elements belong to one class of $\approx$ is witnessed by one of countably many standard
+    programs. For each program consider the first member of the class, in a fixed well-order, that it
+    witnesses. Every member of the class is at or above one of these members. They can be ranked by
+    elements of $M$'s version of $W$, every nonempty definable subset of which has a definable least
+    element. So each class has a definable least member, which represents it. For a relation $U$ there is a
+    list of possible values at the representative. It is indexed by $M$'s version of $W$ and given by a
+    ground function of $U$ and the representative. If $U$ relates the representative to anything, then $U$
+    relates it to some entry of this list. Choosing the first such entry turns $U$ into a relation $s_U$,
+    which is given by a ground function of $U$. The statement that $s_U$ is functional and included in $U$
+    if $U$ is serial is true for every $U$ in every $M$, hence valid, and it can be boxed (write-up,
+    sections 4–9).
+- id: transversals
+  choice: uses
+  fails: [transversal-choice-r]
+  writeup: realizability-two-stack-bottoms
+  text: >-
+    At every type. Relate two individuals if they code the same bounded subset of $M$'s version of
+    $\omega_2$. A transversal would give each of these sets a strict upper bound that depends on the set
+    alone. Iterating it would give a definable chain without a strict upper bound, but every definable
+    chain has one. The individuals embed definably into every type, so the argument applies at each type
+    (write-up, sections 10 and 11).
+- id: infinity
+  by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson
+  date: '2026-12-23'
+  choice: uses
+  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
+  writeup: realizability-two-stack-bottoms
+  text: >-
+    A one-to-one ground function on the individuals that omits an individual remains one in every $M$.
+    With the embeddings it gives a relation in the model that maps the whole domain one-to-one into
+    itself and omits an element. By induction, no finite cardinality holds of a property with such a
+    relation. This is so for every $M$, and therefore necessary (write-up, sections 7 and 12). The argument
+    is not part of the Isabelle verification.
+notes: >-
+  The verdicts on the four choice principles, including the failure of [[transversal-r]] at every type,
+  are verified in Isabelle/HOL, for a version of this model with other sets in place of $W$, $\omega_2$ and
+  the codes. All verdicts hold for every choice of $M$. The model is not given as an action model.
