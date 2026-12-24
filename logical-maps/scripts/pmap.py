@@ -3247,10 +3247,11 @@ def literature_md(data: dict, prefix: str = "") -> str:
     return "\n".join(lines)
 
 
+# Inline math may cross soft line breaks within a paragraph.
 _MATH_OR_CODE = _re.compile(
     r'(?P<fence>^ {0,3}(?P<ticks>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=ticks)[ \t]*$)'
     r'|(?P<code>(?P<tick>`+)[^`]*?(?P=tick))'
-    r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\.|[^$\n])+?(?<![\\\s])\$(?!\d)))',
+    r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\[^\n]|[^\\$\n]|\n(?![ \t]*\n))+?(?<![\\\s])\$(?!\d)))',
     _re.M | _re.S)
 _CROSS_REF_TEXT = _re.compile(r"\[\[([a-z0-9]+(?:-[a-z0-9]+)*)(?:\|([^\]]*))?\]\]")
 
@@ -3666,13 +3667,11 @@ def _markdown_fallback(md: str) -> str:
     marker = 'PMAPMATHTOKEN'
     while marker in md:
         marker += 'X'
-    # Code alternatives come first: examples of TeX remain literal code.
+    # Only a paragraph start can introduce an indented code block.
+    # Indented continuations of list items may still contain math.
     tokens = re.compile(
-        r'(?P<fence>^ {0,3}(?P<ticks>`{3,}|~{3,})[^\n]*\n.*?^ {0,3}(?P=ticks)[ \t]*$)'
-        r'|(?P<indent>^(?: {4}|\t)[^\n]*(?:\n(?: {4}|\t)[^\n]*)*)'
-        r'|(?P<code>(?P<tick>`+)[^`]*?(?P=tick))'
-        r'|(?P<math>(?<!\\)(?:\$\$[\s\S]*?(?<!\\)\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\.|[^$\n])+?(?<![\\\s])\$(?!\d)))',
-        re.M | re.S)
+        r'(?P<indent>(?:\A|(?<=\n\n))(?: {4}|\t)[^\n]*(?:\n(?: {4}|\t)[^\n]*)*)|'
+        + _MATH_OR_CODE.pattern, _MATH_OR_CODE.flags)
     def protect(match):
         if not match.group('math'):
             return match[0]
