@@ -38,3 +38,11 @@ notes: >-
   settle it: a model, or a proof that Finite Weak Inextensibility implies Actuality. A sharper test case
   is whether $\lambda n\, .\,(\mathbb N_t n\land r)$ can fail weak inextensibility for every truth $r$ at
   once while $t$ is infinite.
+
+
+  Settled, 13 December 2026: the model [[priority-profiles]], by GPT-6.3 Astra (OpenAI Codex), prompted
+  by Daniel Kodsi, refutes the implication. Even the necessitation of Finite Weak Inextensibility holds
+  there, at every tuple of types, while there are infinitely many propositions and Actuality fails, so
+  Finite Weak Inextensibility implies neither Finitude nor Actuality. The construction and its proofs are
+  in the write-up [[priority-profiles]]; a standalone Lean package checks the separation itself (Kodsi's
+  pull request #34, merged 15 December 2026).
