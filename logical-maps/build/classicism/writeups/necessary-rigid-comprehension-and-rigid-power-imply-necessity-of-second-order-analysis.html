@@ -1,0 +1,728 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>□Rigid Comprehension and Rigid Power imply the Necessity of Second-Order Analysis</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>□Rigid Comprehension and Rigid Power imply the Necessity of Second-Order Analysis</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Andrew Bacon, 18 December 2026.
+Informal proof.</p>
+<p>This answers the question at the end of <a
+href="necessary-rigid-comprehension-rigid-power-and-necessary-axiom-of-infinity-e-imply-necessity-of-second-order-analysis.html">Cian
+Dorr’s argument with infinity</a>, which uses Neil Barton and Zachary
+Goodsell, <em>Continuum Contingency</em>, §§5.6–5.9. The restriction on
+distinctness comes from the strategy in Andrew Bacon, <em>Could the
+truths of mathematics have been different?</em>, Appendix C.2. All
+powers and all appeals to inextensibility here use the original
+modality.</p>
+<p><strong>Theorem.</strong> Over Classicism, <span
+class="math inline">\Box\mathrm{RC}+\mathrm{RP}</span> entails the
+Necessity of Second-Order Analysis. For each type <span
+class="math inline">\sigma</span> and each second-order analytical
+sentence <span class="math inline">A</span> in the Logical Maps
+language, it proves</p>
+<p><span class="math display">
+\Box\forall\mathfrak R\,(\operatorname{Real}_\sigma(\mathfrak R)\to
+A(\mathfrak R))
+\quad\lor\quad
+\Box\forall\mathfrak R\,(\operatorname{Real}_\sigma(\mathfrak R)\to\neg
+A(\mathfrak R)).
+\qquad (1)
+</span></p>
+<p>This includes the non-contingency of CH. There is no infinity
+premise. Rigid Power is used only at the point of evaluation. Section 4
+reduces its use to one bound per type <span
+class="math inline">\sigma</span>.</p>
+<p>The issue is that two different numbers may become identical. Only
+worlds carrying real number structures matter for (1). We keep the
+ordinary notion of rigidity throughout and require distinctness to be
+preserved only where successor is injective. The proof does not require
+that any particular real number structure necessarily remain one.</p>
+<h2 id="where-numbers-must-stay-distinct">1. Where numbers must stay
+distinct</h2>
+<p>Fix <span class="math inline">\sigma</span> and put <span
+class="math inline">\nu=(\sigma\to t)\to t</span>. Use the Frege numbers
+<span class="math inline">N=\mathbb N_\sigma</span> of type <span
+class="math inline">\nu\to t</span>. Thus <span
+class="math inline">N</span> is the least property containing <span
+class="math inline">0</span> and closed under <span
+class="math inline">s</span>, where</p>
+<p><span class="math display">
+0 F\ \longleftrightarrow\ \neg\exists x\,Fx,\qquad
+(s n)F\ \longleftrightarrow\ \exists x\,\bigl(Fx\land n(\lambda
+y.\,Fy\land y\ne x)\bigr).
+</span></p>
+<p>Write <span class="math inline">G</span> for <span
+class="math inline">I^*_\sigma</span>, the assertion that on <span
+class="math inline">N</span>, zero is no successor and <span
+class="math inline">s</span> is injective. A real number structure at
+<span class="math inline">\sigma</span> implies <span
+class="math inline">G</span> locally, as shown in Section 3.</p>
+<p>For relations write <span class="math inline">F\le H</span> for <span
+class="math inline">\Box\forall\bar x(F[\bar x]\to H[\bar x])</span>.
+Rigid Comprehension (<span class="math inline">\mathrm{RC}</span>) gives
+every relation a coextensive rigid representative. A rigid relation
+<span class="math inline">F</span> satisfies both clauses below at every
+accessible point, including the current one. In the second clause <span
+class="math inline">\psi</span> can have arbitrary parameters.</p>
+<p><span class="math display">
+F[\bar a]\to\Box F[\bar a],\qquad
+\bigl[\forall\bar x(F[\bar x]\to\Box\psi(\bar x))\bigr]
+\ \to\ \Box\forall\bar x(F[\bar x]\to\psi(\bar x)).
+\qquad (2)
+</span></p>
+<p><strong>Rigidity of <span class="math inline">N</span> needs no
+infinity assumption.</strong> In <span class="math inline">\mathsf
+C</span>, <span class="math inline">Nn\to\Box Nn</span> by induction on
+<span class="math inline">n</span> with the property <span
+class="math inline">\lambda n.\Box Nn</span>. The base and step use the
+necessary truth of the defining closure laws. By actual <span
+class="math inline">\mathrm{RC}</span> take a rigid <span
+class="math inline">Z</span> currently coextensive with <span
+class="math inline">N</span>. Then <span class="math inline">\Box
+Z0</span> and <span class="math inline">\forall n(Zn\to\Box Z(s
+n))</span> by persistence of <span class="math inline">Z</span>. By (2),
+<span class="math inline">Z</span> is necessarily closed under <span
+class="math inline">s</span>. Hence <span class="math inline">N\le
+Z</span> by leastness at each world. Conversely, <span
+class="math inline">Z\le N</span> by (2) and persistence of numberhood.
+Intensionality gives <span class="math inline">N=Z</span>, so <span
+class="math inline">N</span> is rigid.</p>
+<p><strong>Distinctness is conditional.</strong> For <span
+class="math inline">m,n\in N</span> we have</p>
+<p><span class="math display">
+m\ne n\quad\longrightarrow\quad \Box(G\to m\ne n).
+\qquad (3)
+</span></p>
+<p>Induct on <span class="math inline">m</span> with the property <span
+class="math inline">\forall n\in N\,(\Diamond(G\land m=n)\to
+m=n)</span>. Every number is zero or a successor of a number, by
+induction. The mixed cases are impossible by <span
+class="math inline">G</span> and persistence of numberhood. In the
+successor case, <span class="math inline">\Diamond(G\land s a=s
+b)</span> gives <span class="math inline">\Diamond(G\land a=b)</span> by
+injectivity there. The induction hypothesis gives <span
+class="math inline">a=b</span>. This proves (3) without assuming either
+<span class="math inline">G</span> or <span class="math inline">\Box
+G</span>.</p>
+<h2 id="truth-under-the-condition-g">2. Truth under the condition <span
+class="math inline">G</span></h2>
+<p>For a relation <span class="math inline">D</span> of any arity let
+its rigid power be</p>
+<p><span class="math display">
+\mathcal P_r(D)=\lambda X.\,\operatorname{Rigid}(X)\land X\le D.
+</span></p>
+<p>Rigid Power says that <span class="math inline">\mathcal
+P_r(D)</span> is rigid if <span class="math inline">D</span> is rigid.
+In particular, <span class="math inline">R=\mathcal P_r(N)</span> is
+rigid. Use <span class="math inline">N</span> and <span
+class="math inline">R</span> as the two sorts in an auxiliary
+interpretation. Membership of a number <span
+class="math inline">n</span> in a real <span
+class="math inline">X</span> is <span class="math inline">Xn</span>. The
+translation has a truth value at the evaluation point even if no real
+number structure exists there.</p>
+<p><strong>Negative membership.</strong> Suppose <span
+class="math inline">D</span> is a domain whose distinct members satisfy
+(3), and <span class="math inline">X\in\mathcal P_r(D)</span>. If <span
+class="math inline">a\in D</span> and <span class="math inline">\neg
+Xa</span>, each <span class="math inline">b</span> with <span
+class="math inline">Xb</span> is a member of <span
+class="math inline">D</span> distinct from <span
+class="math inline">a</span>. Thus</p>
+<p><span class="math display">
+\forall b\,(Xb\to\Box(G\to b\ne a)).
+</span></p>
+<p>Apply (2) to <span class="math inline">X</span> with <span
+class="math inline">\psi(b)=(G\to b\ne a)</span>. It follows that <span
+class="math inline">\Box(G\to\neg Xa)</span>. Positive membership
+persists outright. The argument works for a tuple by taking a coordinate
+in which it differs from the given tuple.</p>
+<p>Distinct <span class="math inline">X,Y\in R</span> differ on a
+current number. Indeed, coextensive rigid properties are identical by
+(2) in both directions and Intensionality. A distinguishing number
+continues to distinguish <span class="math inline">X,Y</span> whenever
+<span class="math inline">G</span> holds, by the preceding paragraph.
+Hence (3) holds for the members of <span class="math inline">R</span>
+too.</p>
+<p><strong>Relation variables.</strong> For each sequence of argument
+sorts <span class="math inline">D_i\in\{N,R\}</span> form</p>
+<p><span class="math display">
+F[\bar x]=\bigwedge_{i=1}^k D_i x_i,\qquad B_{D_1,\ldots,D_k}=\mathcal
+P_r(F).
+</span></p>
+<p>The product relation is rigid. Persistence is componentwise. For
+inextensibility, start with <span class="math inline">\forall x\in
+D_1\,\forall y\in D_2\,\Box\psi(x,y)</span>, apply (2) to <span
+class="math inline">D_2</span> and then to <span
+class="math inline">D_1</span>, and repeat for longer tuples. This works
+at every world. Thus <span class="math inline">B_{D_1,\ldots,D_k}</span>
+is rigid by actual <span class="math inline">\mathrm{RP}</span>.
+Quantify a relation variable <span class="math inline">Q</span> of the
+indicated sorts over this property. For such <span
+class="math inline">Q</span> and a current tuple <span
+class="math inline">\bar a</span> in the product, we have</p>
+<p><span class="math display">
+Q[\bar a]\to\Box Q[\bar a],\qquad
+\neg Q[\bar a]\to\Box(G\to\neg Q[\bar a]).
+</span></p>
+<p>In particular, the quantifier domain for relations is rigid even if
+its individual members can coincide at worlds where <span
+class="math inline">G</span> fails.</p>
+<p><strong>Formula induction.</strong> Interpret successor by <span
+class="math inline">y=s x</span>. Expand sum and product by the map’s
+recursion clauses with variables restricted to the number sort and
+binary relations represented as above. Write <span
+class="math inline">A^\dagger</span> for the resulting translation. For
+each translated formula <span class="math inline">\varphi</span> with
+current parameters in its designated domains we obtain</p>
+<p><span class="math display">
+\varphi\to\Box(G\to\varphi),\qquad
+\neg\varphi\to\Box(G\to\neg\varphi).
+\qquad (4)
+</span></p>
+<p>The atomic cases follow from (3), necessity of identity and the
+membership argument. The Boolean cases follow by propositional logic and
+K. If <span class="math inline">\forall x\in D\,\theta(x)</span> holds,
+induction gives <span class="math inline">\forall x\in
+D\,\Box(G\to\theta(x))</span>. Applying (2) to <span
+class="math inline">D</span> gives <span
+class="math inline">\Box(G\to\forall x\in D\,\theta(x))</span>. If the
+universal fails, a current counterexample persists in <span
+class="math inline">D</span> and still falsifies <span
+class="math inline">\theta</span> under <span
+class="math inline">G</span>. This covers all three kinds of quantifier.
+The condition <span class="math inline">G</span> occurs <em>inside</em>
+the test <span class="math inline">\lambda x.(G\to\theta(x))</span> in
+(2). There is no appeal to a Barcan principle or to Rigid Power for a
+relativized modality.</p>
+<h2 id="comparison-with-arbitrary-real-number-structures">3. Comparison
+with arbitrary real number structures</h2>
+<p>We verify the local assertions needed to relate (4) to (1). All
+subsets and relations used here are internal to the higher-order
+language. In the map, <span class="math inline">\mathfrak R</span>
+consists of a Peano system on some entities of type <span
+class="math inline">\sigma</span>, entities of that type representing
+subsets of its numbers, and a membership relation. Every property of the
+numbers is represented by exactly one real. The two sorts may overlap.
+The syntax specifies a sort for each argument place.</p>
+<p><strong>The arithmetic condition.</strong> At a point with <span
+class="math inline">\operatorname{Real}_\sigma(\mathfrak R)</span> the
+number domain of <span class="math inline">\mathfrak R</span> admits an
+injective self-map omitting zero, given by its successor relation. If
+the universal property at <span class="math inline">\sigma</span> were
+Frege-finite, its subproperty of numbers would be finite and therefore
+Dedekind-finite. This contradicts the successor condition. Hence the
+Axiom of Infinity holds at <span class="math inline">\sigma</span> at
+this point, and so does <span class="math inline">I^*_\sigma</span>.</p>
+<p>For the last inference, every finite cardinality is instantiated, by
+induction. Given a property of cardinality <span
+class="math inline">n</span>, there is an object outside it, and
+adjoining that object realizes <span class="math inline">s n</span>. If
+<span class="math inline">s m=s n</span>, remove a member of a common
+instance. The remainder has both counts <span
+class="math inline">m,n</span>, which are therefore identical. Zero
+differs from each successor on the empty property. The Background lemmas
+on finite relations, removal and numbers with a common instance prove
+the subproperty, removal and common-instance facts in <span
+class="math inline">\mathsf C</span>. Thus <span
+class="math inline">\Box\forall\mathfrak
+R\,(\operatorname{Real}_\sigma(\mathfrak R)\to G)</span> is available
+without any extra premise.</p>
+<p><strong>Fullness at each relevant point.</strong> Work at an
+arbitrary accessible point with <span class="math inline">G</span>. The
+least inductive domain <span class="math inline">N</span> with <span
+class="math inline">0,s</span> is a Peano system there. For any current
+relation <span class="math inline">T</span> on the argument types of a
+rigid bound <span class="math inline">D</span>, use <span
+class="math inline">\mathrm{RC}</span> there to take a rigid <span
+class="math inline">Q</span> coextensive with <span
+class="math inline">T\land D</span>. Then each <span
+class="math inline">Q</span>-tuple currently satisfies <span
+class="math inline">D</span> and therefore necessarily satisfies <span
+class="math inline">D</span>. Inextensibility of <span
+class="math inline">Q</span> gives <span class="math inline">Q\le
+D</span>. Thus <span class="math inline">Q\in\mathcal P_r(D)</span> and
+it represents <span class="math inline">T</span> on <span
+class="math inline">D</span>.</p>
+<p>Applied to <span class="math inline">N</span>, this gives fullness of
+<span class="math inline">R</span>, and rigidity gives extensionality.
+Applied to each product, it justifies the unrestricted relation
+quantifiers of the original sentence. An analytical formula tests its
+relation variables only by application on the designated sorts. Hence
+agreement on those tuples suffices. In the recursion for sum the least
+relation generated from <span class="math inline">(0,m)</span> lies in
+<span class="math inline">N^2</span>, since <span
+class="math inline">N^2</span> itself is closed under the step. The same
+holds for product using this fact about sum. Restricting both recursions
+to numbers therefore preserves their values.</p>
+<p><strong>Transfer.</strong> The number sort of any <span
+class="math inline">\mathfrak R</span> at this point is isomorphic to
+<span class="math inline">N</span> by the least relation matching zeros
+and matching successors. Induction on each side gives totality and
+uniqueness. Matching reals by corresponding members then gives a
+bijection by fullness and extensionality on both sides. Relations
+transfer in both directions by <span
+class="math inline">\lambda</span>-abstraction along these two
+bijections, using the appropriate sort in each coordinate. This is the
+map’s categoricity argument. Consequently</p>
+<p><span class="math display">
+\Box\forall\mathfrak R\,\bigl(\operatorname{Real}_\sigma(\mathfrak
+R)\to(A(\mathfrak R)\leftrightarrow A^\dagger)\bigr).
+\qquad (5)
+</span></p>
+<p>Here <span class="math inline">\Box\mathrm{RC}</span> supplies <span
+class="math inline">\mathrm{RC}</span> at the point of comparison. The
+rigidities established at the evaluation point hold necessarily by modal
+axiom 4. No application of <span class="math inline">\mathrm{RP}</span>
+at a later point is needed.</p>
+<p>By excluded middle at the evaluation point, either <span
+class="math inline">A^\dagger</span> or <span class="math inline">\neg
+A^\dagger</span>. In the first case (4) gives <span
+class="math inline">\Box(G\to A^\dagger)</span> and (5) gives the first
+disjunct of (1). In the second case the same reasoning gives the second
+disjunct. This also covers the case in which there is no actual real
+number structure. <span class="math inline">\square</span></p>
+<h2 id="one-application-of-rigid-power-suffices">4. One application of
+Rigid Power suffices</h2>
+<p>For a fixed <span class="math inline">\sigma</span> we can dispense
+with every product power in Section 2. We can then recover the two
+remaining powers from a single application of <span
+class="math inline">\mathrm{RP}</span>.</p>
+<p><strong>Two unary powers.</strong> It suffices that <span
+class="math inline">R=\mathcal P_r(N)</span> and <span
+class="math inline">B=\mathcal P_r(R)</span> be rigid. Indeed, use only
+the three quantifier domains <span class="math inline">N,R,B</span> in
+(4), with atoms for equality on <span class="math inline">N,R</span>,
+successor and the two membership relations. The required coding need be
+correct only where <span class="math inline">G</span> holds. At such a
+point, <span class="math inline">R</span> and <span
+class="math inline">B</span> represent all local properties of numbers
+and reals respectively, by the fullness argument in Section 3.</p>
+<p>First define <span class="math inline">i\preceq j</span> by requiring
+<span class="math inline">j</span> to belong to every successor-closed
+member of <span class="math inline">R</span> containing <span
+class="math inline">i</span>. This is the usual linear order by Peano
+induction. An ordered pair of numbers is coded by the real</p>
+<p><span class="math display">
+c(i,j)=\{s i,s j\}\ \cup\ \{0\mid i\prec j\}.
+</span></p>
+<p>The nonzero entries give the unordered pair, including the diagonal
+case. Zero records the orientation. Thus a class in <span
+class="math inline">B</span> can code any binary relation on <span
+class="math inline">N</span>. This suffices for the recursion clauses
+defining sum and product, so there is no presupposition of an
+arithmetical pairing function.</p>
+<p>Next code a number by its singleton real and a pair of reals by the
+real whose even and odd positions record the two inputs, respectively.
+Iterating gives an injection of each fixed finite product of the two
+sorts into <span class="math inline">R</span>. A class in <span
+class="math inline">B</span> codes any relation on that product by
+holding of exactly the codes of its tuples. All definitions here are
+formulas with bounded quantifiers over <span
+class="math inline">N,R,B</span>. A coded application says that some
+real codes the tuple and belongs to the class. Equation (4) applies even
+if the coding fails where <span class="math inline">G</span> is
+false.</p>
+<p><strong>A single bound.</strong> In fact, for any rigid unary <span
+class="math inline">N</span> and <span class="math inline">R=\mathcal
+P_r(N)</span>, we have in <span class="math inline">\mathsf C</span></p>
+<p><span class="math display">
+\operatorname{Rigid}(R)\land\operatorname{Rigid}(\mathcal P_r(R))\
+\longleftrightarrow\
+\exists Z\,\bigl(\operatorname{Rigid}(Z)\land Z\equiv
+R\land\operatorname{Rigid}(\mathcal P_r(Z))\bigr),
+\qquad (6)
+</span></p>
+<p>where <span class="math inline">\equiv</span> denotes current
+coextension. From left to right take <span
+class="math inline">Z=R</span>. For the converse take any witness <span
+class="math inline">Z</span>. We show <span
+class="math inline">Z=R</span>.</p>
+<p>First, <span class="math inline">Z\le\mathcal P_r(N)</span> by (2),
+since being rigid and entailing <span class="math inline">N</span> are
+both persistent. For <span class="math inline">H_n=\lambda
+m.\,m=n</span>, each current <span class="math inline">n\in N</span> has
+<span class="math inline">Z(H_n)</span> since haecceities are rigid and
+membership in <span class="math inline">N</span> persists. By
+persistence of <span class="math inline">Z</span> and (2) for <span
+class="math inline">N</span>, necessarily every member of <span
+class="math inline">N</span> has its singleton in <span
+class="math inline">Z</span>.</p>
+<p>For <span class="math inline">U\in\mathcal P_r(Z)</span> let <span
+class="math inline">\bigcup U=\lambda n.\exists X\,(UX\land Xn)</span>.
+This is a rigid subproperty of <span class="math inline">N</span> by the
+Background lemma on rigid unions of rigid families. Thus <span
+class="math inline">Z(\bigcup U)</span> holds currently and hence
+necessarily. Applying (2) to <span class="math inline">\mathcal
+P_r(Z)</span> gives <span class="math inline">\Box\forall U\in\mathcal
+P_r(Z)\, Z(\bigcup U)</span>.</p>
+<p>At any accessible point take <span class="math inline">X\in\mathcal
+P_r(N)</span>. Its direct image <span class="math inline">U=\lambda
+Y.\exists n\,(Xn\land Y=H_n)</span> is rigid by the Background lemma on
+rigid direct images and entails <span class="math inline">Z</span> by
+the singleton fact and modal axiom 4. Hence <span
+class="math inline">Z(\bigcup U)</span>. Since <span
+class="math inline">\bigcup U=X</span> by Intensionality, <span
+class="math inline">\mathcal P_r(N)\le Z</span>. Thus <span
+class="math inline">Z=\mathcal P_r(N)</span>, yielding both rigidities.
+<span class="math inline">\square</span></p>
+<p>For the theorem, actual <span class="math inline">\mathrm{RC}</span>
+supplies the rigid <span class="math inline">Z</span> coextensive with
+<span class="math inline">R</span>. Applying <span
+class="math inline">\mathrm{RP}</span> to this <span
+class="math inline">Z</span> alone completes the right side of (6). The
+construction still uses <span class="math inline">\Box\mathrm{RC}</span>
+for fullness, at the two unary relation types <span
+class="math inline">\nu\to t</span> and <span
+class="math inline">(\nu\to t)\to t</span>.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: <a
+href="https://andrew-bacon.github.io/papers/Could%20mathematics%20have%20been%20different.pdf">Could
+the truths of mathematics have been different?</a>.</strong> Bacon,
+Andrew (2025). Could the truths of mathematics have been different?
+Draft dated 9 October 2025, with online appendix; published in
+Philosophical Review 135(3), 2026, pp. 221–285, as cited by Barton and
+Goodsell. Locators refer to the draft. The full Boolean-valued
+construction is in appendix §B.2, pp. 7–9 of the separately paginated
+appendix (PDF pp. 41–43); Theorem 4.4 and its proof (Appendix C.1) and
+Lemma C.6 (Appendix C.2) were read directly on 19 October 2026. —
+Appendix C.2, Theorem C.2, Lemmas C.3–C.7. Restricting the worlds at
+which distinctness is required. Here the powers retain ordinary
+rigidity.</li>
+<li><strong>Background: Continuum Contingency.</strong> Barton, Neil,
+and Zachary Goodsell. Continuum Contingency. Draft dated 14 October
+2026, 47 pages. Stitches a ground model of set theory to the canonical
+model of a forcing extension to show that Classicism with □Rigid
+Comprehension, □Relational Choice and an axiom of infinity is consistent
+with first- and second-order continuum contingency, together with
+□Atomicity at type t (Theorem 21) or with Recombination (Theorem 22,
+which refutes Atomicity at type t, Corollary 23); formalizes the
+coin-toss argument (Theorem 9). Read directly on 19 October 2026;
+locators refer to this draft. — §§5.6–5.9, Theorems 3–7. The
+representation of reals by rigid properties of numbers and the induction
+on analytical formulas.</li>
+</ul>
+</body></html>

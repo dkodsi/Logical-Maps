@@ -478,9 +478,12 @@ start for anyone who would like to write one:
 
 The statement to prove is `realizability_two_stack_bottoms` in `Classicism/Statements.lean`.
 It asks for a consistent and complete theory with the recorded verdicts, so the model need not be
-presented as an action model. The Isabelle proof covers the verdicts on the choice principles, but
-not the necessity of the Axiom of Infinity (section 12 of the write-up), which the statement also
-includes.
+presented as an action model. The Isabelle proof covers the verdicts on the choice principles.
+The Lean statement also asks for the necessity of the Axiom of Infinity (section 12 of the
+write-up) and the eight further verdicts in
+`topics/classicism/models/realizability-two-stack-bottoms.yaml`,
+starting at `closed-b`. These additional obligations are useful to keep separate from the
+proof of the choice separation.
 
 A suggested division of the work, with the Isabelle directories (under `theories/`) that correspond:
 

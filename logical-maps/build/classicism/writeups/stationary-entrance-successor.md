@@ -89,20 +89,6 @@ So the Barcan Formula fails at $\tau$.
 
 **At $e$** it holds necessarily, there being one individual.
 
-## The axiom .3
-
-GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
-
-Order the arrows out of $r$ by continuation. The identity comes first and
-$h_i\preceq h_j$ exactly when $i\le j$. At each arrow $u$, $\Box p$ holds
-exactly when $p$ holds at every $v\succeq u$. At the identity this tests the
-whole pair against top, and at $h_i$ it tests the target profile from $i$ on.
-
-Take any root propositions $p,q$. If $\Box(\Box p\to q)$ fails, some $u$
-satisfies $\Box p$ and falsifies $q$. For every $v\succeq u$, $p$ holds at
-$v$. For every other $v$, $u$ is a continuation of $v$, so $\Box q$ fails
-at $v$. Thus $\Box(\Box q\to p)$ holds at $1_r$, proving the disjunction.
-
 ## Paper references
 
 - **Background: Classicism.** Bacon, Andrew, and Cian Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds), Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map was built from the draft dated 16 May 2023, 87 pages, which does not differ materially from the published version; all page, proposition and footnote locators in this map refer to that draft's numbering. — §3.5, pp. 58–61; Appendix D, pp. 73–74. Full action models, here the target, with a restricted domain at the entrance.

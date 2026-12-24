@@ -399,8 +399,9 @@ class="math inline">K_e:=\mathbb N</span>. For a relational type <span
 class="math inline">\tau=\sigma_1\cdots\sigma_k t</span> let <span
 class="math inline">A_\tau:=K_{\sigma_1}\times\cdots\times
 K_{\sigma_k}</span> and</p>
-<p><span
-class="math display">K_\tau:=\operatorname{LC}\bigl(G,\operatorname{St}(A_\tau)\bigr),</span></p>
+<p><span class="math display">
+K_\tau:=\operatorname{LC}\bigl(G,\operatorname{St}(A_\tau)\bigr),
+</span></p>
 <p>the locally constant functions from <span
 class="math inline">G</span> to stacks over <span
 class="math inline">A_\tau</span>. This is a definition by recursion on
@@ -445,7 +446,9 @@ class="math inline">g\mapsto gx</span> is a locally constant function of
 <p><strong>Application.</strong> For <span class="math inline">F\in
 K_{\sigma\rho}</span> and <span class="math inline">x\in
 K_\sigma</span>,</p>
-<p><span class="math display">(F\cdot x)(g):=F(g)\star(gx),</span></p>
+<p><span class="math display">
+(F\cdot x)(g):=F(g)\star(gx),
+</span></p>
 <p>where <span class="math inline">\star</span> is the application of
 the stack: layer <span class="math inline">m</span> of <span
 class="math inline">S\star y</span> has extension <span
@@ -457,9 +460,11 @@ the argument by <span class="math inline">g</span>. <span
 class="math inline">F\cdot x</span> is locally constant, since <span
 class="math inline">F(g)</span> and <span class="math inline">gx</span>
 are, and the identities</p>
-<p><span class="math display">g(F\cdot x)=(gF)\cdot(gx),\qquad j(F\cdot
-x)=(jF)\cdot(jx),\qquad h_n(F\cdot x)=(h_nF)\cdot(h_nx)
-\tag{1}</span></p>
+<p><span class="math display">
+g(F\cdot x)=(gF)\cdot(gx),\qquad j(F\cdot x)=(jF)\cdot(jx),\qquad
+h_n(F\cdot x)=(h_nF)\cdot(h_nx)
+\tag{1}
+</span></p>
 <p>hold, the last for almost all <span class="math inline">n</span>: the
 first because <span
 class="math inline">(gF)(g&#39;)\star(g&#39;gx)=F(g&#39;+g)\star((g&#39;+g)x)</span>,
@@ -489,14 +494,16 @@ class="math inline">[\![MN]\!]^v:=[\![M]\!]^v\cdot[\![N]\!]^v</span>.</li>
 for <span class="math inline">M</span> of type <span
 class="math inline">\rho=\bar\rho t</span>, is the function whose value
 at <span class="math inline">g</span> has the layers <span
-class="math display">E_m:=\{(a,\bar y):\bar y\in
+class="math display">
+E_m:=\{(a,\bar y):\bar y\in
 E_0\bigl([\![M]\!]^{(j^mgv)[x:=a]}(0)\bigr)\},\qquad
 G_m(s):=\{(a,\bar y):\bar y\in
-E_0\bigl([\![M]\!]^{(h_sj^mgv)[x:=a]}(0)\bigr)\}.</span> It is locally
-constant in <span class="math inline">g</span>, since it depends on
-<span class="math inline">g</span> only through the translates by <span
-class="math inline">g</span> of the finitely many values <span
-class="math inline">v</span> gives to the free variables.</li>
+E_0\bigl([\![M]\!]^{(h_sj^mgv)[x:=a]}(0)\bigr)\}.
+</span> It is locally constant in <span class="math inline">g</span>,
+since it depends on <span class="math inline">g</span> only through the
+translates by <span class="math inline">g</span> of the finitely many
+values <span class="math inline">v</span> gives to the free
+variables.</li>
 <li>The logical constants and the constants of the signature denote
 constant functions of uniform stacks: negation <span
 class="math inline">u(\{p:p\text{ not true}\})</span>, conjunction <span
@@ -514,10 +521,10 @@ of a uniform stack is fixed by every move.</li>
 <p><strong>Transport.</strong> For every term <span
 class="math inline">M</span> and assignment <span
 class="math inline">v</span>:</p>
-<p><span
-class="math display">[\![M]\!]^{gv}=g[\![M]\!]^v,\qquad[\![M]\!]^{jv}=j[\![M]\!]^v,\qquad
-[\![M]\!]^{h_sv}=h_s[\![M]\!]^v\ \text{ for almost all }s.
-\tag{2}</span></p>
+<p><span class="math display">
+[\![M]\!]^{gv}=g[\![M]\!]^v,\qquad[\![M]\!]^{jv}=j[\![M]\!]^v,\qquad
+[\![M]\!]^{h_sv}=h_s[\![M]\!]^v\ \text{ for almost all }s. \tag{2}
+</span></p>
 <p>By induction on <span class="math inline">M</span>, using (1) for
 applications and the invariance of the constants. For an abstract no
 hypothesis is needed: the value of <span class="math inline">[\![\lambda
@@ -850,39 +857,6 @@ class="math inline">w</span> is not ND-necessary (<span
 class="math inline">\Box_{\ne}w:=\exists q\, .\,q\land\Box(\Diamond q\to
 w)</span>), and Truths are ND-necessary fails; so does Everything
 Entails Its ND-Necessity, which implies it.</p>
-<h2 id="a-two-hat-necessity-that-fails-nd-necessity">A two-hat necessity
-that fails ND-necessity</h2>
-<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
-2026.</p>
-<p>Let <span class="math inline">a_d</span> have its only true bit in
-layer <span class="math inline">d</span> and all forecasts zero,
-constantly over the loops. Thus <span class="math inline">w=a_0</span>.
-Loops fix each <span class="math inline">a_d</span>. Returns give <span
-class="math inline">j^m a_d=a_{d-m}</span> for <span
-class="math inline">m\le d</span> and bottom otherwise. With zero
-forecast representatives, <span class="math inline">h_s
-a_d=a_{d+|s|}</span>, and entrances preserve bottom.</p>
-<p>For each <span class="math inline">d&gt;0</span> we have <span
-class="math inline">\Box_{\ne}\neg a_d</span>, witnessed by the current
-truth <span class="math inline">w</span>. Indeed, with no returns <span
-class="math inline">a_d</span> is false and stays false after entrances.
-With any positive number of returns <span class="math inline">w</span>
-becomes bottom and stays bottom after entrances. Thus <span
-class="math inline">\Box(\Diamond w\to\neg a_d)</span> by the necessity
-lemma. The same witness gives <span
-class="math inline">\Box_{\ne}\neg\bot</span>.</p>
-<p>Now <span class="math inline">w</span> itself witnesses <span
-class="math inline">\hat{\hat\Box}w</span>. To check <span
-class="math inline">\Box(\Diamond_{\ne}w\to w)</span>, with <span
-class="math inline">\Diamond_{\ne}p=\neg\Box_{\ne}\neg p</span>, observe
-that loops alone leave <span class="math inline">w</span> true. Any
-positive number of returns, even followed by entrances, sends it to
-bottom. A nonempty entrance sequence without returns sends it to <span
-class="math inline">a_{|s|}</span>. In both latter cases the preceding
-calculation makes the antecedent false, using <span
-class="math inline">w</span> as a fresh local witness. The preceding
-section shows that <span class="math inline">\Box_{\ne}w</span>
-fails.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
