@@ -127,7 +127,7 @@ Mathematical Possibilism fails. On four current propositions use a current predi
 
 Throughout, the individual sort at each stage has exactly one or two members, since finite fixed carriers retain their sizes in ultrapowers. The third standard finite count is never instantiated. Both Potential Infinity and Possible Infinity at $e$ fail.
 
-OpenAI Codex (GPT-6), prompted by Daniel Kodsi, developed this construction on 26 November 2026. Two additional GPT-6 research agents independently checked the ordinary mathematical proofs.
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, developed this construction on 26 November 2026. Two additional GPT-6 research agents independently checked the ordinary mathematical proofs.
 
 The sections "The two domains", "How a root and a site differ" and "The stages" were rewritten for clarity by Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, on 10 December 2026. They describe the same construction; the table, the three numbered points and the comparison of roots and sites are new exposition, and the rest of the write-up is unchanged.
 
