@@ -1,0 +1,603 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Priority profiles with finite terminals</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Priority profiles with finite terminals</h1></header><p>OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.</p>
+<p>Work in ZFC. We give two models, using the same priority root with
+different additional coordinates.</p>
+<ul>
+<li>Countably many full one-world terminals over one individual give
+Mathematical Possibilism, Arithmetic Necessitism, necessary Finite Weak
+Inextensibility and failure of Finitude.</li>
+<li>One exit to a signature-definable component gives Possibility+ in
+the entire signature together with local Finite Weak
+Inextensibility.</li>
+</ul>
+<h2 id="the-common-root">The common root</h2>
+<p>Use the <a href="priority-profiles.html">priority profiles</a> with
+the following modification, as in the <a
+href="priority-profiles-graded-exit.html">graded exit construction</a>.
+All components use the same nonempty individual domain as the root at
+their distinguished points. Priority moves and projection to these
+points leave individuals unchanged. The choices of components below
+allow these identifications.</p>
+<p>Priority words use letters <span
+class="math inline">H_{i,n},R_i</span> of index <span
+class="math inline">i</span>, with <span
+class="math inline">i,n\in\mathbb N</span>. At relational type <span
+class="math inline">\sigma_1\cdots\sigma_k t</span>, let <span
+class="math inline">D</span> be the product of the already enlarged root
+argument domains, a singleton if <span class="math inline">k=0</span>.
+Take as each root entity a pair <span
+class="math display">([p],(x_d)_d)</span> of a priority profile class on
+<span class="math inline">D</span> and an arbitrary whole entity of that
+type from each component <span class="math inline">d</span>. The profile
+<span class="math inline">p</span> gives a subset of <span
+class="math inline">D</span> at each word. Write <span
+class="math inline">p_w(v)=p(wv)</span>. At every residual <span
+class="math inline">q=p_w</span> require a finite cutoff above which
+each letter fixes <span class="math inline">q</span>, also <span
+class="math inline">q_{H_{i,n}R_i}=q</span> and <span
+class="math inline">q_{H_{i,n}L}=q_{H_{i,n}}</span> for every letter
+<span class="math inline">L</span> of index greater than <span
+class="math inline">i</span>. These are raw identities. Identify
+profiles agreeing on a broad tree, containing the empty word, closed
+under prefixes and retaining at each node every return and, separately
+for each <span class="math inline">i</span>, all but finitely many
+entrances <span class="math inline">H_{i,n}</span>. Whole entities agree
+just when the classes and all extra coordinates agree. A priority shift
+of raw representatives shifts only their first coordinates. Read current
+extensions at the empty word. All current subsets are available by
+constant profiles.</p>
+<p>Here are the term checks for the enlarged domains. For a finite raw
+environment <span class="math inline">a</span>, any rule on its shifted
+classes <span class="math inline">[a_w]</span>, including the unchanged
+extra coordinates, gives an admissible profile. Cutoffs combine by
+finite maximum and the raw identities hold on the tuple. Finite
+intersections and continuations of broad trees are broad, so equivalent
+parameters have identical shifted classes on a common broad tree. At
+each word, application takes the current operator slice at the operand’s
+value there and abstraction gives the body extension on
+<strong>every</strong> argument at the shifted environment. The entire
+extension is covered by the same parameter tree. Current Boolean tests
+and quantifiers are classical and singleton current predicates
+distinguish unequal entities. In coordinate <span
+class="math inline">d</span> evaluate the term in the component on the
+projected parameters, using all its own arguments and quantifiers.
+Interpret names as specified below. Concatenation gives shift
+compatibility and hence substitution, with <span
+class="math inline">\beta</span> and <span
+class="math inline">\eta</span> verified at each word and by the
+component interpretations. Thus H holds. H-equivalent formulas agree at
+all shifted assignments and on all argument tuples, and their abstracts
+are identical in every component by C there. This proves Logical
+Equivalence and C.</p>
+<p>In particular, a box requires truth on a broad tree and
+<strong>equality to top of the entire denotation in each
+component</strong>. At the root a closed pure sentence has constant
+priority profile. The extra coordinates can still defeat its
+necessity.</p>
+<h2 id="local-finite-weak-inextensibility">Local Finite Weak
+Inextensibility</h2>
+<p>The Frege numerals count current finite extensions by induction on
+zero and successor. The standard numeral values themselves form an
+admitted inductive extension by current fullness, so the native finite
+extensions are exactly the externally finite ones. This also covers the
+empty argument tuple.</p>
+<p>Take <span class="math inline">F</span> with infinite current
+extension <span class="math inline">U</span> and <span
+class="math inline">j</span> above its cutoff. Every <span
+class="math inline">H_{j,n}</span> fixes its profile. On tuple classes
+the mandatory return <span class="math inline">R_j</span> induces a map
+<span class="math inline">r</span>, including all extra coordinates.
+Choose <span class="math inline">b_n\in U</span> so that for any fixed
+raw tuple <span class="math inline">a</span>, <span
+class="math display">[a_{H_{j,n}}]\ne b_n\quad\text{eventually}.</span>
+Indeed, if <span class="math inline">r[U]</span> is infinite choose
+distinct returns, since a hit requires <span
+class="math inline">r(b_n)=[a]</span>. Otherwise fix an infinite fibre,
+represent its return by <span class="math inline">u</span> and choose
+<span class="math inline">b_n</span> in that fibre different from <span
+class="math inline">[u_{H_{j,n}}]</span>. A hit forces <span
+class="math inline">[a]=[u]</span>, and equivalent raw tuples have
+eventually identical entrance classes by broad continuation.</p>
+<p>Give the tester top in every extra coordinate. Its priority profile
+uses a stack with base cutoff <span class="math inline">j</span>. Higher
+letters stutter at a live cutoff, other entrances push their own cutoff,
+matching effective returns pop, and mismatched effective returns lead to
+a permanently full state. Output is full except on an exposed frame
+pushed by <span class="math inline">H_{j,n}</span> immediately over the
+base, when it omits <span class="math inline">b_n</span>. These
+transitions give the three raw laws. For each tuple <span
+class="math inline">a</span> prune at each retained base word <span
+class="math inline">w</span> exactly the finitely many <span
+class="math inline">H_{j,n}</span> with <span
+class="math inline">[a_{wH_{j,n}}]=b_n</span>. Above an omission frame
+all higher letters preserve the tuple by the entrance law and nested
+matched pushes restore it by the return law. Thus every re-exposure uses
+the tuple that passed originally. Every fixed tuple passes necessarily,
+including in each component because the tester there is top. Yet all
+initial <span class="math inline">H_{j,n}</span> witness failure of
+inclusion of <span class="math inline">F</span> in the tester. This
+proves Finite Weak Inextensibility at the root.</p>
+<h2 id="countably-many-finite-terminals">Countably many finite
+terminals</h2>
+<p>Use countably infinitely many full extensional one-world components,
+each with just one individual. All relational names denote top, and
+individual names denote the unique individual. At every fixed type the
+terminal domains are finite by type induction. Every relation at a
+terminal is finite, so all closed Finite Weak Inextensibility instances
+hold at every terminal. They hold at the root by the preceding argument,
+hence are necessary there.</p>
+<p>At each type <span class="math inline">\sigma</span> the terminal
+number property is nonempty, finite and closed under successor. If <span
+class="math inline">I^*_\sigma</span> held, successor on this finite set
+would be injective while omitting zero, impossible. Thus <span
+class="math inline">\Box I^*_\sigma</span> fails at the root for every
+<span class="math inline">\sigma</span>, establishing <a
+href="../index.html#principle/arithmetic-necessitism">Arithmetic
+Necessitism</a>. At the root one may put bottom on the entire priority
+coordinate and prescribe an arbitrary bit at each terminal. The
+singleton supports already give infinitely many distinct propositions.
+Since finiteness counts ordinary current members, the Axiom of Infinity
+at <span class="math inline">t</span> holds, refuting Finitude.</p>
+<p>For <a
+href="../index.html#principle/forcing-possibilism">Mathematical
+Possibilism</a> use the <a
+href="two-colour-multisets-with-a-word-guard.html">singleton ordinal
+bound</a>. At type <span class="math inline">\rho=(eet)(et)t</span> take
+the finite set <span class="math inline">Z</span> of entities using a
+single Boolean truth table on two bits, the current order and field
+extensions on the unique individual. A member of <span
+class="math inline">Z</span> uses that same rule at every priority word
+and terminal, and exists by constant profile and independent terminal
+coordinates. Current fullness supplies a predicate with extension <span
+class="math inline">Z</span>.</p>
+<p>The zero and successor constructors preserve this form, since
+well-orderhood and the order and field of a strict initial segment use
+just those two bits and both subsets of the singleton are available
+throughout. For limits take any rigid family with current members in
+<span class="math inline">Z</span>. It is the finite disjunction of
+their haecceities. Persistence gives one inclusion and weak
+inextensibility applied to that disjunction gives the other, including
+for the empty family. Each member is fixed at every priority shift and
+uses its same table at every terminal. Consequently the limit
+constructor, using well-orderhood and the applications of these members,
+again has one uniform extensional table. Thus <span
+class="math inline">Z</span> is closed under the three constructors,
+bounding the actual inexact ordinal benchmark by a finite set.</p>
+<p>Any infinite current carrier contains a countably infinite subset
+strictly above this benchmark. Each strictly smaller subset is finite,
+and its power can be coded on a finite subfield with the full membership
+graph. Current fullness supplies all such graphs, with one code per
+extension including all nonrigid presentations. Hence this countably
+infinite subset is power-closed and the original carrier fails revised
+smallness. Every qualifying complete Boolean algebra is therefore
+finite. An algebra with <span class="math inline">k</span> atoms is
+isomorphic to the interval below the scalar supported on exactly <span
+class="math inline">k</span> terminals with bottom priority component.
+Indeed entailment is coordinatewise, so that interval is precisely the
+powerset of those <span class="math inline">k</span> terminals. The
+trivial case uses bottom. Every graph of the required isomorphism is
+available at the root.</p>
+<h3 id="two-hat-necessity-at-the-root">Two-hat necessity at the
+root</h3>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026,
+adapting the <a href="priority-profiles.html">priority-profile parity
+example</a> to the finite terminals.</p>
+<p>Write <span class="math inline">b(w)</span> for the number of letters
+<span class="math inline">H_{0,n}</span> of all columns in <span
+class="math inline">w</span> minus the number of letters <span
+class="math inline">R_0</span>. Call <span class="math inline">w</span>
+live if <span class="math inline">b</span> is nonnegative on every
+prefix. Define three propositions at the root.</p>
+<table>
+<thead>
+<tr>
+<th>Proposition</th>
+<th>Priority bit at <span class="math inline">w</span></th>
+<th>Every terminal bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">a</span></td>
+<td><span class="math inline">b(w)</span> is even</td>
+<td>true</td>
+</tr>
+<tr>
+<td><span class="math inline">q</span></td>
+<td><span class="math inline">w</span> is live and <span
+class="math inline">b(w)=0</span></td>
+<td>false</td>
+</tr>
+<tr>
+<td><span class="math inline">v</span></td>
+<td><span class="math inline">w</span> is live</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>All three are true at the empty word. Positive-index letters have no
+effect, and inserting <span class="math inline">H_{0,n}R_0</span>
+preserves the balance and liveness even with any subsequent suffix. Thus
+the profiles obey the raw laws with cutoff zero at every residual.</p>
+<p>We show <span class="math inline">q</span> witnesses <span
+class="math inline">\hat{\hat\Box}a</span>, so we need <span
+class="math inline">\Box(\Diamond_{\ne}q\to a)</span>. At any word <span
+class="math inline">w</span> where <span class="math inline">a</span> is
+false, take <span class="math inline">v</span> <strong>fresh</strong> in
+the inner existential for <span class="math inline">\Box_{\ne}\neg
+q_w</span>. If <span class="math inline">q(wu)</span> is true then <span
+class="math inline">w</span> was live with positive odd balance, so
+<span class="math inline">b(u)=-b(w)&lt;0</span>. From its own starting
+point <span class="math inline">u</span> is dead, and remains dead under
+every continuation. Thus <span class="math inline">v_u=\bot</span>,
+including all its terminal coordinates. Hence <span
+class="math inline">\Diamond v\to\neg q_w</span> holds at every priority
+continuation and at each terminal, where <span
+class="math inline">v</span> is false. This proves <span
+class="math inline">\Box_{\ne}\neg q_w</span> and excludes <span
+class="math inline">\Diamond_{\ne}q_w</span>. The outer implication now
+holds on the entire priority tree and also at each terminal, where <span
+class="math inline">a</span> is true.</p>
+<p>In contrast, for any currently true <span
+class="math inline">x</span> and any raw representative, the residual
+after <span class="math inline">H_{0,n}</span> is nonbottom. Its
+mandatory <span class="math inline">R_0</span> continuation restores the
+initial true bit. Thus <span class="math inline">\Diamond x\to a</span>
+fails at every such entrance. No broad tree can omit all of them. This
+refutes <span class="math inline">\Box_{\ne}a</span> for every allowed
+signature at this root.</p>
+<h2 id="variant-with-a-maximalist-exit">Variant with a maximalist
+exit</h2>
+<p>Replace all terminals by a single coordinate from the <a
+href="coalesced-definable-root-signature.html">signature-definable
+coalesced root</a> for the desired signature. Use its individuals and
+individual names at the new root. Give the relational names their old
+whole denotations in that coordinate and constantly full priority
+extensions. The local tester proof is unchanged.</p>
+<p>Take a formula eligible for Possibility+ in <span
+class="math inline">\Sigma</span> and an eligible tuple of individuals.
+Its inequalities are unchanged at the component. That component
+satisfies Possibility+ by the cited construction, so the formula there
+has nonbottom denotation. The new root denotation has this same
+coordinate, hence is nonbottom as well. This proves signature
+Possibility+, including the empty tuple, and therefore pure Possibility+
+and both Maximalism schemata. Only local Finite Weak Inextensibility is
+claimed in this variant.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

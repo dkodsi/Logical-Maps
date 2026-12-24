@@ -332,7 +332,9 @@ model, with infinitely many infinite classes, arrows collapsing only
 within a class and symmetries preserving the classes), with Claude Opus
 5.5 (Anthropic), who fixed the arrows and wrote the verification;
 recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16
-October 2026.
+October 2026; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi, separate check of the parity counterexample and the finite-pin
+lifting step for the independent-pair signature, 24 December 2026.
 </p>
 <h2 id="package">Package</h2>
 <ul>
@@ -413,6 +415,8 @@ serial relation is entailed by a necessarily functional relation.</li>
 <li><strong>¬ Weakly Inextensible Comprehension.</strong> Every
 relation, including a proposition, is coextensive with a weakly
 inextensible one.</li>
+<li><strong>¬ Weakly Rigid Weak Rigidity.</strong> Being weakly rigid is
+a weakly rigid property of relations, including propositions.</li>
 <li><strong>¬ Relational Choice.</strong> Every serial binary relation
 has a functional subrelation.</li>
 <li><strong>¬ Finite Rigidity.</strong> Every rigid relation, including
@@ -661,6 +665,23 @@ Address:
 <code>symmetric-class-reflecting-surjections-sigma-independent-pair#tame-and-countable-joins</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, with two
 independent Codex reviews, 2026-11-27.</em></p>
+<h3 id="fails-weakly-rigid-weak-rigidity.">Fails Weakly Rigid Weak
+Rigidity.</h3>
+<p>Label two individuals by propositions. In two marked classes <span
+class="math inline">i,j</span> the label bits satisfy <span
+class="math inline">r+s=ij</span> modulo two. Splitting a class can
+erase a bit, so the relation has exact direct images. But it cannot be
+the transport of a weakly rigid relation along an arrow that separates
+the two marks. Further arrows isolate either bit and force all four
+parity equations on just four bits, a contradiction. A tester pinned by
+the two source points thus refutes weak inextensibility of the
+weak-rigidity predicate.</p>
+<p><em>Write-up: <a
+href="symmetric-class-reflecting-surjections.html">symmetric-class-reflecting-surjections</a>.
+Address:
+<code>symmetric-class-reflecting-surjections-sigma-independent-pair#parity-under-splitting</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-24.</em></p>
 <h3 id="fails-relational-choice.">Fails Relational Choice.</h3>
 <p>At the types <span class="math inline">(e\to t)</span> and <span
 class="math inline">e</span>. Let <span class="math inline">U:=\lambda
@@ -1898,8 +1919,8 @@ Inextensible Comprehension fail (added later on 16 October), the
 arguments for them in symmetric-all-surjections needing arrows that
 cannot split a class. A subsequent argument establishes necessary
 Countable Boolean Completeness and necessary Tame Rigidity at all types.
-Rigid Power, Rigid Rigidity and their weak forms remain open here. No
-Lean verification is claimed.</p>
+With the base individuals, the parity argument now refutes Weakly Rigid
+Weak Rigidity for both signatures. No Lean verification is claimed.</p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Dorr 16 Oct</strong> — Cian Dorr, construction of 16 October
@@ -1909,6 +1930,9 @@ write-up.</li>
 Completeness does not imply Rigid Comprehension, draft of 30 July 2026,
 §3 (symmetric ideally-full models), Definitions 15–18, p. 8, and
 Proposition 20.</li>
+<li><strong>GPT-6.3 Astra via Kodsi, 24 Dec</strong> — GPT-6.3 Astra
+(OpenAI), prompted by Daniel Kodsi, parity obstruction to Weakly Rigid
+Weak Rigidity with the base individuals, 24 December 2026.</li>
 </ul>
 <p class="cert">
 Record:
