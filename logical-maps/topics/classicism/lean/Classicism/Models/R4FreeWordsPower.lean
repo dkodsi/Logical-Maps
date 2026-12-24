@@ -5,7 +5,7 @@ import Classicism.Models.L6Facts
 # Rigid Power in the free-words models
 
 The group argument `rigid-power` of `externally-supported-action-models`, frame `free-words`
-(OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26 November 2026): **Rigid Power holds at every
+(OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026): **Rigid Power holds at every
 relational type and every world** (12 December 2026, Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr, agent R4).
 

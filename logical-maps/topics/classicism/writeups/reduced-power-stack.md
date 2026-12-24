@@ -4,7 +4,7 @@ A model of C in which Finite Inextensibility, Finite Rigidity and Finite Weak Ri
 necessary although there are infinitely many propositions. Construction and proofs by Claude Fable
 5.2 (Anthropic), prompted by Cian Dorr, 11 December 2026, in answer to his question how one might
 get necessary Finite Rigidity without Finitude. It starts from the reduced-power retraction of
-OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26 November 2026
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026
 ([[reduced-power-retraction]]). Nothing here has an independent checker or a Lean verification.
 
 ## The idea

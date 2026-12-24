@@ -2,7 +2,7 @@
 
 At the designated root every inextensible relation is finite, and no true proposition entails every truth. So Finite Inextensibility does not imply Actuality, and neither do Finite Rigidity and Finite Weak Rigidity, which hold at the same root. Finite Weak Inextensibility fails there. The construction uses ZFC.
 
-The model is [[reduced-power-retraction]] with loops added at its roots. Equivalently it is [[cantor-loops-with-reduced-returns-and-maximalist-exits]], a construction of OpenAI Codex (GPT-6), prompted by Daniel Kodsi, without that model's entrances into an old model, which play no part in what is shown here. The write-up of the reduced-power retraction describes the two kinds of stage and how they fit together. This one says what the loops change.
+The model is [[reduced-power-retraction]] with loops added at its roots. Equivalently it is [[cantor-loops-with-reduced-returns-and-maximalist-exits]], a construction of OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, without that model's entrances into an old model, which play no part in what is shown here. The write-up of the reduced-power retraction describes the two kinds of stage and how they fit together. This one says what the loops change.
 
 ## The construction
 
@@ -102,6 +102,6 @@ propositions with full loop table and germ the constant sequence of the site pro
 actual value $1$. At a root stage $X$ tests truth at all loops; at a site it is the identity. The
 loops of a root stage form a group, so testing at all of them is an S5 box, and the identity is N,
 K and B; so $X$ is an S5 operator, and $\Box_5\le X$. A truth whose loop table is a proper clopen set
-containing zero, with bottom germs, fails $X$. This is the argument of OpenAI Codex (GPT-6),
+containing zero, with bottom germs, fails $X$. This is the argument of OpenAI Codex (GPT-6.2 Astra),
 prompted by Daniel Kodsi, for [[cantor-loops-with-reduced-returns-and-maximalist-exits]], with the
 old model left out.
