@@ -1,0 +1,36 @@
+id: shifted-pairs-under-a-root
+name: Shifted paired sites beneath a root
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Shifted paired sites beneath a root, 24 December 2026.
+- Cian Dorr and Claude Fable 5.1, paired individuals, 14 October 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Dorr and Fable, 14 Oct
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  At one object take integer shifts of an array of paired sites, with an extra singleton
+  at just the positive indices. Add a root with a single entrance fixed under every continuation.
+  Use the paired-site method of [[paired-individuals-two-object]] with finite pins and one individual.
+purpose: >-
+  Separates Grz from necessary agreement of 5-necessity and two hats.
+sigma_scope: "any Σ"
+arguments:
+- id: entrance
+  choice: uses
+  holds: [grz]
+  fails: [necessary-five-implies-two-hat-necessity]
+  writeup: shifted-pairs-under-a-root
+  text: >-
+    Every root proposition is settled after the entrance. At its target the source of
+    index zero can cross to a site with an extra singleton. The proposition testing
+    whether this crossing has occurred separates 5 from two hats there.

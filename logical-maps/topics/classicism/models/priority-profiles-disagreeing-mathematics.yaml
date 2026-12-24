@@ -1,0 +1,107 @@
+id: priority-profiles-disagreeing-mathematics
+name: Priority profiles with disagreeing mathematics
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, priority profiles with disagreeing mathematics, 24 December 2026.
+- The internal grounds of [[stone-terminals-disagreeing-arithmetic]] and the testers of [[priority-profiles]].
+source_names:
+- Codex via Kodsi, 24 Dec
+- Stone terminals and priority profiles
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Put a priority model with natural-number individuals inside each of three countable models
+  of Zermelo set theory with Choice. One believes that theory inconsistent, and the other two
+  disagree on CH. A new priority root has ordinary natural numbers as individuals. Each
+  relational entity there carries, in addition to its priority profile, a whole denotation
+  from each of the three components. Truth uses the root row. Identity also tests the components.
+purpose: >-
+  Necessary Finite Weak Inextensibility is compatible with disagreement on arithmetic,
+  analysis, second-order analysis and CH.
+sigma_scope: "any Σ"
+arguments:
+- id: priority
+  choice: uses
+  holds: [necessary-finite-weak-inextensibility-r, necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    The root omission tester takes the universal relation in every component.
+    Each component also has its own internal priority construction and satisfies the
+    finiteness schema. Infinite individuals and infinitely many distinct priority propositions
+    occur at every point. Each of these closed truths has denotation top in every component.
+- id: arithmetic
+  choice: uses
+  fails: [necessity-of-arithmetic, necessity-of-analysis]
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    Consistency of Zermelo set theory with Choice is true in the root arithmetic and false in
+    one component. Use $e$ for the Frege numbers and $et$ for a labelled real structure.
+- id: continuum
+  choice: uses
+  fails: [non-contingency-of-ch]
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    Two components with opposite answers to CH have their internal full real structures
+    at the same type $et$. Each refutes one of the boxes.
+- id: parity
+  choice: free
+  fails: [two-hat-implies-nd-necessity]
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    Give the priority-zero parity proposition top components and both auxiliary stacks
+    bottom components. The live empty stack witnesses two-hat necessity. Every first
+    entrance of priority zero falsifies parity but preserves the possibility of each
+    current truth by the mandatory return.
+- id: live-base
+  choice: free
+  holds: [necessary-truth-implies-two-hat-necessity]
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    For any truth take the live base of a stack with its cutoff and bottom components.
+    A fresh live stack with bottom components detects the loss of an exposed frame.
+    In each component $\Diamond_{\ne}\bot=\bot$, so the boxed implication holds
+    whatever the original truth's components. The same stack argument works inside
+    each ground.
+- id: splitting
+  choice: free
+  holds: [necessary-atomlessness]
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    Two mandatory returns above the cutoff split any nonzero priority coordinate.
+    If only a component is nonzero, split it internally and lift the two parts
+    with all other coordinates bottom. The internal splitting works in each ground.
+- id: orders
+  choice: uses
+  holds: [modal-well-ordering-r]
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    At each type use the constant profile of a well-order of the enlarged root
+    sort. Give it the constant profiles of independent internal well-orders
+    of the corresponding component sorts.
+- id: countable-joins
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-disagreeing-mathematics
+  text: >-
+    Partition the first priority-zero entrance row into countably many infinite
+    parts. Give their stack propositions bottom components. Delete the least
+    accepted entrance of each part from any upper bound. This strictly shrinks
+    the priority coordinate while preserving all the upper-bound tests.

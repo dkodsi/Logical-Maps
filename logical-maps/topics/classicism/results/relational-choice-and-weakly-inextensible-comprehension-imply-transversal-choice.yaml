@@ -1,0 +1,27 @@
+id: relational-choice-and-weakly-inextensible-comprehension-imply-transversal-choice
+premises:
+- relational-choice-r
+- weakly-inextensible-comprehension-r
+conclusion: transversal-choice-r
+status: proved
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, local choice investigations
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Two ways of recovering Transversal Choice from Relational Choice, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+proof: >-
+  Use the common construction in [[relational-choice-and-countable-boolean-completeness-t-imply-transversal-choice]].
+  If Transversal Choice fails there is a sequence of nonzero disjoint losses $b_i$ and descending
+  supports $c_i$ with $b_j\le c_i$ for $j\ge i$. No current proper filter containing each $c_i$
+  necessarily can have every member above some $b_j$. Take a weakly inextensible name $D$ of the
+  losses and let $G(q)$ say that only finitely many members of $D$ fail to entail $q$. For each $i$,
+  by induction there is a necessarily finite predicate necessarily containing each earlier loss.
+  Every current member of $D$ necessarily belongs to that predicate or entails $c_i$. Weak
+  inextensibility gives the inclusion necessarily. Thus $\Box G(c_i)$, a contradiction.
+references: []

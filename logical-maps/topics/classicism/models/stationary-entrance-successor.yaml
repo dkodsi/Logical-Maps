@@ -170,6 +170,17 @@ arguments:
     analytic-necessitism-codomain-everywhere, which builds its real number structure at type $tt$ but is
     recorded as giving Analytic Necessitism at every type, against this record's argument
     analytic-necessitism at type $t$ (at $r$ there are only countably many propositions).
+- id: linear-continuations
+  choice: free
+  holds: [modal-dot-three]
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: stationary-entrance-successor
+  text: >-
+    The arrows out of $r$ are linearly ordered by continuation, with $1_r$
+    first and $h_i$ before $h_j$ for $i<j$. If one arrow settles $p$ and
+    falsifies $q$, every later arrow satisfies $p$ and every earlier arrow
+    fails to settle $q$. This gives .3 at $1_r$.
 notes: >-
   Separates □Strong Atomicity (hence □Strong Actuality) from the Barcan Formula at every relational type;
   the Barcan Formula at $e$ holds trivially, with one individual. The entrance's domains are the

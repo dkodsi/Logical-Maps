@@ -1,0 +1,45 @@
+id: priority-profiles-graded-exit
+name: Priority profiles with a graded exit
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, priority profiles with a graded exit, 24 December 2026.
+- The constructions in [[priority-profiles]] and [[partitioned-graded-maps-with-free-words]].
+source_names:
+- Codex via Kodsi, 24 Dec
+- Priority profiles and graded maps
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Take a priority root with one individual. At each relational type add a coordinate equal
+  to a whole entity in the graded action whose positive maps collapse a large part of the
+  individuals into a pair. Interpret terms in this coordinate in the graded model itself.
+  A box at the root requires agreement with top also in the graded coordinate.
+purpose: >-
+  Separates local Finite Weak Inextensibility from necessary finiteness and rigidity conditions.
+sigma_scope: "any Σ"
+arguments:
+- id: local
+  choice: uses
+  holds: [finite-weak-inextensibility-r, axiom-of-infinity-t]
+  fails: [infinity-e]
+  writeup: priority-profiles-graded-exit
+  text: >-
+    The root tester is universal in the extra coordinate and omits a varying member on
+    a fresh sequence of entrances. There are infinitely many distinct propositions and
+    a single individual at the root.
+- id: graded
+  choice: uses
+  fails: [necessary-tame-rigidity-r, necessary-rigid-power-r]
+  writeup: priority-profiles-graded-exit
+  text: >-
+    In the graded component a weakly rigid property becomes a collapsible pair. Powers of
+    the universal property gain a member that no earlier rigid or weakly rigid property
+    can reach. Each failure refutes the corresponding necessary claim at the root.

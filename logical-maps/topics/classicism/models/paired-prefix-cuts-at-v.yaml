@@ -1,0 +1,37 @@
+id: paired-prefix-cuts-at-v
+name: Paired sites with comparable cuts at V
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Paired sites with comparable cuts at V, 24 December 2026.
+- Cian Dorr and Claude Fable 5.1, paired individuals, 14 October 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Dorr and Fable, 14 Oct
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use [[paired-individuals-two-object]] with auxiliary sites. Keep identities, the inclusion
+  and just those cuts that fix a finite prefix of pairs and collapse everything else
+  to a single point beyond the prefix. Add one absorbing terminal. Evaluate at $V$.
+purpose: >-
+  Combines necessary .3 and necessary McKinsey with failure of [[two-hat-implies-nd-necessity]].
+sigma_scope: "any Σ"
+arguments:
+- id: cuts
+  choice: uses
+  holds: [necessary-modal-dot-three, necessary-mckinsey]
+  fails: [two-hat-implies-nd-necessity]
+  writeup: paired-prefix-cuts
+  text: >-
+    Any two arrows from one source are comparable by factorization. Every arrow can
+    be followed by a visit to the terminal.
+    On losing the singleton to an ordinary point, restoring it destroys a test at
+    that point's pair. A sufficiently late restore still fixes any proposed ND guard.

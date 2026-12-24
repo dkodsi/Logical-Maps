@@ -1,0 +1,30 @@
+id: potential-infinity-t-and-strong-atomicity-t-imply-axiom-of-infinity-t
+premises:
+- potential-infinity-t
+- strong-atomicity-t
+conclusion: axiom-of-infinity-t
+status: proved
+certificate:
+  source_id: misc
+  produced_by: OpenAI API investigators, prompted by Daniel Kodsi, 10 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - Independent OpenAI API reviewer, prompted by Daniel Kodsi, exact unboxed implication, Campaign 282, 10 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI API investigators, prompted by Daniel Kodsi, uniform bounds for finite joins of strong atoms,
+  Campaign 246 and the unboxed theorem in Campaign 282, 10 December 2026. Full argument in the accompanying write-up.
+source_names:
+- OpenAI via Kodsi, 10 Dec
+references: []
+proof: >-
+  Say $B_n(X)$ if no subproperty of $X$ has cardinality $\operatorname{Suc}n$.
+  For numbers $n,m$, induction on $m$ gives a number $k$ such that necessarily
+  $B_n(X)$ and $B_m(Y)$ imply $B_k(X\cup Y)$ for all local $X,Y$.
+  If all propositions formed a finite property, so would the strong atoms.
+  By induction on their count they have an upper bound $j$ such that for some
+  number $k$, necessarily $B_k(\lambda p.\,p\le j)$. Indeed, adjoining a
+  strong atom $a$ splits the propositions below $j\lor a$ into two parts
+  each injecting into the propositions below $j$, even under the box.
+  Strong Atomicity forces the final upper bound to be top. This contradicts
+  Potential Infinity at $\operatorname{Suc}k$.

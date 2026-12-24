@@ -1,0 +1,96 @@
+id: marked-priority-profiles
+name: Marked priority profiles
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  - A separate OpenAI Codex agent prompted by Daniel Kodsi checked uniform avoidance on the marker rows and the translation argument against Transversal, 24 December 2026.
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, marked priority profiles, 24 December 2026.
+- GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, priority profiles, 13 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Astra via Kodsi, 13 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Add marker rows to [[priority-profiles]]. One marker is a sequence of points in an uncountable
+  family of integer blocks. Each raw profile depends on a fixed finite set of markers, uniformly in
+  the priority word. Finite rows are invariant under the pointwise stabilizer of the markers
+  present. Equivalence requires a single broad tree of agreement on every marker row. Truth is
+  read at the empty word with all markers present. The write-up gives the direct interpretation in ZFC.
+purpose: >-
+  Even necessary Finite Weak Inextensibility implies neither Relational Choice nor Transversal.
+sigma_scope: "any Σ"
+arguments:
+- id: signature
+  choice: free
+  holds: [no-contingency-signature-r]
+  fails: [independence-signature-r]
+  writeup: marked-priority-profiles
+  text: >-
+    Every closed sentence has constant profile. All relational names denote top, including a
+    relational name supplied by the signature convention, so one agrees necessarily with a closed pure term.
+- id: tester
+  choice: uses
+  holds: [necessary-finite-weak-inextensibility-r, necessary-axiom-of-infinity-t]
+  fails: [potential-infinity-e, infinity-e]
+  writeup: marked-priority-profiles
+  text: >-
+    A fixed tuple has only finitely many raw restrictions to marker rows. A fresh entrance
+    index therefore permits the omission tester of the priority construction to pass that tuple
+    on all rows of one broad tree. One marker supports the entire countable omission list.
+    There are infinitely many distinct marker propositions and just one individual.
+- id: translations
+  choice: uses
+  fails: [transversal-r]
+  writeup: marked-priority-profiles
+  text: >-
+    The set of constant-marker propositions of a fresh block is invariant under its translation.
+    A name fixed by this translation would also be supported off the block by intersecting two
+    finite cores, so exchanging this block with a fresh one would preserve its extension.
+- id: swaps
+  choice: uses
+  fails: [relational-choice-r]
+  writeup: marked-priority-profiles
+  text: >-
+    The current membership request with a default on empty predicates is necessarily serial.
+    A swap of two fresh blocks fixes the literal predicate of a pair of propositions and
+    exchanges the two answers. This prevents even a current choice graph.
+- id: fresh-marker
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [atomlessness]
+  writeup: marked-priority-profiles
+  text: >-
+    Split a nonbottom proposition by a marker outside its finite core. On every broad
+    tree a true observation persists at the same word on two finite rows differing
+    on that marker. Both parts are nonbottom, and no self-atom can exist.
+- id: empty-marker-row
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [intensional-choice-r]
+  writeup: marked-priority-profiles
+  text: >-
+    The constant table of all constant-marker propositions is necessarily inhabited.
+    A necessarily unique selection would give a singleton invariant under the whole
+    group on the empty marker row, although each candidate moves.
+- id: marked-hats
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [truth-implies-two-hat-necessity]
+  fails: [two-hat-implies-nd-necessity, mckinsey]
+  writeup: marked-priority-profiles
+  text: >-
+    A two-hat witness tests return to the live base with every core marker still
+    present. Parity ignores markers and changes on each return of index zero.
+    After each first entrance of that index the matching return at the full row
+    restores any initial truth, excluding ND-necessity of even parity.

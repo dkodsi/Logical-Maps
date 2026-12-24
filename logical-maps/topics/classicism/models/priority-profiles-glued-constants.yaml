@@ -1,0 +1,93 @@
+id: priority-profiles-glued-constants
+name: Priority profiles with glued constants
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Priority profiles with glued constants, 24 December 2026.
+- The priority construction in [[priority-profiles]], 13 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Priority profiles
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Add one mandatory letter for each signature sentence to [[priority-profiles]].
+  These letters have no priority, so the cutoff and stuttering conditions do
+  not apply to them. Retain every such child in broad trees. Use one individual.
+  At the first mandatory sentence letter splice in the whole prescribed raw
+  profile of each relational name, with the prescriptions chosen in the fixed
+  pure model. Evaluate at the empty word.
+purpose: >-
+  Logical Necessity is compatible with necessary Finite Weak Inextensibility at
+  every tuple of argument types.
+sigma_scope: "any Σ"
+arguments:
+- id: mandatory-letters
+  choice: uses
+  holds: [logical-necessity-r, necessary-finite-weak-inextensibility-r]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    A mandatory letter can realize any simultaneous assignment of the names
+    to whole entities. The priority tester becomes permanently full on reading
+    such a letter, so every fixed tuple still passes on a broad tree while the
+    infinite relation fails inclusion on a full row of fresh entrances.
+- id: hats-and-returns
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [truth-implies-two-hat-necessity]
+  fails: [two-hat-implies-nd-necessity, mckinsey]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    For a truth take the bit for return to the live base of its cutoff stack.
+    A fresh stack tracks the frames above an exposed frame until its removal.
+    Sentence letters kill both stacks. This gives two-hat necessity. The bit
+    counting index-zero letters modulo two changes at every mandatory return
+    of index zero. At each first entrance in that row it is false while every
+    initial truth is possible, refuting ND-necessity even for a 5-necessity.
+- id: splitting
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [atomlessness]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    Two returns above a nonbottom relation's cutoff preserve it while settling
+    a new bit in opposite ways. A sentence letter sends a live stack to the
+    false absorbing state and preserves both absorbing states.
+- id: individual-domain
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [infinity-e, potential-infinity-e]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    There is just one individual. The second successor of zero at type $e$
+    is a finite cardinality which cannot possibly be instantiated.
+- id: orders
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [modal-well-ordering-r]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    A constant profile for a well-order of the enlarged domain gives a least
+    member of each nonempty extension at every word.
+- id: countable-joins
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  writeup: priority-profiles-glued-constants
+  text: >-
+    Partition the first row of entrances of index zero into infinite blocks.
+    From any upper bound of the block tests remove the first accepted entrance
+    of each block. For each test its one deletion can be pruned everywhere,
+    whereas the full set of deletions forces a strict decrease.

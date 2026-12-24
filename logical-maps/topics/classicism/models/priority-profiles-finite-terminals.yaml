@@ -1,0 +1,56 @@
+id: priority-profiles-finite-terminals
+name: Priority profiles with finite terminals
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the original construction, 24 December 2026
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, separate check of the two-hat counterexample including the terminal coordinates, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Priority profiles with finite terminals, 24 December 2026.
+- The constructions in [[priority-profiles]] and [[two-colour-multisets-with-a-word-guard]].
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, two-hat counterexample with finite terminals, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Priority profiles and the singleton ordinal bound
+- GPT-6.3 Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  To [[priority-profiles]] with one individual add countably many independent
+  exit coordinates. Each coordinate is a whole value at a full one-world
+  terminal over one individual and is unchanged by priority shifts. Relations
+  use the priority profiles on the enlarged root domains. All individual
+  names denote the sole individual and relational names denote top.
+purpose: >-
+  Combines necessary Finite Weak Inextensibility with Mathematical Possibilism,
+  Arithmetic Necessitism and failure of Finitude.
+sigma_scope: "any Σ"
+arguments:
+- id: priority-root-and-terminals
+  choice: uses
+  holds: [necessary-finite-weak-inextensibility-r, forcing-possibilism, arithmetic-necessitism, axiom-of-infinity-t]
+  writeup: priority-profiles-finite-terminals
+  text: >-
+    The root priority tester is top at all terminals. There every fixed type
+    is finite, so the weak inextensibility bound holds and the Peano guard
+    fails. The inexact ordinals use just finitely many uniform extensional
+    tables on the singleton. Therefore only finite complete Boolean algebras
+    qualify as small. Finite sets of terminals give their intervals. The
+    distinct singleton supports already give infinitely many propositions.
+- id: two-hat-terminal-bits
+  fails: [two-hat-implies-nd-necessity]
+  choice: free
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  writeup: priority-profiles-finite-terminals
+  text: >-
+    Give the even-parity proposition for index-zero letters true terminal
+    bits. A live balanced prefix witnesses its two-hat necessity. At an odd
+    live prefix, returning to balance kills a fresh prefix test whose
+    terminal bits are all false. The mandatory matching returns after
+    every first index-zero entrance defeat each witness to ND-necessity.

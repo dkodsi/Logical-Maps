@@ -1,0 +1,35 @@
+id: free-predecessor-of-two-stacks
+name: A free predecessor of the two-stack model
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, A free predecessor of the two-stack model, 24 December 2026.
+- Branden Fitelson, with Claude Opus 5.6 and GPT-6.3 Astra, two-stack model, 23 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Fitelson 23 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use [[realizability-two-stack-bottoms]] as the second coordinate at every relational type. The first coordinate is an arbitrary current extension on the enlarged domains. Individuals are unchanged.
+purpose: >-
+  Separates necessary modalized choice together with current well-ordering from necessary transversal choice.
+sigma_scope: "any Σ"
+arguments:
+- id: independent-coordinates
+  choice: uses
+  holds: [necessary-modalized-relational-choice-r, well-ordering-r]
+  fails: [necessary-transversal-choice-r]
+  writeup: free-predecessor-of-two-stacks
+  text: >-
+    A boxed condition requires actual truth and old necessity. On a necessarily
+    serial relation take a choice from the current table and independently use
+    modalized choice on its old coordinate. All current well-orders are available.
+    Necessary Transversal Choice would require Transversal Choice in the old model.

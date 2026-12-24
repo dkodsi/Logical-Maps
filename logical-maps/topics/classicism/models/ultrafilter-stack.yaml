@@ -1,0 +1,43 @@
+id: ultrafilter-stack
+name: Stack over a fixed free ultrafilter
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, a stack with atomic forecasts, 24 December 2026.
+- Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, the reduced-power stack, 11 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Fable 5.2, 11 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use [[reduced-power-stack]] with one fixed free ultrafilter $U$ in place of
+  the cofinite filter. Every retained node has a $U$-large set of entrance
+  children. The return pops the top layer. All current extensions occur.
+purpose: >-
+  Necessary Atomicity at every relational type is compatible with necessary
+  Finite Weak Rigidity and necessary Finite Inextensibility in an infinite model.
+sigma_scope: "any Σ"
+arguments:
+- id: atomic-stack
+  choice: uses
+  holds: [necessary-atomicity-r, necessary-finite-weak-rigidity-r, necessary-finite-inextensibility-r, necessary-axiom-of-infinity-t]
+  fails: [finitude-r]
+  writeup: ultrafilter-stack
+  text: >-
+    A layer without an atom below it has empty current extension and
+    $U$-almost all child layers have no atom below them either. Otherwise
+    atoms there give an atom in the ultrapower. Thus it is empty on a broad
+    tree. For an infinite weakly rigid or inextensible relation, infinitely
+    many different tuples each lift at almost every entrance. Exclude one
+    lift per entrance with return index tending to infinity modulo $U$.
+    This test passes every old tuple necessarily but refutes weak
+    inextensibility. There are infinitely many layers, and every true
+    closed sentence is necessary.

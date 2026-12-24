@@ -1,0 +1,51 @@
+id: paired-priority-profiles
+name: Paired priority profiles
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  - A separate OpenAI Codex agent prompted by Daniel Kodsi checked the pin and return invariant and the two-hat test at the inclusion, 24 December 2026.
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, paired priority profiles, 24 December 2026.
+- GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, priority profiles, 13 December 2026.
+- The map's two-object construction with paired sites, used here for the distinction between 5 and two hats.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Astra via Kodsi, 13 Dec
+- Paired sites
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use two countable sites of pairs, the second with one extra singleton block. Ordinary maps
+  preserve blocks. Interleave these with the entrances and returns of [[priority-profiles]].
+  A state depends on the ordinary map only at a finite set of points. An entrance of label
+  $n$ may add the first $n$ points. Quotient by broad agreement as in the write-up, with all
+  ordinary moves mandatory. Evaluate at the site with no singleton block, with one individual.
+purpose: >-
+  Separates 5-necessity from two-hat necessity even under necessary Finite Weak Inextensibility.
+sigma_scope: "any Σ"
+arguments:
+- id: finite
+  choice: uses
+  holds: [necessary-finite-weak-inextensibility-r, necessary-axiom-of-infinity-t]
+  fails: [potential-infinity-e, infinity-e]
+  writeup: paired-priority-profiles
+  text: >-
+    An omission tester stores the action on the temporary points until the matching return.
+    For any fixed tuple the entrance labels eventually protect its current finite set of points.
+    The argument works at both sites. There are infinitely many distinct propositions remembering
+    single points, and one individual.
+- id: hats
+  choice: uses
+  fails: [five-implies-two-hat-necessity]
+  writeup: paired-priority-profiles
+  text: >-
+    A property accepts every proposition at the first site and only those presentable without
+    the singleton pin at the second. Each instance is two-hat necessary at the first site.
+    The Barcan formula for 5-necessity gives its universal closure under that operator.
+    The ordinary inclusion and maps back prevent two-hat necessity of the closure.

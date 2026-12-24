@@ -8,6 +8,7 @@ certificate:
   checked_by:
   - Isabelle/HOL verification by Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI),
     of the verdicts on the choice principles
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the eight additional arguments, 24 December 2026
   date: '2026-12-23'
 sources:
 - Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice without
@@ -104,6 +105,134 @@ arguments:
     itself and omits an element. By induction, no finite cardinality holds of a property with such a
     relation. This is so for every $M$, and therefore necessary (write-up, sections 7 and 12). The argument
     is not part of the Isabelle verification.
+- id: closed-b
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [signature-b-r]
+  text: >-
+    For a closed sentence $P$, translate $\neg P$ to the closed auxiliary formula $A$ of section 7,
+    using the specified ground denotations of the signature constants. If $P$ holds here, no
+    standard program realizes $A$, since otherwise $A$ is valid. Thus $[\theta_n\Vdash A]=0$
+    for every ground $n$. This ground identity holds in every auxiliary model by section 2,
+    even for nonstandard indices. Equation (1) in section 6 therefore gives $\neg\Box A$ in
+    every auxiliary model. By validity and necessitation, $\Box\Diamond P$ holds here.
+    The argument concerns closed sentences with the stated interpretation of the constants.
+- id: arithmetic
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [necessity-of-arithmetic]
+  text: >-
+    In each auxiliary model take the $i$-coordinate of $D(\omega)$, normalizing the other
+    coordinate to zero by pasting. A ground injection into the individual codes embeds this
+    copy in the individuals. Its structure is nameable by section 7. Every nonempty definable
+    subset has a least member by the ground inclusion into $D(W)$ and section 4, since the
+    other coordinate is fixed. Hence induction holds for all admitted predicates with parameters.
+    The copy has the ordinary first-order theory of arithmetic. Evaluate the ground Boolean
+    characteristic functions of formulas at $i$. Equations transfer atomic formulas and
+    connectives. For the existential step choose a ground witness function $f$ with default
+    zero. The ground identities $[\psi(u,z)]\le [\exists n\,\psi(u,n)]=[\psi(u,f(u))]$
+    transfer at $i$, and normalizing the witness leaves that coordinate unchanged.
+    At any counting type $\sigma$, under $I_\sigma$ the Frege system satisfies $I^*_\sigma$
+    and induction. The least relation containing the pair of zeros and closed under paired
+    successor is an isomorphism. Indeed it equals the seed together with the paired successors
+    of its members by minimality, so induction gives existence and uniqueness in both directions.
+    The defining recursions identify Sum and Prod as well. Hence the same implication
+    $I_\sigma\to A$ or $I_\sigma\to\neg A$ holds in every auxiliary model, according to
+    ordinary arithmetic. Section 7 gives its necessitation. This proof uses first-order
+    arithmetic only and is outside the Isabelle verification.
+- id: incompatible-settlements
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  fails: [modal-dot-two]
+  text: >-
+    Choose an atom $i$ of the auxiliary $D(2)$. For $b=0,1$, the auxiliary equality $i=b$
+    is possible. Indeed $[\theta_n\Vdash (x\ne b)]\le [x\ne b]$ in the ground, by
+    consistency when $x=b$. The same bound holds for the negation of equality.
+    At $x=i$ the right hand side is strictly below $1$ in both cases, so (1) of section 6
+    excludes necessity of the negation. Equality entails its own necessity. The propositions
+    with tests for $i=0$ and $i=1$ therefore are both possibly necessary and necessarily
+    incompatible, contradicting .2. Here and below a proposition with given tests uses
+    section 2 and the identification of the two boxes in section 7.
+- id: unsettled-token
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  fails: [mckinsey]
+  text: >-
+    Use the ground proposition $p=\{[t_\alpha]\pi:\pi\in\Pi\}$ for one fixed token index
+    $\alpha$. No standard program realizes $\mathbf T(p)$, since it would succeed on
+    $[t_\alpha]b_l$ for both bottoms, contradicting section 1. Nor does a standard program
+    realize its negation. For $\beta\ne\alpha$ the tester $e_\beta$ realizes $\mathbf T(p)$,
+    and the supposed program would succeed on $[e_\beta]b_l$ for both bottoms. Again there
+    is only one index in these processes. Thus both ground characteristic functions of
+    realizability by $\theta_n$ vanish identically. Equation (1) of section 6 gives
+    $\neg\Box p\land\neg\Box\neg p$ in every $M$. This holds necessarily by validity
+    for the fixed ground parameter, so $\Box\Diamond p$ and $\neg\Diamond\Box p$.
+- id: fresh-bit
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  fails: [barcan-t]
+  text: >-
+    Inject the ground $2$ into the codes and then into propositions by the tokens of section 11,
+    writing $d$ for the composite. In the ground, given $p$ there is at most one $x$ for
+    which a standard program realizes $\mathbf T(p)\leftrightarrow\mathbf T(d(x))$.
+    Two such programs would compose to identify distinct token codes. Let $g(p)$ return this
+    $x$ when it exists, zero otherwise. The corresponding ground characteristic inequality
+    transfers by sections 2–3, so by (1) of section 6, $p\approx_t d(x)$ implies $x=g(p)$
+    in every $M$. This implication holds necessarily. For $i$ an atom of $D(2)$, name
+    the property $X_i(p)$ saying that whenever $p\approx_t d(x)$, $x$ equals one of
+    $0,1,i,\bar i$. This is invariant in $p$ in every $M$, so section 7 supplies an
+    admissible name uniformly in $i$, with the defining clause valid and hence necessary.
+    For each current $p$, $g(p)$ equals one of those four values, and this particular
+    equality is necessary. Thus $\Box X_i(p)$ for each present $p$. Yet necessarily if
+    $i=0$ then some $p$ fails the test, by taking $d(x)$ for an atom of $D(2)$ and using
+    section 3. The equality $i=0$ is possible by the incompatible settlements argument.
+    Hence $\neg\Box\forall p\,X_i(p)$. The auxiliary four elements are distinct from the
+    proposition domain being quantified over.
+- id: no-self-atoms
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [necessary-self-atoms-are-atoms-r]
+  text: >-
+    At every auxiliary model Vicinity fails by [[vicinity-and-relational-choice-imply-transversal-choice]].
+    An instantiated atom would give a true atom at $t$ by existential closure, since masking the
+    relation by any proposition splits it into two parts. A true atom entails every truth,
+    giving Vicinity. Thus absence of instantiated atoms holds in every model and so necessarily
+    by section 7. No self-atom can exist, since it could be an instantiated atom. This applies
+    in every model, giving the displayed necessary implication.
+- id: no-recovery-point
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  fails: [irrecoverability]
+  text: >-
+    Use the unsettled token above. Choose its true sign $A$, either the token
+    proposition or its negation. Both $\Box\Diamond A$ and
+    $\Box\Diamond\neg A$ hold. Irrecoverability would give a possible point
+    with $A$ at which every truth $q$ there satisfies
+    $\Box(\neg A\to\Box(A\to\Diamond q))$. For each such $q$ this gives
+    $\Box((\neg A\land\Diamond A)\to\Diamond q)$ by transitivity.
+    Since $\Box\Diamond A$ still holds there, we get
+    $\Box(\neg A\to\Diamond q)$, and since $\Box\Diamond\neg A$
+    still holds there too, $\Box\Diamond q$. Thus top would witness
+    Vicinity there. But Vicinity fails in every auxiliary model by
+    [[vicinity-and-relational-choice-imply-transversal-choice]], so its
+    negation is necessary by section 7. This argument uses only modal
+    reasoning with the quantifier over $q$ inside the possible point.
+- id: fixed-pure-name
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [independence-signature-r]
+  text: >-
+    The signature contains a relational name. Its assigned entity is the
+    value of the closed pure top of that type, contrary to Independence
+    with no auxiliary names.
 notes: >-
   The verdicts on the four choice principles, including the failure of [[transversal-r]] at every type,
   are verified in Isabelle/HOL, for a version of this model with other sets in place of $W$, $\omega_2$ and
