@@ -1,0 +1,40 @@
+id: finite-coordinate-lexicographic-cone
+name: The lexicographic cone with finite coordinate pins
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, the lexicographic cone with finite coordinate pins, 24 December 2026.
+source_names:
+- GPT-6.3 Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: proof
+  locator: Appendix D, Definitions D.1–D.3 and Proposition D.4
+definition: >-
+  One object with a single fixed individual. Its arrows are the nonnegative cone of
+  $\bigoplus_{i\in\mathbb N}\mathbb Z$ in lexicographic order, with the least differing
+  index decisive. Composition is addition. Arrow $m$ sends the auxiliary point
+  $(i,z)$ to $(i,z+m_i)$. Use the ideally full domains for finite pins and
+  evaluate at the identity. The propositional constant denotes top.
+purpose: >-
+  Arrows are comparable by factorization and every transport is onto,
+  yet no truth can witness Vicinity.
+sigma_scope: "Σ consisting of a single propositional constant"
+arguments:
+- id: prefix-comparisons
+  choice: free
+  holds: [necessary-modal-dot-three, necessary-barcan-r]
+  fails: [vicinity]
+  writeup: finite-coordinate-lexicographic-cone
+  text: >-
+    The order on the group compares any two continuations. To lift a target
+    table along an arrow, subtract its observed coordinates in the finite
+    projection of the ambient group, extending the table by empty values
+    first. For any proposed witness to Vicinity, a positive unit vector
+    beyond its pin preserves its truth but permanently destroys the truth
+    that the initial segment up to that coordinate is zero.

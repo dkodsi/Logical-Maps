@@ -41,3 +41,19 @@ arguments:
     This test passes every old tuple necessarily but refutes weak
     inextensibility. There are infinitely many layers, and every true
     closed sentence is necessary.
+- id: two-mandatory-returns
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-irrecoverability]
+  text: >-
+    Let $p$ hold exactly at words reducing to $R^{2k}$ for some $k$.
+    In particular it holds initially. At any word where it holds,
+    one return makes it false and a second makes it true. Choose there
+    a fresh local $q$ true precisely at words reducing to the empty
+    word. After two returns $q$ is bottom, since unmatched initial
+    returns can never be cancelled. Both returns are mandatory, so the
+    true $q$ refutes $\Box(\neg p\to\Box(p\to\Diamond q))$ at that word.
+    Thus $p\wedge\forall q\,(q\to\Box(\neg p\to\Box(p\to\Diamond q)))$
+    is everywhere false and has bottom value. Its possibility fails
+    for the initially true $p$, already refuting the local instance.

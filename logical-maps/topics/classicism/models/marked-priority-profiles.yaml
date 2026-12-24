@@ -94,3 +94,25 @@ arguments:
     present. Parity ignores markers and changes on each return of index zero.
     After each first entrance of that index the matching return at the full row
     restores any initial truth, excluding ND-necessity of even parity.
+- id: marker-independent-blocks
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-boolean-completeness-t]
+  text: >-
+    For $C\subseteq\mathbb N$ start a live empty stack, ignore positive
+    priorities, push $n$ at $H_{0,n}$ and pop at $R_0$, dying permanently
+    on an empty pop. Let $P_C$ be true exactly on a live singleton
+    stack labelled in $C$, independently of the marker. These profiles
+    have cutoff zero and matching pairs restore the state. Put
+    $B_k=\{2^k(2m+1)-1:m\in\mathbb N\}$. The constant table of the
+    family $\{\neg P_{B_k}:k\in\mathbb N\}$ is invariant. For any lower
+    bound $p$, on the full marker row $p$ is false at cofinitely many
+    first entrances $H_{0,n}$ in each $B_k$. Take the least such $n_k$
+    in each and put $D=\{n_k:k\in\mathbb N\}$. The bound $p\vee P_D$
+    is strictly greater since every broad tree retains some $H_{0,n_k}$.
+    For each $k$ prune the comparison tree by deleting $H_{0,n_k}$
+    at every node. This is still broad and no singleton stack can
+    display the sole label in $D\cap B_k$, on any marker row. Hence
+    $p\vee P_D$ remains a lower bound. The greatest lower bound clause
+    fails already at the designated point.

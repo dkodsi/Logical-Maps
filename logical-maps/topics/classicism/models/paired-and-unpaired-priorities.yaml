@@ -35,3 +35,18 @@ arguments:
     constant property of unpaired points is inextensible. For a weakly rigid relation,
     one can use missing mates to show that all current members share a fixed finite
     pin. This lets the priority omission test work for every ordinary map at once.
+- id: parity-on-uniform-rows
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-grz]
+  text: >-
+    Let $p$ hold exactly when the number of priority-zero letters is
+    even, counting entrances and returns. This has empty pin, cutoff
+    zero, and is independent of the ordinary map. It holds initially.
+    At every row where it holds, one mandatory zero return makes it
+    false and another makes it true. Thus $\neg p\to\Box\neg p$
+    fails after the first return. The profile of
+    $p\wedge\Box(\neg p\to\Box\neg p)$ is therefore zero on every
+    word and every ordinary map. Its possibility fails for the initial
+    truth $p$, refuting Grz and hence its necessity.

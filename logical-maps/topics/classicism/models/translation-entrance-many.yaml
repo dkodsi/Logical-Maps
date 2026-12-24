@@ -1,0 +1,39 @@
+id: translation-entrance-many
+name: "An entrance by stage translations, many components"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Add an isolated root to integer stages. All arrows out of a stage carry its entrance to the next
+  indicated entrance. An incoming value is given by one invariant extension at stage zero and its
+  translates. Take the only individual and top relation names. Evaluate at the root. Use countably
+  many disjoint copies of the symmetric stages.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [grz, rigid-comprehension-r, transversal-choice-r, atomicity-r, strong-actuality,
+    boolean-completeness-r, necessity-of-second-order-analysis, necessary-boolean-completeness-r,
+    necessary-inextensible-comprehension-r, forcing-possibilism, necessary-axiom-of-infinity-t]
+  fails: [necessary-five-implies-two-hat-necessity, necessary-grz,
+    necessary-two-hat-implies-nd-necessity, necessary-strong-actuality, necessary-mckinsey,
+    necessary-modal-dot-two, barcan-t, analytic-necessitism, possible-infinity-e,
+    necessary-atomicity-t, necessary-relational-choice-r, modal-dot-two]
+  writeup: translation-entrance
+  text: >-
+    Stage translation commutes with the term clauses on incoming values, even with unrestricted
+    local quantification. Every root proposition is constant throughout each old component. The
+    unrestricted old tests still give both strict separations between the three necessity operators
+    there.

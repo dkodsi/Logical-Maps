@@ -44,3 +44,59 @@ arguments:
     many entrances in each block. Removing the first such entrance per
     block gives a strictly smaller ground upper bound, since each test
     needs only its own broad tree.
+- id: splitting-by-two-returns
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [atomicity-t]
+  text: >-
+    Given a nonbottom profile $Q$, choose $j<k$ above its initial cutoff.
+    Start a live empty stack with cutoff $k$, using the top priority as
+    cutoff whenever nonempty. Ignore letters above the cutoff. Effective
+    entrances push their priority and matching returns pop. An unmatched
+    effective return enters an absorbing state, true exactly for $R_j$
+    on the empty stack. All live states output zero. This crisp profile $S$
+    has empty support. A matching return restores the previous state, and
+    higher priorities stutter after each entrance. Now $Q\wedge S$ has
+    residual $Q$ after $R_j$ and zero after $R_k$, whereas $Q$ is unchanged
+    by both. Every broad tree retains both returns and their broad continuations.
+    Thus $Q\wedge S$ is nonzero and strictly below $Q$. Even top has no atom below it.
+- id: choosing-a-label-within-a-generic-class
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [relational-choice-r]
+  text: >-
+    Let $p_a$ be the constant-in-word proposition with Boolean value that
+    bit zero of the class of label $a$ is one. For distinct labels these
+    propositions are distinct, since a condition can put the labels in
+    different blocks with opposite bits. Let $X_{ab}$ be the constant
+    crisp property of the pair $\{p_a,p_b\}$ for $a\ne b$. Ask for a
+    member at each $X_{ab}$ and for $\top$ at every other input of type
+    $tt$. This serial relation is a constant crisp ground table with empty
+    support. A selecting graph would have a countable ground support $F$.
+    Densely, two fresh labels $a,b$ outside $F$ occur together in a block,
+    since any condition can be extended by adding such a block. For such
+    a pair in the generic partition their transposition preserves the
+    labelled partition with all its bits and hence preserves $H$. It fixes
+    the graph and $X_{ab}$ while interchanging the two distinct outputs.
+    Equivariance of application contradicts uniqueness.
+- id: testing-boolean-one
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-truth-implies-five-necessity]
+  text: >-
+    Let $E(p)$ be the empty-word Boolean value. The crisp table $X$
+    accepting $p$ exactly when $E(p)=1$ is equivariant and well defined
+    on classes. Use its constant-in-word profile. At each residual,
+    necessity entails acceptance and Boolean modus ponens preserves
+    value one, giving N and K. Also $E(\neg X\neg p)$ and
+    $E(X\neg X\neg p)$ are both the crisp indicator of $E(p)\ne0$.
+    This proves B with value one. These checks cover every fresh argument
+    at every word, so all three laws hold necessarily. Now take a label's
+    zeroth bit value $b$, with $0<b<1$ by the opposite bit conditions.
+    The constant propositions with values $b$ and $\neg b$ both fail
+    $X$, so both have 5-necessity of value zero. The universal implication
+    from truth to 5-necessity therefore has value at most
+    $\neg b\wedge b=0$ at the mandatory root. It cannot be necessary.

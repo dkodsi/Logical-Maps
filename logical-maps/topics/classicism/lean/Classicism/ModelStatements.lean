@@ -51,6 +51,7 @@ import Classicism.Models.R5CoalescedAllMapsS5
 import Classicism.Models.R5SymmetricMeets
 import Classicism.Models.R5CoalescedAllFiniteFrames
 import Classicism.Models.IntegrationR3Meets
+import Classicism.Semantics.TwoStack.MapModel
 
 /-!
 # Generated statements: models' verdicts
@@ -407,6 +408,38 @@ def Models.stone_terminal_bounded_catalogue.distinctness_signature_r : Prop :=
 /-- `stone-terminal-bounded-catalogue`: Mathematical Possibilism holds. -/
 def Models.stone_terminal_bounded_catalogue.forcing_possibilism : Prop :=
   (Classicism.Meta.Coalesced.StoneFan.CatalogueModel.model).IsModel ∧ (Classicism.Meta.Coalesced.StoneFan.CatalogueModel.model).HoldsAx (Classicism.Meta.Coalesced.StoneFan.CatalogueModel.revisedMP _)
+
+/-- `realizability-two-stack-bottoms`: □Modalized Relational Choice holds. -/
+def Models.realizability_two_stack_bottoms.necessary_modalized_relational_choice_r : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ (Classicism.TwoStack.witness).HoldsAx Classicism.P.NecModalizedRelationalChoice.schemaIn
+
+/-- `realizability-two-stack-bottoms`: □Axiom of Infinity (type e) holds. -/
+def Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_e : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ (Classicism.TwoStack.witness).HoldsAx Classicism.P.NecAxiomOfInfinityE.schemaIn
+
+/-- `realizability-two-stack-bottoms`: □Axiom of Infinity (type t) holds. -/
+def Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_t : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ (Classicism.TwoStack.witness).HoldsAx Classicism.P.NecAxiomOfInfinityT.schemaIn
+
+/-- `realizability-two-stack-bottoms`: B for sentences of Σ holds. -/
+def Models.realizability_two_stack_bottoms.signature_b_r : Prop :=
+  (Classicism.TwoStack.witness).Admitted ∧ (Classicism.TwoStack.witness).IsModel ∧ (Classicism.TwoStack.witness).HoldsAx (Classicism.Meta.AxiomSet.signatureB _)
+
+/-- `realizability-two-stack-bottoms`: Transversal Choice fails. -/
+def Models.realizability_two_stack_bottoms.transversal_choice_r : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ ¬ (Classicism.TwoStack.witness).HoldsAx Classicism.P.TransversalChoice.schemaIn
+
+/-- `realizability-two-stack-bottoms`: .2 fails. -/
+def Models.realizability_two_stack_bottoms.modal_dot_two : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ ¬ (Classicism.TwoStack.witness).HoldsAx Classicism.P.DotTwo.schemaIn
+
+/-- `realizability-two-stack-bottoms`: McKinsey fails. -/
+def Models.realizability_two_stack_bottoms.mckinsey : Prop :=
+  (Classicism.TwoStack.witness).IsModel ∧ ¬ (Classicism.TwoStack.witness).HoldsAx Classicism.P.McKinsey.schemaIn
+
+/-- `realizability-two-stack-bottoms`: Independence (signature Σ) fails. -/
+def Models.realizability_two_stack_bottoms.independence_signature_r : Prop :=
+  (Classicism.TwoStack.witness).Admitted ∧ (Classicism.TwoStack.witness).IsModel ∧ ¬ (Classicism.TwoStack.witness).HoldsAx (Classicism.Meta.AxiomSet.independence _)
 
 /-- `full-henkin-singleton-base`: Extensionality holds. -/
 def Models.full_henkin_singleton_base.extensionality_r : Prop :=

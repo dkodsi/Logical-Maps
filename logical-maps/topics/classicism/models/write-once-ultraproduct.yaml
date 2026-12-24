@@ -1,0 +1,33 @@
+id: write-once-ultraproduct
+name: An ultraproduct of write-once actions
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, An ultraproduct of write-once actions, 24 December 2026.
+source_names:
+- GPT-6.3 Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Take finitely supported relations on countably many coordinates, each writable at most once.
+  Combine finite fragments of the signature requirements by an ultraproduct.
+purpose: >-
+  Separates Grz with Logical Necessity from necessary Self-Atomicity at the propositional type.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [grz, logical-necessity-r]
+  fails: [necessary-self-atomicity-t]
+  writeup: write-once-ultraproduct
+  text: >-
+    Maximizing the number of written coordinates on a finite support gives Grz. A fresh
+    coordinate splits any nonzero proposition. One additional coordinate realizes any finite list
+    of failures of universal sentences at the specified constants.

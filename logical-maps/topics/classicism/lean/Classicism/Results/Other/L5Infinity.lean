@@ -44,12 +44,12 @@ theorem henkin_count_iff (m k : Nat) :
 theorem not_theorem_eq_count (i j : Nat) (hij : i < j) :
     ¬ Theorem (C.axioms ∪ empty) (Term.eq' (cntE (i + 1)) (cntE (j + 1))) := fun hd => by
   have H := (Henkin.model (Fin (i + 1))).theoremWith_holds (Henkin.isModel _)
-    (Premodel.holdsAx_empty _) hd
+    (Intensional.Premodel.holdsAx_empty _) hd
   have e := ((Henkin.model (Fin (i + 1))).holds_eq (Henkin.isModel _) _ _ _ _).1 H
   have h1 : (Henkin.model (Fin (i + 1))).HoldsSentence (cntE (i + 1)) :=
     (henkin_count_iff i (i + 1)).2 le_rfl
   have h2 : (Henkin.model (Fin (i + 1))).HoldsSentence (cntE (j + 1)) := by
-    unfold Premodel.HoldsSentence Premodel.Holds at h1 ⊢
+    unfold Intensional.Premodel.HoldsSentence Intensional.Premodel.Holds at h1 ⊢
     rw [← e]; exact h1
   have := (henkin_count_iff i (j + 1)).1 h2
   omega
@@ -60,7 +60,7 @@ theorem closedTypes_eq_count (i j : Nat) :
   rfl
 
 /-- In a model of Distinctness Maximalism, `A_{i+1}` and `A_{j+1}` differ for `i < j`. -/
-theorem sem_ne {W : Type} [SmallCategory W] (A : Premodel Signature.pure W) (hA : A.IsModel)
+theorem sem_ne {W : Type} [SmallCategory W] (A : Intensional.Premodel Signature.pure W) (hA : A.IsModel)
     (hAx : A.HoldsAx (distinctness empty)) (i j : Nat) (hij : i < j) :
     A.sem (𝟙 _) (cntE (i + 1)) .nil ≠ A.sem (𝟙 _) (cntE (j + 1)) .nil := fun e =>
   (A.holdsSentence_neg hA _).1

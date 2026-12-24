@@ -1,0 +1,34 @@
+id: block-preserving-with-zero
+name: Block-preserving maps with a zero
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Block-preserving maps with a zero, 24 December 2026.
+source_names:
+- GPT-6.3 Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use finitely pinned profiles for the monoid of block-preserving maps on one singleton and
+  countably many doublets, with a separate absorbing zero.
+purpose: >-
+  Separates 5-necessity from ND-necessity in the presence of McKinsey and Converse Witnessed
+  Possibility.
+sigma_scope: "Σ has one proposition constant interpreted as top"
+arguments:
+- id: construction
+  choice: uses
+  holds: [converse-witnessed-possibility-r, mckinsey]
+  fails: [five-implies-nd-necessity]
+  writeup: block-preserving-with-zero
+  text: >-
+    The zero gives McKinsey and all transports end at the same object. Moving the singleton into
+    a doublet has a left inverse. Any return to the singleton must collapse that doublet, giving
+    a fresh local guard.

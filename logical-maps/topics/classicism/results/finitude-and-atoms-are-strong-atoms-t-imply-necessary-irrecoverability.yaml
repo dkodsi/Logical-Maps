@@ -1,0 +1,30 @@
+id: finitude-and-atoms-are-strong-atoms-t-imply-necessary-irrecoverability
+premises:
+- finitude-r
+- atoms-are-strong-atoms-t
+conclusion: necessary-irrecoverability
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, a finite family of deciding propositions and necessary Irrecoverability, 24 December 2026.
+- GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, the stable cover argument for Strong Atomicity, 22 October 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+- Astra via Kodsi, 22 Oct
+references: []
+proof: >-
+  See the write-up. By [[finite-subrelations-and-minimal-instances]] and
+  [[internally-finite-rigid-power]], take a rigid property currently holding of bottom and
+  the propositional atoms. It is necessarily finite, necessarily consists of propositions
+  deciding every proposition, and necessarily has a true member. At any accessible point
+  and for any truth $p$, take a nonzero member $x\le p$ from which every reachable nonzero
+  member below $p$ can reach $x$. Two uses of weak inextensibility give
+  $x\le\Box(p\to\Diamond x)$, even for witnesses to the cover first available later.
+  Where $x$ holds it entails every truth there, giving the required recovery condition.
+notes: ''

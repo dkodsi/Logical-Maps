@@ -1,0 +1,32 @@
+id: necessary-potential-infinity-e-and-necessary-finite-weak-inextensibility-imply-necessary-self-atoms-are-strong-atoms
+premises:
+- necessary-potential-infinity-e
+- necessary-finite-weak-inextensibility-r
+conclusion: necessary-self-atoms-are-strong-atoms-r
+status: proved
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, excluding self-atoms by counting properties of individuals, 24 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, the true-atom argument for the Axiom of Infinity at type t, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Astra via Kodsi, 24 Dec
+references: []
+proof: >-
+  For $\sigma=e$ let $\nu=(\sigma t)t$. At any accessible point a true propositional
+  atom $p$ would make $\lambda u^\nu.p$ weakly inextensible. For a qualifying test $Z$,
+  $\forall u\,Zu$ is true by T and so is entailed by $p$. Thus the full $\nu$ domain would
+  be finite by Finite Weak Inextensibility and [[finite-relations]]. Its subfield
+  $\mathbb N_\sigma$ would be finite too, yet Potential Infinity makes successor injective
+  on that field and zero outside its range, contrary to [[potential-infinity-forms]] and
+  [[finite-subrelations-and-minimal-instances]]. There can therefore be no true atom
+  anywhere accessible. By 4, [[intensionality-r]] and [[atom-instance-proposition]], a
+  self-atom at any such point would be instantiated at a further point and give a true
+  propositional atom there. The necessary bridge follows vacuously.
+notes: ''

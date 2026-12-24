@@ -49,3 +49,20 @@ arguments:
     the singleton pin at the second. Each instance is two-hat necessary at the first site.
     The Barcan formula for 5-necessity gives its universal closure under that operator.
     The ordinary inclusion and maps back prevent two-hat necessity of the closure.
+- id: splitting-true-propositions
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [self-atoms-are-strong-atoms-t]
+  text: >-
+    At either site $C$, let $P$ be true and choose a two-element block
+    $\{x,y\}$ outside its initial finite pin. Its transposition preserves
+    the starting state. Track $x$ by a state $(D,a)$ with pin $\{a\}$,
+    cutoff zero, ordinary action sending $a$ to its image and all priority
+    letters stuttering. Output one just when $D=C$ and $a=x$.
+    Intersecting $P$ with this test gives a true lower bound that differs
+    from $P$ at the mandatory transposition. Thus no true proposition is
+    an atom. On a broad tree witnessing $\Box(p\to\mathrm{Atom}_t(p))$
+    this reasoning at each residual forces every retained bit of $p$ to
+    be zero. Hence $p$ is bottom, contrary to the possibility required
+    of a self-atom.

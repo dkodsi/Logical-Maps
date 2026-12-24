@@ -36,3 +36,24 @@ arguments:
     instance of Finite Weak Rigidity holds at the root and has denotation top
     in the exit model. The infinite inextensible property of unpaired individuals
     there defeats the box of Finite Inextensibility at the root.
+- id: barcan-and-the-fixed-exit
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-barcan-relational]
+  text: >-
+    In the exit choose distinct unpaired $z,y_0,y_1,\ldots$ away from
+    the designated point. Let $u_n$ test $h(z)=y_n$ at ordinary map $h$,
+    independently of the priority word. These propositions have pin
+    $\{z\}$ and are distinguished by maps changing only $z$.
+    Put $b_n=([\top],u_n)$ at the root. Give $X:tt$ full exit
+    coordinate. In its priority profile push $n$ at $H_{0,n}$, pop at
+    $R_0$ and die permanently on an empty pop, ignoring higher priorities.
+    Output the full domain except on a live singleton stack $n$, where
+    just $b_n$ is omitted. Matching pairs restore the state.
+    For a fixed argument $a$, its exit coordinate is unchanged by priority
+    moves and equals at most one $u_n$. Delete the corresponding entrance
+    at every live empty stack. The remaining tree is broad and $a$ is
+    accepted throughout, including in the exit. Thus $\forall a\,\Box Xa$.
+    But at every first entrance $H_{0,n}$ the local $b_n$ is omitted,
+    refuting $\Box\forall a\,Xa$. Hence even the local instance fails.

@@ -1,0 +1,36 @@
+id: protected-shift-letters
+name: "An exact shift before generic returns, free letters"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use one site with one individual, an exact return $j$, a shift $h$ and numerical entrances. A
+  numerical entrance followed by a return acts as a return followed by the shift. Compare numerical
+  subtrees modulo a free ultrafilter. Add a free letter per syntactic witness test and glue the
+  names on these subtrees.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [necessary-finite-inextensibility-r, necessary-axiom-of-infinity-t, modal-well-ordering-r,
+    necessity-of-second-order-analysis, logical-necessity-r, necessary-atomicity-r,
+    forcing-possibilism]
+  fails: [tame-rigidity-r, finite-weak-rigidity-r, barcan-t, possible-infinity-e,
+    analytic-necessitism, functional-choice-r]
+  writeup: protected-shift
+  text: >-
+    The return identifies original arguments on the shifted range. Before the shift the tester sees
+    only their projections. This permits an infinite weakly rigid field that loses weak
+    inextensibility on shifting, despite Finite Inextensibility.

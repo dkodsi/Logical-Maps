@@ -1,0 +1,37 @@
+id: hidden-limit-discrete
+name: "Hidden endpoint, discrete grades"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use the grades through $\omega+\omega$ with chronological ordinal addition capped at the
+  endpoint. Impose whole-extension stabilization along each of the two tails, with the second
+  settling to the endpoint. Use one site, one individual and top relations as names. Use one arrow
+  per grade.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [necessary-modal-dot-three, necessary-grz, second-order-analytic-necessitism,
+    modal-well-ordering-r, necessary-axiom-of-infinity-t, no-contingency-signature-r,
+    necessary-strong-atomicity-r, necessary-inextensible-comprehension-r, forcing-possibilism]
+  fails: [tame-rigidity-r, weak-rigid-comprehension-r, barcan-t, axiom-of-infinity-e,
+    countable-boolean-completeness-t, functional-choice-r]
+  writeup: hidden-limit
+  text: >-
+    A weakly rigid extension need only satisfy the tests visible at the initial position. After
+    shifting by $\omega$ the final limit can be reached by a further isolated grade. An additional
+    endpoint value then violates rigidity. The linear comparison of futures and settlement give .3
+    and Grz.

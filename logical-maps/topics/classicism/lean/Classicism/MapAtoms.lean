@@ -77,12 +77,12 @@ theorem not_atomsAreStrongAtomsT_consistent :
 /-- Self-Atomicity at `t` fails in a full model with an arrow `k` and a non-identity `j'` such that
 `k ≫ j' = k`: the only candidate below `{k}` is `{k}`, which after `k` is true and has the proper
 non-bottom part `{𝟙}`, so is not an atom there. -/
-theorem not_selfAtomicityT {C : Type} [SmallCategory C] {B : Premodel Signature.pure C} (M : B.IsModel) (hF : B.Full)
+theorem not_selfAtomicityT {C : Type} [SmallCategory C] {B : Intensional.Premodel Signature.pure C} (M : B.IsModel) (hF : B.Full)
     {V : C} (k : B.W₀ ⟶ V) (j' : V ⟶ V) (hne : j' ≠ 𝟙 V) (hk : k ≫ j' = k) :
     ¬ B.HoldsSentence P.SelfAtomicityT.quoted := by
   have sem_bot' : ∀ {Γ : Ctx} {W : C} (h : B.W₀ ⟶ W) (g : IEnv (B.Dom W) Γ),
       B.sem h (Term.bot : Formula Signature.pure Γ) g = ∅ := fun h g => B.sem_bot M h g
-  simp only [Premodel.HoldsSentence, P.SelfAtomicityT.quoted, B.holds_forall M, B.holds_imp M,
+  simp only [Intensional.Premodel.HoldsSentence, P.SelfAtomicityT.quoted, B.holds_forall M, B.holds_imp M,
     B.holds_exists M, B.holds_conj M, B.holds_neg M, B.holds_box M]
   simp only [B.holds_eq M, sem_var, sem_bot', B.sem_disj M, B.sem_neg M, IEnv.get, IEnv.get_map,
     B.incl_map]

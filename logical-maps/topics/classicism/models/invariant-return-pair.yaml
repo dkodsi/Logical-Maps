@@ -1,0 +1,40 @@
+id: invariant-return-pair
+name: "Invariant extensions with a common return, one component"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Give the root $R$ arbitrary extensions and one invariant extension at each recurrent paired site.
+  Give each such site an additional whole root value recovered on return. Evaluate at $R$. Use one
+  paired component and countably infinite individual domains. Use one fixed individual and top
+  relations as names.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [functional-choice-r, modal-five, necessary-modal-dot-three, boolean-completeness-r,
+    weak-rigid-comprehension-r, gallin-extensional-comprehension-r,
+    necessary-finite-inextensibility-r, necessary-atomicity-r, necessity-of-second-order-analysis,
+    necessary-truth-implies-five-necessity, truth-implies-two-hat-necessity,
+    necessary-axiom-of-infinity-e]
+  fails: [necessary-transversal-r, intensional-choice-r, necessary-relational-choice-r,
+    necessary-boolean-completeness-t, necessary-five-implies-two-hat-necessity,
+    atoms-are-self-atoms-t, analytic-necessitism, arithmetic-necessitism, axiom-of-infinity-t]
+  writeup: invariant-return
+  text: >-
+    The parent of each transported argument recovers the root input. Thus a current choice can be
+    implemented by a literal operation. Invariance of the incoming extensions still prevents some
+    necessary choices. The paired sites supply the accessible counterexamples to the stronger modal
+    and choice claims.

@@ -128,3 +128,5 @@ import Classicism.MapR6
 import Classicism.MapR3
 -- cloud/r4-external-stone (12 December 2026)
 import Classicism.MapR4Models
+-- Fitelson’s choice separation in action semantics, and necessary Infinity
+import Classicism.MapTwoStack

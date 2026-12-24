@@ -38,3 +38,50 @@ arguments:
     relation. The component now realizes Possibility+ for exactly the
     same individual assignments and signature names. Its possibilities
     remain possible at the root.
+- id: parity-at-the-maximalist-exit
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [two-hat-implies-nd-necessity]
+  text: >-
+    Give $p$ even parity of the number of priority-zero letters and
+    exit coordinate top. Ignore higher letters. Start a live counter
+    at zero, increment on entrances and decrement on returns, dying
+    permanently on a return at zero. Let $q$ mean live at depth zero
+    and $v$ mean live, both with exit bottom. Matching pairs restore
+    each state. Wherever $p$ is false, the old counter is dead or
+    live at positive depth $d$. In the first case $q$ is bottom.
+    In the second case start a fresh $v$ there. While the fresh counter
+    is live at depth $h$, the old one is at $d+h$. Hence wherever $q$
+    becomes true the fresh $v$ has become bottom. Thus
+    $\Box(\Diamond v\to\neg q)$, including at the exit. In either
+    case $\Box_{\ne}\neg q$ holds. Since $p$ has exit top this proves
+    $\Box(\Diamond_{\ne} q\to p)$, with $q$ true initially.
+    Conversely any true $b$ is possible after every $H_{0,n}$ by the
+    mandatory restoring return. There $p$ is false. No broad tree
+    witnesses $\Box(\Diamond b\to p)$, so $\Box_{\ne}p$ fails.
+- id: balanced-prefix-for-each-truth
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [truth-implies-five-necessity]
+  text: >-
+    Let $p$ be true and take an initially empty stack with the initial
+    cutoff of its priority representative. Above the current cutoff
+    letters stutter. Effective entrances push their priority as the new
+    cutoff, matching returns pop and unmatched returns kill the stack
+    permanently. Let $q$ test live emptiness and have exit bottom.
+    Whenever the stack returns live to its base, the priority residual
+    of $p$ is restored. Indeed each push bounds the residual cutoff by
+    the new priority, and each matching return restores the preceding
+    residual, including after nested balanced excursions.
+    Hence wherever $p$ fails in the priority tree the stack is dead or
+    nonempty. In the former case $q$ is bottom. In the latter start a
+    fresh stack at the exposed cutoff, testing survival by a proposition
+    $v$ with exit bottom. While live it tracks just the frames added
+    above the exposed one. Popping that frame kills it. Thus whenever
+    $q$ becomes true, $v$ has become bottom, proving
+    $\Box(\Diamond v\to\neg q)$, including at the exit. Consequently
+    $\Diamond_{\ne}q$ fails in both cases, and it fails throughout the
+    exit since $q$ has exit bottom. The true $q$ therefore witnesses
+    two-hat necessity of $p$, which implies $\Box_5p$ in C.

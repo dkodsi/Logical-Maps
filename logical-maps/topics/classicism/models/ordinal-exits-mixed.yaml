@@ -1,0 +1,42 @@
+id: ordinal-exits-mixed
+name: "Descending ordinal states with exits, mixed targets"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Equip each state in the descending ordinal construction with sequences of whole values in
+  specified exit systems. Compare these values cofinitely at each node of a broad tree. Evaluate at
+  the source. Alongside the finite target include additive natural-number time and the paired
+  integer stages, restricting the incoming profiles as in the proof. Glue the names at sentence
+  resets.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [grz, finite-weak-inextensibility-r, axiom-of-infinity-e, axiom-of-infinity-t,
+    atomlessness, witnessed-possibility-r, necessity-of-second-order-analysis]
+  fails: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t, necessary-atomlessness,
+    necessary-atoms-are-self-atoms-t, necessary-atoms-are-strong-atoms-t, self-atoms-are-atoms-t,
+    self-atoms-are-strong-atoms-t, analytic-necessitism, modal-dot-two,
+    countable-boolean-completeness-t, transversal-r, relational-choice-r, intensional-choice-r,
+    possibly-witnessed-possibility-r, necessary-grz, necessary-mckinsey,
+    necessary-irrecoverability, necessary-finite-rigidity-r,
+    necessary-five-implies-two-hat-necessity]
+  writeup: ordinal-exits
+  text: >-
+    Terms use the old state products and evaluate the exit coordinates in their own full domains.
+    The exit images are closed under those evaluations. A necessary assertion must hold throughout
+    the appropriate cofinite sets of exits, allowing local finiteness and infinity tests to
+    separate.

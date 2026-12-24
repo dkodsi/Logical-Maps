@@ -77,7 +77,7 @@ theorem box_not_fregean_consistent :
     fun a ha => ha.elim (fun h => h.elim) fun h => by
       rw [show a = Term.box (Term.neg P.FregeanAxiom.quoted) from h]
       exact Premodel.holdsSentence_box_of_npc M rfl
-        ((Premodel.holdsSentence_neg A M _).2 fun hf => invol_not_fregean fun _ e => e ▸ hf)
+        ((Intensional.Premodel.holdsSentence_neg A M _).2 fun hf => invol_not_fregean fun _ e => e ▸ hf)
 
 end AdvancedModalWitness
 

@@ -1,0 +1,50 @@
+id: terminal-floor-stack
+name: A reduced-power stack with a terminal floor
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, a reduced-power stack with a terminal floor, 24 December 2026.
+- The construction of [[reduced-power-stack]] by Claude Fable 5.2 (Anthropic), prompted by Cian Dorr.
+source_names:
+- GPT-6.3 Astra via Kodsi, 24 Dec
+- Fable 5.2 via Dorr, 11 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Use one individual at depths $0,1,\ldots$ and evaluate at depth one.
+  A relation has a layer at its depth and each lower depth. At positive
+  depth a layer specifies extensions on finite entrance words, modulo
+  agreement on a tree with cofinitely many children at each node.
+  An entrance adds a layer, a return deletes one, and at zero there
+  is just the current extension. The propositional constant denotes top.
+purpose: >-
+  A terminal return secures McKinsey while the entrances at positive
+  depths separate inextensibility from weak inextensibility for infinite relations.
+sigma_scope: "Σ consisting of a single propositional constant"
+arguments:
+- id: terminal-returns
+  choice: free
+  holds: [necessary-mckinsey]
+  fails: [necessary-finite-weak-inextensibility-r]
+  writeup: terminal-floor-stack
+  text: >-
+    Every proposition returns to a definite truth value at the terminal
+    depth. At depth one a property holding of every proposition only at
+    the present row is infinite and weakly inextensible.
+- id: distinct-omissions
+  choice: uses
+  holds: [necessary-finite-inextensibility-r]
+  writeup: terminal-floor-stack
+  text: >-
+    Weak inextensibility at cofinitely many children forces their
+    extensions to cover the original extension on return. If it is
+    infinite, omit one child member at each such child, with distinct
+    returns. The resulting tester accepts each original member necessarily
+    but violates necessary inclusion.

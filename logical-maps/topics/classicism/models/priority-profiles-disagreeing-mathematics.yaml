@@ -105,3 +105,34 @@ arguments:
     parts. Give their stack propositions bottom components. Delete the least
     accepted entrance of each part from any upper bound. This strictly shrinks
     the priority coordinate while preserving all the upper-bound tests.
+- id: pure-disagreement
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [pure-b-r]
+  text: >-
+    Use the closed pure sentence $A$ saying that some family $L$ of
+    individual properties contains exactly one property of each current
+    extension, and every subfamily of $L$ either injects into the
+    individuals or is in bijection with $L$. Express both comparisons by
+    relational graphs. Internally in each ordinary component the constant
+    profiles give such representatives, and taking extensions identifies
+    any such system with the internal power set of $\omega$. Current
+    fullness realizes all internal subfamilies and comparison graphs.
+    Hence $A$ expresses the component's continuum hypothesis. It holds in
+    $K^+$ and fails in $K^-$. Thus $P=\neg\Box A\wedge\neg\Box\neg A$
+    is true at the enlarged root. In $K^+$ a closed pure sentence has
+    constant profile by the shift law on the empty environment, so $A$
+    is top and $P$ is bottom. The $K^+$ coordinate of $\Diamond P$
+    therefore prevents $\Box\Diamond P$ at the root.
+- id: incompatible-component-values
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-modal-dot-two]
+  text: >-
+    Take $p$ with constant false priority profile, top in $K^0$ and
+    bottom in $K^+$ and $K^-$. The $K^0$ coordinate of $\Box p$ is top,
+    so $\Diamond\Box p$ holds. The $K^+$ coordinate of $\Diamond p$
+    is bottom, so $\Box\Diamond p$ fails. This refutes the universal
+    sentence at the root and therefore its necessity.

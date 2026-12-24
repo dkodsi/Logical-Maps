@@ -54,3 +54,62 @@ arguments:
     live prefix, returning to balance kills a fresh prefix test whose
     terminal bits are all false. The mandatory matching returns after
     every first index-zero entrance defeat each witness to ND-necessity.
+- id: atoms-at-the-terminals
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  holds: [atoms-are-self-atoms-t]
+  text: >-
+    The order is the product of broad-tree implication and inclusion
+    of terminal supports. For any nonzero priority class $[P]$, choose
+    $j<k$ above the initial cutoff of $P$. Start an empty stack of
+    cutoff $k$, using the top priority as cutoff on nonempty stacks.
+    Higher letters stutter, effective entrances push their priority and
+    matching returns pop. An unmatched effective return freezes the output
+    forever at one if it was $R_j$ on the empty stack and zero otherwise.
+    Output zero while live. This tester satisfies both priority laws by
+    restoration and stuttering. Intersecting $P$ with it leaves residual
+    $P$ at $R_j$ and zero at $R_k$, whereas both returns fix $P$.
+    Both are mandatory with broad continuations. Thus every nonzero
+    priority part splits, so even the full priority part with empty
+    terminal support has no atom below it. The only atoms are single
+    terminal supports with zero priority part. Each is possible and the
+    implication from its truth to its being an atom holds throughout the
+    priority tree and at every terminal, since the supporting terminal
+    has just two propositions.
+- id: countable-family-without-a-join
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    Let $P_C$ have false terminal bits. Start a live empty stack ignoring
+    positive priorities. Push $n$ on $H_{0,n}$ and pop on $R_0$, dying
+    permanently on an empty pop. Output one exactly for a live singleton
+    stack labelled in $C$. Cutoff zero and restoration after matching pairs
+    give the profile laws. Partition the columns into infinite blocks
+    $B_k=\{2^k(2m+1)-1:m\in\mathbb N\}$. The $P_{B_k}$ are distinct by
+    the first entrances. Constant priority tables with empty terminal
+    relations give both the family and its injection sending $P_{B_k}$
+    to the $k$th Frege numeral at $t$.
+    Any upper bound $z$ is true at cofinitely many $H_{0,n}$ in each
+    block. Pick the least such $n_k$ in each and let $D=\{n_k:k\in\mathbb N\}$.
+    Then $z\wedge\neg P_D$ is strictly smaller, since every broad tree
+    retains some $H_{0,n_k}$. For each fixed $k$ delete $H_{0,n_k}$
+    at every node of the tree witnessing $P_{B_k}\le z$. It remains
+    broad, and the common stack cannot display the only label in
+    $B_k\cap D$. Thus the smaller bound still works, with terminal bits
+    unchanged.
+- id: terminal-third-numeral
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [necessary-potential-infinity-t]
+  text: >-
+    In any terminal the third successor of zero at $t$ belongs to
+    every inductive property by three applications of successor closure.
+    Its instances would have three members, by the definition of successor
+    using deletion. There are just two propositions at the terminal,
+    so existence of an instance is false and even impossible there.
+    The universal sentence has a false terminal coordinate, refuting
+    its necessity at the root.

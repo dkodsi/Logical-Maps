@@ -1,0 +1,38 @@
+id: tagged-prefix-cuts
+name: "Paired prefix cuts with filtered copies, paired site"
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: >-
+  Take doublets indexed by countable ordinals at $W$ and adjoin a singleton at $V$. Use the
+  inclusion and cuts fixing an initial segment and collapsing its complement. Compare tagged copies
+  of each threshold on a common ultrafilter of columns. Individuals form a separate uncountable
+  set. Use countable supports and the terminal exit, evaluating at $W$. Interpret names by a fixed
+  individual and top relations.
+sigma_scope: "any Σ"
+arguments:
+- id: construction
+  choice: uses
+  holds: [necessary-finite-weak-inextensibility-r, necessary-axiom-of-infinity-e,
+    necessary-axiom-of-infinity-t, necessity-of-second-order-analysis, necessity-of-arithmetic,
+    necessary-modal-dot-three, necessary-atomicity-r, necessary-intensional-choice-r,
+    necessary-transversal-r, necessary-truth-implies-five-necessity, necessary-mckinsey]
+  fails: [five-implies-two-hat-necessity, relational-choice-r, analytic-necessitism,
+    countable-boolean-completeness-t, self-atomicity-t, irrecoverability, pure-b-r]
+  writeup: tagged-prefix-cuts
+  text: >-
+    Finite pins distinguish the singleton at the inclusion. The filtered copies allow omissions at
+    two sufficiently high thresholds, preserving Finite Weak Inextensibility. The plain ranks and
+    the tagged ranks give the comparison of possible continuations.
