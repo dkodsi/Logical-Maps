@@ -590,12 +590,13 @@ class="math inline">F_f=fA</span> (transport the whole tuple, including
 any relational entries). Weak persistence gives <span
 class="math inline">fA\subseteq F_f</span>. For a finite <span
 class="math inline">S\supseteq N</span>, use the auxiliary profile <span
-class="math display">B_S(A)_f=\{tz:z\in A,\ t|_S=f|_S\}.</span> It is
-<span class="math inline">S</span>-pinned and left equivariant by
-composing with target permutations. It necessarily contains each current
-member of <span class="math inline">F</span>, so weak inextensibility
-gives <span class="math inline">F\le B_S(A)</span>. Conversely <span
-class="math inline">F_f</span> contains each <span
+class="math display">
+B_S(A)_f=\{tz:z\in A,\ t|_S=f|_S\}.
+</span> It is <span class="math inline">S</span>-pinned and left
+equivariant by composing with target permutations. It necessarily
+contains each current member of <span class="math inline">F</span>, so
+weak inextensibility gives <span class="math inline">F\le B_S(A)</span>.
+Conversely <span class="math inline">F_f</span> contains each <span
 class="math inline">tz</span> in the displayed set by weak persistence
 at <span class="math inline">t</span> and pinning of <span
 class="math inline">F</span>. Thus this is also a description of <span
@@ -720,143 +721,15 @@ types and relation types.</p>
 Kodsi’s direction, 27 November 2026, with independent checks by two
 other Codex agents. The model construction and the earlier local Boolean
 refutation retain their original attributions.</p>
+<h2 id="left-open">Left open</h2>
+<p>Rigid Power, Rigid Rigidity and their weak forms remain open in this
+model. The exact image criterion above reduces the powers question to
+lifting rigid subrelations of transported bounds.</p>
 <p>The truth-collapse argument above applies at the single object for
 every proposition parameter there. The box of the closed truth-collapse
 schema therefore holds too. Combined with necessary Tame Rigidity and
 the original failure of Transversal, this separates the conjunction of
 the two necessary schemata from Transversal.</p>
-<h2 id="failure-of-weakly-rigid-weak-rigidity">Failure of Weakly Rigid
-Weak Rigidity</h2>
-<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
-The separate check by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
-supplied the shorter lifting step using a finite pin.</p>
-<p>Take the individuals to be the moving base. The proof uses no
-signature constants, so it applies both to the independent pair and to
-the top interpretation. At type <span
-class="math inline">\rho=eettt</span> we show that <span
-class="math inline">W=\lambda X^\rho\,
-.\,\operatorname{WeaklyRigid}(X)</span> fails weak inextensibility at
-the identity.</p>
-<p>Write <span class="math inline">M</span> for the monoid. The
-proposition <span class="math inline">[x=c]=\{h\in M:hx=hc\}</span> is
-symmetric and pinned by <span class="math inline">\{x,c\}</span>, and
-<span class="math inline">h[x=c]=[hx=hc]</span>. It is nonbottom exactly
-when <span class="math inline">x\mathrel E c</span>. We use the finite
-extension fact above throughout. Every finite prescription reflecting
-<span class="math inline">E</span> extends to an arrow.</p>
-<p><strong>A weakly rigid relation.</strong> For marks <span
-class="math inline">c_0,c_1</span> in different classes define <span
-class="math inline">A(c_0,c_1)</span> on tuples <span
-class="math inline">(x,y,p,q)</span> as follows. If <span
-class="math inline">x\mathrel E c_i</span>, the label <span
-class="math inline">p</span> is either <span
-class="math inline">\bot</span> (bit <span
-class="math inline">r=0</span>) or <span
-class="math inline">[x=c_i]</span> (bit <span
-class="math inline">r=1</span>). Outside both classes <span
-class="math inline">p</span> must be <span
-class="math inline">\bot</span> and has no bit. Use the same rule for
-<span class="math inline">y,q</span> with index <span
-class="math inline">j</span> and bit <span class="math inline">s</span>.
-Whenever both bits exist impose <span class="math display">r+s=ij\pmod
-2.</span> For every <span class="math inline">k\in M</span> we have the
-direct-image identity <span
-class="math display">kA(c_0,c_1)=A(kc_0,kc_1).</span> Indeed reflection
-prevents a coordinate from entering a marked class from outside it.
-Leaving one sends its equality label to bottom. Surviving bits are
-preserved. Conversely take any preimages of the two target individuals.
-Retain every surviving bit. If the source equation applies but a bit is
-lost, choose the lost bits to solve the equation. This always works,
-even when the two individuals coincide, since their labels are separate
-arguments.</p>
-<p>Fix marks <span class="math inline">a_0,a_1</span> in different
-classes. Put <span class="math inline">R_h=A(ha_0,ha_1)</span>. This is
-symmetric and pinned by the marks. The identity just proved gives <span
-class="math inline">R_h=hR_1</span>. Hence <span
-class="math inline">R</span> is weakly persistent and any tester
-necessarily covering its actual members includes it at every arrow. Thus
-<span class="math inline">R</span> is weakly rigid.</p>
-<p><strong>A tester for <span class="math inline">W</span>.</strong>
-Write <span class="math inline">U=W_1</span>. The closed pure term <span
-class="math inline">W</span> has <span class="math inline">W_h=U</span>
-at every arrow since the model has one object. For distinct <span
-class="math inline">u_0,u_1</span> in one class put <span
-class="math inline">S=\{u_0,u_1\}</span> and <span
-class="math display">Z_h=\{tF:F\in U,\ t\in M,\ t|_S=h|_S\}.</span> This
-profile is pinned by <span class="math inline">S</span> and symmetric by
-left composition with automorphisms. It necessarily covers each actual
-member of <span class="math inline">W</span> by taking <span
-class="math inline">t=h</span>. Extend <span
-class="math inline">u_i\mapsto a_i</span> to an arrow <span
-class="math inline">f</span>. We show <span class="math inline">R\notin
-Z_f</span>, although <span class="math inline">R\in W_f</span>.</p>
-<p>Suppose <span class="math inline">R=tF</span> with <span
-class="math inline">F\in U</span> and <span
-class="math inline">tu_i=a_i</span>. Enlarge a finite pin <span
-class="math inline">N</span> of <span class="math inline">F</span> to
-include <span class="math inline">S</span>. Take distinct <span
-class="math inline">x,y\in[a_0]</span> outside <span
-class="math inline">tN</span>. Then <span
-class="math inline">(x,y,\bot,\bot)\in R_1=F_t</span>. Apply the earlier
-tester <span class="math inline">B_N(F_1)</span> to <span
-class="math inline">F</span>. Weak inextensibility supplies an arrow
-<span class="math inline">\ell</span> agreeing with <span
-class="math inline">t</span> on <span class="math inline">N</span> and a
-tuple <span class="math inline">(v,w,P,Q)\in F_1</span> mapping under
-<span class="math inline">\ell</span> to <span
-class="math inline">(x,y,\bot,\bot)</span>. Thus <span
-class="math inline">v,w</span> are distinct, outside <span
-class="math inline">N</span> and in the class of <span
-class="math inline">u_0,u_1</span> by reflection.</p>
-<p><strong>The four equations.</strong> Take <span
-class="math inline">L</span> to be <span
-class="math inline">N\cup\{v,w\}</span> together with finite pins of
-<span class="math inline">P,Q</span>. Choose four distinct fresh points
-<span class="math inline">x_i,y_i</span> in <span
-class="math inline">[a_i]</span> for <span
-class="math inline">i=0,1</span>, all outside <span
-class="math inline">\ell L</span>. For each <span
-class="math inline">i,j</span> extend the prescription agreeing with
-<span class="math inline">\ell</span> on <span
-class="math inline">L\setminus\{v,w\}</span> and sending <span
-class="math inline">v,w</span> to <span
-class="math inline">x_i,y_j</span> to an arrow <span
-class="math inline">h_{ij}</span>. It reflects <span
-class="math inline">E</span> because all prescribed values in the marked
-classes have sources in the class of <span
-class="math inline">u_0,u_1</span>. Pinning gives <span
-class="math inline">F_{h_{ij}}=F_t=R_1</span>. Weak persistence of <span
-class="math inline">F</span> therefore puts <span
-class="math inline">(x_i,y_j,h_{ij}P,h_{ij}Q)</span> in <span
-class="math inline">A(a_0,a_1)</span>. Write its bits as <span
-class="math inline">r_{ij},s_{ij}</span>.</p>
-<p>Fix <span class="math inline">i</span>. For each <span
-class="math inline">j</span> choose a continuation <span
-class="math inline">k_j</span> fixing <span
-class="math inline">\ell(L\setminus\{v,w\})</span>, sending <span
-class="math inline">x_i</span> to <span class="math inline">a_i</span>
-and <span class="math inline">y_j</span> to a common point <span
-class="math inline">d</span> in a fresh class. These prescriptions
-reflect <span class="math inline">E</span>, even for <span
-class="math inline">i=j</span>, since an arrow may split a class. The
-composites <span class="math inline">k_0h_{i0}</span> and <span
-class="math inline">k_1h_{i1}</span> agree on <span
-class="math inline">L</span>, so their transports of <span
-class="math inline">P</span> agree. This reads out the bit, giving <span
-class="math inline">\top</span> for <span class="math inline">1</span>
-and <span class="math inline">\bot</span> for <span
-class="math inline">0</span>. Hence <span
-class="math inline">r_{i0}=r_{i1}</span>. Fixing <span
-class="math inline">j</span> and sending <span
-class="math inline">y_j</span> to <span class="math inline">a_j</span>
-and <span class="math inline">x_i</span> to <span
-class="math inline">d</span> gives <span
-class="math inline">s_{0j}=s_{1j}</span>. Thus the equations would read
-<span class="math inline">r_i+s_j=ij</span> for all four pairs. Adding
-them modulo two gives <span class="math inline">0=1</span>.</p>
-<p>This proves <span class="math inline">W\not\le Z</span>, refuting
-Weakly Rigid Weak Rigidity. The argument uses moving individuals and
-leaves the singleton variants untreated.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Boolean Completeness does not imply Rigid

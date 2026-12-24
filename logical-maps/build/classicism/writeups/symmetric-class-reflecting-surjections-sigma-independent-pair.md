@@ -1,6 +1,6 @@
 # Symmetric ideally-full model: class-reflecting surjections of infinitely many infinite classes [Σ independent pair]
 
-<p class='cert'>Model — Source: Misc.; produced by Cian Dorr, 16 October 2026 (the model, with infinitely many infinite classes, arrows collapsing only within a class and symmetries preserving the classes), with Claude Opus 5.5 (Anthropic), who fixed the arrows and wrote the verification; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16 October 2026; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, separate check of the parity counterexample and the finite-pin lifting step for the independent-pair signature, 24 December 2026.</p>
+<p class='cert'>Model — Source: Misc.; produced by Cian Dorr, 16 October 2026 (the model, with infinitely many infinite classes, arrows collapsing only within a class and symmetries preserving the classes), with Claude Opus 5.5 (Anthropic), who fixed the arrows and wrote the verification; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16 October 2026.</p>
 
 ## Package
 
@@ -28,7 +28,6 @@
 - **¬ Intensional Choice.** If a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
 - **¬ Modalized Relational Choice.** Every necessarily serial relation is entailed by a necessarily functional relation.
 - **¬ Weakly Inextensible Comprehension.** Every relation, including a proposition, is coextensive with a weakly inextensible one.
-- **¬ Weakly Rigid Weak Rigidity.** Being weakly rigid is a weakly rigid property of relations, including propositions.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
 - **¬ Finite Rigidity.** Every rigid relation, including a proposition, is finite.
 - **¬ Modal Freedom (signature Σ).** For pure formulas P and Q with free variables among the disjoint tuples x and y, and distinct constants c and d of matching types, if P is possible at c and Q is possible at d then P and Q are jointly possible there.
@@ -96,12 +95,6 @@ At type $e\to t$, for $X:=\lambda x\, .\,\neg\, x\mathrel E n_0$, in the domain 
 A weakly rigid relation has exact direct-image extensions. Choose preimages of the finitely many target points pinning a proposed new member, and move its other involved classes to target classes with distinct fresh source ancestors. A reflecting finite prescription then lifts that member to the actual extension. For countable joins, all members of a numerically indexed family are fixed by the stabilizer of the indexing pin. Each is genuinely pinned by that set: compare two maps agreeing there with one common extension that splits each source class into only finitely many target classes. Their rowwise union is therefore an admitted supremum.
 
 *Write-up: [symmetric-class-reflecting-surjections](symmetric-class-reflecting-surjections.html). Address: `symmetric-class-reflecting-surjections-sigma-independent-pair#tame-and-countable-joins`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, with two independent Codex reviews, 2026-11-27.*
-
-### Fails Weakly Rigid Weak Rigidity.
-
-Label two individuals by propositions. In two marked classes $i,j$ the label bits satisfy $r+s=ij$ modulo two. Splitting a class can erase a bit, so the relation has exact direct images. But it cannot be the transport of a weakly rigid relation along an arrow that separates the two marks. Further arrows isolate either bit and force all four parity equations on just four bits, a contradiction. A tester pinned by the two source points thus refutes weak inextensibility of the weak-rigidity predicate.
-
-*Write-up: [symmetric-class-reflecting-surjections](symmetric-class-reflecting-surjections.html). Address: `symmetric-class-reflecting-surjections-sigma-independent-pair#parity-under-splitting`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
 
 ### Fails Relational Choice.
 
@@ -240,13 +233,12 @@ Let $p$ be pinned down by $N$ and $h$ settled on $N$. A later world $m\circ h$ a
 
 ## Notes
 
-Found on 16 October 2026 to show that the closed pure sentence "each individual is contingently distinct from some other, but no functional relation takes each individual to an individual contingently distinct from it" is consistent with C, a premise of maximalism-incompatible-with-modalized-relational-choice. Unlike symmetric-infinite-classes, whose arrows are all surjections, its arrows never merge classes; that makes every truth ND-necessary there, and it separates the Truth-implies-necessity principles from Transversal. The nearest recorded model, symmetric-all-surjections (Base 1), differs from it on Transversal. Boolean Completeness, Inextensible and Weakly Inextensible Comprehension fail (added later on 16 October), the arguments for them in symmetric-all-surjections needing arrows that cannot split a class. A subsequent argument establishes necessary Countable Boolean Completeness and necessary Tame Rigidity at all types. With the base individuals, the parity argument now refutes Weakly Rigid Weak Rigidity for both signatures. No Lean verification is claimed.
+Found on 16 October 2026 to show that the closed pure sentence "each individual is contingently distinct from some other, but no functional relation takes each individual to an individual contingently distinct from it" is consistent with C, a premise of maximalism-incompatible-with-modalized-relational-choice. Unlike symmetric-infinite-classes, whose arrows are all surjections, its arrows never merge classes; that makes every truth ND-necessary there, and it separates the Truth-implies-necessity principles from Transversal. The nearest recorded model, symmetric-all-surjections (Base 1), differs from it on Transversal. Boolean Completeness, Inextensible and Weakly Inextensible Comprehension fail (added later on 16 October), the arguments for them in symmetric-all-surjections needing arrows that cannot split a class. A subsequent argument establishes necessary Countable Boolean Completeness and necessary Tame Rigidity at all types. Rigid Power, Rigid Rigidity and their weak forms remain open here. No Lean verification is claimed.
 
 ## Sources
 
 - **Dorr 16 Oct** — Cian Dorr, construction of 16 October 2026, with Claude Opus 5.5 (Anthropic); verification in the write-up.
 - **BC does not imply RC** — Cian Dorr, Boolean Completeness does not imply Rigid Comprehension, draft of 30 July 2026, §3 (symmetric ideally-full models), Definitions 15–18, p. 8, and Proposition 20.
-- **GPT-6.3 Astra via Kodsi, 24 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, parity obstruction to Weakly Rigid Weak Rigidity with the base individuals, 24 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/symmetric-class-reflecting-surjections.yaml</code></p>
 
