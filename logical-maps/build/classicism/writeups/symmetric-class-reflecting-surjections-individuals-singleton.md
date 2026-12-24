@@ -1,6 +1,6 @@
 # Symmetric ideally-full model: class-reflecting surjections of infinitely many infinite classes [one individual]
 
-<p class='cert'>Model — Source: Misc.; produced by Cian Dorr, 16 October 2026 (the model, with infinitely many infinite classes, arrows collapsing only within a class and symmetries preserving the classes), with Claude Opus 5.5 (Anthropic), who fixed the arrows and wrote the verification; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16 October 2026.</p>
+<p class='cert'>Model — Source: Misc.; produced by Cian Dorr, 16 October 2026 (the model, with infinitely many infinite classes, arrows collapsing only within a class and symmetries preserving the classes), with Claude Opus 5.5 (Anthropic), who fixed the arrows and wrote the verification; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 16 October 2026; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, separate check of the parity counterexample and the finite-pin lifting step for the independent-pair signature, 24 December 2026.</p>
 
 ## Package
 
@@ -173,12 +173,13 @@ Each constant of Σ denotes what the closed pure term $\top_\tau$ of its type de
 
 ## Notes
 
-Found on 16 October 2026 to show that the closed pure sentence "each individual is contingently distinct from some other, but no functional relation takes each individual to an individual contingently distinct from it" is consistent with C, a premise of maximalism-incompatible-with-modalized-relational-choice. Unlike symmetric-infinite-classes, whose arrows are all surjections, its arrows never merge classes; that makes every truth ND-necessary there, and it separates the Truth-implies-necessity principles from Transversal. The nearest recorded model, symmetric-all-surjections (Base 1), differs from it on Transversal. Boolean Completeness, Inextensible and Weakly Inextensible Comprehension fail (added later on 16 October), the arguments for them in symmetric-all-surjections needing arrows that cannot split a class. A subsequent argument establishes necessary Countable Boolean Completeness and necessary Tame Rigidity at all types. Rigid Power, Rigid Rigidity and their weak forms remain open here. No Lean verification is claimed.
+Found on 16 October 2026 to show that the closed pure sentence "each individual is contingently distinct from some other, but no functional relation takes each individual to an individual contingently distinct from it" is consistent with C, a premise of maximalism-incompatible-with-modalized-relational-choice. Unlike symmetric-infinite-classes, whose arrows are all surjections, its arrows never merge classes; that makes every truth ND-necessary there, and it separates the Truth-implies-necessity principles from Transversal. The nearest recorded model, symmetric-all-surjections (Base 1), differs from it on Transversal. Boolean Completeness, Inextensible and Weakly Inextensible Comprehension fail (added later on 16 October), the arguments for them in symmetric-all-surjections needing arrows that cannot split a class. A subsequent argument establishes necessary Countable Boolean Completeness and necessary Tame Rigidity at all types. With the base individuals, the parity argument now refutes Weakly Rigid Weak Rigidity for both signatures. No Lean verification is claimed.
 
 ## Sources
 
 - **Dorr 16 Oct** — Cian Dorr, construction of 16 October 2026, with Claude Opus 5.5 (Anthropic); verification in the write-up.
 - **BC does not imply RC** — Cian Dorr, Boolean Completeness does not imply Rigid Comprehension, draft of 30 July 2026, §3 (symmetric ideally-full models), Definitions 15–18, p. 8, and Proposition 20.
+- **GPT-6.3 Astra via Kodsi, 24 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, parity obstruction to Weakly Rigid Weak Rigidity with the base individuals, 24 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/symmetric-class-reflecting-surjections.yaml</code></p>
 

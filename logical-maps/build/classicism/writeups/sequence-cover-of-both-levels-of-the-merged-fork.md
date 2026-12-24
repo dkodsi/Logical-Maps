@@ -11,6 +11,7 @@
 - **□Strong Actuality.** Necessarily, there is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
 - **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
+- **□Truths are 5-necessary.** Necessarily, every truth is 5-necessary: necessary under every S5 operator. In C this is the identity $\Box_5=\lambda p\, .\,p$.
 - **¬ □Atoms are strong atoms (type t).** Necessarily, every atom is a strong atom.
 - **¬ □BF (type t).** Necessarily, if every proposition necessarily has a property, then necessarily every proposition has it.
 
@@ -33,6 +34,12 @@ A nonempty middle or extension at the terminal now occurs at an isolated copy, a
 Individuals are singletons throughout. Full actual extensions make infinite algebras large relative to the finite ordinal benchmark; the independent isolated sequence indices provide enough scalar atoms to represent every finite algebra.
 
 *Write-up: [countable-bases-and-mathematical-possibilism](countable-bases-and-mathematical-possibilism.html). Address: `sequence-cover-of-both-levels-of-the-merged-fork#ordinal-benchmark-and-scalar-intervals`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds □Truths are 5-necessary.
+
+At every object $W$ the scalar $s=\{1_W\}$ is admitted. The old domains are full, and at the root take the true actual bit and bottom in every old and sequence coordinate. Every nonidentity arrow goes strictly forward through the levels of the cover and fork, so it transports $\neg s$ to top. For any local $X$ satisfying the necessary N, K and B laws put $Dq=\neg X\neg q$. At every nonidentity arrow N gives $X\neg s$, hence $Ds\le s$. At $W$ the B law gives $XDs$ since $s$ is true. For any local truth $p$ we have $Ds\le s\le p$, so N gives $X(Ds\to p)$ and K yields $Xp$. This proves $\Box_5p$ for every such $p$ at every object reached from the root.
+
+*Address: `sequence-cover-of-both-levels-of-the-merged-fork#identity-events-and-five-necessity`. By OpenAI Codex, prompted by Daniel Kodsi, 2026-12-24.*
 
 
 ## Sources
