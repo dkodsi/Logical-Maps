@@ -5,7 +5,9 @@ certificate:
   produced_by: Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), construction,
     proofs and Isabelle/HOL verification, 23 December 2026
   recorded_by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson, 23 December 2026
-  checked_by: []
+  checked_by:
+  - Isabelle/HOL verification by Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI),
+    of the verdicts on the choice principles
   date: '2026-12-23'
 sources:
 - Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice without
@@ -106,3 +108,5 @@ notes: >-
   The verdicts on the four choice principles, including the failure of [[transversal-r]] at every type,
   are verified in Isabelle/HOL, for a version of this model with other sets in place of $W$, $\omega_2$ and
   the codes. All verdicts hold for every choice of $M$. The model is not given as an action model.
+  There is no Lean proof yet. The [Isabelle sources](https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice)
+  are a starting point for one, and the README of the map's Lean project suggests a plan.
