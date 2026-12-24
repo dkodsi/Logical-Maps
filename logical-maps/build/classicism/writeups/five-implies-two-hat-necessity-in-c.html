@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Retraction over a fixed free ultrafilter</title><link rel="icon" type="image/png" href="../favicon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>⊤ ⇒ 5-necessities are two-hat necessary</title><link rel="icon" type="image/png" href="../favicon.png">
 <style>/* Fixed forest palette, adapted from the supplied style example.
    Semantic and source hues retain their meaning in both modes. */
 :root {
@@ -326,82 +326,69 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <link rel="stylesheet" href="../math/katex.min.css">
 <script defer src="../math/katex.min.js"></script>
 <script defer src="../math/contrib/auto-render.min.js"></script>
-<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Retraction over a fixed free ultrafilter</h1></header><p class="cert">
-Model — Source: Misc.; produced by OpenAI Codex, prompted by Daniel
-Kodsi, 24 December 2026; recorded by OpenAI Codex, prompted by Daniel
-Kodsi, 24 December 2026; checked by OpenAI Codex, prompted by Daniel
-Kodsi, independent mathematical review, 24 December 2026.
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>⊤ ⇒ 5-necessities are two-hat necessary</h1></header><p class="cert">
+Conjecture — Source: The Bounds of Possibility (2021); produced by Cian
+Dorr, John Hawthorne and Juhani Yli-Vakkuri, The Bounds of Possibility
+(2021), where the question is left open; recorded by Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, 15 December 2026.
 </p>
-<h2 id="package">Package</h2>
+<h2 id="premises">Premises</h2>
 <ul>
-<li><strong>□Boolean Completeness (type t).</strong> Necessarily, every
-property of propositions has a greatest lower bound.</li>
-<li><strong>□Atomicity.</strong> Necessarily, every non-bottom entity of
-each relational type has an atom below it.</li>
-<li><strong>Finite Weak Rigidity.</strong> Every weakly rigid relation,
-including a proposition, is finite.</li>
-<li><strong>Finite Inextensibility.</strong> Every inextensible
-relation, including a proposition, is finite.</li>
-<li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
-not finitely many individuals.</li>
-<li><strong>¬ Finitude.</strong> Every type is finite: for every tuple
-of types, including a single type, the universal relation is
-finite.</li>
-<li><strong>¬ □Finite Rigidity.</strong> Necessarily, every rigid
-relation, including a proposition, is finite.</li>
+<li>⊤</li>
 </ul>
-<h2 id="definition">Definition</h2>
-<p>Use
-<a class="xref" data-xref="reduced-power-retraction" data-default="1" href="reduced-power-retraction.html">Reduced-power
-retraction</a> with one fixed free ultrafilter and <span
-class="math inline">\omega</span> individuals at both kinds, shifting
-identically. A root relation has an actual extension and an ultrapower
-of site extensions. A site relation has an actual extension and a root
-return coordinate.</p>
-<h2 id="arguments">Arguments</h2>
-<h3
-id="holds-boolean-completeness-type-t-atomicity-finite-weak-rigidity-finite-inextensibility-axiom-of-infinity-type-e.-fails-finitude.">Holds
-□Boolean Completeness (type t), □Atomicity, Finite Weak Rigidity, Finite
-Inextensibility, □Axiom of Infinity (type e). Fails Finitude.</h3>
-<p>The two Boolean algebras of propositions have four and eight
-elements. At every relational type the component powersets and their
-ultrapowers are atomic. At the root, from an infinite weakly persistent
-or inextensible extension we can choose entrance members whose return
-images escape every fixed tuple modulo the ultrafilter. A tester
-omitting only these members contradicts weak inextensibility there.</p>
-<p><em>Write-up: <a href="ultrafilter-stack.html">ultrafilter-stack</a>.
-Address: <code>ultrafilter-retraction#atomic-retraction</code>. By
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.</em></p>
-<h3 id="fails-finite-rigidity.">Fails □Finite Rigidity.</h3>
-<p>At the site take infinitely many individual properties with distinct
-singleton extensions and the same return <span
-class="math inline">a</span>. Their collection with return coordinate
-the haecceity of <span class="math inline">a</span> is rigid. Every
-proper continuation factors through the return, where a single member
-suffices to test necessary inclusion.</p>
-<p><em>Write-up: <a href="ultrafilter-stack.html">ultrafilter-stack</a>.
-Address:
-<code>ultrafilter-retraction#infinite-rigid-site-property</code>. By
-GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.</em></p>
+<h2 id="conclusion">Conclusion</h2>
+<ul>
+<li><strong>5-necessities are two-hat necessary.</strong> Whatever is
+5-necessary is two-hat necessary.</li>
+</ul>
+<h2 id="notes">Notes</h2>
+<p>Does Classicism prove that everything 5-necessary is two-hat
+necessary? Appendix D of The Bounds of Possibility shows that <span
+class="math inline">\Box_5</span> is broadly equivalent to <span
+class="math inline">\hat{\hat\Box}</span> in HS4 with the rigidity
+axioms, and leaves it as an open question whether this can be shown
+already in HS4 (p. 407). Since <span
+class="math inline">\hat{\hat\Box}\le\Box_5</span> is a theorem, the
+question is whether the converse is. Cian Dorr would have guessed that
+it is. Because the theorems of C are necessary, asking whether C proves
+the unboxed principle is the same as asking whether it proves the broad
+equivalence.</p>
+<p>Refuted, 14 October 2026: in the model
+<a class="xref" data-xref="paired-individuals-two-object" data-default="1" href="paired-individuals-two-object.html">Paired-individuals
+two-object model: block-respecting maps</a>, by Claude Fable 5.1
+(Anthropic), prompted by Cian Dorr, the proposition that the world is
+<span class="math inline">W_0</span> is 5-necessary but not two-hat
+necessary at the evaluation point (the model’s argument
+two-hat-not-five). The model was built to settle this question shortly
+after the varieties-of-necessity principles were added to the map. Since
+every theorem of HS4 is a theorem of C, the answer is no for HS4 as
+well. The record stays conjectured, as the map’s convention requires;
+the model is the refuting evidence.</p>
 <h2 id="sources">Sources</h2>
 <ul>
-<li><strong>Codex via Kodsi, 24 Dec</strong> — OpenAI Codex, prompted by
-Daniel Kodsi, retraction with an atomic forecast, 24 December 2026.</li>
-<li><strong>Codex via Kodsi, 26 Nov</strong> — OpenAI Codex, prompted by
-Daniel Kodsi, the reduced-power retraction, 26 November 2026.</li>
+<li><strong>Bounds of Possibility</strong> — Cian Dorr, John Hawthorne
+and Juhani Yli-Vakkuri, The Bounds of Possibility (2021), Appendix D,
+p. 407, where it is left as an open question whether the broad
+equivalence of <span class="math inline">\Box_5</span> and <span
+class="math inline">\hat{\hat\Box}</span> can be shown already in
+HS4.</li>
+<li><strong>Dorr 15 Dec</strong> — Cian Dorr, 15 December 2026, that
+this be recorded as a conjecture with a gold tier, of historical
+interest.</li>
 </ul>
 <p class="cert">
 Record:
-<code>topics/classicism/models/ultrafilter-retraction.yaml</code>
+<code>topics/classicism/results/five-implies-two-hat-necessity-in-c.yaml</code>
 </p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
-<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
-Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
-Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
-was built from the draft dated 16 May 2023, 87 pages, which does not
-differ materially from the published version; all page, proposition and
-footnote locators in this map refer to that draft’s numbering. — §1.3,
-the definition of C</li>
+<li><strong>Origin: The Bounds of Possibility.</strong> Dorr, Cian, John
+Hawthorne, and Juhani Yli-Vakkuri (2021). The Bounds of Possibility.
+Oxford University Press. Appendix D, Narrower Modalities in Higher-Order
+S4, pp. 400–409; locators follow the OUP corrected proof dated 9 May
+2024. Its background logic HS4 (a primitive S4 operator over
+higher-order logic) is read into C by interpreting the primitive box as
+<span class="math inline">\lambda p\, .\,p=\top</span>, under which
+every theorem of HS4 is a theorem of C. — Appendix D, p. 407</li>
 </ul>
 </body></html>

@@ -11,7 +11,7 @@ Construction and proofs by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 1
 The model combines two earlier ones: [[reduced-power-stack]] (Claude Fable 5.2, prompted by Cian
 Dorr, 11 December 2026), whose forecasts make the finiteness principles necessary, and the Cantor
 loops of [[reduced-power-retraction-with-cantor-loops]] and
-[[cantor-loops-with-reduced-returns-and-maximalist-exits]] (OpenAI Codex (GPT-6), prompted by
+[[cantor-loops-with-reduced-returns-and-maximalist-exits]] (OpenAI Codex (GPT-6.2 Astra), prompted by
 Daniel Kodsi, 27 November 2026), which remove an actual-world proposition. The argument for the
 failure of Weakly Inextensible Comprehension is the one in the section "Finite weakly rigid bounds"
 of the write-up of the latter. Nothing here has an independent checker or a Lean verification.
@@ -275,29 +275,6 @@ $(h_nw)(0)$ has layer-0 truth value the forecast of $w(0)$ at $n$, which is 0, s
 there. By the lemma on necessity $\Box(\Diamond q\to w)$ is false, for every true $q$. So $w$ is not
 ND-necessary ($\Box_{\ne}w:=\exists q\, .\,q\land\Box(\Diamond q\to w)$), and Truths are ND-necessary
 fails; so does Everything Entails Its ND-Necessity, which implies it.
-
-## A two-hat necessity that fails ND-necessity
-
-GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
-
-Let $a_d$ have its only true bit in layer $d$ and all forecasts zero, constantly
-over the loops. Thus $w=a_0$. Loops fix each $a_d$. Returns give
-$j^m a_d=a_{d-m}$ for $m\le d$ and bottom otherwise. With zero forecast
-representatives, $h_s a_d=a_{d+|s|}$, and entrances preserve bottom.
-
-For each $d>0$ we have $\Box_{\ne}\neg a_d$, witnessed by the current truth
-$w$. Indeed, with no returns $a_d$ is false and stays false after entrances.
-With any positive number of returns $w$ becomes bottom and stays bottom after
-entrances. Thus $\Box(\Diamond w\to\neg a_d)$ by the necessity lemma. The same
-witness gives $\Box_{\ne}\neg\bot$.
-
-Now $w$ itself witnesses $\hat{\hat\Box}w$. To check
-$\Box(\Diamond_{\ne}w\to w)$, with $\Diamond_{\ne}p=\neg\Box_{\ne}\neg p$,
-observe that loops alone leave $w$ true. Any positive number of returns,
-even followed by entrances, sends it to bottom. A nonempty entrance sequence
-without returns sends it to $a_{|s|}$. In both latter cases the preceding
-calculation makes the antecedent false, using $w$ as a fresh local witness.
-The preceding section shows that $\Box_{\ne}w$ fails.
 
 ## Paper references
 

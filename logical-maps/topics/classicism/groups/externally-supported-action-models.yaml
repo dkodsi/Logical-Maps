@@ -11,7 +11,7 @@ references:
 # supported-s5-components (formed 29 October 2026 by Claude Opus 5.5, prompted by Cian Dorr, from Cian
 # Dorr's reformulation as an action model of GPT-6 Astra's finite-support Boolean-valued construction,
 # prompted by Daniel Kodsi, item 20 of Kodsi's pull request #18) and free-words-supported-pair-flips
-# (OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26 November 2026), and adding the standalone models
+# (OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026), and adding the standalone models
 # absorbing-entrance-swappable-pairs and supported-source-with-two-projections. What the members share is
 # the device: a group acting on the model from outside its category, so that its symmetries change no
 # accessibility, with domains cut down by support under it. The two former groups' parameters became
@@ -19,7 +19,7 @@ references:
 # the conditions component-evaluation, countable-alphabet and uncountable-alphabet; their two shared
 # arguments named `barcan` became component-barcan and suffix-lift-barcan. Texts are unchanged otherwise.
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): profinite-s5-boolean-algebras (OpenAI
-# Codex (GPT-6), prompted by Daniel Kodsi, 26–27 November 2026) merged in as the frame `profinite`: its
+# Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26–27 November 2026) merged in as the frame `profinite`: its
 # relations, invariant under an open subgroup of the Cantor group acting on the worlds, are those
 # supported by finitely many bits, so its members are S5 components cut down by finite support under an
 # external group. Its parameters `worlds` and `point` became the members' details and the conditions
@@ -123,7 +123,7 @@ parameters:
     text: The member's particulars.
 
 # Revised 3 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): the standalone
-# profinite-cosets-with-finite-stabilizers-and-terminals (OpenAI Codex (GPT-6), prompted by Daniel Kodsi,
+# profinite-cosets-with-finite-stabilizers-and-terminals (OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 # 27 November 2026) joined with a frame of its own, ordered after the model it extends; the note's
 # pointer to it was dropped.
 # Ordered 2 December 2026: none is from the literature that predates the map. The S5-component models
@@ -224,7 +224,7 @@ arguments:
   when: {frame: free-words}
   holds: [logical-necessity-r]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -236,7 +236,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-rigid-comprehension-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -251,7 +251,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-rigid-power-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -266,7 +266,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-barcan-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -280,7 +280,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-strong-atomicity-r, necessary-strong-actuality]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -297,7 +297,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -312,7 +312,7 @@ arguments:
   when: {frame: free-words}
   fails: [relational-choice-r, transversal-choice-r, well-ordering-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -332,7 +332,7 @@ arguments:
   requires: [countable-alphabet]
   holds: [necessary-intensional-choice-r]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -347,7 +347,7 @@ arguments:
   requires: [uncountable-alphabet]
   fails: [intensional-choice-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -363,7 +363,7 @@ arguments:
   when: {frame: free-words}
   holds: [necessary-boolean-completeness-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: free-words-supported-pair-flips
   text: >-
@@ -377,7 +377,7 @@ arguments:
   when: {frame: free-words}
   fails: [forcing-possibilism]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
   writeup: mathematics-in-the-pair-flip-word-models
   text: >-
@@ -394,7 +394,7 @@ arguments:
   when: {frame: free-words}
   holds: [second-order-analytic-necessitism]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
   writeup: mathematics-in-the-pair-flip-word-models
   text: >-
@@ -407,12 +407,12 @@ arguments:
     extensionality. The stabilizer fixes only countably many individuals,
     whereas all subsets of the number extension are admitted.
 
-# From profinite-s5-boolean-algebras (OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26–27 November
+# From profinite-s5-boolean-algebras (OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26–27 November
 # 2026), 2 December 2026: texts unchanged, gated to the frame `profinite`.
 - id: accessible-even-cylinders
   when: {frame: profinite}
   fails: [necessary-boolean-completeness-t, necessary-countable-boolean-completeness-r]
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
   choice: uses
   writeup: profinite-s5-boolean-algebras
@@ -423,7 +423,7 @@ arguments:
   when: {frame: profinite}
   holds: [necessary-distinctness-necessary-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -434,7 +434,7 @@ arguments:
   requires: [profinite-stone-worlds]
   holds: [forcing-possibilism]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -448,7 +448,7 @@ arguments:
   when: {frame: profinite}
   fails: [atomicity-t, necessary-actuality]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -460,7 +460,7 @@ arguments:
   requires: [profinite-stone-worlds]
   holds: [second-order-analytic-necessitism]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -475,7 +475,7 @@ arguments:
   requires: [profinite-stone-worlds]
   fails: [intensional-choice-r, necessary-relational-choice-r, necessary-transversal-choice-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -489,7 +489,7 @@ arguments:
   holds: [strong-actuality, boolean-completeness-r, rigid-comprehension-r]
   fails: [relational-choice-r, transversal-choice-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -503,7 +503,7 @@ arguments:
   holds: [well-ordering-r]
   fails: [actuality, boolean-completeness-t, countable-boolean-completeness-t]
   choice: uses
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-
@@ -515,7 +515,7 @@ arguments:
   requires: [profinite-stone-worlds]
   holds: [necessary-transversal-r]
   choice: free
-  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'
   writeup: profinite-s5-boolean-algebras
   text: >-

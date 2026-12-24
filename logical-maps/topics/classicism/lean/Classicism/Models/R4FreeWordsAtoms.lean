@@ -4,7 +4,7 @@ import Classicism.Models.R4FreeWordsInfinity
 # Strong atoms in the free-words models
 
 The group argument `strong-atoms` of `externally-supported-action-models`, frame `free-words`
-(OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26 November 2026), its first verdict: **Strong
+(OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026), its first verdict: **Strong
 Atomicity holds at every relational type and every world** (12 December 2026, Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, agent R4). The singleton of one tuple at one word is
 supported by what supports the tuple's arguments; along any word it becomes a singleton or empty,

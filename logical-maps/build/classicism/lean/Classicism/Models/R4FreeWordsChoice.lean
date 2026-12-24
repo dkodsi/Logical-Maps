@@ -4,7 +4,7 @@ import Classicism.Models.R4FreeWords
 # Choice fails in the free-words models: an unsupported pair
 
 The group argument `unsupported-pair` of `externally-supported-action-models` (OpenAI Codex
-(GPT-6), prompted by Daniel Kodsi, 26 November 2026), for every alphabet (12 December 2026,
+(GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026), for every alphabet (12 December 2026,
 Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, agent R4). A relation in the domain has a
 countable support; some pair `i` lies outside it, and the flip of that pair fixes the relation
 while exchanging the pair's two members. So

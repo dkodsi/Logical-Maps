@@ -2012,6 +2012,13 @@ def five_implies_two_hat_and_truth_implies_five_imply_truth_implies_two_hat : Pr
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.TruthImpliesFiveNecessity.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.TruthImpliesTwoHatNecessity.schemaIn
 
+/-- `five-implies-two-hat-necessity-in-c`  (conjectured)
+
+⊤ ⇒ 5-necessities are two-hat necessary -/
+def five_implies_two_hat_necessity_in_c : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.FiveImpliesTwoHatNecessity.schemaIn
+
 /-- `forcing-possibilism-implies-axiom-of-infinity-t`
 
 Mathematical Possibilism ⇒ Axiom of Infinity (type t) -/

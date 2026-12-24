@@ -1,10 +1,9 @@
 # Full action model: an arrow into an involution that fixes it [infinitely many fixed individuals; Σ true atom; ZF + socks]
 
-<p class='cert'>Model — Source: Misc.; produced by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; checked by OpenAI Codex, prompted by Daniel Kodsi, independent review of the additional necessary Irrecoverability verdict, 24 December 2026.</p>
+<p class='cert'>Model — Source: Misc.; produced by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026.</p>
 
 ## Package
 
-- **□Irrecoverability.** Necessarily, every truth could be true in such a way that, once it has been given up, it can be regained only at worlds from which everything then true is still possible.
 - **Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
@@ -68,12 +67,6 @@ Metatheory, fixed for this record: the construction is carried out in ZF togethe
 At $W_1$ the worlds $1$ and $k$ see each other ($k\circ k=1$). Let $p$ be the singleton of the identity of $W_1$. Both worlds see $p$ and $\neg p$, so McKinsey fails at the identity of $W_1$, and $f$ is a world at which it fails.
 
 *Address: `full-folded-involution-individuals-fixed-infinite-sigma-true-atom-metatheory-socks#cluster-at-second-object`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
-
-### Holds □Irrecoverability.
-
-At the first object Grz gives Irrecoverability, since once false the chosen truth cannot return. At the second object both arrows see both arrows. Thus for any currently true $p$, take the present point as witness. Every proposition $q$ true there is possible everywhere in this cluster, even for the new propositions quantified over at this object. This verifies Irrecoverability at both objects, giving its necessity at the first.
-
-*Address: `full-folded-involution-individuals-fixed-infinite-sigma-true-atom-metatheory-socks#irrecoverability-even-with-fresh-propositions`. By OpenAI Codex, prompted by Daniel Kodsi, 2026-12-24.*
 
 ### Holds Analytic Necessitism, Second-Order Analytic Necessitism.
 
@@ -161,7 +154,7 @@ The propositions at the evaluation world are finitely many, and every intension 
 
 The closed finite order thresholds give a definable injection from the naturals into the inexact ordinal benchmark H. For each n an order on n individuals distinguishes consecutive thresholds, without choosing such orders simultaneously. Full actual extensions on these thresholds code all subsets of the naturals. Present the complete atomless regular-open algebra B of Cantor space using its canonical injection into those codes. If H were strictly smaller than a power-closed subset Y of B, its witnessing injection H to Y would give a specific countably infinite image A in Y, strictly smaller than Y since A embeds in H. A represented power of A in C strictly smaller than Y has one unique code for each subset of A. But Y embeds in B, hence in the powerset of the naturals and thus in the powerset of A. Composition gives an injection Y to C, a contradiction in ZF. This makes B revised-small. Each propositional interval in a full action model is a power set, atomic or trivial, and cannot represent B.
 
-*Write-up: [choiceless-ordinal-obstruction-to-mathematical-possibilism](choiceless-ordinal-obstruction-to-mathematical-possibilism.html). General argument `arguments/forcing-possibilism-continuum-arrows`. It requires that The model is a full action model: an action model (Classicism, Appendix D) that is full at every object. Here: An action model, full at every object (Classicism, §3.5, p. 59; Appendix D). It requires that There are infinitely many individuals at every object reachable from the evaluation point. Here: $D$ is infinite and the individuals at every object. By OpenAI Codex (GPT-6), prompted by Andrew Bacon. Choice-free strengthening by OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 27 November 2026., 2026-11-16.*
+*Write-up: [choiceless-ordinal-obstruction-to-mathematical-possibilism](choiceless-ordinal-obstruction-to-mathematical-possibilism.html). General argument `arguments/forcing-possibilism-continuum-arrows`. It requires that The model is a full action model: an action model (Classicism, Appendix D) that is full at every object. Here: An action model, full at every object (Classicism, §3.5, p. 59; Appendix D). It requires that There are infinitely many individuals at every object reachable from the evaluation point. Here: $D$ is infinite and the individuals at every object. By OpenAI Codex (GPT-6), prompted by Andrew Bacon. Choice-free strengthening by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026., 2026-11-16.*
 
 ### Holds □Atomicity.
 

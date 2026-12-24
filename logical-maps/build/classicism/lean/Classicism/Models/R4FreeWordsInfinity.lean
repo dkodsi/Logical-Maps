@@ -8,7 +8,7 @@ import Mathlib.Data.Fintype.EquivFin
 # Infinity and Strong Actuality in the free-words models
 
 Two more group arguments of `externally-supported-action-models` for the frame `free-words`
-(OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 26 November 2026), over any infinite alphabet
+(OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026), over any infinite alphabet
 (12 December 2026, Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, agent R4):
 
 - `infinity`: the property of having finitely many instances is fixed by every flip, which moves
