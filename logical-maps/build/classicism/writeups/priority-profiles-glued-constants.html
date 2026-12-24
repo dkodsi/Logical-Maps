@@ -1,0 +1,671 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Priority profiles with glued constants</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Priority profiles with glued constants</h1></header><p>OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.</p>
+<p>Work in ZFC with any set-sized signature <span
+class="math inline">\Sigma</span>. We extend the <a
+href="priority-profiles.html">priority profiles</a> by allowing a new
+kind of letter. This permits one interpretation of all the names
+witnessing Logical Necessity.</p>
+<h2 id="extra-letters-and-the-interpretation">Extra letters and the
+interpretation</h2>
+<p>Use one individual. Enlarge the priority alphabet <span
+class="math inline">H_{i,n},R_i</span> (<span
+class="math inline">i,n\in\mathbb N</span>) by a letter <span
+class="math inline">G_A</span> for every sentence <span
+class="math inline">A</span> of <span class="math inline">\mathcal
+L(\Sigma)</span>. The new letters have <strong>no index</strong>. At
+relational type <span class="math inline">\sigma_1\cdots\sigma_k
+t</span>, with argument product <span class="math inline">D</span>
+formed from the lower domains, profiles give subsets of <span
+class="math inline">D</span> at finite words, hence bits at <span
+class="math inline">t</span>. Write <span
+class="math inline">p_w(u)=p(wu)</span>. At each residual <span
+class="math inline">q=p_w</span> impose three laws of equality of raw
+functions.</p>
+<ol type="1">
+<li>Some finite cutoff <span class="math inline">c</span> gives <span
+class="math inline">q_L=q</span> for every indexed letter <span
+class="math inline">L</span> of index above <span
+class="math inline">c</span>.</li>
+<li><span class="math inline">q_{H_{i,n}R_i}=q</span>.</li>
+<li><span class="math inline">q_{H_{i,n}L}=q_{H_{i,n}}</span> for every
+indexed letter <span class="math inline">L</span> of index above <span
+class="math inline">i</span>.</li>
+</ol>
+<p>A broad tree contains the empty word, is prefix closed and at every
+retained node retains every <span class="math inline">G_A</span>, every
+return and all but finitely many <span
+class="math inline">H_{i,n}</span> for each <span
+class="math inline">i</span>. Take classes of profiles agreeing at every
+word of some broad tree. Current extension uses the empty word. Broad
+trees are closed under finite intersection and have broad continuations
+at retained words. Thus on a witnessing tree the entire shifted classes
+agree at each retained node. Every return and every <span
+class="math inline">G_A</span> act on classes. For fixed <span
+class="math inline">i</span> equivalent representatives have equal
+entrance classes eventually in <span class="math inline">n</span>, which
+is all we use of individual entrances.</p>
+<p>Use the term interpretation of the priority construction, treating
+all nonlogical names in a term as additional free parameters before
+assigning them. For a finite raw environment <span
+class="math inline">a</span>, a rule on the current classes evaluated at
+<span class="math inline">[a_w]</span> gives an admitted profile, since
+the three equations hold componentwise using the maximum cutoff at each
+residual. Representative independence follows by finite intersection and
+continuation. Application takes the current operator slice at the
+operand’s value there. Abstraction takes the body’s current extension
+for every argument in its domain with the same shifted outer parameters.
+These are single rules on the finite environment, including when a bound
+variable ranges over the whole domain. The raw denotations commute with
+shifting by concatenation, yielding substitution and the <span
+class="math inline">\beta</span> and <span
+class="math inline">\eta</span> identities at every word. Current
+logical tests are classical, and all current subsets occur as constant
+profiles, so Leibniz identity agrees with class equality. This gives H.
+H-provable equivalence at all shifted assignments and all bound
+arguments gives equality of the abstract profiles, hence Logical
+Equivalence and C. A box requires truth throughout some broad tree. Pure
+closed sentences have constant profiles.</p>
+<h2 id="choosing-the-name-assignments">Choosing the name
+assignments</h2>
+<p>For each sentence <span class="math inline">A</span> realizable in
+this pure model by assigning its constants, fix one such assignment,
+extended to the other constants by defaults. For other sentences take
+default assignments. For every relational name <span
+class="math inline">c</span> choose raw representatives <span
+class="math inline">p_{A,c}</span> of these prescribed values. Give
+<span class="math inline">c</span> any fixed extension on words with no
+new letter and set <span
+class="math display">P_c(wG_Au)=p_{A,c}(u)</span> when <span
+class="math inline">w</span> has only indexed letters. Before the first
+new letter every indexed letter fixes the whole residual, so the
+displayed prescriptions satisfy all three laws there. Afterwards the
+laws hold in the chosen raw profile. This proves admission without a
+common cutoff across the prescribed values.</p>
+<p>If a pure matrix <span class="math inline">P</span> has actual
+witnesses, then <span class="math inline">A=P[\bar c]</span> is
+realizable for distinct matching constants. After the mandatory <span
+class="math inline">G_A</span> it is true with the prescribed
+denotations and hence possible. Conversely a possible <span
+class="math inline">P[\bar c]</span> must be true at some word, since
+otherwise its negation holds on the full tree. The shifted
+representatives at that word give actual witnesses in the fixed domains.
+This proves the dual form of Logical Necessity for every instance,
+including the empty tuple.</p>
+<h2 id="necessary-finite-weak-inextensibility">Necessary Finite Weak
+Inextensibility</h2>
+<p>Full availability of current extensions makes native finiteness agree
+with ordinary finiteness. The zero and successor definitions count
+finite tuples by induction, and the collection of standard numeral
+values itself has a current predicate, so exhausts the numbers. This
+includes the empty argument tuple.</p>
+<p>Let <span class="math inline">U</span> be the infinite current
+extension of a relation <span class="math inline">F</span>. Take <span
+class="math inline">j</span> above its cutoff so <span
+class="math inline">F_{H_{j,n}}=F</span> for all <span
+class="math inline">n</span>. There exist <span
+class="math inline">b_n\in U</span> such that <span
+class="math inline">[a_{H_{j,n}}]\ne b_n</span> eventually for each
+fixed raw tuple <span class="math inline">a</span>. Indeed, for the
+return <span class="math inline">r=R_j</span> on classes, if <span
+class="math inline">r[U]</span> is infinite take the <span
+class="math inline">b_n</span> with distinct returns. A hit requires
+<span class="math inline">[a]=r(b_n)</span>. Otherwise choose an
+infinite fibre and a representative <span class="math inline">u</span>
+of its common return, then choose <span class="math inline">b_n</span>
+there different from <span class="math inline">[u_{H_{j,n}}]</span>. Any
+hit requires <span class="math inline">[a]=[u]</span>, and such
+representatives have eventually identical entrance classes.</p>
+<p>Use a tester with a base of cutoff <span class="math inline">j</span>
+and full output. Above a live cutoff the indexed letters stutter. Other
+entrances push a frame with their own cutoff, and effective returns pop
+a matching frame or, on a mismatch or at the base, enter a permanently
+full state. <strong>Every <span class="math inline">G_A</span> also
+enters that permanently full state</strong>, regardless of the stack.
+Output is full except when the exposed frame is a push <span
+class="math inline">H_{j,n}</span> directly over the base, when it omits
+<span class="math inline">b_n</span>. Matching push and return undo one
+another, higher indexed letters stutter after a push, and every residual
+has a cutoff. In particular a subsequent new letter respects every
+equality of residuals.</p>
+<p>For a given tuple <span class="math inline">a</span>, at each
+retained base word <span class="math inline">w</span> omit just those
+children <span class="math inline">wH_{j,n}</span> for which <span
+class="math inline">[a_{wH_{j,n}}]=b_n</span>. This is a finite deletion
+there. Retain every other child. Each exposed omission frame still sees
+the tuple which passed at its original push. Higher indexed letters
+preserve that tuple by the third law, nested matched pushes restore it
+by the second, and neither an effective mismatch nor a new letter can
+ever lead to an exposed frame again. Thus the tester necessarily accepts
+each fixed tuple. Yet every initial <span
+class="math inline">H_{j,n}</span> gives a counterexample to inclusion
+of <span class="math inline">F</span> in the tester, and no broad tree
+can omit them all. Thus <span class="math inline">F</span> is not weakly
+inextensible. This proves the desired law at every argument tuple, and
+its closed pure instances have constant profiles, giving their
+necessity.</p>
+<h2 id="further-verdicts-at-the-empty-word">Further verdicts at the
+empty word</h2>
+<p>OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.</p>
+<p>These ordinary proofs adapt the <a
+href="priority-profiles.html">priority profiles</a> arguments to the
+enlarged domains. We use constancy only for closed pure sentences. The
+assigned signature names can change at <span
+class="math inline">G_A</span>.</p>
+<h3 id="two-hats-and-5-necessity">Two hats and 5-necessity</h3>
+<p>Use the tester’s stack with initial cutoff <span
+class="math inline">j</span>, now calling the absorbing state dead.
+Every <span class="math inline">G_A</span> kills the stack. Let <span
+class="math inline">L_j</span> mean live and <span
+class="math inline">q_j</span> mean live with no frames. These bits obey
+the three laws. A matching entrance and return either both stutter or
+restore the full state, including its response to every future sentence
+letter.</p>
+<p>Given a true <span class="math inline">p</span>, take <span
+class="math inline">j</span> to be a root cutoff of a raw
+representative. Each time <span class="math inline">q_j</span> holds,
+the whole residual of <span class="math inline">p</span> is the original
+one. Indeed higher indices fix it at the base. At a push save the
+preceding residual. Law 3 makes higher indices stutter above the new
+frame and law 2 restores the saved residual on a matching return,
+inductively through nested frames.</p>
+<p>Where <span class="math inline">p</span> is false the stack is
+therefore dead or nonempty. If dead, <span
+class="math inline">v=\top</span> witnesses <span
+class="math inline">\Box_{\ne}\neg q_j</span>. Otherwise start a fresh
+<span class="math inline">v=L_i</span> there, with <span
+class="math inline">i</span> the exposed cutoff. While live it tracks
+exactly the frames added above that old frame. Removing the old frame
+requires an unmatched return for <span class="math inline">v</span>, and
+a sentence letter kills both stacks. Thus wherever <span
+class="math inline">q_j</span> is regained, <span
+class="math inline">v</span> is permanently false. This proves <span
+class="math inline">v\land\Box(\Diamond v\to\neg q_j)</span> at the
+starting word. Hence <span class="math inline">\Box(\Diamond_{\ne}q_j\to
+p)</span> holds on the full tree at the root. The true <span
+class="math inline">q_j</span> witnesses <span
+class="math inline">\hat{\hat\Box}p</span>, giving
+<a class="xref" data-xref="necessary-truth-implies-two-hat-necessity" data-default="1" href="../index.html#principle/necessary-truth-implies-two-hat-necessity">□Truths
+are two-hat necessary</a> by purity.</p>
+<p>For one witness take <span class="math inline">p=q_0</span> itself.
+Another is the bit <span class="math inline">a</span> for an even number
+of index-zero letters, ignoring every <span
+class="math inline">G_A</span>. Its matching pairs toggle twice or
+never. Both truths are 5-necessary by the C inequality <span
+class="math inline">\hat{\hat\Box}\le\Box_5</span> (Background,
+Varieties of necessity). Both are false at every first <span
+class="math inline">H_{0,n}</span>. Yet for any true <span
+class="math inline">u</span> its raw representative satisfies <span
+class="math inline">u_{H_{0,n}R_0}=u</span>. The mandatory return gives
+<span class="math inline">\Diamond u</span> at each such entrance, so no
+broad tree witnesses <span class="math inline">\Box(\Diamond u\to
+p)</span> for either example. This refutes
+<a class="xref" data-xref="two-hat-implies-nd-necessity" data-default="1" href="../index.html#principle/two-hat-implies-nd-necessity">Two-hat
+necessities are ND-necessary</a> and
+<a class="xref" data-xref="five-implies-nd-necessity" data-default="1" href="../index.html#principle/five-implies-nd-necessity">5-necessities
+are ND-necessary</a> without an action of individual entrances on
+classes.</p>
+<p>At every word <span class="math inline">R_0</span> toggles <span
+class="math inline">a</span>, giving <span
+class="math inline">\Box\Diamond a\land\neg\Diamond\Box a</span> and
+refuting
+<a class="xref" data-xref="mckinsey" data-default="1" href="../index.html#principle/mckinsey">McKinsey</a>.
+Wherever <span class="math inline">a</span> holds take a fresh <span
+class="math inline">L_0</span> there. Two successive <span
+class="math inline">R_0</span>’s give first <span
+class="math inline">\neg a</span> and then <span
+class="math inline">a\land\neg\Diamond L_0</span>. Thus no true residual
+of <span class="math inline">a</span> satisfies the condition required
+by
+<a class="xref" data-xref="irrecoverability" data-default="1" href="../index.html#principle/irrecoverability">Irrecoverability</a>
+or by
+<a class="xref" data-xref="grz" data-default="1" href="../index.html#principle/grz">Grz</a>.</p>
+<h3 id="splitting-and-size">Splitting and size</h3>
+<p>For a nonbottom relation <span class="math inline">F</span> choose
+<span class="math inline">j&lt;k</span> above its cutoff. Give a
+cutoff-<span class="math inline">k</span> stack false live output and
+two absorbing states. Death by <span class="math inline">R_j</span> at
+the base gives permanent truth. Every other death, including by <span
+class="math inline">G_A</span>, gives permanent falsity. Both absorbing
+states remain fixed under all letters. This bit and its complement
+restrict <span class="math inline">F</span> to disjoint parts recovering
+<span class="math inline">F</span> after <span
+class="math inline">R_j</span> and <span class="math inline">R_k</span>
+respectively. Neither part is bottom, for a broad witness of emptiness
+would survive the indicated return. The opposite settlements also refute
+<a class="xref" data-xref="modal-dot-two" data-default="1" href="../index.html#principle/modal-dot-two">.2</a>.</p>
+<p>This proves
+<a class="xref" data-xref="necessary-atomlessness" data-default="1" href="../index.html#principle/necessary-atomlessness">□Atomlessness</a>
+at <span class="math inline">t</span>. No relational type has self-atoms
+either. A nonbottom self-atom would have a nonempty extension somewhere
+on a broad tree requiring atomhood whenever instantiated, contrary to
+splitting there. Both strong-atom implications for atoms and self-atoms
+thus hold necessarily.</p>
+<p>For <span class="math inline">i&lt;j</span>, <span
+class="math inline">R_j</span> preserves <span
+class="math inline">L_i</span> and kills <span
+class="math inline">L_j</span>. The distinct <span
+class="math inline">L_j</span> give
+<a class="xref" data-xref="necessary-axiom-of-infinity-t" data-default="1" href="../index.html#principle/necessary-axiom-of-infinity-t">□Axiom
+of Infinity (type t)</a> and refute
+<a class="xref" data-xref="finitude-r" data-default="1" href="../index.html#principle/finitude-r">Finitude</a>.
+Taking <span class="math inline">j</span> above the cutoff of any
+proposed true vicinity preserves it at <span
+class="math inline">R_j</span> while making <span
+class="math inline">L_j</span> impossible, refuting
+<a class="xref" data-xref="vicinity" data-default="1" href="../index.html#principle/vicinity">Vicinity</a>
+and hence
+<a class="xref" data-xref="actuality" data-default="1" href="../index.html#principle/actuality">Actuality</a>.
+At <span class="math inline">e</span> the singleton refutes
+<a class="xref" data-xref="infinity-e" data-default="1" href="../index.html#principle/infinity-e">Infinity
+Schema (type e)</a>. Even the second successor of zero, a finite
+cardinality, has no instance there. Its pure existence sentence is
+constantly false, refuting
+<a class="xref" data-xref="potential-infinity-e" data-default="1" href="../index.html#principle/potential-infinity-e">Potential
+Infinity (type e)</a>.</p>
+<h3 id="choice">Choice</h3>
+<p>Use a constant reflexive well-order of each enlarged domain. Every
+nonempty extension at every word has a least member, proving
+<a class="xref" data-xref="modal-well-ordering-r" data-default="1" href="../index.html#principle/modal-well-ordering-r">Modal
+Well-Ordering</a>. Keeping the least output of each nonempty fibre at
+each word preserves the raw equations as a fixed operation on
+extensions. The resulting subrelation is functional throughout any broad
+tree witnessing necessary seriality. This proves
+<a class="xref" data-xref="necessary-modalized-relational-choice-r" data-default="1" href="../index.html#principle/necessary-modalized-relational-choice-r">□Modalized
+Relational Choice</a> by purity.</p>
+<p>The pure numerals <span class="math inline">d_k</span> of type <span
+class="math inline">\nu_t=(tt)t</span> are distinct since properties of
+propositions realize every finite size. Take the constant graph sending
+<span class="math inline">d_k</span> to <span
+class="math inline">L_k</span> and every other input to <span
+class="math inline">\top</span>. A selecting operation would be fixed by
+<span class="math inline">R_k</span> for <span
+class="math inline">k</span> above its cutoff. That return also fixes
+<span class="math inline">d_k</span>, hence their application, yet
+changes <span class="math inline">L_k</span>. This refutes
+<a class="xref" data-xref="functional-choice-r" data-default="1" href="../index.html#principle/functional-choice-r">Functional
+Choice</a>.</p>
+<h3 id="countable-joins-and-analysis">Countable joins and analysis</h3>
+<p>For <span class="math inline">C\subseteq\mathbb N</span> let <span
+class="math inline">P_C</span> mean that a live cutoff-zero stack has
+exactly one frame, labelled by <span class="math inline">n\in C</span>.
+Partition the naturals into infinite blocks <span
+class="math inline">B_k</span>, for example by the exponent of two in
+<span class="math inline">n+1</span>. The <span
+class="math inline">P_{B_k}</span> differ on infinitely many first
+entrances. Their current field is countable relative to <span
+class="math inline">t</span> by the constant graph pairing them with
+<span class="math inline">d_k</span>.</p>
+<p>Any representative of an upper bound <span
+class="math inline">z</span> accepts cofinitely many first <span
+class="math inline">H_{0,n}</span> in each block. Take the least
+accepted <span class="math inline">n_k</span> there and put <span
+class="math inline">D=\{n_k:k\in\mathbb N\}</span>. Then <span
+class="math inline">z\land\neg P_D</span> is strictly smaller, since a
+broad tree cannot prune all these entrances. For each fixed <span
+class="math inline">k</span>, delete <span
+class="math inline">H_{0,n_k}</span> at every node. This broad tree
+makes <span class="math inline">P_{B_k}</span> and <span
+class="math inline">P_D</span> disjoint, even after sentence letters.
+Intersect it with a witness of <span class="math inline">P_{B_k}\le
+z</span>. The smaller bound therefore still works for every <span
+class="math inline">k</span>, refuting
+<a class="xref" data-xref="countable-boolean-completeness-t" data-default="1" href="../index.html#principle/countable-boolean-completeness-t">Countable
+Boolean Completeness (type t)</a>.</p>
+<p>The assignment <span class="math inline">C\mapsto P_{\bigcup_{k\in C}
+B_k}</span> injects the power set of the naturals into <span
+class="math inline">t</span> by the same first-row test. Thus there is
+room for disjoint copies of the numbers and their subsets. Full current
+extensions supply successor and membership, giving a real number
+structure. Every such structure has an infinite number field. Rigidity
+would make that field weakly inextensible, contradicting the tester
+above. Hence
+<a class="xref" data-xref="analytic-necessitism" data-default="1" href="../index.html#principle/analytic-necessitism">Analytic
+Necessitism</a> and
+<a class="xref" data-xref="second-order-analytic-necessitism" data-default="1" href="../index.html#principle/second-order-analytic-necessitism">Second-Order
+Analytic Necessitism</a> both fail at <span
+class="math inline">t</span>. Both hold vacuously at <span
+class="math inline">e</span>, where even the successor axioms are
+impossible. The sentence principles
+<a class="xref" data-xref="necessity-of-analysis" data-default="1" href="../index.html#principle/necessity-of-analysis">Necessity
+of Analysis</a> and
+<a class="xref" data-xref="necessity-of-second-order-analysis" data-default="1" href="../index.html#principle/necessity-of-second-order-analysis">Necessity
+of Second-Order Analysis</a> hold since full current relations give
+categoricity and every closed pure sentence has a constant profile.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

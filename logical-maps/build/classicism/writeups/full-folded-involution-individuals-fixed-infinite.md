@@ -1,10 +1,11 @@
 # Full action model: an arrow into an involution that fixes it [infinitely many fixed individuals]
 
-<p class='cert'>Model — Source: Misc.; produced by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026.</p>
+<p class='cert'>Model — Source: Misc.; produced by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 7 December 2026; checked by OpenAI Codex, prompted by Daniel Kodsi, independent review of the additional necessary Irrecoverability verdict, 24 December 2026.</p>
 
 ## Package
 
 - **Grz.** The Grzegorczyk axiom: every truth could be true and necessarily impossible if false.
+- **□Irrecoverability.** Necessarily, every truth could be true in such a way that, once it has been given up, it can be regained only at worlds from which everything then true is still possible.
 - **Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
@@ -77,6 +78,12 @@ At $W_1$ the worlds $1$ and $k$ see each other ($k\circ k=1$). Let $p$ be the si
 At the evaluation point the worlds are the identity and $f$, and $f$ sees only itself. Let $p$ be true there. If $f\in p$, at $f$ the proposition $p$ is true and can never be lost. Otherwise $p$ is false only at $f$, from which it is never regained, so $p\land\Box(\neg p\to\Box\neg p)$ holds at the identity. So Grz holds. At the world $f$ the quantifier ranges over the propositions at $W_1$, among them the singleton of its identity; it is true at the identity of $W_1$, false at $k$, and true again at $k\circ k=1$, so at no world where it is true is it necessarily impossible if false. So Grz fails at $f$, and □Grz fails. Nor is that singleton ND-necessary at $f$: any proposition true at the identity of $W_1$ is possible at $k$, where the singleton is false; so Truths are ND-necessary fails at $f$.
 
 *By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.*
+
+### Holds □Irrecoverability.
+
+At the first object Grz gives Irrecoverability, since once false the chosen truth cannot return. At the second object both arrows see both arrows. Thus for any currently true $p$, take the present point as witness. Every proposition $q$ true there is possible everywhere in this cluster, even for the new propositions quantified over at this object. This verifies Irrecoverability at both objects, giving its necessity at the first.
+
+*Address: `full-folded-involution-individuals-fixed-infinite#irrecoverability-even-with-fresh-propositions`. By OpenAI Codex, prompted by Daniel Kodsi, 2026-12-24.*
 
 ### Holds Analytic Necessitism, Second-Order Analytic Necessitism.
 
