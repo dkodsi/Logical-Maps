@@ -463,6 +463,40 @@ Contingency, whose instances are closed pure sentences. `simp only` with the lib
 closed identities is fine (`Classicism/Equivalence.lean`); avoid `by_cases`, `by_contra`,
 `decide` and `tauto`, which reach `Classical.choice`.
 
+## Wanted: Relational Choice without Transversal Choice
+
+The model `realizability-two-stack-bottoms`, which refutes the arrow from Relational Choice to
+Transversal Choice, has no Lean proof yet. Branden Fitelson's Isabelle/HOL proof is the place to
+start for anyone who would like to write one:
+
+* [the proof and its README](https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice)
+  (62 theories, about 9,650 lines, on top of that repository's core library);
+* [the correspondence](https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/docs/SOURCE_CORRESPONDENCE.md)
+  between the steps of the informal proof and the formal theorems, with the differences between them;
+* [the final theorems for this map's type system](https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/theories/results/Choice_Results_R.thy);
+* the informal proof on this map, `topics/classicism/writeups/realizability-two-stack-bottoms.md`.
+
+The statement to prove is `realizability_two_stack_bottoms` in `Classicism/Statements.lean`.
+It asks for a consistent and complete theory with the recorded verdicts, so the model need not be
+presented as an action model. The Isabelle proof covers the verdicts on the choice principles, but
+not the necessity of the Axiom of Infinity (section 12 of the write-up), which the statement also
+includes.
+
+A suggested division of the work, with the Isabelle directories (under `theories/`) that correspond:
+
+1. A general interface for models that are not action models: domains, application, truth clauses,
+   soundness, and the theory of a model, on the pattern of `Semantics/IntensionalSoundness.lean` and
+   `Semantics/IntensionalTheory.lean`. It needs a notion of validity as well as truth, because the
+   Equivalence rule is not justified by truth in one model. Other models on the map could use it.
+   (`interface`)
+2. The full hierarchy of ground sets and its quotient by necessary equivalence. (`ground`, `quotient`,
+   `relations`, `laws`, `formulas`)
+3. The auxiliary model, by maximal theories with witnesses. (`generic`)
+4. The realizability machine. (`machine`)
+5. The choice principles: least representatives, chains, towers and codes. (`choice`, `further`,
+   `transversal`)
+6. The match with the map's schemata, and the Axiom of Infinity. (`models`, `results`)
+
 ## Building
 
 ```sh
