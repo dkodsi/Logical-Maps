@@ -334,12 +334,11 @@ class="math inline">\operatorname{Max}(\mathsf C(\Sigma))</span>
 and the Completeness Rule</a>); with <span
 class="math inline">\Sigma</span> empty this is the inconsistency of
 <a class="xref" data-xref="strong-possibility-r" href="../index.html#principle/strong-possibility-r">Strong
-Possibility (pure)</a>. Write <span
-class="math display">\Box_{\ne}p:=\exists q\,.\,q\land\Box(\Diamond q\to
-p),\qquad
+Possibility (pure)</a>. Write <span class="math display">
+\Box_{\ne}p:=\exists q\,.\,q\land\Box(\Diamond q\to p),\qquad
 \Diamond_{\ne}p:=\neg\Box_{\ne}\neg p\;\leftrightarrow\;\forall
-q\,.\,q\to\Diamond(p\land\Diamond q).</span> So <span
-class="math inline">p</span> is <span
+q\,.\,q\to\Diamond(p\land\Diamond q).
+</span> So <span class="math inline">p</span> is <span
 class="math inline">\Diamond_{\ne}</span>-possible when, whatever truth
 <span class="math inline">q</span> you pick, you can go to a <span
 class="math inline">p</span>-world and come back to a <span
@@ -401,8 +400,10 @@ harmless. The contradiction uses the guard: we pick, as the truth to be
 restored, one that <span class="math inline">\Psi_J</span> makes it
 impossible to restore.</p>
 <p>For a closed sentence <span class="math inline">J</span>, put <span
-class="math display">\Psi_J\coloneqq\forall
-F^{tt}\,.\,QF=QR_Q\to\Box\bigl(J\to F(QR_Q)\bigr).</span></p>
+class="math display">
+\Psi_J\coloneqq\forall F^{tt}\,.\,QF=QR_Q\to\Box\bigl(J\to
+F(QR_Q)\bigr).
+</span></p>
 <p>There is a great deal of freedom in the choice of <span
 class="math inline">J</span>. The guard lemma below works for every
 <span class="math inline">J</span>, and the consistency step asks only
@@ -783,7 +784,7 @@ class="math inline">W_0</span>.</p>
 <p>The map’s Lean proof follows the same plan with an earlier term in
 place of <span class="math inline">Q</span>: the unary diagonal of type
 <span class="math inline">e\to((e\to t)\to t)\to e\to t</span>, found by
-OpenAI Codex (GPT-6), prompted by Daniel Kodsi, whose separation
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, whose separation
 property is read off a layer of upper worlds in which two individuals
 are distinct and below which they merge. The guards are the same,
 realized at the root with one copy of each name and at the doubled-names
@@ -819,13 +820,13 @@ Dorr, proved it on 21–22 November for signatures with a constant one of
 whose argument types itself takes an argument of a type other than <span
 class="math inline">e</span>, using a closed term injective on closed
 terms. Zachary Goodsell recorded the pure case as a conjecture on 26
-November. OpenAI Codex (GPT-6), prompted by Daniel Kodsi, proved both on
-27 November: first with a six-place diagonal, and then with the unary
-diagonal, the guard lemma, and descriptive coalesced sums with doubled
-names, all formalized in Lean. On 28 November Claude Fable 5.2, prompted
-by Cian Dorr, isolated the separation property, replaced the unary term
-by the parameter-free one, and wrote the exposition this write-up is
-adapted from.</p>
+November. OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, proved
+both on 27 November: first with a six-place diagonal, and then with the
+unary diagonal, the guard lemma, and descriptive coalesced sums with
+doubled names, all formalized in Lean. On 28 November Claude Fable 5.2,
+prompted by Cian Dorr, isolated the separation property, replaced the
+unary term by the parameter-free one, and wrote the exposition this
+write-up is adapted from.</p>
 <p>The three proofs share their shape: a term with the separation
 property, a guard lemma, and descriptive coalesced sums. They differ in
 the term and in the model that proves its separation property.</p>

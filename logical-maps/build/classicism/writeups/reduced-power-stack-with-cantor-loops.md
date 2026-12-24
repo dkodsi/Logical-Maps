@@ -11,7 +11,7 @@ Construction and proofs by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 1
 The model combines two earlier ones: [[reduced-power-stack]] (Claude Fable 5.2, prompted by Cian
 Dorr, 11 December 2026), whose forecasts make the finiteness principles necessary, and the Cantor
 loops of [[reduced-power-retraction-with-cantor-loops]] and
-[[cantor-loops-with-reduced-returns-and-maximalist-exits]] (OpenAI Codex (GPT-6), prompted by
+[[cantor-loops-with-reduced-returns-and-maximalist-exits]] (OpenAI Codex (GPT-6.2 Astra), prompted by
 Daniel Kodsi, 27 November 2026), which remove an actual-world proposition. The argument for the
 failure of Weakly Inextensible Comprehension is the one in the section "Finite weakly rigid bounds"
 of the write-up of the latter. Nothing here has an independent checker or a Lean verification.

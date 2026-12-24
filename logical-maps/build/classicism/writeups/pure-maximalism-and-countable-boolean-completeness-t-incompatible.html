@@ -382,10 +382,10 @@ class="math inline">R</span> on individuals such that the properties
 <span class="math inline">R(x,-)</span>, for <span
 class="math inline">Ux</span>, are infinite and pairwise disjoint for
 distinct <span class="math inline">x</span>. Put</p>
-<p><span class="math display">J(n)=D(Sn)\land\forall k\in N.\,D(k)\to
-k\le Sn,\qquad
-G=\Box\bigl(\mathrm{C5}\land I\land\forall n\in N.\,\Diamond
-J(n)\bigr).</span></p>
+<p><span class="math display">
+J(n)=D(Sn)\land\forall k\in N.\,D(k)\to k\le Sn,\qquad
+G=\Box\bigl(\mathrm{C5}\land I\land\forall n\in N.\,\Diamond J(n)\bigr).
+</span></p>
 <p>Here <span class="math inline">\mathrm{C5}</span> may be taken as the
 single sentence <span class="math inline">\Box\mathrm{ND}_t</span>,
 which gives the map’s C5 consequences. Given <span
@@ -458,8 +458,9 @@ would imply</h2>
 <p>Let <span class="math inline">r</span> be a pure Maximalist point,
 and suppose <span class="math inline">s</span> is a least upper bound
 there of the family</p>
-<p><span class="math display">\lambda p^t.\,\exists n\in
-N.\,p=d_n.</span></p>
+<p><span class="math display">
+\lambda p^t.\,\exists n\in N.\,p=d_n.
+</span></p>
 <p>This is a single closed pure family, indexed by the term <span
 class="math inline">n\mapsto d_n</span>. Countable Boolean Completeness
 at type <span class="math inline">t</span>, with countability relative
@@ -485,8 +486,9 @@ of every possible number.</strong> Each upper-bound fact <span
 class="math inline">d_n\le s</span>, for <span class="math inline">n\in
 N</span> at <span class="math inline">r</span>, is an identity and so
 necessary. Let</p>
-<p><span class="math display">T=\exists k\in N.\,J(k)\land d_{Sk}\le
-s.</span></p>
+<p><span class="math display">
+T=\exists k\in N.\,J(k)\land d_{Sk}\le s.
+</span></p>
 <p>For each <span class="math inline">n\in N</span>, <span
 class="math inline">d_n\le T</span>: wherever <span
 class="math inline">d_n</span> holds, <span
@@ -506,8 +508,9 @@ class="math inline">k</span> is <span class="math inline">n</span>, so
 class="math inline">d_{Sn}\le s</span> is possible at the <span
 class="math inline">G</span>-point, and by C5 it holds there. So at
 <span class="math inline">r</span></p>
-<p><span class="math display">\Box\bigl(G\to\forall n\in N.\,d_n\le
-s\bigr).</span></p>
+<p><span class="math display">
+\Box\bigl(G\to\forall n\in N.\,d_n\le s\bigr).
+</span></p>
 <p>This step reaches numbers that are not numbers at <span
 class="math inline">r</span>: it combines leastness at <span
 class="math inline">r</span> with Peano induction at the accessible
@@ -517,8 +520,9 @@ point.</p>
 <span class="math inline">r</span>, and suppose that at <span
 class="math inline">r</span>, <span class="math inline">\forall n\in
 N.\,\Box(G\to X(n))</span>. Let</p>
-<p><span class="math display">T_X=\exists k\in N.\,J(k)\land\Box(G\to
-X(k)).</span></p>
+<p><span class="math display">
+T_X=\exists k\in N.\,J(k)\land\Box(G\to X(k)).
+</span></p>
 <p>By 4, each <span class="math inline">d_n</span> entails <span
 class="math inline">T_X</span>, so <span class="math inline">s\le
 T_X</span>. Take any accessible <span class="math inline">G</span>-point
@@ -532,9 +536,10 @@ class="math inline">G</span>-point, hence <span
 class="math inline">\Box(G\to X(n))</span> by C5, hence <span
 class="math inline">X(n)</span>. We have proved at <span
 class="math inline">r</span></p>
-<p><span class="math display">(\forall n\in N.\,\Box(G\to
-X(n)))\quad\Longrightarrow\quad
-\Box\bigl(G\to\forall n\in N.\,X(n)\bigr).</span></p>
+<p><span class="math display">
+(\forall n\in N.\,\Box(G\to X(n)))\quad\Longrightarrow\quad
+\Box\bigl(G\to\forall n\in N.\,X(n)\bigr).
+</span></p>
 <p>Lean verifies the countability predicate for this family at its
 counting type, and the numerical Barcan inference from its join. <a
 href="../lean/Classicism/Results/Research/RecurrentCells.lean">Guarded
@@ -592,15 +597,16 @@ above.</p>
 <h3 id="a-single-sentence-without-a-complete-predecessor">A single
 sentence without a complete predecessor</h3>
 <p>With <span class="math inline">A</span> the independent sentence from
-the proof, put <span class="math display">P=\Diamond(G\land
-A)\land\Diamond(G\land\neg A).</span> <span class="math inline">P</span>
-is a C-consistent pure sentence, since it holds at every pure Maximalist
-point. If <span class="math inline">P</span> is possible at a point,
-both possibilities hold there by 4. They give <span
-class="math inline">\Diamond G</span>, and the proof above used
-Maximalism only for <span class="math inline">\Diamond G</span> and
-these two possibilities. So no point with local propositional Boolean
-Completeness can see <span class="math inline">P</span>.</p>
+the proof, put <span class="math display">
+P=\Diamond(G\land A)\land\Diamond(G\land\neg A).
+</span> <span class="math inline">P</span> is a C-consistent pure
+sentence, since it holds at every pure Maximalist point. If <span
+class="math inline">P</span> is possible at a point, both possibilities
+hold there by 4. They give <span class="math inline">\Diamond G</span>,
+and the proof above used Maximalism only for <span
+class="math inline">\Diamond G</span> and these two possibilities. So no
+point with local propositional Boolean Completeness can see <span
+class="math inline">P</span>.</p>
 <p><strong>Disjoint incomplete intervals.</strong> At each pure
 Maximalist point there are arbitrarily many disjoint principal intervals
 exhibiting the obstruction. Let <span class="math inline">H</span> be
@@ -664,10 +670,11 @@ C5 both it and its negation are necessary, and the usual induction
 establishing settled truth extends to <span
 class="math inline">Q</span>, using the Barcan formula for numerical
 quantifiers. This covers the order and counting predicates below.</p>
-<p>The proposition <span class="math display">T=\exists k\in
-N.\,J(k)\land\exists l\in N.\,k&lt;l\land Q(l)</span> is an upper bound
-of the selected cells: for <span class="math inline">k\in K</span>
-choose a larger <span class="math inline">l\in K</span>; wherever <span
+<p>The proposition <span class="math display">
+T=\exists k\in N.\,J(k)\land\exists l\in N.\,k&lt;l\land Q(l)
+</span> is an upper bound of the selected cells: for <span
+class="math inline">k\in K</span> choose a larger <span
+class="math inline">l\in K</span>; wherever <span
 class="math inline">d_{\bar k}</span> holds, <span
 class="math inline">\bar k&lt;\bar l</span> and <span
 class="math inline">d_{\bar l}\le s</span>. So <span
@@ -706,13 +713,13 @@ numbers below <span class="math inline">k</span> are fixed.</p>
 parameters at <span class="math inline">r</span>, and suppose that <span
 class="math inline">\Box(G\to X(\bar i))</span> holds at <span
 class="math inline">r</span> for each standard <span
-class="math inline">i</span>. Then <span
-class="math display">T_X=\exists k,n\in N.\,J(k)\land
-L(k,n)\land\Box(G\to X(n))</span> is another upper bound of the selected
-cells: on <span class="math inline">d_{\bar k}</span> take the standard
-rank of <span class="math inline">k</span> and the corresponding
-premise. So <span class="math inline">s\le T_X</span>. At an accessible
-<span class="math inline">G</span>-point and for any number <span
+class="math inline">i</span>. Then <span class="math display">
+T_X=\exists k,n\in N.\,J(k)\land L(k,n)\land\Box(G\to X(n))
+</span> is another upper bound of the selected cells: on <span
+class="math inline">d_{\bar k}</span> take the standard rank of <span
+class="math inline">k</span> and the corresponding premise. So <span
+class="math inline">s\le T_X</span>. At an accessible <span
+class="math inline">G</span>-point and for any number <span
 class="math inline">n</span> there, let <span
 class="math inline">k</span> be the <span
 class="math inline">Q</span>-member of rank <span
@@ -748,15 +755,15 @@ class="math inline">b\land p</span> is an upper bound in the interval,
 so a least upper bound in the interval would be one in the full algebra.
 Hence an externally countably complete principal interval contains only
 finitely many standard cells.</p>
-<p>OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 27 November 2026. One
-researcher found the least-upper-bound argument and its application to
-newly available numbers; a second constructed the pure finite-support
-partition model. Two researchers independently checked both parts, and
-three more on the coordinating team reviewed the partition calculation,
-the passage between accessible Peano points and the arithmetic
-contradiction. The incompleteness step follows Goodsell’s Theorem 11.
-Two further researchers independently obtained the argument for
-arbitrary infinite subfamilies.</p>
+<p>OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November
+2026. One researcher found the least-upper-bound argument and its
+application to newly available numbers; a second constructed the pure
+finite-support partition model. Two researchers independently checked
+both parts, and three more on the coordinating team reviewed the
+partition calculation, the passage between accessible Peano points and
+the arithmetic contradiction. The incompleteness step follows Goodsell’s
+Theorem 11. Two further researchers independently obtained the argument
+for arbitrary infinite subfamilies.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: <a

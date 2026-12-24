@@ -6,7 +6,7 @@ import Mathlib.Data.ZMod.Defs
 /-!
 # Free words with countably supported flips of individual pairs
 
-The frame `free-words` of the group `externally-supported-action-models` (OpenAI Codex (GPT-6),
+The frame `free-words` of the group `externally-supported-action-models` (OpenAI Codex (GPT-6.2 Astra),
 prompted by Daniel Kodsi, 26 November 2026; write-up `free-words-supported-pair-flips`), as a
 Lean family over the word alphabet `α` (12 December 2026, Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr, agent R4):
