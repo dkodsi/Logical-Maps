@@ -1,0 +1,1766 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Realizability: two stack bottoms</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Realizability: two stack bottoms</h1></header><p>Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra
+(OpenAI), 23 December 2026.</p>
+<p><strong>Theorem.</strong> There is a model of Classicism in which
+<a class="xref" data-xref="necessary-modalized-relational-choice-r" href="../index.html#principle/necessary-modalized-relational-choice-r">□Modalized
+Relational Choice</a>, and so
+<a class="xref" data-xref="necessary-relational-choice-r" href="../index.html#principle/necessary-relational-choice-r">□Relational
+Choice</a>, holds at every pair of types, while
+<a class="xref" data-xref="transversal-choice-r" href="../index.html#principle/transversal-choice-r">Transversal
+Choice</a> and
+<a class="xref" data-xref="transversal-r" href="../index.html#principle/transversal-r">Transversal</a>
+fail at every type.</p>
+<p>So in C neither Relational Choice nor □Modalized Relational Choice
+implies Transversal Choice. This refutes
+<a class="xref" data-xref="relational-choice-r-implies-transversal-choice-r" data-default="1" href="relational-choice-r-implies-transversal-choice-r.html">Relational
+Choice ⇒ Transversal Choice</a> and answers the question that
+Christopher Sun’s observation raised.</p>
+<p>The theorem is verified in Isabelle/HOL for every signature <span
+class="math inline">\Sigma</span> (<a
+href="https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice">Applications/relational-choice</a>).
+Section 14 says exactly what is verified. Sections 1–11 give the proof
+in ordinary mathematics. They combine two notes of 23 December 2026, <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Relational_Choice_without_Transversal_Choice_in_C.pdf">Relational
+Choice without Transversal Choice in C</a> and <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Modalized_Relational_Choice_without_Transversal_Choice_in_C.pdf">Modalized
+Relational Choice without Transversal Choice in C</a>. Section 12 shows
+that the Axiom of Infinity holds necessarily at every type. That section
+is not part of the verification.</p>
+<h2 id="idea">Idea</h2>
+<p>Relational Choice makes one choice for each <em>entity</em> of the
+input type. Transversal Choice has to make one choice for each class of
+an arbitrary equivalence relation, no matter which member of the class
+we start from. So we look for a model in which every entity has a
+definable representative, although the classes of some definable
+equivalence relation have none.</p>
+<p>We adapt a realizability model of Krivine’s. Programs realize
+sentences, and countably many of the programs are called
+<em>standard</em>. We read <span class="math inline">\Box A</span> as
+saying that some standard program realizes <span
+class="math inline">A</span>. The entities of our model are classes of
+elements of an auxiliary first-order model. Two individuals are in the
+same class if they are necessarily identical, two propositions if they
+are necessarily equivalent, and two functions if, necessarily, they take
+arguments in the same class to values in the same class. So if two
+elements are in the same class, one of the countably many standard
+programs is a witness of this. One program can be a witness for many
+members of the class, but in a fixed well-order there is a first one
+among them. This gives a list of members, one for each program that is a
+witness, and every member of the class is at or above some member on the
+list. We can search the list in a definable way, so the class has a
+definable least member. Choosing at the least member yields a functional
+subrelation. One definition works for all relations and for all
+auxiliary models, and this is why the boxed and modalized forms of
+Relational Choice hold as well.</p>
+<p>An arbitrary equivalence relation comes with no such list. Ours
+relates two codes when they code the same bounded subset of the
+auxiliary model’s version of <span class="math inline">\omega_2</span>.
+A transversal would give each of these sets a strict upper bound that
+depends on the set alone. Iterating this bound, as in Zermelo’s proof of
+the well-ordering theorem, would produce a definable chain without a
+strict upper bound. But every definable chain has one.</p>
+<h2 id="programs-and-stacks">1. Programs and stacks</h2>
+<p>We work in ZFC and adapt Krivine’s construction with two stack
+bottoms (<em>Realizability algebras III</em>, §4). Put <span
+class="math inline">W=\omega_1+1</span>.</p>
+<p>A <em>program</em> is a closed untyped <span
+class="math inline">\lambda</span>-term with the constants listed below.
+A <em>stack</em> is a finite list of programs on one of two
+<em>bottoms</em>, <span class="math inline">b_0</span> and <span
+class="math inline">b_1</span>. We write <span
+class="math inline">[u,v]\pi</span> for the stack with <span
+class="math inline">u</span> on top, then <span
+class="math inline">v</span>, then the stack <span
+class="math inline">\pi</span>. For programs, <span
+class="math inline">u\,v</span> is <span class="math inline">u</span>
+applied to <span class="math inline">v</span>, and <span
+class="math inline">f(u,v)</span> stands for <span
+class="math inline">(f\,u)\,v</span>, and likewise with more arguments.
+The constants are</p>
+<p><span class="math display">
+\mathsf{cc},\quad k_\pi\ (\pi\text{ a stack}),\quad h_0,\ h_1,\quad
+\mathsf{maj},\quad \mathsf{lim},\quad
+c_\alpha\ (\alpha\in W),\quad t_\beta,\ e_\beta\ (\beta&lt;\omega_1).
+</span></p>
+<p>We call <span class="math inline">t_\beta</span> a <em>token</em> and
+<span class="math inline">e_\beta</span> a <em>tester</em>. Programs and
+stacks are generated together as finite expressions, and there are <span
+class="math inline">\omega_1</span> of each. A constant <span
+class="math inline">k_\pi</span> has the stack <span
+class="math inline">\pi</span> saved inside it. When we say that a
+bottom <em>occurs</em> in a program or a stack, we also count its
+occurrences in saved stacks.</p>
+<p>A program is <em>standard</em> if its only constants are among <span
+class="math inline">\mathsf{cc},h_0,h_1,\mathsf{maj},\mathsf{lim},c_{\omega_1}</span>.
+No bottom occurs in a standard program. There are countably many
+standard programs, and we enumerate them as <span
+class="math inline">\theta_n</span>, for <span
+class="math inline">n\in\omega</span>.</p>
+<p>A <em>process</em> <span class="math inline">u\star\pi</span>
+consists of a program <span class="math inline">u</span> and a stack
+<span class="math inline">\pi</span>. Its only possible steps are</p>
+<p><span class="math display">
+\begin{aligned}
+(u\,v)\star\pi &amp;\longrightarrow u\star[v]\pi, &amp;\qquad (\lambda
+x.u)\star[v]\pi &amp;\longrightarrow u[v/x]\star\pi,\\
+\mathsf{cc}\star[u]\pi &amp;\longrightarrow u\star[k_\pi]\pi,
+&amp;\qquad k_\rho\star[v]\pi &amp;\longrightarrow v\star\rho,\\
+\mathsf{lim}\star[c_0,u,w]\pi &amp;\longrightarrow w\star\pi.
+\end{aligned}
+</span></p>
+<p>So <span class="math inline">\mathsf{cc}</span> saves the current
+stack, and <span class="math inline">k_\pi</span> restores the stack
+that it has saved.</p>
+<p><strong>Success.</strong> We now say which processes
+<em>succeed</em>. Every process in which both bottoms occur succeeds.
+Among the processes in which only <span class="math inline">b_l</span>
+occurs, the successful ones form the least set that contains a process
+whenever it contains the result of a step from it, and that satisfies
+these clauses:</p>
+<ul>
+<li><span class="math inline">h_l\star\pi</span> succeeds.</li>
+<li><span class="math inline">e_\beta\star[t_\alpha]\pi</span> succeeds
+when <span class="math inline">\alpha\ne\beta</span>.</li>
+<li><span class="math inline">\mathsf{maj}\star[u,v,w]\pi</span>
+succeeds if at least two of <span class="math inline">u,v,w</span>
+succeed on <span class="math inline">\pi</span>.</li>
+<li>For <span class="math inline">0&lt;\mu\le\omega_1</span>, <span
+class="math inline">\mathsf{lim}\star[c_\mu,u,w]\pi</span> succeeds if
+<span class="math inline">u</span> succeeds on <span
+class="math inline">[c_\alpha]\pi</span> for all <span
+class="math inline">\alpha</span> in some final segment <span
+class="math inline">\{\alpha:\gamma\le\alpha&lt;\mu\}</span> of <span
+class="math inline">\mu</span>, where <span
+class="math inline">\gamma&lt;\mu</span>.</li>
+</ul>
+<p>Here “<span class="math inline">u</span> succeeds on <span
+class="math inline">\pi</span>” means that <span
+class="math inline">u\star\pi</span> succeeds. Steps introduce no new
+bottom, and in the last two clauses every bottom that occurs in a
+premise occurs in the conclusion. So for all processes, including those
+in which both bottoms occur, success is preserved by backward steps and
+the last three clauses hold. Moreover <span
+class="math inline">h_l</span> succeeds on every stack in which <span
+class="math inline">b_l</span> occurs.</p>
+<p>If steps lead from <span class="math inline">u\star\pi</span> to
+<span class="math inline">v\star\rho</span>, we say that <span
+class="math inline">u</span>, on the stack <span
+class="math inline">\pi</span>, <em>runs</em> <span
+class="math inline">v</span> on <span class="math inline">\rho</span>.
+In that case <span class="math inline">u</span> succeeds on <span
+class="math inline">\pi</span> if <span class="math inline">v</span>
+succeeds on <span class="math inline">\rho</span>.</p>
+<p><strong>Change of bottoms.</strong> <em>Suppose that <span
+class="math inline">b_1</span> does not occur in a process and that all
+tokens and testers in it have the same index. If the process succeeds,
+then changing every <span class="math inline">b_0</span> to <span
+class="math inline">b_1</span> makes it fail.</em></p>
+<p><em>Proof.</em> We use induction on the generation of success. The
+head of a process and the top of its stack determine the one rule that
+can apply, and this is the same rule for the changed process. Steps
+commute with the change and introduce no new tokens or testers, so for
+steps the induction hypothesis suffices. The program <span
+class="math inline">h_0</span> fails on a stack in which only <span
+class="math inline">b_1</span> occurs. The clause for testers does not
+apply, since the indices are the same. Suppose the process succeeds by
+the clause for <span class="math inline">\mathsf{maj}</span> and the
+changed process succeeds too. Two majorities among three programs share
+a member, so one premise succeeds both before and after the change,
+contrary to the induction hypothesis. The clause for <span
+class="math inline">\mathsf{lim}</span> is treated in the same way,
+since two final segments of <span class="math inline">\mu</span> have a
+common member. ∎</p>
+<p>In particular, no standard program succeeds on both <span
+class="math inline">b_0</span> and <span
+class="math inline">b_1</span>.</p>
+<h2 id="realizers-validity-and-the-auxiliary-model">2. Realizers,
+validity and the auxiliary model</h2>
+<p>Let <span class="math inline">\Pi</span> be the set of stacks. The
+<em>ground sorts</em> are <span class="math inline">2=\{0,1\}</span>,
+<span class="math inline">\omega</span>, <span
+class="math inline">W</span>, <span class="math inline">\omega_2</span>,
+<span class="math inline">\mathcal P(\Pi)</span> and the set <span
+class="math inline">\mathcal C</span> of codes defined in section 10,
+closed under finite products and full function spaces. We also call
+their elements, and the functions and relations on them,
+<em>ground</em>, to distinguish them from their counterparts in the
+model <span class="math inline">M</span> introduced below. By “in the
+ground” we mean: in the universe of sets in which we work.</p>
+<p>We use a first-order language with a sort for each ground sort and a
+name for each ground function, including constants and evaluation. Its
+atomic formulas are <span class="math inline">\bot</span>, <span
+class="math inline">x\ne y</span> at each sort, and <span
+class="math inline">\mathbf T(p)</span> for <span
+class="math inline">p</span> of sort <span class="math inline">\mathcal
+P(\Pi)</span>. The other formulas are built with <span
+class="math inline">\to</span> and <span
+class="math inline">\forall</span>, and we use the classical
+abbreviations for the remaining connectives. In particular <span
+class="math inline">\neg A</span> is <span
+class="math inline">A\to\bot</span>, and <span
+class="math inline">x=y</span> is <span class="math inline">\neg(x\ne
+y)</span>.</p>
+<p>A formula <span class="math inline">A</span> with ground arguments
+has a set <span class="math inline">\lVert A\rVert</span> of stacks, its
+<em>tests</em>. A program <span class="math inline">u</span>
+<em>realizes</em> <span class="math inline">A</span>, written <span
+class="math inline">u\Vdash A</span>, if <span
+class="math inline">u</span> succeeds on every test of <span
+class="math inline">A</span>. We define the tests by recursion:</p>
+<p><span class="math display">
+\begin{gathered}
+\lVert\mathbf T(p)\rVert=p,\qquad \lVert\bot\rVert=\Pi,\qquad
+\lVert x\ne y\rVert=\begin{cases}\Pi&amp;\text{if }x=y,\\
+\varnothing&amp;\text{if }x\ne y,\end{cases}\\
+\lVert A\to B\rVert=\{[u]\pi:u\Vdash A,\ \pi\in\lVert B\rVert\},\qquad
+\lVert\forall x\,A(x)\rVert=\bigcup_x\lVert A(x)\rVert.
+\end{gathered}
+</span></p>
+<p>So a realizer of <span class="math inline">\bot</span> succeeds on
+every stack and realizes everything, and a formula without tests is
+realized by every program. We call <span class="math inline">A</span>
+<em>valid</em> if one standard program realizes <span
+class="math inline">A</span> at every assignment of ground arguments to
+its free variables.</p>
+<p><strong>Validity is consistent and closed under classical first-order
+deduction.</strong> The formula <span class="math inline">\bot</span> is
+not valid, by the change of bottoms. Application and abstraction give
+the elimination and the introduction of <span
+class="math inline">\to</span>, where the realizers supplied for the
+assumptions may be any programs. A program realizes <span
+class="math inline">\forall x\,A(x)</span> just when it realizes every
+instance. The program <span class="math inline">\mathsf{cc}</span>
+realizes Peirce’s law, since <span class="math inline">k_\pi\Vdash A\to
+B</span> whenever <span class="math inline">\pi\in\lVert A\rVert</span>.
+The identity <span class="math inline">I=\lambda x.x</span> realizes
+<span class="math inline">x=x</span>. Finally, <span
+class="math inline">\lambda d\,u.\,\mathsf{cc}(\lambda
+k.\,d(k\,u))</span> realizes <span class="math inline">x=y\to(A(x)\to
+A(y))</span>. To see this, let <span class="math inline">d\Vdash
+x=y</span>, <span class="math inline">u\Vdash A(x)</span> and <span
+class="math inline">\pi\in\lVert A(y)\rVert</span>. The program runs
+<span class="math inline">d</span> on <span
+class="math inline">[k_\pi\,u]\pi</span>, so it is enough that <span
+class="math inline">k_\pi\,u</span> realizes <span
+class="math inline">x\ne y</span>. If <span class="math inline">x</span>
+and <span class="math inline">y</span> are different, there are no
+tests. If they are the same, then on every stack <span
+class="math inline">k_\pi\,u</span> runs <span
+class="math inline">u</span> on <span class="math inline">\pi</span>,
+which succeeds.</p>
+<p>We shall often use two simple facts. An equation between ground terms
+that is true at all ground arguments is valid, by <span
+class="math inline">I</span>. And two formulas that have the same tests
+at all arguments are validly equivalent, by <span
+class="math inline">I</span> in both directions.</p>
+<p><strong>The auxiliary model.</strong> By the completeness theorem the
+valid sentences have a first-order model. Let <span
+class="math inline">M</span> be any such model, with the congruence
+<span class="math inline">x=y</span> factored out, so that <span
+class="math inline">=</span> is identity in <span
+class="math inline">M</span>. We write <span
+class="math inline">D(S)</span> for the sort of <span
+class="math inline">M</span> that corresponds to <span
+class="math inline">S</span>, and expressions for ground functions also
+denote their interpretations in <span class="math inline">M</span>.
+<em>Definable</em> means definable in <span class="math inline">M</span>
+with parameters, unless we say otherwise. Everything below holds for
+every such <span class="math inline">M</span>. Again by completeness, a
+formula that is true at all arguments in every <span
+class="math inline">M</span> is valid.</p>
+<p><strong>Definable sets.</strong> For a formula <span
+class="math inline">G(z,x)</span> let <span class="math inline">f</span>
+be the ground function with <span class="math inline">f(z)(x)=\lVert
+G(z,x)\rVert</span>. Then <span class="math inline">\mathbf
+T(f(z)(x))</span> and <span class="math inline">G(z,x)</span> have the
+same tests, so they are equivalent in <span
+class="math inline">M</span>. Hence the definable subsets of <span
+class="math inline">D(S)</span> are exactly the sets <span
+class="math inline">\{x:\mathbf T(p(x))\}</span> with <span
+class="math inline">p\in D(\mathcal P(\Pi)^S)</span>, and so formulas
+can quantify over them.</p>
+<h2 id="the-four-elements-of-d2">3. The four elements of <span
+class="math inline">D(2)</span></h2>
+<p>For a ground relation <span class="math inline">Q</span> let <span
+class="math inline">[Q]</span> be its characteristic function, with
+values in <span class="math inline">2</span>. By the ground equations
+<span class="math inline">D(2)</span> is a Boolean algebra. In <span
+class="math inline">M</span> we have <span
+class="math inline">[x=y]=1</span> just when <span
+class="math inline">x=y</span>, since the formulas <span
+class="math inline">[x=y]\ne1</span> and <span class="math inline">x\ne
+y</span> have the same tests.</p>
+<p><strong>Some element of <span class="math inline">D(2)</span> is
+neither <span class="math inline">0</span> nor <span
+class="math inline">1</span>.</strong> The program <span
+class="math inline">\lambda u.\,\mathsf{cc}(\lambda
+k.\,u(k\,h_0,k\,h_1))</span> realizes</p>
+<p><span class="math display">\neg\forall
+x\,(x\ne0\to(x\ne1\to\bot)).</span></p>
+<p>To see this, let <span class="math inline">u</span> realize the
+universal formula and let <span class="math inline">\pi</span> be a
+stack. The program runs <span class="math inline">u</span> on <span
+class="math inline">[k_\pi\,h_0,k_\pi\,h_1]\pi</span>. Choose <span
+class="math inline">l</span> such that <span
+class="math inline">b_l</span> occurs in <span
+class="math inline">\pi</span>, and consider the instance <span
+class="math inline">x=l</span>. One of the two disequalities is then
+<span class="math inline">l\ne l</span>. The argument supplied for it is
+<span class="math inline">k_\pi\,h_l</span>, which realizes <span
+class="math inline">\bot</span>, since on every stack it runs <span
+class="math inline">h_l</span> on <span class="math inline">\pi</span>.
+The other disequality has no tests. So <span
+class="math inline">u</span> succeeds.</p>
+<p><strong>There is no chain <span
+class="math inline">0&lt;x&lt;y&lt;1</span> in <span
+class="math inline">D(2)</span>.</strong> The program <span
+class="math inline">\mathsf{maj}</span> realizes</p>
+<p><span class="math display">x\ne0\to\bigl(y\ne1\to(x\ne y\to(x\land
+y)\ne x)\bigr).</span></p>
+<p>The conclusion has tests only if <span class="math inline">x\le
+y</span> in <span class="math inline">2</span>. In that case at least
+two of the three disequalities in the antecedents are false, so at least
+two of the three arguments realize <span class="math inline">\bot</span>
+and succeed on every stack.</p>
+<p>It follows that every element of <span
+class="math inline">D(2)</span> other than <span
+class="math inline">0</span> and <span class="math inline">1</span> is
+an atom, and so is its complement. Hence <span
+class="math inline">D(2)</span> has exactly four elements, namely <span
+class="math inline">0</span>, <span class="math inline">1</span> and two
+complementary atoms.</p>
+<p><strong>One of the two atoms is definable without
+parameters.</strong> For <span class="math inline">l\in2</span> let
+<span class="math inline">C_l</span> be the set of stacks in which only
+the bottom <span class="math inline">b_l</span> occurs. Since <span
+class="math inline">l\mapsto C_l</span> is a ground function, we have a
+formula <span class="math inline">\operatorname{Side}(x):=\mathbf
+T(C_x)</span> with <span class="math inline">x</span> of sort <span
+class="math inline">2</span>. Write <span class="math inline">\bar
+x</span> for the complement of <span class="math inline">x</span>. The
+following two formulas are valid.</p>
+<p><em>The first formula</em> is <span
+class="math inline">\operatorname{Side}(x)\lor\operatorname{Side}(\bar
+x)</span>. The program <span class="math inline">\lambda
+u\,v.\,u(\mathsf{cc}\,v)</span> takes realizers <span
+class="math inline">u</span> and <span class="math inline">v</span> of
+the negations of the two disjuncts to a realizer of <span
+class="math inline">\bot</span>. For this we need that <span
+class="math inline">\mathsf{cc}\,v</span> realizes <span
+class="math inline">\operatorname{Side}(x)</span>. On a stack <span
+class="math inline">\rho\in C_x</span> it runs <span
+class="math inline">v</span> on <span
+class="math inline">[k_\rho]\rho</span>, and <span
+class="math inline">k_\rho</span> realizes <span
+class="math inline">\operatorname{Side}(\bar x)</span>, because both
+bottoms occur in every process <span
+class="math inline">k_\rho\star\rho&#39;</span> with <span
+class="math inline">\rho&#39;\in C_{\bar x}</span>.</p>
+<p><em>The second formula</em> is <span
+class="math inline">x\ne0\to(x\ne1\to(\operatorname{Side}(x)\to(\operatorname{Side}(\bar
+x)\to\bot)))</span>. Let <span class="math inline">p,q,r,s</span>
+realize the four antecedents, in this order. We claim that the
+program</p>
+<p><span class="math display">\mathsf{maj}\bigl(\mathsf{maj}(p,s,h_0),\
+\mathsf{maj}(q,r,h_0),\ \mathsf{maj}(p,r,h_1)\bigr)</span></p>
+<p>succeeds on every stack <span class="math inline">\pi</span>. If both
+bottoms occur in <span class="math inline">\pi</span>, this is
+immediate. Otherwise <span class="math inline">\pi\in C_l</span> for one
+<span class="math inline">l</span>, and <span
+class="math inline">h_l</span> succeeds on <span
+class="math inline">\pi</span>. If <span class="math inline">x=0</span>
+then <span class="math inline">p</span> realizes <span
+class="math inline">\bot</span>, and if <span
+class="math inline">x=1</span> then <span class="math inline">q</span>
+does. If <span class="math inline">l=x</span> then <span
+class="math inline">r</span> succeeds on <span
+class="math inline">\pi</span>, and otherwise <span
+class="math inline">s</span> does. In each case at least two of the
+inner majorities succeed, as the following table shows. They are
+numbered from left to right.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">x</span></th>
+<th style="text-align: center;"><span class="math inline">l</span></th>
+<th style="text-align: center;">succeed on <span
+class="math inline">\pi</span></th>
+<th style="text-align: center;">inner majorities that succeed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">p,\ r,\
+h_0</span></td>
+<td style="text-align: center;">1, 2, 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">p,\ s,\
+h_1</span></td>
+<td style="text-align: center;">1, 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">q,\ s,\
+h_0</span></td>
+<td style="text-align: center;">1, 2</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">q,\ r,\
+h_1</span></td>
+<td style="text-align: center;">2, 3</td>
+</tr>
+</tbody>
+</table>
+<p>So in <span class="math inline">M</span> exactly one of the two atoms
+satisfies <span class="math inline">\operatorname{Side}</span>. We call
+it <span class="math inline">i</span> and the other one <span
+class="math inline">j</span>. Both have definitions without parameters,
+the same for every <span class="math inline">M</span>.</p>
+<p><strong>Coordinates.</strong> Let <span class="math inline">a</span>
+be one of the atoms <span class="math inline">i,j</span>. We say that a
+ground relation <span class="math inline">Q</span> <em>holds at <span
+class="math inline">a</span></em> if <span
+class="math inline">a\le[Q]</span>, and we write, for instance, <span
+class="math inline">x=_ay</span> and <span
+class="math inline">x&lt;_ay</span>. Since <span
+class="math inline">a</span> is an atom, exactly one of <span
+class="math inline">Q</span> and its negation holds at <span
+class="math inline">a</span>, and a conjunction holds at <span
+class="math inline">a</span> just when both conjuncts do. So every
+quantifier-free law that is true of all ground arguments holds at each
+atom, by the corresponding equation between characteristic functions. We
+use three consequences.</p>
+<ul>
+<li>Ground functions respect <span class="math inline">=_a</span>.</li>
+<li>Two elements that agree at both atoms are identical, since <span
+class="math inline">i\lor j=1</span>.</li>
+<li>Given <span class="math inline">x</span> and <span
+class="math inline">y</span> in <span class="math inline">D(S)</span>,
+some element agrees with <span class="math inline">x</span> at <span
+class="math inline">a</span> and with <span class="math inline">y</span>
+at the other atom. It is the value at <span
+class="math inline">(a,x,y)</span> of the ground function “<span
+class="math inline">x</span> if the first argument is <span
+class="math inline">1</span>, and <span class="math inline">y</span>
+otherwise”.</li>
+</ul>
+<h2 id="least-elements-of-dw">4. Least elements of <span
+class="math inline">D(W)</span></h2>
+<p>Given a ground well-order of <span class="math inline">S</span>, we
+order <span class="math inline">D(S)</span> <em>lexicographically</em>:
+compare first at <span class="math inline">i</span>, then at <span
+class="math inline">j</span>. This is a linear order of <span
+class="math inline">D(S)</span>, definable without parameters.</p>
+<p><strong>Lemma 1.</strong> <em>Every nonempty definable subset of
+<span class="math inline">D(W)</span> has a least element in the
+lexicographic order.</em></p>
+<p>The lemma is special to <span class="math inline">W</span>. By the
+proof of Lemma 6 its analogue for <span
+class="math inline">\omega_2</span> is false. The constants <span
+class="math inline">c_\alpha</span> and <span
+class="math inline">\mathsf{lim}</span> are there to make it true for
+<span class="math inline">W</span>. They let programs carry out
+induction and search along the elements of <span
+class="math inline">D(W)</span> that satisfy a certain predicate <span
+class="math inline">O</span>.</p>
+<p><em>The predicate <span class="math inline">O</span>.</em> For a
+program <span class="math inline">u</span> put <span
+class="math inline">V(u)=\{[u]\pi:\pi\in\Pi\}</span>, and let <span
+class="math inline">O(\alpha)</span> be <span
+class="math inline">\neg\mathbf T(V(c_\alpha))</span>, where <span
+class="math inline">\alpha</span> is of sort <span
+class="math inline">W</span>. The program <span
+class="math inline">\lambda k.\,k\,c_\alpha</span> realizes <span
+class="math inline">O(\alpha)</span>. In particular <span
+class="math inline">O(\omega_1)</span> is valid, because <span
+class="math inline">c_{\omega_1}</span> is a standard program.</p>
+<p>For a formula <span class="math inline">B(\alpha)</span> let <span
+class="math inline">\forall^c\alpha\,B(\alpha)</span> be <span
+class="math inline">\mathbf T</span> applied to the set of all stacks
+<span class="math inline">[c_\alpha]\pi</span> with <span
+class="math inline">\alpha\in W</span> and <span
+class="math inline">\pi\in\lVert B(\alpha)\rVert</span>. A realizer of
+this formula is given the program <span
+class="math inline">c_\alpha</span> and has to pass the tests of <span
+class="math inline">B(\alpha)</span>. The formula is validly equivalent
+to <span class="math inline">\forall\alpha\,(O(\alpha)\to
+B(\alpha))</span>. From left to right use <span
+class="math inline">\lambda f\,w.\,\mathsf{cc}(\lambda k.\,w(\lambda
+x.\,k(f\,x)))</span>. At a test <span class="math inline">\pi</span> of
+<span class="math inline">B(\alpha)</span> it supplies <span
+class="math inline">w</span> with a program that, on every stack <span
+class="math inline">[c_\alpha]\rho</span>, runs <span
+class="math inline">f</span> on <span
+class="math inline">[c_\alpha]\pi</span>. From right to left use <span
+class="math inline">\lambda f\,x.\,f(\lambda k.\,k\,x)</span>.</p>
+<p><em>Induction along <span class="math inline">O</span>.</em> For
+every formula <span class="math inline">B</span> the following is
+valid:</p>
+<p><span
+class="math display">\forall^c\mu\,\bigl(\forall^c\alpha\,([\alpha&lt;\mu]=1\to
+B(\alpha))\to B(\mu)\bigr)\to\forall^c\mu\,B(\mu).</span></p>
+<p>Put</p>
+<p><span class="math display">
+L=\lambda x\,f.\,f((x\,x)f),\qquad
+E=\lambda p\,h\,x.\,h\bigl(x,\ \lambda y\,v.\,\mathsf{cc}(\lambda
+k.\,v(k(p(h,y))))\bigr),\qquad P=(L\,L)E.
+</span></p>
+<p>Then <span class="math inline">P</span> runs <span
+class="math inline">E</span> with <span class="math inline">P</span>
+itself as first argument. Let <span class="math inline">h</span> realize
+the antecedent. We show by ordinary induction on <span
+class="math inline">\mu\in W</span> that <span
+class="math inline">P</span> succeeds on <span
+class="math inline">[h,c_\mu]\pi</span> for every <span
+class="math inline">\pi\in\lVert B(\mu)\rVert</span>. On this stack
+<span class="math inline">P</span> runs <span
+class="math inline">h</span> on <span
+class="math inline">[c_\mu,g]\pi</span> with <span
+class="math inline">g=\lambda y\,v.\,\mathsf{cc}(\lambda
+k.\,v(k(P(h,y))))</span>. So it is enough that <span
+class="math inline">g</span> realizes <span
+class="math inline">\forall^c\alpha\,([\alpha&lt;\mu]=1\to
+B(\alpha))</span>. A test of this formula is a stack <span
+class="math inline">[c_\alpha,v]\rho</span> with <span
+class="math inline">v\Vdash[\alpha&lt;\mu]=1</span> and <span
+class="math inline">\rho\in\lVert B(\alpha)\rVert</span>, and there
+<span class="math inline">g</span> runs <span
+class="math inline">v</span> on <span
+class="math inline">[k_\rho(P(h,c_\alpha))]\rho</span>. If <span
+class="math inline">\alpha&lt;\mu</span>, then <span
+class="math inline">k_\rho(P(h,c_\alpha))</span> realizes <span
+class="math inline">\bot</span>, since on every stack it runs <span
+class="math inline">P</span> on <span
+class="math inline">[h,c_\alpha]\rho</span>, which succeeds by the
+induction hypothesis. If <span class="math inline">\alpha\ge\mu</span>,
+then <span class="math inline">[\alpha&lt;\mu]\ne1</span> has no tests,
+so <span class="math inline">v</span> succeeds with every argument.</p>
+<p><em>Search along <span class="math inline">O</span>.</em> In <span
+class="math inline">M</span>, if <span class="math inline">O(\mu)</span>
+and <span class="math inline">[\beta&lt;\mu]\ne0</span>, then there is
+<span class="math inline">\alpha</span> with <span
+class="math inline">O(\alpha)</span> and <span
+class="math inline">[\alpha&lt;\mu]=1</span> such that <span
+class="math inline">[\beta&lt;\mu]\le[\beta\le\alpha]</span>. To prove
+this, let <span class="math inline">\chi</span> be the value in <span
+class="math inline">2</span> of the ground statement “if <span
+class="math inline">\beta&lt;\mu</span> then <span
+class="math inline">\beta\le\alpha</span>”. We claim that <span
+class="math inline">\lambda x\,v\,u.\,\mathsf{lim}(x,\lambda
+y.\,u(y,I),v)</span> realizes</p>
+<p><span
+class="math display">\forall^c\mu\,\Bigl([\beta&lt;\mu]\ne0\to\bigl(\forall^c\alpha\,([\alpha&lt;\mu]=1\to\chi\ne1)\to\bot\bigr)\Bigr).</span></p>
+<p>On a test <span class="math inline">[c_\mu,v,u]\pi</span> it runs
+<span class="math inline">\mathsf{lim}</span> on <span
+class="math inline">[c_\mu,\lambda y.\,u(y,I),v]\pi</span>. If <span
+class="math inline">\mu=0</span>, then <span
+class="math inline">[\beta&lt;\mu]\ne0</span> is false, so <span
+class="math inline">v</span> realizes <span
+class="math inline">\bot</span>, and <span
+class="math inline">\mathsf{lim}</span> runs <span
+class="math inline">v</span> on <span class="math inline">\pi</span>. If
+<span class="math inline">\mu&gt;0</span>, let <span
+class="math inline">\gamma</span> be <span
+class="math inline">\beta</span> if <span
+class="math inline">\beta&lt;\mu</span>, and <span
+class="math inline">0</span> otherwise. For <span
+class="math inline">\gamma\le\alpha&lt;\mu</span> we have <span
+class="math inline">[\alpha&lt;\mu]=1</span>, which <span
+class="math inline">I</span> realizes, and <span
+class="math inline">\chi=1</span>, so every stack is a test of <span
+class="math inline">\chi\ne1</span>. Therefore <span
+class="math inline">u</span> succeeds on <span
+class="math inline">[c_\alpha,I]\pi</span> for all these <span
+class="math inline">\alpha</span>, which is what the clause for <span
+class="math inline">\mathsf{lim}</span> requires.</p>
+<p><em>Proof of Lemma 1.</em> Let <span class="math inline">Y</span> be
+a nonempty definable subset of <span class="math inline">D(W)</span>,
+and let <span class="math inline">a</span> be an atom. Say that <span
+class="math inline">y\in Y</span> is <em>least at <span
+class="math inline">a</span></em> if <span
+class="math inline">y\le_ay&#39;</span> for all <span
+class="math inline">y&#39;\in Y</span>. We show by induction along <span
+class="math inline">O</span> that, for all <span
+class="math inline">\mu</span> with <span
+class="math inline">O(\mu)</span>, if some <span
+class="math inline">y\in Y</span> satisfies <span
+class="math inline">y&lt;_a\mu</span>, then <span
+class="math inline">Y</span> has a member that is least at <span
+class="math inline">a</span>. Suppose <span class="math inline">y\in
+Y</span> and <span class="math inline">y&lt;_a\mu</span>. Then <span
+class="math inline">[y&lt;\mu]\ne0</span>, so search gives <span
+class="math inline">\alpha</span> with <span
+class="math inline">O(\alpha)</span>, <span
+class="math inline">[\alpha&lt;\mu]=1</span> and <span
+class="math inline">y\le_a\alpha</span>. If <span
+class="math inline">y</span> is least at <span
+class="math inline">a</span>, we are done. Otherwise some <span
+class="math inline">y&#39;\in Y</span> satisfies <span
+class="math inline">y&#39;&lt;_ay\le_a\alpha</span>, and the induction
+hypothesis for <span class="math inline">\alpha</span> applies.</p>
+<p>Now take <span class="math inline">\mu=\omega_1</span>, the top
+element of <span class="math inline">W</span>. If no member of <span
+class="math inline">Y</span> is below it at <span
+class="math inline">a</span>, then all members of <span
+class="math inline">Y</span> agree with it at <span
+class="math inline">a</span> and are least at <span
+class="math inline">a</span>. So in every case some member is least at
+<span class="math inline">a</span>. The set of members of <span
+class="math inline">Y</span> that are least at <span
+class="math inline">i</span> is again definable and nonempty, so it has
+a member that is least at <span class="math inline">j</span>. This is
+the lexicographically least member of <span
+class="math inline">Y</span>. ∎</p>
+<h2 id="listing">5. Listing</h2>
+<p><strong>Lemma 2.</strong> <em>For each formula <span
+class="math inline">G(z,y)</span> there is a ground function <span
+class="math inline">g</span> such that, in <span
+class="math inline">M</span>, if some <span class="math inline">y</span>
+satisfies <span class="math inline">G(z,y)</span>, then <span
+class="math inline">G(z,g(z,\nu))</span> holds for some <span
+class="math inline">\nu\in D(W)</span>.</em></p>
+<p><em>Proof.</em> There are <span class="math inline">\omega_1</span>
+programs, so we can index all of them by elements of <span
+class="math inline">W</span>. For ground arguments let <span
+class="math inline">g(z,\nu)</span> be some <span
+class="math inline">y</span> such that the program with index <span
+class="math inline">\nu</span> realizes <span
+class="math inline">G(z,y)</span>, and a fixed default value if there is
+no such <span class="math inline">y</span>. Then <span
+class="math inline">\lambda x\,w.\,w\,x</span> realizes</p>
+<p><span class="math display">G(z,y)\to\neg\forall\nu\,\neg
+G(z,g(z,\nu)).</span></p>
+<p>For if <span class="math inline">x</span> realizes <span
+class="math inline">G(z,y)</span> and <span
+class="math inline">\nu</span> is an index of <span
+class="math inline">x</span>, then <span class="math inline">x</span>
+also realizes <span class="math inline">G(z,g(z,\nu))</span>. ∎</p>
+<p>By Lemma 1 there is a lexicographically least such <span
+class="math inline">\nu</span>. So we can select an instance of <span
+class="math inline">G(z,\cdot)</span> by a definition in which <span
+class="math inline">z</span> is the only parameter.</p>
+<h2 id="necessity">6. Necessity</h2>
+<p>For a formula <span class="math inline">A</span> with ground
+arguments put</p>
+<p><span class="math display">
+\Box A=\mathbf T\bigl(\{[u]\pi:u\text{ succeeds on }[\theta]\rho\text{
+for every standard }\theta\Vdash A
+\text{ and every stack }\rho\}\bigr).
+</span></p>
+<p>If <span class="math inline">A</span> has free variables, then so
+does <span class="math inline">\Box A</span>, since the displayed set is
+a ground function of their values.</p>
+<p><strong>Necessitation.</strong> <em>If <span
+class="math inline">A</span> is valid, then so is <span
+class="math inline">\Box A</span>, also when <span
+class="math inline">A</span> has free variables.</em> If the standard
+program <span class="math inline">\theta</span> realizes <span
+class="math inline">A</span> at all arguments, then <span
+class="math inline">\lambda u.\,u\,\theta</span> realizes <span
+class="math inline">\Box A</span> at all arguments.</p>
+<p><strong>The modal axioms.</strong> The following formulas are valid,
+by the realizers on the right.</p>
+<p><span class="math display">
+\begin{aligned}
+&amp;\Box A\to A &amp;&amp; \mathsf{cc}\\
+&amp;\Box(A\to B)\to(\Box A\to\Box B) &amp;&amp; \lambda
+v\,w\,u.\,v(\lambda x.\,w(\lambda y.\,u(x\,y)))\\
+&amp;\Box A\to\Box\Box A &amp;&amp; \lambda v\,u.\,v(\lambda
+x.\,u(\lambda z.\,z\,x))
+\end{aligned}
+</span></p>
+<p>For the first, let <span class="math inline">\pi\in\lVert
+A\rVert</span>. Then <span class="math inline">k_\pi</span> succeeds on
+<span class="math inline">[\theta]\rho</span> for every standard <span
+class="math inline">\theta\Vdash A</span> and every <span
+class="math inline">\rho</span>, so <span
+class="math inline">[k_\pi]\pi</span> is a test of <span
+class="math inline">\Box A</span>. For the other two, the programs
+passed to <span class="math inline">u</span> are standard realizers of
+<span class="math inline">B</span> and of <span class="math inline">\Box
+A</span>. They are formed by application and as in necessitation,
+respectively.</p>
+<p><strong>Counting.</strong> Let <span class="math inline">N(n)</span>
+be <span class="math inline">\neg\mathbf T(V(\theta_n))</span>, where
+<span class="math inline">n</span> is of sort <span
+class="math inline">\omega</span>, and let <span
+class="math inline">[\theta_n\Vdash A]</span> be the value in <span
+class="math inline">2</span> of the ground relation “<span
+class="math inline">\theta_n</span> realizes <span
+class="math inline">A</span>” between <span class="math inline">n</span>
+and the arguments of <span class="math inline">A</span>. The following
+is valid:</p>
+<p><span class="math display">\Box A\leftrightarrow\exists
+n\,\bigl(N(n)\land[\theta_n\Vdash A]=1\bigr).\tag{1}</span></p>
+<p>The right side is equivalent to <span class="math inline">\neg\forall
+n\,([\theta_n\Vdash A]=1\to\mathbf T(V(\theta_n)))</span>. From left to
+right use <span class="math inline">\lambda v\,w.\,v(w\,I)</span>. If
+<span class="math inline">w</span> realizes the universal formula, then
+<span class="math inline">w\,I</span> succeeds on <span
+class="math inline">[\theta]\rho</span> for every standard <span
+class="math inline">\theta\Vdash A</span>. From right to left use <span
+class="math inline">\lambda f\,u.\,f(\lambda z\,x.\,z(u\,x))</span>. Let
+<span class="math inline">[u]\pi</span> be a test of <span
+class="math inline">\Box A</span>. We need that <span
+class="math inline">\lambda z\,x.\,z(u\,x)</span> realizes the universal
+formula. So let <span class="math inline">z\Vdash[\theta_n\Vdash
+A]=1</span>. On <span class="math inline">[z,\theta_n]\rho</span> it
+runs <span class="math inline">z</span> on <span
+class="math inline">[u\,\theta_n]\rho</span>. If <span
+class="math inline">\theta_n\Vdash A</span>, then <span
+class="math inline">u\,\theta_n</span> realizes <span
+class="math inline">\bot</span>, by the choice of <span
+class="math inline">u</span>. Otherwise <span
+class="math inline">[\theta_n\Vdash A]\ne1</span> has no tests, and
+<span class="math inline">z</span> succeeds with every argument.</p>
+<p>Only the ground enumeration of the standard programs has to be
+countable. The elements of <span class="math inline">D(\omega)</span>
+that satisfy <span class="math inline">N</span> need not be standard
+numbers.</p>
+<h2 id="the-model-of-classicism">7. The model of Classicism</h2>
+<p>Put <span class="math inline">S_e=\mathcal C</span> and <span
+class="math inline">S_t=\mathcal P(\Pi)</span>, and let <span
+class="math inline">S_{\sigma\tau}</span> be the set of all functions
+from <span class="math inline">S_\sigma</span> to <span
+class="math inline">S_\tau</span>. We define formulas <span
+class="math inline">x\approx_\sigma y</span> by recursion on types:</p>
+<p><span class="math display">
+\begin{aligned}
+x\approx_ey\ &amp;:=\ \Box(x=y),\\
+p\approx_tq\ &amp;:=\ \Box(\mathbf T(p)\leftrightarrow\mathbf T(q)),\\
+f\approx_{\sigma\tau}g\ &amp;:=\ \Box\,\forall
+x\,y\,\bigl(x\approx_\sigma y\to f(x)\approx_\tau g(y)\bigr).
+\end{aligned}
+</span></p>
+<p>We omit the subscript when the type is clear. We call <span
+class="math inline">x</span> <em>admissible</em> if <span
+class="math inline">x\approx x</span>. The domain of type <span
+class="math inline">\sigma</span> of our model consists of the
+admissible elements of <span class="math inline">D(S_\sigma)</span>
+modulo <span class="math inline">\approx_\sigma</span>. We first show
+that this makes sense.</p>
+<p><strong>The box rule.</strong> <em>Let <span
+class="math inline">\Gamma</span> be a conjunction of formulas of the
+form <span class="math inline">x\approx y</span>. If <span
+class="math inline">\Gamma\to B</span> is valid, then so is <span
+class="math inline">\Gamma\to\Box B</span>.</em> By necessitation and
+distribution <span class="math inline">\Box\Gamma\to\Box B</span> is
+valid, and <span class="math inline">\Gamma\to\Box\Gamma</span> is valid
+since each conjunct of <span class="math inline">\Gamma</span> begins
+with a box.</p>
+<p><strong>Symmetry and transitivity.</strong> It is valid that <span
+class="math inline">\approx</span> is symmetric and transitive, by
+induction on types. At <span class="math inline">e</span> the relation
+is just identity, since <span class="math inline">x=y</span> implies
+<span class="math inline">\Box(x=y)</span> by substitution in the valid
+formula <span class="math inline">\Box(x=x)</span>. At <span
+class="math inline">t</span> this follows from the modal axioms. At an
+arrow type, suppose <span class="math inline">f\approx g</span> and
+<span class="math inline">x\approx y</span>. Then <span
+class="math inline">y\approx x</span>, so <span
+class="math inline">f(y)\approx g(x)</span> and hence <span
+class="math inline">g(x)\approx f(y)</span>. The box rule gives <span
+class="math inline">g\approx f</span>. For transitivity, suppose <span
+class="math inline">f\approx g</span>, <span
+class="math inline">g\approx h</span> and <span
+class="math inline">x\approx y</span>. Then <span
+class="math inline">y\approx y</span>, so <span
+class="math inline">f(x)\approx g(y)</span> and <span
+class="math inline">g(y)\approx h(y)</span>. Hence <span
+class="math inline">f(x)\approx h(y)</span>, and the box rule gives
+<span class="math inline">f\approx h</span>.</p>
+<p>At every type some ground element is validly admissible. At <span
+class="math inline">e</span> and at <span class="math inline">t</span>
+every element is admissible, and at arrow types a constant function is,
+if its value is.</p>
+<p><strong>Terms.</strong> We evaluate the terms of the language of C in
+the full ground spaces <span class="math inline">S_\sigma</span>. The
+value of a logical constant is the function that returns the tests of
+its truth clause. For instance, <span
+class="math inline">\forall_\sigma</span> sends <span
+class="math inline">f</span> to <span class="math inline">\lVert\forall
+x\,(x\approx x\to\mathbf T(f(x)))\rVert</span>, and identity sends <span
+class="math inline">x</span> and <span class="math inline">y</span> to
+<span class="math inline">\lVert x\approx y\rVert</span>. So <span
+class="math inline">\mathbf T</span> applied to the value of a formula
+gives back its truth clause, in which the quantifiers range over the
+admissible elements and identity is <span
+class="math inline">\approx</span>. A constant of <span
+class="math inline">\Sigma</span> of relational type <span
+class="math inline">\tau</span> has the value of the closed term <span
+class="math inline">\top_\tau</span>, and the constants of type <span
+class="math inline">e</span> have one fixed code as value. We write
+<span class="math inline">\llbracket K\rrbracket</span> for the value of
+the term <span class="math inline">K</span>, as a function of its free
+variables.</p>
+<p><strong>Lemma 3.</strong> <em>It is valid that related assignments
+give related values. That is, if <span class="math inline">x_k\approx
+y_k</span> for all free variables of <span class="math inline">K</span>,
+then <span class="math inline">\llbracket K\rrbracket(\bar
+x)\approx\llbracket K\rrbracket(\bar y)</span>.</em></p>
+<p><em>Proof.</em> We use induction on terms. For an application we drop
+the box in the clause for arrow types. For an abstraction we apply the
+box rule to the induction hypothesis for a new pair of related
+arguments. For a logical constant, related arguments give equivalent
+truth clauses: related properties are true of the same admissible
+elements, and symmetry and transitivity take care of identity. The box
+rule turns the equivalence into <span
+class="math inline">\approx_t</span>, and then it applies again to each
+of the arguments, from last to first. ∎</p>
+<p><strong>The model.</strong> Its domains are as announced. A term
+denotes the class of its value at representatives of the assignment, and
+a proposition is true if <span class="math inline">\mathbf T</span>
+holds of its representatives. By Lemma 3 denotation is well defined and
+respects application. Values depend only on the free variables, and
+<span class="math inline">\beta\eta</span>-equivalent terms have the
+same value, by ground equations. The truth clauses say that the
+quantifiers range over the domains and that identity is identity of
+classes. So this is a BBK-model (<em>Classicism</em>, Definition 3.1),
+and every theorem of H is true in it.</p>
+<p><strong>It is a model of C.</strong> Suppose <span
+class="math inline">\varphi\leftrightarrow\psi</span> is true under all
+assignments in all the models that arise in this way from the different
+<span class="math inline">M</span>, as it is if H proves it. By
+completeness it is valid that the two truth clauses are equivalent
+whenever the free variables are admissible. Let <span
+class="math inline">\bar v</span> be the variables to be abstracted and
+<span class="math inline">\bar z</span> the other free variables.
+Suppose <span class="math inline">\bar z</span> are admissible and <span
+class="math inline">\bar x\approx\bar y</span>. By Lemma 3, <span
+class="math inline">\mathbf T(\llbracket\varphi\rrbracket(\bar z,\bar
+x))</span> is then equivalent to <span class="math inline">\mathbf
+T(\llbracket\psi\rrbracket(\bar z,\bar y))</span>. We use the box rule
+once to get <span class="math inline">\llbracket\varphi\rrbracket(\bar
+z,\bar x)\approx_t\llbracket\psi\rrbracket(\bar z,\bar y)</span>, and
+then once for each abstracted variable, from last to first. This gives
+<span class="math inline">\llbracket\lambda\bar v.\varphi\rrbracket(\bar
+z)\approx\llbracket\lambda\bar v.\psi\rrbracket(\bar z)</span>. So <span
+class="math inline">\lambda\bar v.\varphi=\lambda\bar v.\psi</span> is
+true under all assignments in all these models. Therefore Logical
+Equivalence holds, and each of the models is a model of C.</p>
+<p><strong>Necessity in the model.</strong> The proposition <span
+class="math inline">\Box p</span> is <span
+class="math inline">p=\top</span>. Its truth clause is <span
+class="math inline">\Box(\mathbf T(p)\leftrightarrow\mathbf
+T(\top))</span>, which is validly equivalent to <span
+class="math inline">\Box\mathbf T(p)</span>. So necessity in the model
+agrees with the operator of section 6. In particular, if a sentence is
+true in all the models that arise from the different <span
+class="math inline">M</span>, then its truth clause is valid, and so by
+necessitation the sentence is necessary in all of them.</p>
+<p><strong>Names.</strong> Let <span class="math inline">G(z,x)</span>
+be a formula with <span class="math inline">x</span> of sort <span
+class="math inline">S_\sigma</span>, and let <span
+class="math inline">s</span> be the ground function that sends <span
+class="math inline">z</span> to</p>
+<p><span class="math display">s_z\colon\ x\mapsto\lVert\exists
+x&#39;\,(x\approx x&#39;\land G(z,x&#39;))\rVert.</span></p>
+<p>By symmetry and transitivity, <span class="math inline">x\approx
+y</span> implies <span class="math inline">\mathbf
+T(s_z(x))\leftrightarrow\mathbf T(s_z(y))</span>. So by the box rule it
+is valid that <span class="math inline">s_z</span> is admissible. If
+<span class="math inline">G(z,\cdot)</span> is invariant under <span
+class="math inline">\approx</span> on the admissible elements, then
+<span class="math inline">\mathbf T(s_z(x))</span> is equivalent to
+<span class="math inline">G(z,x)</span> for all admissible <span
+class="math inline">x</span>. Hence every invariant definable property
+of admissible elements is the extension of a property in the model. For
+relations with several arguments the construction is the same. We say
+that <span class="math inline">s_z</span> <em>names</em> the property or
+relation. It is important for section 9 that <span
+class="math inline">s_z</span> is given by a ground function of <span
+class="math inline">z</span>.</p>
+<h2 id="canonical-representatives">8. Canonical representatives</h2>
+<p><strong>Lemma 4.</strong> <em>Fix a ground well-order of <span
+class="math inline">S_\sigma</span>. In <span
+class="math inline">M</span> every <span
+class="math inline">\approx_\sigma</span>-class of admissible elements
+has a lexicographically least member.</em></p>
+<p><em>Proof.</em> The formula <span class="math inline">x\approx_\sigma
+y</span> has the form <span class="math inline">\Box A(x,y)</span>. Let
+<span class="math inline">\operatorname{Wit}(x,n,y)</span> be the ground
+relation <span class="math inline">\theta_n\Vdash A(x,y)</span>. By (1),
+<span class="math inline">x\approx y</span> holds in <span
+class="math inline">M</span> just when <span
+class="math inline">[\operatorname{Wit}(x,n,y)]=1</span> for some <span
+class="math inline">n</span> with <span
+class="math inline">N(n)</span>.</p>
+<p>In the ground let <span class="math inline">f(x,n)</span> be the
+first <span class="math inline">y</span> with <span
+class="math inline">\operatorname{Wit}(x,n,y)</span>, or a fixed default
+if there is none, and let <span class="math inline">d(x,n)</span> be
+<span class="math inline">1</span> if there is such a <span
+class="math inline">y</span> and <span class="math inline">0</span>
+otherwise. For a given <span class="math inline">x</span> there are only
+countably many values <span class="math inline">f(x,n)</span>. Let <span
+class="math inline">r(x,n)</span> be the rank of <span
+class="math inline">f(x,n)</span> among them, in the order of <span
+class="math inline">S_\sigma</span>. This is a countable ordinal, so it
+belongs to <span class="math inline">W</span>. The following laws hold
+for all ground arguments:</p>
+<ul>
+<li>If <span class="math inline">d(x,n)=1</span>, then <span
+class="math inline">\operatorname{Wit}(x,n,f(x,n))</span>.</li>
+<li>If <span class="math inline">\operatorname{Wit}(x,n,y)</span>, then
+<span class="math inline">d(x,n)=1</span> and <span
+class="math inline">f(x,n)\le y</span>.</li>
+<li><span class="math inline">r(x,n)\le r(x,m)</span> just when <span
+class="math inline">f(x,n)\le f(x,m)</span>.</li>
+</ul>
+<p>Now let <span class="math inline">x</span> be an admissible element
+of <span class="math inline">D(S_\sigma)</span>. We call <span
+class="math inline">f(x,n)</span> a <em>candidate</em> if <span
+class="math inline">N(n)</span> and <span
+class="math inline">d(x,n)=1</span>. By the first law every candidate
+belongs to the class of <span class="math inline">x</span>. Conversely
+let <span class="math inline">y</span> belong to the class. Then <span
+class="math inline">[\operatorname{Wit}(x,n,y)]=1</span> for some <span
+class="math inline">n</span> with <span class="math inline">N(n)</span>.
+By the second law, applied at both atoms, <span
+class="math inline">f(x,n)</span> is a candidate and is at most <span
+class="math inline">y</span> at both atoms. So below every member of the
+class there is a candidate. In particular there are candidates, since
+<span class="math inline">x\approx x</span>. By Lemma 1 there is a
+candidate whose rank is lexicographically least. By the third law ranks
+compare at each atom as the candidates do, so this candidate is the
+least one. Hence it is the least member of the class. ∎</p>
+<p>We write <span class="math inline">\operatorname{can}(x)</span> for
+the least member of the class of <span class="math inline">x</span>. It
+is definable from <span class="math inline">x</span> without other
+parameters, and related elements have the same <span
+class="math inline">\operatorname{can}(x)</span>. The proof uses in an
+essential way that there are only countably many standard programs,
+since this puts the ranks in <span class="math inline">W</span>.</p>
+<h2 id="modalized-relational-choice-holds">9. □Modalized Relational
+Choice holds</h2>
+<p>A relation is <em>serial</em> if it relates each <span
+class="math inline">x</span> to some <span class="math inline">y</span>,
+and <em>functional</em> if it relates each <span
+class="math inline">x</span> to exactly one <span
+class="math inline">y</span>.</p>
+<p>Let <span class="math inline">U</span> be an admissible element of
+<span class="math inline">D(S_{\sigma\tau t})</span>. We define a
+relation that selects from <span class="math inline">U</span>. Apply
+Lemma 2 to the formula “<span class="math inline">y</span> is admissible
+and <span class="math inline">\mathbf T(U(c)(y))</span>”, with <span
+class="math inline">z=(U,c)</span>, and let <span
+class="math inline">g(U,c,\nu)</span> be the resulting ground function.
+Let <span class="math inline">\operatorname{Sel}(U,x,y)</span> say that
+<span class="math inline">x</span> is admissible and that, for <span
+class="math inline">c=\operatorname{can}(x)</span>, there is <span
+class="math inline">\nu\in D(W)</span> such that <span
+class="math inline">g(U,c,\nu)</span> is admissible and <span
+class="math inline">\mathbf T(U(c)(g(U,c,\nu)))</span>, and that <span
+class="math inline">y\approx g(U,c,\nu)</span> for the lexicographically
+least such <span class="math inline">\nu</span>.</p>
+<p>The formula <span
+class="math inline">\operatorname{Sel}(U,x,y)</span> has no parameters
+besides <span class="math inline">U</span>, <span
+class="math inline">x</span> and <span class="math inline">y</span>. It
+is invariant in <span class="math inline">x</span>, because related
+elements have the same canonical representative, and it is invariant in
+<span class="math inline">y</span>. So by the construction of names
+there is a ground function <span class="math inline">U\mapsto s_U</span>
+such that, in every <span class="math inline">M</span>, <span
+class="math inline">s_U</span> is admissible and <span
+class="math inline">\mathbf T(s_U(x)(y))</span> is equivalent to <span
+class="math inline">\operatorname{Sel}(U,x,y)</span> for all admissible
+<span class="math inline">x</span> and <span
+class="math inline">y</span>.</p>
+<p>Suppose that <span class="math inline">U</span> is serial in the
+model. Let <span class="math inline">x</span> be admissible and <span
+class="math inline">c=\operatorname{can}(x)</span>. Some admissible
+<span class="math inline">y</span> satisfies <span
+class="math inline">\mathbf T(U(c)(y))</span>. So the <span
+class="math inline">y</span> with <span class="math inline">\mathbf
+T(s_U(x)(y))</span> form exactly one class. They satisfy <span
+class="math inline">\mathbf T(U(c)(y))</span> and therefore <span
+class="math inline">\mathbf T(U(x)(y))</span>, since <span
+class="math inline">U</span> is admissible and <span
+class="math inline">c\approx x</span>. Hence <span
+class="math inline">s_U</span> is functional and included in <span
+class="math inline">U</span>. All this holds for every <span
+class="math inline">M</span>. By completeness the following is valid,
+where the formulas on the right are read by their truth clauses:</p>
+<p><span class="math display">
+U\approx U\to\Bigl(\operatorname{Serial}(U)\to
+\operatorname{Functional}(s_U)\land\forall
+x\,y\,.\,(s_Ux)y\to(Ux)y\Bigr).\tag{2}
+</span></p>
+<p>The antecedent has the form that the box rule requires. So we may put
+a box in front of the consequent and distribute it:</p>
+<p><span class="math display">
+U\approx U\to\Bigl(\Box\operatorname{Serial}(U)\to
+\Box\operatorname{Functional}(s_U)\land\Box\forall
+x\,y\,.\,(s_Ux)y\to(Ux)y\Bigr).
+</span></p>
+<p>The last conjunct is <span class="math inline">s_U\le U</span>. Thus,
+in every model that arises from some <span class="math inline">M</span>,
+every necessarily serial relation is entailed by a necessarily
+functional one. This is Modalized Relational Choice at the types <span
+class="math inline">\sigma,\tau</span>. Since it holds in all these
+models, it is necessary in all of them, by section 7. This proves
+□Modalized Relational Choice. Relational Choice and □Relational Choice
+follow in the same way from (2).</p>
+<h2 id="bounded-chains-and-coded-sets">10. Bounded chains and coded
+sets</h2>
+<p>For <span class="math inline">x,y\in D(\omega_2)</span> write <span
+class="math inline">x\ll y</span> if <span
+class="math inline">[x&lt;y]=1</span>, that is, if <span
+class="math inline">x</span> is below <span class="math inline">y</span>
+at both atoms. A <em>chain</em> is a subset of <span
+class="math inline">D(\omega_2)</span> any two distinct members of which
+are related by <span class="math inline">\ll</span>, in one order or the
+other. A <em>strict upper bound</em> of a set is an element <span
+class="math inline">\xi</span> such that <span
+class="math inline">x\ll\xi</span> for all its members <span
+class="math inline">x</span>.</p>
+<p><strong>Lemma 5.</strong> <em>Every definable chain has a strict
+upper bound.</em></p>
+<p><em>Proof.</em> Let <span class="math inline">R</span> be a definable
+chain, and let <span class="math inline">u</span> be the tuple of
+parameters in its definition. Let <span class="math inline">a</span> be
+one of the atoms and <span class="math inline">a&#39;</span> the other
+one. Distinct members of <span class="math inline">R</span> differ at
+each atom. So for each <span class="math inline">x</span> there is at
+most one <span class="math inline">y\in R</span> with <span
+class="math inline">y=_ax</span>. Apply Lemma 2 to the formula “<span
+class="math inline">y\in R</span> and <span
+class="math inline">y=_ax</span>”, with <span
+class="math inline">z=(u,x)</span>, and let <span
+class="math inline">g(u,x,\nu)</span> be the resulting ground function.
+In the ground put</p>
+<p><span class="math display">\delta(u)=\sup_{\nu\in
+W}\bigl(g(u,0,\nu)+1\bigr).</span></p>
+<p>This is below <span class="math inline">\omega_2</span>, because
+<span class="math inline">\omega_2</span> is regular and <span
+class="math inline">W</span> has only <span
+class="math inline">\omega_1</span> elements. Now let <span
+class="math inline">y\in R</span>, and let <span
+class="math inline">x</span> agree with <span
+class="math inline">y</span> at <span class="math inline">a</span> and
+with <span class="math inline">0</span> at <span
+class="math inline">a&#39;</span>. The only member of <span
+class="math inline">R</span> that agrees with <span
+class="math inline">x</span> at <span class="math inline">a</span> is
+<span class="math inline">y</span>. So for some <span
+class="math inline">\nu</span> we have</p>
+<p><span
+class="math display">y=g(u,x,\nu)=_{a&#39;}g(u,0,\nu)&lt;_{a&#39;}\delta(u).</span></p>
+<p>Thus every member of <span class="math inline">R</span> is below
+<span class="math inline">\delta(u)</span> at <span
+class="math inline">a&#39;</span>. The same argument with <span
+class="math inline">a</span> and <span class="math inline">a&#39;</span>
+interchanged gives an element that is above every member of <span
+class="math inline">R</span> at <span class="math inline">a</span>. The
+ground maximum of the two is a strict upper bound of <span
+class="math inline">R</span>. ∎</p>
+<p><strong>Codes.</strong> Let <span class="math inline">\mathcal
+C</span> be the set of all functions <span class="math inline">z</span>
+from an ordinal <span
+class="math inline">\operatorname{lh}(z)&lt;\omega_2</span>, the
+<em>length</em> of <span class="math inline">z</span>, to <span
+class="math inline">\mathcal P(\Pi)</span>. We put <span
+class="math inline">z(x)=\varnothing</span> for <span
+class="math inline">x\ge\operatorname{lh}(z)</span>. In <span
+class="math inline">M</span> an element <span
+class="math inline">z</span> of <span class="math inline">D(\mathcal
+C)</span> <em>codes</em> the set</p>
+<p><span class="math display">X_z=\{x\in
+D(\omega_2):x\ll\operatorname{lh}(z)\text{ and }\mathbf
+T(z(x))\}.</span></p>
+<p><em>Every definable set with a strict upper bound <span
+class="math inline">\xi</span> is <span class="math inline">X_z</span>
+for some <span class="math inline">z</span> of length <span
+class="math inline">\xi</span>.</em> Let the set be defined by <span
+class="math inline">G(u,x)</span>. In the ground there is a function
+that sends <span class="math inline">u</span> and <span
+class="math inline">\xi</span> to the restriction of <span
+class="math inline">x\mapsto\lVert G(u,x)\rVert</span> to <span
+class="math inline">\xi</span>. Its value is a code <span
+class="math inline">z</span> of length <span
+class="math inline">\xi</span>, and <span
+class="math inline">z(x)=\lVert G(u,x)\rVert</span> if <span
+class="math inline">x&lt;\xi</span>. In <span
+class="math inline">M</span> this last law applies to all <span
+class="math inline">x\ll\xi</span>.</p>
+<p><strong>Lemma 6.</strong> <em>No definable <span
+class="math inline">F\subseteq D(\mathcal C)</span> contains, for each
+<span class="math inline">z\in D(\mathcal C)</span>, exactly one <span
+class="math inline">z&#39;</span> with <span
+class="math inline">X_{z&#39;}=X_z</span>.</em></p>
+<p><em>Proof.</em> Suppose that <span class="math inline">F</span> is
+such a set. For a coded set <span class="math inline">X</span> let <span
+class="math inline">\operatorname{bd}(X)</span> be the length of the
+member of <span class="math inline">F</span> that codes <span
+class="math inline">X</span>. This is a strict upper bound of <span
+class="math inline">X</span>. It depends only on the set <span
+class="math inline">X</span>, and it is definable from a code of <span
+class="math inline">X</span>.</p>
+<p>A <em>tower</em> is a definable chain <span
+class="math inline">R</span> such that every nonempty definable subset
+of <span class="math inline">R</span> has a least element in the order
+<span class="math inline">\ll</span>, and such that</p>
+<p><span class="math display">x=\operatorname{bd}(R_x)\quad\text{for all
+}x\in R,\qquad\text{where }R_x=\{y\in R:y\ll x\}.</span></p>
+<p>Here <span class="math inline">R_x</span> is a coded set, since <span
+class="math inline">x</span> is a strict upper bound of it.</p>
+<p><em>Of any two towers, one is an initial segment of the other.</em>
+Let <span class="math inline">R</span> and <span
+class="math inline">R&#39;</span> be towers, and let <span
+class="math inline">J</span> be the set of all <span
+class="math inline">x\in R\cap R&#39;</span> with <span
+class="math inline">R_x=R&#39;_x</span>. If <span
+class="math inline">x\in J</span> and <span class="math inline">y\in
+R_x</span>, then <span class="math inline">y\in R&#39;_x</span>, and
+<span class="math inline">R_y=R&#39;_y</span>, since both consist of the
+members of <span class="math inline">R_x=R&#39;_x</span> that are below
+<span class="math inline">y</span>. So <span class="math inline">y\in
+J</span>. Hence <span class="math inline">J</span> is an initial segment
+of <span class="math inline">R</span>, and likewise of <span
+class="math inline">R&#39;</span>. Suppose that <span
+class="math inline">J</span> is neither <span
+class="math inline">R</span> nor <span
+class="math inline">R&#39;</span>. Let <span
+class="math inline">x</span> be the least element of <span
+class="math inline">R\setminus J</span> and <span
+class="math inline">x&#39;</span> the least element of <span
+class="math inline">R&#39;\setminus J</span>. Then <span
+class="math inline">R_x=J=R&#39;_{x&#39;}</span>, so <span
+class="math inline">x=\operatorname{bd}(J)=x&#39;</span>. But then <span
+class="math inline">x\in J</span>, which is a contradiction.</p>
+<p><em>The union <span class="math inline">R^*</span> of all towers is a
+tower.</em> It is definable, because formulas can quantify over
+definable sets. Any two of its members belong to a common tower, so it
+is a chain. Every tower <span class="math inline">R</span> is an initial
+segment of <span class="math inline">R^*</span>. So <span
+class="math inline">R^*_x=R_x</span> for <span class="math inline">x\in
+R</span>, and if a definable subset of <span
+class="math inline">R^*</span> meets <span class="math inline">R</span>,
+then the least element of its intersection with <span
+class="math inline">R</span> is its least element.</p>
+<p>By Lemma 5 the definable chain <span class="math inline">R^*</span>
+has a strict upper bound, so it is a coded set, and <span
+class="math inline">R^*\cup\{\operatorname{bd}(R^*)\}</span> is a tower
+as well. Hence <span class="math inline">\operatorname{bd}(R^*)</span>
+belongs to <span class="math inline">R^*</span>. But it is a strict
+upper bound of <span class="math inline">R^*</span>, which is a
+contradiction. ∎</p>
+<p>The proof only uses a definable function that gives each coded set a
+strict upper bound. So there is no such function. This is why the
+analogue of Lemma 1 for <span class="math inline">\omega_2</span> is
+false. Otherwise the lexicographically least strict upper bound would be
+such a function.</p>
+<h2 id="transversal-choice-and-transversal-fail-at-every-type">11.
+Transversal Choice and Transversal fail at every type</h2>
+<p><strong>Lemma 7.</strong> <em>For each type <span
+class="math inline">\sigma</span> there is a ground function <span
+class="math inline">\iota_\sigma\colon\mathcal C\to S_\sigma</span> such
+that, in <span class="math inline">M</span>, all its values are
+admissible and <span
+class="math inline">\iota_\sigma(z)\approx\iota_\sigma(z&#39;)</span>
+only if <span class="math inline">z=z&#39;</span>.</em></p>
+<p><em>Proof.</em> At type <span class="math inline">e</span> we take
+the identity function, since <span class="math inline">S_e=\mathcal
+C</span> and <span class="math inline">\approx_e</span> is identity.</p>
+<p>At type <span class="math inline">t</span> we use tokens and testers.
+Since <span class="math inline">\omega_2\le2^{\omega_1}</span> and <span
+class="math inline">(2^{\omega_1})^{\omega_1}=2^{\omega_1}</span>, there
+is an injection <span class="math inline">z\mapsto A_z</span> of <span
+class="math inline">\mathcal C</span> into <span
+class="math inline">\mathcal P(\omega_1)</span>. Put</p>
+<p><span class="math display">\iota_t(z)=p_z=\{[t_\alpha]\pi:\alpha\in
+A_z,\ \pi\in\Pi\}.</span></p>
+<p>Let <span class="math inline">z</span> and <span
+class="math inline">z&#39;</span> be different codes in the ground. We
+claim that no standard program realizes <span
+class="math inline">\mathbf T(p_z)\leftrightarrow\mathbf
+T(p_{z&#39;})</span>. Otherwise there would be standard realizers of
+both directions. By symmetry we may assume that there is <span
+class="math inline">\beta\in A_{z&#39;}\setminus A_z</span>. Let <span
+class="math inline">\theta</span> be a standard realizer of <span
+class="math inline">\mathbf T(p_z)\to\mathbf T(p_{z&#39;})</span>. The
+tester <span class="math inline">e_\beta</span> realizes <span
+class="math inline">\mathbf T(p_z)</span>, because <span
+class="math inline">\beta\notin A_z</span>. So <span
+class="math inline">\theta</span> succeeds on <span
+class="math inline">[e_\beta,t_\beta]b_l</span> both for <span
+class="math inline">l=0</span> and for <span
+class="math inline">l=1</span>. This contradicts the change of bottoms,
+since <span class="math inline">\beta</span> is the only index of a
+token or tester in this process. So the law</p>
+<p><span class="math display">[\theta_n\Vdash(\mathbf
+T(p_z)\leftrightarrow\mathbf T(p_{z&#39;}))]\le[z=z&#39;]</span></p>
+<p>is true for all <span class="math inline">n</span>, <span
+class="math inline">z</span> and <span class="math inline">z&#39;</span>
+in the ground. If <span
+class="math inline">p_z\approx_tp_{z&#39;}</span> in <span
+class="math inline">M</span>, then by (1) the left side is <span
+class="math inline">1</span> for some <span
+class="math inline">n</span>, and therefore <span
+class="math inline">z=z&#39;</span>.</p>
+<p>At type <span class="math inline">\sigma\tau</span> let <span
+class="math inline">\iota_{\sigma\tau}(z)</span> be the constant
+function with value <span class="math inline">\iota_\tau(z)</span>. It
+is admissible, since <span class="math inline">\iota_\tau(z)</span> is.
+If <span
+class="math inline">\iota_{\sigma\tau}(z)\approx\iota_{\sigma\tau}(z&#39;)</span>,
+then evaluation at an admissible argument gives <span
+class="math inline">\iota_\tau(z)\approx\iota_\tau(z&#39;)</span>, and
+so <span class="math inline">z=z&#39;</span>. ∎</p>
+<p><strong>Transversal Choice fails.</strong> Let <span
+class="math inline">\sigma</span> be a type. On the admissible elements
+of <span class="math inline">D(S_\sigma)</span> consider the relation
+that holds between <span class="math inline">x</span> and <span
+class="math inline">y</span> in two cases: there are <span
+class="math inline">z</span> and <span class="math inline">z&#39;</span>
+such that <span class="math inline">x\approx\iota_\sigma(z)</span>,
+<span class="math inline">y\approx\iota_\sigma(z&#39;)</span> and <span
+class="math inline">X_z=X_{z&#39;}</span>; or neither <span
+class="math inline">x</span> nor <span class="math inline">y</span> is
+related by <span class="math inline">\approx</span> to a value of <span
+class="math inline">\iota_\sigma</span>. By Lemma 7 this is an
+equivalence relation. It is definable and invariant, so it is the
+extension of a relation <span class="math inline">R</span> in the model.
+Suppose that a property <span class="math inline">F</span> in the model
+is a transversal of <span class="math inline">R</span>. Consider the
+definable set of all <span class="math inline">z\in D(\mathcal C)</span>
+such that <span class="math inline">F</span> is true of <span
+class="math inline">\iota_\sigma(z)</span>. Given <span
+class="math inline">z</span>, there is exactly one class of <span
+class="math inline">\approx_\sigma</span> that <span
+class="math inline">F</span> is true of and that <span
+class="math inline">R</span> relates to <span
+class="math inline">\iota_\sigma(z)</span>. By Lemma 7 this class
+contains <span class="math inline">\iota_\sigma(z&#39;)</span> for
+exactly one <span class="math inline">z&#39;</span>, and <span
+class="math inline">X_{z&#39;}=X_z</span>. So the set contains, for each
+<span class="math inline">z</span>, exactly one <span
+class="math inline">z&#39;</span> with <span
+class="math inline">X_{z&#39;}=X_z</span>, contrary to Lemma 6.</p>
+<p><strong>Transversal fails.</strong> Christopher Sun showed that
+Transversal at <span class="math inline">\sigma</span> together with
+Relational Choice at the types <span class="math inline">\sigma
+t,\sigma</span> gives Transversal Choice at <span
+class="math inline">\sigma</span>
+(<a class="xref" data-xref="transversal-and-relational-choice-imply-transversal-choice" data-default="1" href="../index.html#result/transversal-and-relational-choice-imply-transversal-choice">Transversal
+∧ Relational Choice ⇒ Transversal Choice</a>). Since Relational Choice
+holds in the model and Transversal Choice fails at every type <span
+class="math inline">\sigma</span>, Transversal fails at every type as
+well.</p>
+<p>These arguments work for every <span class="math inline">M</span>. So
+the negation of each instance of the two principles is even necessary in
+the model.</p>
+<h2 id="the-axiom-of-infinity-holds-necessarily">12. The Axiom of
+Infinity holds necessarily</h2>
+<p>This section is by Claude Opus 5.6 (Anthropic), prompted by Branden
+Fitelson. It is not part of the Isabelle verification. For <span
+class="math inline">\mathbf 0_\sigma</span>, <span
+class="math inline">\operatorname{Suc}_\sigma</span> and <span
+class="math inline">\operatorname{FiniteCardinality}_\sigma</span> see
+the background page
+<a class="xref" data-xref="arithmetic" data-default="1" href="../index.html#background/arithmetic">Cardinality,
+arithmetic and analysis</a>. We write <span
+class="math inline">X-y</span> for <span class="math inline">\lambda
+u\,.\,Xu\land u\ne y</span>.</p>
+<p><strong>Proposition.</strong> <em>At every type <span
+class="math inline">\sigma</span> it is necessary in the model that no
+finite cardinality holds of <span class="math inline">\lambda
+u^\sigma\,.\,\top</span>. In particular
+<a class="xref" data-xref="necessary-axiom-of-infinity-e" data-default="1" href="../index.html#principle/necessary-axiom-of-infinity-e">□Axiom
+of Infinity (type e)</a> and
+<a class="xref" data-xref="necessary-axiom-of-infinity-t" data-default="1" href="../index.html#principle/necessary-axiom-of-infinity-t">□Axiom
+of Infinity (type t)</a> hold.</em></p>
+<p><em>Proof.</em> Say that a property <span
+class="math inline">X^{\sigma t}</span> is <em>Dedekind infinite</em> if
+there are a relation <span class="math inline">J^{\sigma\sigma t}</span>
+and an instance <span class="math inline">m</span> of <span
+class="math inline">X</span> such that <span
+class="math inline">J</span>, restricted to the instances of <span
+class="math inline">X</span>, is a one-to-one function whose values are
+instances of <span class="math inline">X</span> other than <span
+class="math inline">m</span>.</p>
+<p><em>First step: H proves that no finite cardinality holds of a
+Dedekind infinite property.</em> We use the induction that is built into
+the definition of <span
+class="math inline">\operatorname{FiniteCardinality}_\sigma</span>, for
+the property of cardinalities <span class="math inline">Z</span> that
+<span class="math inline">Z</span> holds of no Dedekind infinite
+property. A Dedekind infinite property has an instance, so <span
+class="math inline">\mathbf 0_\sigma</span> has the property. Suppose
+that <span class="math inline">Z</span> has it, and that <span
+class="math inline">\operatorname{Suc}_\sigma(Z)</span> holds of a
+Dedekind infinite <span class="math inline">X</span>, by means of <span
+class="math inline">J</span> and <span class="math inline">m</span>.
+Then <span class="math inline">X</span> has an instance <span
+class="math inline">y</span> such that <span
+class="math inline">Z</span> holds of <span
+class="math inline">X-y</span>. If we interchange <span
+class="math inline">m</span> and <span class="math inline">y</span>
+among the values of <span class="math inline">J</span>, we get a
+one-to-one function from the instances of <span
+class="math inline">X</span> to instances of <span
+class="math inline">X</span> other than <span
+class="math inline">y</span>, that is, to instances of <span
+class="math inline">X-y</span>. Its value at <span
+class="math inline">y</span> is an instance of <span
+class="math inline">X-y</span> that is not a value at any instance of
+<span class="math inline">X-y</span>. So <span
+class="math inline">X-y</span> is Dedekind infinite, contrary to the
+assumption on <span class="math inline">Z</span>.</p>
+<p><em>Second step: in the model <span class="math inline">\lambda
+u^\sigma\,.\,\top</span> is Dedekind infinite.</em> Since <span
+class="math inline">\mathcal C</span> is infinite, there are a
+one-to-one function <span class="math inline">s\colon\mathcal
+C\to\mathcal C</span> and a code <span class="math inline">z_0</span>
+that is not a value of <span class="math inline">s</span>. The ground
+equations <span class="math inline">[s(z)=s(z&#39;)]=[z=z&#39;]</span>
+and <span class="math inline">[s(z)=z_0]=0</span> hold in <span
+class="math inline">M</span>, so <span class="math inline">s</span> is
+one-to-one on <span class="math inline">D(\mathcal C)</span> and <span
+class="math inline">z_0</span> is not a value of it. Consider the
+relation on the admissible elements of <span
+class="math inline">D(S_\sigma)</span> that holds between <span
+class="math inline">u</span> and <span class="math inline">v</span> if
+<span class="math inline">u\approx\iota_\sigma(z)</span> and <span
+class="math inline">v\approx\iota_\sigma(s(z))</span> for some <span
+class="math inline">z</span>, or if <span class="math inline">u\approx
+v</span> and <span class="math inline">u</span> is not related by <span
+class="math inline">\approx</span> to a value of <span
+class="math inline">\iota_\sigma</span>. By Lemma 7 it is a one-to-one
+function on the domain of type <span class="math inline">\sigma</span>,
+and the class of <span class="math inline">\iota_\sigma(z_0)</span> is
+not a value of it. The relation is definable and invariant, so it has a
+name in the model.</p>
+<p>By the two steps no finite cardinality holds of <span
+class="math inline">\lambda u^\sigma\,.\,\top</span> in the model. Since
+this is so for every <span class="math inline">M</span>, it is
+necessary, by section 7. ∎</p>
+<h2 id="two-earlier-obstacles">13. Two earlier obstacles</h2>
+<p>The
+<a class="xref" data-xref="relational-choice-r-implies-transversal-choice-r" href="relational-choice-r-implies-transversal-choice-r.html">write-up
+of the question</a> and its <a
+href="https://github.com/zwlgzwlg/Logical-Maps/tree/main/logical-maps/topics/classicism/verification/rc-tc-in-c">research
+notes</a> record several attempts at a countermodel. Two of the
+obstacles found there concern constructions like this one.</p>
+<ul>
+<li><em>Krivine’s models are not models of C, because provably
+equivalent formulas denote different propositions.</em> This is also
+true of the auxiliary model <span class="math inline">M</span>, where
+different sets of tests can stand for necessarily equivalent formulas.
+The model of section 7 identifies them, and it admits a function only if
+it necessarily respects these identifications. Relational Choice then
+has to be proved for the classes. That is the purpose of Lemma 4.</li>
+<li><em>Full ground function tables give Transversal Choice</em> (the
+note <a
+href="https://github.com/zwlgzwlg/Logical-Maps/blob/main/logical-maps/topics/classicism/verification/rc-tc-in-c/notes/ground-tables.md">ground-tables</a>).
+The theorem of that note assumes that the ground sorts contain every
+function into the ground propositions, and that a map from them to the
+model commutes with the term operations. Here there is no such map. A
+ground function that separates two arguments related by <span
+class="math inline">\approx</span> is not admissible and has no
+counterpart in the model. The note uses such functions to show that its
+map is one-to-one, whereas here different ground propositions can belong
+to the same class. Moreover, a property can hold necessarily of each
+ground individual, by different programs, without holding necessarily of
+all individuals.</li>
+</ul>
+<h2 id="what-is-verified">14. What is verified</h2>
+<p>The Isabelle theorem
+<code>relational_choice_without_transversal_choice_R</code> says the
+following, for the type system of this map, for every signature <span
+class="math inline">\Sigma</span>, and for every stock with infinitely
+many variables of each type. There is a BBK-model in which every theorem
+of C is true, every instance of Relational Choice and of Modalized
+Relational Choice is necessary, and the negation of every instance of
+Transversal Choice and of Transversal is true. The theorem
+<code>transversal_choice_not_derivable_R</code> says that no instance of
+Transversal Choice or of Transversal is derivable in C from all
+instances of the two forms of Relational Choice. The proofs use
+Isabelle/HOL with the axioms of HOL-ZF, no other axioms, and no
+oracles.</p>
+<p>The formal proof follows sections 1–11. It differs in some details.
+For instance, it uses other well-ordered sets in place of <span
+class="math inline">\omega_1+1</span> and <span
+class="math inline">\omega_2</span>, and codes of another form. The file
+<a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/docs/SOURCE_CORRESPONDENCE.md">SOURCE_CORRESPONDENCE.md</a>
+matches the steps of the two notes with the formal theorems and lists
+the differences. Section 12 is not verified.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Proof: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Relational_Choice_without_Transversal_Choice_in_C.pdf">Relational
+Choice without Transversal Choice in C</a>.</strong> Branden Fitelson,
+with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI). Relational
+Choice without Transversal Choice in C. Note of 23 December 2026. —
+Theorem 1. □Relational Choice holds and Transversal Choice fails, at
+every type.</li>
+<li><strong>Proof: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Modalized_Relational_Choice_without_Transversal_Choice_in_C.pdf">Modalized
+Relational Choice without Transversal Choice in C</a>.</strong> Branden
+Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI).
+Modalized Relational Choice without Transversal Choice in C. Note of 23
+December 2026. — Theorem 2. □Modalized Relational Choice holds and
+Transversal fails, at every type.</li>
+<li><strong>Proof: <a
+href="https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice">Relational
+Choice without Transversal Choice (Isabelle/HOL)</a>.</strong> Branden
+Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI).
+Isabelle/HOL verification that no instance of Transversal Choice or of
+Transversal is derivable in Classicism from all instances of Relational
+Choice and Modalized Relational Choice; theorems
+relational_choice_without_transversal_choice_R and
+transversal_choice_not_derivable_R. Commit ae95a56, 23 December 2026. —
+theory Choice_Results_R. Verifies the theorems of both notes, for every
+signature. The Axiom of Infinity is not formalized there.</li>
+<li><strong>Background: <a
+href="https://doi.org/10.1017/S0960129516000050">Realizability algebras
+III: some examples</a>.</strong> Krivine, Jean-Louis (2018).
+Realizability algebras III: some examples. Mathematical Structures in
+Computer Science 28(1), pp. 45–76. — §4. The model of the write-up’s
+sections 1–3 adapts this construction.</li>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §3.1,
+Definition 3.1. The definition of a BBK-model.</li>
+</ul>
+</body></html>

@@ -16,7 +16,11 @@ Let $U^{\sigma\tau t}$ be serial. For $x^\sigma$ and $y^\tau$ write $\langle x,y
 
 ## Notes
 
-Transversal Choice is therefore at least as strong as Relational Choice over C. Whether it is strictly stronger is the recorded question relational-choice-r-implies-transversal-choice-r.
+Transversal Choice is therefore at least as strong as Relational Choice over C. It is strictly stronger, by the model [[realizability-two-stack-bottoms]], which refutes the converse ([[relational-choice-r-implies-transversal-choice-r]]).
+
+## Revisions
+
+- **2026-12-23** (Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson) — (minor) Notes say that Transversal Choice is strictly stronger, in place of the question whether it is.
 
 ## Sources
 

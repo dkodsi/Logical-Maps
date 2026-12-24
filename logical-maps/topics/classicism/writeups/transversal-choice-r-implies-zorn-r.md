@@ -119,8 +119,9 @@ $R$-chains is shown to be an $R$-chain.
 **Relational Choice alone.** If the lemma did not require invariance, the argument would
 run with $S$ applied to $C$ in place of the $\mathcal T$-mediated $F$. It would then give
 Zorn's Lemma from Relational Choice alone. Zorn's Lemma implies Well-Ordering, which
-implies Transversal Choice, by the recorded results. So a proof of Zorn's Lemma from
-Relational Choice alone would settle the open question whether Relational Choice implies Transversal Choice.
+implies Transversal Choice, by the recorded results. So Zorn's Lemma does not follow from
+Relational Choice alone, since Relational Choice does not imply Transversal Choice
+([[realizability-two-stack-bottoms]]).
 
 Weak Rigid Comprehension can do the job of the transversal: choose from the weakly rigid
 property coextensive with $C$, which is unique by the recorded result that Relational Choice and Weak Rigid

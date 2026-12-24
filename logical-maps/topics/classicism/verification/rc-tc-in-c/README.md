@@ -2,6 +2,8 @@
 
 **Open conjecture** · OpenAI Codex (GPT-6), prompted by Zachary Goodsell · 12–13 December 2026
 
+**Refuted, 23 December 2026**, by the model [Realizability: two stack bottoms](../../writeups/realizability-two-stack-bottoms.md). This report was written before the refutation, and where it calls the conjecture open it describes the state at its date.
+
 [Conjecture page](https://zacharygoodsell.com/logical-maps/classicism/#result/relational-choice-r-implies-transversal-choice-r) · [Index of 120 notes](notes/README.md) · [Lean sources](lean/) · [Reproduction instructions](#7-what-was-checked-and-how-to-reproduce-it)
 
 These notes give restrictions on possible countermodels and sufficient conditions for Transversal Choice. The unrestricted implication remains open. The mathematical arguments have not been independently reviewed.

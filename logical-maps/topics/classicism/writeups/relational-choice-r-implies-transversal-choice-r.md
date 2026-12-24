@@ -5,6 +5,11 @@ without proof. Zachary Goodsell passed the observation on and raised the
 question here on 25 September 2026. The analysis below is by Claude Fable 5.1
 (Anthropic) and has not been independently checked.
 
+**Refuted, 23 December 2026.** Relational Choice does not imply Transversal Choice. In the model
+[[realizability-two-stack-bottoms]] □Modalized Relational Choice holds, and Transversal Choice fails at
+every type. This is verified in Isabelle/HOL. Everything below was written before the refutation, and
+where it calls the question open it describes the state at its date.
+
 **Research notes, 13 December 2026.** The question remains open. The final
 section gives restrictions on countermodels and a conditional reduction to
 three-coloring. See the [research report](https://github.com/zwlgzwlg/Logical-Maps/tree/main/logical-maps/topics/classicism/verification/rc-tc-in-c),
