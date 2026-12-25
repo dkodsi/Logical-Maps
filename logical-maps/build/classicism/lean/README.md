@@ -463,11 +463,37 @@ Contingency, whose instances are closed pure sentences. `simp only` with the lib
 closed identities is fine (`Classicism/Equivalence.lean`); avoid `by_cases`, `by_contra`,
 `decide` and `tauto`, which reach `Classical.choice`.
 
-## Wanted: Relational Choice without Transversal Choice
+## Relational Choice without Transversal Choice
 
-The model `realizability-two-stack-bottoms`, which refutes the arrow from Relational Choice to
-Transversal Choice, has no Lean proof yet. Branden Fitelson's Isabelle/HOL proof is the place to
-start for anyone who would like to write one:
+[**The separation**](Classicism/Semantics/TwoStack/Fitelson.lean) · [**With necessary Infinity**](Classicism/Semantics/TwoStack/MapModel.lean) · [**Proof guide**](../writeups/realizability-two-stack-actions.md)
+
+Branden Fitelson’s separation is formalized here in the map’s action semantics.
+In namespace `Classicism.TwoStack`, start with `rc_not_tc` for non-entailment or
+`strengthened` for the model. The latter works for every signature and every root
+of one inhabited category (`exists_root`). The [statement of `Fitelson`](Classicism/Semantics/TwoStack/Full.lean)
+includes the model laws for C, Relational Choice, necessarily Relational Choice,
+necessarily Modalized Relational Choice and, at **each closed type**, necessary failure
+of both Transversal Choice and Transversal. The same model satisfies the necessitated
+Axiom of Infinity at every type (section 12). The theorem
+`transversal_choice_not_derivable` gives the type-by-type syntactic consequences.
+
+The main change of presentation is in [Worlds](Classicism/Semantics/TwoStack/Worlds.lean)
+and [Arrows](Classicism/Semantics/TwoStack/Arrows.lean). Changes of parameters between
+maximal theories with witnesses are the arrows. Failure of a box supplies a genuine
+continuation. This lets the proof use the existing action soundness theorem.
+
+[MapTwoStack](Classicism/MapTwoStack.lean) uses one fixed witness for the individual
+verified verdicts, including signature B and failures of .2, McKinsey and signature
+Independence. The combined generated statement `realizability_two_stack_bottoms` in
+`Classicism/Statements.lean` also includes further map claims beyond the separation.
+The [model record](../models/realizability-two-stack-bottoms.yaml) lists their status.
+
+```sh
+lake build Classicism.MapTwoStack
+lake env lean -DwarningAsError=true scripts/TwoStack.lean
+```
+
+The construction follows Fitelson’s informal proof and the Isabelle/HOL development linked below.
 
 * [the proof and its README](https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice)
   (62 theories, about 9,650 lines, on top of that repository's core library);
@@ -476,26 +502,7 @@ start for anyone who would like to write one:
 * [the final theorems for this map's type system](https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/theories/results/Choice_Results_R.thy);
 * the informal proof on this map, `topics/classicism/writeups/realizability-two-stack-bottoms.md`.
 
-The statement to prove is `realizability_two_stack_bottoms` in `Classicism/Statements.lean`.
-It asks for a consistent and complete theory with the recorded verdicts, so the model need not be
-presented as an action model. The Isabelle proof covers the verdicts on the choice principles, but
-not the necessity of the Axiom of Infinity (section 12 of the write-up), which the statement also
-includes.
-
-A suggested division of the work, with the Isabelle directories (under `theories/`) that correspond:
-
-1. A general interface for models that are not action models: domains, application, truth clauses,
-   soundness, and the theory of a model, on the pattern of `Semantics/IntensionalSoundness.lean` and
-   `Semantics/IntensionalTheory.lean`. It needs a notion of validity as well as truth, because the
-   Equivalence rule is not justified by truth in one model. Other models on the map could use it.
-   (`interface`)
-2. The full hierarchy of ground sets and its quotient by necessary equivalence. (`ground`, `quotient`,
-   `relations`, `laws`, `formulas`)
-3. The auxiliary model, by maximal theories with witnesses. (`generic`)
-4. The realizability machine. (`machine`)
-5. The choice principles: least representatives, chains, towers and codes. (`choice`, `further`,
-   `transversal`)
-6. The match with the map's schemata, and the Axiom of Infinity. (`models`, `results`)
+Lean formalization by OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 
 ## Building
 
@@ -504,8 +511,8 @@ lake build
 ```
 
 The toolchain is pinned in `lean-toolchain`. Since 23 September 2026 the package requires
-Mathlib, for the metalogical layer's action models only (`Classicism/Semantics/Action*.lean`);
-no other module imports it. It is pinned to the Mathlib tag matching the toolchain, and
+Mathlib for the metalogical model theory, including the action models and the
+two-stack construction. It is pinned to the Mathlib tag matching the toolchain, and
 `lake build` fetches its prebuilt cache rather than compiling it, into the default
 `.lake/packages`, which is not committed. To keep one copy of Mathlib shared by every
 Lean project on a machine (each copy is several GB), make that directory a symlink to a

@@ -35170,6 +35170,114 @@
      "lines": [14948, 14950],
      "file": "Classicism/MapDerived.lean",
      "axioms": ["propext", "Classical.choice", "Quot.sound"]}}},
+  "realizability-two-stack-bottoms":
+  {"transversal-choice-r":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.Fitelson.noTCSchema",
+      "lines": [64, 67],
+      "file": "Classicism/Semantics/TwoStack/Full.lean"},
+     {"name": "Classicism.TwoStack.fitelson",
+      "lines": [27, 30],
+      "file": "Classicism/Semantics/TwoStack/Fitelson.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.transversal_choice_r",
+     "lines": [26, 28],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "signature-b-r":
+   {"proofs":
+    [{"name": "Classicism.Meta.Signature.sigmaTop_admitted",
+      "lines": [215, 216],
+      "file": "Classicism/Semantics/Interpretations.lean"},
+     {"name": "Classicism.TwoStack.Ground.signatureB",
+      "lines": [23, 41],
+      "file": "Classicism/Semantics/TwoStack/Closed.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.signature_b_r",
+     "lines": [22, 24],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "necessary-modalized-relational-choice-r":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.Fitelson.modal",
+      "lines": [18, 18],
+      "file": "Classicism/Semantics/TwoStack/Full.lean"},
+     {"name": "Classicism.TwoStack.fitelson",
+      "lines": [27, 30],
+      "file": "Classicism/Semantics/TwoStack/Fitelson.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.necessary_modalized_relational_choice_r",
+     "lines": [10, 12],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "necessary-axiom-of-infinity-t":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.infinity_t",
+      "lines": [80, 83],
+      "file": "Classicism/Semantics/TwoStack/Infinity.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_t",
+     "lines": [18, 20],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "necessary-axiom-of-infinity-e":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.infinity_e",
+      "lines": [75, 78],
+      "file": "Classicism/Semantics/TwoStack/Infinity.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_e",
+     "lines": [14, 16],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "modal-dot-two":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.no_dotTwo",
+      "lines": [39, 41],
+      "file": "Classicism/Semantics/TwoStack/MapModel.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.modal_dot_two",
+     "lines": [30, 32],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "mckinsey":
+   {"proofs":
+    [{"name": "Classicism.TwoStack.no_mckinsey",
+      "lines": [33, 37],
+      "file": "Classicism/Semantics/TwoStack/MapModel.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name": "Classicism.Map.Models.realizability_two_stack_bottoms.mckinsey",
+     "lines": [34, 36],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}},
+   "independence-signature-r":
+   {"proofs":
+    [{"name": "Classicism.Meta.Signature.sigmaTop_admitted",
+      "lines": [215, 216],
+      "file": "Classicism/Semantics/Interpretations.lean"},
+     {"name": "Classicism.TwoStack.Ground.not_independent",
+      "lines": [41, 74],
+      "file": "Classicism/Semantics/TwoStack/Dependent.lean"}],
+    "definitions": [],
+    "certificate":
+    {"name":
+     "Classicism.Map.Models.realizability_two_stack_bottoms.independence_signature_r",
+     "lines": [38, 40],
+     "file": "Classicism/MapTwoStack.lean",
+     "axioms": ["propext", "Classical.choice", "Quot.sound"]}}},
   "one-new-individual-upper-point":
   {"necessary-modal-dot-two":
    {"proofs":

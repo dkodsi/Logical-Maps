@@ -36,7 +36,7 @@ open AxiomSet Intensional
 
 namespace Witness
 
-variable {C : Type} [CategoryTheory.SmallCategory C] {B : Premodel Signature.pure C}
+variable {C : Type} [CategoryTheory.SmallCategory C] {B : Intensional.Premodel Signature.pure C}
 
 /-- A model of the map's verdict statement, read in the pure language. -/
 theorem pure_of {X : AxiomSet Signature.pure} (h : B.HoldsAx (AxiomSet.ofPure X)) : B.HoldsAx X :=

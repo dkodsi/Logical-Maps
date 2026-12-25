@@ -725,6 +725,12 @@ sets in place of $\omega_1+1$ and $\omega_2$, and codes of another form. The fil
 matches the steps of the two notes with the formal theorems and lists the differences. Section 12 is not
 verified.
 
+**Lean addendum (OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026).**
+The [action-model proof](realizability-two-stack-actions.html) independently verifies
+the separation in Lean and includes section 12. It uses the ordinals of the informal
+proof. In the same model, the failure of each closed instance of Transversal Choice
+and Transversal is necessary.
+
 ## Paper references
 
 - **Proof: [Relational Choice without Transversal Choice in C](https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Relational_Choice_without_Transversal_Choice_in_C.pdf).** Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI). Relational Choice without Transversal Choice in C. Note of 23 December 2026. — Theorem 1. □Relational Choice holds and Transversal Choice fails, at every type.
