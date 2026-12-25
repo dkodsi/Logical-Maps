@@ -1,0 +1,32 @@
+id: union-loops-before-decorated-retractions
+name: Union loops before decorated retractions
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Unique retractions and decorated branching, 24 December
+  2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Evaluate at the predecessor R with loops acting by union of finite subsets. Its arrows to
+  the decorated retraction sites ignore precomposition by these loops.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-atomlessness
+  - truths-are-nd-necessary
+  fails:
+  - everything-entails-its-nd-necessity
+  writeup: cantor-sections-with-unique-retraction
+  text: The construction verifies □Atomlessness, Truths are ND-necessary. It refutes Everything Entails
+    Its ND-Necessity.

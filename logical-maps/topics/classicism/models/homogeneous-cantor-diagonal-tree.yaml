@@ -1,0 +1,36 @@
+id: homogeneous-cantor-diagonal-tree
+name: Logical Necessity on a homogeneous Cantor tree
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Independent diagonal tails on trees of clusters,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use the tree with Cantor clusters at every node, independent diagonal-tail supports, and
+  restriction along the tree. Designate the zero sequence at the root and interpret the signature by
+  simultaneous witness patches on distinct child cones.
+sigma_scope: Every set-sized relational signature Σ, with a singleton individual domain; all relational
+  types and all matching signature-schema instances.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - logical-necessity-r
+  - necessary-vicinity
+  - necessary-intensional-choice-r
+  - necessary-rigid-rigidity-r
+  fails:
+  - transversal-r
+  writeup: independent-diagonal-witness-root
+  text: Homogeneity of the pure theory and disjoint witness patches give Logical Necessity, while each
+    cluster supplies a vicinity but lacks a transversal.

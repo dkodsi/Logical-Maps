@@ -1,0 +1,37 @@
+id: bounded-loss-exits
+name: Bounded losses with freely assignable exits
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Bounded losses with freely assignable exits, 25
+  December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: A finite-pin bounded-loss core with infinitely many interchangeable sites of each type and
+  a separate partitioned set of auxiliary sites. Its exits are indexed by all sort-respecting assignments
+  of sites into a homogeneous elementary enlargement of an isolated predecessor of a signature Possibility+
+  point. Exit tables are equivariant under automorphisms of the enlargement. A loop acts on exit indices
+  by precomposition, reading a fixed default at lost sites. Evaluate at the core identity.
+sigma_scope: The fixed signature Σ of the public pinned-substitutions Possibility+ construction, retaining
+  its proposition name, and the pure reduct. Transversal fails at σ=t.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - possibility-plus-signature-r
+  - weakly-rigid-power-r
+  fails:
+  - transversal-r
+  writeup: bounded-loss-exits
+  text: Freely assignable exit coordinates permit arbitrary finite tests even after a loss, while the
+    bounded-loss action forces the members of every weakly rigid family to share a finite pin; this
+    gives tameness and both power principles without a transversal.

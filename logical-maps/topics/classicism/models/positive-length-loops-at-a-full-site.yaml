@@ -1,0 +1,33 @@
+id: positive-length-loops-at-a-full-site
+name: Positive-length loops after an atomless entrance
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Strong atoms beyond atomless entrances, 24 December
+  2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: At R use profiles invariant under a small open subgroup of the loop group. The full site
+  W has a graded loop monoid retaining the rightmost nonidentity bit.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - atomlessness
+  - necessary-atoms-are-self-atoms-t
+  - self-atoms-are-strong-atoms-r
+  fails:
+  - necessary-atoms-are-strong-atoms-t
+  writeup: positive-length-loops-at-a-full-site
+  text: The construction verifies Atomlessness, □Atoms are self-atoms (type t), Self-atoms are strong
+    atoms. It refutes □Atoms are strong atoms (type t).

@@ -1,0 +1,41 @@
+id: three-object-linear-terminus
+name: A linear three-object model with a finite terminus
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A linear countermodel to necessity of arithmetic,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The thin three-object action category a < b < c, with a full singleton-individual terminal
+  model at c, a Henkin two-object tail at b < c chosen by arithmetical incompleteness, and unrestricted
+  current extensions with arbitrary admitted continuations at a. Individual transport from a to b is
+  the identity. The tail has surjective transports, all propositional truth patterns, and lifts by inverse
+  image of terminal relations.
+sigma_scope: Pure signature, or any signature with individual constants assigned a fixed source individual
+  and relational constants assigned bottom. All positive schemas hold at every indicated type; the arithmetic
+  counterinstance is at σ = e.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - arithmetic-necessitism
+  - necessary-modal-dot-three
+  - necessary-truths-are-nd-necessary
+  - necessary-rigid-rigidity-r
+  - necessary-boolean-completeness-t
+  fails:
+  - necessity-of-arithmetic
+  writeup: three-object-linear-terminus
+  text: The finite terminus defeats every antecedent of arithmetic necessitism, while the first two
+    objects disagree arithmetically despite satisfying the local infinity test; surjective transport,
+    rigid lifts and full propositional domains secure all nine additional principles simultaneously.

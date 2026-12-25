@@ -1,0 +1,34 @@
+id: symmetric-maps-to-a-doubleton
+name: Symmetric maps with a doubleton base
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite proposition domains accessible from infinite
+  ones, 24 December 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Evaluate at the countable base A in a category of all maps between A and a two-point base.
+  Use finite source pins and target equivariance with trivial symmetry at the doubleton.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - atomlessness
+  - necessary-boolean-completeness-r
+  - second-order-analytic-necessitism
+  - pure-b-r
+  fails:
+  - necessary-axiom-of-infinity-t
+  writeup: symmetric-maps-to-a-doubleton
+  text: The construction verifies Atomlessness, □Boolean Completeness, Second-Order Analytic Necessitism,
+    B for pure sentences. It refutes □Axiom of Infinity (type t).

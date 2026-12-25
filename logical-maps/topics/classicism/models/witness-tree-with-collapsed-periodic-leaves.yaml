@@ -1,0 +1,35 @@
+id: witness-tree-with-collapsed-periodic-leaves
+name: Witness tree with collapsed periodic leaves
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Weakly inextensible comprehension at periodic sites,
+  24 December 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Evaluate at the ordinary root of a branching witness tree with singleton individuals and
+  one additional collapsed periodic child at each ordinary site.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - boolean-completeness-t
+  - witnessed-possibility-r
+  - atomicity-t
+  - necessary-vicinity
+  - vanishing-actuality
+  fails:
+  - necessary-weakly-inextensible-comprehension-r
+  writeup: witness-tree-with-collapsed-periodic-leaves
+  text: The construction verifies Boolean Completeness (type t), Witnessed Possibility, Atomicity (type
+    t), □Vicinity, Vanishing Actuality. It refutes □Weakly Inextensible Comprehension.

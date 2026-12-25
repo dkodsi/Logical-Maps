@@ -1,0 +1,24 @@
+id: boolean-completeness-and-weak-rigidity-of-weak-rigidity-imply-inextensible-comprehension
+premises:
+- boolean-completeness-r
+- weakly-rigid-weak-rigidity-r
+conclusion: inextensible-comprehension-r
+status: proved
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean meets, inextensible comprehension and rigid
+  powers, 24 December 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+proof: Take the meet of all tests necessarily accepting the current members. Weak persistence of weak
+  rigidity makes this cover rigid, and restricting it conditionally gives an inextensible spelling.

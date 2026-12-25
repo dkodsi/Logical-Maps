@@ -1,0 +1,32 @@
+id: henkin-components-with-coalescing-exits
+name: Henkin components with coalescing exits
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Indistinguishable exits and atoms at a return, 24
+  December 2026.
+source_names:
+- Astra via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: At R attach separating Henkin components via arrows with finite coordinate support and a
+  finite branch on which the two paths from R to V coincide.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - atoms-are-self-atoms-t
+  - distinctness-schema-r
+  fails:
+  - atoms-are-strong-atoms-r
+  writeup: ideal-arrows-and-indistinguishable-exits
+  text: The construction verifies Atoms are self-atoms (type t), Maximalism (pure). It refutes Atoms
+    are strong atoms.
