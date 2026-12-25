@@ -1,0 +1,41 @@
+id: array-shift
+name: Recurrent arithmetic with array shifts
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Recurrent arithmetic with array shifts, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: At the positive point use arrays of current and forecast extensions with all internal left
+  shifts. A jump reads the first forecast and carries the elementary image of the array shifted by one
+  as its return data. Use the opposite-CH diagram.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - signature-b-r
+  - necessary-axiom-of-infinity-t
+  - necessary-axiom-of-infinity-e
+  - well-ordering-r
+  - necessary-strong-atomicity-r
+  - necessary-vanishing-actuality
+  - necessary-modal-dot-three
+  - boolean-completeness-t
+  - necessary-intensional-choice-r
+  fails:
+  - necessity-of-arithmetic
+  - non-contingency-of-ch
+  - necessary-relational-choice-r
+  writeup: array-shift
+  text: An isolated array entry witnesses atomicity. A jump shifts the array and transfers the numerical
+    disagreement between the two structures.

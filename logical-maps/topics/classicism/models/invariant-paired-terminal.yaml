@@ -1,0 +1,38 @@
+id: invariant-paired-terminal
+name: Paired sites with a terminal and an invariant entrance
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Paired sites with a common terminal or final cluster, 24 December
+  2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Precede the paired sites and their common terminal by R with a single arrow to each. Evaluate
+  at R with unrestricted current rows and invariant projections to the ordinary sites.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-mckinsey
+  - necessary-modal-dot-two
+  - necessary-boolean-completeness-r
+  - necessary-inextensible-comprehension-r
+  - necessary-weakly-rigid-power-r
+  - transversal-choice-r
+  - vanishing-actuality
+  fails:
+  - intensional-choice-r
+  - necessary-five-implies-two-hat-necessity
+  writeup: paired-terminal
+  text: Amalgamate the finite defects to obtain the rigidity tests. The common end gives directedness.
+    The proof treats the invariant entrance and the two final structures separately.
