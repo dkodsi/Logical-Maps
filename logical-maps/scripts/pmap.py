@@ -3947,6 +3947,30 @@ RANKING_LISTED = 30                   # the rows the viewer lists from a ranking
 PAGE_CHUNKS = {"conjectures": ("lynchpins", "progress")}
 
 
+def _viewer_json(viewer_payload: dict) -> str:
+    """Serialize the private viewer copy. Only above the host limit, shorten its
+    encoded ranking tables in place so the page chunks use the same layout."""
+    def dump():
+        return json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":"))
+
+    text = dump()
+    if len(text.encode("utf-8")) <= HOST_FILE_LIMIT:
+        return text
+    for rep in (viewer_payload.get("lynchpins") or {}).get("reports") or []:
+        table = rep.get("rows")
+        if not isinstance(table, dict):
+            continue
+        fields, rows = table["fields"], table["data"]
+        # Frequent fields first. Null padding denotes absent fields, never stored values.
+        order = sorted(range(len(fields)), key=lambda i: -sum(row[i] is not None for row in rows))
+        table["fields"] = [fields[i] for i in order]
+        for row in rows:
+            row[:] = [row[i] for i in order]
+            while row and row[-1] is None:
+                row.pop()
+    return dump()
+
+
 def write_page_chunks(payload: dict, where: Path) -> dict:
     """The page's payload: `payload` without the PAGE_CHUNKS keys, which go to scripts
     `<name>-<hash>.js` in `where` that set `window.PMAP_CHUNKS[name]`; `chunks` maps each name to
@@ -4156,7 +4180,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     # Compact: the website host serves no file over 25 MiB, and indentation alone added half again.
     # The rankings of open questions are cut first when the page would still come too near it.
     viewer_payload = compact_viewer_payload(truncate_rankings(payload))
-    (outdir / "data.json").write_text(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (outdir / "data.json").write_text(_viewer_json(viewer_payload), encoding="utf-8")
     bundle_topic(topic_id, data=data, an=an, base=base)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
     page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent)

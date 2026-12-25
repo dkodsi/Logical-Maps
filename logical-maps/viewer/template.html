@@ -1099,7 +1099,11 @@ function decodeLynchpins(LP) {
     if (t && !Array.isArray(t) && t.fields) {
       rep.rows = t.data.map(a => {
         const r = {};
-        t.fields.forEach((f, i) => { if (a[i] !== null) r[f] = ID_FIELDS.has(f) ? dec(a[i]) : a[i]; });
+        // A row may omit trailing nulls for absent fields.
+        a.forEach((v, i) => {
+          const f = t.fields[i];
+          if (v !== null) r[f] = ID_FIELDS.has(f) ? dec(v) : v;
+        });
         return r;
       });
     }
