@@ -1,0 +1,33 @@
+id: directed-pairs-of-natural-numbers
+name: Directed pairs of natural numbers
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Directed continuations and supported sections in
+  action models of C, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The full one-object action model of the additive monoid of pairs of natural numbers, with
+  singleton individuals, evaluated at its identity.
+sigma_scope: Every set-sized free signature, with arbitrary interpretations of its constants; all admitted
+  relational and carrier types.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - forcing-possibilism
+  - necessary-modal-dot-two
+  fails:
+  - self-atoms-are-atoms-r
+  writeup: directed-pairs-of-natural-numbers
+  text: Commuting continuations give necessary .2, while two incomparable arrows support a non-atomic
+    self-atom and the singleton individual domain gives forcing possibilism.

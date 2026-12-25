@@ -1,0 +1,33 @@
+id: universal-exits-from-an-involutive-retraction
+name: Universal exits from an involutive retraction
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnessing, sections and involutions in Classicism,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The involutive retraction with independent Henkin exits for every locally consistent signature
+  instance and eligible individual tuple, evaluated at r with distinct individual names and prescribed
+  component interpretations of relational names.
+sigma_scope: Every set-sized signature Σ.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - possibility-plus-signature-r
+  - strong-actuality
+  fails:
+  - two-hat-implies-nd-necessity
+  writeup: witnessing-excludes-the-second-hat-gap
+  text: Independent whole-entity values at the exits realize both Possibility+ schemas while preserving
+    the strong atom, the section gap and the nontrivial S5 orbit.

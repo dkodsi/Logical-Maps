@@ -1,0 +1,37 @@
+id: ultrapower-fronts-with-unrestricted-residual-trees
+name: Ultrapower fronts with unrestricted residual trees
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Numerical rigidity can fail under invariant signature
+  theory or necessary intensional choice, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use well-founded fronts of the full countably branching tree, with a nonprincipal ultrafilter
+  on the successors. Relations are extension-labelled trees modulo agreement at every front. Transport
+  takes the family of residual trees at a front, in its iterated ultrapower. Evaluate at the trivial
+  front.
+sigma_scope: All finite relational types, including propositions; a singleton individual domain. Any
+  standing signature, with individual constants at the unique individual and relational constants at
+  top. Arithmetic Necessitism fails at t.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-weakly-rigid-weak-rigidity-r
+  - modal-freedom-signature-r
+  - signature-b-r
+  fails:
+  - arithmetic-necessitism
+  writeup: ultrapower-fronts-with-unrestricted-residual-trees
+  text: All closed signature truths are invariant under transport, and weakly rigid relations lift along
+    every front, although the canonical numerical predicate acquires nonstandard instances.

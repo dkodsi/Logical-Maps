@@ -1,0 +1,35 @@
+id: free-exits-on-cohen-profiles
+name: Free exits on Cohen profiles
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cohen classes, choice and arithmetic rigidity, 25
+  December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Birth-labelled Cohen classes with one-priority broad-tree profiles, matching entrance-return
+  pairs and unrestricted additional exit letters. Interpret signature constants by profiles realizing
+  finite pure diagrams on the additional exits, using compactness for arbitrary signatures.
+sigma_scope: All types and finite relational arities; arbitrary signature Σ. Arithmetic Necessitism
+  fails at t.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - analytic-necessitism
+  - modal-freedom-signature-r
+  - necessary-vicinity
+  fails:
+  - arithmetic-necessitism
+  writeup: birth-labelled-classes-with-an-arithmetic-exit
+  text: Unrestricted exits realize simultaneous pure diagrams, matching returns support a vicinity,
+    and a prunable diagonal omission defeats rigidity of the canonical numbers.

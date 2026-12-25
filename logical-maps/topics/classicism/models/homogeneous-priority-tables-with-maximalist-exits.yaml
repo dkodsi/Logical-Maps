@@ -1,0 +1,34 @@
+id: homogeneous-priority-tables-with-maximalist-exits
+name: Homogeneous priority tables with maximalist exits
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice, maximalist exits and tagged returns,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Homogeneous least-priority tables with an additional, shift-invariant product of Henkin
+  exit coordinates. Individuals are the individual names together with one extra individual, and the
+  exits realize all consistent guarded signature instances.
+sigma_scope: Any fixed set-sized nonlogical signature Σ, with the individual constants interpreted distinctly
+  at the current site.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - finite-weak-inextensibility-r
+  - possibility-plus-signature-r
+  fails:
+  - relational-choice-r
+  writeup: homogeneous-priority-tables-with-maximalist-exits
+  text: Exit coordinates secure both signature maximalism schemas without disturbing the homogeneous
+    support obstruction to Relational Choice or the diagonal test for weak inextensibility.

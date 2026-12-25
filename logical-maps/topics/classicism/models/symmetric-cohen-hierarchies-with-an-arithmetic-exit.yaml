@@ -1,0 +1,39 @@
+id: symmetric-cohen-hierarchies-with-an-arithmetic-exit
+name: Symmetric Cohen hierarchies with an arithmetic exit
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Symmetric Cohen hierarchies with an arithmetic exit,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: A countably supported Cohen Boolean hierarchy over the ordinary natural numbers, with one
+  fixed whole-entity exit into an internally constructed hierarchy of the same kind over a countable
+  model of ZC + ¬Con(ZC). The symmetry group includes flips of fresh bits conditional on other fresh
+  bits. Take a countable elementary reduction and generic truth evaluations.
+sigma_scope: All simple types and finite relational arities; arbitrary signature Σ, with individual
+  constants interpreted by zero and relational constants by top. The arithmetic failure is at e.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - analytic-necessitism
+  - necessary-intensional-choice-r
+  - necessary-modal-dot-three
+  - necessary-axiom-of-infinity-e
+  - atoms-are-strong-atoms-r
+  fails:
+  - necessity-of-arithmetic
+  writeup: symmetric-cohen-hierarchies-with-an-arithmetic-exit
+  text: Countable supports allow mixing for intensional choice, while conditional bit flips prevent
+    unique real labels at every type; a whole-entity exit changes arithmetic without disturbing either
+    argument.

@@ -1,0 +1,35 @@
+id: free-word-truncation-entrance
+name: The word entrance to synchronized truncations
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Truncations, entrance histories and two narrower
+  modalities, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The synchronized-truncation construction with free-word loops at the entrance and separate
+  translation-invariant tails for each word. Interpret constants by final-letter sectors and evaluate
+  at the entrance.
+sigma_scope: Every set-sized signature Σ, including individual constants; all instances of the indicated
+  schemas.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - rigid-comprehension-r
+  - witnessed-possibility-r
+  - necessary-truth-implies-five-necessity
+  fails:
+  - necessary-five-implies-two-hat-necessity
+  writeup: invariant-truncation-entrance
+  text: Free entrance histories realize witnessed possibility without sacrificing rigid comprehension
+    or the downstream modal separation.

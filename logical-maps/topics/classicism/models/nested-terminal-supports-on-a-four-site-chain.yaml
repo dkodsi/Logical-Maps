@@ -1,0 +1,37 @@
+id: nested-terminal-supports-on-a-four-site-chain
+name: Nested terminal supports on a four-site chain
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two entrances separating rigidity from necessary
+  tame rigidity, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use a four-site chain R → S → H → T. The terminal hierarchy has finite permutation supports
+  on an infinite set U. Individuals at S form an infinite coinfinite subset D of U, and at R a singleton
+  {d} in D. Require terminal projections of S relations to have support in D, and those of R relations
+  to have support in {d}; intermediate current rows are unrestricted. Evaluate at R.
+sigma_scope: Every set-sized signature Σ; interpret relational constants by top and individual constants
+  by d.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - strong-atomicity-t
+  - necessary-modal-dot-three
+  - rigid-comprehension-r
+  - weakly-rigid-power-r
+  fails:
+  - necessary-tame-rigidity-r
+  writeup: nested-terminal-supports-on-a-four-site-chain
+  text: Nested support restrictions preserve exact rigid copies at the entrance while allowing a weakly
+    rigid relation at the second site to acquire an unforced terminal extension at the third.

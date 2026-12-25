@@ -1,0 +1,40 @@
+id: two-atomless-forcings-with-the-same-analysis-and-different-ch
+name: Two atomless forcings with the same analysis and different CH
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two atomless forcings with the same analysis and
+  different CH, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Put κ = 2^{ℵ₁}, P = Add(ω,κ), and let Q in the P-extension be the countably closed collapse
+  of κ onto ω₁ by countable partial functions. Use the full ground Boolean-valued type hierarchy with
+  D_e = κ and D_t = RO(P) × RO(P*Q). Take a countable elementary restriction of its typed evaluation
+  algebra and the site of ultrafilters realizing all its quantified joins and meets, with universal
+  accessibility and identity transports.
+sigma_scope: All admissible types and all instances of the indicated schemas. The CH disagreement occurs
+  at every carrier type. The pure interpretation admits expansions by arbitrary signature constants
+  assigned retained typed denotations.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-atomlessness
+  - necessary-distinctness-necessary-r
+  - necessary-potential-infinity-e
+  - necessity-of-analysis
+  fails:
+  - non-contingency-of-ch
+  writeup: two-atomless-forcings-with-the-same-analysis-and-different-ch
+  text: A homogeneous Cohen forcing and its subsequent collapse give an atomless constant-domain model
+    with necessary distinctness, necessary individual infinity and invariant first-order analysis, but
+    contingent CH.

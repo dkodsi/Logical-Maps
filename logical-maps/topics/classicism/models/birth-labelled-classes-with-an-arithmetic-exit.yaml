@@ -1,0 +1,36 @@
+id: birth-labelled-classes-with-an-arithmetic-exit
+name: Birth-labelled classes with an arithmetic exit
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cohen classes, choice and arithmetic rigidity, 25
+  December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: A countably supported Boolean source on birth-labelled Cohen classes, with a single surjective
+  exit into a nonprincipal ultrapower of a no-exit source of the same kind. The exit coordinate is independent
+  of the current Boolean table. Individuals are singleton and relational constants denote top.
+sigma_scope: All types and finite relational arities; arbitrary signature Σ. Arithmetic Necessitism
+  fails at t.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - analytic-necessitism
+  - necessary-intensional-choice-r
+  - necessary-weakly-rigid-weak-rigidity-r
+  - necessary-vicinity
+  fails:
+  - arithmetic-necessitism
+  writeup: birth-labelled-classes-with-an-arithmetic-exit
+  text: Countable supports and the countable chain condition give intensional choice, while fresh birth
+    levels prevent a continuum and the ultrapower supplies a new number.

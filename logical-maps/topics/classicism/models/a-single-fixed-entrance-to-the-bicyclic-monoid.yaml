@@ -1,0 +1,34 @@
+id: a-single-fixed-entrance-to-the-bicyclic-monoid
+name: A single fixed entrance to the bicyclic monoid
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
+  narrower modalities, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The bicyclic endomorphism monoid with a single entrance fixed by the entire monoid, unrestricted
+  profiles, and singleton individual domains.
+sigma_scope: Any set-sized Σ for everything-entails-its-nd-necessity and necessary-rigid-comprehension-r;
+  for the simultaneous package take Σ empty or consisting solely of individual constants.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - everything-entails-its-nd-necessity
+  - necessary-rigid-comprehension-r
+  - possibly-witnessed-possibility-r
+  fails:
+  - necessary-five-implies-nd-necessity
+  writeup: bicyclic-stages-with-branching-entrances
+  text: Every initial proposition becomes constant at the second object, although its local propositional
+    domain contains a witness to the modal separation.

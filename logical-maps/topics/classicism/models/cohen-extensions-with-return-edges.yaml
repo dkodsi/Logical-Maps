@@ -1,0 +1,34 @@
+id: cohen-extensions-with-return-edges
+name: Cohen extensions with return edges
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two-level action models for the contingency of analysis,
+  25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: The returning Cohen two-level action model, adding one edge from each generic extension
+  to the ground and using the corresponding greatest closed domains of internally represented path behaviours.
+  The ground interpretation uses the simultaneous witness table.
+sigma_scope: Every countable typed signature Σ; all pure instances of B and possibly witnessed possibility.
+  Analysis fails at σ = et.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - possibly-witnessed-possibility-r
+  - pure-b-r
+  fails:
+  - necessity-of-analysis
+  writeup: ground-with-terminal-cohen-extensions
+  text: Return edges make every object reachable from every other, without making the two internal collections
+    of reals agree.

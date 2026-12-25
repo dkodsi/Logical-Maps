@@ -1,0 +1,36 @@
+id: split-transport-with-homogeneous-future-extensions
+name: Split transport with homogeneous future extensions
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Propositional atomicity and Plenitude with contingent
+  CH, 25 December 2026.
+source_names:
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: A two-stage hierarchy with a ground evaluation and a weakly homogeneous forcing evaluation.
+  Ground relations have an arbitrary ground extension and an invariant name for a future extension.
+  Future relations have a ground return component and an arbitrary future extension. Transport to the
+  future is split by return.
+sigma_scope: All admitted types, with arbitrary ground interpretations of the nonlogical constants of
+  Σ. The failure of Non-contingency of CH occurs at carrier type e.
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-atomicity-t
+  - plenitude-r
+  fails:
+  - non-contingency-of-ch
+  - atomicity-r
+  writeup: split-transport-with-homogeneous-future-extensions
+  text: The ground evaluation satisfies Plenitude and even necessary propositional Atomicity, although
+    the two evaluations disagree about CH and relational Atomicity fails.
