@@ -270,6 +270,19 @@ arguments:
     $D(\omega)$. A binary sequence missed by the standard programs gives a single test that
     necessarily accepts each current number but fails necessary inclusion. This is compatible
     with [[necessity-of-arithmetic]], which concerns the truth of sentences.
+- id: ordinal-splitting
+  by: OpenAI Codex, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds: [necessary-atomlessness]
+  writeup: two-stack-atomlessness
+  text: >-
+    For each nonzero proposition the countably many standard programs leave a final
+    segment in which no bounded interval can be forced to contain an accessible
+    ordinal. If the proposition were an atom, two subset tests on the coordinates
+    of the least accessible ordinal in this segment would force just such a bound.
+    The program comparisons transfer to every auxiliary model, including witnesses
+    with nonstandard indices. Section 7 therefore gives necessity.
 notes: >-
   The [Isabelle/HOL development](https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice)
   verifies the four choice claims with a variant of the ground sets.

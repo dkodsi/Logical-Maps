@@ -1,0 +1,71 @@
+id: two-stack-words-witnesses
+name: 'Realizability: two stack bottoms with words witnessing possibilities'
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical checks of the interpretation
+    of C, Barcan, modal choice, the transversal failures, the splitting argument and the
+    transfer of Infinity, the two signature interpretations and the modal tests, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Relational Choice and Barcan without Transversal Choice,
+  24 December 2026. The accompanying write-up includes the modal and all-type strengthenings
+  and the argument for Atomlessness.
+- Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice
+  without Transversal Choice in C, 23 December 2026. See sections 1–11 of the map's write-up
+  of Realizability with two stack bottoms.
+- Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Modalized Relational
+  Choice without Transversal Choice in C, 23 December 2026.
+- Christopher Sun, Transversal and Relational Choice imply Transversal Choice, 26 September 2026.
+- Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson, the argument for Infinity in
+  section 12 of Realizability with two stack bottoms, 23 December 2026.
+source_names:
+- Codex via Kodsi, 24 Dec
+- Fitelson on RC, 23 Dec
+- Fitelson on modalized RC, 23 Dec
+- Sun 26 Sep
+- Claude via Fitelson, 23 Dec
+references:
+- paper: fitelson-rc-without-tc
+  role: background
+  locator: Theorem 1
+  note: Supplies the auxiliary realizability construction and the obstruction to a definable
+    transversal. The word parameters and the Barcan argument are added here.
+- paper: fitelson-mrc-without-tc
+  role: background
+  locator: Theorem 2
+  note: The modal choice and transversal results for the original two-stack construction.
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §3.1, Definition 3.1
+definition: >-
+  Use the pure interpretation of [[two-stack-words]]. For a countable signature
+  index the requests of [[possibly-witnessed-possibility-r]] by natural numbers.
+  Each symbol reads a request and a candidate number from the same marked letter
+  and simulates its coordinate on the suffix. For an arbitrary signature take
+  an auxiliary model with these requirements by first-order compactness.
+sigma_scope: "any Σ"
+arguments:
+- id: simultaneous
+  choice: uses
+  holds:
+  - necessary-modalized-relational-choice-r
+  - necessary-barcan-r
+  - necessary-atomlessness
+  - necessary-axiom-of-infinity-e
+  - pure-b-r
+  - possibly-witnessed-possibility-r
+  fails:
+  - transversal-choice-r
+  - mckinsey
+  writeup: two-stack-words
+  text: >-
+    For each pure existential request use one potential counterexample to its
+    denial per standard program, as for Barcan. A single ordinal bounds the
+    candidate lists for countably many requests. An impossibility at the
+    designated constants would rule out the full list inside one auxiliary
+    box. This would rule out the possibility of any witnesses. All pure
+    conclusions of the word construction carry over, including necessary failure
+    of both transversal principles at every type.
