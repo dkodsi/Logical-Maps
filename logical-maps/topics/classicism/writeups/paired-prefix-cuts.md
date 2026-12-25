@@ -31,3 +31,10 @@ At $h$ the proposition $P$ fails. Yet for every true $q$ at $W$, $\Diamond_{\ne}
 Let $T$ be true except at core arrows to $W$. Use the true guard $q$ requiring an endomorphism fixing $*$. At any arrow to $W$, the singleton has gone to an ordinary point. Test there by the true $r$ requiring an endomorphism fixing its pair pointwise. A return restoring $*$ must collapse that pair, after which $r$ is impossible. Thus $\Diamond_{\ne}q$ fails wherever $T$ fails, proving $\hat{\hat\Box}T$.
 
 For any proposed true ND guard at $V$, take $n$ beyond its ordinary pin. The cut $f$ above falsifies $T$ while the continuation $g$ restores the guard. So $\Box_{\ne}T$ fails.
+
+## At W, two hats imply ND
+
+OpenAI API researchers and OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+
+Let a true $q$ witness two-hat necessity of $p$ at $W$. Enlarge its pin to a nonempty finite union $F$ of whole pairs. Let $r$ hold just at arrows to $W$ fixing $F$ pointwise. This is true and pinned by $F$. At any arrow $a$ with $\Diamond r$, the target is a core object and $a$ is injective on $F$. A cut either fixes or collapses each whole pair, so $a$ fixes $F$.
+Given any locally true $s$ there, take $n$ beyond $F$ and the ordinary points in a pin of $s$. Follow $a$ by $f=T_{n,b_n}$ into $W$. Then $fa$ gives $q$. Also $s$ remains possible after $f$. For source $W$ the cut fixes its pin, and for source $V$ composing further with $T_{n,*}$ restores the pin including $*$. Hence $\Diamond_{\ne}q$ holds at $a$ and so does $p$. This makes $r$ a witness for $\Box_{\ne}p$.

@@ -1,0 +1,32 @@
+id: single-varying-involution
+name: A single varying name with an involution
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, One observation about B and four reinterpretations, 24 December
+  2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use the two-element group and a relational symbol full at the identity and empty after the
+  involution.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-functional-choice-r
+  - modal-freedom-signature-r
+  fails:
+  - no-contingency-signature-r
+  writeup: signature-b-r-and-mckinsey-imply-no-contingency-signature-r
+  text: With just one varying symbol, one of two disjoint parameter lists has fixed values. The other
+    can witness a variation on its own.

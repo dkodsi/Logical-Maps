@@ -1,0 +1,39 @@
+id: clopen-exits-fitelson-unextended
+name: Fitelson’s two stacks with an independent signature
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, A single extension for witnesses
+  to possibilities, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+- paper: fitelson-rc-without-tc
+  role: background
+  locator: Theorem 1
+definition: Use the unextended case of Fitelson bases, adjoining Independence to the pure theory of
+  one original point.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessary-modalized-relational-choice-r
+  - independence-signature-r
+  - necessary-atomlessness
+  - necessary-axiom-of-infinity-e
+  fails:
+  - transversal-r
+  writeup: return-series-witnesses
+  text: The two-stack theorem gives the necessary modalized choices and defeats both current transversal
+    schemes. Infinite relational domains admit simultaneous finite avoidance of forbidden equations.
+    Henkin compactness retains the pure verdicts. The pure theory includes necessary atomlessness by
+    the ordinal splitting argument and necessary Infinity by the two-stack proof.

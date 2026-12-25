@@ -1,0 +1,35 @@
+id: symmetric-class-return
+name: A common return over symmetric classes
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Functional Choice with necessary Boolean Completeness and
+  a missing transversal, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use the one-individual root R and a return from the transformation site V with its symmetric
+  blocks.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - functional-choice-r
+  - necessary-boolean-completeness-r
+  - strong-actuality
+  - rigid-comprehension-r
+  fails:
+  - necessary-transversal-r
+  - intensional-choice-r
+  writeup: symmetric-class-return
+  text: The common return lets compatible choices be prescribed on transported inputs. Symmetry in an
+    untouched block prevents a transversal.

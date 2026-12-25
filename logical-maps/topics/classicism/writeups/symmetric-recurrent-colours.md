@@ -158,3 +158,10 @@ Let $a$ be the coloured point of $W_1$, and suppose $G$ is weakly rigid and coex
 $\lambda x\,.\,x\ne a$. Let $G$ be pinned down by a finite $S\ni a$, and take an uncoloured
 $x\notin S$, so that $G$ holds of $x$. An endomorphism fixing $S$ and sending $x$ to $a$ fixes $G$,
 so weak persistence gives $a$ in $G$'s extension, which is false.
+
+## Failure of necessary Inextensible Comprehension
+
+OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+
+Work at $A=W_\infty$, reachable from $W_1$. For each finite $D\subseteq E_A$ of size at least two let $P_D$ be the proposition that the arrow is injective on $D$. It is symmetric and pinned by $D$. At type $tt$ let $X$ list all these propositions at arrows to $A$, and none elsewhere. Its rows are invariant and it has empty pin. Suppose $Y$ is inextensible with this current extension. Take a finite pin $S$ of $Y$ and a positive $m\ge |S\cap E_A|$. There are arrows $h:A\to W_m$ and $k:W_m\to A$ with $kh$ fixing $S$. Map the pinned points injectively to points of the same colour status and prescribe the inverse there. Unused uncoloured points suffice for surjectivity.
+Let $B_m(V)$ consist of propositions pinned by at most $m$ points at $V$. At $A$ use a test accepting exactly $B_m(W_m)$ at arrows to $W_m$ and everything elsewhere. It necessarily accepts every $P_D$, since a map into $W_m$ either identifies two points of $D$ or sends it to at most $m$ points. Thus the current members of $hY$ lie in $B_m(W_m)$. At $W_m$ use the test accepting exactly $B_m(V)$ at every arrow to $V$. Both tests are symmetric and empty-pinned. Transport sends a pin to a pin, so the second test necessarily accepts all these current members. Inextensibility at $h$ gives $Y(kh)\subseteq B_m(A)$. Yet $Y(kh)=Y(1_A)$ contains $P_D$ for $|D|=m+1$. Any proposed pin of size at most $m$ misses a point of $D$. Collapse it onto another point of $D$ while fixing the pin, extending to a surjection as above. This changes the test, a contradiction. The argument is independent of the individuals and the interpretation of the constants.

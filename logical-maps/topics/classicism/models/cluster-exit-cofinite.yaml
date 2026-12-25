@@ -1,0 +1,40 @@
+id: cluster-exit-cofinite
+name: Clopen exits to a group with different arithmetic
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, Arithmetic exits with and without
+  real structures at the source, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use variant 2 of A group as the arithmetic exit. A cofinite clopen hierarchy with private
+  natural-number individuals projects to a group with no real structure.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - necessity-of-second-order-analysis
+  - axiom-of-infinity-e
+  - well-ordering-r
+  - truths-are-nd-necessary
+  - finite-weak-inextensibility-r
+  - possibly-witnessed-possibility-r
+  - necessary-atomlessness
+  fails:
+  - necessity-of-arithmetic
+  - necessary-axiom-of-infinity-e
+  - necessary-relational-choice-r
+  writeup: return-series-arithmetic
+  text: Full current extensions compute ordinary analysis. The base sees no real structure and denies
+    a consistency sentence true at the higher levels. Its singleton individual domain and choice failures
+    persist as possible failures. Splitting and clopen assignments give atomlessness and possible witnesses.

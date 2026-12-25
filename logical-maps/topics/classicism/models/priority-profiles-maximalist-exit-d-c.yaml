@@ -32,3 +32,13 @@ arguments:
     The two positive arguments are the priority omission test and the maximalist exit. A closed
     description of the two-state full model decides every closed sentence by symmetry. An atom
     based on that description can still be split by a fresh proposition in an exit component.
+- id: split-where-true
+  by: OpenAI API researchers, prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: free
+  fails: [atoms-are-self-atoms-r]
+  text: >-
+    Take the atom $W$ from the construction at type $t$. At the chosen exit its image $p$ is true
+    there, and a local $y$ splits it. Thus $p\land y$ is a proper nonzero part of $p$. The
+    transported $W$ fails to be an atom at a point where it holds, refuting
+    $\Box(W\to\operatorname{Atom}_t(W))$.

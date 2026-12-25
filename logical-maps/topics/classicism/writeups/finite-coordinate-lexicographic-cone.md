@@ -68,3 +68,11 @@ prefix through $j$, so $k+u_j$ has strictly positive prefix. Hence $q_j$
 is impossible at $u_j$, refuting $\Box(p\to\Diamond q_j)$.
 The prefix matters because a positive arrow with earlier positive coordinate
 can have negative $j$th coordinate.
+
+## Lifting weakly rigid relations
+
+OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+
+At any relational type write $A=F(0)$ and $T_h$ for transport, also on tuples. Weak rigidity is equivalent to $F(h)=T_h[A]$ everywhere. Exact images suffice by the definitions. Conversely weak persistence gives one inclusion. Let $\pi_n$ restrict to the prefix through $n$, long enough to pin $F$. For $j>n$ the admitted tester $B(m)=\bigcup_{\pi_j(k)=\pi_j(m)}T_k[A]$ necessarily accepts each member of $A$, so $F\le B$. At $m=h+u_j$, with $u_j$ the positive unit vector, $F(m)=F(h)$. Each $k$ in this union is $h+d$ with $d\ge0$ and $\pi_n(d)=0$, since the first nonzero coordinate of $k-h$ is $+1$ at $j$. Hence $T_d[A]\subseteq F(d)=A$, giving the reverse inclusion.
+Exact images persist under shifts. To lift such an $F$ through $h>0$, take $j>n$ beyond the first nonzero coordinate of $h$, put $D=u_j$ and let $L$ be the arrows with zero prefix through $j$. Then $d<D<h$ for $d\in L$. Put $C=\{x:\forall d\in L,\ T_{h-d}x\in A\}$. We have $T_h[C]=A$. Indeed $d=0$ gives inclusion. For $a\in A$ write $a=T_D b$ for $b\in A$ since $T_D[A]=A$. Lift $b$ through $h-D$ to $x$ by surjectivity on tuples. Then $T_{h-d}x=T_{D-d}b\in A$ since $\pi_n(D-d)=0$.
+For $e\in L$ we have $T_e[C]=C$. For inclusion test $T_e x$ for $x\in C$ at $d\ge e$ using $d-e$ and at $d<e$ using $T_{e-d}[A]=A$. Conversely any lift $y$ of $x\in C$ through $e$ passes the test at $d$ by the test on $x$ at $d+e$. Consequently $G(m)=T_m[C]$ is pinned through $j$, since two arrows agreeing there differ in one direction by an element of $L$. It is weakly rigid and $T_hG=F$. Thus the constant table of all weakly rigid relations has exact images as well, proving the claim one type higher.

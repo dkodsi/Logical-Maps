@@ -41,3 +41,12 @@ $s$ in that coordinate. The proved decision for $s$ gives $W\le Z$ or $W\le\neg 
 for that proposition $Z$, because all other rows of $W$ are empty. Thus $W$ is an
 atom. At the chosen exit its image is $p$, split by a local $y$. The universal
 decision condition fails there, so $W$ is not a strong atom.
+
+## A countable family with no join before the exit
+
+OpenAI API researchers and OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+
+The root itself fails Countable Boolean Completeness at $t$. The following direct argument adapts the [marked profiles](marked-priority-profiles.html) construction and uses only the priority part. Use the sets $B_k=\{2^k(2m+1)-1:m\in\mathbb N\}$. For any $C$ the priority profile $P_C$ starts with an empty live stack, ignores higher priorities, pushes $n$ at $H_{0,n}$ and pops at $R_0$, dying on an empty pop. Test for a live singleton stack with label in $C$. Matched pushes and pops restore the stack. Put bottom in the whole exit coordinate.
+
+The family $\{P_{B_k}:k\in\mathbb N\}$ and the graph sending $P_{B_k}$ to the local Frege numeral $\bar k$ at $(tt)t$ have constant priority tables and bottom exit coordinates. The lifts are distinct by the first-entrance bits. Induction puts the numerals in every inductive field and identifies each with the test for the corresponding finite size. Finite sets of lifts distinguish them, giving countability relative to $t$.
+Given an upper bound $p$, its first-entrance bits are true at cofinitely many labels in each $B_k$. Take the least such label $n_k$ in each and put $D=\{n_k:k\in\mathbb N\}$. Then $p\land\neg P_D$ is strictly smaller, since every broad tree retains some $H_{0,n_k}$. It still bounds each $P_{B_k}$, since for that comparison one can prune the push $H_{0,n_k}$ at every node. The exit coordinates impose no further condition.

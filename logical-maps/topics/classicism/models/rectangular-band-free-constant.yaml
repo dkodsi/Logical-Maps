@@ -1,0 +1,31 @@
+id: rectangular-band-free-constant
+name: A rectangular band with a varying constant
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, Variants of finite action models, 24 December 2026.
+source_names:
+- OpenAI via Kodsi, 24 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+definition: Use the rectangular band with a full row for the designated constant only at the identity.
+sigma_scope: any Σ
+arguments:
+- id: construction
+  choice: uses
+  holds:
+  - finitude-r
+  - modal-freedom-signature-r
+  fails:
+  - signature-b-r
+  writeup: folded-finite-actions
+  text: Use the indicated finite category to compute which arrows can be distinguished from the entrance.
+    In the tree cases repeat a finite pattern of pure sentences at two heights and assign witnesses
+    in disjoint subtrees.
