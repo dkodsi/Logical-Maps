@@ -1,0 +1,31 @@
+id: correct-evaluation
+name: Correct Evaluation
+category: more-boolean-structure
+statement: There is an operation sending every true proposition to the necessary truth
+  and every false proposition to the necessary falsehood.
+formal: $\exists E^{tt}\, .\,\operatorname{Eval}(E)$
+definitions: >-
+  $\operatorname{Eval}(E):=\forall p^t\, .\,
+  ((p\to Ep=\top)\land(\neg p\to Ep=\bot))$.
+  These are identities of propositions. For example, even if $p$ is contingent,
+  its evaluation must be either $\top$ or $\bot$.
+about: >-
+  Equivalent over C to [[actuality|Actuality]] together with
+  [[distinctness-necessary-r|ND]]. A witness to Actuality gives a way
+  to test for truth by entailment. ND keeps that witness possible.
+notes: >-
+  [[gallin-extensional-comprehension-r|Gallin Extensional Comprehension]]
+  gives the stronger requirement that the evaluator always return one of
+  the two constant propositions, even on new inputs. Apply it to
+  $\lambda p^t\, .\,p$. Conversely, given a correct evaluator with this
+  additional requirement, $\lambda\bar x\, .\,E(X[\bar x])$ gives a
+  coextension of $X$ whose positive and negative instances both persist.
+  In [[full-two-object-double-retraction]] Correct Evaluation holds and
+  Gallin Extensional Comprehension fails.
+date: '2026-12-26'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, A strict hierarchy of actual-truth evaluators,
+  22 October 2026. Recorded by OpenAI Codex (GPT-6), prompted by Daniel Kodsi.
+source_names:
+- Codex via Kodsi, 22 Oct
+references: []

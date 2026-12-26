@@ -1,0 +1,32 @@
+id: necessary-correct-evaluation
+name: □Correct Evaluation
+category: more-boolean-structure
+statement: Necessarily, there is an operation sending every true proposition to the
+  necessary truth and every false proposition to the necessary falsehood.
+formal: $\Box\exists E^{tt}\, .\,\operatorname{Eval}(E)$
+definitions: >-
+  $\operatorname{Eval}(E):=\forall p^t\, .\,
+  ((p\to Ep=\top)\land(\neg p\to Ep=\bot))$.
+  The evaluator may vary from world to world.
+about: >-
+  This single sentence is equivalent to the entire schema [[necessary-plenitude-r|□Plenitude]].
+  It is also equivalent to [[necessary-actuality|□Actuality]] and
+  [[necessary-distinctness-necessary-r|□ND]] together.
+notes: >-
+  Moving the existential outside the box changes the result.
+  $\exists E^{tt}\, .\,\Box\operatorname{Eval}(E)$ is equivalent to
+  [[extensionality-r|Extensionality]]. For each truth $q$ the identity
+  $Eq=\top$ persists by [[identity-necessary-r|NI]], so continuing correctness
+  forces $q$ to persist too. Apply this to coextension and use
+  [[intensionality-r|Intensionality]]. Conversely, under Extensionality the
+  identity operation works necessarily, since
+  [[extensionality-r-implies-necessary-extensionality-r|Extensionality itself persists]].
+  In [[full-involution-group]] every world has an evaluator, but no evaluator
+  works at every world.
+date: '2026-12-26'
+sources:
+- OpenAI Codex, prompted by Daniel Kodsi, A strict hierarchy of actual-truth evaluators,
+  22 October 2026. Recorded by OpenAI Codex (GPT-6), prompted by Daniel Kodsi.
+source_names:
+- Codex via Kodsi, 22 Oct
+references: []
