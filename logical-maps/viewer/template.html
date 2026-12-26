@@ -3552,7 +3552,7 @@ function renderModels() {
     const fit = own ? '' : modelFit(m, IN, OUT) === 'potential' ? 'might fit' : 'does not fit';
     const auto = !own || vs.some(v => assumedIds.some(p => cellOf(v, p)[0] !== cellOf(m, p)[0]));
     const mine = state.variantsOpen.get(m.id), open = mine && mine.key === assumedKey ? mine.open : auto;
-    const label = v => variantDiff(g, v, m).map(k => valueLabel(g.parameters[k], (v.settings || {})[k])).join(' · ') || shortName(g, v);
+    const label = v => variantDiff(g, v, m).map(k => valueLabel(memberParams(g, m)[k], (v.settings || {})[k])).join(' · ') || shortName(g, v);
     const count = `${vs.length} variant${vs.length === 1 ? '' : 's'}`, note = [fit, vs.length ? '+' + count : ''].filter(Boolean).join(' · ');
     const variants = vs.length ? `<div class="ex-sub" data-ex-variants="${esc(m.id)}"${open ? '' : ' hidden'}><ul class="ex-list">${vs.map(v => modelRow(v, true, label(v))).join('')}</ul></div>` : '';
     return `<li class="ex-m ex-inner${fit ? ' ex-unfit' : ''}${state.modelId === m.id ? ' sel' : ''}"><div ${inspector('model', m.id, state.modelId === m.id)}>${vs.length ? twisty('variants', m.id, open, 'Its ' + count) : '<span class="twisty-gap"></span>'}${starsHtml(m)}<button class="lnk" data-open-model="${m.id}">${esc(shortName(g, m))}</button>${note ? `<span class="fit-note">${note}</span>` : ''}<span class="via ex-sum">${m.satisfies.length}✓ ${m.violates.length}✗</span></div>${variants}</li>`;
@@ -4839,14 +4839,18 @@ const CELL_TITLE = { pa: 'Depends on the filling-in', ph: 'Can hold', pf: 'Can f
 function generatedParams(g) { return Object.entries(g.parameters || {}).filter(([, p]) => p.generate); }
 function valueLabel(p, v) { if (typeof v !== 'string') return 'its own'; const e = (p.values || {})[v]; return (e && typeof e === 'object' && e.label) || v; }
 function sameSetting(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
-function variantDiff(g, v, m) { return generatedParams(g).filter(([k]) => !sameSetting((v.settings || {})[k], (m.settings || {})[k])).map(([k]) => k); }
+// A member's parameters: its group's, then those it declares itself for versions only it has.
+function memberParams(g, m) { return { ...(g.parameters || {}), ...(m.parameters || {}) }; }
+const OWN_VERSIONS = '~own';   // the group page's switch for the members' own versions
+function variantDiff(g, v, m) { return generatedParams({ parameters: memberParams(g, m) }).filter(([k]) => !sameSetting((v.settings || {})[k], (m.settings || {})[k])).map(([k]) => k); }
 function groupRows(g, view) {
   const rows = [];
   for (const m of groupMembers(g)) {
     rows.push({ m, member: m, first: true, tags: [] });
-    const vs = groupVariants(m).map(v => [v, variantDiff(g, v, m)]).filter(([, d]) => d.length && d.every(k => view.open.has(k)));
-    vs.sort((a, b) => a[1].length - b[1].length || generatedParams(g).findIndex(([k]) => k === a[1][0]) - generatedParams(g).findIndex(([k]) => k === b[1][0]));
-    for (const [v, d] of vs) rows.push({ m: v, member: m, first: false, tags: d.map(k => valueLabel(g.parameters[k], v.settings[k])) });
+    const vs = groupVariants(m).map(v => [v, variantDiff(g, v, m)]).filter(([, d]) => d.length && d.every(k => view.open.has((g.parameters || {})[k] ? k : OWN_VERSIONS)));
+    const ps = memberParams(g, m), at = d => Object.keys(ps).indexOf(d[0]);
+    vs.sort((a, b) => a[1].length - b[1].length || at(a[1]) - at(b[1]));
+    for (const [v, d] of vs) rows.push({ m: v, member: m, first: false, tags: d.map(k => valueLabel(ps[k], v.settings[k])) });
   }
   return rows;
 }
@@ -4909,7 +4913,7 @@ function groupDetail(g, view, rows) {
   if (s.row) {
     // A setting is the member's own prose, or the id of one of the parameter's values, shown as that value's text.
     const prose = Object.entries(g.parameters || {}).filter(([, p]) => !p.generate).map(([k, p]) => { const v = (r.m.settings || {})[k]; return typeof v === 'string' ? (p.values?.[v]?.text ?? v) : v && v.text; }).filter(Boolean);
-    const gen = generatedParams(g).map(([k, p]) => `${esc(valueLabel(p, (r.m.settings || {})[k]))}${sameSetting((r.m.settings || {})[k], (r.member.settings || {})[k]) ? '' : ' <span class="dim">(variant)</span>'}`);
+    const gen = generatedParams({ parameters: memberParams(g, r.member) }).map(([k, p]) => `${esc(valueLabel(p, (r.m.settings || {})[k]))}${sameSetting((r.m.settings || {})[k], (r.member.settings || {})[k]) ? '' : ' <span class="dim">(variant)</span>'}`);
     const purpose = r.member.purpose ? `<div class="prose purpose">${fmt(r.member.purpose)}</div>` : '';
     return `<h3>${label}</h3>${purpose}${prose.map(t => `<div class="prose reading">${fmt(t)}</div>`).join('')}<p class="note">${gen.join(' · ')}</p>`;
   }
@@ -4930,7 +4934,11 @@ function groupPage(g) {
   let h = `<h1>${esc(g.name)}</h1><div class="badges"><span class="badge kind">group of models</span></div>`;
   if (g.about) h += `<div class="prose reading group-about">${fmt(g.about)}</div>`;
   h += groupGrid(g, view);
-  const gen = generatedParams(g);
+  const gen = generatedParams(g), own = members.filter(m => generatedParams({ parameters: m.parameters }).length && groupVariants(m).length);
+  if (own.length) {
+    h += `<h2>Versions of single members</h2><p class="note">Some members have versions of their own, described on their pages; show them to add them to the grid.</p>`
+      + `<div class="group-param"><div><ul class="param-values">${own.map(m => `<li><button class="lnk" data-open-model="${esc(m.id)}">${esc(shortName(g, m))}</button> <span class="dim">${generatedParams({ parameters: m.parameters }).map(([k, p]) => `${esc(k)}: ` + Object.keys(p.values || {}).map(v => esc(valueLabel(p, v))).join(', ')).join('; ')}</span></li>`).join('')}</ul></div><button class="btn small" data-group-toggle="${OWN_VERSIONS}" aria-pressed="${view.open.has(OWN_VERSIONS)}">${view.open.has(OWN_VERSIONS) ? 'Hide versions' : 'Show versions'}</button></div>`;
+  }
   if (gen.length) {
     h += `<h2>Variants</h2><p class="note">Each row above is a member as its record has it. Each parameter below also gives every member a variant for each of its other values; show them to add them to the grid.</p>`;
     h += gen.map(([k, p]) => `<div class="group-param"><div><b>${esc(k)}</b> <span class="dim">${fmt(p.text)}</span><ul class="param-values">${Object.entries(p.values || {}).map(([v, e]) => `<li><b>${esc(valueLabel(p, v))}</b>${e && e.brief ? ` <span class="dim">— ${fmt(e.brief)}</span>` : ''}</li>`).join('')}</ul></div><button class="btn small" data-group-toggle="${esc(k)}" aria-pressed="${view.open.has(k)}">${view.open.has(k) ? 'Hide variants' : 'Show variants'}</button></div>`).join('');
@@ -4944,11 +4952,11 @@ function groupPage(g) {
       + (der.length ? `<details class="derived-verdicts"><summary>+ ${der.length} derived</summary><ul class="verdict-list derived">${der.map(c => `<li><button class="lnk" data-principle="${c}">${esc(name(c))}</button>${groupWhy(g, rows, c)}</li>`).join('')}</ul></details>` : '') + '</section>';
   }).join('')}</div>`;
   if ((g.arguments || []).length) h += `<h2>Shared arguments</h2><div class="arguments">${(g.arguments || []).map(c => {
-    const when = Object.entries(c.when || {}).map(([k, v]) => `${esc(k)} = ${[].concat(v).map(x => esc(valueLabel(g.parameters[k] || {}, x))).join(' or ')}`), req = (c.requires || []).map(esc);
+    const when = Object.entries(c.when || {}).map(([k, v]) => `${esc(k)} = ${[].concat(v).map(x => esc(valueLabel((g.parameters || {})[k] || members.filter(m => !c.members || c.members.includes(m.id)).map(m => (m.parameters || {})[k]).find(Boolean) || {}, x))).join(' or ')}`), req = (c.requires || []).map(esc);
     const to = applies(c);
     return `<div id="shared-${esc(c.id)}">` + argumentHtml({ id: g.id, certificate: {}, shared: true }, { ...c, group: g.id })
       + `<p class="note shared-scope">${[when.length ? `At ${when.join(' and ')}.` : '', req.length ? `Requires ${req.join(' and ')}.` : '',
-        `Applies to ${to.length === members.length ? 'every member' : to.length ? to.map(m => esc(shortName(g, m))).join('; ') : 'no member at its own settings, only to variants'}.`].filter(Boolean).join(' ')}</p></div>`;
+        `Applies to ${!to.length && c.members ? 'versions of ' + c.members.map(id => esc(shortName(g, byMid.get(id)))).join('; ') : to.length === members.length ? 'every member' : to.length ? to.map(m => esc(shortName(g, m))).join('; ') : 'no member at its own settings, only to variants'}.`].filter(Boolean).join(' ')}</p></div>`;
   }).join('')}</div>`;
   const used = GENERAL.filter(a => MODELS.some(m => (m.group === g.id) && (m.arguments || []).some(x => x.general === a.id)));
   if (used.length) h += `<h2>General arguments used</h2><p class="note">Arguments of the topic that apply to some of these models, through conditions the group, a parameter’s value or a member meets.</p><ul class="src">${used.map(a => {

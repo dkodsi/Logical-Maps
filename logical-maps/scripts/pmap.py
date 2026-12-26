@@ -192,6 +192,7 @@ def load_topic(topic_id: str) -> dict:
                     v = expand_member(d, groups_by_id, vs, library)
                     v.update(id=f"{d['id']}-{suffix}", name=f"{d.get('name', d['id'])} [{tag}]", variant_of=d["id"])
                     v.pop("lean", None)  # the member's Lean model is not the variant's
+                    v.pop("parameters", None)  # what the member's own versions are is said once, on the member
                     lst += flatten_model(v, raw=d)
                 if not flat:  # a withdrawn construction: kept, and validated, but out of the engine
                     retired.append({**full, "_source": d})
@@ -473,8 +474,18 @@ def setting_text(group: dict, name: str, setting):
     return setting
 
 
+def with_own_parameters(group: dict | None, rec: dict) -> dict | None:
+    """The group as this member sees it: its parameters, then those the record declares itself for
+    versions that only it has."""
+    own = rec.get("parameters")
+    if not (isinstance(group, dict) and isinstance(own, dict) and own):
+        return group
+    return {**group, "parameters": {**(group.get("parameters") or {}), **own}}
+
+
 def member_settings(group: dict, rec: dict) -> dict:
     """A member's settings, a generated parameter it leaves unset taking the group's default."""
+    group = with_own_parameters(group, rec)
     settings = dict(rec.get("settings") or {}) if isinstance(rec.get("settings"), dict) else {}
     for name, param in (group.get("parameters") or {}).items():
         if isinstance(param, dict) and param.get("generate") and name not in settings and param.get("default"):
@@ -507,6 +518,7 @@ def member_variants(rec: dict, group: dict) -> list[dict]:
     values other than the member's own, each value's `requires` met by the member at those settings,
     so that a value may require a condition another parameter's value meets."""
     import itertools
+    group = with_own_parameters(group, rec)
     base = member_settings(group, rec)
     axes = []
     for name, param in (group.get("parameters") or {}).items():
@@ -536,6 +548,7 @@ def member_variants(rec: dict, group: dict) -> list[dict]:
 
 def variant_label(group: dict, rec: dict, settings: dict) -> tuple[str, str]:
     """The id suffix and the name tag of a variant: its settings that differ from the member's."""
+    group = with_own_parameters(group, rec)
     base = member_settings(group, rec)
     slugs, tags = [], []
     for name, param in (group.get("parameters") or {}).items():
@@ -553,6 +566,7 @@ def conditions_met(rec: dict, group: dict | None, settings: dict, skip: str | No
     a later reason replacing an earlier one. `skip` names a parameter whose value's own `meets` are
     left out (a value's `requires` cannot be met by the value itself)."""
     met, conditional = {}, {}
+    group = with_own_parameters(group, rec)
     if isinstance(group, dict):
         for k, v in (group.get("meets") or {}).items():
             if isinstance(v, dict):  # met by the members that meet these conditions
@@ -578,7 +592,7 @@ def conditions_met(rec: dict, group: dict | None, settings: dict, skip: str | No
 
 def _applied(c: dict, mark: dict, met: dict, texts: dict) -> dict:
     import copy
-    a = {k: copy.deepcopy(v) for k, v in c.items() if k not in ("when", "requires", "_file")}
+    a = {k: copy.deepcopy(v) for k, v in c.items() if k not in ("when", "requires", "members", "_file")}
     a.update(mark)
     if c.get("requires"):
         a["conditions"] = [{"id": k, "text": str((texts.get(k) or {}).get("text", "")), "reason": met.get(k)} for k in c["requires"]]
@@ -590,7 +604,7 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     variant's, gets the group's definition completed and its own arguments that apply there, then the
     group's shared arguments that apply. Any record then gets the topic's general arguments whose
     conditions it meets and whose `given` verdicts the arguments so far record as holding."""
-    group = groups.get(rec.get("group"))
+    group = with_own_parameters(groups.get(rec.get("group")), rec)
     library = library or {}
     if not isinstance(group, dict) and not (library.get("arguments") and rec.get("meets")):
         return rec
@@ -599,8 +613,9 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     if isinstance(group, dict):
         settings = settings if settings is not None else member_settings(group, rec)
         out["settings"] = settings
-        filled = SLOT.sub(lambda mt: setting_text(group, mt[1], settings.get(mt[1])) or mt[0], str(group.get("definition") or ""))
-        out["definition"] = "\n\n".join(x.strip() for x in (filled, rec.get("definition")) if isinstance(x, str) and x.strip())
+        fill = lambda text: SLOT.sub(lambda mt: setting_text(group, mt[1], settings.get(mt[1])) or mt[0], str(text or ""))
+        mine = fill(rec.get("definition")) if rec.get("parameters") else rec.get("definition")
+        out["definition"] = "\n\n".join(x.strip() for x in (fill(group.get("definition")), mine) if isinstance(x, str) and x.strip())
         texts.update({c.get("id"): c for c in group.get("conditions") or [] if isinstance(c, dict)})
     else:
         settings = {}
@@ -621,7 +636,8 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
     out["met"] = met  # every condition the record meets at these settings, with its reason
     own = [a for a in rec.get("arguments") or [] if not isinstance(a, dict) or settings_match(a.get("when"), settings)]
     shared = [_applied(c, {"group": group.get("id")}, met, texts) for c in (group or {}).get("arguments") or []
-              if isinstance(c, dict) and settings_match(c.get("when"), settings) and all(k in met for k in c.get("requires") or [])]
+              if isinstance(c, dict) and rec.get("id") in (c.get("members") or [rec.get("id")])
+              and settings_match(c.get("when"), settings) and all(k in met for k in c.get("requires") or [])]
     args = own + shared
     pending = [c for c in library.get("arguments") or [] if isinstance(c, dict) and all(k in met for k in c.get("requires") or [])]
     if choiceless(group, settings):  # without choice, only the arguments reviewed as choice-free
@@ -2712,7 +2728,27 @@ def group_errors(data: dict, ids) -> list[str]:
         for pid in c.get("given") or []:
             if pid not in ids:
                 errors.append(f"{f}: given names unknown principle '{pid}'")
+    def parameter_errors(f: str, params: dict, conditions: list) -> list[str]:
+        out = []
+        for name, param in params.items():
+            if not isinstance(param, dict):
+                continue
+            values = param.get("values") if isinstance(param.get("values"), dict) else None
+            if param.get("generate") and values is None:
+                out.append(f"{f}: parameter '{name}' is generated but has no named values")
+            if param.get("default") is not None and (values is None or param["default"] not in values):
+                out.append(f"{f}: the default of '{name}' is not one of its values")
+            for v in values or {}:
+                for cond in value_entry(param, v).get("requires") or []:
+                    if cond not in conditions:
+                        out.append(f"{f}: value '{v}' of '{name}' requires unknown condition '{cond}'")
+                for cond in value_entry(param, v).get("meets") or {}:
+                    if cond not in conditions:
+                        out.append(f"{f}: value '{v}' of '{name}' meets '{cond}', which is no condition of the group or the topic")
+        return out
+
     groups = {}
+    raw = {rec.get("id"): rec for rec in data.get("model_sources", [])}
     for g in data.get("groups", []):
         f = g["_file"]
         stem = Path(f).stem
@@ -2735,21 +2771,7 @@ def group_errors(data: dict, ids) -> list[str]:
         for slot in SLOT.findall(str(g.get("definition") or "")):
             if slot not in params:
                 errors.append(f"{f}: the definition's slot {{{{{slot}}}}} is no parameter")
-        for name, param in params.items():
-            if not isinstance(param, dict):
-                continue
-            values = param.get("values") if isinstance(param.get("values"), dict) else None
-            if param.get("generate") and values is None:
-                errors.append(f"{f}: parameter '{name}' is generated but has no named values")
-            if param.get("default") is not None and (values is None or param["default"] not in values):
-                errors.append(f"{f}: the default of '{name}' is not one of its values")
-            for v in values or {}:
-                for cond in value_entry(param, v).get("requires") or []:
-                    if cond not in conditions:
-                        errors.append(f"{f}: value '{v}' of '{name}' requires unknown condition '{cond}'")
-                for cond in value_entry(param, v).get("meets") or {}:
-                    if cond not in conditions:
-                        errors.append(f"{f}: value '{v}' of '{name}' meets '{cond}', which is no condition of the group or the topic")
+        errors += parameter_errors(f, params, conditions)
         seen = set()
         for c in g.get("arguments") or []:
             if not isinstance(c, dict):
@@ -2759,8 +2781,12 @@ def group_errors(data: dict, ids) -> list[str]:
                 errors.append(f"{where}: duplicate shared argument id")
             seen.add(c.get("id"))
             errors += _argument_checks(c, where, ids, papers, (ROOT / f).parent.parent / "writeups", data)
+            for mid in c.get("members") or []:
+                if (raw.get(mid) or {}).get("group") != g.get("id"):
+                    errors.append(f"{where}: members names '{mid}', which is not a member")
+            whose = [params, *((raw.get(mid) or {}).get("parameters") or {} for mid in c.get("members") or [])]
             for name, want in (c.get("when") or {}).items():
-                values = (params.get(name) or {}).get("values") if isinstance(params.get(name), dict) else None
+                values = {v: e for ps in whose if isinstance(ps.get(name), dict) for v, e in (ps[name].get("values") or {}).items()} or None
                 if not isinstance(values, dict):
                     errors.append(f"{where}: when names '{name}', which is not a parameter with named values")
                     continue
@@ -2772,6 +2798,8 @@ def group_errors(data: dict, ids) -> list[str]:
                     errors.append(f"{where}: requires unknown condition '{cond}'")
     for rec in data.get("model_sources", []):
         if "group" not in rec:
+            if "parameters" in rec:
+                errors.append(f"{rec['_file']}: parameters of its own are only for a group's member")
             if "settings" in rec:
                 errors.append(f"{rec['_file']}: settings is only for a group's member")
             for cond in rec.get("meets") or {}:
@@ -2782,6 +2810,9 @@ def group_errors(data: dict, ids) -> list[str]:
         if g is None:
             errors.append(f"{f}: no group groups/{rec.get('group')}.yaml")
             continue
+        for name in set(g.get("parameters") or {}) & set(rec.get("parameters") or {}):
+            errors.append(f"{f}: its own parameter '{name}' is already one of {g.get('id')}'s")
+        g = with_own_parameters(g, rec)
         params = g.get("parameters") if isinstance(g.get("parameters"), dict) else {}
         settings = rec.get("settings") if isinstance(rec.get("settings"), dict) else {}
         for name in settings:
@@ -2794,6 +2825,10 @@ def group_errors(data: dict, ids) -> list[str]:
                 values = (params[name] or {}).get("values") if isinstance(params[name], dict) else None
                 errors.append(f"{f}: setting '{name}' must be " + (f"one of {sorted(values)} or {{text: ...}}" if isinstance(values, dict) else "prose"))
         conditions = {c.get("id") for c in g.get("conditions") or [] if isinstance(c, dict)} | set(topic_conditions)
+        errors += parameter_errors(f, rec.get("parameters") or {}, conditions)
+        for slot in SLOT.findall(str((rec.get("_raw") or rec).get("definition") or "")) if rec.get("parameters") else []:
+            if slot not in params:
+                errors.append(f"{f}: the definition's slot {{{{{slot}}}}} is no parameter")
         for cond in (rec.get("meets") or {}):
             if cond not in conditions:
                 errors.append(f"{f}: meets '{cond}', which is no condition of {g.get('id')} or the topic")
@@ -4509,7 +4544,7 @@ def lean_variant_key(group: dict, member: dict, variant: dict, cfg: dict) -> str
     "" when the two have the same Lean model of the pure language."""
     sigma = (cfg["verdict"].get("relative_models") or {}).get("setting")
     ms, vs = member.get("settings") or {}, variant.get("settings") or {}
-    return "-".join(f"{k}-{vs.get(k)}" for k in (group.get("parameters") or {})
+    return "-".join(f"{k}-{vs.get(k)}" for k in {**(group.get("parameters") or {}), **(member.get("parameters") or {})}
                     if k != sigma and vs.get(k) != ms.get(k))
 
 
@@ -6396,6 +6431,18 @@ def _selftest_groups():
     assert V.is_valid({k: x for k, x in clean(mem).items() if k != "definition"})
     bad_gen = copy.deepcopy(gen)
     bad_gen["parameters"]["size"]["default"] = "huge"
+    # A member may have versions of its own, and a shared argument may name the members it is given to.
+    sg = {"id": "s", "_file": "topics/t/groups/s.yaml", "name": "S", "definition": "Shared.", "parameters": {}, "arguments": [
+        {"id": "both", "members": ["x", "y"], "holds": ["a"], "text": "T.", "by": "B", "date": "2026-01-01"},
+        {"id": "far", "members": ["x"], "when": {"exit": "far"}, "fails": ["b"], "text": "T.", "by": "B", "date": "2026-01-01"}]}
+    xr = {"id": "x", "_file": "topics/t/models/x.yaml", "group": "s", "definition": "Its exit is {{exit}}.", "settings": {"exit": "near"}, "arguments": [],
+          "parameters": {"exit": {"text": "The exit.", "generate": True, "values": {"near": "near", "far": {"text": "far", "label": "far exit"}}}}}
+    yr, zr = {"id": "y", "group": "s", "settings": {}, "definition": "Y {{braces}}."}, {"id": "z", "group": "s", "settings": {}, "definition": "Z."}
+    assert member_variants(xr, sg) == [{"exit": "far"}] and member_variants(yr, sg) == [] and variant_label(sg, xr, {"exit": "far"}) == ("exit-far", "far exit")
+    xv = expand_member(xr, {"s": sg}, {"exit": "far"})
+    assert xv["definition"] == "Shared.\n\nIts exit is far." and [a["id"] for a in xv["arguments"]] == ["both", "far"] and "members" not in xv["arguments"][0]
+    assert [[a["id"] for a in expand_member(m, {"s": sg})["arguments"]] for m in (xr, yr, zr)] == [["both"], ["both"], []]
+    assert expand_member(yr, {"s": sg})["definition"] == "Shared.\n\nY {{braces}}.", "only a record with parameters has slots"
     bad_gen["parameters"]["sigma"]["values"]["atom"]["requires"] = ["nowhere"]
     bad_mem = {**mem, "arguments": [{"holds": ["b"], "text": "Own.", "when": {"size": "medium"}}]}
     full_bad = expand_member(bad_mem, {"g": bad_gen})

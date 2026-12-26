@@ -500,6 +500,13 @@ tints each principle by whether it holds in all of those models, fails in all, o
 them. Lists of witnesses gather a group's models into one entry the same way, and the
 group page dims the rows that do not fit the explorer's assumptions.
 
+**A member's own versions.** When only one member comes in a certain set of versions, its record
+declares the parameter itself, under `parameters`, written as a group's are; its `settings` give
+the version it is, its `definition` may have the parameter's slot, and `when` may name it. The
+variants are generated in the same way. A group's parameters are for ways in which several members
+differ. A shared argument that belongs to some members, and has no condition to say which, lists them
+under `members`.
+
 **The metatheory as a parameter.** A value marked `choiceless: true` reads the construction
 in ZF with a named hypothesis instead of with the axiom of choice (`metatheory` in
 `full-action-models`, whose values are `choice`, `no-countable-choice-reals`, ZF with a
