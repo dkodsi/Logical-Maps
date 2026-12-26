@@ -52,9 +52,8 @@ meets:
     “The arrow leads to $Z$ and its label begins with 0”: every arrow is followed by arrows to $Z$
     of both kinds.
   finite-extension-properties-everywhere: >-
-    Whether an entity has a finite extension at its own object does not depend on the label of the
-    arrow that leads to it, so the entity that holds at the identity component of the arrows of just
-    the entities with finite extension is locally constant.
+    The entity that holds, at every arrow to the object in question, of just the entities with
+    finite extension there, and of nothing at arrows to other objects, is constant in the label.
 arguments:
 - id: construction
   choice: uses
@@ -80,11 +79,11 @@ arguments:
     extensions. All these are admitted. So BF is necessary at every type. For Irrecoverability,
     given a true $p$ go to an occurrence of $p$ in the last of $A,W,Z$ where it occurs. If from
     there $p$ is lost and regained, one is still at the same object, all of whose arrows are
-    invertible, and every truth is possible. The extension of an entity at the arrows to $A$, or to
-    $Z$, can be cut down to a smaller clopen set of labels, so there are atoms only at $W$, where
-    they are the entities true of one tuple at the identity and of nothing at the arrows to $Z$.
-    Each of these becomes $\bot$ at every arrow but the identity, so it is a self-atom and a strong
-    atom. Finally, the sentence that there is a self-atom of type $t$ is true at $A$, since the
-    proposition that is true at just the arrows to $W$ is carried to an atom at each of them; it is
-    false at $Z$, which has no atoms and leads only to itself. So it is true but not necessarily
-    possible.
+    invertible, and every truth is possible. The extension of an entity at the arrows to $A$ or to
+    $Z$, or at $A$ its extension at the arrows to $W$, can be cut down to a smaller clopen set of
+    labels, so there are atoms only at $W$, where they are the entities true of one tuple at the
+    identity and of nothing at the arrows to $Z$. Each of these becomes $\bot$ at every arrow but
+    the identity, so it is a self-atom and a strong atom. Finally, the sentence that there is a
+    self-atom of type $t$ is true at $A$, since the proposition that is true at just the arrows to
+    $W$ is carried to an atom at each of them; it is false at $Z$, which has no atoms and leads only
+    to itself. So it is true but not necessarily possible.

@@ -161,8 +161,9 @@ arguments:
   fails:
   - relational-choice-r
   text: >-
-    Consider the relation between a nonempty property $F$ of individuals and an individual $y$
-    that holds when $y$ is an instance of $F$. A relation choosing one instance for each such
-    $F$ would have a countable support. Take two individuals outside it, and let $F$ have just
-    these as instances. A permutation that exchanges them and fixes the support fixes $F$ and
-    the choosing relation, but not the individual chosen.
+    Consider the relation between a property $F$ of individuals and an individual $y$ that
+    holds when $y$ is an instance of $F$ or $F$ has no instances. It is serial. A relation
+    choosing one individual for each $F$ would have a countable support. Take two
+    individuals outside it, and let $F$ have just these as instances now and none after any
+    move. A permutation that exchanges them and fixes the support fixes $F$ and the choosing
+    relation, but not the individual chosen.

@@ -314,20 +314,22 @@ arguments:
     Correspondingly there is below it a relation holding of one tuple at just the identity, or
     one holding of one tuple at just the entrance, or one whose value is the image of a strong
     atom of $W$; each is a strong atom. The other objects are treated by Łoś's theorem. For
-    the power principles let $F$ be weakly rigid at $R$, and let $L$ be its extension at the
-    arrow to the ultrapower of $W$. The extension at the entrance consists of just the
-    transports of the actual members, since a property that omits one tuple there is admitted.
-    So $L$ is an internal set (the class of a sequence of sets) all of whose members are
-    images under the diagonal embedding. Such a set is finite: if it contained the images of
-    distinct $b_1,b_2,\ldots$, take in the $i$th factor the $b_j$ with the largest $j\le i$
-    that is in the $i$th set; the class of this sequence is in $L$ and is not in the image of
-    the embedding. So the value of $F$ at the ultrapower of $W$ is just the property of being
-    one of finitely many entities, and $F$ is rigid. The same holds of every weakly rigid
-    relation included in the transport of $F$ along the entrance, whose value further on is
-    that of being one of finitely many members of $L$, and which is therefore the transport of
-    a rigid relation included in $F$. It follows, by [[internally-finite-rigid-power]] at the
-    ultrapower of $W$, that the property of being a rigid relation included in $F$ is itself
-    rigid. See §5 of the write-up.
+    the power principles let $F$ be weakly rigid at $R$. Its extension at the entrance consists of
+    just the transports of the actual members, since a property that omits one tuple there is
+    admitted. Let $L$ be the set of the transports of these on to the ultrapower of $W$. It is an
+    internal set (the class of a sequence of sets), as the extension at the entrance is, and all its
+    members are images under the diagonal embedding. Such a set is finite: if it contained the
+    images of distinct $b_1,b_2,\ldots$, take in the $i$th factor the $b_j$ with the largest $j\le
+    i$ that is in the $i$th set; the class of this sequence is in $L$ and is not in the image of the
+    embedding. So the property of being one of the members of $L$ is the image of an entity of $W$,
+    and there is a property at $R$ that holds of everything at $R$ and at the entrance and has this
+    value at the ultrapower of $W$. Every member of $F$ necessarily has it; so the value of $F$
+    there is just the property of being one of these finitely many entities, and $F$ is rigid. The
+    same holds of every weakly rigid relation included in the transport of $F$ along the entrance,
+    whose value further on is that of being one of finitely many members of $L$, and which is
+    therefore the transport of a rigid relation included in $F$. It follows, by
+    [[internally-finite-rigid-power]] at the ultrapower of $W$, that the property of being a rigid
+    relation included in $F$ is itself rigid. See §5 of the write-up.
 - id: ordinal-bound
   when: {limit: [stone, homogeneous]}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi

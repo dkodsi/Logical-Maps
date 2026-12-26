@@ -33,6 +33,16 @@ settings:
     text: >-
       There is a fixed set of continuum many individuals. No arrow or symmetry moves them;
       the paired points of the stages are auxiliary and are not individuals.
+
+
+      The constants of Σ are interpreted as follows. To each relational constant $c$ is assigned a
+      set $D_c$ of copies of the pair of stages $W,V$, in such a way that for any distinct
+      constants $c_1,\dots,c_n$ and any choice, for each $i$, between belonging and not belonging
+      to $D_{c_i}$, some copy meets all $n$ demands. Countably many copies are enough for this if Σ
+      has no more relational constants than there are sets of natural numbers; if it has more, take
+      as many copies as it has constants. Then $c$ denotes the entity of the root that holds of
+      everything at the entrance to $W$ in each copy belonging to $D_c$, and of nothing at the root
+      or at any other entrance. All individual constants denote one fixed individual.
 sigma_scope: any Σ
 arguments:
 - id: construction
@@ -41,7 +51,6 @@ arguments:
   - modal-well-ordering-r
   - necessary-axiom-of-infinity-t
   - necessary-axiom-of-infinity-e
-  - independence-signature-r
   - second-order-analytic-necessitism
   - necessary-weakly-rigid-power-r
   fails:
@@ -49,6 +58,22 @@ arguments:
   writeup: paired-reset-root
   text: At each entrance prescribe the output transported from the source. The return makes the transported
     input unique.
+- id: independent-constants
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - independence-signature-r
+  text: >-
+    Let $A$ be a closed pure term, and $c,d_1,\dots,d_n$ distinct constants such that $A\,d_1\cdots
+    d_n$ has the type of $c$, which is then relational. Choose two copies of the pair of stages, one
+    belonging to $D_c$ and the other not, such that for every relational $d_i$ both belong to
+    $D_{d_i}$ or neither does. Exchanging these two copies, and leaving everything else as it is, is
+    an automorphism of the model that fixes the root and every individual. So it fixes what $A$
+    denotes, and it fixes what each $d_i$ denotes, by the choice of the two copies. Hence it fixes
+    what $A\,d_1\cdots d_n$ denotes. But it does not fix what $c$ denotes, which holds of everything
+    at the entrance to $W$ in one of the two copies and of nothing at the entrance to $W$ in the
+    other. So $c\ne A\,d_1\cdots d_n$.
 - id: atoms-at-the-stages
   by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
   date: '2026-12-26'
@@ -61,8 +86,7 @@ arguments:
     An entity at a stage consists of an ordinary part, a set of pairs $(f,x)$ of an ordinary arrow
     and a tuple, and an entity of the root as its return coordinate. No entity with a nonempty
     ordinary part is an atom. For suppose its ordinary part contains $(f,x)$ and has the finite pin
-    $N$. Take a pair of auxiliary points outside $N$, neither of which shares its block with a
-    member of $N$. The pairs $(f^{\prime},x^{\prime})$ for which $f^{\prime}$ collapses those two
+    $N$. Take a two-element block of auxiliary points, disjoint from $N$. The pairs $(f^{\prime},x^{\prime})$ for which $f^{\prime}$ collapses those two
     points, and those for which it does not, are two parts of it. Both are nonempty, since $f$ can
     be altered on those two points alone to collapse them or to send them to a two-element block;
     the new arrow agrees with $f$ on $N$, so with $x$ it still makes a pair belonging to the entity.

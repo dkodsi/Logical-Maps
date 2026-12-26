@@ -132,18 +132,22 @@ arguments:
   - necessary-boolean-completeness-t
   - necessary-atomicity-t
   text: >-
-    Divide the countable ordinals into $\aleph_1$ disjoint unbounded sets, and let $x_\alpha$,
-    for $\alpha<\omega_1$, be the proposition of $H$ true at $K_i$ for $i$ in the $\alpha$th
-    set, and false at $H$. No two of them agree from any index on. Suppose a relation $F$ of $H$
-    has all the $x_\alpha$ in its extension and holds of each necessarily. Choose strictly
-    increasing indices $i_\alpha$ such that $F$ holds of the image of $x_\alpha$ at
-    $K_{i_\alpha}$, and leave out that image there. Since no proposition agrees with $x_\alpha$
-    at $K_{i_\alpha}$ for two different $\alpha$, the resulting property necessarily holds of
-    every instance of $F$, but is not entailed by $F$. So nothing with the extension
-    $\{x_\alpha\}$ is inextensible. Further, if $z$ is an upper bound of the $x_\alpha$, choose
-    for each $\alpha$ an index in the $\alpha$th set at which $z$ is true, all these being
-    different and unbounded, and make $z$ false at them. The result is a smaller upper bound. So
-    the $x_\alpha$ have no least upper bound. Finally, any proposition false at $H$ and true at
+    Divide the countable ordinals into $\aleph_1$ disjoint unbounded sets, and let
+    $x_\alpha$, for $\alpha<\omega_1$, be the proposition of $H$ true at $K_i$ for $i$ in
+    the $\alpha$th set, and false at $H$. No two of them agree from any index on. Suppose a
+    property $F$ of $H$ has just the $x_\alpha$ in its extension and is inextensible. For
+    all large $i$ the image of $F$ at $K_i$ is weakly inextensible. So for each $\alpha$ it
+    has an instance there that becomes $x_\alpha$ on moving to $H$; otherwise the property
+    that leaves out just $x_\alpha$ at $H$ would necessarily hold of all its instances
+    without being entailed by it. Choose strictly increasing indices $i_\alpha$ and such
+    instances $b_\alpha$ at $K_{i_\alpha}$, and take the property of $H$ that leaves out
+    just $b_\alpha$ at each $K_{i_\alpha}$. A proposition of $H$ whose image at
+    $K_{i_\alpha}$ is $b_\alpha$ is $x_\alpha$ itself. So each $x_\alpha$ is left out at one
+    index only and necessarily has this property, but $F$ does not entail it. This is a
+    contradiction. Further, if $z$ is an upper bound of the $x_\alpha$, choose for each
+    $\alpha$ an index in the $\alpha$th set at which $z$ is true, all these being different
+    and unbounded, and make $z$ false at them. The result is a smaller upper bound. So the
+    $x_\alpha$ have no least upper bound. Finally, any proposition false at $H$ and true at
     unboundedly many $K_i$ is the union of two such propositions, so no atom entails it.
 - id: no-rigid-continuum
   when: {blocks: single}

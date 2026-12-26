@@ -76,13 +76,14 @@ meets:
       A proposition at $r$ has an actual truth value and a truth value at each arrow to $q$,
       the latter compared modulo an ultrafilter; so there are four.
   no-atoms-anywhere:
-    when: {markers: single}
+    when: {markers: [single, cohen]}
     text: >-
-      Checked for tables compared in almost all columns. Let $p$ be true at a word and a
-      function $h$, and let $z$ be an isolated point, not the least, outside a finite set of
-      points on which $p$ depends. Changing $h$ at $z$ alone, to send $z$ to itself or to
-      the least point, gives an admitted function at which $p$ is still true. So $p$ is
-      split by the proposition that $z$ is fixed.
+      Checked for tables compared in almost all columns, and for Boolean values. Let $p$
+      be true (or have a value other than $0$) at a word and a function $h$, and let $z$
+      be an isolated point, not the least, outside a finite set of points on which $p$
+      depends. Changing $h$ at $z$ alone, to send $z$ to itself or to the least point,
+      gives an admitted function at which $p$ is still true (or has the same value). So
+      $p$ is split by the proposition that $z$ is fixed.
   full-continuum-everywhere:
     when: {markers: [plain, marked, cofinite, single]}
     text: >-

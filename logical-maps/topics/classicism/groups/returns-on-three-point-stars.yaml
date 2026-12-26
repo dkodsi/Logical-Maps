@@ -98,8 +98,8 @@ parameters:
           is built in the symmetric Boolean-valued interpretation used for
           [[cohen-classes-on-priority-profiles]]: the sets in a table are Boolean-valued, the
           points, functions, words and ultrafilter are taken from the ground model, and each
-          table must be fixed by the permutations of the Cohen reals that fix some countable set
-          of them.
+          table must be fixed by the permutations of the labels of that interpretation that fix
+          each member of some countable set of them.
 order:
 - star-return-plain
 arguments:
@@ -113,28 +113,30 @@ arguments:
   fails:
   - necessary-finite-inextensibility-r
   text: >-
-    *□Finite Weak Rigidity at the object $q$ of the stars.* Let $P$ be weakly rigid there, let
-    $S$ be a finite set of whole blocks that includes the points on which $P$ depends, and
-    write $e_v$ for the function that sends $v$ to the least point and fixes all others.
-    *Every instance $y$ of $P$ is fixed by $e_v$ for each $v$ outside $S$.* If $v$ is adjacent
-    to $w$, choose an isolated point $z$ above $w$, outside $S$, and let $X$ hold of
-    everything except of $y$ when $z$ goes to $w$. When $z$ goes to $w$, $v$ is not a value of
-    the function, so $e_v$ changes nothing that results; so if $e_v$ changes $y$, everything
-    necessarily has $X$. But $P$ still holds of $y$ after some function that fixes $S$ and
-    sends $z$ to $w$. If $v$ is isolated, the same is shown with the help of the star in its
-    block: see the write-up. So all instances of $P$ depend only on $S$. *Finiteness.* If
-    there were infinitely many, take distinct $y_0,y_1,\dots$ and priorities $k<i$ above all
-    the bounds, and let $X$ hold of everything except of $y_n$ after a letter $(i,n)$ and a
-    function that fixes $S$. As in [[ordinal-priority-cofinite-full]], each instance meets its
-    exception in at most one column, but $P$ does not entail $X$. *At $r$*, when there is such
-    an object, one uses the return in place of this: at the $n$-th arrow to $q$ omit
-    everything that returns to a chosen instance, a different one for each $n$. *□Finite
-    Inextensibility fails at $q$.* The property that holds at every arrow of the isolated
-    points (and on return of the one individual) is infinite. Suppose they all necessarily
-    have $X$. Given any isolated point $y$ and any function $h$, choose an isolated point $x$
-    above $y$ on which $X$ does not depend, and change $h$ so that $x$ goes to $y$. This does
-    not change $X$, so $X$ holds of $y$; one $x$ serves for countably many columns. So the
-    property is inextensible.
+    *□Finite Weak Rigidity at the object $q$ of the stars.* Let $P$ be weakly rigid there,
+    let $S$ be a finite set of whole blocks that includes the points on which $P$ depends,
+    and write $e_v$ for the function that sends $v$ to the least point and fixes all others.
+    *Every instance $y$ of $P$ is fixed by $e_v$ for each $v$ outside $S$.* If $v$ is
+    adjacent to $w$, choose an isolated point $z$ above $w$, outside $S$, and let $X$ hold
+    of everything except of $y$ when $z$ goes to $w$. When $z$ goes to $w$, $v$ is not a
+    value of the function, so $e_v$ changes nothing that results; so if $e_v$ changes $y$,
+    everything necessarily has $X$. But $P$ still holds of $y$ after some function that
+    fixes $S$ and sends $z$ to $w$. If $v$ is isolated, the same is shown with the help of
+    the star in its block: see the write-up. (With markers, one first shows in the same way
+    that each $y$ is unchanged when all markers are deleted but the finitely many on which
+    $P$ depends, and lets the exceptions made here count only while those survive.) So all
+    instances of $P$ depend only on $S$. *Finiteness.* If there were infinitely many, take
+    distinct $y_0,y_1,\dots$ and priorities $k<i$ above all the bounds, and let $X$ hold of
+    everything except of $y_n$ after a letter $(i,n)$ and a function that fixes $S$. As in
+    [[ordinal-priority-cofinite-full]], each instance meets its exception in at most one
+    column, but $P$ does not entail $X$. *At $r$*, when there is such an object, one uses
+    the return in place of this: at the $n$-th arrow to $q$ omit everything that returns to
+    a chosen instance, a different one for each $n$. *□Finite Inextensibility fails at $q$.*
+    The property that holds at every arrow of the isolated points (and on return of the one
+    individual) is infinite. Suppose they all necessarily have $X$. Given any isolated point
+    $y$ and any function $h$, choose an isolated point $x$ above $y$ on which $X$ does not
+    depend, and change $h$ so that $x$ goes to $y$. This does not change $X$, so $X$ holds
+    of $y$; one $x$ serves for countably many columns. So the property is inextensible.
 - id: isolation
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'
@@ -329,7 +331,7 @@ arguments:
 - id: four-propositions
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
-  choice: free
+  choice: uses
   holds: [atomicity-r]
   fails: [infinity-t]
   when: {markers: [plain, marked]}
@@ -368,7 +370,8 @@ arguments:
     There is one object, and the constants denote entities that no arrow changes. So a closed
     sentence has the same truth value at every arrow.
 - id: first-moved-point
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  # The proof is that of the argument isolation, for the object of the stars.
+  by: OpenAI Codex, prompted by Daniel Kodsi, for the other versions; carried over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
   choice: free
   fails: [countable-boolean-completeness-t]
@@ -383,3 +386,105 @@ arguments:
     $z_k$ nor $z_{k+1}$ is in $N$, so $u$ is also true at the function that sends $z_{k+1}$
     alone to $s$. So the conjunction of $u$ with the negation of $p_{k+1}$ is strictly below
     $u$, and it is still an upper bound. So there is no least upper bound.
+- id: cohen-closed-sentences
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  holds: [no-contingency-signature-r, necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
+  writeup: three-point-stars-cohen
+  text: >-
+    There is one object, and the constants denote entities that neither an arrow nor a
+    permutation of the labels changes. So the Boolean value of a closed sentence is the same
+    at every arrow and is fixed by all the permutations, and such a value is $0$ or $1$. So
+    a true closed sentence is necessary. The standard numerals form an admitted property, so
+    the finite cardinalities are the standard ones. The points are infinitely many
+    individuals, and there are infinitely many propositions: for each priority, the one with
+    value $1$ at the letters of that priority and $0$ elsewhere. So both Axioms of Infinity
+    are true, and so necessary.
+- id: cohen-unsettled-values
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  fails: [mckinsey, irrecoverability]
+  text: >-
+    Let $b$ be the Boolean value that the first bit of the real of some label's class is
+    one; neither $b$ nor $\neg b$ is $0$. Let $p$ be the proposition with value $b$ at every
+    arrow; it or its negation is true, and what follows applies to both. A proposition is
+    necessary only if it has value $1$ throughout. So after every arrow neither $p$ nor
+    $\neg p$ is necessary, and both are possible. *McKinsey* fails, since $p$ is necessarily
+    possible and not possibly necessary. *Irrecoverability.* After any arrow, choose an
+    isolated point $z$ other than the least, and let $q$ have value $1$ where $z$ has not
+    been moved since and $0$ elsewhere. It is true. Sending $z$ to the least point makes $q$
+    impossible. There $p\to\Diamond q$ has the same value as $\neg p$, so it is not
+    necessary; and $\neg p$ does not have value $0$, so $\neg p\to\Box(p\to\Diamond q)$ does
+    not have value $1$. So there is no way for $p$ to be true of the kind that
+    Irrecoverability requires.
+- id: cohen-first-moved-point
+  # The proof is that of the argument isolation, for the object of the stars.
+  by: OpenAI Codex, prompted by Daniel Kodsi, for the other versions; carried over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    As in the version with one object. Let $z_0,z_1,\dots$ be distinct isolated points other
+    than the least point $s$, and let $p_k$ have value $1$ where $z_0,\dots,z_{k-1}$ are
+    fixed and $z_k$ is not, whatever the word, and value $0$ elsewhere. The property whose
+    instances are the $p_k$ with $k$ even, and the relation that pairs them with the
+    standard numerals, are fixed by all permutations of the labels; so they are admitted,
+    and the property is countable. Let $u$ be an upper bound. Since $p_k$ entails $u$, $u$
+    has value $1$, at the empty word, at the function that sends just $z_k$ to $s$, for each
+    even $k$. It depends on finitely many points, so for some even $k$ it also has value $1$
+    at the function that sends just $z_{k+1}$ to $s$. So the conjunction of $u$ with the
+    negation of $p_{k+1}$ is strictly below $u$, and it is still an upper bound.
+- id: cohen-least-function
+  # The proof is that of .2 in the argument local-frames.
+  by: OpenAI Codex, prompted by Daniel Kodsi, for the version with one object; carried over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  holds: [modal-dot-two]
+  text: >-
+    Let $r$ be the function that sends every point to the least one; $r\circ h=r$ for every
+    $h$. If a proposition $p$ can become necessary, then it has value $1$ at $r$ after
+    $(0,n)$ for almost all $n$: this is so whether it becomes necessary after a letter of
+    priority $0$ or after an arrow that leaves the letters of priority $0$ free to act. In
+    the same way, if $\neg p$ can become necessary, $p$ has value $0$ there for almost all
+    $n$. Not both are so.
+- id: cohen-two-labels-in-one-class
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for cohen-classes-on-priority-profiles; carried over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  fails: [relational-choice-r]
+  text: >-
+    For a label $a$ let $p_a$ be the proposition whose value at every arrow is that the
+    first bit of the real of $a$'s class is one. Different labels give different
+    propositions, since a condition can put them in different classes with opposite bits.
+    Let $X_{ab}$ hold at every arrow, with value $1$, of just $p_a$ and $p_b$. Let $R$
+    relate each $X_{ab}$ with $a\ne b$ to $p_a$ and $p_b$, and every other property of
+    propositions to $\top$. All permutations of the labels fix $R$, so it is admitted; and
+    it is serial. Suppose that $G$ is a functional relation included in it, fixed by the
+    permutations that fix each member of a countable set $F$ of labels. By genericity some
+    class contains two labels $a$ and $b$ outside $F$. Exchanging them preserves the
+    partition and all the reals, so it preserves the truth of what is said about $G$; it
+    fixes $G$ and $X_{ab}$ and exchanges $p_a$ and $p_b$. So $G$ relates $X_{ab}$ to both or
+    to neither.
+- id: cohen-testing-for-value-one
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for cohen-classes-on-priority-profiles; carried over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {markers: cohen}
+  fails: [truth-implies-five-necessity]
+  text: >-
+    Let $X$ be the property that holds at every arrow, with value $1$, of the propositions
+    whose value at the identity there is $1$, and has value $0$ of all others. All
+    permutations of the labels fix it. It satisfies the S5 laws at every arrow: what is
+    necessary has value $1$; value $1$ is preserved by modus ponens; and if the value of $p$
+    is not $0$, then $\neg p$ does not have $X$, and $X$ holds of the proposition that it
+    does not, so $p$ entails $X\neg X\neg p$. Now let $b$ be the Boolean value that the
+    first bit of the real of some label's class is one. Of the propositions with constant
+    values $b$ and $\neg b$ one is true, and neither has $X$. So some truth is not
+    5-necessary.

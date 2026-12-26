@@ -79,15 +79,22 @@ meets:
     text: >-
       At the exit: the first object of [[one-new-individual-upper-point]] has at most eight
       propositions.
-  full-continuum-everywhere:
-    when: {target: [stationary, finite-pair, infinite-pair]}
-    text: >-
-      Checked for tables compared in almost all columns. At the new object, and in each of
-      the models to which the exits lead, every set of tuples is an actual extension. At the
-      new object the propositions true just at the letters of finite priority in a given set
-      are continuum many. In each of the other models either every type is finite, or there
-      are infinitely many propositions and so at least continuum many properties of
-      propositions.
+  full-continuum-everywhere: >-
+    At the new object, checked for tables compared in almost all columns: every set of
+    tuples is an actual extension, and the propositions true just at the letters of finite
+    priority in a given set are continuum many. In the models to which the exits lead in the
+    versions `stationary`, `finite-pair` and `infinite-pair`, every set of tuples is an
+    actual extension, and either every type is finite, or there are infinitely many
+    propositions and so at least continuum many properties of propositions. In the other
+    three versions the exit leads to a symmetric model with finite pins. Let $\sigma$ be $e$
+    in the version `new-individual` and $t$ in the versions `range-gap` and `finite-image`:
+    there are infinitely many entities of type $\sigma$ at each object of that model. For a
+    set $S$ of natural numbers let $p_S$ hold, at every arrow, of those entities of type
+    $\sigma t$ that have exactly $n$ instances for some $n$ in $S$. Every finite set of
+    entities of type $\sigma$ is the extension of an admitted property, so at each object
+    the $p_S$ are continuum many. Each depends only on the target of the arrow and is fixed
+    by the symmetries, so the same is true of the relation that holds at every arrow of a
+    given set of $k$-tuples of them, and it is admitted.
 arguments:
 - id: construction
   choice: uses
@@ -245,7 +252,7 @@ arguments:
 - id: joins-with-two-copies
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
-  choice: free
+  choice: uses
   holds: [countable-boolean-completeness-t]
   fails: [necessary-countable-boolean-completeness-t]
   when: {target: [finite-pair, infinite-pair]}
@@ -260,7 +267,7 @@ arguments:
 - id: joins-with-a-new-individual
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
-  choice: free
+  choice: uses
   holds: [necessary-countable-boolean-completeness-t]
   when: {target: new-individual}
   text: >-

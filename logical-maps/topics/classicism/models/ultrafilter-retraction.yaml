@@ -268,9 +268,9 @@ meets:
     when: {construction: stone-exit}
     text: >-
       In the additional component, the arrows to the last stage $T$ of [[stone-retract]]
-      include isolated points $w_1$ and $w_2$ outside the closed set along which the return is
-      defined. Take the proposition true only after $w_1$ and the proposition true only after
-      $w_2$. The stage $T$ sees only itself.
+      include isolated points $w_1$ and $w_2$ outside the closed subspace $Z$, whose points
+      are the arrows that pass through $S$. Take the proposition true only after $w_1$ and
+      the proposition true only after $w_2$. The stage $T$ sees only itself.
   finite-extension-properties-everywhere:
     when: {construction: [swaps, reversible]}
     text: >-
@@ -285,10 +285,12 @@ meets:
   infinitely-many-propositions-everywhere:
     when: {construction: reversible}
     text: >-
-      At the later stage the extensions after the finite sequences of moves $H_j$ and $J$ are
-      independent, up to the filter, so for example the propositions true exactly after $k$
-      returns $J$, for different $k$, are different. At the root the constant tables of these
-      give infinitely many propositions; they are fixed by every loop and every symmetry.
+      At the later stage the extensions after the finite sequences of moves $H_j$ and $J$
+      are independent, up to the filter, so for example the propositions true exactly after
+      $k$ returns $J$, for different $k$, are different. At the root, fix a block $b$. For
+      each place $c$ in the order of its loops there is a proposition false at present that
+      some loops at places below $c$ make true and that every loop at $c$ or above leaves
+      unchanged. These are different for different $c$.
 definition: >-
   The basic retraction is [[reduced-power-retraction]] with a free ultrafilter on the natural
   numbers in place of the cofinite filter. There are two [[core-and-stages|stages]]. A relational

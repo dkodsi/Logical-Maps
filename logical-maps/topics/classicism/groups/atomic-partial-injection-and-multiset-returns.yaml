@@ -157,7 +157,12 @@ parameters:
   returns:
     text: How many returns lead from the first stage back to the root.
     values:
-      one: {text: Every stage has exactly one return.}
+      one:
+        text: Every stage has exactly one return.
+        meets:
+          directed-arrows-everywhere: >-
+            Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_cm=j_b$, and $j_bh_b=1_r$, so any two
+            arrows out of an object can be followed by arrows that make them equal.
       two: {text: The first stage has two distinct returns and the others have one.}
   point:
     text: Whether the model is evaluated at the root or at the first stage.
@@ -283,7 +288,7 @@ arguments:
     which proves rigidity of the powers. This step would require additional
     justification with a large-set test in place of separate arrows.
 - id: ordinary-source
-  when: {stages: [atomic-multiset, supported, permutation-pair], point: root}
+  requires: [designated-split-root]
   holds: [distinctness-necessary-r, actuality, transversal-r]
   fails: [truths-are-nd-necessary]
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -291,9 +296,13 @@ arguments:
   choice: free
   writeup: functional-choice-over-supported-stages
   text: >-
-    Each entrance has a left inverse. Root-only extensions give the true atom
-    and a canonical spelling of every actual field. After entry the root-only
-    scalar is false although any proposed true guard can be recovered on return.
+    Different entities of the root are never sent to the same one, since every entrance can be undone by
+    a return. The proposition true at the root and false at every entrance is a true atom. Of the
+    relations at the root with a given actual extension just one has an empty extension at every
+    entrance, and the property of having empty extensions at every entrance is itself the actual
+    extension of some property, every actual extension at the root being admitted: this gives
+    Transversal. Finally the true proposition just mentioned is false after an entrance, although every
+    truth of the root is still possible there, by returning; so it is not ND-necessary.
 - id: accessible-even-tags
   when: {stages: [atomic-multiset, supported]}
   fails: [necessary-boolean-completeness-t, necessary-countable-boolean-completeness-r]
@@ -388,13 +397,18 @@ arguments:
     word would, before the word, have to distinguish multiset addresses
     outside every countable pin.
 - id: source-strong-actuality
-  when: {stages: [atomic-multiset, supported, permutation-pair], point: root, returns: one}
+  requires: [designated-split-root]
+  when: {returns: one}
   holds: [strong-actuality]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
   choice: free
   writeup: functional-choice-over-supported-stages
-  text: The root-only true proposition transports to a single return atom.
+  text: >-
+    Take the proposition true at the root and false at every entrance. It entails every proposition of
+    the root or its negation. After an entrance its ordinary extensions are empty and its return
+    coordinate is the original proposition, so it is true only after a return, where it again entails every
+    proposition or its negation. As each stage has only one return, it does so at the stage too.
 - id: source-split-true-atom
   when: {stages: [atomic-multiset, supported], point: root, returns: two}
   fails: [strong-actuality, self-atoms-are-strong-atoms-t]
@@ -428,14 +442,21 @@ arguments:
     complete and Dedekind finite. It is therefore revised-small, but the
     scalar algebra is atomic and cannot supply its interval.
 - id: source-two-hat-guard
-  when: {stages: [atomic-multiset, supported, permutation-pair], point: root}
+  requires: [designated-split-root]
   holds: [truth-implies-two-hat-necessity]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
   choice: free
   writeup: class-embeddings-and-two-hat-necessity-at-return-sites
   text: >-
-    The root-only current truth can recur from an entrance only on a return to the root. Every such return makes the site's current ordinary truth permanently impossible. Therefore the root-only truth witnesses two-hat necessity of each root truth, also when two returns reach the root.
+    Let $q$ be the proposition true at the root and false at every entrance. It is enough that $q$ is not
+    ND-possible after any entrance $h_b$: then $q$ is a truth such that necessarily, if it is
+    ND-possible, every truth of the root holds. After $h_b$ the proposition $q$ is false at every
+    ordinary arrow and true only when the root is reached again. Let $s$ be the proposition of the stage true at
+    every ordinary arrow out of it, with the impossible proposition as its coordinate at every return. It is
+    admitted, being constant, and it is true. Once the root is reached $s$ is impossible. So wherever $q$ is
+    true, the truth $s$ is no longer possible, which is to say that $q$ is not ND-possible at the stage. This
+    holds also when several returns lead to the root.
 - id: separating-unit
   when:
     stages: supported

@@ -166,15 +166,20 @@ arguments:
   - necessary-finite-weak-rigidity-r
   writeup: paired-returns
   text: >-
-    These two versions make the same argument available at the sites. At a site, for an infinite
-    weakly inextensible relation, there are loops or cuts indexed by the natural numbers and
-    compared modulo the ultrafilter, and a different member can be left out after each. In the
-    version with priorities the column of a loop is forgotten after a loop of lower priority,
-    and in the version with cuts after a lower cut. Taking the omissions below such a second
-    arrow, each given member is left out at one index at most, and so necessarily has the
-    resulting relation, although the infinite relation does not entail it. So every weakly
-    inextensible relation at a site is finite. With the result for the root, both finiteness
-    principles are necessary.
+    These two versions make the same argument available at the sites. At a site, for an
+    infinite weakly inextensible relation, there are loops or cuts indexed by the natural
+    numbers and compared modulo the ultrafilter, and a different member can be left out
+    after each. In the version with priorities the column of a loop is forgotten after a
+    loop of lower priority, and in the version with cuts after a lower cut. Taking the
+    omissions below such a second arrow, each given member is left out at one index at most,
+    and so necessarily has the resulting relation, although the infinite relation does not
+    entail it. So every weakly inextensible relation at a site is finite. At the root,
+    weakly rigid relations are finite by the preceding argument. An inextensible relation
+    there, with extension $E$, is weakly inextensible after almost every entrance, so has a
+    finite extension there; and $E$ is included in the set of returns of the members of that
+    extension, since each of these necessarily has the relation that holds of everything at
+    the site and, after the return, of just those returns. So $E$ is finite too, and both
+    finiteness principles are necessary.
 conditions:
 - id: identity
   text: Use an ultrafilter on the positive integers to join a singleton root to stages with n individuals,

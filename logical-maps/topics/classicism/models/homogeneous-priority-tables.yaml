@@ -342,7 +342,7 @@ arguments:
 - id: countable-joins
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
-  choice: free
+  choice: uses
   holds: [countable-boolean-completeness-t]
   when: {construction: [protected-shift-exit, linked-exits]}
   text: >-
@@ -356,7 +356,7 @@ arguments:
 - id: through-the-layer
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   date: '2026-12-26'
-  choice: free
+  choice: uses
   holds: [mckinsey, necessary-countable-boolean-completeness-t, necessary-atomicity-r]
   fails: [necessary-mckinsey, necessary-finite-rigidity-r, arithmetic-necessitism]
   when: {construction: linked-exits}

@@ -43,7 +43,8 @@ settings:
       entities pinned down by $\{a\}$ are allowed as components: those whose extension along an
       arrow depends only on where the arrow sends $a$ and, in the second model, on the arrow's
       word and target. The quantifiers in the two models still range over all their entities.
-      The evaluation point is the identity at the main object. Relational constants denote top.
+      The evaluation point is the identity at the main object. Relational constants denote top,
+      and individual constants denote one fixed individual.
 sigma_scope: any Σ
 arguments:
 - id: construction
@@ -101,3 +102,15 @@ meets:
   disjoint-persistent-propositions: >-
     One true at one exit only, at every arrow there, and one true at the other exit only.
     Exits are single arrows, never omitted in testing necessity.
+  full-continuum-everywhere: >-
+    At the main object, checked for tables compared in almost all columns: let $D$ consist
+    of the propositions true just at the priorities in a subset of a fixed countable set of
+    priorities, and false at the exits. The order automorphisms that leave alone the
+    priorities up to some bound fix them all, so every set of $k$-tuples from $D$ is an
+    actual extension. In the two models to which the exits lead, every object has infinitely
+    many individuals. For a set $S$ of natural numbers let $p_S$ hold, at every arrow, of
+    those properties of individuals that have exactly $n$ instances for some $n$ in $S$.
+    Every finite set of individuals is the extension of an admitted property, so at each
+    object the $p_S$ are continuum many. Each depends only on the target of the arrow and is
+    fixed by the symmetries, so the same is true of the relation that holds at every arrow
+    of a given set of $k$-tuples of them, and it is admitted.

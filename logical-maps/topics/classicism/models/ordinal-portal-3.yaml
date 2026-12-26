@@ -68,13 +68,16 @@ arguments:
     further world at which $p$ is true and has the required property.
 
 
-    Suppose its value at the exit is bottom. We show by induction on its height that $p$ could
-    be true in such a way that it is necessarily impossible if false. If it is not already so,
-    it can become false, by moves within the source, and then true again. A move that changes
-    the state of $p$ takes it to a state of lower height, so when $p$ is true again its height
-    is smaller, and the induction hypothesis applies. When $p$ is true and necessarily
-    impossible if false, it can never be regained once given up, and so has the property that
-    Irrecoverability asks for.
+    For the general case use induction on the height of $p$. If the value of $p$ at the exit is
+    bottom, suppose that $p$ could not be true and have the property. Then there is a tree of
+    the kind used for necessity at no word of which $p$ is true and has it, and none of whose
+    words has an exit beyond which that is possible. By the case just considered, applied at
+    the words of the tree, $p$ is impossible at the exit from each of them. Now $p$ is not
+    necessarily impossible if false, since otherwise it could never be regained once given up,
+    and so would have the property already. So within the tree $p$ becomes false, and is then
+    true again at a later word. Its state has then changed, so its height has gone down, and by
+    the induction hypothesis it could, from that later word, be true and have the property,
+    against the choice of the tree.
 
 
     The truth of a closed sentence depends only on whether one is at the source or at the exit,

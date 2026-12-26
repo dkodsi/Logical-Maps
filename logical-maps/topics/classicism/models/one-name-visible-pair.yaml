@@ -140,17 +140,18 @@ arguments:
     exactly once and no $d_\eta$ with $\eta<\xi$ occurs. The property of being one of the $a_\xi$ is
     given by an actual extension. Suppose $u$ were a least upper bound, unaffected by deleting dummy
     letters outside a countable set, which meets the $d_\xi$ only in some with $\xi<\alpha$. Then
-    $u$ is true at every word without any of the $d_\eta$ for $\eta<\alpha$, since inserting
-    $d_\alpha$ once gives an occurrence of $a_\alpha$. In particular it is true at $d_\alpha
-    d_\alpha$. But the proposition like $u$ except that it is false at the words in which $d_\alpha$
-    occurs more than once and no $d_\eta$ with $\eta<\alpha$ occurs is admitted, and it is still
-    entailed by every $a_\xi$: those with $\xi<\alpha$ require $d_\xi$, those with $\xi>\alpha$
-    exclude $d_\alpha$, and $a_\alpha$ requires it just once. So $u$ was not least. Countably many
-    entities, on the other hand, are together unaffected by deleting the dummy letters outside a
-    countable set, and so is their union, which is their least upper bound. Every set of tuples is
-    an extension, so that the numerals are standard wherever there are infinitely many entities, and
-    a countable property has countably many instances. Where every intension is admitted every
-    property has a least upper bound. So □Countable Boolean Completeness holds at every type.
+    $u$ is true at every word without any of the $d_\eta$ for $\eta<\alpha$, since deleting from it
+    every $d_\xi$ and then inserting $d_\alpha$ once does not affect $u$, and gives a word at which
+    $a_\alpha$ is true. In particular it is true at $d_\alpha d_\alpha$. But the proposition like
+    $u$ except that it is false at the words in which $d_\alpha$ occurs more than once and no
+    $d_\eta$ with $\eta<\alpha$ occurs is admitted, and it is still entailed by every $a_\xi$: those
+    with $\xi<\alpha$ require $d_\xi$, those with $\xi>\alpha$ exclude $d_\alpha$, and $a_\alpha$
+    requires it just once. So $u$ was not least. Countably many entities, on the other hand, are
+    together unaffected by deleting the dummy letters outside a countable set, and so is their
+    union, which is their least upper bound. Every set of tuples is an extension, so that the
+    numerals are standard wherever there are infinitely many entities, and a countable property has
+    countably many instances. Where every intension is admitted every property has a least upper
+    bound. So □Countable Boolean Completeness holds at every type.
 - id: merged-exits
   when: {construction: direct}
   choice: free

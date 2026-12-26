@@ -141,13 +141,14 @@ arguments:
   date: '2026-12-25'
   writeup: tower-of-paired-observations
   text: >-
-    Isolated exits are dense, so a relation with an instance anywhere has one at the starting
-    point or at an isolated exit. Take that single tuple there and nothing elsewhere. An object
-    is reached at most once in this way from a given exit, since of the left and right indices
-    of an isolated exit at most one is isolated. So after any arrow the relation is still a
-    single tuple or is empty, and it is a strong atom. In the version with returns, an object
-    shared by several others is counted once, and a tuple in the actual extension at $r$ is
-    still a single tuple after the entrance followed by the return.
+    Isolated exits are dense, so a relation with an instance anywhere has one at the
+    starting point, at $S$ (or at $r$ in the version with returns), or at an isolated exit.
+    Take that single tuple there and nothing elsewhere. An object is reached at most once in
+    this way from a given exit, since of the left and right indices of an isolated exit at
+    most one is isolated. So after any arrow the relation is still a single tuple or is
+    empty, and it is a strong atom. In the version with returns, an object shared by several
+    others is counted once, and a tuple in the actual extension at $r$ is still a single
+    tuple after the entrance followed by the return.
 - id: repeated-child
   when: {construction: [sequence, cantor]}
   choice: uses

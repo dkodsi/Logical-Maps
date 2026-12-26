@@ -210,3 +210,28 @@ arguments:
     $X$, so both have 5-necessity of value zero. The universal implication
     from truth to 5-necessity therefore has value at most
     $\neg b\wedge b=0$ at the mandatory root. It cannot be necessary.
+- id: unsettled-values
+  when: {construction: [priority, frames, free]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [mckinsey, irrecoverability]
+  text: >-
+    Let $b$ be the Boolean value that the first bit of the real of some label's class is one;
+    neither $b$ nor $\neg b$ is $0$. *McKinsey.* Let $p$ have value $b$ at every word and, in
+    the version `frames`, at every arrow of the two further models. What is necessary has
+    value $1$ throughout some broad set of words, and in `frames` at the further models too.
+    So after every arrow neither $p$ nor $\neg p$ is necessary; so $p$ is necessarily possible
+    and not possibly necessary. *Irrecoverability.* One of $b$ and $\neg b$ is true; let $p$
+    have that value at every word, and value $0$ at the further models, so that it is true now
+    and never true there. After any word, let $q$ have value $1$ until an unmatched $R_0$
+    occurs, and value $0$ from then on and at the further models; here only the letters
+    $H_{0,n}$ and $R_0$ count, and each $R_0$ is matched with the last $H_{0,n}$ before it not
+    yet matched. This obeys the three rules. In the version `free` let $q$ instead have value
+    $1$ until the letter $l_0$ occurs, and $0$ from then on. Then $q$ is true, and it is
+    impossible after $R_0$ (or $l_0$), a letter that is never omitted from a broad set. There
+    $p\to\Diamond q$ has the same value as $\neg p$, so $\Box(p\to\Diamond q)$ has value $0$;
+    and $\neg p$ does not have value $0$, so $\neg p\to\Box(p\to\Diamond q)$ does not have
+    value $1$. So there is no way for $p$ to be true of the kind that Irrecoverability
+    requires. In `free` the passage to larger signatures by compactness preserves the truth
+    values of pure sentences, and these are failures of pure sentences.

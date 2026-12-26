@@ -63,7 +63,7 @@ arguments:
     Transversal.
 - id: one-object
   by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  date: '2026-12-25'
+  date: '2026-12-24'
   choice: uses
   writeup: ordered-cuts-with-paired-special-classes
   holds:
@@ -100,7 +100,7 @@ arguments:
     Suppose that $\Box p$ holds after some arrow $f$, and let $h$ be any arrow. Choose a level
     $i$ below the source level of $f$ if $f$ is a cut, and below that of $h$ if $h$ is a cut;
     there is one, as the levels have no first member. Let $g$ be a cut after $f$ whose source
-    level is the image of $i$ under $f$ and which loses every label above it, and $g^{\prime}$ a
+    level is the image of $i$ under $f$ and which loses every label above it and every special label, and $g^{\prime}$ a
     cut chosen likewise after $h$. As cuts apart from their columns, $g\circ f$ and
     $g^{\prime}\circ h$ both have source level $i$ and keep exactly the labels below $i$, which
     they map isomorphically onto those below a level. So one is the other followed by a

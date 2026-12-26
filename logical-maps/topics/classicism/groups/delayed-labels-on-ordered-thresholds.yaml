@@ -108,38 +108,44 @@ arguments:
   - self-atomicity-t
   - analytic-necessitism
   text: >-
-    Write *plain* for arrows without a column. *Choice principles.* For $b$ in $I$, $c>b$ and
-    a label $d$ of $b$ let $q_{c,d}$ be the proposition true just at the plain arrow with
-    threshold $(c,b)$ and label $d$, and let $U_d$ be the set of the $q_{c,d}$ for all $c>b$.
-    Exchanging the two labels of $b$ exchanges the two sets $U_d$. Suppose $Z$ is fixed by the
-    automorphisms of $I$ that fix everything up to $b$. If $Z$ has extension $U_d$ now, it has
-    it after plain arrows of high threshold $(c,b)$, hence, by an automorphism, also after
-    ones with $c$ close to $b$; but there the sets of a table are not changed by exchanging
-    the labels of $b$. So no such $Z$ has extension $U_d$. A property that picks out exactly
-    one property from each coextension class has a countable support, and for $b$ above it
-    would pick out such a $Z$: so Transversal fails. A functional relation that chooses one
-    from each pair $q_{c,d},q_{c,d^{\prime}}$ is ruled out in the same way: so Relational
-    Choice fails. The property that holds of all the $q_{c,d}$ at every arrow is necessarily
-    instantiated, but after an arrow of least threshold every extension is unchanged by all
-    exchanges of labels, so none contains exactly one of them: so Intensional Choice fails.
-    *□Finite Weak Inextensibility.* Given distinct instances $x_0,x_1,\dots$ of $F$, choose
-    thresholds $k<j$ above everything on which $F$ and the $x_n$ depend, and let $X$ hold of
-    everything except of $x_n$ after an arrow with threshold $j$ and column $n$. If $a$
-    becomes $x_n$ after this arrow, it does so after the plain arrow with threshold $k$ too,
-    which does not change $x_n$; so this happens for at most one $n$, and everything
-    necessarily has $X$, though $F$ is not included in it. *□.3.* Of two arrows from one
-    object, the one of lower threshold can be reproduced after the other; at the same
-    threshold and column, either can be reproduced after the other; and there is just one
-    exit. *□Atomicity.* Take an arrow, or almost all columns of one threshold, at which the
-    given entity has an instance, and keep just the images of one instance under exchanges of
-    the labels that make no difference there. *Truths and 5-necessities* are treated as in
-    [[tagged-prefix-cuts]], the labels playing no part. *Infinity, analysis, Mathematical
-    Possibilism.* There is one individual, and there are infinitely many propositions.
-    Countably many entities have a common support, so the finite cardinalities are the
-    standard ones and all relations on the numbers and reals of a real number structure are
-    actual extensions. Such structures exist, on propositions, but no infinite property is
-    rigid. For Mathematical Possibilism, only a few ordinals can be defined on one individual,
-    and every finite Boolean algebra is found below a join of atoms.
+    Write *plain* for arrows without a column. *Choice principles.* For $b$ in $I$, $c>b$
+    and a label $d$ of $b$ let $q_{c,d}$ be the proposition true just at the plain arrow
+    with threshold $(c,b)$ and label $d$, and let $U_d$ be the set of the $q_{c,d}$ for all
+    $c>b$. Exchanging the two labels of $b$ exchanges the two sets $U_d$. Suppose $Z$ is
+    fixed by the automorphisms of $I$ that fix everything up to $b$. If $Z$ has extension
+    $U_d$ now, it has it after plain arrows of high threshold $(c,b)$, hence, by an
+    automorphism, also after ones with $c$ close to $b$; but there the sets of a table are
+    not changed by exchanging the labels of $b$. So no such $Z$ has extension $U_d$. A
+    property that picks out exactly one property from each coextension class has a countable
+    support, and for $b$ above it would pick out such a $Z$: so Transversal fails. A
+    functional relation that chooses one from each pair $q_{c,d},q_{c,d^{\prime}}$ is ruled
+    out in the same way: so Relational Choice fails. The property that holds of all the
+    $q_{c,d}$ at every arrow to $W$ or $V$ (or from the one object to itself), and of
+    everything at an exit, is necessarily instantiated, but after an arrow of least
+    threshold every extension is unchanged by all exchanges of labels, so none contains
+    exactly one of them: so Intensional Choice fails. *□Finite Weak Inextensibility.* Given
+    distinct instances $x_0,x_1,\dots$ of $F$, choose thresholds $k<j$ above everything on
+    which $F$ and the $x_n$ depend, and let $X$ hold of everything except of $x_n$ after an
+    arrow with threshold $j$ and column $n$. If $a$ becomes $x_n$ after this arrow, it does
+    so after the plain arrow with threshold $k$ too, which does not change $x_n$; so this
+    happens for at most one $n$, and everything necessarily has $X$, though $F$ is not
+    included in it. *□.3.* Of two arrows from one object, the one of lower threshold can be
+    reproduced after the other; at the same threshold and column, either can be reproduced
+    after the other; and there is just one exit. *□Atomicity.* Take an arrow, or almost all
+    columns of one threshold, at which the given entity has an instance, and keep just the
+    images of one instance under exchanges of the labels that make no difference there.
+    *Truths and 5-necessities* are treated as in [[tagged-prefix-cuts]], the labels playing
+    no part. *Infinity, analysis, Mathematical Possibilism.* There is one individual, and
+    there are infinitely many propositions. Countably many entities have a common support,
+    so the finite cardinalities are the standard ones and all relations on the numbers and
+    reals of a real number structure are actual extensions. Such structures exist, on
+    propositions, but no infinite property is rigid. For Mathematical Possibilism, only a
+    few ordinals can be defined on one individual, and every finite Boolean algebra is found
+    below a join of atoms. *Self-Atomicity (type $t$).* A proposition that is true at $W$ or
+    $V$ is true at every plain arrow of high threshold from that object to itself that
+    leaves the points it depends on alone, so it is divided by the proposition true at just
+    one of these; and one that is true at the exit is true at every arrow there, and is
+    divided in the same way. So nothing is an atom where it is true.
 - id: case-paired-line-singleton
   when:
     sites:
@@ -311,11 +317,13 @@ arguments:
     is true there. Following that by an arrow to $V$ of the same threshold that sends them to
     $*$ makes $r$ true again. So $q$ is ND-possible at $h$, where $P$ is false.
 - id: truths-at-the-two-objects
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  # The proof about V is that of the write-up, as in case-singleton; the conclusion is new.
+  by: OpenAI Codex, prompted by Daniel Kodsi (truths at V), and Claude Opus 5.6 (Anthropic), prompted by Cian Dorr (the conclusion)
   date: '2026-12-26'
   choice: free
   fails: [no-pure-contingency-r]
   when: {sites: recurrent}
+  writeup: delayed-labels
   text: >-
     Consider the pure sentence that every truth is two-hat necessary. At $W$ it is false:
     every truth is 5-necessary there, but some 5-necessary proposition, and so some truth, is

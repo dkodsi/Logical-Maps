@@ -88,13 +88,15 @@ arguments:
   - relational-choice-r
   text: >-
     The individuals that are constant functions on words, one for each member of $D$, are
-    infinitely many, and every countably supported set of tuples is an actual extension, among
-    them the set of the properties with finite extension. So the individuals are not finite in
-    number. Consider the relation between a nonempty property of individuals and its instances.
-    A relation choosing one instance for each would have a countable support. Take two members
-    of $D$ outside it and the property whose instances are the two constant functions with these
-    values. A permutation exchanging them fixes the property and the choosing relation but not
-    the instance chosen. This refutes Relational Choice.
+    infinitely many, and every countably supported set of tuples is an actual extension,
+    among them the set of the properties with finite extension. So the individuals are not
+    finite in number. Consider the relation that a property of individuals bears to its
+    instances, or to every individual if it has none. It is serial. A relation choosing one
+    individual for each property would have a countable support. Take two members of $D$
+    outside it, other than $*$, and the property that has the two constant functions with
+    these values as its only instances now and has none after any move. A permutation
+    exchanging them fixes the property and the choosing relation but not the instance
+    chosen. This refutes Relational Choice.
 - id: case-singleton
   when:
     domain:
