@@ -1,7 +1,21 @@
 id: countable-pins-right-zeros
 name: Countable pins on one-step arrows
-group: incoming-finite-support-one-object
-settings: {}
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There is one object, and the pinning sets are the countable sets of points. The evaluation
+      point is the identity arrow.
+  category: >-
+    The arrows are the identity and one arrow $r_d$ for each $d\in2^{\omega_1}$, that is, each
+    function $d$ from the first uncountable ordinal to $\{0,1\}$. Composition is $u\circ r_d=r_d$
+    for every arrow $u$: once $r_d$ has been performed nothing further changes. So the identity
+    world sees every world, and each other world sees only itself. The points are
+    $u_i,v_{i,0},v_{i,1}$ for $i\in\omega_1$: $r_d$ sends $u_i$ to $v_{i,d(i)}$ and fixes the
+    $v$'s. An entity of relational type therefore has an arbitrary extension at the identity, and
+    its extension at $r_d$ may depend on only countably many of the values $d(i)$.
+  individuals: singleton
+  sigma: top
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -24,27 +38,8 @@ purpose: >-
   by pinning with countable instead of finite sets, over arrows that each settle everything in one step.
   Countable joins then exist, by uniting countably many countable pins, so □Countable Boolean Completeness
   and □Grz hold, while Boolean Completeness fails already at type $t$.
-sigma_scope: any Σ all of whose constants are relational
-definition: >-
-  There is one object. Its arrows are the identity and one arrow $r_d$ for each $d\in2^{\omega_1}$, that
-  is, each function $d$ from the first uncountable ordinal to $\{0,1\}$. Composition is $u\circ r_d=r_d$
-  for every arrow $u$: once $r_d$ has been performed nothing further changes. So the identity world sees
-  every world, and each other world sees only itself.
-
-
-  The arrows act on auxiliary points $u_i,v_{i,0},v_{i,1}$ for $i\in\omega_1$: $r_d$ sends $u_i$ to $v_{i,d(i)}$
-  and fixes the $v$'s. The model is [[pinning|ideally full]], the pinning sets being the countable sets
-  of points. An entity of relational type therefore has an arbitrary extension at the identity, and its
-  extension at $r_d$ may depend on only countably many of the values $d(i)$.
-
-
-  There is a single individual. The evaluation point is the identity arrow, and every constant of Σ is
-  relational and denotes the top element of its type.
 meets:
   one-object-action-model: There is one object, and the model is ideally full.
-  extensionally-full: >-
-    The arrow $1$ is the only one that does not move the point $u_0$, so the entity with any given extension
-    at $1$ and the empty extension at every $r_d$ is pinned by $\{u_0\}$.
   codomain-intensions: >-
     With one object such an intension has the same value at every arrow, so it is pinned by the empty
     set.
@@ -57,8 +52,6 @@ meets:
   infinitely-many-propositions-everywhere: >-
     The propositions $\{r_d:d(i)=1\}$, for $i\in\omega_1$, are pinned by $\{u_i\}$ and pairwise distinct;
     there is one object.
-  one-individual: There is a single individual at the one object.
-  sigma-top: Every constant of Σ is relational and denotes the top element of its type.
   dead-end-arrow: $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
   dead-end-arrows-everywhere: $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
   maximal-partial-order: >-

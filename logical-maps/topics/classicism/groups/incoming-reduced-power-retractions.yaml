@@ -1,78 +1,32 @@
 id: incoming-reduced-power-retractions
 name: 'Incoming: Reduced-power retractions'
 about: >-
-  In these models an entity has extensions at infinitely many *columns*, or entrances, and only what it
-  does at almost all of them, in the sense of an ultrafilter, is recorded ([[reduced-returns]]). In [[ultrafilter-retraction]]
-  and its variants every entrance is undone by a return. In [[reset-columns-with-independent-marker-entrances]]
-  nothing is undone: a further move can only replace the column by another.
+  Both models put a further [[core-and-stages|stage]] in front of a known one. From the new stage a single
+  arrow leads to the old one, and a [[loops-and-returns|return]] undoes it. An entity of the new stage
+  arrives with *constant* forecasts: whatever it does after one [[roots-and-entrances|entrance]] of the
+  old stage, or after one sequence of its moves, it does after every other. At the old stage forecasts may
+  vary, and are compared modulo a small set of entrances ([[reduced-returns]]). In
+  [[constant-forecasts-with-a-free-symbol]] the old stage is the root of [[reduced-power-retraction]], and
+  entities carry a term of the language besides, which gives Possibility+. In
+  [[stack-retract-with-finite-exits]] it is an ultrafilter version of [[reduced-power-stack]], and the new
+  stage also has [[terminals|sinks]] with finite domains.
 
 
-  In these models an entity settles its extensions after an entrance only for almost all of the entrances:
-  its *forecast* is a sequence of extensions, or of longer data, counted up to changes on a small set
-  of indices ([[reduced-returns]]). An entrance can be undone by a return, which hands back the original
-  entity. Two arguments recur. First, a property can omit a different tuple after each entrance: each
-  old tuple then still has the property after almost every entrance, so it has it necessarily, although
-  after no entrance is the property universal. This makes extensions finite where each entrance has a
-  forecast of its own. Secondly, a stage whose forecasts are constant may lead to one that has varying
-  forecasts by an arrow which a return undoes. Finiteness of inextensible relations carries back along
-  the return, while infinite weakly rigid relations may survive. The models develop [[reduced-power-retraction]]
-  and [[reduced-power-stack]].
-
-
-  Most of these models have a root that looks ahead through an [[reduced-returns|ultrapower]]. In some,
-  an entity of the root carries a sequence of extensions at later sites, compared modulo an ultrafilter;
-  in others, a site returns to an ultrapower of the root. In both cases the large set of indices on which
-  two things agree may depend on which entities are being considered, so a statement can hold of each
-  entity separately while failing for infinitely many of them together.
-
-
-  The members do not share one construction, and each value below describes its own. Related groups with
-  a common definition are [[reduced-power-retractions]], [[principal-entrances]], [[witnessed-diagonal-ultrapowers]]
-  and [[ultrafilters-on-well-founded-fronts]].
-
-
-  Three objects are visited in a cycle, and going all the way round from the first is the identity (in
-  one member, up to passage to an ultrapower). At the first and last objects the actual extension of a
-  relation is arbitrary; at the middle one it must have finite support under a group of symmetries. So
-  the first object recovers its relations after a circuit, which gives choice principles there, while
-  the middle object lacks them.
+  The two models show the same thing about finiteness. At the old stage a property can omit a different
+  tuple after each entrance, so inextensible relations are finite there, and this carries back along the
+  return to the new stage. But an entity of the new stage cannot vary its behaviour from one entrance to
+  another, so an infinite relation can be weakly rigid there. So Finite Inextensibility holds and Finite
+  Weak Rigidity fails. Neither is literally an [[action-model|action model]].
 parameters: {}
 order:
-  - ultrafilter-retraction
-  - folded-return-atom
   - constant-forecasts-with-a-free-symbol
   - stack-retract-with-finite-exits
-  - ground-forecasts-with-frozen-stack-returns
-  - finite-entrances-and-returns
-  - cocountable-entrances-with-ultrapower-return
-  - binary-string-returns
 conditions:
-  - id: direct
-    text: >-
-      At the designated point one can omit a single chosen tuple in each first forecast row, with other
-      tests full. A tuple passes necessarily if its possible omission indices are negligible.
   - id: retract
     text: >-
-      An entrance to the forecast site has a return. Testers there can edit the original current row alone
-      and make individual omissions in separate forecast rows.
+      From the evaluation stage an arrow with a return leads to a stage with forecasts. A relation there
+      can omit one tuple after the return alone, or omit a different tuple after each entrance.
 arguments:
-  - id: single-omission
-    members:
-      - folded-return-atom
-      - ground-forecasts-with-frozen-stack-returns
-    requires:
-      - direct
-    choice: uses
-    by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
-    date: '2026-12-25'
-    holds:
-      - finite-weak-rigidity-r
-    writeup: return-series-forecasts
-    text: >-
-      Each of a list of distinct members of a weakly rigid relation persists on a large set of indices.
-      At index $n$ take the last successful one among the first $n$, if any, and omit its image. The positions
-      tend to infinity modulo the filter. By returning, a fixed tuple can be omitted only on a negligible
-      set. Yet inclusion fails at a large set of first entrances.
   - id: finite-image-under-return
     members:
       - constant-forecasts-with-a-free-symbol
@@ -87,6 +41,6 @@ arguments:
     writeup: return-series-forecasts
     text: >-
       Inextensibility requires coverage by returns of forecast members at almost every entrance. A missing
-      tuple could be deleted on return alone. Varying the deletion in the entrance rows therefore rules
+      tuple could be deleted on return alone. Varying the deletion from one entrance to another therefore rules
       out an infinite extension at the forecast site. The same return test bounds the original extension
       by the image of this finite one.

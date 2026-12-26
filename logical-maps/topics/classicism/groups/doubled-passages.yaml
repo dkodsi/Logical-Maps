@@ -1,12 +1,21 @@
 id: doubled-passages
 name: Doubled passages
 about: >-
-  Models with a root $r$, a last object $l$ whose loops form a group, and usually an object $b$ between
-  them with two copies of its arrows to $l$. Which copy was taken is visible from $b$ but not from $r$.
-  At $b$, then, there is a self-atom that is not an atom, true at one arrow of each copy, while at the
-  root self-atoms may all be atoms, or be lacking altogether. The members differ in the loops of the root
-  and in which entities are admitted, and so in how much else holds: Witnessed Possibility with a single
-  constant, □Boolean Completeness, or Second-Order Analytic Necessitism.
+  Each model has a root $r$, a last object $l$ whose loops form a group, and (except in one version)
+  an object $b$ between them with two copies of its arrows to $l$. Which copy was taken can be told
+  from $b$ but not from $r$. So at $b$ there is a self-atom that is not an atom, true at one arrow
+  of each copy, while at the root all self-atoms are atoms, or there are none.
+
+
+  The members differ in the loops of the root and in which entities are admitted there, and so in
+  what else holds. In [[surjective-substitutions-with-label-forgetting-exits]] the loops are
+  surjections, and entities at the root are symmetric and depend on finitely many points; □Boolean
+  Completeness and Witnessed Possibility hold. In [[linear-cylinders-with-a-doubled-passage]] every
+  object has loops labelled by finite binary sequences, with symmetry under linear changes of
+  coordinates; .3 and Second-Order Analytic Necessitism hold. In [[one-name-visible-pair]] the loops
+  are words, and Witnessed Possibility holds although the only constant is one of type $t$. The
+  first is an ultraproduct and not itself an [[action-model|action model]]; the others are action
+  models.
 parameters: {}
 order:
   - surjective-substitutions-with-label-forgetting-exits

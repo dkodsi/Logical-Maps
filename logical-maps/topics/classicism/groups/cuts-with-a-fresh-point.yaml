@@ -1,36 +1,57 @@
 id: cuts-with-a-fresh-point
 name: Cuts with a fresh point
 about: >-
-  These models modify [[paired-individuals-two-object]]. There an arrow may collapse any pairs whatever.
-  Here the pairs are linearly ordered, and an arrow keeps the pairs in an initial segment distinct while
-  collapsing all the later ones. Any two arrows out of an object can then be compared, which gives [[necessary-modal-dot-three]].
-  The extra point of the second object still defeats [[five-implies-two-hat-necessity]] at the first,
-  while [[two-hat-implies-nd-necessity]] holds there: a cut placed beyond a pin restores everything the
-  pin records.
+  These models are ordered versions of [[paired-individuals-two-object]]. There the points of an
+  object come in pairs, and an arrow may collapse any pairs whatever. Here the pairs are linearly
+  ordered, and an arrow that collapses some pair collapses all the later ones: it *cuts* the order at
+  some place. In most of the models this makes any two arrows out of an object comparable, one of them
+  continuing the other, which gives [[necessary-modal-dot-three]]. The second object $V$ has a *fresh*
+  point, one that is missing at the first object $W$, and because of it
+  [[five-implies-two-hat-necessity]] fails at $W$. In the simplest models
+  [[two-hat-implies-nd-necessity]] still holds there, since a cut placed beyond a pin restores
+  everything the pin records.
 
 
-  The members differ in the ordering of the pairs, in what lies beyond the two main objects, and in which
-  relational entities are admitted.
+  [[paired-prefix-cuts]] is the simplest member: the pairs are ordered like the natural numbers, and
+  every object also leads to a sink. [[countable-pin-cuts]] takes a longer order and countable pins,
+  which leaves no atoms. [[dense-paired-cuts]] takes a dense order and a symmetry condition, which
+  gives Boolean Completeness for propositions but makes Well-Ordering fail.
+  [[initial-segment-arrows-with-endpoint]] has single points in place of the pairs, and an arrow loses
+  the points beyond the cut instead of collapsing them; this extends Boolean Completeness to every
+  relational type.
 
 
-  A modification of [[paired-prefix-cuts]]: the pairs are indexed by the countable ordinals, each cut
-  has infinitely many tagged copies, and a difference between two entities counts only if it occurs at
-  almost all tags. A universal test can then be made to fail at one tuple in each copy without failing
-  at any fixed tuple at almost all copies. This keeps weakly inextensible extensions finite, giving [[necessary-finite-weak-inextensibility-r]]
-  although there are infinitely many individuals.
-
-
-  Three models whose arrows are increasing maps between parts of linear orders, defined on a final segment
-  (two models) or an initial segment (one). Points outside the domain are lost for good. Since the domains
-  of any two arrows out of an object are nested, one arrow continues the other on everything a pin can
-  record, which gives [[modal-dot-three]]. Compare [[erasures]], where the arrows
-  are onto the whole order.
-parameters: {}
+  In [[tagged-prefix-cuts]] the pairs are indexed by the countable ordinals, each cut has infinitely
+  many tagged copies, and a difference between two entities counts only if it occurs at a plain cut or
+  at almost all the tags of some cut. A property can then fail of one tuple after each tagged copy
+  without failing of any fixed tuple after almost all copies. This keeps weakly inextensible
+  extensions finite, giving [[necessary-finite-weak-inextensibility-r]] although there are infinitely
+  many individuals. [[paired-cuts-with-hidden-real-coordinates]] varies this with extensions that take
+  values in a complete Boolean algebra. These two are not [[action-model|action models]]; the others
+  are.
+definition: >-
+  {{points}}
+parameters:
+  points:
+    text: >-
+      The index points of the two main objects, and how the arrows act on them.
+    values:
+      pairs:
+        label: pairs collapsed beyond a cut
+        text: >-
+          There are two main objects, $W$ and $V$. Each has a set of [[words-and-coefficients|index
+          points]], which are not individuals. At $W$ they come in pairs $\{b_i,b'_i\}$, for $i$ in
+          a linearly ordered set. $V$ has the same pairs and one or more extra unpaired points. An
+          arrow between these objects acts on the index points as a function, and a composite arrow
+          as the composite function; unless the text below mentions copies of an arrow, this
+          function determines it. A *cut* keeps the pairs in some initial segment of the order
+          distinct and collapses each of the others. There are cuts from either object to either,
+          and an inclusion $W\to V$.
 order:
   - paired-prefix-cuts
   - countable-pin-cuts
   - dense-paired-cuts
-  - paired-cuts-with-hidden-real-coordinates
-  - tagged-prefix-cuts
   - initial-segment-arrows-with-endpoint
+  - tagged-prefix-cuts
+  - paired-cuts-with-hidden-real-coordinates
 arguments: []

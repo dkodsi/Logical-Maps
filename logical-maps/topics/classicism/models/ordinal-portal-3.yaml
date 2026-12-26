@@ -58,19 +58,13 @@ sees:
       What is necessary is necessary at the exit from the empty word, since every tree used in comparing
       entities contains that word. The exit leads to [[finite-support-pair-injections-or-collapses]].
 definition: >-
-  At the source, worlds are finite words in the moves $H_{i,n}$ and the resets $J_{i,B}$, where the index
-  $i$ is a countable ordinal, $n\in\mathbb N$ and $B$ is a closed sentence. The individuals are the natural
-  numbers, fixed by every move. This is [[ordinal-resets]] without markers or symmetries. An entity of
-  relational type is given by a system of states. Each state has an arbitrary extension, an arbitrary
-  entity of the exit model (the value at the exit) and a countable ordinal *height*. Moves of index at
-  least the height change nothing, and the others lead to a state whose height is at most their index;
-  after $H_{i,n}$ and then $H_{k,m}$ with $k<i$, the state does not depend on $n$. Two systems give the
-  same entity if they agree at every word of a tree that at each of its words keeps every reset and, for
-  each $i$, all but finitely many $H_{i,n}$. What is true throughout such a tree, and necessary at the
-  exit from each of its words, is necessary. The exit sends every individual to one fixed individual.
+  The *source* is an object of the kind $R$, like that of [[ordinal-resets]] but without markers, cuts
+  or symmetries. The individuals are the natural numbers, fixed by every move. Any set of tuples may be
+  the extension of a state, and each state also has an arbitrary entity of the exit model, its value at
+  the exit; two tables that give the same entity agree in these values too. What is necessary must also
+  be necessary at the exit from each word of the tree. The exit sends every individual to one fixed individual.
   Evaluation is at the source, at the empty word. Σ has one constant, of type $t$, [[gluing|glued]] so
-  that each possible pure condition on it is realized after some reset. The source is an interpretation
-  of the terms and not literally an [[action-model|action model]].
+  that each possible pure condition on it is realized after some reset.
 
 
   {{exit}}

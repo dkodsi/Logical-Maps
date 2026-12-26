@@ -1,7 +1,44 @@
 id: cocountable-entrances-with-ultrapower-return
 name: Cocountable entrances with an ultrapower return
-group: incoming-reduced-power-retractions
-settings: {}
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      Two kinds of [[core-and-stages|stage]] alternate: from the root $R$
+      [[roots-and-entrances|entrances]] lead to the site $S$, and from $S$ a [[loops-and-returns|return]]
+      leads into an ultrapower of $R$.
+  bound:
+    text: >-
+      The entrance indices are the members of a fixed uncountable set $I$, and countable sets of them are
+      negligible.
+  coordinates:
+    text: >-
+      At a relational type an entity of $R$ is a pair $(A,[B])$: any extension at $R$, and a family $B$ of
+      extensions at $S$ indexed by $I$, where two families are identified if they differ at only countably
+      many indices.
+  loops: none
+  return:
+    text: >-
+      An entity of $S$ is any extension at $S$ together with an element of the
+      [[reduced-returns|ultrapower]] of the domain of $R$ by a fixed free ultrafilter on the natural
+      numbers. The return from $S$ reads the second part and so leads into the ultrapower.
+  entrances:
+    text: >-
+      The $i$-th entrance sends $x=(A,[B])$ to $B_i$ paired with the diagonal image of $x$. Entrances are
+      used only up to countably many exceptions, so this is not literally an [[action-model|action
+      model]].
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are the natural numbers at both kinds of stage, and are transported identically or
+      diagonally.
+  names:
+    text: >-
+      The constants may be interpreted in any way; the recorded verdicts do not depend on it.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,15 +64,6 @@ purpose: >-
   at each index; so that property is not weakly inextensible later and is not rigid. Hence Functional
   Choice does not imply Tame Rigidity.
 sigma_scope: any Σ
-definition: >-
-  There are two sites $R$ and $S$, both with the natural numbers as individuals. Fix an uncountable set
-  $I$ and a free ultrafilter on the natural numbers. At a relational type an entity of $R$ is a pair $(A,[B])$:
-  any extension at $R$, and a family $B$ of extensions at $S$ indexed by $I$, where two families are identified
-  if they differ at only countably many indices. An entity of $S$ is any extension at $S$ together with
-  an element of the [[reduced-returns|ultrapower]] of the domain of $R$. The $i$-th entrance sends $x=(A,[B])$
-  to $B_i$ paired with the diagonal image of $x$. The return from $S$ reads the second part and so leads
-  into the ultrapower. Entrances are used only up to countably many exceptions. Individuals are transported
-  identically or diagonally. Evaluate at $R$.
 meets:
   actual-world-regained-at-a-loss-everywhere: >-
     At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part

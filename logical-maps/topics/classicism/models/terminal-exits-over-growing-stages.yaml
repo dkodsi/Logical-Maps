@@ -1,7 +1,28 @@
 id: terminal-exits-over-growing-stages
 name: Growing stages with finitely many sinks
-group: incoming-ultraproducts-and-hyperfinite-models
-settings: {}
+group: ultraproducts-and-hyperfinite-models
+settings:
+  factor-models:
+    text: >-
+      For each positive integer $k$ the factor $M_k$ is the full action model on an object $V$ and $k$
+      extensionalist [[terminals|sinks]] after it, with one arrow from $V$ to each. Every object has one
+      individual. For each relational type let $E$ be its domain in the one-world model with one
+      individual; an entity at $V$ is an arbitrary extension together with an element of $E$ for each of
+      the $k$ sinks, and the arrow to a sink reads the element belonging to it. $M_k$ is evaluated at $V$.
+      $U$ is a free ultrafilter on the positive integers.
+  exits: bare
+  assembly:
+    text: >-
+      The ultraproduct is not the whole model but its later part. Its object is called $V(k)$, where $k$
+      is now the class of the identity function, the number of its sinks: finite in the sense of the
+      ultrapower of the universe by $U$, but greater than every standard integer. Add a root $W$ with one
+      [[roots-and-entrances|entrance]] into $V(k)$, and so an arrow to every sink. $W$ has one individual.
+      An entity of relational type at $W$ is an arbitrary extension, the [[reduced-returns|germ]] of a
+      function giving an extension at $V(k)$ for each $k$, and a single element of $E$. The entrance
+      evaluates the germ and gives that one element of $E$ to every sink. Evaluate at $W$.
+  sigma:
+    text: >-
+      Relational constants denote top.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,15 +48,6 @@ purpose: >-
   of propositions holds at the root; since every domain of propositions is finite in the sense of its
   own stage, Possible Infinity and the Infinity Schema fail.
 sigma_scope: any Σ
-definition: >-
-  There are three kinds of object: the root $W$, a stage $V(k)$ of size $k$ in the ultrapower of the universe
-  by a free ultrafilter $U$ on the positive integers, and $k$ extensionalist sinks after $V(k)$. Every
-  object has one individual. For each relational type let $E$ be its domain in the one-world model with
-  one individual. At $V(k)$ an entity is an arbitrary extension together with an element of $E$ for each
-  of the $k$ sinks. At $W$ it is an arbitrary extension, the [[reduced-returns|germ]] of a function giving
-  an extension at $V(k)$ for each $k$, and a single element of $E$. The arrow from $W$ to $V(k)$ evaluates
-  the germ and gives that one element of $E$ to every sink. The arrow from $V(k)$ to a sink reads the
-  element belonging to it. Relational constants denote top. Evaluate at $W$.
 meets:
   one-individual: There is one individual at every stage.
   dead-end-arrows-everywhere: Each sink sees only itself, and there is an arrow to a sink from $W$ and

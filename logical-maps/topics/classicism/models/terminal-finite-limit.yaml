@@ -1,8 +1,20 @@
 id: terminal-finite-limit
 name: Unbounded finite individual domains by compactness
-group: incoming-ultraproducts-and-hyperfinite-models
+group: ultraproducts-and-hyperfinite-models
 settings:
   factors: terminal
+  factor-models:
+    text: >-
+      For each positive integer $m$ let $M_m$ be the model with exactly $m$ individuals described below.
+      The factors are these models; in the version `free`, where $M_m$ depends also on a finite set of
+      sentences, there is one for each $m$ and each such set. $U$ is an ultrafilter that contains, for
+      each index, the set of the indices with at least as large an $m$ (and, in the version `free`, at
+      least as large a set of sentences).
+  exits: bare
+  assembly: ultraproduct
+  sigma:
+    text: >-
+      The interpretation of Σ is that of the factors.
 parameters:
   factors:
     text: The model $M_m$ with $m$ individuals.
@@ -64,9 +76,9 @@ purpose: >-
   with Logical Necessity; or with necessary Atomlessness.
 sigma_scope: any Σ
 definition: >-
-  For each positive integer $m$ take a model $M_m$ with exactly $m$ individuals. The model is a Henkin
-  model, obtained by compactness, of the sentences true in $M_m$ for all sufficiently large $m$; these
-  include every instance of the Infinity Schema at $e$. It is not itself an [[action-model|action model]].
+  So every sentence true in all the factors from some index on is true in the model; these include every
+  instance of the Infinity Schema at $e$. Nothing else about the ultraproduct is used, and any Henkin
+  model of these sentences, obtained by compactness, would do as well.
 
 
   {{factors}}
@@ -155,7 +167,7 @@ arguments:
       - necessary-atomlessness
     writeup: finite-and-shrinking-limits
     text: >-
-      Splitting a cofinite row needs no increase in the number of individuals and gives necessary Atomlessness.
+      Splitting the entries of a table at one priority, compared up to finitely many columns, needs no increase in the number of individuals and gives necessary Atomlessness.
   - id: finite-domains
     when:
       factors: terminal

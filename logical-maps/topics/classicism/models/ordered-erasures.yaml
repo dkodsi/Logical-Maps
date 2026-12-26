@@ -5,23 +5,23 @@ settings:
   construction: plain
 parameters:
   construction:
-    text: The structure, the parts that may survive, and whatever the erasures are combined with.
+    text: >-
+      The structure, and the parts of it that may survive.
     generate: true
     values:
       plain:
         label: plain order
         text: >-
-          There is one object and one individual. The structure is the rational order. The part that survives
-          an erasure is either the whole order or a final segment above an irrational cut. Pins are finite.
-          Relational constants denote top.
+          The structure is the rational order. The part that survives an erasure is either the whole
+          order or a final segment above an irrational cut.
       pivots:
         label: equivalence relations below points
         text: >-
-          There is one object and one individual. The structure is a countable dense order without endpoints,
-          with an equivalence relation $E_a$ on the points below each point $a$. It is homogeneous: whenever
-          a finite substructure can consistently be extended by one point, such a point exists. The part
-          that survives an erasure is either everything or a final segment with no least point, above
-          an initial segment with no greatest point. Pins are finite. Relational constants denote top.
+          The structure is a countable dense order without endpoints, with an equivalence relation
+          $E_a$ on the points below each point $a$. It is homogeneous: whenever a finite
+          substructure can consistently be extended by one point, such a point exists. The part that
+          survives an erasure is either everything or a final segment with no least point, above an
+          initial segment with no greatest point.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -47,15 +47,8 @@ purpose: >-
   a proposed representative depends on and still move its class.
 sigma_scope: any Σ
 definition: >-
-  Fix an infinite structure of [[words-and-coefficients|index points]], which are not individuals. An
-  *erasure* is an isomorphism from a part of the structure onto the whole of it. Erasures compose as partial
-  maps, so a point is erased by a composite if either step erases it. An entity of relational type assigns
-  to each outgoing arrow an extension over the domains at its target. It must have a [[pinning|pin]],
-  where agreement on a pin includes agreement about which points are erased, and it must obey the [[symmetry-constraint|symmetry
-  constraint]] for the automorphisms of the structure.
-
-
-  {{construction}}
+  There is one object. Its arrows are *erasures*: isomorphisms from a part of the structure onto the
+  whole of it. {{construction}} Relational constants denote top.
 meets:
   pin-amalgamation:
     when:

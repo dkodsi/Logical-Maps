@@ -1,7 +1,8 @@
 id: symmetric-exit-indices
 name: A fan with symmetric exit indices
 group: fans-with-a-limit-arrow
-settings: {}
+settings:
+  fan: finite-exceptions
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,16 +28,12 @@ purpose: >-
   makes the images of any admitted actual extension eventually constant.
 sigma_scope: any Σ
 definition: >-
-  Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]] with the full
-  hierarchy over it; the object $S$ has a family of arrows to $T$; the root $R$ has entrances to $S$.
-  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
-  At $S$ the actual extension is arbitrary, and the extensions at the arrows to $T$ are the same for all
-  but finitely many arrows. Evaluate at $R$. The arrows $S\to T$ are $t_n$, $n\in\mathbb N$, there is
-  one entrance $i:R\to S$, and the only loops are identities. An entity at $R$ is an actual extension
-  together with a whole value at $S$. Permutations of $\mathbb N$ act on it by permuting the arrows $t_n$,
-  and hence the tuples in its extensions. It is admitted when it is fixed by every permutation that fixes
-  pointwise some finite set, its [[pins-and-supports|support]]. So, unlike at $S$, not every actual extension
-  is available at $R$. Relational constants of Σ denote top, individual constants the one individual.
+  The arrows $S\to T$ are $t_n$, $n\in\mathbb N$, there is one entrance $i:R\to S$, and the only
+  loops are identities. An entity at $R$ is an actual extension together with a whole value at $S$.
+  Permutations of $\mathbb N$ act on it by permuting the arrows $t_n$, and hence the tuples in its
+  extensions. It is admitted when it is fixed by every permutation that fixes pointwise some finite
+  set, its [[pins-and-supports|support]]. So, unlike at $S$, not every actual extension is available
+  at $R$. Relational constants of Σ denote top, individual constants the one individual.
 meets:
   infinitely-many-propositions: The propositions true just at one arrow $t_n\circ i$; $\{n\}$ is a support.
   finite-extension-properties-everywhere: >-

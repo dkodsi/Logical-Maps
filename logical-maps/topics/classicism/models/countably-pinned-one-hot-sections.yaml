@@ -1,7 +1,26 @@
 id: countably-pinned-one-hot-sections
 name: Countably pinned sections that mark one point
-group: incoming-finite-support-one-object
-settings: {}
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      Let $I$ be an uncountable set. There are two objects, $A$ and $B$. The points are the
+      individuals, and the pinning sets are the countable sets of them. The evaluation point is
+      $1_A$.
+  category: >-
+    The arrows are functions between the sets of individuals, which are $I$ at $A$ and
+    $I\times\{0,1\}$ at $B$. For each $i\in I$ there is $f_i:A\to B$, which sends $i$ to $(i,1)$
+    and every other $x$ to $(x,0)$; the projection $\pi:B\to A$ sends $(x,b)$ to $x$; the others
+    are the identities and the composites $f_i\circ\pi$. So $\pi\circ f_i=1_A$.
+  individuals:
+    text: >-
+      The individuals at $A$ are the members of $I$, and those at $B$ are the pairs $(x,b)$ with
+      $x\in I$ and $b\in\{0,1\}$.
+  sigma:
+    text: >-
+      Individual constants denote a fixed member of $I$ and relational constants the intension
+      that is empty everywhere.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -24,17 +43,6 @@ purpose: >-
   Varies [[finite-support-sections-and-projection]] by using only the sections that mark a single point,
   over an uncountable set, and countable rather than finite pinning. □Countable Boolean Completeness,
   Atomicity and Gallin Extensional Comprehension hold, while Plenitude fails.
-sigma_scope: any Σ
-definition: >-
-  Let $I$ be an uncountable set. There are two objects: $A$, whose individuals are the members of $I$,
-  and $B$, whose individuals are the pairs $(x,b)$ with $x\in I$ and $b\in\{0,1\}$. The arrows are functions
-  between these sets. For each $i\in I$ there is $f_i:A\to B$, which sends $i$ to $(i,1)$ and every other
-  $x$ to $(x,0)$; the projection $\pi:B\to A$ sends $(x,b)$ to $x$; the others are the identities and
-  the composites $f_i\circ\pi$. So $\pi\circ f_i=1_A$. The domains contain exactly the countably [[pinning|pinned]]
-  intensions: for some countable set of individuals, any two arrows with the same target that agree on
-  that set have the same extension. Every set of tuples is the actual extension of an admitted intension.
-  Evaluation is at $1_A$. Individual constants denote a fixed member of $I$ and relational constants the
-  intension that is empty everywhere.
 meets:
   codomain-intensions: >-
     An intension whose extension at an arrow depends only on the arrow's target is pinned down by the

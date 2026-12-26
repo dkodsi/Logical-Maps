@@ -44,15 +44,28 @@ about: >-
   individuals. Two further two-object members, and the coset cluster with classical
   [[terminals]], have frames of their own.
 
+
+  Six more members have frames of their own. [[free-choice-orbit]] is again one S5 cluster whose worlds the group
+  moves; how far support restricts an extension there depends on how many group elements fix the world, and its
+  three versions are evaluated at worlds of different kinds. In [[independent-pair-terminals]] and
+  [[switched-line]] a pair of individuals is marked at each of infinitely many later worlds, and an earlier world must
+  treat the two members of almost every pair alike, so that Intensional Choice fails there. In
+  [[decreasing-symmetries-on-an-integer-line]] the later the object, the less symmetry is required, so that a set of
+  individuals can be the extension of a rigid property at a later object without coming from an earlier one, and Rigid Power fails. In [[one-way-entrance-to-paired-blocks]] and [[reserve-markers-plain]] the group
+  acts on the arrows, which are injections in the one and in the other sets of markers deleted for good. Two versions
+  of [[reserve-markers-plain]], those with ordinal priorities, also identify entities that differ in only finitely
+  many places at each priority, so these two are not literally [[action-model|action models]].
+
 definition: >-
-  Each member is a full action model cut down by support under a group $G$ that acts on it from outside
-  its category. $G$ acts on the individuals at each object, and on the objects and arrows (in most
+  Each member is built from a full action model by cutting down its domains by support under a group $G$
+  that acts on it from outside its category. $G$ acts on the individuals at each object, and on the objects and arrows (in most
   members trivially), commuting with composition and with the arrows' action on the individuals; so a
   symmetry changes no accessibility. $G$ then acts on the entities of the full action model, type by type,
   commuting with transport. An entity is supported by a set $P$ of support points if every member of $G$
   that fixes $P$ pointwise fixes it. The domains hold the entities with a small support (finite unless
   the member says otherwise), the support being required in some members only of an entity's extensions at
-  certain arrows, subject to any further restriction the member gives. Unlike the
+  certain arrows, subject to any further restriction the member gives. In a few members $G$, or what counts
+  as a small support, varies from object to object. Unlike the
   [[symmetric-ideally-full|symmetric ideally-full models]], where a symmetry $g$ is itself an arrow and
   sends a tagged tuple $\langle\bar x,h\rangle$ to $\langle g\bar x,g\circ h\rangle$, here a symmetry that
   fixes the objects moves a tuple without moving the arrow it is tagged at.
@@ -138,6 +151,12 @@ order:
 - universal-actual-diagonal-tails
 - absorbing-entrance-swappable-pairs
 - supported-source-with-two-projections
+- independent-pair-terminals
+- switched-line
+- decreasing-symmetries-on-an-integer-line
+- one-way-entrance-to-paired-blocks
+- free-choice-orbit
+- reserve-markers-plain
 - profinite-s5-fixed-world
 - profinite-s5-regular-world
 - profinite-cosets-with-finite-stabilizers

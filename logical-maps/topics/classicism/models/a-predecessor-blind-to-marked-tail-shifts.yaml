@@ -1,7 +1,24 @@
 id: a-predecessor-blind-to-marked-tail-shifts
 name: A predecessor blind to marked-tail shifts
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    The object $W$ has as points a neutral point $c$; for each integer $n$ an infinite set $A_n$, all of
+    the same size; and for each $n\ge0$ a marked point $b_n$. An arrow $W\to W$ has a kind $(k,t)$, where
+    $k$ and $t$ are integers and $t\ge\max(0,-k)$: it is an injection that fixes $c$, sends each $A_n$
+    into $A_{n+k}$, sends $b_n$ to $b_{n+k}$ when $n\ge t$, and sends $b_n$ into $A_{n+k}$ when $n<t$. All
+    such injections are arrows, and they compose as functions. The symmetries of $W$ are the permutations
+    that fix $c$ and every marked point and map each $A_n$ onto itself. A second object $R$ has the single
+    point $c$ and no symmetry but the identity. There is one arrow $R\to W$, sending $c$ to $c$, and no
+    arrow from $W$ to $R$. So an entity at $R$ consists of an arbitrary actual extension and one symmetric
+    extension at the arrow to $W$. Evaluate at $R$.
+  individuals:
+    text: >-
+      The individuals at each object are its points, and the arrows act on them as functions.
+  sigma:
+    text: >-
+      Individual constants of Σ denote $c$, and relational constants denote the top element of their type.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,33 +45,7 @@ purpose: >-
   indistinguishable, on any finite set, from a permutation, although it takes the first marked individual
   to an unmarked one.
 sigma_scope: any Σ
-definition: >-
-  The object $W$ has as individuals a neutral individual $c$; for each integer $n$ an infinite set $A_n$,
-  all of the same size; and for each $n\ge0$ a marked individual $b_n$. An arrow $W\to W$ has a kind $(k,t)$,
-  where $k$ and $t$ are integers and $t\ge\max(0,-k)$: it is an injection that fixes $c$, sends each $A_n$
-  into $A_{n+k}$, sends $b_n$ to $b_{n+k}$ when $n\ge t$, and sends $b_n$ into $A_{n+k}$ when $n<t$. All
-  such injections are arrows, and they compose as functions. The symmetries of $W$ are the permutations
-  that fix $c$ and every marked individual and map each $A_n$ onto itself. A second object $R$ has the
-  single individual $c$. There is one arrow $R\to W$, sending $c$ to $c$, and no arrow from $W$ to $R$.
-  The model is [[symmetric-ideally-full|symmetric and ideally full]]: an entity of relational type assigns
-  an extension to each arrow out of its object, and all such assignments are admitted that are [[pinning|finitely
-  pinned]] and are respected by the symmetries of $W$. So an entity at $R$ consists of an arbitrary actual
-  extension and one symmetric extension at the arrow to $W$. Evaluate at $R$. Individual constants of
-  Σ denote $c$, and relational constants denote the top element of their type.
 meets:
-  symmetric-domains: >-
-    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by the empty
-    set, and its extension at each arrow is by definition unchanged by the symmetries of the target.
-  finitely-pinned-domains: >-
-    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity down, and
-    every assignment of extensions unchanged by the symmetries of the targets is admitted at $R$.
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
-    it is symmetric when its values are closed under the symmetries. Identity of entities is literal.
-  finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there depends only
-    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
-    Identity is literal.
   comparable-arrows: The only arrows out of $R$ are its identity and one arrow to $W$, which comes after
     it.
   actual-world-isolated: >-

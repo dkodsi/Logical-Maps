@@ -1,77 +1,63 @@
 id: counted-random-graph-returns
 name: Random graph embeddings that miss one vertex
-group: incoming-symmetric-ideally-full
+group: symmetric-ideally-full
 settings:
+  frame: finite-pins-as-given
+  category: >-
+    There are objects $E$ and $O$, and in two of the versions others, each with a copy of the random graph
+    as its set of points; one vertex $\ast$ of $O$ is distinguished. The random graph is the countable
+    graph in which, for any two disjoint finite sets of vertices, some further vertex is joined to every
+    member of the first and to none of the second. The arrows are built from embeddings of graphs
+    (injections preserving and reflecting edges). The symmetries of an object are the automorphisms of its
+    graph, which at $O$ must fix $\ast$.
+  individuals:
+    text: >-
+      What the individuals are depends on the version, as stated below.
+  sigma:
+    text: >-
+      Relational constants denote the top elements of their types; individual constants, in the versions
+      that have them, denote fixed individuals.
   construction: counted
 parameters:
   construction:
-    text: >-
-      The objects, arrows, domains, evaluation point and interpretation of Σ. The values listed are for
-      [[counted-random-graph-returns]].
+    text: The other objects, the arrows, the individuals and the evaluation point.
     generate: true
     values:
       counted:
         label: counted returns
         text: >-
-          There are three objects, $R$, $E$ and $O$, each carrying a copy of the random graph; one vertex
-          $\ast$ of $O$ is distinguished. The random graph is the countable graph in which, for any two
-          disjoint finite sets of vertices, some further vertex is joined to every member of the first
-          and to none of the second. An arrow consists of an embedding of graphs (an injection preserving
-          and reflecting edges), a natural number $n$ and an integer $m$; arrows compose by composing
-          the embeddings and adding the numbers. When $n>0$ every embedding between any two objects is
-          allowed. When $n=0$ the arrows are the automorphisms of $R$, all embeddings from $R$ into $E$
-          and $O$, all embeddings from $E$ and $O$ into $E$, all those from $E$ and $O$ into $O$ that
-          miss $\ast$, and the automorphisms of $O$ that fix $\ast$. So one can return to $R$, but only
-          by increasing $n$.
-
-
-          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
-          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
-          sets of vertices. A symmetry has both numbers $0$. An entity's extension may depend in any way
-          on an arrow's two numbers and its target.
+          There are three objects, $R$, $E$ and $O$. An arrow consists of an embedding, a natural number
+          $n$ and an integer $m$; arrows compose by composing the embeddings and adding the numbers. When
+          $n>0$ every embedding between any two objects is allowed. When $n=0$ the arrows are the automorphisms
+          of $R$, all embeddings from $R$ into $E$ and $O$, all embeddings from $E$ and $O$ into $E$, all
+          those from $E$ and $O$ into $O$ that miss $\ast$, and the automorphisms of $O$ that fix $\ast$.
+          So one can return to $R$, but only by increasing $n$. A symmetry has both numbers $0$. The two
+          numbers count as points too, moved by addition, so an entity's extension may depend in any way
+          on an arrow's two numbers.
 
 
           The individuals at each object are its vertices together with continuum many further individuals
-          that every arrow fixes. The evaluation point is the identity arrow of $R$. Individual constants
-          denote fixed individuals and relational constants the top elements of their types.
+          that every arrow fixes. The evaluation point is the identity arrow of $R$.
         sigma_scope: any Σ
       terminal:
         label: common sink
         text: >-
-          There are four objects, $R$, $E$, $O$ and $T$, each carrying a copy of the random graph; one
-          vertex $\ast$ of $O$ is distinguished. The random graph is the countable graph in which, for
-          any two disjoint finite sets of vertices, some further vertex is joined to every member of the
-          first and to none of the second. The arrows are embeddings of graphs (injections preserving
-          and reflecting edges), composed as maps: the automorphisms of $R$, all embeddings from $R$ into
-          $E$ and $O$, all embeddings from $E$ and $O$ into $E$, all those from $E$ and $O$ into $O$ that
-          miss $\ast$, the automorphisms of $O$ that fix $\ast$, all embeddings from $R$, $E$ and $O$
-          into $T$, and the automorphisms of $T$. So $T$ is a [[terminals|sink]], and nothing returns
-          to $R$.
-
-
-          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
-          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
-          sets of vertices.
+          There are four objects, $R$, $E$, $O$ and $T$. The arrows are the automorphisms of $R$, all embeddings
+          from $R$ into $E$ and $O$, all embeddings from $E$ and $O$ into $E$, all those from $E$ and $O$
+          into $O$ that miss $\ast$, the automorphisms of $O$ that fix $\ast$, all embeddings from $R$,
+          $E$ and $O$ into $T$, and the automorphisms of $T$, composed as maps. So $T$ is a [[terminals|sink]],
+          and nothing returns to $R$.
 
 
           The individuals at each object are its vertices together with continuum many further individuals
-          that every arrow fixes. The evaluation point is the identity arrow of $R$. Individual constants
-          denote fixed individuals and relational constants the top elements of their types.
+          that every arrow fixes. The evaluation point is the identity arrow of $R$.
         sigma_scope: any Σ
       auxiliary:
         label: vertices only for pinning
         text: >-
-          There are two objects, $E$ and $O$, each carrying a copy of the random graph; one vertex $\ast$
-          of $O$ is distinguished. The random graph is the countable graph in which, for any two disjoint
-          finite sets of vertices, some further vertex is joined to every member of the first and to none
-          of the second. The arrows are embeddings of graphs (injections preserving and reflecting edges),
-          composed as maps: all embeddings from either object into $E$, all those from either object into
-          $O$ that miss $\ast$, and the automorphisms of $O$ that fix $\ast$.
-
-
-          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
-          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
-          sets of vertices.
+          There are only the two objects $E$ and $O$. The arrows are all embeddings from either object into
+          $E$, all those from either object into $O$ that miss $\ast$, and the automorphisms of $O$ that
+          fix $\ast$, composed as maps.
 
 
           There is a single individual at each object, the vertices serving only for pinning. A vertex
@@ -115,20 +101,6 @@ purpose: >-
   only for pinning gives ND.
 definition: '{{construction}}'
 meets:
-  finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension at its
-    target depends only on the target and is closed under the symmetries, so it is in the domain; and
-    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
-  invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
-    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
-    identity is literal.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of vertices.
-    (An entity may depend in any way on the numbers of an arrow, where arrows have them.)
-  symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of vertices.
-    (An entity may depend in any way on the numbers of an arrow, where arrows have them.)
   pin-amalgamation: >-
     Put $\ast$ into every pin at $O$, so that arrows agreeing on a pin are alike in being symmetries of
     $O$ or not. Let $S$ be included in pins $T$ and $U$, and let $f$ and $k$ have the same target and
@@ -276,8 +248,8 @@ meets:
       $V=E$, $W=O$ and $b$ is the marked individual. Given a finite set $N$, take for $i$ an embedding
       of the graph that avoids the marked individual and for $m$ one that undoes $i$ on $N$ up to an automorphism;
       both are arrows that count nothing. The first property is that of not being the marked individual
-      after such arrows. The second is that of not being the image of the marked individual. At a terminal
-      object both are top.
+      after such arrows. The second is that of not being the image of the marked individual. At the
+      sink both are top.
   pure-named-constant: Every relational constant denotes the top element of its type.
   arrows-back-fixing-names:
     when:
@@ -390,7 +362,7 @@ arguments:
     date: '2026-12-25'
     choice: uses
     writeup: counted-random-graph-returns
-    text: All sites reach the terminal, where possible propositions hold necessarily.
+    text: All objects reach the sink, where possible propositions hold necessarily.
     holds:
       - necessary-mckinsey
   - id: vertex-codes
@@ -401,8 +373,8 @@ arguments:
     choice: uses
     writeup: random-graph-embeddings-with-marker
     text: >-
-      The extension property preserves any distinguishing row and splits every old entrance into two patterns.
-      The remaining atom rows stay singletons when they survive. Adjacency to the marked vertex codes
+      The extension property preserves any distinguishing extension and splits every old entrance into two patterns.
+      The remaining extensions of the atoms stay singletons when they survive. Adjacency to the marked vertex codes
       the missing point even with only one individual.
     holds:
       - distinctness-necessary-r

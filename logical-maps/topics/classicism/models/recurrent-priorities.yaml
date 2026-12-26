@@ -27,33 +27,19 @@ purpose: >-
   worlds do not follow from the finiteness of weakly inextensible relations.
 sigma_scope: any Σ
 definition: >-
-  Two kinds of world, positive and negative; each can see the other, and evaluation is at a positive one.
-  $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an arithmetical sentence
-  true in $A$ (in [[recurrent-discrete]] and [[recurrent-priorities]] it is also chosen to disagree with
-  $A$ about the Continuum Hypothesis); and $T$ is an elementary copy of $A$, a set structure in $B$ that
-  $B$ regards as countably saturated. The individuals are the natural numbers of $A$ at a positive world
-  and those of $B$ at a negative one, except where another domain is specified. A relation at a negative
-  world consists of an extension there, from $B$, and an entire relation of $T$, its *return part*. The
-  arrow back to a positive world identifies $T$ with $A$ and reads the return part. A relation at a positive
-  world consists of an extension there and enough information to compute its extension at the negative
-  worlds, coded by reals of $B$; its return part there is its own image in $T$. So going to a negative
-  world and back acts as an elementary map of $A$, and saturation makes the interpretation of every term
-  denote. Names are interpreted by zero and by relations true of everything at every world.
+  Take $B$ to disagree with $A$ about CH too. Within each of $A$ and $B$, a *letter* is a pair $(a,n)$ of a
+  priority $a<\omega_1+\omega_1$ and a natural number $n$. A priority table has an actual extension and an
+  entry at each letter; from some countable priority within the first copy of $\omega_1$ on, all entries
+  equal the actual one. Moving along $(a,n)$ makes the entry there the actual extension and the entry at
+  every priority from $a$ up, leaving earlier priorities alone. Two tables are identified when they have
+  the same actual extension and at each priority agree in all but finitely many columns $n$. So a
+  proposition is necessary only if it is true, and true in almost every column of each priority. A single
+  letter does not act on these classes, so this is not literally an [[action-model|action model]].
 
 
-  Take $B$ to disagree with $A$ about CH too. Within each of $A$ and $B$, a *letter* is a pair $(a,n)$
-  of a priority $a<\omega_1+\omega_1$ and a natural number $n$. A priority table has an actual extension
-  and an entry at each letter; from some countable priority within the first copy of $\omega_1$ on, all
-  entries equal the actual one. Moving along $(a,n)$ makes the entry there the actual extension and the
-  entry at every priority from $a$ up, leaving earlier priorities alone. Two tables are identified when
-  they have the same actual extension and at each priority agree in all but finitely many columns $n$.
-  So a proposition is necessary only if it is true, and true in almost every column of each priority.
-  A single letter does not act on these classes, so this is not literally an [[action-model|action model]].
-
-
-  A positive relation is such a table whose entries are extensions together with codes for the extension
-  at the negative worlds; a negative relation is such a table of extensions with one return part, which
-  no letter changes. Evaluation point: positive.
+  A positive relation is such a table whose entries are extensions together with codes for the extension at
+  the negative worlds; a negative relation is such a table of extensions with one return part, which no
+  letter changes. Evaluation point: positive.
 meets:
   mixed-return: >-
     The priority action leaves the numerical arguments unchanged. The mixed witness lemma applies throughout

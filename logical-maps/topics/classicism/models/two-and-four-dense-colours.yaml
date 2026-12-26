@@ -1,7 +1,21 @@
 id: two-and-four-dense-colours
 name: Two rational orders with two and four dense colours
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    There are two objects, $A$ and $B$. The points of each are the rational numbers. The arrows, between
+    any two objects and from each to itself, are all the strictly increasing maps, composed as maps. The
+    rationals at $A$ are divided into two colours and those at $B$ into four, each colour having members
+    between any two rationals. Arrows need not respect the colours. The symmetries of an object are the
+    increasing bijections of its rationals onto themselves that preserve every colour. So a proposition
+    records, for each target object, only which colours are given to finitely many rationals. The
+    evaluation point is the identity arrow of $A$.
+  individuals: base
+  sigma:
+    text: >-
+      Every relational constant of Σ denotes the empty intension of its type, and every individual
+      constant denotes one fixed rational.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,22 +39,6 @@ purpose: >-
   copies of the rational order that differ only in how many dense colours the symmetries respect. □ND,
   □Atomlessness and □Boolean Completeness (type $t$) hold, but a pure sentence about four dense classes
   is true only at the object with four colours, so Converse Witnessed Possibility fails.
-definition: >-
-  There are two objects, $A$ and $B$. The individuals at each are the rational numbers. The arrows, between
-  any two objects and from each to itself, are all the strictly increasing maps, composed as maps. The
-  rationals at $A$ are divided into two colours and those at $B$ into four, each colour having members
-  between any two rationals. Arrows need not respect the colours.
-
-
-  The model is [[symmetry-constraint|symmetric ideally-full]] with finite pinning sets. The symmetries
-  of an object are the increasing bijections of its rationals onto themselves that preserve every colour.
-  So an entity's extension at an arrow $k$ depends on the values of $k$ at finitely many rationals, and
-  following $k$ by a symmetry moves the extension by that symmetry. In particular a proposition records,
-  for each target object, only which colours are given to finitely many rationals.
-
-
-  The evaluation point is the identity arrow of $A$. Every relational constant of Σ denotes the empty
-  intension of its type, and every individual constant denotes one fixed rational.
 sigma_scope: any Σ
 arguments:
   - id: construction
@@ -56,11 +54,6 @@ arguments:
       Finite partial inverses give necessary distinctness, while colour symmetry supplies bounds for every
       admitted family of propositions and distinguishes the two pure theories.
 meets:
-  finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension at its
-    target depends only on the target and is closed under the symmetries, so it is in the domain; and
-    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
-  infinitely-many-individuals: The rational numbers, at both objects.
   infinitely-many-individuals-everywhere: The rational numbers, at both objects.
   infinitely-many-propositions: >-
     At either object, for each rational $x$, the proposition that $x$ is sent to a member of the first
@@ -68,16 +61,6 @@ meets:
   infinitely-many-propositions-everywhere: >-
     At either object, for each rational $x$, the proposition that $x$ is sent to a member of the first
     colour of the target.
-  invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
-    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
-    identity is literal.
-  symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of rationals,
-    which are the individuals.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of rationals,
-    which are the individuals.
   no-atoms-anywhere: >-
     If a proposition pinned by the finite set $N$ contains $k$, and $x\notin N$, some increasing maps
     to the same target agree with $k$ on $N$ and send $x$ to members of different colours, each colour

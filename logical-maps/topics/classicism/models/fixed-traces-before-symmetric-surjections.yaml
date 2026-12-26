@@ -38,7 +38,7 @@ settings:
       points as the identity, and the pinning sets at $R$ contain no member of $U$. So a root entity's
       extension at $(k,s)\circ e$ depends only on the word $k$, and by symmetry is invariant under every
       permutation of $U$: its old value is an old entity fixed by every permutation.
-  construction: >-
+  category: >-
     Prepend an isolated-identity root to the symmetric surjection product
     with free words and singleton individuals. The coefficients are
     surjections on a set of size $\kappa^+$ and pins have size at most
@@ -50,6 +50,8 @@ settings:
   individuals: singleton
   sigma: top
 meets:
+  ideally-full-action-model: >-
+    By definition; the pinning sets at $R$ are those that contain no member of $U$.
   # Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2 December 2026: the pair for the Σ-interpretation
   # independent-pair.
   independent-pair: >-

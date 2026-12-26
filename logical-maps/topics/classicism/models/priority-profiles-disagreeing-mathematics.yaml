@@ -30,29 +30,19 @@ purpose: >-
   Inextensibility.
 sigma_scope: any Σ
 definition: >-
-  There is one new object. Its arrows are finite words in the letters $H_{i,n}$ (*entrances*) and $R_i$
-  (*returns*), for natural numbers $i$ and $n$, together with any extra letters named below; $i$ is the
-  *priority* of the letter and $n$ its *column*. No arrow moves the individuals. An entity of relational
-  type is given by a table, which assigns to each word a set of tuples of entities, the set at the empty
-  word being its actual extension. Every table must satisfy three conditions after every word: letters
-  of priority above some finite bound change nothing; $R_i$ immediately after $H_{i,n}$ undoes it; and
-  immediately after $H_{i,n}$ no letter of priority above $i$ changes anything. The extra letters are
-  under no such condition.
+  The main object is that of [[priority-profiles]], except that the individuals are the natural numbers,
+  which no letter moves: an entity of relational type is given by a table, which assigns a set of tuples
+  to each word in the entrances $H_{i,n}$ and the returns $R_i$, and tables that agree on a broad tree
+  of words are identified. So this is not literally an [[action-model|action model]].
 
 
-  Two tables give the same entity when they agree on a *broad tree* of words: a set of words that contains
-  the empty word, contains every initial segment of its members, and contains with each word its continuations
-  by every return, by every extra letter and, for each $i$, by all but finitely many of the $H_{i,n}$.
-  So a proposition is necessary when it is true throughout some broad tree. A single entrance $H_{i,n}$
-  acts on tables but not on entities, so this is not literally an [[action-model|action model]]. Where
-  there are exits to other models, an entity also has an independent component in each of them, which
-  no letter changes. The evaluation point is the empty word. There are no extra letters, and the individuals
-  are the natural numbers. There are three exits. They lead to copies of [[priority-profiles]], with natural
-  numbers as individuals, built inside three countable models of Zermelo set theory with Choice, one of
-  which says that this theory is inconsistent, while the other two disagree about the continuum hypothesis.
-  In each copy the natural numbers, the tables and the broad trees are those of the model of set theory.
-  An entity of the main object can have any entity of the same type as its component at each exit. Every
-  individual is sent to zero. Relational constants denote top, and individual constants denote zero.
+  There are also three exits. They lead to copies of [[priority-profiles]], with natural numbers as individuals,
+  built inside three countable models of Zermelo set theory with Choice, one of which says that this theory
+  is inconsistent, while the other two disagree about the continuum hypothesis. In each copy the natural
+  numbers, the tables and the broad trees are those of the model of set theory. An entity of the main
+  object has, independently of its table, a component at each exit, which can be any entity of the same
+  type there and which no letter changes. Every individual is sent to zero. Relational constants denote
+  top, and individual constants denote zero. The evaluation point is the empty word at the main object.
 meets:
   disjoint-persistent-propositions: >-
     One true at the first exit only, at every arrow there, and one true at the second exit only. Exits

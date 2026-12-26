@@ -1,7 +1,19 @@
 id: finite-collapsed-entrance
 name: 'Full action model: a collapsed entrance to a retraction'
-group: incoming-full-action-models
-settings: {}
+group: full-action-models
+settings:
+  construction: >-
+    Two objects $W$ and $V$ are related by an arrow $i$ from $W$ to $V$ and two arrows $j_0,j_1$
+    from $V$ to $W$, each a retraction of $i$ ($j_a\circ i=1_W$), together with an idempotent loop
+    $e$ at $W$, and all composites of these. In front of them is an object $R$ with exactly one
+    arrow to $W$ and one to $V$, so that everything after either arrow is absorbed by it, and with
+    no arrow back. The category is thus finite. The model is evaluated at $R$.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,27 +36,7 @@ purpose: >-
   objects, with a single arrow to each. Self-atoms are strong atoms and Vanishing Actuality hold there,
   in a model of Finitude, while □Strong Actuality fails: at one of the later objects the two retractions
   split the true atom.
-sigma_scope: any Σ
-definition: >-
-  Two objects $W$ and $V$ are related by an arrow $i$ from $W$ to $V$ and two arrows $j_0,j_1$ from $V$
-  to $W$, each a retraction of $i$ ($j_a\circ i=1_W$), together with an idempotent loop $e$ at $W$, and
-  all composites of these. In front of them is an object $R$ with exactly one arrow to $W$ and one to
-  $V$, so that everything after either arrow is absorbed by it, and with no arrow back. There is one individual
-  throughout, and every intension of relational type is admitted, so this is a finite [[full-action-models|full
-  action model]]. It is evaluated at $R$. The constants of Σ denote the top element of their types.
 meets:
-  full-model: Every intension of relational type is admitted at every object.
-  full-action-model: It is an action model with every intension of relational type admitted at every object.
-  extensionally-full: Every intension is admitted, so every set of tuples is an extension at the identity.
-  codomain-intensions: Every intension is admitted, in particular those whose value depends only on the
-    target.
-  identity-singletons: Every proposition is admitted, in particular the singleton of each identity arrow.
-  rigid-haecceity-disjunctions: >-
-    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the rigid
-    relations are exactly these.
-  finite-extension-properties-everywhere: >-
-    Every intension is admitted, in particular one that holds at the identity of just the entities with
-    finite extensions.
   nonidentity-arrow: The arrow $r_W$ from $R$ to $W$.
   unretracted-arrow: No arrow returns to $R$.
   nonepic-arrow: $e\circ r_W=1_W\circ r_W$ with $e\ne1_W$.
@@ -60,8 +52,6 @@ meets:
     $j_0$ differs from every one that begins with $j_1$.
   comparable-free-arrows: 'Only $1_R$ is free: $e$ fixes $r_W$ and $i\circ j_0$ fixes $r_V$.'
   uniquely-factored-free-arrows: The only free arrow is $1_R$, and it factors through $1_R$ alone.
-  one-individual: There is one individual at every object.
-  finitely-many-individuals-everywhere: There is one individual at every object.
   finitely-many-arrows-everywhere: 3 arrows out of $R$, 4 out of $W$, 9 out of $V$.
   finitely-many-propositions: There are three arrows out of $R$, so eight propositions.
   finitely-many-propositions-somewhere: There are eight at $R$.

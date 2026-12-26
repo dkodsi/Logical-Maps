@@ -1,61 +1,45 @@
 id: least-priority-wins
 name: Least priority wins
 about: >-
-  The common idea is a way of challenging an infinite relation one tuple at a time. An arrow carries a
-  countable ordinal, its *priority*, and a natural number, its *column*, and in a sequence of arrows only
-  the first one of least priority matters. Given infinitely many tuples, choose a priority above everything
-  used to describe them, and let a property omit the $n$-th tuple after the arrow in column $n$. Any fixed
-  tuple meets its omission in at most one column, so it necessarily has the property, although after every
-  one of these arrows some tuple lacks it. So no infinite relation is weakly inextensible, in any version.
-  The versions differ in the filter used to compare columns, and in whether a symmetry condition restricts
-  the extensions.
+  At some object of each of these models the arrows are made up of moves that carry a *priority*, taken
+  from an ordered set, and a *column*, a natural number. When several moves are made one after another,
+  the first of those that have least priority decides the result. A relation is given by a table, which
+  says what extension it has after each move. It is unaffected by moves above some priority, and two tables
+  give the same relation when, for each priority separately, they agree in almost all columns, in the
+  sense of the cofinite filter or of an ultrafilter. So a single move acts on tables but not on relations,
+  and none of these is literally an [[action-model|action model]].
 
 
-  An arrow carries a priority, and in a sequence of arrows the one of least priority decides the result
-  (in two members of the group, a letter can instead be undone by a return). Comparing tables only for
-  almost all columns at each priority lets a property omit the members of an infinite extension one at
-  a time, so that at an object with such arrows no infinite relation is weakly inextensible. The members
-  of the group add something to this: symmetries among the priorities, labels or markers that defeat the
-  choice principles, further coordinates, or arrows to and from other objects.
+  This is a way of challenging an infinite relation one tuple at a time. Given infinitely many tuples,
+  choose a priority above everything used to describe them, and let a property omit the $n$-th tuple after
+  the move in column $n$. Any fixed tuple meets its omission in at most one column, so it necessarily
+  has the property, although after every one of these moves some tuple lacks it. So at such an object
+  no infinite relation is weakly inextensible.
 
 
-  An arrow carries a threshold and one of two labels, and labels can be exchanged without detection by
-  arrows of low enough threshold. So no entity can single out one of the two labels at every threshold,
-  which makes Transversal, Relational Choice and Intensional Choice fail. Almost all columns at each threshold
-  are compared, as in [[ordinal-priority-cofinite-full]], so that no infinite relation is weakly inextensible.
-
-
-  Every model here adds something to the well-ordered priorities of [[ordinal-priority-cofinite-full]]:
-  a move carries a countable ordinal, its priority, and in a run of moves only the first one of least
-  priority matters. The additions are of two kinds. An *exit* is one more arrow, available after every
-  run of moves, into another model; a relation then carries an entity of that model as an independent
-  coordinate. A *reset* is a move that cannot be overridden, after which a new run of priorities begins.
-
-
-  In each of these models a Cantor space indexes the arrows out of some object, or its worlds, and an
-  entity's extensions may vary over the space only in a restricted way. Two kinds of restriction are used:
-  the extension must be a locally constant function of the point, or it must be [[external-support|supported]],
-  that is, invariant under the symmetries of the space that preserve some finite partition. Either way
-  a set of points singled out by a proposition is clopen, and so divides further. The models differ in
-  their other objects and arrows, each given in full below.
-
-
-  In these models an arrow must respect some structure, a partition into blocks or an order, except on
-  finitely many points, which may be lost or sent elsewhere. The members were built separately: in [[permuted-blocks-with-finite-losses]]
-  the exceptional points are lost, and in [[ordered-defect-many]] and [[ordered-cuts-with-paired-special-classes]],
-  which are closely related to each other, they are the points that survive a cut above its level.
+  [[ordinal-priority-cofinite-full]] is the simplest: its priorities are the countable ordinals. In [[homogeneous-priority-tables]]
+  the priorities are densely ordered and tables must respect their symmetries, which gives □Boolean Completeness
+  (type t); some of its versions have exits to other models. [[homogeneous-cantor-priorities]] adds a
+  point of the Cantor space to each move, so that there are no atoms, and [[cantor-fork]] adds to that
+  an exit to a small finite diagram. In [[delayed-labels]] each move has one of two labels, which can
+  be exchanged undetected, so that choice principles fail. [[return-from-homogeneous-priorities]] and
+  [[exact-entrance-to-homogeneous-priorities]] put other worlds in front of homogeneous priorities, with
+  arrows there and back. [[ranked-ultrafilter-cuts-with-a-finite-sink]] gives well-ordered priorities
+  a second object to return to, and a sink. In [[priorities-with-sentence-resets]] a further kind of move
+  starts a new run of priorities, which allows Logical Necessity. In [[ordered-defect-many]] and [[ordered-cuts-with-paired-special-classes]]
+  the priorities are levels at which labels stand: a move is a map that respects the labels below its
+  level and keeps only finitely many of the others.
 parameters: {}
 order:
   - ordinal-priority-cofinite-full
   - homogeneous-priority-tables
   - homogeneous-cantor-priorities
-  - homogeneous-two-fixed-pins
+  - cantor-fork
   - delayed-labels
   - return-from-homogeneous-priorities
   - exact-entrance-to-homogeneous-priorities
   - ranked-ultrafilter-cuts-with-a-finite-sink
   - priorities-with-sentence-resets
-  - cantor-fork
   - ordered-defect-many
   - ordered-cuts-with-paired-special-classes
 arguments: []

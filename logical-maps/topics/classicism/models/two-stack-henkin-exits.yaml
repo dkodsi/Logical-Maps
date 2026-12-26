@@ -5,31 +5,23 @@ settings:
   construction: henkin
 parameters:
   construction:
-    text: What is added to an entity of the two-stack model, and how Σ is interpreted.
+    text: >-
+      The model in which the second coordinate of an entity takes its values, the individuals, and how
+      Σ is interpreted.
     generate: true
     values:
       henkin:
         label: signature witnesses
         text: >-
-          Start from [[realizability-two-stack-bottoms]]. A relational entity now has two parts: a table
-          of truth tests, as there, and an entity of [[coalesced-pinned-interpretations-root]], its *projection*.
-          The individuals are those of that model. Two entities are the same if necessarily their tables
-          agree on related arguments and their projections agree at one of the two atoms of a four-element
-          Boolean algebra in the realizability model. A proposition is necessary if its table is necessarily
-          true and its projection is top there. Constants of Σ have the table true of everything and their
-          interpretation in that model as projection. It is a model in the general sense, not an [[action-model|action
-          model]].
+          The projection of a relational entity is an entity of [[coalesced-pinned-interpretations-root]].
+          The individuals are those of that model. Constants of Σ have the table true of everything, and
+          their interpretation in that model as projection.
       finite:
         label: finite terminal projections
         text: >-
-          Start from [[realizability-two-stack-bottoms]]. There is one individual. A relational entity
-          now has two parts: a table of truth tests, as there, and a sequence of entities of the full
-          one-world model on one individual, indexed by the natural numbers of the realizability model,
-          its *projection*. Two entities are the same if necessarily their tables agree on related arguments
-          and their projections agree at one of the two atoms of a four-element Boolean algebra in the
-          realizability model. A proposition is necessary if its table is necessarily true and its projection
-          is top there. Relational constants denote top. It is a model in the general sense, not an [[action-model|action
-          model]].
+          The projection of a relational entity is a sequence of entities of the full one-world model
+          on one individual, indexed by the natural numbers of the realizability model. There is one individual.
+          Relational constants denote top.
         sigma_scope: Any set-sized signature. Both transversal principles fail at propositional argument
           type.
 certificate:
@@ -60,7 +52,15 @@ purpose: >-
   which gives Possibility+ (signature Σ) while Relational Choice holds and Transversal Choice and Transversal
   fail. With values in a sequence of one-world models instead, □Relational Choice, Modalized Relational
   Choice and Mathematical Possibilism hold and □Axiom of Infinity (type t) fails.
-definition: '{{construction}}'
+definition: >-
+  Start from [[realizability-two-stack-bottoms]]. A relational entity now has two parts: a table of truth
+  tests, as there, and a further coordinate, its *projection*. {{construction}}
+
+
+  Two entities are the same if necessarily their tables agree on related arguments and their projections
+  agree at one of the two atoms of a four-element Boolean algebra in the realizability model. A proposition
+  is necessary if its table is necessarily true and its projection is top there. It is a model in the
+  general sense, not an [[action-model|action model]].
 meets:
   one-individual:
     when:

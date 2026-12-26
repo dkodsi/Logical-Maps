@@ -1,7 +1,8 @@
 id: increasing-hyperfinite-stages
 name: Increasing hyperfinite stages
 group: growing-domains-along-elementary-extensions
-settings: {}
+settings:
+  objects: growing
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026
@@ -33,28 +34,15 @@ purpose: >-
   Potential Infinity at type $t$ without Possible Infinity at type $t$.
 sigma_scope: any Σ
 definition: >-
-  Each stage has a universe of sets and a size $k$, a positive integer of that universe. All sets mentioned
-  are sets of that universe. Fix a free ultrafilter $U$ on the positive integers in the universe $V_{\omega+\omega}$.
-  Take successive elementary extensions of the universe, the size at each new stage being an integer that
-  belongs to every $U$-large set of the preceding universe. Start at the first such extension, whose size
-  is already nonstandard. There is just one individual.
+  Fix a free ultrafilter $U$ on the positive integers in the universe $V_{\omega+\omega}$; its members are
+  the large sets of sizes. Take successive elementary extensions of the universe, the size at each new
+  stage being an integer that belongs to every $U$-large set of the preceding universe. Start at the first
+  such extension, whose size is already nonstandard. There is just one individual.
 
 
-  The domains are defined by recursion on type, for every positive size $y$ at once. An extension at $y$
-  is any set of tuples from the argument domains at $y$. At size $k$ a relational entity consists of a
-  table, giving an extension at $k$ for each loop, and one or more [[reduced-returns|germs]] $[f]$, where
-  $f(y)$ is an extension at size $y$. Two functions have the same germ when they agree on a large set
-  of sizes. The loops at size $k$ are the elements of the cyclic group of order $k$. A table assigns an
-  arbitrary extension to each, a loop shifts the table by translation, and the single germ is left unchanged.
-  There is one arrow to each later stage. The individual is fixed. Relational constants denote top.
-
-
-  The extension of an entity is the entry of its table at the identity, or at a designated position. An
-  arrow to a stage of larger size $l$ evaluates the germ at $l$: the image of the entity has the extension
-  $f(l)$ at every loop and keeps the same germ throughout. The size $l$ belongs to every earlier large
-  set, so the choice of $f$ does not matter. Conversely, if two germs differ, some next stage reveals
-  it. A term is evaluated at each loop on the shifted parameters, and its germ at size $y$ is found by
-  evaluating it on the images the parameters would have at size $y$.
+  The loops at size $k$ are the elements of the cyclic group of order $k$. A table assigns an arbitrary
+  extension to each, a loop shifts the table by translation, and the single germ is left unchanged. There
+  is one arrow to each later stage. The individual is fixed. Relational constants denote top.
 meets:
   pure-named-constant: Every relational constant denotes the top element of its type.
   nested-futures-everywhere: >-

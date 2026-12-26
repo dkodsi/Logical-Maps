@@ -11,30 +11,16 @@ parameters:
       merger:
         label: merger
         text: >-
-          Let $K$ and $Z$ be Cantor spaces. The points of $K$ are worlds, with exactly one arrow from
-          each to each, and from each of them there is one arrow, for each point $z$ of $Z$, to the first
-          object $U$ of a copy of a finite diagram. The diagram is $U\to L\rightrightarrows V$, with an
-          arrow $d$ from $U$ to $L$ and two arrows $a,b$ from $L$ to $V$ such that $ad=bd$. There is one
-          individual, and entities at $U$, $L$ and $V$ are unrestricted. An entity of relational type
-          at a point of $K$ assigns an extension to each point of $K$ and an entity at $U$ to each point
-          of $Z$. Both assignments must be [[external-support|supported]] by partitions of $K$ and of
-          $Z$ into finitely many clopen sets, that is, unchanged by the homeomorphisms that preserve each
-          cell and move the arguments along with the points. Relational constants of Σ denote top, and
-          individual constants the one individual of the cluster. Evaluate at any point of $K$.
+          The diagram is $U\to L\rightrightarrows V$, with an arrow $d$ from $U$ to $L$ and two
+          arrows $a,b$ from $L$ to $V$ such that $ad=bd$. There is one individual, and entities at
+          $U$, $L$ and $V$ are unrestricted.
       switch:
         label: switch
         text: >-
-          Let $K$ and $Z$ be Cantor spaces. The points of $K$ are worlds, with exactly one arrow from
-          each to each, and from each of them there is one arrow, for each point $z$ of $Z$, to the first
-          object $U$ of a copy of a finite diagram. The diagram has one arrow, from $U$ to an [[terminals|extensionalist
-          sink]] $F$ with individuals $0$, $1$, $2$ and unrestricted domains; there is one individual
-          elsewhere, sent to $0$. An entity at $U$ has an arbitrary actual extension, and its extension
-          at $F$ must be unchanged when $1$ and $2$ are exchanged. An entity of relational type at a point
-          of $K$ assigns an extension to each point of $K$ and an entity at $U$ to each point of $Z$.
-          Both assignments must be [[external-support|supported]] by partitions of $K$ and of $Z$ into
-          finitely many clopen sets, that is, unchanged by the homeomorphisms that preserve each cell
-          and move the arguments along with the points. Relational constants of Σ denote top, and individual
-          constants the one individual of the cluster. Evaluate at any point of $K$.
+          The diagram has one arrow, from $U$ to an [[terminals|extensionalist sink]] $F$ with
+          individuals $0$, $1$, $2$ and unrestricted domains; there is one individual elsewhere,
+          sent to $0$. An entity at $U$ has an arbitrary actual extension, and its extension at $F$
+          must be unchanged when $1$ and $2$ are exchanged.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -60,7 +46,18 @@ purpose: >-
   Completeness; the diagram decides which principle about atoms fails later. When two continuations merge,
   an atom among propositions can fail to be a strong atom while remaining a self-atom. In the version
   with a swap, propositional atoms remain strong, but an atom of a higher type divides.
-definition: '{{exit}}'
+definition: >-
+  Let $K$ and $Z$ be Cantor spaces. The points of $K$ are worlds, with exactly one arrow from each to
+  each, and from each of them there is one arrow, for each point $z$ of $Z$, to the first object $U$
+  of a copy of a finite diagram. {{exit}}
+
+
+  An entity of relational type at a point of $K$ assigns an extension to each point of $K$ and an
+  entity at $U$ to each point of $Z$. Both assignments must be [[external-support|supported]] by
+  partitions of $K$ and of $Z$ into finitely many clopen sets, that is, unchanged by the
+  homeomorphisms that preserve each cell and move the arguments along with the points. Relational
+  constants of Σ denote top, and individual constants the one individual of the cluster. Evaluate at
+  any point of $K$.
 meets:
   one-individual:
     when:

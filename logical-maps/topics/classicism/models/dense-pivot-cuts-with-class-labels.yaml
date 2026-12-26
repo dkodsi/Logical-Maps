@@ -28,24 +28,13 @@ purpose: >-
   [[transversal-r]].
 sigma_scope: any Σ
 definition: >-
-  Each object has a linearly ordered set of [[words-and-coefficients|index points]], which are not individuals.
-  Arrows are increasing partial maps between these orders, composed as partial maps, and there is one
-  individual at each object. An entity of relational type assigns to each outgoing arrow an extension
-  over the domains at its target.
-
-
-  There is one object. Its order is a countable dense order without endpoints whose points are of three
-  kinds, with one kind then doubled. A *double* is replaced by two adjacent points. A *labelled point*
-  $x$ is assigned a *pivot* $a(x)>x$ and one of countably many classes belonging to that pivot. Doubles
-  and pivots are dense, and each class of a pivot $a$ is dense below $a$. Let $G$ be the group of automorphisms
-  of this structure. For each double $b$ let $c_b$ be the identity restricted to the upper half of $b$
-  and everything above it. The arrows are the members of $G$ and the composites $g\circ c_b$ with $g\in
-  G$.
-
-
-  An entity must have a finite [[pinning|pin]], where agreement on a pin includes agreement about which
-  points are lost, and it must obey the [[symmetry-constraint|symmetry constraint]] for $G$. Relational
-  constants denote top.
+  There is one object. Its order is a countable dense order without endpoints whose points are of
+  three kinds, with one kind then doubled. A *double* is replaced by two adjacent points. A *labelled
+  point* $x$ is assigned a *pivot* $a(x)>x$ and one of countably many classes belonging to that pivot.
+  Doubles and pivots are dense, and each class of a pivot $a$ is dense below $a$. Let $G$ be the group
+  of automorphisms of this structure. For each double $b$ let $c_b$ be the identity restricted to the
+  upper half of $b$ and everything above it. The arrows are the members of $G$ and the composites
+  $g\circ c_b$ with $g\in G$. Relational constants denote top.
 meets:
   one-object-action-model: >-
     There is one object, and entities are tables of extensions at its arrows, compared exactly.

@@ -1,7 +1,24 @@
 id: switched-line
 name: Switched pairs on a reverse sequence
-group: incoming-externally-supported-action-models
+group: externally-supported-action-models
 settings:
+  frame:
+    text: >-
+      The worlds are $U$, then $R$, then $T_n$ for each natural number $n$, where $T_n$ sees
+      $T_m$ just in case $m\le n$. There is one arrow from each world to each world it sees. The
+      individuals at $U$ and at $R$ form a set $A$ of the size of the continuum, with a
+      designated member $a$; at $T_n$ there is also a countably infinite set $D_n$, in which two
+      members are marked. Arrows fix the members of $A$, and arrows from $T_n$ to an
+      earlier-numbered world send $D_n$ to $a$.
+  details: >-
+    A relational entity assigns an extension to each world seen. The group and the supports depend
+    on the world, and the groups fix all worlds. At $T_n$ an entity must be unchanged by the
+    permutations of $D_0,\ldots,D_n$ that fix some finite set. At $R$ it must be unchanged when
+    the marked pairs are exchanged at any set of worlds $T_n$ outside some finite set. At $U$ its
+    extension at $U$ is arbitrary, the rest must be an entity of $R$, and for some $N$ each
+    extension at a $T_n$ must have a finite support that contains no member of a marked pair in
+    $D_m$ with $m\ge N$. Individual constants of Σ denote $a$ and relational constants the top
+    elements. Evaluate at $U$.
   end: line
 parameters:
   end:
@@ -42,17 +59,7 @@ purpose: >-
   there is instantiated away from almost every marked pair. The version that ends in a cluster replaces
   Grz by Second-Order Analytic Necessitism.
 definition: >-
-  The worlds are $U$, then $R$, then $T_n$ for each natural number $n$, where $T_n$ sees $T_m$ just in
-  case $m\le n$. There is one arrow from each world to each world it sees. The individuals at $U$ and
-  at $R$ form a set $A$ of the size of the continuum, with a designated member $a$; at $T_n$ there is
-  also a countably infinite set $D_n$, in which two members are marked. Arrows fix the members of $A$,
-  and arrows from $T_n$ to an earlier-numbered world send $D_n$ to $a$. A relational entity assigns an
-  extension to each world seen. At $T_n$ it must be unchanged by the permutations of $D_0,\ldots,D_n$
-  that fix some finite set. At $R$ it must be unchanged when the marked pairs are exchanged at any set
-  of worlds $T_n$ outside some finite set. At $U$ its extension at $U$ is arbitrary, the rest must be
-  an entity of $R$, and for some $N$ each extension at a $T_n$ must have a finite support that contains
-  no member of a marked pair in $D_m$ with $m\ge N$. Individual constants of Σ denote $a$ and relational
-  constants the top elements. Evaluate at $U$. {{end}}
+  {{end}}
 meets:
   finite-extension-properties-everywhere: >-
     The property that holds, at every world, of the properties with finite extension there is unchanged

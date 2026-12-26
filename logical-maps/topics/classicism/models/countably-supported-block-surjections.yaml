@@ -1,7 +1,25 @@
 id: countably-supported-block-surjections
 name: Countably supported block surjections
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      A symmetric ideally-full model with countable pinning sets and with [[terminals|sinks]]: at its main
+      object the relational domains hold exactly the entities that are [[symmetry-constraint|symmetric]]
+      and [[pinning|pinned down]] by countably many points, or, what comes to the same, by countably many
+      blocks. The extensions at the sinks are arbitrary and independent of the rest.
+  category: >-
+    There is one main object, a set of labels divided into blocks, with $\aleph_1$ blocks of each finite
+    size $n\ge1$. The labels are the points on which its arrows act. Its arrows to itself are all
+    surjections sending each block into a block, and its symmetries are the permutations of the labels
+    that permute the blocks. There are also countably many sinks, each with one arrow from the main object
+    and no arrow but the identity leaving it. A relational entity at the main object thus assigns an
+    extension to each arrow to the main object and, independently, an arbitrary extension to each sink.
+    Evaluation is at the identity of the main object.
+  individuals: singleton
+  sigma:
+    text: >-
+      Individual constants denote the one individual and relational constants the universal relation.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,17 +44,9 @@ purpose: >-
   although some two-hat necessity is not ND-necessary. The witness is the proposition that a given finite
   block has not grown: every arrow that makes it grow can be undone on any countable set of points.
 sigma_scope: any Σ
-definition: >-
-  There is one main object, a set of labels divided into blocks, with $\aleph_1$ blocks of each finite
-  size $n\ge1$. Its arrows to itself are all surjections sending each block into a block. There are also
-  countably many [[terminals|sinks]], each with one arrow from the main object and no arrow but the identity
-  leaving it. There is a single individual; the labels are not individuals. A relational entity at the
-  main object assigns an extension to each arrow to the main object and, independently, an arbitrary extension
-  to each sink. The first part must be [[pinning|pinned down]] by countably many blocks and [[symmetry-constraint|symmetric]]
-  under the permutations of the labels that permute the blocks. Evaluation is at the identity of the main
-  object. Individual constants denote the one individual and relational constants the universal relation.
 meets:
-  one-individual: There is a single individual at every object, by definition.
+  ideally-full-action-model: >-
+    By definition; at the sinks, which have no symmetries but the identity, every entity is admitted.
   pin-amalgamation: >-
     Pins are countable unions of blocks. A symmetry fixing the common part moves the other blocks of one
     pin off the other, since there are $\aleph_1$ blocks of each size; the two prescriptions then extend
@@ -60,10 +70,6 @@ meets:
     main object and true at the arrows to an arbitrary set of sinks: continuum many, all fixed by the
     symmetries, so every set of $k$-tuples of them is the extension of an admitted relation.
   infinitely-many-propositions: Propositions about the different sinks.
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
-    at the main object it is symmetric when its values are closed under the symmetries; at a sink everything
-    is admitted. Identity is literal.
   moved-instances: >-
     Fix a point $a$. At an arrow $h$ to the main object let $F$ hold of the propositions that $h(a)$ and
     $y$ have the same image, for $y\ne h(a)$; at a sink, of everything. Given countably many blocks, let

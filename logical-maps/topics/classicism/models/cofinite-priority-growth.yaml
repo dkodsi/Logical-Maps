@@ -1,7 +1,8 @@
 id: cofinite-priority-growth
 name: Growing domains with cofinite priority loops
 group: growing-domains-along-elementary-extensions
-settings: {}
+settings:
+  objects: growing
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -26,36 +27,22 @@ purpose: >-
   gives necessary Potential Infinity at type $e$ without Possible Infinity.
 sigma_scope: any Σ
 definition: >-
-  Each stage has a universe of sets and a size $k$, a positive integer of that universe. All sets mentioned
-  are sets of that universe. Start at size one in the universe $V_{\omega_1+\omega+\omega}$. Here a set
-  of sizes is large if it is cofinite. For each set of positive integers that is infinite in the current
-  universe, there is a child stage in an elementary extension, whose size belongs to that set and is larger
-  than every old integer. Such extensions exist by compactness. Repeating this gives a tree of stages,
-  indexed by the finite sequences of choices. The individuals at size $y$ are the integers from $0$ to
-  $y-1$.
+  Start at size one in the universe $V_{\omega_1+\omega+\omega}$. Here a set of sizes is large if it is
+  cofinite. For each set of positive integers that is infinite in the current universe, there is a child
+  stage in an elementary extension, whose size belongs to that set and is larger than every old integer.
+  Such extensions exist by compactness. Repeating this gives a tree of stages, indexed by the finite
+  sequences of choices. The individuals at size $y$ are the integers from $0$ to $y-1$.
 
 
-  The domains are defined by recursion on type, for every positive size $y$ at once. An extension at $y$
-  is any set of tuples from the argument domains at $y$. At size $k$ a relational entity consists of a
-  table, giving an extension at $k$ for each loop, and one or more [[reduced-returns|germs]] $[f]$, where
-  $f(y)$ is an extension at size $y$. Two functions have the same germ when they agree on a large set
-  of sizes. Besides the identity, each loop has a *priority*, a countable ordinal, and a *column*, a positive
+  Besides the identity, each loop has a *priority*, a countable ordinal, and a *column*, a positive
   integer. In a composite the lower priority wins, and the earlier loop wins ties. A table assigns an
   extension to each loop, and above some countable priority every entry is the extension at the identity.
   Tables are compared exactly at the identity, and up to finitely many columns at each priority. The loop
-  of priority $i$ and column $n$ thus copies its entry to the identity and to all entries of priority
-  at least $i$, leaving the lower ones; it is used only up to finitely many $n$. The single germ is left
+  of priority $i$ and column $n$ thus copies its entry to the identity and to all entries of priority at
+  least $i$, leaving the lower ones; it is used only up to finitely many $n$. The single germ is left
   unchanged. Loops fix the individuals, and an arrow to a later stage acts on them by inclusion; when
   parameters are evaluated at a size too small to contain an individual, zero is used instead. Individual
   constants denote zero and relational constants top.
-
-
-  The extension of an entity is the entry of its table at the identity, or at a designated position. An
-  arrow to a stage of larger size $l$ evaluates the germ at $l$: the image of the entity has the extension
-  $f(l)$ at every loop and keeps the same germ throughout. The size $l$ belongs to every earlier large
-  set, so the choice of $f$ does not matter. Conversely, if two germs differ, some next stage reveals
-  it. A term is evaluated at each loop on the shifted parameters, and its germ at size $y$ is found by
-  evaluating it on the images the parameters would have at size $y$.
 meets:
   split-proposition: >-
     Take a proposition whose germ is that of the function true at even sizes and false at odd ones. The

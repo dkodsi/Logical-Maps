@@ -1,7 +1,22 @@
 id: decreasing-symmetries-on-an-integer-line
 name: Decreasing symmetries on an integer line
-group: incoming-externally-supported-action-models
-settings: {}
+group: externally-supported-action-models
+settings:
+  frame:
+    text: >-
+      The objects are the integers. From $i$ to $j$, where $i\le j$, there is one arrow for each
+      infinite sequence of binary digits, and composition adds the sequences digit by digit,
+      without carrying. At every object the individuals are a point and countably infinite sets
+      $B_k$, one for each integer $k$; all arrows leave them fixed.
+  details: >-
+    $G$ is the group of permutations of the individuals that fix the point and map each $B_k$ onto
+    itself; its members are not arrows, and they fix every arrow. Let $H_i$ be the subgroup of
+    those that fix $B_k$ pointwise when $k<i$. An entity of relational type at $i$ must be
+    unchanged by the members of $H_i$ that fix some finite set of individuals; so its support may
+    include, besides finitely many individuals, all of $B_k$ for each $k<i$, and the later the
+    object the less symmetry is required. There is a further restriction: an entity depends on
+    only finitely many digits of the label of an arrow. Evaluate at $0$. The individual constants
+    denote the point, and relational constants the top elements of their types.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,16 +42,6 @@ purpose: >-
   a late object without coming from any entity at an earlier one. Compare [[integer-stages-with-decreasing-subgroups]],
   where the permitted permutations decrease in the same way.
 sigma_scope: any Σ
-definition: >-
-  The objects are the integers. From $i$ to $j$, where $i\le j$, there is one arrow for each infinite
-  sequence of binary digits, and composition adds the sequences digit by digit, without carrying. At every
-  object the individuals are a point and countably infinite sets $B_k$, one for each integer $k$; all
-  arrows leave them fixed. Let $H_i$ be the group of permutations that fix the point, map each $B_k$ onto
-  itself, and fix $B_k$ pointwise when $k<i$. These groups restrict the entities [[external-support|from
-  outside]]: their members are not arrows. An entity of relational type at $i$ assigns an extension to
-  each arrow out of $i$. It is admitted if it depends on only finitely many digits of the label and is
-  unchanged by the members of $H_i$ that fix some finite set of individuals. Evaluate at $0$. The individual
-  constants denote the point, and relational constants the top elements of their types.
 meets:
   finite-extension-properties-everywhere: >-
     The property that holds, at every arrow, of the properties with finite extension there depends only

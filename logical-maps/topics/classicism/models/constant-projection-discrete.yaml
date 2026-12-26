@@ -43,22 +43,18 @@ purpose: >-
   hold, since the two copies hardly interact. The discrete version has □Atomicity and □.3, the Cantor
   version □Atomlessness without .2.
 definition: >-
-  Two objects, each with infinitely many individuals (its natural numbers), and an *exit* from the first,
-  where the model is evaluated, to the second. At each object the moves have a priority and a column in
-  $\mathbb N$, and a word of moves reduces to its first move of least priority, as in [[homogeneous-priority-tables]];
-  the priorities are the pairs in $\omega_1\times\mathbb Q$, ordered lexicographically, with a least one
-  added. An entity of relational type is a table of extensions, one at the identity and one at each move,
-  all fixed by the order automorphisms that fix every priority up to some bound, and equal to the actual
-  extension above it. Tables are identified when they agree, at each priority, for almost all columns
-  in the sense of a free ultrafilter.
+  The priorities are the pairs in $\omega_1\times\mathbb Q$, ordered lexicographically as in [[homogeneous-priority-tables]],
+  with a least one added, and a word of moves reduces to its first move of least priority. The individuals
+  are infinitely many: the natural numbers. The sets in a table must all be fixed by the order automorphisms
+  of the priorities that fix everything up to some bound. "Almost all" columns is understood in the sense
+  of a free ultrafilter.
 
 
-  The second object is this model built inside a countable model $M$ of a fragment of set theory that
-  disagrees with the real universe about the continuum hypothesis and about the arithmetical statement
-  that the fragment is consistent. An entity at the first object has in addition a value at the second,
-  which no move changes and which must be a constant table there. The exit sends every individual to $0$,
-  and $0$ and top interpret the constants. It is an interpretation of the terms and not literally an [[action-model|action
-  model]].
+  There is one other object, and an exit to it. It is the main object, without the exit, as built inside
+  a countable model $M$ of a fragment of set theory that disagrees with the real universe about the continuum
+  hypothesis and about the arithmetical statement that the fragment is consistent; its individuals are
+  $M$'s natural numbers. The component of an entity there must be given by a constant table. The exit
+  sends every individual to $0$, and $0$ and top interpret the constants.
 
 
   {{rows}}

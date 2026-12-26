@@ -2,6 +2,11 @@ id: settling-words-with-intervening-moves
 name: Settling words with intervening moves
 group: settling-words
 settings:
+  arrows:
+    text: >-
+      An arrow is a product of letters, a separate one for each request made in interpreting Σ (see
+      below), and of other moves, specified at the end, which may stand between them.
+  settlement: letters
   construction: involution
 parameters:
   construction:
@@ -63,15 +68,7 @@ purpose: >-
   large finite ones, a difference no finite test detects.
 sigma_scope: any Σ
 definition: >-
-  There is one object with one individual. Its arrows are words over an alphabet with a separate letter
-  for each request made in interpreting Σ, possibly with further letters, coefficients or moves. {{construction}}
-  An entity of relational type assigns to each arrow an extension, and transport is precomposition. It
-  is admitted when it *settles*: along every infinite sequence of successive letters there is a finite
-  initial word after which its extensions are the same whatever further letters follow. Σ is [[gluing|glued]]:
-  each sentence of $\mathcal L(\Sigma)$ true under some interpretation in this domain has a letter of
-  its own, and after an arrow whose first letter it is (any moves before it being ignored), the constants
-  have the values given by that interpretation; at all other arrows the extensions of relational constants
-  are empty. Individual constants denote the one individual. Evaluate at the identity, the empty word.
+  {{construction}}
 meets:
   undivided-actual-world-everywhere:
     when:

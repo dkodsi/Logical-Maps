@@ -1,7 +1,34 @@
 id: marker-reserves
 name: Moving markers with unrestricted reserves
-group: incoming-finite-support-one-object
-settings: {}
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There are three objects: the main ones, $W$ and $V$, and a third, $o$. The points are the
+      individuals and, for each natural number $n$, a further point $d_n$ at $W$ and at $V$ and
+      two further points $(n,0)$ and $(n,1)$ at $o$. The pinning sets are the finite sets of
+      points. The evaluation point is the identity arrow of $W$.
+  category: >-
+    The arrows among $W$ and $V$, in all four directions, act on the individuals (described below)
+    as the functions that send ordinary individuals to ordinary ones, send $*$ to an ordinary
+    individual or to $*$, are injective on these individuals taken together, and fix $b_0$; the
+    rest of the reserve may go anywhere. They take each $d_n$ to $d_n$. The arrows from $o$ to
+    itself correspond to the infinite sequences of binary digits, which are added place by place
+    without carrying; there is one arrow from $W$ and one from $V$ to $o$ for each sequence, and
+    preceding it by an arrow among $W$ and $V$ changes nothing. The arrow to $o$ with the sequence
+    $a$ sends every individual to the one individual there, and it sends $d_n$ to $(n,a_n)$, or
+    $(n,b)$ to $(n,b+a_n)$ modulo 2. So a relational entity may be any assignment of extensions to
+    arrows that is finitely pinned on the arrows among $W$ and $V$ and depends on finitely many
+    digits on the arrows to $o$.
+  individuals:
+    text: >-
+      $W$ and $V$ each have countably many ordinary individuals and a countable reserve of
+      others, one of which is called $b_0$; $V$ has in addition a marked individual $*$. At $o$
+      there is a single individual.
+  sigma:
+    text: >-
+      Individual constants denote $b_0$, relational constants the top elements.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,24 +51,7 @@ purpose: >-
   arrows may send anywhere, so that whatever is possibly a witness is already the image of something present.
   A marked individual, which later arrows may send to an ordinary one, still separates weakly rigid from
   rigid relations, as in [[moving-marker]].
-sigma_scope: any Σ
-definition: >-
-  The main objects are $W$ and $V$. Each has countably many ordinary individuals and a countable reserve
-  of others, one of which is called $b_0$; $V$ has in addition a marked individual $*$. The arrows among
-  $W$ and $V$, in all four directions, are the functions that send ordinary individuals to ordinary ones,
-  send $*$ to an ordinary individual or to $*$, are injective on these individuals taken together, and
-  fix $b_0$; the rest of the reserve may go anywhere. A third object $o$ has a single individual. Its
-  arrows to itself correspond to the infinite sequences of binary digits, which are added place by place
-  without carrying; there is one arrow from $W$ and one from $V$ to $o$ for each sequence, and preceding
-  it by an arrow among $W$ and $V$ changes nothing. A relational entity may be any assignment of extensions
-  to arrows that is [[pinning|finitely pinned]] on the arrows among $W$ and $V$ and depends on finitely
-  many digits on the arrows to $o$. No symmetry is required. Evaluate at $W$. Individual constants denote
-  $b_0$, relational constants the top elements.
 meets:
-  extensionally-full: >-
-    Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
-    only on the arrow's target; such entities have an empty pin and depend on no digit, and no symmetry
-    is required.
   codomain-intensions: >-
     An assignment that depends only on the target of the arrow has an empty pin and depends on no digit,
     and no symmetry is required.

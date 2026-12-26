@@ -1,7 +1,24 @@
 id: overlapping-block-maps
 name: Overlapping block maps
-group: incoming-symmetric-ideally-full
+group: symmetric-ideally-full
 settings:
+  frame:
+    text: >-
+      The arrows act on points, and entities are [[pinning|pinned down]] by countable sets of points. In
+      the version with exits the entities must also be [[symmetry-constraint|symmetric]]; the version with
+      finite approximations has no symmetry condition, and lets the extensions at some of the arrows vary
+      freely.
+  category: >-
+    There are two main objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks with two points),
+    and $V$ consists of $\aleph_1$ doublets and $\aleph_1$ one-point blocks. The arrows within and between
+    them are built from the functions that send each block into a block; the images of different blocks
+    may overlap.
+  individuals:
+    text: >-
+      There is a single individual at every object; the points are not individuals.
+  sigma:
+    text: >-
+      Individual constants denote the one individual and relational constants the universal relation.
   construction: chain
 parameters:
   construction:
@@ -11,31 +28,24 @@ parameters:
       chain:
         label: with exits
         text: >-
-          There are two core objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks with two
-          points), and $V$ consists of $\aleph_1$ doublets and $\aleph_1$ one-point blocks. The core arrows,
-          within and between them, are all functions that send each block into a block; the images of
-          different blocks may overlap. Beyond the core there is a chain of further objects $0\to1\to2\to\cdots$,
-          with one arrow from each core object to each of them, and one from each of them to every later
-          one. There is a single individual; the points are not individuals. A relational entity at a
-          core object assigns to each core arrow an extension, the whole [[pinning|pinned down]] by countably
-          many blocks and [[symmetry-constraint|symmetric]] under the permutations that permute the blocks,
-          and assigns an arbitrary extension to each object of the chain. Evaluation is at $W$. Individual
-          constants denote the one individual and relational constants the universal relation.
+          The arrows within and between $W$ and $V$ are all these functions. Beyond $W$ and $V$ there is
+          a chain of further objects $0\to1\to2\to\cdots$, with one arrow from each of $W$ and $V$ to each
+          of them, and one from each of them to every later one. A relational entity at $W$ or $V$ assigns
+          to each arrow to $W$ or $V$ an extension, the whole pinned down by countably many blocks and symmetric
+          under the permutations that permute the blocks, and assigns an arbitrary extension to each object
+          of the chain. Evaluation is at $W$.
         sigma_scope: any Σ
       ranks:
         label: finite approximations
         text: >-
-          There are two objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks with two points),
-          and $V$ consists of $\aleph_1$ doublets and $\aleph_1$ one-point blocks. An arrow is a pair
-          $(f,m)$, where $f$ is a function sending each block into a block and the *rank* $m$ is a natural
-          number or $\infty$. If $m$ is finite, $f$ must have a countable image. Functions are composed,
-          and a composite has the smaller of the two ranks. There is a single individual; the points are
-          not individuals. A relational entity assigns an extension to each arrow, subject to two conditions:
-          its extensions at arrows of rank $\infty$ are [[pinning|pinned down]] by countably many points,
-          and there is an $n$ such that for every finite $m\ge n$ its extension at $(f,m)$ is the same
-          as at $(f,\infty)$. Its extensions at small finite ranks are thus arbitrary, which provides
-          atoms, and there is no symmetry condition. Evaluation is at the identity of $W$, with rank $\infty$.
-          Individual constants denote the one individual and relational constants the universal relation.
+          There are no other objects. An arrow is a pair $(f,m)$, where $f$ is one of these functions and
+          the *rank* $m$ is a natural number or $\infty$. If $m$ is finite, $f$ must have a countable image.
+          Functions are composed, and a composite has the smaller of the two ranks. A relational entity assigns
+          an extension to each arrow, subject to two conditions: its extensions at arrows of rank $\infty$
+          are pinned down by countably many points, and there is an $n$ such that for every finite $m\ge n$
+          its extension at $(f,m)$ is the same as at $(f,\infty)$. Its extensions at small finite ranks are
+          thus arbitrary, which provides atoms, and there is no symmetry condition. Evaluation is at the
+          identity of $W$, with rank $\infty$.
         sigma_scope: any Σ
 certificate:
   source_id: misc
@@ -67,6 +77,12 @@ purpose: >-
   in their place it has □Atomicity instead.
 definition: '{{construction}}'
 meets:
+  ideally-full-action-model:
+    when:
+      construction: chain
+    text: >-
+      By definition of this version; at the objects of the chain, which have no symmetries but the
+      identity, every entity is admitted.
   one-individual: There is a single individual at every object, by definition.
   infinitely-many-propositions-everywhere: >-
     In the first model, propositions about which object of the chain an arrow leads to; in the second,
@@ -126,13 +142,6 @@ meets:
     text: >-
       The proposition true at the arrows to objects of the chain with an even number, and at no others.
       After every arrow there are later arrows to both even and odd objects.
-  invariant-codomain-intensions:
-    when:
-      construction: chain
-    text: >-
-      An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
-      at $W$ and $V$ it is symmetric when its values are closed under the symmetries; at the objects of
-      the chain, which have no symmetries, every intension is admitted. Identity is literal.
   infinitely-many-propositions: As at every object.
   moved-instances:
     when:
@@ -180,7 +189,7 @@ arguments:
     choice: uses
     writeup: overlapping-block-maps
     text: >-
-      Moving the noncommon blocks apart gives least accepting rows. All additional pair data can be prescribed
+      Moving the noncommon blocks apart gives least accepting extensions. All additional pair data can be prescribed
       on fresh inputs, and the exits supply the linear tail.
     holds:
       - weakly-inextensible-comprehension-r
@@ -194,7 +203,7 @@ arguments:
     choice: uses
     writeup: overlapping-block-maps
     text: >-
-      Every occupied limiting row is reproduced at finite rank, where one can keep just a single tuple
+      Every occupied limiting extension is reproduced at finite rank, where one can keep just a single tuple
       on that arrow.
     holds:
       - necessary-atomicity-r

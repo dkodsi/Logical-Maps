@@ -1,30 +1,37 @@
 id: finite-witness-trees
 name: Finite witness trees
 about: >-
-  Models in which each constant of Σ can meet many demands at once, because the objects form a tree: the
-  witnesses demanded are copied onto disjoint subtrees, and a constant behaves on each as its own witness
-  there requires ([[gluing]]).
+  The objects form a finite tree, or are attached to the vertices of one, and nothing leads from one
+  branch to another. So each constant of Σ can meet many demands at once: the witnesses demanded are
+  copied onto disjoint subtrees, and on each a constant behaves as its own witness there requires
+  ([[gluing]]). Any finite list of instances of Witnessed Possibility, or of Possibly Witnessed
+  Possibility, then holds in a tall enough tree. A [[ultraproducts-and-hyperfinite-models|Henkin
+  ultraproduct]] of the trees, or compactness, gives one model in which all the instances hold. The
+  trees are [[action-model|action models]]; the model obtained from them is not itself one. These
+  models show what Witnessed Possibility is compatible with, in particular Finitude, which holds in
+  several of them.
 
 
-  In all but one member the tree is finite and every intension is admitted. A finite list of instances
-  of Witnessed Possibility, or of Possibly Witnessed Possibility, then holds in a tall enough tree, and
-  compactness gives a model of all of them. These members follow [[ultraproduct-finite-binary-trees]]
-  and differ in what is placed at each vertex or below the leaves. In [[independent-diagonal-witness-root]]
-  the tree is infinite and one model meets all the demands without compactness, at the price of a restriction
-  on the relational entities.
+  [[ultraproduct-finite-binary-trees]] is the basic member: binary trees with one individual and
+  every relation admitted. In two further versions the leaves have exits to cyclic groups.
+  [[involutions-throughout-binary-trees]] gives each vertex a loop that is its own inverse;
+  [[split-map-trees]] replaces each vertex by the maps between a two-element and a three-element
+  set. [[folded-parallel-terminal-trees]] and [[witness-tree-with-collapsed-periodic-leaves]] put
+  further objects below each leaf. In [[coalesced-trees-over-a-countably-closed-collapse]] the
+  leaves are two universes that have the same real numbers and disagree about the Continuum
+  Hypothesis.
 
 
-  A *periodic* object has the integers as loops, and an entity there must have a finite period: some nonzero
-  integer leaves all its extensions unchanged. No relation at such an object holds of exactly the transports
-  of the propositions now true, so Weakly Inextensible Comprehension fails there, and □Weakly Inextensible
-  Comprehension fails at any root that sees it. The settings differ in what lies in front of the periodic
-  object and in whether composing an entrance with a loop gives a new arrow. Compare [[periodic-integer-entrance]],
-  whose sink is unrestricted and whose root is periodic.
+  One version of [[witness-tree-with-collapsed-periodic-leaves]] has an infinite chain in place of
+  the trees, and is an action model. In [[independent-diagonal-witness-root]] the tree is infinite,
+  and one model meets all the demands without compactness, at the price of a restriction on the
+  relational entities.
 parameters: {}
 order:
+  - ultraproduct-finite-binary-trees
+  - involutions-throughout-binary-trees
   - split-map-trees
   - folded-parallel-terminal-trees
-  - involutions-throughout-binary-trees
-  - coalesced-trees-over-a-countably-closed-collapse
   - witness-tree-with-collapsed-periodic-leaves
+  - coalesced-trees-over-a-countably-closed-collapse
 arguments: []

@@ -1,7 +1,8 @@
 id: paired-cuts-with-hidden-real-coordinates
 name: Paired cuts with hidden real coordinates
 group: cuts-with-a-fresh-point
-settings: {}
+settings:
+  points: pairs
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -30,36 +31,29 @@ purpose: >-
   so [[second-order-analytic-necessitism]] holds vacuously, and the one-way exit gives [[mckinsey]].
 sigma_scope: any Σ
 definition: >-
-  There are two main objects, $W$ and $V$. Each has a set of [[words-and-coefficients|index points]],
-  which are not individuals. At $W$ they come in pairs $\{b_i,b'_i\}$, for $i$ in a linearly ordered set.
-  $V$ has the same pairs and one or more extra unpaired points. Arrows are functions on index points,
-  composed as functions. A *cut* keeps the pairs in some initial segment of the order distinct and collapses
-  each of the others. There are cuts from either object to either, and an inclusion $W\to V$. Evaluate
-  at $W$.
-
-
   The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. A cut at $i$ fixes
   the pairs below $i$ and sends every other point to a single point at or above $i$, or to $*$. As in
-  [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies tagged by natural numbers. A composite
-  has the lesser index, plain counting as less than tagged at the same index, and the first tag met at
-  that index. One arrow leads from $W$ and one from $V$ to a third object $T$, whose loops are plain and
-  tagged cuts without any index points, under the same rule. No arrow leads back from $T$.
+  [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies tagged by natural numbers. A
+  composite has the lesser index, plain counting as less than tagged at the same index, and the first
+  tag met at that index. One arrow leads from $W$ and one from $V$ to a third object $T$, whose loops
+  are plain and tagged cuts without any index points, under the same rule. No arrow leads back from
+  $T$.
 
 
   There is one individual at each object. This is not literally an [[action-model]]. An entity assigns
-  to each arrow an extension with values in a complete Boolean algebra $B$, and entities are identified
-  when they agree at every plain arrow and, at each index, at almost all tags in the sense of a fixed
-  free ultrafilter. A sentence with Boolean value one or zero has the corresponding verdict, and passing
-  to an ordinary two-valued model preserves these verdicts.
+  to each arrow an extension with values in a complete Boolean algebra $B$, and entities are
+  identified when they agree at every plain arrow and, at each index, at almost all tags in the sense
+  of a fixed free ultrafilter. A sentence with Boolean value one or zero has the corresponding
+  verdict, and passing to an ordinary two-valued model preserves these verdicts.
 
 
-  $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a Cohen real
-  $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be invariant under all
-  permutations of $J$, and have a countable [[external-support|support]] in $A$. So the bits of $c_{\pi(i)}$
-  are available Boolean values, but which $j$ is $\pi(i)$ is not. At arrows into $W$ and $V$ its extensions
-  must also have a finite [[pinning|pin]] and ignore cuts beyond some countable bound. At the arrows into
-  $T$ they must be invariant under permutations of $A$ too, and at $T$ they are constant from some index
-  on. Relational constants denote top.
+  $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a Cohen
+  real $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be invariant under
+  all permutations of $J$, and have a countable [[external-support|support]] in $A$. So the bits of
+  $c_{\pi(i)}$ are available Boolean values, but which $j$ is $\pi(i)$ is not. At arrows into $W$ and
+  $V$ its extensions must also have a finite [[pinning|pin]] and ignore cuts beyond some countable
+  bound. At the arrows into $T$ they must be invariant under permutations of $A$ too, and at $T$ they
+  are constant from some index on. Relational constants denote top. Evaluate at $W$.
 meets:
   one-individual: There is one individual at each object, and identity is literal, with values zero and
     one.

@@ -1,7 +1,27 @@
 id: atomless-substitution-tables-with-terminal-compression
 name: Atomless substitution tables before an ultrapower
-group: incoming-witnessed-diagonal-ultrapowers
-settings: {}
+group: witnessed-diagonal-ultrapowers
+settings:
+  stages:
+    text: >-
+      There are three objects $a\to b\to c$, with $c$ belonging to the ultrapower of the set-theoretic
+      universe by a free ultrafilter on the natural numbers. Fix a countably infinite set $I$ divided into
+      two infinite colours. Each object has a loop for every function from $I$ to $I$. A *table* assigns
+      an extension to each such function; it must depend on the values of the function at only finitely
+      many members of $I$, and must be [[symmetry-constraint|equivariant]] under permutations of $I$ that
+      preserve colour. The extension of a table is its value at the identity.
+  shape:
+    text: >-
+      So the base is the single position $a$, with the middle point $b$ after it, as in
+      [[three-object-diagonal-ultrapower]]. At a relational type, an entity of $c$ is a table in the sense
+      of the ultrapower. An entity of $b$ is a table together with an entity of $c$ whose support lies in
+      the image of a finite subset of $I$. An entity of $a$ consists of a table at $a$, a table at $b$,
+      and a table $W$ of the kind used at $c$ but in the original universe. The arrow to $b$ keeps the
+      second and sends $W$ to its image under the diagonal embedding; the arrow from $b$ to $c$ keeps the
+      last part. Individual constants denote zero and relational constants top. Evaluate at $a$.
+  ground:
+    text: >-
+      The individuals are the natural numbers, unaffected by substitution.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,22 +47,6 @@ purpose: >-
   giving Boolean Completeness, while Arithmetic Necessitism fails through the final ultrapower as in the
   original.
 sigma_scope: any Σ
-definition: >-
-  There are three objects $a\to b\to c$, with $c$ belonging to the ultrapower of the set-theoretic universe
-  by a free ultrafilter on the natural numbers. Fix a countably infinite set $I$ divided into two infinite
-  colours. Each object has a loop for every function from $I$ to $I$. A *table* assigns an extension to
-  each such function; it must depend on the values of the function at only finitely many members of $I$,
-  and must be [[symmetry-constraint|equivariant]] under permutations of $I$ that preserve colour. The
-  extension of a table is its value at the identity.
-
-
-  At a relational type, an entity of $c$ is such a table in the sense of the ultrapower. An entity of
-  $b$ is a table together with an entity of $c$ whose support lies in the image of a finite subset of
-  $I$. An entity of $a$ consists of a table at $a$, a table at $b$, and a table $W$ of the kind used at
-  $c$ but in the original universe. The arrow to $b$ keeps the second and sends $W$ to its image under
-  the diagonal embedding; the arrow from $b$ to $c$ keeps the last part. The individuals are the natural
-  numbers, unaffected by substitution. Individual constants denote zero and relational constants top.
-  Evaluate at $a$.
 meets:
   split-proposition: >-
     Fix an index $i$. Take the proposition true at a function when its value at $i$ is of the first colour,

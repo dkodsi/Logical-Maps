@@ -1,7 +1,36 @@
 id: renewable-pins
 name: Finite pins with renewable supplies of fresh points
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      An ultraproduct of [[symmetry-constraint|symmetric ideally-full]] models. In each of these the
+      relational domains hold exactly the symmetric entities [[pinning|pinned down]] by a finite set of
+      the points and nodes described next. The ultraproduct has the same pure theory as they have, but it
+      is not itself one of them.
+  category: >-
+    There is one object. The arrows act on a countable set $A$, divided into infinitely many infinite
+    classes, on a countable set $T$ of further points, on two fixed markers $0$ and $1$, and on *nodes*
+    built from these in finite stages. A node consists of a finite list of earlier points and nodes, its
+    *parents*, a positive integer $d$, and a finite supply of points not used in the parents: $d$ new
+    members of each class represented among them, $d$ members of each of $d$ new classes, and some new
+    members of $T$.
+
+
+    An arrow is any map of all these points that sends $A$ into $A$ and $T$ into $T\cup\{0,1\}$, fixes the
+    markers, and sends a node to a node with the same $d$ whose parents are the images of its parents. The
+    supply of the image node may be any legal one. Arrows compose as maps. The symmetries are the maps
+    induced by permutations of $A$ that carry classes to classes and permutations of $T$; they carry each
+    node's supply to the supply of its image. The evaluation point is the identity arrow.
+  individuals:
+    text: >-
+      The individuals are the elements of the set $A$ just described; the further points and the nodes
+      serve only for pinning.
+  sigma:
+    text: >-
+      The members of $T$ are used to [[gluing|glue]] interpretations of the constants of Σ for any finite
+      number of instances of Logical Necessity. The recorded model is an ultraproduct of the models with
+      these interpretations, which handles all the instances at once.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,27 +54,6 @@ purpose: >-
   infinite classes, by adding auxiliary points that carry fresh supplies of individuals. Fixing such a
   point fixes a witness wherever one is needed, which gives □Intensional Choice; □Inextensible Comprehension,
   Boolean Completeness and Logical Necessity hold as well, while Transversal still fails.
-definition: >-
-  First construct a one-object [[symmetry-constraint|symmetric ideally-full]] model. Its individuals form
-  a countable set $A$ divided into infinitely many infinite classes. The arrows act on $A$, on a countable
-  set $T$ of further points, on two fixed markers $0$ and $1$, and on *nodes* built from these in finite
-  stages. A node consists of a finite list of earlier points and nodes, its *parents*, a positive integer
-  $d$, and a finite supply of points not used in the parents: $d$ new members of each class represented
-  among them, $d$ members of each of $d$ new classes, and some new members of $T$.
-
-
-  An arrow is any map of all these points that sends $A$ into $A$ and $T$ into $T\cup\{0,1\}$, fixes the
-  markers, and sends a node to a node with the same $d$ whose parents are the images of its parents. The
-  supply of the image node may be any legal one. Arrows compose as maps. The symmetries are the maps induced
-  by permutations of $A$ that carry classes to classes and permutations of $T$; they carry each node's
-  supply to the supply of its image. The domains hold the symmetric entities pinned down by a finite set
-  of points and nodes.
-
-
-  The members of $T$ are used to [[gluing|glue]] interpretations of the constants of Σ for any finite
-  number of instances of Logical Necessity. The recorded model is an ultraproduct of these interpreted
-  models, which handles all the instances at once. It has the same pure theory, but it is not itself one
-  of the models just described. The evaluation point is the identity arrow.
 sigma_scope: any Σ
 arguments:
   - id: construction

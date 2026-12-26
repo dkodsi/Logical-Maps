@@ -1,7 +1,27 @@
 id: diagonal-return-and-boolean-terminals
 name: Diagonal ultrapower with Boolean-valued sinks
-group: incoming-witnessed-diagonal-ultrapowers
-settings: {}
+group: witnessed-diagonal-ultrapowers
+settings:
+  stages:
+    text: >-
+      Let $K$ be [[coalesced-definable-root-signature]] and let $A$ be a new object with one entrance into
+      it, where an entity of $A$ is any extension at $A$ paired with any entity of $K$. Take the
+      ultrapower of this whole two-part structure by a free ultrafilter on the positive integers; call its
+      objects $S$ and $J$, and let $g$ be the map from $S$ to $J$. Separately, take the hierarchy of
+      $B$-valued predicates, where $B$ is the regular open algebra of Cantor space and an individual is a
+      partition of unity in $B$ indexed by the natural numbers. It has one extensionalist
+      [[terminals|sink]] for each ultrafilter of $B$.
+  shape:
+    text: >-
+      The base is a single position, a root $R$ with arrows to $S$ and to all these sinks; $S$ is its
+      middle point, and $J$ stands at the end of this branch. At a relational type an entity of $R$
+      consists of any extension at $R$, an entity $s$ of $S$ for which $g(s)$ is *diagonal*, the image of
+      an entity of $K$ under the diagonal embedding, and any $B$-valued predicate. The three parts are
+      independent. Evaluate at $R$.
+  ground:
+    text: >-
+      Individuals at $R$ are those of $K$, sent diagonally to $S$ and all to one individual of the
+      Boolean-valued hierarchy.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -26,21 +46,6 @@ purpose: >-
   relation at the root have only finitely many distinct members at the end of this branch. The second
   is a Boolean-valued hierarchy, where a weakly rigid relation gains subrelations that come from none
   at the root.
-definition: >-
-  Let $K$ be [[coalesced-definable-root-signature]] and let $A$ be a new object with one entrance into
-  it, where an entity of $A$ is any extension at $A$ paired with any entity of $K$. Take the ultrapower
-  of this whole two-part structure by a free ultrafilter on the positive integers; call its objects $S$
-  and $J$, and let $g$ be the map from $S$ to $J$. Separately, take the hierarchy of $B$-valued predicates,
-  where $B$ is the regular open algebra of Cantor space and an individual is a partition of unity in $B$
-  indexed by the natural numbers. It has one extensionalist [[terminals|sink]] for each ultrafilter of
-  $B$.
-
-
-  Add a root $R$ with arrows to $S$ and to all these sinks. At a relational type an entity of $R$ consists
-  of any extension at $R$, an entity $s$ of $S$ for which $g(s)$ is the image of an entity of $K$ under
-  the diagonal embedding, and any $B$-valued predicate. The three parts are independent. Individuals at
-  $R$ are those of $K$, sent diagonally to $S$ and all to one individual of the Boolean-valued hierarchy.
-  Evaluate at $R$.
 meets:
   actual-world-isolated: >-
     An entity of $R$ has three independent parts. Take the proposition with extension true at $R$, empty

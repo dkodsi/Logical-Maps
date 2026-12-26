@@ -103,21 +103,16 @@ purpose: >-
 definition: >-
   Take a well-ordered sequence of $\omega_1$ blocks of four points each. In a block the points are, in
   order, an isolated point, the centre of a star, and the two tips of that star; two points are *adjacent*
-  when they are the centre and a tip of the same star. The object $q$ has these points as its individuals.
-  An arrow from $q$ to itself is a function $h$ on the points together with a word. The function must
-  never send a point to a later one, and may send two points to adjacent points only if they were adjacent.
-  A word is a finite sequence of letters $(i,n)$, with $i$ a countable ordinal, its *priority*, and $n$
-  a natural number, its *column*; it has the effect of its first letter of least priority. Functions and
-  words are composed independently.
+  when they are the centre and a tip of the same star, and the pairs singled out are the pairs of adjacent
+  points. The main object, $q$, has these points as its individuals. A function must never send a point
+  to a later one. The priorities are the countable ordinals, and a word has the effect of its first letter
+  of least priority.
 
 
-  An entity of relational type at $q$ is given by a table, which assigns to each arrow a set of tuples
-  of entities. It must be [[pinning|finitely pinned]]: for some finite set of points, the set assigned
-  to a word and a function depends only on the word and on the values of the function on those points.
-  Above some priority the set at $(i,n)$ and $h$ must be the set at the empty word and $h$. Two tables
-  give the same entity when they agree at the empty word and, for each priority separately, at almost
-  all columns according to a fixed nonprincipal ultrafilter, in each case for all functions $h$ at once.
-  So this is not literally an [[action-model|action model]].
+  Above some priority the set that a table assigns to a function $h$ and the letter $(i,n)$ must be the
+  set for $h$ and the empty word. Two tables give the same entity when they agree at the empty word and,
+  for each priority separately, at almost all columns according to a fixed nonprincipal ultrafilter, in
+  each case for all functions $h$ at once.
 
 
   {{markers}}

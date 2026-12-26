@@ -1,7 +1,46 @@
 id: folded-return-atom
 name: An atom on a folded exit
-group: incoming-reduced-power-retractions
-settings: {}
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      There are three kinds of [[core-and-stages|stage]]: the root $R$, the site $S$, and a stage $K$
+      after $S$. An [[roots-and-entrances|entrance]] leads from $R$ to $S$, an arrow from $S$ to $K$, and
+      [[loops-and-returns|returns]] from both $S$ and $K$ to $R$.
+  bound:
+    text: >-
+      The entrance indices are the natural numbers, and finite sets of them are negligible.
+  coordinates:
+    text: >-
+      An entity of relational type at $R$ is an extension at $R$ and a *forecast*: a sequence of pairs
+      $(B_n,C_n)$ of an extension at $S$ and one at $K$, two sequences being identified when they agree at
+      all but finitely many $n$ ([[reduced-returns]]).
+  loops: none
+  return:
+    text: >-
+      An entity at $S$ is an extension at $S$, one extension at $K$, and an $R$-entity. An entity at $K$
+      is an infinite sequence of extensions at $K$ (sets of tuples of $K$-entities) together with an
+      $R$-entity; its actual extension is the first member of the sequence. The returns from $S$ and from
+      $K$ give back the $R$-entity.
+  entrances:
+    text: >-
+      The entrance at $n$ from $R$ to $S$ takes $x$ to $(B_n,C_n,x)$. The arrow from $S$ to $K$ takes
+      $(B,C,x)$ to the constant sequence $C,C,\dots$ with $x$. At $K$ there are the shifts, which drop
+      initial members of the sequence and so leave everything that comes from $S$ unchanged. A proposition
+      is necessary at $R$ when it is true there and, for all but finitely many $n$, both $B_n$ and $C_n$
+      are true. The structure so defined is a model of Classicism in the general sense, not an
+      [[action-model|action model]].
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are the natural numbers at each stage, unaffected by all moves.
+  names:
+    text: >-
+      Individual constants denote one number and relational constants top.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,26 +63,10 @@ purpose: >-
   an atom, because it can be split by the position in the sequence. So atoms are self-atoms at the root,
   but not necessarily.
 sigma_scope: any Σ
-definition: >-
-  There are three [[core-and-stages|stages]]: $R$, where the model is evaluated, $S$ and $K$. The individuals
-  are the natural numbers at each, unaffected by all moves. A relational entity at $K$ is an infinite
-  sequence of extensions at $K$ (sets of tuples of $K$-entities) together with an $R$-entity; its actual
-  extension is the first member of the sequence. An entity at $S$ is an extension at $S$, one extension
-  at $K$, and an $R$-entity. An entity at $R$ is an extension at $R$ and a *forecast*: a sequence of pairs
-  $(B_n,C_n)$ of an extension at $S$ and one at $K$, two sequences being identified when they agree at
-  all but finitely many $n$.
-
-
-  The [[roots-and-entrances|entrance]] at $n$ from $R$ to $S$ takes $x$ to $(B_n,C_n,x)$. The arrow from
-  $S$ to $K$ takes $(B,C,x)$ to the constant sequence $C,C,\dots$ with $x$. At $K$ there are the shifts,
-  which drop initial members of the sequence and so leave everything that comes from $S$ unchanged. The
-  [[loops-and-returns|returns]] from $S$ and from $K$ give back the $R$-entity. A proposition is necessary
-  at $R$ when it is true there and, for all but finitely many $n$, both $B_n$ and $C_n$ are true. Individual
-  constants denote one number and relational constants top. The structure so defined is a model of Classicism
-  in the general sense, not an [[action-model|action model]].
 meets:
-  direct: >-
-    Omit in the S rows alone. The K rows and the entire R return stay full, so cofinite success suffices.
+  separate-omissions-at-entrances: >-
+    Omit in the extensions at $S$ alone. Those at $K$ and the whole entity returned to at $R$ stay full,
+    so success at all but finitely many indices suffices.
   finite-extension-properties-everywhere: >-
     At every stage every set of tuples is the actual extension of some entity, and identity is literal.
   infinitely-many-individuals-everywhere: The individuals are the natural numbers at every stage.

@@ -24,26 +24,16 @@ purpose: >-
   of an infinite relation at each index, so Tame Rigidity holds at the root but not necessarily.
 sigma_scope: any Σ
 definition: >-
-  There is a root with a single individual, and for each index one or more sites. At a relational type
-  an entity of the root is an extension at the root together with a sequence giving, for each index, an
-  extension at each of that index's sites. Two such sequences are identified when they agree, as whole
-  extensions, on a set of indices in a fixed filter. An entity of a site consists of what the site itself
-  requires, for instance an extension for each of its loops, together with an entity of the root. The
-  return reads that root entity, and the loops and other arrows between sites leave it unchanged. The
-  entrance at an index sends a root entity to the entity of the site that has the extensions given at
-  that index and has the original root entity in its second part. Since those extensions depend on the
-  representative chosen, only what happens at almost all indices matters. Relational constants denote
-  top, and individual constants the root's one individual and its images. Evaluate at the root. At each
-  index there is a site $V$, with an arrow $H:V\to S$ and arrows $L_k:S\to V$ for each positive integer
-  $k$. Both sites have the natural numbers as individuals, unchanged by these arrows, and both return
-  to the root $W$. Let $a$ stand for an entity of the root. At a relational type an entity of $V$ is $(P,Q,a)$,
-  with $P$ an extension at $V$ and $Q$ one at $S$. An entity of $S$ is $(Q,[g],a)$, where $Q$ is an extension
-  at $S$ and $g$ is a sequence of pairs of extensions at $V$ and $S$. An entity of the root is an extension
-  at $W$ with a similar class $[f]$. All sequences are taken modulo one free ultrafilter.
+  At each index there is a site $V$, with an arrow $H:V\to S$ and arrows $L_k:S\to V$ for each positive
+  integer $k$. Both sites have the natural numbers as individuals, unchanged by these arrows, and both
+  return to the root $W$. Let $a$ stand for an entity of the root. At a relational type an entity of $V$ is
+  $(P,Q,a)$, with $P$ an extension at $V$ and $Q$ one at $S$. An entity of $S$ is $(Q,[g],a)$, where $Q$ is
+  an extension at $S$ and $g$ is a sequence of pairs of extensions at $V$ and $S$. An entity of the root is
+  an extension at $W$ with a similar class $[f]$. All sequences are taken modulo one free ultrafilter.
 
 
-  Then $H$ sends $(P,Q,a)$ to $(Q,[g],a)$ with $g$ constantly $(P,Q)$, and $L_k$ sends $(Q,[g],a)$ to
-  the entity of $V$ with extensions $g(k)$ and root value $a$. So $L_kH$ is the identity.
+  Then $H$ sends $(P,Q,a)$ to $(Q,[g],a)$ with $g$ constantly $(P,Q)$, and $L_k$ sends $(Q,[g],a)$ to the
+  entity of $V$ with extensions $g(k)$ and root value $a$. So $L_kH$ is the identity.
 meets:
   free-return: Use one free ultrafilter on the positive integers for both sites of the inner retraction.
   boundedly-many-propositions: >-

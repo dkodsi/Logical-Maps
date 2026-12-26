@@ -1,31 +1,58 @@
 id: growing-domains-along-elementary-extensions
 name: Growing domains along elementary extensions
 about: >-
-  Each [[core-and-stages|stage]] has a size $k$ that is finite in the sense of its own universe of sets.
-  A later stage lies in an elementary extension of that universe, and its size exceeds every integer of
-  the earlier one. So a set that is too large to be counted at one stage may be counted at the next, although
-  every domain has a finite count at every stage. What an entity will be at the next stage is given in
-  advance by a [[reduced-returns|germ]]: a function of size, taken modulo a filter.
+  In most of these models each [[core-and-stages|stage]] has a size $k$ that is finite in the sense of the
+  stage's own universe of sets. A later stage lies in an elementary extension of that universe, and its
+  size exceeds every integer of the earlier one. So a set that is too large to be counted at one stage may
+  be counted at the next, although at every stage the size is a finite number. What an entity will be at
+  later stages is given in advance by a [[reduced-returns|germ]]: a function of size, taken modulo a
+  filter. In this way Potential Infinity can be necessary, for propositions or for individuals, while
+  Possible Infinity fails.
 
 
-  This group is [[increasing-hyperfinite-stages]] with its features varied. That model replaces the final
-  group of [[absorbing-entrance-hyperfinite-group]] by a growing chain. Varying the loops, the individuals
-  and the first stage separates the effects of growth from the effects of the loops. If the filter is
-  that of cofinite sets, the chain becomes a tree, with a branch to witness each possible disagreement.
+  [[increasing-hyperfinite-stages]] is the first model of this kind, with one individual and a cyclic group
+  of loops at each stage. The others vary the loops, the individuals and the first stage, which separates
+  the effects of growth from the effects of the loops. In [[growing-ordered-stages]] no loop can be undone,
+  and the individuals may grow with the size. [[free-growth]] has free words as loops, so that the
+  constants can be interpreted independently after different first letters. In [[cofinite-priority-growth]]
+  the loops have ordinal priorities, and the filter is that of the cofinite sets; there the stages form a
+  tree, with a branch to witness each possible disagreement. [[arrival-growth]] puts a root with free loops
+  before the stages.
 
 
-  These models have one [[core-and-stages|stage]], and their moves are words. Some moves are read exactly,
-  so that an entity has a definite extension after each of them; others are numbered [[roots-and-entrances|entrances]]
-  whose extensions count only for almost all numbers, in the sense of an ultrafilter ([[reduced-returns]]).
-  The words that are read exactly leave room for freely chosen propositions and constants, and the numbered
-  entrances give the omission arguments.
+  In [[free-word-loops-with-stationary-ultrapower-germs]] nothing grows: the loops of every object are free
+  words, as in [[free-growth]], and an arrow after each word leads into an ultrapower of the whole
+  construction.
 
 
-  These models combine stages that grow, as in [[growing-domains-along-elementary-extensions]], with some further arrows:
-  a return to the first site, a root placed in front, or [[terminals|sinks]] placed at the end. The members
-  do not share one construction, and each value below describes its own. Most are close to a model in
-  another group, named in the model's own description.
-parameters: {}
+  Most of these are [[action-model|action models]]. In [[cofinite-priority-growth]] a single loop does not
+  act on the entities, which are compared only up to finitely many loops at each priority; and
+  [[free-growth]] and one version of [[arrival-growth]] are obtained by compactness from explicit action
+  models for finitely many conditions on the constants.
+definition: '{{objects}}'
+parameters:
+  objects:
+    text: What the objects are, and what a relational entity is at each.
+    values:
+      growing:
+        text: >-
+          Each stage has a universe of sets and a size $k$, a positive integer of that universe. All sets
+          mentioned are sets of that universe.
+
+
+          The domains at the stages are defined by recursion on type, for every positive size $y$ at once.
+          An extension at $y$ is any set of tuples from the argument domains at $y$. At size $k$ a
+          relational entity consists of a table, giving an extension at $k$ for each loop of the stage, and
+          one or more [[reduced-returns|germs]] $[f]$, where $f(y)$ is an extension at size $y$. Two
+          functions have the same germ when they agree on a large set of sizes. The extension of an entity
+          is the entry of its table at the identity.
+
+
+          An arrow to a stage of larger size $l$ evaluates the germ at $l$: the image of the entity has the
+          extension $f(l)$ at every loop and keeps the same germ throughout. The size $l$ belongs to every
+          earlier large set, so the choice of $f$ does not matter. Conversely, if two germs differ, some
+          next stage reveals it. A term is evaluated at each loop on the shifted parameters, and its germ
+          at size $y$ is found by evaluating it on the images the parameters would have at size $y$.
 order:
   - increasing-hyperfinite-stages
   - cofinite-priority-growth

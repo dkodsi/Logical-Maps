@@ -27,23 +27,15 @@ purpose: >-
   gives [[barcan-r]]; the least point at the target gives an atom that is not a self-atom.
 sigma_scope: any Σ
 definition: >-
-  Each object has a linearly ordered set of [[words-and-coefficients|index points]], which are not individuals.
-  Arrows are increasing partial maps between these orders, composed as partial maps, and there is one
-  individual at each object. An entity of relational type assigns to each outgoing arrow an extension
-  over the domains at its target.
+  There are two objects: a [[roots-and-entrances|root]] $R$, with order $\mathbb Q$, and $B$, with
+  order $\mathbb Q_{\ge0}$. The only loop at $R$ is the identity. The arrows from $B$ to $B$ are the
+  increasing bijections from a closed final ray $[c,\infty)$ of $\mathbb Q_{\ge0}$ onto another. The
+  entrances $R\to B$ are the increasing bijections from a closed final ray of $\mathbb Q$ onto one of
+  $\mathbb Q_{\ge0}$. There are no arrows from $B$ to $R$.
 
 
-  There are two objects: a [[roots-and-entrances|root]] $R$, with order $\mathbb Q$, and $B$, with order
-  $\mathbb Q_{\ge0}$. The only loop at $R$ is the identity. The arrows from $B$ to $B$ are the increasing
-  bijections from a closed final ray $[c,\infty)$ of $\mathbb Q_{\ge0}$ onto another. The entrances $R\to
-  B$ are the increasing bijections from a closed final ray of $\mathbb Q$ onto one of $\mathbb Q_{\ge0}$.
-  There are no arrows from $B$ to $R$.
-
-
-  At arrows into $B$ an entity must have a finite [[pinning|pin]], where agreement on a pin includes agreement
-  about which points are lost, and it must obey the [[symmetry-constraint|symmetry constraint]] for the
-  order automorphisms of $\mathbb Q_{\ge0}$. A root entity's actual extension is arbitrary. Evaluate at
-  $R$. Relational constants denote bottom.
+  The conditions of pinning and symmetry apply to an entity's extensions at arrows into $B$. A root
+  entity's actual extension is arbitrary. Evaluate at $R$. Relational constants denote bottom.
 meets:
   one-individual: There is one individual at each object.
   finitely-many-individuals-everywhere: There is one individual at each object.

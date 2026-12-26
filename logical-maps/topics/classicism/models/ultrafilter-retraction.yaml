@@ -1,8 +1,45 @@
 id: ultrafilter-retraction
 name: Retraction with an optional stack or Stone exit
-group: incoming-reduced-power-retractions
+group: reduced-power-retractions
 settings:
   construction: plain
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages: two
+  bound:
+    text: >-
+      The entrance indices are the natural numbers. A fixed free ultrafilter on them takes the place of
+      the filter of cofinite sets used in [[reduced-power-retraction]].
+  coordinates:
+    text: >-
+      An entity of relational type at the root is a pair. One part is its actual extension, a set of
+      tuples of root entities. The other is a sequence of extensions at the site, two sequences being
+      identified when they agree for almost all indices, in the sense of the ultrafilter
+      ([[reduced-returns]]).
+  loops:
+    text: >-
+      There are loops at the root in one version only.
+  return:
+    text: >-
+      An entity at the site is a pair too: an extension there together with a root entity, which the
+      return gives back.
+  entrances:
+    text: >-
+      The entrance at $n$ takes a root entity $x$ to the $n$th member of its sequence together with $x$.
+      It is this structure, with one root and one site, evaluated as it stands, not an
+      [[action-model|action model]].
+  excursion: none
+  terminals:
+    text: >-
+      Nothing else is entered, except in the version with a Stone exit.
+  individuals:
+    text: >-
+      The individuals are the natural numbers at both stages, unaffected by all moves, unless the version
+      says otherwise.
+  names:
+    text: >-
+      Relational constants denote top.
 parameters:
   construction:
     text: The moves, the individuals, any restriction on entities, and any further model attached.
@@ -11,37 +48,32 @@ parameters:
       plain:
         label: plain retraction
         text: >-
-          This is the basic retraction described next. The natural numbers are the individuals at both
-          stages and are unaffected by all moves.
+          Nothing is added to the retraction just described.
       fixed:
         label: stack with fixed individuals
         text: >-
-          The later stage of the basic retraction, described next, is given further moves: entrances $H_0,H_1,\dots$
-          and a return $J$ from that stage to itself, each $H_j$ being undone by $J$. Moving from the
-          root to the later stage and then by $H_j$ or $J$ is the same as moving there directly, and moving
-          by $H_j$ or $J$ and then to the root is the same as returning at once. The natural numbers are
-          the individuals at both stages and are unaffected by all moves.
+          The site is given further moves: entrances $H_0,H_1,\dots$ and a return $J$ from the site to
+          itself, each $H_j$ being undone by $J$. Moving from the root to the site and then by $H_j$ or $J$
+          is the same as moving there directly, and moving by $H_j$ or $J$ and then to the root is the
+          same as returning at once.
       growing:
         label: stack with growing individuals
         text: >-
-          The later stage of the basic retraction, described next, is given further moves: entrances $H_0,H_1,\dots$
-          and a return $J$ from that stage to itself, each $H_j$ being undone by $J$. Moving from the
-          root to the later stage and then by $H_j$ or $J$ is the same as moving there directly, and moving
-          by $H_j$ or $J$ and then to the root is the same as returning at once. The root has one individual,
-          $0$; at the later stage the individuals are the natural numbers, unaffected by $H_j$ and $J$.
+          The site is given further moves: entrances $H_0,H_1,\dots$ and a return $J$ from the site to
+          itself, each $H_j$ being undone by $J$. Moving from the root to the site and then by $H_j$ or $J$
+          is the same as moving there directly, and moving by $H_j$ or $J$ and then to the root is the
+          same as returning at once. The root has one individual, $0$; at the site the individuals are the natural numbers, unaffected by $H_j$ and $J$.
       swaps:
         label: stack with pair symmetries
         text: >-
-          The later stage of the basic retraction, described next, has the further moves $H_j$ and $J$
-          of the variant `fixed`. The individuals, at both stages, are one unpaired point and infinitely
+          The site has the further moves $H_j$ and $J$ of the version `fixed`. The individuals, at both stages, are one unpaired point and infinitely
           many pairs, unaffected by all moves. A relational entity is admitted when it has a finite support
           under the group that exchanges the members of any of the pairs ([[external-support]]). Individual
           constants denote the unpaired point.
       reversible:
         label: stack with reversible moves
         text: >-
-          The later stage of the basic retraction, described next, has the further moves $H_j$ and $J$
-          of the variant `fixed`, and there is one individual at each stage. The root has additional loops
+          The site has the further moves $H_j$ and $J$ of the version `fixed`, and there is one individual at each stage. The root has additional loops
           $a_{b,j,d}$, each its own inverse and otherwise unrelated, where $b$ ranges over an uncountable
           set of blocks, $j$ over the order $(\omega_1^*+\omega_1)\times\mathbb Q$, and $d$ is 0 or 1.
           The external symmetries act separately in each block, by order automorphisms on $j$ and by the
@@ -53,7 +85,7 @@ parameters:
       stone-exit:
         label: singleton individuals with a Stone exit
         text: >-
-          This is the basic retraction described next, with one individual at each stage. In addition
+          There is one individual at each stage. In addition
           every relational entity has a further independent component, an entity of the model [[stone-retract]]
           at its root, which no entrance or return changes. A proposition is necessary when it is necessary
           in the retraction and its component is top.
@@ -103,18 +135,10 @@ definition: >-
   {{construction}}
 
 
-  The basic retraction is [[reduced-power-retraction]] with a free ultrafilter on the natural numbers
-  in place of the cofinite filter. There are two [[core-and-stages|stages]]. A relational entity at the
-  root is an extension, a set of tuples of root entities, together with a sequence of extensions at the
-  later stage, two sequences being identified when they agree for almost all indices, in the sense of
-  the ultrafilter. An entity at the later stage is an extension there together with a root entity. The
-  [[roots-and-entrances|entrance]] at $n$ takes a root entity $x$ to the $n$th member of its sequence
-  together with $x$; the [[loops-and-returns|return]] gives the root entity back. Where there are more
-  moves, an entity has an extension after each finite sequence of moves, and two tables are identified
-  when they agree along a tree of such sequences in which each member is continued by every return, every
-  loop and almost every entrance. All entities of this kind are admitted unless a restriction is stated.
-  The model is evaluated at the root, and relational constants denote top. It is this structure evaluated
-  as it stands, not an [[action-model|action model]].
+  Where a version has more moves, an entity has an extension after each finite sequence of moves, and two
+  tables are identified when they agree along a tree of such sequences in which each member is continued
+  by every return, every loop and almost every entrance. All entities of the kind described are admitted
+  unless a restriction is stated.
 meets:
   one-individual:
     when:
@@ -320,7 +344,7 @@ arguments:
     holds:
       - necessary-axiom-of-infinity-e
     writeup: ultrafilter-stack
-    text: All individual domains are the natural numbers with all current extensions admitted.
+    text: All individual domains are the natural numbers with all actual extensions admitted.
   - id: atomic-retraction
     when:
       construction: plain
@@ -423,7 +447,7 @@ arguments:
       - necessary-weakly-rigid-power-r
     writeup: ultrafilter-retraction-with-stone-exit
     text: >-
-      A truth confined to the present row stays atomic on return. The extra coordinate contributes an
+      A truth confined to the actual extension stays atomic on return. The extra coordinate contributes an
       atomic root factor with complete scalar joins. Its intermediate site has an atomless interval and
       the Stone retraction obstructs lifting a rigid subrelation.
   - id: swaps

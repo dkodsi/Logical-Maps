@@ -1,7 +1,22 @@
 id: isolated-singleton-entrance
 name: An isolated singleton root before one new individual
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    There are three objects: $L$ with the single point $a$, $E$ with the natural numbers as points, and
+    $O$ with the natural numbers and one new point $d$. The arrows into $L$ are only its identity. The
+    arrows into $E$, from any object, are all the injections. The arrows into $O$ are all the injections
+    from any object whose values are natural numbers, and the permutations of $O$ that fix $d$.
+    Composition is composition of maps. The objects $E$ and $O$ with their arrows are
+    [[one-new-individual-upper-point]]; $L$ is an isolated [[roots-and-entrances|root]] added in front.
+    The symmetries are all permutations at $E$, the permutations fixing $d$ at $O$, and only the identity
+    at $L$. So the extension of an entity at the identity arrow of $L$ is free, that being the only arrow
+    from $L$ to itself. The evaluation point is that arrow.
+  individuals:
+    text: >-
+      The individuals at each object are its points, and the arrows act on them as functions.
+  sigma: top
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,7 +40,6 @@ purpose: >-
   root Transversal Choice holds and every truth is ND-necessary, and □Weak Rigid Comprehension holds throughout,
   while the new individual still refutes Inextensible Comprehension at the second object, so □Inextensible
   Comprehension fails.
-sigma_scope: any Σ all of whose constants are relational
 sees:
   - model: one-new-individual-upper-point
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
@@ -33,40 +47,10 @@ sees:
     text: >-
       There are arrows from $L$ to $E$, and $E$ and $O$ with all the arrows between them are [[one-new-individual-upper-point]],
       evaluated at $E$.
-definition: >-
-  There are three objects: $L$ with the single individual $a$, $E$ with the natural numbers as individuals,
-  and $O$ with the natural numbers and one new individual $d$. The arrows into $L$ are only its identity.
-  The arrows into $E$, from any object, are all the injections. The arrows into $O$ are all the injections
-  from any object whose values are natural numbers, and the permutations of $O$ that fix $d$. Composition
-  is composition of maps. The objects $E$ and $O$ with their arrows are [[one-new-individual-upper-point]];
-  $L$ is an isolated [[roots-and-entrances|root]] added in front.
-
-
-  The model is [[symmetry-constraint|symmetric ideally-full]] with finite pinning sets. The symmetries
-  are all permutations at $E$, the permutations fixing $d$ at $O$, and only the identity at $L$. At $L$
-  the restrictions leave the extension at the identity arrow free, since $L$ has no symmetries and the
-  identity is its only arrow to itself.
-
-
-  The evaluation point is the identity arrow of $L$. Every constant of Σ is relational and denotes the
-  top element of its type.
 meets:
-  finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension at its
-    target depends only on the target and is closed under the symmetries, so it is in the domain; and
-    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
-  invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
-    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
-    identity is literal.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals.
-  symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals.
   actual-world-isolated: >-
     The proposition true only at the identity arrow of $L$ is in the domain, $L$ having no other symmetry,
     and no arrow leads back to $L$.
-  sigma-top: Every constant of Σ is relational and denotes the top element of its type.
   split-proposition: >-
     The proposition that one is at $L$ or $E$. It is true at the identity arrow, and from $E$ or $O$ one
     can go to either of $E$ and $O$.

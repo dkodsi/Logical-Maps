@@ -1,7 +1,8 @@
 id: a-free-word-entrance-with-finite-resolution-exits
 name: A free-word entrance with finite-resolution exits
 group: fans-with-a-limit-arrow
-settings: {}
+settings:
+  fan: finite-exceptions
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,22 +29,18 @@ purpose: >-
   $S$ there is no fixed partition, and a weakly rigid property acquires a new member at the limit arrow.
 sigma_scope: any Σ
 definition: >-
-  Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]] with the full
-  hierarchy over it; the object $S$ has a family of arrows to $T$; the root $R$ has entrances to $S$.
-  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
-  At $S$ the actual extension is arbitrary, and the extensions at the arrows to $T$ are the same for all
-  but finitely many arrows. Evaluate at $R$. Here the arrows from $S$ to $T$ are indexed by $L=\mathbb
-  N\cup\{\infty\}$ and pass through a further object $H$: there are arrows $h_z:S\to H$ for $z\in L$ and
-  one arrow $H\to T$. Every profile is admitted at $H$. At $S$ the extensions at the arrows $h_z$ are
-  arbitrary, and the extensions at the arrows to $T$ agree with that of index $\infty$ for all but finitely
-  many $z$. The loops at $R$ are the words of a free monoid on infinitely many letters, at least as many
-  as Σ has constants, and there is an entrance $j_k:R\to S$ for each $k\in\mathbb N$; an arrow out of
-  $R$ is a word, or a word followed by some $j_k$ and an arrow out of $S$. An entity at $R$ has arbitrary
-  extensions, except that after a word followed by $j_k$ its extensions at the arrows to $T$ are the same
-  for all indices $z\ge k$, including $\infty$. The constants of Σ are [[gluing|glued]]: each pure formula
-  and matching list of distinct constants that can be witnessed at some object has a letter of its own,
-  and along that letter, or that letter followed by an entrance, the constants take the values of a chosen
-  witness.
+  The arrows from $S$ to $T$ are indexed by $L=\mathbb N\cup\{\infty\}$ and pass through a further
+  object $H$: there are arrows $h_z:S\to H$ for $z\in L$ and one arrow $H\to T$. Every profile is
+  admitted at $H$. At $S$ the extensions at the arrows $h_z$ are arbitrary, and the extensions at
+  the arrows to $T$ agree with that of index $\infty$ for all but finitely many $z$. The loops at
+  $R$ are the words of a free monoid on infinitely many letters, at least as many as Σ has
+  constants, and there is an entrance $j_k:R\to S$ for each $k\in\mathbb N$; an arrow out of $R$ is
+  a word, or a word followed by some $j_k$ and an arrow out of $S$. An entity at $R$ has arbitrary
+  extensions, except that after a word followed by $j_k$ its extensions at the arrows to $T$ are the
+  same for all indices $z\ge k$, including $\infty$. The constants of Σ are [[gluing|glued]]: each
+  pure formula and matching list of distinct constants that can be witnessed at some object has a
+  letter of its own, and along that letter, or that letter followed by an entrance, the constants
+  take the values of a chosen witness.
 meets:
   extensionally-full: >-
     At every object every set of tuples is an actual extension: the restrictions concern only extensions

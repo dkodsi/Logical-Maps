@@ -1,39 +1,33 @@
 id: uniform-infinite-blocks-with-finite-bottlenecks
 name: Block maps between the uniform and mixed partitions
-group: incoming-symmetric-ideally-full
+group: symmetric-ideally-full
 settings:
+  frame: finite-pins-as-given
+  category: >-
+    There are two objects, $A$ and $B$, each a set of points divided into blocks. Each has a one-point
+    block $\{c\}$ and countably many countably infinite blocks; $B$ also has countably many blocks of each
+    finite size $n\ge1$. The arrows, within each object and in both directions between them, are all
+    functions that fix $c$ and send each block into a block. Several blocks may go into the same block,
+    and points may be merged. The symmetries of an object are its permutations that fix $c$ and permute
+    the blocks.
+  individuals: base
+  sigma:
+    text: >-
+      Individual constants denote $c$ and relational constants the empty relation.
   construction: uniform
 parameters:
   construction:
-    text: The objects and arrows, the entities admitted, and the evaluation point.
+    text: The evaluation point.
     generate: true
     values:
       uniform:
         label: uniform blocks
         text: >-
-          There are two objects, $A$ and $B$, each a set of points divided into blocks. Each has a one-point
-          block $\{c\}$ and countably many countably infinite blocks; $B$ also has countably many blocks
-          of each finite size $n\ge1$. The arrows, within each object and in both directions between them,
-          are all functions that fix $c$ and send each block into a block. Several blocks may go into
-          the same block, and points may be merged. The individuals at an object are its points. The relational
-          entities are those of a [[symmetric-ideally-full|symmetric ideally-full model]]: they are [[pinning|pinned
-          down]] by finitely many points and [[symmetry-constraint|symmetric]] under the permutations
-          of the object that fix $c$ and permute the blocks, and everything satisfying both conditions
-          is admitted. Individual constants denote $c$ and relational constants the empty relation. Evaluation
-          is at $A$, so finite blocks appear only after an arrow to $B$.
+          Evaluation is at $A$, so finite blocks appear only after an arrow to $B$.
       mixed:
         label: mixed blocks
         text: >-
-          There are two objects, $A$ and $B$, each a set of points divided into blocks. Each has a one-point
-          block $\{c\}$ and countably many countably infinite blocks; $B$ also has countably many blocks
-          of each finite size $n\ge1$. The arrows, within each object and in both directions between them,
-          are all functions that fix $c$ and send each block into a block. Several blocks may go into
-          the same block, and points may be merged. The individuals at an object are its points. The relational
-          entities are those of a [[symmetric-ideally-full|symmetric ideally-full model]]: they are [[pinning|pinned
-          down]] by finitely many points and [[symmetry-constraint|symmetric]] under the permutations
-          of the object that fix $c$ and permute the blocks, and everything satisfying both conditions
-          is admitted. Individual constants denote $c$ and relational constants the empty relation. Evaluation
-          is at $B$, which already has the finite blocks.
+          Evaluation is at $B$, which already has the finite blocks.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -60,32 +54,8 @@ purpose: >-
   point differ over whether two-hat necessities are ND-necessary: starting from infinite blocks only,
   they are; where a finite block is present, the proposition that it is still small is two-hat necessary
   but not ND-necessary.
-definition: >-
-  {{construction}}
-
-
-  Both countable objects have a distinguished singleton and infinitely many infinite blocks. The mixed
-  object also has infinitely many blocks of every finite positive size. Use all block-preserving maps
-  fixing the distinguished point, finitely pinned target-equivariant profiles, and names denoting the
-  distinguished point or empty relations.
+definition: '{{construction}}'
 meets:
-  symmetric-domains: >-
-    By definition the entities admitted at each object are symmetric and pinned down by finitely many
-    points, which are the individuals; the symmetries of an object are arrows.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals;
-    arrows agreeing on such a set transport the entity alike, since they still agree on it after any further
-    arrow.
-  construction-individuals: The individuals are the points on which the arrows act.
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target is pinned down by the
-    empty set, and it is symmetric when its values are closed under the symmetries. Identity of entities
-    is literal.
-  finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there depends only
-    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted. Identity is
-    literal.
-  infinitely-many-individuals: Each object has infinitely many blocks.
   infinitely-many-individuals-everywhere: Each object has infinitely many blocks.
   infinitely-many-propositions-everywhere: >-
     At either object the propositions "$x$ and $y$ are sent to one point" are admitted, and they differ

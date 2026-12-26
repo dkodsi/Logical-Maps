@@ -1,7 +1,27 @@
 id: binary-shifts-with-a-new-individual
 name: Binary shifts with a new individual
-group: incoming-finite-support-one-object
-settings: {}
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There are two objects, $R$ and $S$. The points of each are its individuals and also the
+      pairs $(n,b)$ of a natural number and a binary digit, and the pinning sets are the finite
+      sets of points. The evaluation point is the identity arrow of $R$.
+  category: >-
+    For each infinite sequence $a$ of binary digits there is one arrow with label $a$ from $R$ to
+    $R$, one from $R$ to $S$, and one from $S$ to $S$. Labels are added digit by digit, without
+    carrying, under composition. An arrow with label $a$ leaves the individuals $0$ and $1$ fixed
+    and sends $(n,b)$ to $(n,b+a_n)$, with the sum taken modulo 2. So the assignments of
+    extensions that are admitted are those whose value depends only on the target and on finitely
+    many digits of the label.
+  individuals:
+    text: >-
+      At $R$ there is the single individual $0$, and at $S$ there are the individuals $0$ and
+      $1$.
+  sigma:
+    text: >-
+      The constants of Σ denote $0$ and the top elements of their types.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,20 +45,7 @@ purpose: >-
   while it fails for individuals. It has the simplest frame for a failure at type $e$, two objects with
   a new individual at the second; the digits carried by the arrows let a witness of relational type at
   the second object be copied back to the first.
-sigma_scope: any Σ
-definition: >-
-  An [[action-model|action model]] with two objects: $R$, with the single individual $0$, and $S$, with
-  the individuals $0$ and $1$. For each infinite sequence $a$ of binary digits there is one arrow with
-  label $a$ from $R$ to $R$, one from $R$ to $S$, and one from $S$ to $S$. Labels are added digit by digit,
-  without carrying, under composition. Arrows leave the individuals $0$ and $1$ fixed. An entity of relational
-  type assigns to each arrow out of its object a set of tuples of the entities at the arrow's target.
-  All assignments are admitted whose value depends only on the target and on finitely many digits of the
-  label. No symmetry is required, so every set of tuples is an actual extension. Evaluate at $R$. The
-  constants of Σ denote $0$ and the top elements of their types.
 meets:
-  extensionally-full: >-
-    Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
-    only on the arrow's target, and every such entity is admitted.
   codomain-intensions: By definition every assignment that depends only on the target of the arrow is
     admitted.
   invariant-codomain-intensions: >-

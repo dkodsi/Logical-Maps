@@ -1,27 +1,52 @@
 id: settling-words
 name: Settling words
 about: >-
-  One object, whose arrows are words, sometimes combined with a coefficient or with other moves. An entity
-  must *settle*: along every infinite sequence of letters, there is a finite stage after which its extensions
-  no longer change. The stage may differ from one sequence to another. Settling gives □McKinsey, and with
-  ordinary words □Grz; it still allows each letter to begin its own interpretation of the constants, which
-  gives Logical Necessity. This contrasts with full models on free monoids such as [[full-free-monoid-glued-constants-singleton]],
-  where propositions need never settle. The members add a coefficient that separates Atomicity from Strong
-  Atomicity, a limit that separates weak rigidity from rigidity, or moves that can be undone.
+  One object, whose arrows are usually words, sometimes combined with a coefficient or with other
+  moves. An entity must *settle*: along every infinite sequence of letters there is a finite stage
+  after which its extensions no longer change. The stage may differ from one sequence to another.
+  Settling gives □McKinsey, and with ordinary words □Grz; it still allows each letter to begin its
+  own interpretation of the constants, which gives Logical Necessity. This contrasts with full
+  models on free monoids such as [[full-free-monoid-glued-constants-singleton]], where propositions
+  need never settle.
 
 
-  One object, with the ordinals up to $\omega+\omega$ as its arrows. An entity's extensions stabilize
-  along the finite ordinals and again along $\omega,\omega+1,\dots$, the second time to its extension
-  at the last ordinal $\Omega$. From the identity a value at $\Omega$ alone cannot be tested, because
-  $\Omega$ is a limit of other arrows; after moving to $\omega$ it can. So a weakly rigid relation may
-  stop being weakly rigid, although there is only one object, .3 holds necessarily and every proposition
-  settles. Compare the limit entrance of [[advances-and-labelled-jumps]] and the shifts of [[atomic-tail]].
-parameters: {}
+  [[settling-words-glued-constants]] is the basic model. The others with words add a coefficient
+  that separates Atomicity from Strong Atomicity ([[settling-doublet]]), a limit that separates weak
+  rigidity from rigidity ([[settling-words-with-a-composite-limit]]), or moves that can be undone
+  ([[settling-words-with-intervening-moves]]).
+
+
+  In [[hidden-limit-discrete]] the arrows are instead the ordinals up to $\omega+\omega$, and the
+  constants are not glued. An entity's extensions settle along the finite ordinals and again along
+  $\omega,\omega+1,\dots$, the second time to its extension at the last ordinal $\Omega$. From the
+  identity a value at $\Omega$ alone cannot be tested, because $\Omega$ is a limit of other arrows;
+  after moving to $\omega$ it can. So a weakly rigid relation may stop being weakly rigid, although
+  .3 holds necessarily and every proposition settles. Compare the limit entrance of
+  [[advances-and-labelled-jumps]] and the shifts of [[atomic-tail]].
+definition: >-
+  There is one object with one individual. {{arrows}} An entity of relational type assigns to each
+  arrow an extension, and transport is precomposition. {{settlement}} Individual constants denote
+  the one individual. Evaluate at the identity.
+parameters:
+  arrows:
+    text: The monoid of arrows.
+  settlement:
+    text: The condition an entity must satisfy, and the interpretation of Σ.
+    values:
+      letters:
+        label: along sequences of letters, Σ glued
+        text: >-
+          It is admitted when it *settles*: along every infinite sequence of successive letters
+          there is a finite initial word after which its extensions are the same whatever further
+          letters follow. Σ is [[gluing|glued]]: each sentence of $\mathcal L(\Sigma)$ true under
+          some interpretation in this domain has a letter of its own, and after an arrow whose first
+          letter it is (any moves before it being ignored), the constants have the values given by
+          that interpretation; at all other arrows the extensions of relational constants are empty.
 order:
+  - settling-words-glued-constants
   - settling-doublet
   - settling-words-with-a-composite-limit
   - settling-words-with-intervening-moves
-  - settling-words-glued-constants
   - hidden-limit-discrete
 arguments:
   - id: settlement

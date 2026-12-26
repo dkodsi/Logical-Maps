@@ -1,53 +1,34 @@
 id: letters-undone-by-returns
 name: Letters undone by returns
 about: >-
-  Each relation is unaffected by letters of high enough priority, so a property can use a fresh priority
-  to omit the members of an infinite extension one at a time; hence no infinite relation is weakly inextensible.
-  The members of the group all keep this argument. Some add letters after which the constants of Σ change
-  their extensions, and some add exits to other models, so that arithmetic, analysis or the continuum
-  hypothesis can differ from one world to another. In all but one of them a letter can be undone by a
-  matching return; the remaining one uses the words of [[recurrent-priorities]] instead, and needs its
-  own proof.
+  The moves in these models are letters of two kinds, *entrances* $H_{i,n}$, with a *priority* $i$ and
+  a *column* $n$, and *returns* $R_i$. A return $R_i$ undoes an entrance $H_{i,n}$ made just before it,
+  so a word of moves works like a stack, where in the models of [[least-priority-wins]] a move of low
+  priority cancels all that came before it. A relation is given by a table, which assigns an extension
+  to each word. It ignores letters of high enough priority, and two tables give the same relation if they
+  agree throughout a *broad tree* of words, which at each of its words may leave out finitely many columns
+  of each priority and nothing else. Except for [[shifted-ordinal-cuts]], none of these is literally an
+  [[action-model|action model]].
 
 
-  An arrow carries a priority, and in a sequence of arrows the one of least priority decides the result
-  (in two members of the group, a letter can instead be undone by a return). Comparing tables only for
-  almost all columns at each priority lets a property omit the members of an infinite extension one at
-  a time, so that at an object with such arrows no infinite relation is weakly inextensible. The members
-  of the group add something to this: symmetries among the priorities, labels or markers that defeat the
-  choice principles, further coordinates, or arrows to and from other objects.
+  Given infinitely many tuples, a property can use an entrance of a fresh priority to omit the $n$-th
+  of them in column $n$, until the matching return. A fixed tuple meets its omission in only a few columns,
+  so it necessarily has the property. Hence in most of these models no infinite relation is weakly inextensible.
 
 
-  Auxiliary points stand at the integers, in pairs everywhere and also singly at positive integers, and
-  an arrow may shift them all. A proposition can detect only finitely many points, so it cannot tell where
-  the single points begin. This separates 5-necessity from two-hat necessity, and it does so in a model
-  with no infinite weakly inextensible relation.
-
-
-  A modification of [[shifted-pair-stack|shifted pairs]] in which any two loops at the target can be compared.
-  The separation of [[five-implies-two-hat-necessity]] takes place there, below a root. The two variants
-  differ in what the root admits.
-
-
-  One-object versions of [[marked-paired-priority]], with a further requirement: from every point some
-  finite sequence of moves leads to one after which nothing about the entity changes any more. So every
-  proposition can be settled for good, and McKinsey is necessary.
-
-
-  Boolean-valued models in which no world has a real number structure, so that Analytic Necessitism and
-  Second-Order Analytic Necessitism hold vacuously. The two members secure this by different symmetry
-  conditions. In [[cohen-classes-on-priority-profiles]] the entities of a supposed real number structure
-  would all depend on the same countably many labels, and a real attached to some other label escapes
-  them. In [[symmetric-cohen-hierarchies-with-an-arithmetic-exit]] an entity that uniquely represents
-  a certain set of numbers would have to be both fixed and moved by one symmetry, which flips one generic
-  bit on condition that another has the value one. Varying the later worlds then changes which principles
-  about choice, numbers and rigidity hold.
-
-
-  A Mathematical Possibilism that does not require infinitely many individuals: propositions alone have,
-  below one proposition, every small complete Boolean algebra as the algebra of its strengthenings, while
-  weakly inextensible relations remain finite. The algebras come from exits, later objects to which nothing
-  returns, taken as a quotient of a large family of copies of one such object.
+  [[priority-profiles]] is the basic model. [[priority-profiles-glued-constants]] adds letters after which
+  the constants of Σ take new values. [[priority-profiles-disagreeing-mathematics]] adds exits to models
+  built inside other models of set theory, and [[tagged-terminal]] adds to that a common finite sink.
+  In [[marked-priority-profiles]] further arrows delete markers, whose symmetries defeat the choice principles;
+  [[marked-paired-priority]] adds functions on paired points as well, and [[shifted-pair-stack]] has functions
+  that shift paired points along the integers. Both separate kinds of intermediate necessity. [[small-algebra-growth]]
+  adds to shifted pairs a family of exits that realizes every small complete Boolean algebra below one
+  proposition. In [[return-settled-priority]] and [[return-settled-unpaired]] every proposition can be
+  settled for good, which gives □McKinsey. [[reversible-markers]] has entrances $H_n$ without priorities
+  and a single return, together with permutations, which can always be undone and so give □Vicinity. [[cohen-classes-on-priority-profiles]]
+  replaces truth values by those of a forcing algebra, so that no world has a real number structure. [[shifted-ordinal-cuts]]
+  has none of these letters: it modifies the pairs of [[shifted-pair-stack]], and is an ordinary action
+  model with a root from which every departure can be undone.
 parameters: {}
 order:
   - priority-profiles
@@ -56,13 +37,13 @@ order:
   - tagged-terminal
   - marked-priority-profiles
   - marked-paired-priority
-  - shifted-pair-stack
-  - shifted-ordinal-cuts
-  - return-settled-unpaired
   - return-settled-priority
+  - return-settled-unpaired
   - reversible-markers
   - cohen-classes-on-priority-profiles
+  - shifted-pair-stack
   - small-algebra-growth
+  - shifted-ordinal-cuts
 arguments:
   - id: stack-omissions
     members:

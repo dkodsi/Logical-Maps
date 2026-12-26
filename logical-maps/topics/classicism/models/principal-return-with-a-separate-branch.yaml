@@ -1,8 +1,28 @@
 id: principal-return-with-a-separate-branch
 name: Principal return with a separate branch
-group: incoming-principal-entrances
+group: principal-entrances
 settings:
   construction: signature
+  stages:
+    text: >-
+      There are a [[roots-and-entrances|root]] $R$, an *ordinary site* $S$, the target of one principal
+      [[roots-and-entrances|entrance]] from the root, and an old model on a separate branch, whose domain
+      at type $\tau$ is $K_\tau$. At a relational type, an entity of the root is a triple $(P,Q,a)$: any
+      extension $P$ at $R$, any extension $Q$ at $S$, and any $a$ in $K_\tau$. The branch sends $(P,Q,a)$
+      to $a$.
+  return:
+    text: >-
+      An entity of $S$ is a pair $(Q,[x])$: an extension at $S$, and as its bottom return coordinate a
+      class in the [[reduced-returns|ultrapower]] of the root's domain by a free ultrafilter on the
+      natural numbers. The return from $S$ reads the second place, and so leads into the ultrapower of the
+      whole construction, from which the same steps can be repeated.
+  setting:
+    text: >-
+      Thus the entrance sends $(P,Q,a)$ to $(Q,[(P,Q,a)])$, with a constant sequence in the second place.
+  ground:
+    text: >-
+      Work in the universe of sets, iterate along finite histories, and evaluate at the initial root $R$.
+
 parameters:
   construction:
     text: The particular action and its interpretation.
@@ -46,16 +66,6 @@ purpose: >-
   for $\Sigma$; leading to a fan with a limit, it refutes Rigid Power.
 definition: >-
   {{construction}}
-
-
-  There are a root $R$, a site $S$ and an old model on a separate branch, whose domain at type $\tau$
-  is $K_\tau$. At a relational type, an entity of the root is a triple $(P,Q,a)$: any extension $P$ at
-  $R$, any extension $Q$ at $S$, and any $a$ in $K_\tau$. An entity of $S$ is a pair $(Q,[x])$: an extension
-  at $S$, and a class in the [[reduced-returns|ultrapower]] of the root's domain by a free ultrafilter
-  on the natural numbers. The entrance sends $(P,Q,a)$ to $(Q,[(P,Q,a)])$, with a constant sequence in
-  the second place. The branch sends $(P,Q,a)$ to $a$. The return from $S$ reads the second place, and
-  so leads into the ultrapower of the whole construction, from which the same steps can be repeated. Evaluate
-  at the root.
 meets:
   one-individual:
     when:

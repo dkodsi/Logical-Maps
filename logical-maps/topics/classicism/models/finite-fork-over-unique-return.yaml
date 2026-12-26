@@ -1,25 +1,32 @@
 id: finite-fork-over-unique-return
 name: A base under a fork or two loops
-group: incoming-full-action-models
+group: full-action-models
 settings:
-  construction: fork
+  construction: >-
+    The category has a base object $R$ and further objects, with arrows from $R$ to them and
+    arrows back to $R$. They are described at the end.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
+  category: fork
 parameters:
-  construction:
-    text: The category, the intensions admitted, the evaluation point and the interpretation of Σ.
+  category:
+    text: The objects, the arrows and the evaluation point.
     generate: true
     values:
       fork:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
-          subject only to $j_0\circ i=j_1\circ i=1_W$. The other object is a base $R$. From $R$ there
-          is one arrow to each other object, unchanged by composition with the arrows among those objects.
-          From each other object there is one arrow back to $R$, also unchanged by composition with those
-          arrows; going from $R$ to an object and back is $1_R$. So going through $R$ from one object
-          to another is a single arrow. Evaluation is at $1_R$. Individual constants denote the individual
-          and relational constants the intension that is true everywhere.
+          Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$, subject only to
+          $j_0\circ i=j_1\circ i=1_W$. The other object is a base $R$. From $R$ there is one
+          arrow to each other object, unchanged by composition with the arrows among those
+          objects. From each other object there is one arrow back to $R$, also unchanged by
+          composition with those arrows; going from $R$ to an object and back is $1_R$. So
+          going through $R$ from one object to another is a single arrow. Evaluation is at
+          $1_R$.
         label: two retractions
-        sigma_scope: any Σ
         meets:
           finitely-many-arrows-everywhere: >-
             The objects are finitely many, and the equations leave finitely many arrows between any two
@@ -75,17 +82,15 @@ parameters:
             arrow through $R$, and likewise for $j_1$.
       infinite:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
-          subject only to $j_0\circ i=j_1\circ i=1_W$. There are also countably infinitely many objects
-          with no arrows except their identities and those now to be described. The other object is a
-          base $R$. From $R$ there is one arrow to each other object, unchanged by composition with the
-          arrows among those objects. From each other object there is one arrow back to $R$, also unchanged
-          by composition with those arrows; going from $R$ to an object and back is $1_R$. So going through
-          $R$ from one object to another is a single arrow. Evaluation is at $1_R$. Individual constants
-          denote the individual and relational constants the intension that is true everywhere.
+          Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$, subject only to
+          $j_0\circ i=j_1\circ i=1_W$. There are also countably infinitely many objects with
+          no arrows except their identities and those now to be described. The other object
+          is a base $R$. From $R$ there is one arrow to each other object, unchanged by
+          composition with the arrows among those objects. From each other object there is
+          one arrow back to $R$, also unchanged by composition with those arrows; going from
+          $R$ to an object and back is $1_R$. So going through $R$ from one object to
+          another is a single arrow. Evaluation is at $1_R$.
         label: infinitely many additional objects
-        sigma_scope: any Σ
         meets:
           coherent-retractions: >-
             The one arrow from each object back to $R$ undoes the arrow from $R$ to it, and is unchanged
@@ -142,16 +147,13 @@ parameters:
           individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
       loops:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. One object $X$ has as its arrows to itself the words in two letters,
-          composed by concatenation. The other object is a base $R$. From $R$ there is one arrow to each
-          other object, unchanged by composition with the arrows among those objects. From each other
-          object there is one arrow back to $R$, also unchanged by composition with those arrows; going
-          from $R$ to an object and back is $1_R$. So going through $R$ from one object to another is
-          a single arrow. Evaluation is at $1_R$. Individual constants denote the individual and relational
-          constants the intension that is true everywhere.
+          One object $X$ has as its arrows to itself the words in two letters, composed by
+          concatenation. The other object is a base $R$. From $R$ there is one arrow to each
+          other object, unchanged by composition with the arrows among those objects. From
+          each other object there is one arrow back to $R$, also unchanged by composition
+          with those arrows; going from $R$ to an object and back is $1_R$. So going through
+          $R$ from one object to another is a single arrow. Evaluation is at $1_R$.
         label: two independent loops
-        sigma_scope: any Σ
         meets:
           unique-retractions-everywhere: >-
             The arrow from $R$ to $X$ is undone only by the one arrow back. A word other than the empty
@@ -208,16 +210,13 @@ parameters:
             at $R$.'
       terminal:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
-          subject only to $j_0\circ i=j_1\circ i=1_W$. A base $R$ has one arrow $k$ to $W$, and so also
-          $i\circ k$ to $V$, and there is one arrow $l:W\to R$, with $l\circ k=1_R$. The arrows $l\circ
-          j_0$ and $l\circ j_1$ from $V$ to $R$ are distinct, although both undo $i\circ k$. There is
-          also a [[terminals|sink]], with exactly one arrow to it from each object. Evaluation is at $1_W$.
-          Individual constants denote the individual and relational constants the intension that is true
-          everywhere.
+          Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$, subject only to
+          $j_0\circ i=j_1\circ i=1_W$. A base $R$ has one arrow $k$ to $W$, and so also
+          $i\circ k$ to $V$, and there is one arrow $l:W\to R$, with $l\circ k=1_R$. The
+          arrows $l\circ j_0$ and $l\circ j_1$ from $V$ to $R$ are distinct, although both
+          undo $i\circ k$. There is also a [[terminals|sink]], with exactly one arrow to it
+          from each object. Evaluation is at $1_W$.
         label: two retractions and a sink, evaluated above the base
-        sigma_scope: any Σ
         meets:
           finitely-many-arrows-everywhere: >-
             The objects are finitely many, and the equations leave finitely many arrows between any two
@@ -302,42 +301,25 @@ purpose: >-
   to give infinitely many propositions everywhere; one has two free loops instead of the two retractions,
   so that □Strong Actuality holds while □Self-atoms are atoms still fails; and one adds a sink and is
   evaluated above the base.
-sigma_scope: any Σ
-definition: '{{construction}}'
+definition: '{{category}}'
 meets:
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top element.
   arrows-back-fixing-names:
     when:
-      construction: fork
+      category: fork
     text: >-
       From every other object there is an arrow back to $R$, and going from $R$ to an object and back
       is $1_R$.
   directed-arrows-everywhere:
     text: Two arrows out of one object, followed by the arrows to the sink, give the same arrow.
     when:
-      construction:
+      category:
         - terminal
-  full-model: Every intension is admitted.
-  full-action-model: Every intension is admitted.
-  identity-singletons: Every intension is admitted.
-  finitely-many-individuals-everywhere: Every object has one individual.
-  extensionally-full: Every intension is admitted.
-  codomain-intensions: Every intension is admitted.
-  finite-extension-properties-everywhere: Every intension is admitted.
-  rigid-haecceity-disjunctions: >-
-    Every intension is admitted, so for any set $E$ of tuples the intension whose extension at $k$ is
-    $k\cdot E$ is in the domain, and it is rigid. It is the only rigid relation with actual extension
-    $E$: by persistence a rigid relation $X$ with that extension includes it, and since the members of
-    $E$ necessarily fall under it, inextensibility makes it include $X$.
-  one-individual: By construction.
-  actuality-contingent: >-
-    $\{1\}$ is a proposition, and some arrow out of the evaluation object is not its identity; $\{1\}$
-    is false there, and it is necessary nowhere.
   dead-end-arrows-everywhere:
     text: Every object has an arrow to the sink, which sees only itself.
     when:
-      construction:
+      category:
         - terminal
 arguments:
   - id: full-tables
@@ -357,7 +339,7 @@ arguments:
       - necessary-boolean-completeness-t
   - id: lift-operations
     when:
-      construction:
+      category:
         - fork
         - infinite
         - loops
@@ -378,7 +360,7 @@ arguments:
       - functional-choice-r
   - id: parallel-arrows
     when:
-      construction:
+      category:
         - fork
         - infinite
         - loops
@@ -397,7 +379,7 @@ arguments:
       - necessary-self-atoms-are-atoms-r
   - id: fork-at-the-base
     when:
-      construction:
+      category:
         - fork
         - infinite
     by: OpenAI Codex, prompted by Daniel Kodsi
@@ -421,7 +403,7 @@ arguments:
       - necessary-strong-actuality
   - id: infinite
     when:
-      construction: infinite
+      category: infinite
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -437,7 +419,7 @@ arguments:
       - necessary-axiom-of-infinity-t
   - id: loss-at-the-middle
     when:
-      construction: terminal
+      category: terminal
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses

@@ -28,33 +28,19 @@ purpose: >-
   Distinctness is preserved.
 sigma_scope: any Σ
 definition: >-
-  Two kinds of world, positive and negative; each can see the other, and evaluation is at a positive one.
-  $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an arithmetical sentence
-  true in $A$ (in [[recurrent-discrete]] and [[recurrent-priorities]] it is also chosen to disagree with
-  $A$ about the Continuum Hypothesis); and $T$ is an elementary copy of $A$, a set structure in $B$ that
-  $B$ regards as countably saturated. The individuals are the natural numbers of $A$ at a positive world
-  and those of $B$ at a negative one, except where another domain is specified. A relation at a negative
-  world consists of an extension there, from $B$, and an entire relation of $T$, its *return part*. The
-  arrow back to a positive world identifies $T$ with $A$ and reads the return part. A relation at a positive
-  world consists of an extension there and enough information to compute its extension at the negative
-  worlds, coded by reals of $B$; its return part there is its own image in $T$. So going to a negative
-  world and back acts as an elementary map of $A$, and saturation makes the interpretation of every term
-  denote. Names are interpreted by zero and by relations true of everything at every world.
-
-
   Start with a countable elementary substructure of the recurrent model, called here the old model. A
   *condition* is a finite binary string, in the sense of the arithmetic of the world in question. Its
   places are indexed by pairs of numbers, and the first member of the pair is called the column. A new
-  world is an old world with a generic filter of conditions; an arrow is an old arrow whose map of conditions
-  carries one filter to the other.
+  world is an old world with a generic filter of conditions; an arrow is an old arrow whose map of
+  conditions carries one filter to the other.
 
 
   A new relation is given by an old relation with one extra argument for a condition: the conditions under
-  which a tuple is accepted must form a regular open set. For some number $m$ this must be invariant,
-  at every later world, under all permutations of the strings of a fixed length that leave the columns
-  before $m$ unchanged. The extension at a new world consists of the tuples accepted by some condition
-  in its filter. Individuals and the interpretation of $\Sigma$ are as before. Evaluation point: the old
-  positive world with any generic filter.
+  which a tuple is accepted must form a regular open set. For some number $m$ this must be invariant, at
+  every later world, under all permutations of the strings of a fixed length that leave the columns before
+  $m$ unchanged. The extension at a new world consists of the tuples accepted by some condition in its
+  filter. Individuals and the interpretation of $\Sigma$ are as before. Evaluation point: the old positive
+  world with any generic filter.
 meets:
   no-atoms-anywhere: >-
     Let $p$ be a proposition other than $\bot$, invariant under the permutations that leave the columns

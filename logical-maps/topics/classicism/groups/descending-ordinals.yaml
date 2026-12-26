@@ -1,26 +1,36 @@
 id: descending-ordinals
 name: Descending ordinals
 about: >-
-  Every model here adds something to the well-ordered priorities of [[ordinal-priority-cofinite-full]]:
-  a move carries a countable ordinal, its priority, and in a run of moves only the first one of least
-  priority matters. The additions are of two kinds. An *exit* is one more arrow, available after every
-  run of moves, into another model; a relation then carries an entity of that model as an independent
-  coordinate. A *reset* is a move that cannot be overridden, after which a new run of priorities begins.
+  What a relation can still do is governed here by a countable ordinal, its *height*, and a move that
+  changes the relation leaves it a height no greater than the move's own index. As in [[ordinal-priority-cofinite-full]],
+  relations are compared at almost all of the moves $H_{i,0},H_{i,1},\dots$ with a given index $i$, so
+  that a property can omit the members of an infinite relation one at a time, and no infinite relation
+  is weakly inextensible at an object of this kind. The new element is a further kind of move, the *reset*,
+  one for each index and each sentence of the signature, which can be used to give the constants new extensions.
 
 
-  The model [[ordinal-resets]], with an infinite sequence of exits into other models at every world. Since
-  tables are compared only at almost all the exits, the source stays atomless and keeps Grz, while necessity
-  now also answers to what happens at the exits.
+  [[ordinal-resets]] is the basic model. It also has markers that a move can erase, whose symmetries defeat
+  the choice principles; with one object, it has □Finite Weak Inextensibility, Logical Necessity and □Grz
+  together. The others add arrows to further objects. [[ordinal-exits-finite]] has infinitely many exits
+  at every world, compared at almost all exits only. [[ordinal-portal-3]] drops the markers and has a
+  single exit, to a model chosen so that Finite Rigidity, Tame Rigidity or Rigid Power, true at the source,
+  is not necessary. In [[recurrent-ordinal-double]] *switches* lead back and forth between objects, so
+  that B holds for the sentences of the signature.
+definition: >-
+  At an object of the kind called $R$ there are moves $H_{i,n}$, for a countable ordinal $i$, the *index*,
+  and $n\in\mathbb N$, and a *reset* $J_{i,B}$ for each index $i$ and each closed sentence $B$ of the
+  signature. An entity of relational type is given there by a table, which assigns an extension to each
+  finite word of moves, and which is produced by a system of *states*. Each state has an extension and
+  a countable ordinal *height*, besides any further data mentioned below. Moves of index at least the
+  height change nothing; the others lead to a state whose height is at most their index. After $H_{i,n}$
+  and then $H_{k,m}$ with $k<i$, the state no longer depends on $n$.
 
 
-  A source in which every move that changes anything lowers an ordinal, with one exit into another model.
-  At the source Finite Weak Inextensibility holds, and so Tame Rigidity and Rigid Power; the choice of
-  exit decides which of these are necessary.
-
-
-  Several objects, each with its own moves, joined by *switches* that lead from any one to any other and
-  send all individuals to a single one. Since one can always switch back, B holds for closed sentences;
-  but no large rigid property survives the trip.
+  Two tables give the same entity if they agree on a tree that at each of its words keeps, for each $i$,
+  all but finitely many $H_{i,n}$, and keeps every reset and every arrow of any other kind described below.
+  What is true throughout such a tree is necessary, except that exits, where there are any, impose a further
+  condition. So a single $H_{i,n}$ acts on tables but not on entities, and this is not literally an [[action-model|action
+  model]].
 parameters: {}
 order:
   - ordinal-resets

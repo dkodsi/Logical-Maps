@@ -1,7 +1,46 @@
 id: transformation-tables-with-constant-level
 name: Transformations of an uncountable set of classes, with a constant level
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      A [[symmetry-constraint|symmetric ideally-full]] model with countable pinning sets: the relational
+      domains hold exactly the symmetric entities [[pinning|pinned down]] by countably many points, except
+      that they may depend in any way on the two further coordinates of an arrow described next.
+  category: >-
+    Let $A$ be a set of points divided into $\aleph_1$ classes of size $\aleph_1$. There is an object $v$
+    whose arrows to itself are the triples $(f,d,j)$ of a function $f:A\to A$, a level $d\in\{0,1\}$ and
+    an integer $j$; at level $0$ the function $f$ must be constant. Arrows compose by composing the
+    functions, taking the smaller level and adding the integers. So a move to level $0$ is irreversible
+    and collapses $A$ to a point, though later moves can change which point it is. The symmetries are the
+    permutations of $A$ that carry classes to classes, taken at level $1$ and integer $0$. So an entity's
+    extension at $(f,d,j)$ may depend in any way on $d$ and $j$ but on only countably many values of $f$,
+    and following $f$ by a symmetry moves the extension by that symmetry.
+  individuals: singleton
+  sigma: top
+  root: none
+parameters:
+  root:
+    text: Whether a root $o$, with an entrance $i$ into $v$, is added in front. The model is evaluated at the first object.
+    generate: true
+    values:
+      none:
+        label: no root
+        text: >-
+          There is no other object, and the evaluation point is the identity arrow of $v$.
+      isolated:
+        label: isolated root in front
+        text: >-
+          There is one more object, a new [[roots-and-entrances|root]] $o$. The only arrow from $o$ to itself
+          is the identity. There is an entrance $i:o\to v$, and the arrows from $o$ to $v$ are its composites
+          $u\circ i$ with the arrows $u$ of $v$, which are pairwise distinct. No arrow leads back to $o$.
+
+
+          An entity of relational type at $o$ is a pair $(S,X)$: an arbitrary set $S$ of tuples from the
+          domains at $o$, its extension at the identity, and an arbitrary entity $X$ of that type at $v$,
+          its transport along $i$. Its transport along $u\circ i$ is that of $X$ along $u$. The restrictions
+          at $v$ (countable pins and symmetry) thus put no limit on extensions at the root itself. The evaluation
+          point is the identity arrow of $o$.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -22,112 +61,187 @@ references:
     locator: §1.3, the definition of C
 purpose: >-
   Like [[symmetric-infinite-classes]], a one-object symmetric model over a set divided into infinitely
-  many infinite classes, but with uncountable classes, countable pins and all functions as arrows, together
-  with two extra coordinates. All functions give □Boolean Completeness, the extra coordinates give the
-  infinitely many propositional atoms that Mathematical Possibilism needs, and Transversal still fails.
-sigma_scope: any Σ all of whose constants are relational
-definition: >-
-  There is one object. Let $A$ be a set divided into $\aleph_1$ classes of size $\aleph_1$. An arrow is
-  a triple $(f,d,j)$ of a function $f:A\to A$, a level $d\in\{0,1\}$ and an integer $j$; at level $0$
-  the function $f$ must be constant. Arrows compose by composing the functions, taking the smaller level
-  and adding the integers. So a move to level $0$ is irreversible and collapses $A$ to a point, though
-  later moves can change which point it is.
-
-
-  The model is [[symmetry-constraint|symmetric ideally-full]]. The symmetries are the permutations of
-  $A$ that carry classes to classes, taken at level $1$ and integer $0$; the pinning sets are the countable
-  subsets of $A$. So an entity's extension at $(f,d,j)$ may depend in any way on $d$ and $j$ but on only
-  countably many values of $f$, and following $f$ by a symmetry moves the extension by that symmetry.
-
-
-  There is a single individual, $A$ serving only for pinning. The evaluation point is the identity arrow,
-  and every constant of Σ is relational and denotes the top element of its type.
+  many infinite classes, but with uncountable classes, countable pins and all functions as arrows,
+  together with two extra coordinates. All functions give □Boolean Completeness, the extra coordinates
+  give the infinitely many propositional atoms that Mathematical Possibilism needs, and Transversal still
+  fails. The version with an isolated root in front has unrestricted actual extensions there. That root
+  has Vanishing Actuality and Second-Order Analytic Necessitism, the real numbers being coded by sets of
+  integers, while Transversal still fails at the later object, so □Transversal fails.
+definition: '{{root}}'
+sees:
+  - model: transformation-tables-with-constant-level
+    when:
+      root: isolated
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      The entrance $i$ leads to the object $v$, which with its arrows and domains is [[transformation-tables-with-constant-level]].
 meets:
-  one-object-action-model: There is one object, and the model is symmetric ideally-full.
+  ideally-full-action-model: >-
+    By definition, the level and the integer of an arrow counting as further points, on which arrows act;
+    a root in front has no symmetry but the identity.
+  one-object-action-model:
+    when:
+      root: none
+    text: >-
+      There is one object, and the model is symmetric ideally-full.
   finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension at its
-    target depends only on the target and is closed under the symmetries, so it is in the domain; and
-    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
+    At $o$ the extension at the identity arrow is arbitrary. At $v$, the property that holds, at each
+    arrow, of exactly the properties with finite extension at its target has the same value at every arrow
+    and is closed under the symmetries, so it is in the domain, as is the haecceity of each entity.
   infinitely-many-propositions: >-
-    For each set of integers there is the proposition that the integer of the arrow is in it; there is
-    one object.
+    At $v$, any set of integers gives the proposition that the arrow's integer is in it; at $o$, take the
+    propositions with these as transports along $i$.
   infinitely-many-propositions-everywhere: >-
-    For each set of integers there is the proposition that the integer of the arrow is in it; there is
-    one object.
-  one-individual: There is a single individual at the one object.
-  sigma-top: Every constant of Σ is relational and denotes the top element of its type.
-  invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
-    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
-    identity is literal.
+    At $v$, any set of integers gives the proposition that the arrow's integer is in it; at $o$, take the
+    propositions with these as transports along $i$.
   full-continuum-everywhere: >-
-    For each set $D$ of integers let $x_D$ be the proposition that the arrow's integer is in $D$. Every
-    symmetry has integer $0$ and so fixes each $x_D$. So for any set of $k$-tuples of these propositions,
-    the relation with that set as its extension at every arrow is symmetric and pinned by the empty set.
+    At $o$ every set of tuples is an extension at the identity arrow, and there are at least continuum
+    many propositions. At $v$ take the propositions $x_D$ that the arrow's integer is in $D$, for $D$ a
+    set of integers: the symmetries fix them all, so every relation among them is the extension of an
+    entity with that extension at every arrow.
   recurrent-arrow-colouring: >-
-    Colour $(f,d,j)$ by $\sigma(j)$, for some map $\sigma$ from the integers onto $\mathbb N$. Any integer
-    can be reached from any other. The extension at an arrow of each entity carried by the colouring depends
-    only on the arrow's integer, and is a set of entities fixed by the symmetries.
-  individuals-settled-for-analysis: 'Clause (a): there is a single individual.'
+    Colour an arrow $u$ of $v$, and $u\circ i$, by $\sigma$ of the integer of $u$, for some map $\sigma$
+    from the integers onto $\mathbb N$, and the identity of a root $o$ by $0$. Any integer can be reached
+    from any arrow. At $v$ the extensions of the entities carried by the colouring depend only on the
+    integer and are fixed by the symmetries; at the identity arrow of $o$ any extension is allowed.
+  individuals-settled-for-analysis: >-
+    Clause (a): there is a single individual at each object.
   split-proposition: >-
-    The proposition that the arrow's integer is even. It is true at the identity arrow, and later arrows
-    can always change it.
+    The proposition true at $u$, and at $u\circ i$, when the integer of $u$ is even, and at the identity
+    arrow of a root $o$. It is true at the evaluation point, and later arrows can always change it.
   recurrent-proposition: >-
-    The proposition that the arrow's integer is even. It is true at the identity arrow, and later arrows
-    can always change it.
+    The proposition true at $u$, and at $u\circ i$, when the integer of $u$ is even, and at the identity
+    arrow of a root $o$. It is true at the evaluation point, and later arrows can always change it.
   directed-arrows: >-
-    Follow $(f,d,j)$ and $(f',d',j')$ by $(c,0,k-j)$ and $(c,0,k-j')$, where $c$ is a constant function:
-    both composites are $(c,0,k)$. There is one object.
+    Any two arrows out of $v$ can be followed by arrows whose functions have the same constant value and
+    whose integers make the totals equal, so that the composites are the same. Two arrows out of $o$ can
+    first be taken to $v$.
   directed-arrows-everywhere: >-
-    Follow $(f,d,j)$ and $(f',d',j')$ by $(c,0,k-j)$ and $(c,0,k-j')$, where $c$ is a constant function:
-    both composites are $(c,0,k)$. There is one object.
+    Any two arrows out of $v$ can be followed by arrows whose functions have the same constant value and
+    whose integers make the totals equal, so that the composites are the same. Two arrows out of $o$ can
+    first be taken to $v$.
   crossing-persistent-propositions: >-
-    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that $f(c)=f(e)$.
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that $f(c)=f(e)$,
+    where $f$ is the function of the arrow $u$ or $u\circ i$; both are false at the identity arrow of $o$.
     Points once identified stay so, and neither proposition includes the other.
   crossing-persistent-propositions-somewhere: >-
-    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that $f(c)=f(e)$.
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that $f(c)=f(e)$,
+    where $f$ is the function of the arrow $u$ or $u\circ i$; both are false at the identity arrow of $o$.
     Points once identified stay so, and neither proposition includes the other.
-  pin-amalgamation: >-
-    Take as pins the nonempty countable subsets of $A$, any pinning set being included in one. Let $S$
-    be included in pins $T$ and $U$, and let $f$ and $k$ agree on $S$, with the same level and integer.
-    The classes being uncountable, some symmetry $\pi$, moving points only within their classes, fixes
-    $S$ pointwise and moves $U\setminus S$ off $T$. At level $1$ let $a$ agree with $f$ on $T$ and with
-    $k\circ\pi^{-1}$ on $\pi[U]$; these agree on the overlap $S$. At level $0$ the constant functions
-    $f$ and $k$ agree on the nonempty $S$, so they are equal, and $a=f$ serves. Entailment is inclusion
-    at every arrow.
-  isomorphism-changes-a-truth: >-
-    The triple of the identity function, level $1$ and the integer $1$ is invertible. The proposition
-    true when the integer is $0$ is admitted, since an extension may depend in any way on the integer,
-    and it is false there. The operator has the same extension at every arrow to a given object, so it
-    is admitted. It is closed under the symmetries, which are invertible arrows.
-  exchangeable-classes: >-
-    The pinning sets are the countable subsets of $A$. $E$ consists of the propositions that $a$ and $b$
-    have the same image, for distinct $a,b$ in a class $K$ disjoint from $P$. $g$ moves the members of
-    $S$ outside $P$ out of $S$ within their classes; $f$, at level $1$, is the identity on $S$ and sends
-    the members of $g[S]$ outside $P$ to classes other than $K$ and a further class $K'$ disjoint from
-    $P$; $g'$ exchanges $K$ and $K'$.
+  pin-amalgamation:
+    when:
+      root: none
+    text: >-
+      Take as pins the nonempty countable subsets of $A$, any pinning set being included in one. Let $S$
+      be included in pins $T$ and $U$, and let $f$ and $k$ agree on $S$, with the same level and integer.
+      The classes being uncountable, some symmetry $\pi$, moving points only within their classes, fixes
+      $S$ pointwise and moves $U\setminus S$ off $T$. At level $1$ let $a$ agree with $f$ on $T$ and with
+      $k\circ\pi^{-1}$ on $\pi[U]$; these agree on the overlap $S$. At level $0$ the constant functions
+      $f$ and $k$ agree on the nonempty $S$, so they are equal, and $a=f$ serves. Entailment is inclusion
+      at every arrow.
+  isomorphism-changes-a-truth:
+    when:
+      root: none
+    text: >-
+      The triple of the identity function, level $1$ and the integer $1$ is invertible. The proposition
+      true when the integer is $0$ is admitted, since an extension may depend in any way on the integer,
+      and it is false there. The operator has the same extension at every arrow to a given object, so it
+      is admitted. It is closed under the symmetries, which are invertible arrows.
+  exchangeable-classes:
+    when:
+      root: none
+    text: >-
+      The pinning sets are the countable subsets of $A$. $E$ consists of the propositions that $a$ and $b$
+      have the same image, for distinct $a,b$ in a class $K$ disjoint from $P$. $g$ moves the members of
+      $S$ outside $P$ out of $S$ within their classes; $f$, at level $1$, is the identity on $S$ and sends
+      the members of $g[S]$ outside $P$ to classes other than $K$ and a further class $K'$ disjoint from
+      $P$; $g'$ exchanges $K$ and $K'$.
   moved-instances: >-
-    Fix a point $a$ of $A$. At an arrow with function $f$ let $F$ hold of the propositions that $f(a)$
-    and $y$ have the same image, for $y\ne f(a)$ (and at the identity of a separate root, of everything).
+    Fix a point $a$ of $A$. At an arrow with function $f$ let $F$ hold of the propositions that $f(a)$ and
+    $y$ have the same image, for $y\ne f(a)$ (and at the identity of a separate root, of everything).
     Given a countable set $N$, let $h$ be an arrow of level $1$ that sends $N$ and $a$ to one point $p$.
     Every $y\ne p$ is moved by a symmetry that fixes $p$, and the propositions for different $y$ differ.
   countable-joins-everywhere: >-
-    The admitted entities are those with a countable pin that respect the symmetries. The arrow-by-arrow
-    union of countably many has the union of chosen pins as a pin and respects the symmetries; and the
-    numerals, being fixed by every arrow and symmetry, are the extension of a property. Entailment is
-    inclusion of extensions at every arrow.
+    At $v$: The admitted entities are those with a countable pin that respect the symmetries. The
+    arrow-by-arrow union of countably many has the union of chosen pins as a pin and respects the
+    symmetries; and the numerals, being fixed by every arrow and symmetry, are the extension of a
+    property. At $o$ an entity is an arbitrary extension with an arbitrary entity of $v$, so unions are
+    taken in each part. Entailment is inclusion of extensions at every arrow.
   untransported-proposition: >-
-    The property that holds at level 1 of every proposition, and at level 0 of those whose value at a
-    constant function and an integer is the same at the two levels. Once a constant function has been
-    performed all later functions are constant and at level 0, so what has become of a proposition has
-    the property. The proposition that the level is 1 lacks it. The property is unaffected by the symmetries.
+    The property that holds at $o$, and at level 1 of $v$, of every proposition, and at level 0 of those
+    whose value at a constant function and an integer is the same at the two levels. Once a constant
+    function has been performed all later functions are constant and at level 0, so what has become of a
+    proposition has the property. The proposition that the level is 1 lacks it. The property is unaffected
+    by the symmetries.
   truth-regained-after-losses: >-
-    Take $p$ to say that the integer is even. At level 1, move by 1 while identifying two members of $A$
-    that are distinct: the truth that they are distinct is lost for good. At level 0, move by 1 and by
-    a constant function: the truth that no move to level 0 had been made since is lost for good. Another
+    Take $p$ to be true at $o$ and, at $v$, where the integer is even. From $o$ go to $v$ and move by 1:
+    the truth that one was at $o$ is lost for good. At level 1, move by 1 while identifying two distinct
+    members of $A$: the truth that they are distinct is lost for good. At level 0, move by 1 and by a
+    constant function: the truth that no move to level 0 had been made since is lost for good. Another
     move by 1 makes $p$ true again.
+  split-proposition-somewhere:
+    when:
+      root: isolated
+    text: >-
+      At $v$, the proposition that the arrow's integer is even.
+  actual-world-isolated:
+    when:
+      root: isolated
+    text: >-
+      The proposition true only at the identity arrow of $o$ has the arbitrary extension at that arrow and
+      transport $\bot$ along $i$. No arrow leads back to $o$.
+  isomorphism-changes-a-truth-somewhere:
+    when:
+      root: isolated
+    text: >-
+      At $v$ the triple of the identity function, level $1$ and the integer $1$ is invertible. The
+      proposition true when the integer is $0$ is admitted, since an extension may depend in any way on
+      the integer, and it is false there. The operator depends only on the target and is closed under the
+      symmetries.
+  full-actual-extensions:
+    when:
+      root: isolated
+    text: >-
+      In the pair $(S,X)$ the extension $S$ at $o$ is an arbitrary set of tuples.
+  movable-outputs-somewhere:
+    when:
+      root: isolated
+    text: >-
+      At $v$: let the countable set $N$ pin $S$ down, take $a,b,c$ in one class outside it and exchange
+      $a$ and $b$. This moves the proposition that $c$ and $a$ have the same image to the one that $c$ and
+      $b$ have; arbitrary functions, at level $1$, separate the two.
+  exchangeable-classes-somewhere:
+    when:
+      root: isolated
+    text: >-
+      At $v$. The pinning sets are the countable subsets of $A$. $E$ consists of the propositions that $a$
+      and $b$ have the same image, for distinct $a,b$ in a class $K$ disjoint from $P$. $g$ moves the
+      members of $S$ outside $P$ out of $S$ within their classes; $f$, at level $1$, is the identity on
+      $S$ and sends the members of $g[S]$ outside $P$ to classes other than $K$ and a further class $K'$
+      disjoint from $P$; $g'$ exchanges $K$ and $K'$.
+  isolated-free-root:
+    when:
+      root: isolated
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at $o$ is a pair of
+      an arbitrary extension and an arbitrary entity at $v$; take the bottom element at $v$.
+  nonidentity-arrow:
+    when:
+      root: isolated
+    text: >-
+      There is an arrow to another object.
+  pure-truth-lost-for-good:
+    when:
+      root: isolated
+    text: >-
+      Some true proposition entails every truth: at $o$, the one true at the identity only. At $v$ there
+      is none, since a proposition is pinned by countably many members of $A$, and what an arrow does to
+      the others makes further truths.
 arguments:
   - id: construction
+    when:
+      root: none
     choice: uses
     holds:
       - forcing-possibilism
@@ -138,3 +252,16 @@ arguments:
     text: >-
       Free amalgamation of transformations gives Boolean completeness, while the distinction between supporting
       an equivalence class and supporting a spelling of that class prevents a transversal.
+  - id: isolated-root
+    when:
+      root: isolated
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - vanishing-actuality
+    fails:
+      - necessary-transversal-r
+    writeup: transformation-tables-with-constant-level
+    text: >-
+      The entrance has vanishing actuality and rigid represented powers built from integer-coordinate
+      codes, but its accessible transformation site has no transversal.

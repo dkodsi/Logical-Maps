@@ -1,7 +1,18 @@
 id: free-choice-orbit
 name: Supported tables on a single cluster
-group: incoming-externally-supported-action-models
+group: externally-supported-action-models
 settings:
+  frame:
+    text: >-
+      The objects are the worlds, and there is exactly one arrow from each world to each world.
+      Every world has the same entities of each type, and transport is the identity.
+  details: >-
+    $G$ is a group of permutations that acts on the individuals and on the worlds, hence on
+    entities of every type. A relation assigns an extension to each world, and every such
+    assignment with small support is admitted: it must be unchanged by all elements of $G$ that
+    fix the members of some small set, moving worlds and arguments together. Constants of Σ denote
+    supported entities. The worlds, the individuals, $G$, the size of supports and the evaluation
+    point are as follows.
   world: free
 parameters:
   world:
@@ -68,13 +79,7 @@ purpose: >-
   to show how choice depends on the world: at a world the group moves freely there is no restriction on
   extensions and Relational Choice holds; at a fixed world every extension must itself be supported; and
   at a partition no supported property has just one member from each cell, so Transversal fails.
-definition: >-
-  There is exactly one arrow from each world to each world. Every world has the same entities of each
-  type, and transport is the identity. A group $G$ of permutations acts on the individuals and on the
-  worlds, hence on entities of every type. A relation assigns an extension to each world, and every such
-  assignment with small [[external-support|support]] is admitted: it must be unchanged by all elements
-  of $G$ that fix the members of some small set, moving worlds and arguments together. Constants of Σ
-  denote supported entities. {{world}}
+definition: '{{world}}'
 meets:
   invertible-arrows: There is exactly one arrow from each world to each world, so each is invertible.
   finite-extension-properties-everywhere: >-

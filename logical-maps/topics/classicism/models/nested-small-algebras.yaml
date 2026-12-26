@@ -26,21 +26,24 @@ purpose: >-
   Rigidity fails.
 sigma_scope: any Σ
 definition: >-
-  Three objects $W,V,S$ as in [[nested-returns]], with one individual at $W$ and the natural numbers at
-  $V$ and $S$. Every relational entity begins with its extension, which is arbitrary. An entity at $W$
-  is a triple $(E,[f],[g])$. Here $f$ is a sequence of pairs of an extension at $V$ and one at $S$, taken
-  modulo a free ultrafilter. The function $g$ goes from a set $I$ to the entities of a fully extensional
-  model $T$ whose individuals are the natural numbers, and is taken modulo an ideal $J$ on $I$; the quotient
-  of the power set of $I$ by $J$ is the product of all complete Boolean algebras of cardinality below
-  a large strong limit. An entity at $V$ is $(P,Q,a)$, with $P$ an extension at $V$, $Q$ one at $S$, and
-  $a$ an entity at $W$. An entity at $S$ is $(Q,[f],a)$.
+  The sites $V$ and $S$ and the arrows between them are those of [[nested-returns]]: the individuals at
+  both are the natural numbers, an entity at $V$ is $(P,Q,a)$, with $P$ an extension at $V$, $Q$ one at
+  $S$, and $a$ an entity at the root $W$, and an entity at $S$ is $(Q,[f],a)$. All extensions are
+  arbitrary, and sequences are taken modulo a free ultrafilter.
+
+
+  An entity at $W$ has a further component. It is a triple $(E,[f],[g])$, where $E$ is its extension and
+  $f$ is a sequence of pairs of an extension at $V$ and one at $S$. The function $g$ goes from a set $I$ to
+  the entities of a fully extensional model $T$ whose individuals are the natural numbers, and is taken
+  modulo an ideal $J$ on $I$; the quotient of the power set of $I$ by $J$ is the product of all complete
+  Boolean algebras of cardinality below a large strong limit.
 
 
   From $W$ one goes to $V$ by $(f(n),(E,[f],[g]))$, for almost every $n$; from $V$ to $S$ by $(Q,[f],a)$
-  with $f$ constantly $(P,Q)$; from $S$ to $V$ by $(f(n),a)$; from $V$ and $S$ to $W$ by $a$; and from
-  $W$ to $T$ by $g$, modulo $J$. Nothing returns from $T$. Since a single $n$, or a single member of $I$,
-  does not act on the classes, this is not literally an [[action-model|action model]]. Evaluation point:
-  $V$. $\Sigma$ is interpreted by zero and by relations true of everything at every object.
+  with $f$ constantly $(P,Q)$; from $S$ to $V$ by $(f(n),a)$; from $V$ and $S$ to $W$ by $a$; and from $W$
+  to $T$ by $g$, modulo $J$. Nothing returns from $T$. Since a single $n$, or a single member of $I$, does
+  not act on the classes, this is not literally an [[action-model|action model]]. Evaluation point: $V$,
+  and not the root. $\Sigma$ is interpreted by zero and by relations true of everything at every object.
 meets:
   actual-world-regained-at-a-loss-everywhere: >-
     At $W$ let $a$ be $(E,[f],[g])$ with $E$ true and both classes empty. After an arrow to $V$ or $S$

@@ -1,7 +1,18 @@
 id: shrinking-analysis
 name: Shrinking domains with real structures
-group: incoming-full-action-models
-settings: {}
+group: full-action-models
+settings:
+  construction: >-
+    There are two objects, $W$ and $V$. $W$ has no loop but its identity, the loops of $V$ are the
+    group $\mathbb Z$, and there is an entrance $h:W\to V$ whose composites $g\circ h$ with the
+    loops $g$ are all distinct; nothing returns from $V$ to $W$. Evaluation is at $W$.
+  individuals:
+    text: >-
+      The individuals are the natural numbers at $W$ and a single one at $V$.
+  sigma:
+    text: >-
+      The interpretation of Σ does not matter.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,26 +35,7 @@ purpose: >-
   and are not absorbed by the entrance, and infinitely many individuals shrink to one. Second-Order Analytic
   Necessitism holds, although □Potential Infinity (type e) fails: the numbers and reals can be taken among
   the propositions, which stay infinite in number.
-sigma_scope: any Σ
-definition: >-
-  The full [[action-model|action model]] on two objects $W$ and $V$. $W$ has no loop but its identity,
-  the loops of $V$ are the group $\mathbb Z$, and there is an entrance $h:W\to V$ whose composites $g\circ
-  h$ with the loops $g$ are all distinct; nothing returns from $V$ to $W$. The individuals are the natural
-  numbers at $W$ and a single one at $V$. Evaluation is at $W$. The interpretation of Σ does not matter.
 meets:
-  full-action-model: >-
-    The domain of each relational type at each object contains every table of extensions on the arrows
-    out of it.
-  full-model: >-
-    The domain of each relational type at each object contains every table of extensions on the arrows
-    out of it.
-  extensionally-full: The model is a full action model.
-  codomain-intensions: The model is a full action model.
-  finite-extension-properties-everywhere: The model is a full action model.
-  identity-singletons: The model is a full action model.
-  rigid-haecceity-disjunctions: >-
-    The model is full, so every disjunction of the haecceities of some tuples is in the domain, and in
-    a full action model these are the rigid relations.
   nonidentity-arrow: 'The entrance $h$: no arrow leads from $V$ back to $W$.'
   unretracted-arrow: 'The entrance $h$: no arrow leads from $V$ back to $W$.'
   epic-arrows: >-

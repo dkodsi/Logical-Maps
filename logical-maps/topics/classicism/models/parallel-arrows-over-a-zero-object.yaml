@@ -1,7 +1,19 @@
 id: parallel-arrows-over-a-zero-object
 name: 'Full action model: parallel arrows over a zero object'
-group: incoming-full-action-models
-settings: {}
+group: full-action-models
+settings:
+  construction: >-
+    There are three objects, $B$, $W$ and $V$. Between any two objects, in either direction, and
+    from each to itself there is a *zero* arrow, and any composite with a zero arrow is a zero
+    arrow; the zero arrow from $B$ to itself is its identity. The only other arrows are the
+    identities of $W$ and $V$ and two parallel arrows $a,b$ from $W$ to $V$. The model is
+    evaluated at $B$.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,27 +37,7 @@ purpose: >-
   and so Gallin Extensional Comprehension, while two parallel arrows between the other objects form a
   self-atom that is not an atom. It shows □Strong Actuality, □Truths are two-hat necessary and Gallin
   Extensional Comprehension together consistent with the failure of □Self-atoms are atoms.
-sigma_scope: any Σ
-definition: >-
-  There are three objects, $B$, $W$ and $V$. Between any two objects, in either direction, and from each
-  to itself there is a *zero* arrow, and any composite with a zero arrow is a zero arrow; the zero arrow
-  from $B$ to itself is its identity. The only other arrows are the identities of $W$ and $V$ and two
-  parallel arrows $a,b$ from $W$ to $V$. There is one individual throughout, and every intension of relational
-  type is admitted, so this is a finite [[full-action-models|full action model]]. It is evaluated at $B$.
-  The constants of Σ denote the top element of their types.
 meets:
-  full-model: Every intension of relational type is admitted at every object.
-  full-action-model: It is an action model with every intension of relational type admitted at every object.
-  extensionally-full: Every intension is admitted, so every set of tuples is an extension at the identity.
-  codomain-intensions: Every intension is admitted, in particular those whose value depends only on the
-    target.
-  identity-singletons: Every proposition is admitted, in particular the singleton of each identity arrow.
-  rigid-haecceity-disjunctions: >-
-    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the rigid
-    relations are exactly these.
-  finite-extension-properties-everywhere: >-
-    Every intension is admitted, in particular one that holds at the identity of just the entities with
-    finite extensions.
   nonidentity-arrow: The zero arrow from $B$ to $W$.
   retractions: Any arrow out of $B$ followed by the zero arrow back is the zero arrow $1_B$.
   coherent-retractions: Let $r_g$ be the zero arrow back; preceded by any arrow it is again zero.
@@ -61,8 +53,6 @@ meets:
   directed-arrows-everywhere: Follow both by zero arrows to one object.
   comparable-free-arrows: The only free arrow out of $B$ is $1_B$.
   uniquely-factored-free-arrows: The only free arrow is $1_B$, and each object has one arrow to $B$.
-  one-individual: There is one individual at every object.
-  finitely-many-individuals-everywhere: There is one individual at every object.
   finitely-many-arrows-everywhere: 3 arrows out of $B$, 6 out of $W$, 4 out of $V$.
   finitely-many-propositions: There are three arrows out of $B$, so eight propositions.
   finitely-many-propositions-somewhere: There are eight at $B$.

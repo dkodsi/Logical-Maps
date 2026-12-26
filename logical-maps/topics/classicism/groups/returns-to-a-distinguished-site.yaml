@@ -1,32 +1,46 @@
 id: returns-to-a-distinguished-site
 name: Returns to a distinguished site
 about: >-
-  In each of these models a root has entrances into further sites, and every site has a [[loops-and-returns|return]]
-  that recovers the whole root entity one started from. The root can therefore attach to an operation
-  the outputs chosen for each input, and Functional Choice holds there. If the entrances are compared
-  modulo a free ultrafilter on the natural numbers, or modulo finite sets, a different member of an infinite
-  relation can be omitted at each index. This prevents any relation with an infinite extension from being
-  weakly rigid at the root.
+  In these models a root has [[roots-and-entrances|entrances]], numbered by an index, into further objects
+  called *sites*, and every site has a [[loops-and-returns|return]] that gives back exactly the root entity
+  one started from. The models of [[reduced-power-retractions]] have the same shape with a single kind of
+  site and the same individuals throughout. Here the sites, their loops and their individuals may vary with
+  the index, and an index may have two sites with arrows between them.
 
 
-  The models of [[reduced-power-retractions]] have the same shape with a single kind of site and the same
-  individuals throughout. Here the sites, their loops and their individuals vary with the index.
+  Two arguments recur. Since the return recovers each input, an operation of the root can be given the
+  outputs chosen for each input, and so Functional Choice holds at the root. And where there are infinitely
+  many indices, so that extensions at the sites are compared for almost all of them only, a relation can
+  omit a different member of an infinite relation at each index, and so every weakly rigid relation at the
+  root is finite.
 
 
-  These models combine stages that grow, as in [[growing-domains-along-elementary-extensions]], with some further arrows:
-  a return to the first site, a root placed in front, or [[terminals|sinks]] placed at the end. The members
-  do not share one construction, and each value below describes its own. Most are close to a model in
-  another group, named in the model's own description.
-
-
-  Models of two sorts. In the first, later objects to which nothing returns supply all small complete
-  Boolean algebras as algebras of propositions, giving Mathematical Possibilism without infinite inextensible
-  relations. In the second, later objects are built within different set universes, so that arithmetic
-  and the continuum hypothesis are contingent.
+  In [[trivial-returns]] there is one site for each number, and the versions differ in the loops at the
+  sites and in the individuals. In [[new-rigid-parts]] each site leads on to a second, where rigid
+  properties have new rigid subrelations. In [[paired-returns]] some proposition at the sites is necessary
+  in the sense of $\Box_5$ without being so in the two-hat sense. In [[nested-returns]] one can go from a
+  site to a second and come back in infinitely many ways. [[nested-small-algebras]] adds to this model
+  arrows from the root to [[terminals|sinks]], which supply all small complete Boolean algebras as algebras
+  of propositions; it is evaluated at a site, where Functional Choice fails and a weakly rigid relation may
+  be infinite. An entrance does not act on root entities where these are compared for almost all indices
+  only, and then the model is not an [[action-model|action model]]. The version of [[paired-returns]] with
+  one index is an action model, and so is the version of [[trivial-returns]] in which all the natural
+  numbers are individuals.
+definition: >-
+  There is a root, and for each index one or more sites. At a relational type an entity of the root is an
+  extension at the root together with a sequence giving, for each index, an extension at each of that
+  index's sites. Two such sequences are identified when they agree, as whole extensions, on a set of
+  indices in a fixed filter. An entity of a site consists of what the site itself requires, for instance an
+  extension for each of its loops, together with an entity of the root. The return reads that root entity,
+  and the loops and other arrows between sites leave it unchanged. The entrance at an index sends a root
+  entity to the entity of the site that has the extensions given at that index and has the original root
+  entity in its second part. Since those extensions depend on the representative chosen, only what happens
+  at almost all indices matters. Relational constants denote top. Unless something else is said below, the
+  root has a single individual, individual constants denote it and its images, and the model is evaluated
+  at the root.
 parameters: {}
 order:
   - trivial-returns
-  - growing-return
   - new-rigid-parts
   - paired-returns
   - nested-returns

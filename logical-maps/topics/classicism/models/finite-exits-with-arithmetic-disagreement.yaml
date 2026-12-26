@@ -1,32 +1,43 @@
 id: finite-exits-with-arithmetic-disagreement
 name: Finite exits with arithmetic or analytical disagreement
-group: incoming-roots-over-internal-hierarchies
+group: roots-over-internal-hierarchies
 settings:
   construction:
     text: >-
-      The objects are $P$, a successor $Q$ of $P$, and after $Q$ one [[terminals|extensionalist sink]]
-      $E_b$ for each natural number $b$ of a set universe $B$; there are no loops or returns, so this
-      is a [[modal-model|modal model]] whose worlds form a tree. There is one individual at every world.
-      $A$ and $B$ are models of Zermelo set theory with Choice: $A$ is transitive and satisfies CH, and
-      $B$ is a countable structure, itself an element of $A$, which satisfies $\neg$CH and denies an arithmetical
-      sentence true in $A$. At $E_b$ the domains are the finite full hierarchy over one individual. A
-      relation at $Q$ consists of an extension, which may be any set of tuples in $B$, and one relation
-      at each $E_b$, chosen by a function in $B$. A relation at $P$ consists of an extension, which may
-      be any set of tuples in $A$, and one relation at $Q$. Transport reads off the relation at the later
-      world. Evaluation point: $P$.
+      Here $A$ is transitive and satisfies CH, and $B$ is a countable structure which satisfies $\neg$CH
+      and denies an arithmetical sentence true in $A$.
+  components:
+    text: >-
+      Two models of Zermelo set theory with Choice are used, $A$ and $B$, and $B$ is an element of $A$.
+      The component is built inside $B$. It has an object $Q$ and, after it, one
+      [[terminals|extensionalist sink]] $E_b$ for each natural number $b$ of $B$. At $E_b$ the domains are
+      the finite full hierarchy over one individual. A relation at $Q$ consists of an extension, which may
+      be any set of tuples in $B$, and one relation at each $E_b$, chosen by a function in $B$.
+  continuum:
+    text: >-
+      $A$ and $B$ disagree about CH.
+  root:
+    text: >-
+      The root is an object $P$ with one [[roots-and-entrances|entrance]], to $Q$, and the arrows this
+      gives to the sinks. There are no loops or returns, so this is a [[modal-model|modal model]] whose
+      worlds form a tree. The root is built inside $A$: a relation at $P$ consists of an extension, which
+      may be any set of tuples in $A$, and one relation at $Q$. Transport reads off the relation at the
+      later world.
+  individuals:
+    text: >-
+      There is one individual at every world.
 parameters:
   construction:
-    text: The objects, the arrows, the admitted relations and the evaluation point.
+    text: The two set models $A$ and $B$.
     generate: true
     values:
       standard:
         label: standard numbers at both main sites
         text: >-
-          As in the main construction, with an object $P$, an object $Q$ after it and finite sinks after
-          $Q$, but with standard numbers at both. Start in $L$. At $Q$ use the set universe $V_{\omega+\omega}$
-          of $L$. Add $\aleph_2$ Cohen reals, and at $P$ use the set universe $V_{\omega\cdot3}$ of the
+          Here the numbers of both are standard. Start in $L$, and let $B$ be the set universe $V_{\omega+\omega}$
+          of $L$. Add $\aleph_2$ Cohen reals, and let $A$ be the set universe $V_{\omega\cdot3}$ of the
           extension, of which the first is an element. So CH and the statement that every real is constructible
-          hold at $Q$ and fail at $P$. There is one sink for each natural number. Evaluation point: $P$.
+          hold at $Q$ and fail at $P$. There is one sink for each natural number.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -55,7 +66,8 @@ purpose: >-
   holds, vacuously, because no type is necessarily infinite. The variant with standard numbers at both
   objects keeps the failure for CH and for analysis while restoring Necessity of Arithmetic.
 sigma_scope: any Σ
-definition: '{{construction}}'
+definition: >-
+  {{construction}}
 meets:
   one-individual: There is one individual at $P$, at $Q$ and at every sink.
   dead-end-arrows-everywhere: $P$ and $Q$ have an arrow to each sink $E_b$, which has only its identity
@@ -137,8 +149,7 @@ arguments:
       - non-contingency-of-ch
     writeup: finite-exits-with-arithmetic-disagreement
     text: >-
-      A singleton at one terminal index remains a singleton or becomes empty. Every main site sees a finite
-      terminal, defeating the boxed guard for Arithmetic Necessitism. The main sites disagree on CH.
+      A singleton at one sink remains a singleton or becomes empty. Every main site sees a finite sink, defeating the boxed guard for Arithmetic Necessitism. The main sites disagree on CH.
   - id: nonstandard
     when:
       construction: own

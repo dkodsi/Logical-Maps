@@ -1,9 +1,10 @@
 id: incoming-pinned-coefficients-with-free-words
 name: 'Incoming: Pinned coefficients with free words'
 about: >-
-  In each of these models an arrow has a grade, a delay, or a sequence of delayed steps as well as an
-  action. What an arrow does to a given point, or whether a test comes out true, depends on how much delay
-  there has been. The three constructions are otherwise independent.
+  A one-object model whose arrows are maps on [[words-and-coefficients|index points]] together with a
+  grade, a number that is added when arrows are composed. An index point reacts only when the grade has
+  passed its delay. An entity depends on the grade and on the arrow's values at finitely many index
+  points, its [[pins-and-supports|pin]].
 parameters: {}
 order:
   - graded-maps-with-delayed-site-copies

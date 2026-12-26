@@ -2,6 +2,7 @@ id: arrival-growth
 name: Free arrival at growing domains
 group: growing-domains-along-elementary-extensions
 settings:
+  objects: growing
   construction: propositions
 parameters:
   construction:
@@ -53,7 +54,8 @@ purpose: >-
   is necessary. With a single propositional constant, the stronger principle of Possibly Witnessed Possibility
   holds as well, still without Possible Infinity at type $e$.
 sigma_scope: One nonlogical constant of type t.
-definition: '{{construction}}'
+definition: >-
+  The stages just described come after a further object, the *root*. {{construction}}
 meets:
   actual-world-isolated-everywhere: >-
     At the root an entity gives an extension and an entity of the growing model independently for each

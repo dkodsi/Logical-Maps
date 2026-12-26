@@ -25,14 +25,13 @@ purpose: >-
   and the continuum hypothesis and □Finite Weak Inextensibility is kept.
 sigma_scope: any Σ
 definition: >-
-  There are two main objects, each with its own words, and arrows between them in both directions; all
-  this is as in [[recurrent-priorities]], where a word has the effect of its first letter of least priority.
-  It is not literally an [[action-model|action model]]. Take the version of [[recurrent-priorities]] with
-  the cofinite filter on columns, with a single individual at both objects. The first object also has
-  infinitely many exits, one for each of its natural numbers, each leading to a [[terminals|sink]] that
-  is the full one-world model on one individual. An entity at the first object has an arbitrary component
-  at each of these sinks, and the priority letters do not change it. The evaluation point is the first
-  object. Relational constants denote top.
+  Take the version of [[recurrent-priorities]] with the cofinite filter on columns, so that "almost all"
+  columns are all but finitely many, and with a single individual at both of its objects. These have arrows
+  between them in both directions and moves of their own, and a word of moves has the effect of its first
+  one of least priority. The main object is the first of the two. It has infinitely many exits, one for
+  each of its natural numbers, each leading to a [[terminals|sink]] that is the full one-world model on
+  one individual. An entity at the main object has an arbitrary component at each of these sinks. The
+  evaluation point is the identity of the main object. Relational constants denote top.
 meets:
   one-individual: Every object, exits included, has one individual.
   omission-after-fresh-moves: As in [[recurrent-priorities]], with $X$ top at the sinks, where every type

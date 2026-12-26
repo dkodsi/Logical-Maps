@@ -1,7 +1,22 @@
 id: a-group-entrance-with-rigid-continuum-sized-fields
 name: An entrance to the integers with a new individual
-group: incoming-full-action-models
-settings: {}
+group: full-action-models
+settings:
+  construction: >-
+    There are two objects, $r$ and $s$. The arrows from $s$ to itself are the integers, composed
+    by addition. The arrows from $r$ to $s$ are $h_i$ for each integer $i$, with $m\circ
+    h_i=h_{m+i}$. The only arrow from $r$ to itself is the identity, and nothing leads from $s$
+    back to $r$. So once $r$ has been left, every later position can be reached from every other.
+    The evaluation point is the identity arrow of $r$.
+  individuals:
+    text: >-
+      There is one individual at $r$ and there are two at $s$. Every $h_i$ sends the individual
+      at $r$ to the same one of these, and the integers fix both.
+  sigma:
+    text: >-
+      Every relational constant of Σ denotes the top element of its type, and every individual
+      constant denotes the individual at $r$.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,27 +40,7 @@ purpose: >-
   than its source. The integers supply continuum many propositions that no move identifies, which gives
   Second-Order Analytic Necessitism, and Mathematical Possibilism holds too. B for pure sentences fails,
   since only the root has exactly one individual.
-sigma_scope: any Σ
-definition: >-
-  There are two objects, $r$ and $s$, and the model is a [[full-action-models|full action model]]: every
-  intension over them is admitted. The arrows from $s$ to itself are the integers, composed by addition.
-  The arrows from $r$ to $s$ are $h_i$ for each integer $i$, with $m\circ h_i=h_{m+i}$. The only arrow
-  from $r$ to itself is the identity, and nothing leads from $s$ back to $r$. So once $r$ has been left,
-  every later position can be reached from every other.
-
-
-  There is one individual at $r$ and there are two at $s$. Every $h_i$ sends the individual at $r$ to
-  the same one of these, and the integers fix both.
-
-
-  The evaluation point is the identity arrow of $r$. Every relational constant of Σ denotes the top element
-  of its type, and every individual constant denotes the individual at $r$.
 meets:
-  full-model: The model is a full action model.
-  full-action-model: The model is a full action model.
-  extensionally-full: The model is a full action model.
-  codomain-intensions: The model is a full action model.
-  finite-extension-properties-everywhere: The model is a full action model.
   infinitely-many-propositions: >-
     At both objects the propositions are all sets of arrows out, and these arrows are infinitely many.
   infinitely-many-propositions-everywhere: >-
@@ -57,7 +52,6 @@ meets:
     no arrow leads from $s$ back to $r$.
   actuality-contingent: The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
   irreversible-arrow: The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
-  identity-singletons: The model is full.
   unique-retractions-everywhere: >-
     Nothing returns to $r$, so out of $r$ only the identity has a retraction, itself. The arrows of $s$
     to itself form a group.

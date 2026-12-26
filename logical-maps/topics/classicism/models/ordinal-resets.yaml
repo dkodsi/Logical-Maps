@@ -25,22 +25,17 @@ purpose: >-
   markers.
 sigma_scope: any Σ
 definition: >-
-  There is one object. Worlds are finite words in three kinds of move: $H_{i,n}$, with a countable ordinal
-  $i$ as its index and $n\in\mathbb N$; a *reset* $J_{i,B}$, with an index $i$ and a closed sentence $B$;
-  and a *cut* $S_L$, which erases all markers outside the finite set $L$. A *marker* is a sequence of
-  points of $I\times\mathbb Z$, for a fixed uncountable set $I$. An entity of relational type is given
-  by a table of extensions produced by a system of *states*. Each state has an extension, a countable
-  ordinal *height* and a finite set of markers. Moves of index at least the height change nothing; the
-  others lead to a state whose height is at most their index. After $H_{i,n}$ and then any cut and any
-  $H_{k,m}$ with $k<i$, the state no longer depends on $n$. Each state must be invariant under every permutation
-  of $I$ combined with translations of the copies of $\mathbb Z$ that fixes the points occurring in its
-  markers. Two tables give the same entity if they agree on a tree that at each of its words keeps every
-  cut and reset and, for each $i$, all but finitely many $H_{i,n}$; what is true throughout such a tree
-  is necessary. Evaluation is at the empty word. This is an interpretation of the terms and not literally
-  an [[action-model|action model]]: a single $H_{i,n}$ acts on tables, but not on entities. For each pattern
-  of a sentence $B$ that some assignment to its constants makes true, one such assignment is chosen; a
-  constant has a default extension until a reset $J_{i,B}$ of a suitable index $i$, and from then on behaves
-  as the assignment chosen for $B$ says ([[gluing|glued constants]]).
+  There is one object, of the kind $R$. A *marker* is a sequence of points of $I\times\mathbb Z$, for
+  a fixed uncountable set $I$, and there is a third kind of move, a *cut* $S_L$ for each finite set $L$
+  of markers, which erases all markers outside $L$. Each state also has a finite set of markers. After
+  $H_{i,n}$ and then any cut and any $H_{k,m}$ with $k<i$, the state no longer depends on $n$. Each state
+  must be invariant under every permutation of $I$ combined with translations of the copies of $\mathbb
+  Z$ that fixes the points occurring in its markers. Evaluation is at the empty word.
+
+
+  For each pattern of a sentence $B$ that some assignment to its constants makes true, one such assignment
+  is chosen; a constant has a default extension until a reset $J_{i,B}$ of a suitable index $i$, and from
+  then on behaves as the assignment chosen for $B$ says ([[gluing|glued constants]]).
 meets:
   no-atoms-anywhere: >-
     Let $p$ be a proposition that is not bottom, and take two resets $J_{i,B}$ and $J_{i,B'}$ whose index

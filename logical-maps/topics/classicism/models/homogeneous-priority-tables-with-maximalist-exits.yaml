@@ -74,19 +74,18 @@ definition: >-
   {{construction}}
 
 
-  At the labelled object, the priorities are the pairs of a countable ordinal and a rational number, ordered
-  lexicographically. An arrow is a finite sequence of letters together with a bit. A letter has a priority
-  $j$, a column $n$, and possibly a label $(b,d)$, where $b$ is a priority below $j$ and $d$ is 0 or 1.
-  The sequence has the same effect as its first letter of least priority, and bits are added modulo 2.
-  No arrow moves the individuals.
+  At the *labelled object*, which is the main object unless another is mentioned above, the priorities
+  are the pairs of a countable ordinal and a rational number, ordered lexicographically. An arrow is a
+  finite sequence of letters together with a bit. A letter has a priority $j$, a column $n$, and possibly
+  a label $(b,d)$, where $b$ is a priority below $j$ and $d$ is 0 or 1. The sequence has the same effect
+  as its first letter of least priority, and bits are added modulo 2. No arrow moves the individuals.
 
 
   An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities;
   for each bit, the set must be the same at the identity and at all letters above some priority. Two tables
   give the same entity when they agree at the identity with each bit and, for each bit, priority and label
-  (or lack of one) separately, in almost all columns according to a fixed nonprincipal ultrafilter. An
-  entity also has a component at each exit, compared exactly and changed by no letter. So this is not
-  literally an [[action-model|action model]].
+  (or lack of one) separately, in almost all columns according to a fixed nonprincipal ultrafilter. Components
+  at exits are compared exactly.
 
 
   The symmetries are the order automorphisms of the priorities and, for each priority $b$, the flip that

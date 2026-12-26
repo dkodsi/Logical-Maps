@@ -1,7 +1,8 @@
 id: two-terminal-actions-with-a-common-entrance-limit
 name: Two terminal actions with a common entrance limit
 group: converging-entrances-and-shifts
-settings: {}
+settings:
+  approach: entrances
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,16 +28,12 @@ purpose: >-
   the limit entrance; at the second object nothing reconciles them.
 sigma_scope: any Σ
 definition: >-
-  There are two objects, a root whose only loop is its identity and a second object; no arrow returns
-  to the root. Each has one individual. An entity of relational type is given by an extension at each
-  arrow out, a set of tuples from the domains at the arrow's target, and transport is precomposition.
-  Every actual extension is allowed at both objects; restrictions concern the other extensions, and always
-  compare whole extensions, not single tuples. Evaluate at the root. The second object $B$ has as loops
-  the natural numbers under addition and two further loops $z_0,z_1$, with $m\circ z_i=z_i$ for every
-  loop $m$, and $z_i\circ n=z_i$ for every natural number $n$. The entrances from the root $R$ to $B$
-  are $s_i$ for $i\in\mathbb N\cup\{\infty\}$, with $n\circ s_i=s_{i+n}$ and $z_0\circ s_i=z_1\circ s_i=s_\infty$,
-  where $\infty+n=\infty$. Every profile is admitted at $B$. An entity at $R$ is admitted when its whole
-  value along $s_i$ equals its whole value along $s_\infty$ for all but finitely many $i$.
+  The second object $B$ has as loops the natural numbers under addition and two further loops
+  $z_0,z_1$, with $m\circ z_i=z_i$ for every loop $m$, and $z_i\circ n=z_i$ for every natural number
+  $n$. The entrances from the root $R$ to $B$ are $s_i$ for $i\in\mathbb N\cup\{\infty\}$, with
+  $n\circ s_i=s_{i+n}$ and $z_0\circ s_i=z_1\circ s_i=s_\infty$, where $\infty+n=\infty$. Every
+  profile is admitted at $B$. An entity at $R$ is admitted when its whole value along $s_i$ equals
+  its whole value along $s_\infty$ for all but finitely many $i$.
 meets:
   infinitely-many-propositions: >-
     At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those true just

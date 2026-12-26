@@ -27,19 +27,19 @@ purpose: >-
   atoms and of □Atoms are self-atoms (type t). The proposition true just at the arrows $(w,1_H)$ to the
   sink becomes an atom wherever it is true, but splits at the root.
 definition: >-
-  Let $I$ be a countably infinite alphabet. The root $A$ has the finite words over $I$ as loops. The other
-  object, $B$, has as loops the monoid $H=(\mathbb R,+)\times\{1,d\}$ with $d^2=d$. The arrows $A\to B$
-  are the pairs $(w,h)$ of a word, traversed first, and an element of $H$; nothing returns. There is one
-  individual at each object. An entity of relational type is given by an extension at each arrow out,
-  and transport is precomposition; at $B$ every such profile is admitted. At $A$ admission is governed
-  by a *template*, a function $T$ assigning to each word a finite set of letters, such that the values
-  of $T$ after $wi$ are the same as after $w$ whenever $i\notin T(w)$. An entity is admitted when some
-  template $T$ satisfies two conditions: its transports along $wi$ and along $w$ are the same whenever
-  $i\notin T(w)$; and it is fixed by every automorphism $g$ of the tree of words that, at each word $w$,
-  fixes the letters in $T(w)$ and, for all but finitely many letters $i$, acts below $wi$ as it does below
-  $w$. (Automorphisms act on words, hence on arrows and on tuples in extensions, leaving $h$ in $(w,h)$
-  unchanged.) Relational constants have empty extensions, and individual constants denote the one individual.
-  Evaluate at the identity of $A$.
+  Let $I$ be a countably infinite alphabet. The root $A$ has the finite words over $I$ as loops. The
+  other object, $B$, has as loops the monoid $H=(\mathbb R,+)\times\{1,d\}$ with $d^2=d$. The arrows
+  $A\to B$ are the pairs $(w,h)$ of a word, traversed first, and an element of $H$; nothing returns.
+  There is one individual at each object. At $B$ every assignment of extensions to the arrows out is
+  admitted. At $A$ admission is governed by a *template*, a function $T$ assigning to each word a
+  finite set of letters, such that the values of $T$ after $wi$ are the same as after $w$ whenever
+  $i\notin T(w)$. An entity is admitted when some template $T$ satisfies two conditions: its
+  transports along $wi$ and along $w$ are the same whenever $i\notin T(w)$; and it is fixed by every
+  automorphism $g$ of the tree of words that, at each word $w$, fixes the letters in $T(w)$ and, for
+  all but finitely many letters $i$, acts below $wi$ as it does below $w$. (Automorphisms act on
+  words, hence on arrows and on tuples in extensions, leaving $h$ in $(w,h)$ unchanged.) Relational
+  constants have empty extensions, and individual constants denote the one individual. Evaluate at
+  the identity of $A$.
 sigma_scope: any Σ
 meets:
   one-individual: By construction.

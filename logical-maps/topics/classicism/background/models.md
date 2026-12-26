@@ -15,7 +15,7 @@ available tables, or both. These examples mark the main changes of method.
 |---|---|---|
 | Which observations merge | [[full-action-models]] | Equations between arrows alone, with all tables available |
 | Which choices are possible | [[externally-supported-action-models]] | The stabilizer of a world, even with identity transport |
-| Independent witnesses | [[continuations-that-agree-after-an-entrance]] | Which coordinates of a name can be prescribed independently |
+| Independent witnesses | [[roots-with-a-free-choice-of-parameters]] | Which coordinates of a name can be prescribed independently |
 | Simultaneous possibility | [[finite-witness-trees]] | Assignments on disjoint branches of one tree |
 | Recovery on return | [[forks-and-split-returns]] | Whether a section has one inverse or several |
 | Newly available arguments | [[integer-stages]] | Which individuals appear as the stage changes |

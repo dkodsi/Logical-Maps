@@ -1,7 +1,8 @@
 id: paired-prefix-cuts
 name: Paired sites with comparable cuts at W
 group: cuts-with-a-fresh-point
-settings: {}
+settings:
+  points: pairs
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -28,25 +29,18 @@ purpose: >-
   the two necessities.
 sigma_scope: any Σ
 definition: >-
-  There are two main objects, $W$ and $V$. Each has a set of [[words-and-coefficients|index points]],
-  which are not individuals. At $W$ they come in pairs $\{b_i,b'_i\}$, for $i$ in a linearly ordered set.
-  $V$ has the same pairs and one or more extra unpaired points. Arrows are functions on index points,
-  composed as functions. A *cut* keeps the pairs in some initial segment of the order distinct and collapses
-  each of the others. There are cuts from either object to either, and an inclusion $W\to V$. Evaluate
-  at $W$.
-
-
-  The pairs are indexed by $\mathbb N$, and $V$ has one extra point $*$. The arrows between $W$ and $V$
-  are the identities, the inclusion, and the cuts $T_{n,z}$, which fix each point in a pair of index below
-  $n$ and send every other point (including $*$) to the single point $z$; here $z$ is $*$ or belongs to
-  a pair of index at least $n$. There is also an [[terminals|extensionalist sink]] $o$, with one arrow
-  to it from each object.
+  The pairs are indexed by $\mathbb N$, and $V$ has one extra point $*$. The arrows between $W$ and
+  $V$ are the identities, the inclusion, and the cuts $T_{n,z}$, which fix each point in a pair of
+  index below $n$ and send every other point (including $*$) to the single point $z$; here $z$ is $*$
+  or belongs to a pair of index at least $n$. There is also an [[terminals|extensionalist sink]] $o$,
+  with one arrow to it from each object.
 
 
   There is one individual at each object. An entity of relational type assigns to each outgoing arrow
-  an extension over the domains at its target. It is admitted if some finite set of index points [[pinning|pins]]
-  its extensions at the arrows into $W$ and $V$: they agree for arrows with the same target that agree
-  on that set. The extension at the arrow to $o$ is unrestricted. Relational constants denote top.
+  an extension over the domains at its target. It is admitted if some finite set of index points
+  [[pinning|pins]] its extensions at the arrows into $W$ and $V$: they agree for arrows with the same
+  target that agree on that set. The extension at the arrow to $o$ is unrestricted. Relational
+  constants denote top. Evaluate at $W$.
 meets:
   one-individual: There is one individual at each object.
   finitely-many-individuals-everywhere: There is one individual at each object.

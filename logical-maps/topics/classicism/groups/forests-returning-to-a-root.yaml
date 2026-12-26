@@ -1,17 +1,25 @@
 id: forests-returning-to-a-root
 name: Forests returning to a root
 about: >-
-  These models combine the root of [[reduced-power-retraction]], where moves can lift any entity, with
-  the layers of [[reduced-power-stack]], where each entrance has its own forecast. A root entity is an
-  exact table, with nothing identified, that records its extensions after every finite sequence of loops
-  and entrances; a loop, and an entrance followed by returns to the root, take it to a later part of its
-  own table. The requirement that all but countably many loops leave an entity as it was does the work
-  of a [[loops-and-returns|return]] that undoes an entrance. So finiteness of inextensible relations carries
-  back from the layers to the root, while each single move is onto, which gives the Barcan Formula at
-  the root. The seven versions rest on three ideas: `full`, `symmetric` and `saturated-order` vary the
-  loops and the entities admitted; `paired` and `unpaired` add maps that are not onto, each approached
-  by a sequence of maps that are; `new-parts` and `arithmetic` attach other models, likewise by converging
-  sequences of arrows.
+  One model in seven versions, which puts a new root before the stages of [[reduced-power-stack]]. After an
+  entrance from the root one is in a stack: the entrances from there on are compared only up to almost all
+  of them, and [[loops-and-returns|returns]] lead back, in the end to the root. At the root itself nothing
+  is identified. A root entity is an exact table of extensions, one for each finite sequence of loops and
+  for each such sequence followed by entrances; a loop, or an entrance followed by returns to the root,
+  takes the entity to a later part of its own table. It is required that at every point all but countably
+  many of the loops leave the entity as it is.
+
+
+  This requirement replaces the return that undoes an entrance. Inextensible relations are finite in the
+  stack, and since some loop and entrance followed by returns gives back the root entity unchanged, the
+  finiteness carries back to the root (in every version but one). At the same time every single move from
+  the root is onto, or is matched for each entity by one that is, so the Barcan Formula holds at the root.
+  The versions vary this in three ways. Two change the loops and admit only entities with a symmetry. Two
+  add maps that are not onto, respecting a division of points or of individuals into pairs; each such map
+  is approached by a sequence of maps that are onto. The last two attach other models, reached by sequences
+  of arrows that converge in the same way: one in order that Rigid Power should not be necessary, one in
+  order that arithmetic and CH should be contingent. No version is an [[action-model|action model]],
+  because of the comparison of entrances in the stack.
 parameters: {}
 order:
   - return-forest

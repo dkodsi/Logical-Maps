@@ -1,7 +1,49 @@
 id: ground-forecasts-with-frozen-stack-returns
 name: Ground forecasts with frozen stack returns
-group: incoming-reduced-power-retractions
-settings: {}
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in $L$, with a free ultrafilter $U$ on the natural numbers, and consider the extension by
+      $\aleph_2$ Cohen reals, handled by names.
+  stages:
+    text: >-
+      There are two layers: the root $A$, in $L$, and the site $B$, in the Cohen extension. An
+      [[roots-and-entrances|entrance]] leads from $A$ to $B$ and a [[loops-and-returns|return]] from $B$
+      to $A$; at $B$ there is besides a stack of entrances and returns, as in [[reduced-power-stack]].
+  bound:
+    text: >-
+      The entrance indices are the natural numbers, and sets of them are compared by $U$.
+  coordinates:
+    text: >-
+      An entity of relational type at $A$ is an extension at $A$ together with a *forecast*: a sequence in
+      $L$ of names for tables of the kind used at $B$, two sequences being identified when they are forced
+      to agree at $U$-almost all indices.
+  loops: none
+  return:
+    text: >-
+      A relational entity at $B$ has two components. The first is a table giving an extension at $B$ for
+      each finite sequence of returns and entrances of the stack, two tables being identified when they
+      agree along almost all sequences in the sense of a free ultrafilter in the Cohen extension. The
+      second is an $A$-entity, which no move of the stack changes; the return from $B$ to $A$ gives this
+      second component.
+  entrances:
+    text: >-
+      The entrance at index $n$ from $A$ to $B$ takes $a$ to the pair of the $n$th table of its forecast
+      and $a$ itself. A proposition is necessary at $A$ when it is true there and, for $U$-almost all $n$,
+      its $n$th table is forced to be true along almost all sequences of moves. The structure so defined
+      is a model of Classicism in the general sense, not an [[action-model|action model]].
+  excursion:
+    text: >-
+      It is these entrances that pass to the forcing extension; there is no further forcing entrance.
+  columns:
+    text: >-
+      All of them pass to the one extension by $\aleph_2$ Cohen reals.
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are the natural numbers at both layers.
+  names: zero-top
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -30,28 +72,10 @@ purpose: >-
   Inextensibility and Finite Weak Rigidity are necessary, although the two layers disagree about constructibility
   and about CH.
 sigma_scope: any Σ
-definition: >-
-  Work in $L$, with a free ultrafilter $U$ on the natural numbers, and consider the extension by $\aleph_2$
-  Cohen reals, handled by names. There are two layers: $A$, in $L$, and $B$, in the Cohen extension. The
-  individuals are the natural numbers at both. A relational entity at $B$ has two components. The first
-  is a table giving an extension at $B$ for each finite sequence of [[loops-and-returns|returns]] and
-  [[roots-and-entrances|entrances]], as in [[reduced-power-stack]], two tables being identified when they
-  agree along almost all sequences in the sense of a free ultrafilter in the Cohen extension. The second
-  is an $A$-entity, which no move of the stack changes. An entity at $A$ is an extension at $A$ together
-  with a *forecast*: a sequence in $L$ of names for such tables, two sequences being identified when they
-  are forced to agree at $U$-almost all indices.
-
-
-  The entrance at index $n$ from $A$ to $B$ takes $a$ to the pair of the $n$th table of its forecast and
-  $a$ itself; the return from $B$ to $A$ gives the second component. A proposition is necessary at $A$
-  when it is true there and, for $U$-almost all $n$, its $n$th table is forced to be true along almost
-  all sequences of moves. The model is evaluated at $A$. Individual constants denote $0$ and relational
-  constants top. The structure so defined is a model of Classicism in the general sense, not an [[action-model|action
-  model]].
 meets:
-  direct: >-
-    Omit in the initial row of each forced forecast. Every shift preserves the old return and the other
-    rows stay full.
+  separate-omissions-at-entrances: >-
+    Omit in the first extension of each table that the forecast names. Every move of the stack leaves the
+    $A$-entity unchanged, and the other extensions stay full.
   finite-extension-properties-everywhere: >-
     At $A$ every set in $L$ of tuples is the actual extension of some entity, and at $B$ every set of
     tuples in the Cohen extension. Identity is literal, and whether a set is finite does not depend on

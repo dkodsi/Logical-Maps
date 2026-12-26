@@ -11,7 +11,10 @@ parameters:
       ultra:
         label: group exit
         text: >-
-          Let $K$ be the group model just described. One new object is added in front of it. A relation
+          Let $K$ be a countable one-object model whose arrows form a group. It has one individual and infinitely
+          many propositions, no atoms at any relational type and no real number structure at any type, Relational
+          Choice fails in it for relations between propositions, and it denies an arithmetical statement of
+          consistency that is true of the standard numbers. One new object is added in front of it. A relation
           there consists of a *priority table* and an arbitrary entity of $K$ of the same type, its coordinate
           at $K$. A priority table gives an extension to the empty word, its actual extension, and one
           to each letter $(a,n)$, for $a<\omega_1$ and $n\in\mathbb N$; every set of tuples is allowed
@@ -27,7 +30,11 @@ parameters:
       cofinite:
         label: group exit with clopen projections
         text: >-
-          Let $K$ be the group model just described. Build levels $1,2,\ldots$ in front of it. A relation
+          Let $K$ be the group model of the version `ultra`: a countable one-object model whose arrows form
+          a group, with one individual, infinitely many propositions, no atoms at any relational type and
+          no real number structure at any type, in which Relational Choice fails for relations between propositions,
+          and which denies an arithmetical statement of consistency that is true of the standard numbers.
+          Build levels $1,2,\ldots$ in front of it. A relation
           at a level consists of a priority table, defined as for the single group exit except that tables
           are compared modulo finite sets of columns, and, for $K$ and for each earlier level, a locally
           constant function from Cantor space to the relations of the same type there. Each point of Cantor
@@ -150,8 +157,7 @@ arguments:
     text: >-
       Enumerate the consequences at counting type $t$ of the selected recursive theory. Its standard example
       certifies consistency, but second incompleteness gives an exit denying that very sentence. The added
-      stages have natural individuals and scalar row indicators. Moving omissions along a higher priority
-      row exclude infinite weakly inextensible extensions at the source.
+      stages have natural individuals and indicators of the priorities among the propositions. Moving omissions along the columns of a higher priority exclude infinite weakly inextensible extensions at the source.
   - id: group-exit
     when:
       construction:
@@ -183,7 +189,7 @@ arguments:
       - necessary-atomlessness
       - necessary-axiom-of-infinity-e
     text: >-
-      A fresh Cohen class splits nonzero rows and escapes any proposed coding of all reals. Absence of
+      A fresh Cohen class splits whatever is nonzero at a priority and escapes any proposed coding of all reals. Absence of
       real structures, the finite omission bound and individual infinity also hold throughout the chosen
       exit.
   - id: single-projection
@@ -213,7 +219,7 @@ arguments:
     text: >-
       A possible pure existential assertion reaches a witness at some level or the base. Assign finitely
       many witnesses on disjoint clopen cylinders and apply compactness. Clopen splitting handles nonzero
-      projections, row splitting handles occupied local tables, and the base is atomless.
+      projections, splitting at one priority handles occupied local tables, and the base is atomless.
   - id: a-consistency-statement-lost
     when:
       construction:

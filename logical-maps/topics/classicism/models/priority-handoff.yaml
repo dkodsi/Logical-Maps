@@ -105,16 +105,11 @@ sees:
       is necessary is true at the exit. The exit leads to the evaluation point of [[symmetric-finite-image-target]]
       with one individual.
 definition: >-
-  The evaluation point is the identity at a new object. An arrow from this object to itself is a finite
-  sequence of letters $(i,n)$, with $i$ a countable ordinal, the *priority*, and $n$ a natural number,
-  the *column*; it has the effect of its first letter of least priority. No arrow moves the individuals.
-  An entity of relational type is given by a table, which assigns to each such sequence any set of tuples
-  of entities; the set at the empty sequence is the actual extension, and from some countable ordinal
-  on the set at $(i,n)$ is the same. Two tables count as the same when they agree at the empty sequence
-  and, for each priority separately, in almost all columns according to a fixed nonprincipal ultrafilter.
-  So this is not literally an [[action-model|action model]]. The new object also has exits ([[roots-and-entrances|arrows
-  to other models]]), and an entity has a component at each, independent of its table and unchanged by
-  the letters. {{target}}
+  The priorities are the countable ordinals. Every arrow from the main object to itself is the identity
+  or a move, so a finite sequence of moves has the effect of its first one of least priority. No move
+  changes the individuals. Any set of tuples may occur in a table. "Almost all" is taken in the sense
+  of a fixed nonprincipal ultrafilter on the columns. The evaluation point is the identity. An entity's
+  component at an exit is independent of its table. {{target}}
 meets:
   one-individual:
     when:

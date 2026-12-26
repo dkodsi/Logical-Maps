@@ -2,6 +2,15 @@ id: hidden-limit-discrete
 name: Grades with a hidden endpoint
 group: settling-words
 settings:
+  arrows:
+    text: >-
+      Each arrow has a *grade*, an ordinal at most $\Omega=\omega+\omega$; grades compose by ordinal
+      addition, the earlier arrow on the left, any sum beyond $\Omega$ being $\Omega$.
+  settlement:
+    text: >-
+      It is admitted when there are a set $E$ and a number $N$ such that its extension is $E$ at
+      every arrow of finite grade at least $N$, and at every arrow of grade $\omega+n$ with $n\ge N$
+      is the same as at $\Omega$. Relational constants of Σ denote top.
   grades: discrete
 parameters:
   grades:
@@ -50,13 +59,7 @@ purpose: >-
   hold; with an interval of arrows per grade □Atomlessness holds and Weakly Inextensible Comprehension
   fails.
 definition: >-
-  There is one object with one individual. Each arrow has a *grade*, an ordinal at most $\Omega=\omega+\omega$;
-  grades compose by ordinal addition, the earlier arrow on the left, any sum beyond $\Omega$ being $\Omega$.
-  {{grades}} An entity of relational type assigns an extension to each arrow, and transport is precomposition.
-  It is admitted when there are a set $E$ and a number $N$ such that its extension is $E$ at every arrow
-  of finite grade at least $N$, and at every arrow of grade $\omega+n$ with $n\ge N$ is the same as at
-  $\Omega$. Relational constants of Σ denote top and individual constants the one individual. Evaluate
-  at the identity.
+  {{grades}}
 meets:
   actual-world-isolated-everywhere:
     when:

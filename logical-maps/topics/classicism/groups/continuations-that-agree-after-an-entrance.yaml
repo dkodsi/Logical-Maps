@@ -1,29 +1,33 @@
 id: continuations-that-agree-after-an-entrance
 name: Continuations that agree after an entrance
 about: >-
-  Models evaluated at an object $W$ with an arrow $h$ after which two or more later arrows $j,j^{\prime}$
-  agree: $j\circ h=j^{\prime}\circ h$. An entity at the target of $h$ may take different values at $j$
-  and $j^{\prime}$, but the transport of an entity of $W$ cannot. So BF fails at the type of such an entity.
-  The members use this in different ways: to keep the propositions at the evaluation object few or comparable,
-  or to make something that is an atom, or a self-atom, there split when it is carried along $h$.
+  These models are built on arrows that become equal, or indistinguishable, when they are composed
+  with a further arrow. In all but one there is an arrow $h$ from the evaluation object to a later
+  one, and two arrows $j,j^{\prime}$ out of its target (one of which may be the identity), such that
+  an entity of the evaluation object says the same after $h$ and $j$ as after $h$ and $j^{\prime}$:
+  either because $j\circ h=j^{\prime}\circ h$, or because only such entities are admitted. At the
+  target of $h$ some propositions distinguish $j$ from $j^{\prime}$. These are not the transports of
+  anything, so BF (type t) fails; and the true proposition that is strongest at one object may split
+  at another, so that □Strong Actuality fails.
 
 
-  [[finite-collapsed-entrance]], [[parallel-arrows-over-a-zero-object]] and [[infinite-collapsed-fork]]
-  are [[full-action-models|full action models]]. The others restrict the relational entities.
+  [[atomic-two-returns]] is the simplest: $j$ and $j^{\prime}$ are two [[loops-and-returns|returns]]
+  that undo the same arrow. [[atomic-returns-with-terminal]] adds a [[terminals|sink]] and
+  infinitely many individuals, and [[recurrent-approximations-to-cantor-many-split-entrances]] a
+  Cantor family of arrows and a way back to the evaluation object. In
+  [[ideal-arrows-and-indistinguishable-exits]] $h$ belongs to a system of labelled arrows, running
+  between any two objects, which absorb a loop at the last object.
 
 
-  These models are built around an arrow, the *entrance*, that remains the same when it is followed by
-  certain other arrows. So no relation at its source distinguishes those arrows, although relations at
-  its target do. In most of them there is also a way back. If the entrance has a single left inverse,
-  relations at the source can be recovered from their transports, and when all intensions are admitted
-  this gives Functional Choice there. If it has two, they split the only true atom at its source, so Strong
-  Actuality fails there. An arrow back that is not a left inverse need not recover anything. The members
-  differ in the category, in which intensions are admitted, and in what the constants denote.
+  In [[cantor-entrances-with-common-continuations]] it is the entrances that cannot be told apart by
+  what follows them: arrows labelled by the points of Cantor space all have the same continuations.
+  There □BF holds, but a proposition true on arrival at the middle object divides at the evaluation
+  object and not once one has arrived. □Strong Actuality fails there too.
 parameters: {}
 order:
   - atomic-two-returns
   - atomic-returns-with-terminal
-  - cantor-entrances-with-common-continuations
-  - ideal-arrows-and-indistinguishable-exits
   - recurrent-approximations-to-cantor-many-split-entrances
+  - ideal-arrows-and-indistinguishable-exits
+  - cantor-entrances-with-common-continuations
 arguments: []

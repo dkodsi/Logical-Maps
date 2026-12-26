@@ -4,13 +4,19 @@ certificate:
   source_id: misc
   produced_by: Cian Dorr, 11 October 2026 (the construction and the verdicts on BF)
   recorded_by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 11 October 2026
-  checked_by: []
+  checked_by:
+  - >-
+    The version with infinitely many new individuals. GPT-6.3 Astra (OpenAI), prompted by Daniel
+    Kodsi, independent mathematical review, 24 December 2026
   date: '2026-10-11'
   lean: stated
 sources:
 - Cian Dorr, suggestion of 11 October 2026, in conversation with Claude Opus 5.5 (Anthropic).
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite entrances and individual infinity, 24 December
+  2026 (the version with infinitely many new individuals).
 source_names:
 - Dorr 11 Oct
+- Astra via Kodsi, 24 Dec
 references:
 - paper: bacon-dorr-classicism
   role: background
@@ -23,12 +29,33 @@ settings:
     the category of [[full-two-object-chain]]. Evaluated at the identity of $W_0$.
   individuals:
     text: >-
-      Individuals, fixed for this record: $\{a\}$ at $W_0$ and $\{b,c\}$ at $W_1$; $f$ sends $a$ to
-      $b$, so that $c$ is new at $W_1$.
+      Individuals, fixed for this record: just $a$ at $W_0$; at $W_1$ an individual $b$, to
+      which $f$ sends $a$, and besides it an individual $c$, or more, new at $W_1$. How many are
+      new is said at the end.
   sigma: top
+  number: one
+# Added 26 December 2026: the value `infinite` is the former record
+# singleton-entrance-to-infinite-individuals (GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+# 2026). It is generated with Σ top only.
+parameters:
+  number:
+    text: How many individuals are new at the second object.
+    generate: true
+    values:
+      one:
+        text: Just one individual is new, so the individuals at $W_1$ are $b$ and $c$.
+        label: one new individual
+      infinite:
+        text: Countably infinitely many individuals are new at $W_1$, $c$ being one of them.
+        label: infinitely many new individuals
+        requires: [sigma-top]
 purpose: >-
   Shows that BF at the relational types, which holds necessarily here, does not imply BF: BF at type
-  $e$ fails, the individual $c$ being new at $W_1$.
+  $e$ fails, the individual $c$ being new at $W_1$. The version with infinitely many new individuals
+  shows that individuals can be possibly infinite in number though actually there is only one, even
+  when BF holds necessarily at all relational types and [[strong-atomicity-r]] and [[grz]] are
+  necessary. The [[infinity-e|Infinity Schema]] fails there at the evaluation world.
+definition: '{{number}}'
 # Joined the group full-models-with-new-individuals on 1 December 2026 (Claude Opus 5.5, prompted by
 # Cian Dorr); its definition is the group's at this setting.
 # Moved to the group full-action-models on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr),
@@ -50,16 +77,20 @@ meets:
     Out of $W_0$ every arrow leads to $f$; $W_1$ has one arrow.
   sigma-apart: The construction does not mention Σ.
   irreversible-arrow: The world $f$ sees only itself, at which the actual-world proposition is false.
-  boundedly-many-individuals: >-
-    One individual at $W_0$ and two at $W_1$.
+  boundedly-many-individuals:
+    when: {number: one}
+    text: >-
+      One individual at $W_0$ and two at $W_1$.
   comparable-free-arrows-everywhere: >-
     Out of $W_0$ the arrows are $1$ and $h=h\circ1$; out of $W_1$ only $1$.
   uniquely-factored-free-arrows-everywhere: >-
     $h=m\circ1$ only for $m=h$ and $h=m\circ h$ only for $m=1_{W_1}$; at $W_1$ only the identity.
   finitely-many-arrows-everywhere: >-
     Two arrows out of $W_0$ and one out of $W_1$.
-  finitely-many-individuals-everywhere: >-
-    One individual at $W_0$ and two at $W_1$.
+  finitely-many-individuals-everywhere:
+    when: {number: one}
+    text: >-
+      One individual at $W_0$ and two at $W_1$.
   actuality-contingent: 'The singleton $a$ of the identity arrow at $W_0$ is in the domain. It is necessary
     at no world: the identity sees $f$, outside it, and $f$ does not fix it, since $1\in f\cdot a$ would
     need $1\circ f=1$.'
@@ -71,11 +102,47 @@ meets:
   finitely-many-propositions-everywhere: $W_0$ has four propositions and $W_1$ two.
   actual-world-isolated: The actual-world proposition, the singleton of the identity, is in the domain;
     no arrow leads back from $W_1$ to $W_0$.
-  sigma-top: This is the interpretation the definition fixes.
   trivial-isomorphisms-everywhere: The only arrows are the identities and $f:W_0\to W_1$, which has no
     inverse.
   retracted-arrows-invertible-everywhere: 'No non-identity arrow has a retraction: nothing returns from
     $W_1$.'
+  unique-retractions-everywhere:
+    when: {number: infinite}
+    text: >-
+      Only the identities have retractions, each only itself.
+  trivial-left-stabilisers-everywhere:
+    when: {number: infinite}
+    text: >-
+      The only arrow from an object to itself is its identity.
+  boundedly-many-propositions:
+    when: {number: infinite}
+    text: >-
+      There are four at $W_0$ and two at $W_1$.
+  maximal-partial-order:
+    when: {number: infinite}
+    text: >-
+      The order is $1<f$, where $f$ is the arrow to $W_1$.
+  maximal-partial-order-everywhere:
+    when: {number: infinite}
+    text: >-
+      Out of $W_0$ the order is $1<f$, where $f$ is the arrow to $W_1$; out of $W_1$ there is
+      one arrow.
+  finitely-many-individuals-somewhere:
+    when: {number: infinite}
+    text: >-
+      $W_0$, with one.
+  infinitely-many-individuals-eventually-everywhere:
+    when: {number: infinite}
+    text: >-
+      $W_1$ has infinitely many, and both objects have an arrow to it.
+  finitely-many-actual-individuals:
+    when: {number: infinite}
+    text: >-
+      There is one individual at $W_0$.
+  infinitely-many-individuals-somewhere:
+    when: {number: infinite}
+    text: >-
+      There are infinitely many individuals at $W_1$, and the domains there are full.
 arguments:
 - id: grz-two-worlds
   holds: [grz]
@@ -97,6 +164,7 @@ arguments:
     at $f$, is necessary of everything at $W_0$, whose only individual is $a$; but after $f$ it fails
     of $c$. So $\forall x\, .\,\Box Hx$ holds at $W_0$ and $\Box\forall x\, .\,Hx$ fails.
 - id: finitely-many-individuals
+  when: {number: one}
   fails:
   - possible-infinity-e
   - infinity-e
@@ -106,6 +174,47 @@ arguments:
   text: There is one individual at $W_0$ and there are two at $W_1$, so at no world are there infinitely
     many, and the instance of the Infinity schema saying that there are at least two individuals is false
     at $W_0$.
+- id: infinitely-many-new-individuals
+  when: {number: infinite}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-24'
+  choice: uses
+  holds:
+  - necessary-strong-atomicity-r
+  - barcan-relational
+  - necessary-grz
+  - necessary-modal-dot-three
+  - possible-infinity-e
+  fails:
+  - infinity-e
+  writeup: singleton-entrance-to-infinite-individuals
+  text: The construction verifies □Strong Atomicity, BF (relational types), □Grz, □.3, Possible Infinity
+    (type e). It refutes Infinity Schema (type e).
+- id: analysis
+  when: {number: infinite}
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - second-order-analytic-necessitism
+  text: >-
+    Write $f$ for the arrow from $W_0$ to $W_1$. If the individual type does not occur in a type
+    $\sigma$, there are finitely many entities of type $\sigma$ at both objects, and at type $e$
+    there are only countably many, so at these types a real number structure is impossible. In any
+    other type $\sigma$ there are, since $W_1$ has infinitely many individuals, at least as many
+    entities at $W_1$ as sets of natural numbers. Transport along $f$ is onto at relational types:
+    an entity at $W_0$ is any extension at the identity together with any entity at $W_1$. So choose
+    entities of type $\sigma$ at $W_0$, one for each natural number and one for each set of natural
+    numbers, that $f$ sends to different entities. For any set $H$ of $k$-tuples of these there is a
+    relation $K_H$ with extension $H$ at the identity and extension $f[H]$ at $f$. It is rigid: its
+    instances at $W_1$ are exactly the transports of its instances at $W_0$. Give the chosen
+    entities the structure of the natural numbers and their sets, using for each part of the
+    structure the relation $K_H$ with the right $H$. As the chosen entities stay different and the
+    model is full, this is a real number structure at both objects, and it is rigid. For each $k$,
+    the property of being one of the relations $K_H$, with $H$ a set of $k$-tuples of the numbers
+    and reals of the structure, is likewise given by its instances at $W_0$ and their transports, so
+    it is rigid; and at each object every $k$-ary relation agrees on the numbers and reals with one
+    of its instances. So all the represented powers exist.
 notes: 'BF holds, necessarily, at every relational type (full-epic-barcan-relational), while BF at type
   e fails: BF (relational types) does not imply BF.'
 

@@ -1,31 +1,71 @@
 id: fans-with-a-limit-arrow
 name: Fans with a limit arrow
 about: >-
-  Two objects $W$ and $V$ stand in front of a [[terminals|sink]], reached by infinitely many *numbered*
-  arrows and one *limit* arrow. At $W$ an entity's value at the limit is determined by its values at the
-  numbered arrows; at $V$ it is free. So at $W$ a weakly rigid property may have a member at the limit
-  that is not the image of any actual member, and at $V$ this can be detected. In this way Tame Rigidity,
-  Rigid Power and Weakly Rigid Power fail at $W$ in most of the settings. The settings change the sink,
-  the individuals and the way the limit is computed, or put a further root in front of $W$; one replaces
-  the limit by finite supports. In two settings the numbered arrows start at $W$ and only the limit arrow
-  passes through $V$: these have the shape of [[ultralimit-fork]]. The full model on the simplest fan
-  is [[countable-terminal-fan-new-individual]].
+  In each of these models some object has infinitely many *numbered* arrows, all leading to one
+  [[terminals|sink]] or each to a sink of its own, and what an entity says at those arrows is
+  restricted in the long run. In most of them there is also a *limit* arrow, and an entity says
+  there what it says at almost all of the numbered ones: at all but finitely many, or at almost all
+  in the sense of an ultrafilter.
 
 
-  An object $S$ has infinitely many arrows to a [[terminals|sink]], and an entity at $S$ has the same
-  extension at all but finitely many of them. No least upper bound then exists at $S$ for the propositions
-  true at just one even-numbered arrow (in the third member, a weakly rigid property loses its rigidity
-  there instead). The members put a root in front of $S$, and restrict the entities at the root further,
-  so that the images of any actual extension form an admitted entity: Rigid Comprehension holds at the
-  root although something fails at $S$. They differ in how the root controls the exceptional arrows: by
-  a finite label on the entrance, by finite supports under permutations, or by a finite partition attached
-  to the entrance.
-parameters: {}
+  In [[ultralimit-fork]], [[limit-fan]] and [[ultrapower-clock-fan]] the limit arrow passes through
+  an intermediate object, where the value at the limit is free. So a weakly rigid property may have
+  a member at the limit that is not the image of any actual member, and this can be detected at the
+  intermediate object though not at the evaluation object. In several versions of the last two Tame
+  Rigidity, Rigid Power and Weakly Rigid Power fail for this reason; in the first □Atomicity,
+  □Boolean Completeness and □BF hold without Rigid Comprehension. The versions change the sink, the
+  individuals and the way the limit is computed, or put a further root in front; one replaces the
+  limit by finite supports. The full model on the simplest such fan is
+  [[countable-terminal-fan-new-individual]].
+
+
+  In [[free-loops-with-labelled-entrances]], [[symmetric-exit-indices]] and
+  [[a-free-word-entrance-with-finite-resolution-exits]] a root is put in front of an object $S$ at
+  which an entity says the same at all but finitely many of the arrows. Which arrows are exceptional
+  varies from entity to entity, and so something fails at $S$: in the first two the propositions
+  true at just one even-numbered arrow have no least upper bound, and in the third a weakly rigid
+  property loses its rigidity. At the root the exceptional arrows are controlled, by a finite label
+  on each entrance, by finite supports under permutations, or by a finite partition attached to each
+  entrance, so that the images of any actual extension form an admitted entity. So Rigid
+  Comprehension holds at the root.
+definition: >-
+  {{fan}}
+parameters:
+  fan:
+    text: The objects, the numbered arrows, and what is common to the entities at them.
+    values:
+      intermediate-object:
+        label: a limit through an intermediate object
+        brief: a limit arrow through an intermediate object
+        text: >-
+          The objects are $W$, $V$ and $T$, with an arrow $h:W\to V$, *numbered* arrows $t_n:V\to T$
+          for $n\ge1$ and a *limit* arrow $t_\infty:V\to T$, together with their composites with $h$
+          and with any loops at $T$. Different numbers and different loops give different
+          composites, except where $t_\infty$ is said below to absorb the loops. No arrow returns to
+          an earlier object. (Where the numbered arrows are said below to start directly at $W$,
+          only the limit arrow passes through $V$.) An entity of relational type is given by an
+          extension at each arrow out, and transport is precomposition. At $T$ and at $V$ every
+          profile is admitted, except that a value at an arrow absorbing the loops at $T$ must be
+          fixed by them. At $W$ the actual extension and the extension at $h$ are arbitrary; the
+          whole values at the numbered arrows and the limit are tied together in a way stated below.
+          Unless otherwise stated below there is one individual at each object. Relational constants
+          denote top, and individual constants one fixed individual (zero, where the individuals are
+          numbers).
+      finite-exceptions:
+        label: finitely many exceptions
+        brief: a root in front of an object whose entities say the same at all but finitely many arrows
+        text: >-
+          Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]]
+          with the full hierarchy over it; the object $S$ has a family of arrows to $T$; the root
+          $R$ has entrances to $S$. An entity of relational type is given by an extension at each
+          arrow out, and transport is precomposition. At $S$ the actual extension is arbitrary, and
+          the extensions at the arrows to $T$ are the same for all but finitely many arrows.
+          Evaluate at $R$.
 order:
+  - ultralimit-fork
   - limit-fan
   - ultrapower-clock-fan
-  - a-free-word-entrance-with-finite-resolution-exits
-  - symmetric-exit-indices
   - free-loops-with-labelled-entrances
-  - ultralimit-fork
+  - symmetric-exit-indices
+  - a-free-word-entrance-with-finite-resolution-exits
 arguments: []

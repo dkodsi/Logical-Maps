@@ -23,26 +23,40 @@ references:
 # `meets`, is the value `sigma: top`. The S5-specific shared arguments are gated to the two S5 values of
 # `factors`. iterated-ultrafilter-fronts was examined and left out: its local sorts are ultrapowers of an
 # infinite set along well-founded trees of ultrafilters, not internal to an ultraproduct of models.
+# Widened 26 December 2026 (Claude Opus 5.6, prompted by Cian Dorr) by terminal-finite-limit and
+# terminal-exits-over-growing-stages. The parameter `factors` became `factor-models`, because
+# terminal-finite-limit has a parameter `factors` of its own, which its variants' ids contain.
 about: >-
-  The starting points are [[full-action-models|full action models]], usually finite. In the
-  witness trees one may also attach terminal groups, limiting what can be transported to them.
-  Regard each resulting factor $M_i$ as a many-sorted first-order structure and form the
-  ultraproduct over an ultrafilter $U$ on the index set. By Łoś's theorem a sentence of the object language,
-  and each condition a model of C must meet, holds in the ultraproduct just when it holds in $U$-many
-  factors. The result is a Henkin model of C that is not full: its domains are the *internal* entities,
-  which are *hyperfinite* (finite in the sense of the ultraproduct) when the factors are finite. Such a model
-  makes every fixed schema instance true that the factors make true, while principles whose instances
-  depend on the size of the factor, the Infinity Schemata and the Axioms of Infinity above all, come apart.
+  The starting points are [[full-action-models|full action models]] (with one exception, noted below),
+  usually finite. Regard each resulting factor $M_i$ as a many-sorted first-order structure and form
+  the ultraproduct over an ultrafilter $U$ on the index set. By Łoś's theorem a sentence of the object
+  language, and each condition a model of C must meet, holds in the ultraproduct just when it holds in
+  $U$-many factors. The result is a Henkin model of C that is not full: its domains are the *internal*
+  entities, which are *hyperfinite* (finite in the sense of the ultraproduct) when the factors are finite.
+  Such a model makes every fixed schema instance true that the factors make true, while principles whose
+  instances depend on the size of the factor, the Infinity Schemata and the Axioms of Infinity above all,
+  come apart.
 
 
-  The members vary the factors (full S5 models of growing size, finite binary trees, cyclic groups, a split
-  retraction) and the way the model is assembled: the ultraproduct itself, a root with an
-  [[roots-and-entrances|entrance]] into it, or, in the related [[increasing-hyperfinite-stages]], a
-  chain of [[core-and-stages|stages]] built inside elementary extensions of the set-theoretic universe.
-  The first members are GPT-6 Astra's ultraproducts of finite full
-  S5 models ([[ultraproduct-finite-full-s5]]).
+  The members vary the factors (full S5 models of growing size, cyclic groups, a
+  split retraction) and the way the model is assembled: the ultraproduct itself, a root with an
+  [[roots-and-entrances|entrance]] into it, or, in the related [[increasing-hyperfinite-stages]], a chain
+  of [[core-and-stages|stages]] built inside elementary extensions of the set-theoretic universe. The
+  first members are GPT-6 Astra's ultraproducts of finite full S5 models
+  ([[ultraproduct-finite-full-s5]]).
+
+
+  In the last two members the point is again that what is finite in every factor need not have a finite
+  bound. [[terminal-finite-limit]], by OpenAI Codex, prompted by Daniel Kodsi, takes models with ever more
+  individuals: a single world, a chain of two, a free monoid acting on the individuals, or the priority
+  model [[ordinal-priority-cofinite-full]]. The Infinity Schema for individuals holds in the ultraproduct,
+  and Potential Infinity for individuals fails. The factors of the version with priorities are not
+  [[action-model|action models]], since they compare tables only up to finitely many columns. In
+  [[terminal-exits-over-growing-stages]], by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, the factors
+  are an object with ever more [[terminals|sinks]] after it, and a root is placed in front of their
+  ultraproduct, so that Potential Infinity of propositions holds there without Possible Infinity.
 definition: >-
-  {{factors}} {{exits}}, with sorts for the arrows and for
+  {{factor-models}} {{exits}}, with sorts for the arrows and for
   each type, composition, transport, application, the logical constants, the constants of Σ, and a predicate
   on the sort of $t$ for truth at the evaluation point. By Łoś's theorem a first-order sentence holds in the
   ultraproduct of the factors over $U$ iff it holds in $U$-many factors. The conditions on a model of C
@@ -55,7 +69,7 @@ definition: >-
   {{sigma}}
 
 parameters:
-  factors:
+  factor-models:
     text: The factors, their index set and the ultrafilter $U$.
     values:
       finite-worlds:
@@ -134,14 +148,15 @@ conditions:
 order:
 - ultraproduct-finite-full-s5
 - ultraproduct-countable-full-s5-finite-individuals
-- ultraproduct-finite-binary-trees
 - hyperfinite-retracts-of-infinite-sites
 - absorbing-entrance-hyperfinite-group
+- terminal-finite-limit
+- terminal-exits-over-growing-stages
 
 arguments:
 
 - id: transfer
-  when: {factors: [finite-worlds, countable-worlds]}
+  when: {factor-models: [finite-worlds, countable-worlds]}
   holds: [necessary-functional-choice-r, necessary-intensional-choice-r, necessary-barcan-r,
     necessary-distinctness-necessary-r, necessary-atomicity-r, necessary-actuality,
     necessary-rigid-comprehension-r, necessary-strong-atomicity-r, necessary-well-ordering-r,
@@ -159,7 +174,7 @@ arguments:
     related by an automorphism, so a true pure sentence is necessary. All of this holds at every world.
 
 - id: finitude
-  when: {factors: finite-worlds}
+  when: {factor-models: finite-worlds}
   holds: [finitude-r]
   choice: free
   by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr
@@ -171,7 +186,7 @@ arguments:
     nonstandard.
 
 - id: necessary-axiom-of-infinity-t
-  when: {factors: countable-worlds}
+  when: {factor-models: countable-worlds}
   holds: [necessary-axiom-of-infinity-t]
   choice: free
   by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr
@@ -183,7 +198,7 @@ arguments:
     a sentence true in every factor, so true in $M$.
 
 - id: infinity-e
-  when: {factors: [finite-worlds, countable-worlds]}
+  when: {factor-models: [finite-worlds, countable-worlds]}
   holds: [infinity-e]
   choice: free
   writeup: ultraproduct-finite-full-s5
@@ -195,7 +210,7 @@ arguments:
     $n\ge k$, a cofinite set of $n$, hence in $U$.
 
 - id: possible-infinity-e
-  when: {factors: [finite-worlds, countable-worlds]}
+  when: {factor-models: [finite-worlds, countable-worlds]}
   fails: [possible-infinity-e]
   choice: free
   writeup: ultraproduct-finite-full-s5

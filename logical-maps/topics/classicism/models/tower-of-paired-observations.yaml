@@ -69,17 +69,7 @@ purpose: >-
   of propositions without atoms.
 sigma_scope: any Σ
 definition: >-
-  First define objects $H_0,H_1,\dots$. The object $H_{j+1}$ has two arrows, left and right, to $H_j$.
-  At a relational type an entity of $H_{j+1}$ is any extension together with any two entities of $H_j$.
-  So the arrows out of $H_j$ form a finite binary tree, followed by the arrows of $H_0$.
-
-
-  Next take an object $S$ with a family of exits to $H_j$ for each $j$, indexed by a compact space. The
-  left and right arrows after an exit to $H_{j+1}$ are again exits, to $H_j$, with specified indices.
-  An entity of $S$ is an extension together with a value at each exit that agrees with these identifications
-  and is a continuous function of the index, where the set of values is given the discrete topology. In
-  each case there are isolated indices whose left and right indices differ, and others for which they
-  are the same. Relational constants denote top. {{construction}}
+  The source is called $S$. {{construction}}
 meets:
   one-individual: There is one individual at every stage.
   dead-end-arrows-everywhere:

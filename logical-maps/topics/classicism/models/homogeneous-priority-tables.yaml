@@ -1,5 +1,5 @@
 id: homogeneous-priority-tables
-name: Least-priority tables with optional constant exits
+name: Least-priority tables with optional exits
 group: least-priority-wins
 settings:
   construction:
@@ -9,7 +9,8 @@ settings:
       is as follows.
 parameters:
   construction:
-    text: The arrows, the individuals, the entities of relational type, and the interpretation of Σ.
+    text: >-
+      The arrows, the individuals, the entities of relational type, and the interpretation of Σ.
     generate: true
     values:
       strings:
@@ -40,6 +41,18 @@ parameters:
           any component, and one to [[priority-profiles]]. An entity's component there must have the same
           extension at every arrow of that model, but may be any such entity. The rest of the construction
           is as follows.
+      restricted-exits:
+        label: two exits with pinned values
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number, ordered
+          lexicographically. The individuals are the natural numbers. There are two exits ([[roots-and-entrances|arrows
+          to other models]]), one to [[symmetric-qualitative-links]] and one to stage zero of [[symmetric-integer-paired-stages]].
+          In each of the two models one individual $a$ is fixed, and every individual of the main object
+          is sent to it. Only the entities [[pinning|pinned down]] by $\{a\}$ are allowed as components:
+          those whose extension along an arrow depends only on where the arrow sends $a$ and, in the second
+          model, on the arrow's word and target. The quantifiers in the two models still range over all
+          their entities. Individual constants denote one fixed individual of the main object. The rest
+          of the construction is as follows.
       protected-shift-exit:
         label: constant exit to a protected shift
         text: >-
@@ -69,6 +82,9 @@ certificate:
     - >-
       OpenAI Codex, prompted by Daniel Kodsi, mathematical check of the leftmost-minimum proof, 24 December
       2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the version with two
+      exits whose values are pinned, 24 December 2026
   date: '2026-12-24'
 sources:
   - >-
@@ -86,6 +102,9 @@ sources:
     December 2026.
   - >-
     OpenAI Codex, prompted by Daniel Kodsi, an exit seen only through constant tables, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A Boolean-complete source with two restricted projections,
+    24 December 2026.
 source_names:
   - Codex via Kodsi, 25 Dec
   - Codex via Kodsi, 24 Dec
@@ -93,6 +112,7 @@ source_names:
   - GPT-6.3 Astra via Kodsi, 24 Dec
   - Codex via Kodsi, 24 Dec
   - Codex via Kodsi, 25 Dec (constant entrances)
+  - OpenAI via Kodsi, 24 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -103,7 +123,34 @@ purpose: >-
   and □Axiom of Infinity (type t). One variant makes Atomicity fail already at type $et$, by a symmetry
   condition on individuals; the others add exits, which leave the finiteness principles true at the evaluation
   point while some of them fail to be necessary.
+
+
+  In the variant with pinned values, the exits lead to [[symmetric-qualitative-links]], where Tame Rigidity
+  and Rigid Power fail, and to [[symmetric-integer-paired-stages]], where 5-necessities are not all two-hat
+  necessary. The restriction on values keeps □Boolean Completeness (type t), and Finite Weak Inextensibility
+  holds at the evaluation point. So these principles do not make Tame Rigidity, Rigid Power or 5-necessities
+  are two-hat necessary hold necessarily.
 sigma_scope: any Σ
+sees:
+  - model: symmetric-qualitative-links
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    when:
+      construction: restricted-exits
+    text: >-
+      Every entity has a component at the exit to [[symmetric-qualitative-links]], compared exactly and
+      unchanged by the letters, so whatever is necessary is true at that exit. Only components pinned
+      down by $\{a\}$ are transported there, but the quantifiers of that model range over all its entities.
+  - model: symmetric-integer-paired-stages
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    when:
+      construction: restricted-exits
+    text: >-
+      Every entity has a component at the exit to stage zero of [[symmetric-integer-paired-stages]], compared
+      exactly and unchanged by the letters, so whatever is necessary is true at that exit. Only components
+      pinned down by $\{a\}$ are transported there, but the quantifiers of that model range over all its
+      entities.
 definition: >-
   {{construction}}
 
@@ -178,16 +225,29 @@ meets:
         - mate-label-exit
         - bare-priority-exit
         - protected-shift-exit
+        - restricted-exits
     text: >-
       One true at one exit only, at every arrow there, and one true at the other exit only. Exits are
       single arrows, never omitted in testing necessity.
   full-continuum-everywhere: >-
-    Checked for tables compared in almost all columns. Let $D$ consist of the propositions true just at
-    the priorities in a subset of a fixed countable set of priorities (and false at any exit). One bound
-    serves for all of them, and the symmetries that leave alone the priorities up to it fix them all;
-    so every set of $k$-tuples from $D$ is an actual extension. In the models to which the exits lead,
-    every set of tuples is an actual extension; there every type is finite, or some type has continuum
-    many entities.
+    In the versions other than `restricted-exits`: Checked for tables compared in almost all columns.
+    Let $D$ consist of the propositions true just at the priorities in a subset of a fixed countable set
+    of priorities (and false at any exit). One bound serves for all of them, and the symmetries that leave
+    alone the priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual extension.
+    In the models to which the exits lead, every set of tuples is an actual extension; there every type
+    is finite, or some type has continuum many entities.
+
+
+    In the version `restricted-exits`: At the main object, checked for tables compared in almost all columns:
+    let $D$ consist of the propositions true just at the priorities in a subset of a fixed countable set
+    of priorities, and false at the exits. The order automorphisms that leave alone the priorities up
+    to some bound fix them all, so every set of $k$-tuples from $D$ is an actual extension. In the two
+    models to which the exits lead, every object has infinitely many individuals. For a set $S$ of natural
+    numbers let $p_S$ hold, at every arrow, of those properties of individuals that have exactly $n$ instances
+    for some $n$ in $S$. Every finite set of individuals is the extension of an admitted property, so
+    at each object the $p_S$ are continuum many. Each depends only on the target of the arrow and is fixed
+    by the symmetries, so the same is true of the relation that holds at every arrow of a given set of
+    $k$-tuples of them, and it is admitted.
   finitely-many-propositions-somewhere:
     when:
       construction:
@@ -221,6 +281,7 @@ meets:
         - own
         - mate-label-exit
         - bare-priority-exit
+        - restricted-exits
     text: >-
       The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some bound
       $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all letters except
@@ -247,6 +308,7 @@ meets:
         - mate-label-exit
         - protected-shift-exit
         - linked-exits
+        - restricted-exits
     text: >-
       Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
       bounds involved; $X$ is top at the exits.
@@ -258,6 +320,7 @@ meets:
         - strings
         - mate-label-exit
         - bare-priority-exit
+        - restricted-exits
     text: >-
       A constant table satisfies every condition on tables, and the set of entities with constant tables
       is mapped to itself by every symmetry. Components at the exits are independent of the table and
@@ -282,17 +345,27 @@ meets:
         - bare-priority-exit
         - protected-shift-exit
         - linked-exits
+        - restricted-exits
     text: >-
-      Take the universe itself at each object. In all these settings a table with the same entry everywhere
-      is admitted if its entry is, and components at exits are independent of the table. With the order
-      $\omega_1\times\mathbb Q$ the group at the main object is that of the order automorphisms of the
-      priorities, with the subgroups leaving alone the priorities up to a bound, and a set fixed by such
-      a subgroup is an actual extension; with the countable ordinals as priorities any set is. The full
-      one-world model, $S$ and the model of $\mathbb Z$ have every set of tuples as an actual extension.
-      So have [[priority-profiles]] and [[protected-shift-letters]]. In the remaining exit, on paired
-      and unpaired points, tables are finitely pinned and otherwise unrestricted, or symmetric under permutations
-      of the points and order automorphisms, whose subgroups fixing finitely many points and the priorities
-      up to a bound serve in the same way.
+      In the other versions with exits: Take the universe itself at each object. In all these settings
+      a table with the same entry everywhere is admitted if its entry is, and components at exits are
+      independent of the table. With the order $\omega_1\times\mathbb Q$ the group at the main object
+      is that of the order automorphisms of the priorities, with the subgroups leaving alone the priorities
+      up to a bound, and a set fixed by such a subgroup is an actual extension; with the countable ordinals
+      as priorities any set is. The full one-world model, $S$ and the model of $\mathbb Z$ have every
+      set of tuples as an actual extension. So have [[priority-profiles]] and [[protected-shift-letters]].
+      In the remaining exit, on paired and unpaired points, tables are finitely pinned and otherwise unrestricted,
+      or symmetric under permutations of the points and order automorphisms, whose subgroups fixing finitely
+      many points and the priorities up to a bound serve in the same way.
+
+
+      In the version `restricted-exits`: Take the universe itself at each object. At the main object the
+      group is that of the order automorphisms of the priorities, acting trivially on components at the
+      exits, with the subgroups leaving alone the priorities up to a bound; a set fixed by one of these
+      is the actual extension of the table that has it everywhere. The exits lead to [[symmetric-qualitative-links]]
+      and [[symmetric-integer-paired-stages]], whose entities are pinned by finitely, or countably, many
+      points and symmetric under the designated permutations; there the group is that of these permutations,
+      with the subgroups fixing the members of a pin.
   finite-types-somewhere:
     when:
       construction:
@@ -322,14 +395,22 @@ meets:
         - bare-priority-exit
         - protected-shift-exit
         - linked-exits
+        - restricted-exits
     text: >-
-      The type is $t$. For each set $A$ of natural numbers there is the proposition false at the identity
-      and true at the letters of just the priorities in $A$, among the first infinitely many; it is constant
-      above a bound, as required. Where symmetries are imposed, these propositions, for the priorities
-      $(0,0),(0,1),(0,2),\dots$, are all fixed by the order automorphisms that leave alone the priorities
-      up to $(1,0)$. Every set of tuples of these propositions is an actual extension at the evaluation
-      object. Finite Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately
-      for this model.
+      In the other versions with exits: The type is $t$. For each set $A$ of natural numbers there is
+      the proposition false at the identity and true at the letters of just the priorities in $A$, among
+      the first infinitely many; it is constant above a bound, as required. Where symmetries are imposed,
+      these propositions, for the priorities $(0,0),(0,1),(0,2),\dots$, are all fixed by the order automorphisms
+      that leave alone the priorities up to $(1,0)$. Every set of tuples of these propositions is an actual
+      extension at the evaluation object. Finite Rigidity follows from [[finite-weak-inextensibility-r]],
+      which is proved separately for this model.
+
+
+      In the version `restricted-exits`: The type is $et$, at the main object. The individuals are the
+      natural numbers, fixed by all arrows and symmetries, and for each set $A$ of them there is the property
+      with the extension $A$ everywhere in its table and empty components at the exits. These properties
+      are fixed by every symmetry, so every set of tuples of them is an actual extension. Finite Rigidity
+      follows from [[finite-weak-inextensibility-r]], which is proved separately for this model.
   pure-truth-lost-for-good:
     when:
       construction:
@@ -346,6 +427,7 @@ meets:
       construction:
         - mate-label-exit
         - bare-priority-exit
+        - restricted-exits
     text: >-
       Let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ false at the exits and exactly
       at the priorities $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the truth that the priority
@@ -375,6 +457,14 @@ meets:
     when:
       construction: linked-exits
     text: At the object of $\mathbb Z$, the even numbers.
+  truths-with-lasting-guards:
+    when:
+      construction: restricted-exits
+    text: >-
+      Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be true
+      at the identity and at the moves of priority above $\beta$, and false at those of priority up to
+      $\beta$, and empty at both exits, which any pin allows. It entails $p$. A composite has the least
+      priority met, so once $q$ is false no move makes it true again. Nothing returns from an exit.
 arguments:
   - id: full-scalar-joins
     when:
@@ -715,3 +805,66 @@ arguments:
       them is an actual extension, so everywhere the finite cardinalities are the standard ones, zero
       is not a successor and successor is injective. But they form an infinite property, and at the evaluation
       point no infinite property is weakly inextensible, so none is rigid.
+  - id: restricted-projections
+    when:
+      construction: restricted-exits
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+      - necessary-boolean-completeness-t
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    fails:
+      - necessary-rigid-power-r
+      - necessary-tame-rigidity-r
+      - necessary-five-implies-two-hat-necessity
+    writeup: homogeneous-two-fixed-pins
+    text: >-
+      Keep the two projection coordinates full in the priority test for weak inextensibility. The projections
+      retain the obstructions in their respective targets.
+  - id: alternating-with-restricted-exits
+    when:
+      construction: restricted-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - irrecoverability
+    text: >-
+      Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$ and at the exits, and true
+      at the identity and at all other priorities. Take any arrow at which $p$ is true, and let $i$ be
+      the least priority of its letters, if it has any (there is no exit after which $p$ is true). Choose
+      odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let $q$ be true at the identity and at
+      the priorities above $(0,-m)$ and false at the others, and false at the exits; it is true now. A
+      letter of priority $(0,-m)$ makes $p$ false, and makes $q$ impossible, since only letters of lower
+      priority can then change anything. A further letter of priority $(0,-m^{\prime})$ makes $p$ true
+      again, while $q$ is still impossible. So there is no way for $p$ to be true of the kind that Irrecoverability
+      requires.
+  - id: constant-tables-with-restricted-exits
+    when:
+      construction: restricted-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - transversal-r
+    text: >-
+      The entities whose tables have the same set at every arrow, and whose components at the two exits
+      are $\bot$, form a set fixed by all the symmetries, so it is an actual extension. Every actual extension
+      is that of exactly one of them.
+  - id: one-priority-with-restricted-exits
+    when:
+      construction: restricted-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - atoms-are-self-atoms-t
+    text: >-
+      Let $p$ be true at the letters of one priority $i$ and nowhere else, the exits included. It is an
+      atom, since for a proposition below it the ultrafilter decides whether it is true in almost all
+      of these columns or false in almost all. After a letter of priority $i$ it is true at the identity
+      and at every priority from $i$ on, and is divided by the proposition true at the letters of priority
+      $i$ only. So $p$ is an atom, but it is not an atom where it is true.

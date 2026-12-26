@@ -1,7 +1,8 @@
 id: atomic-returns
 name: Atomic entrance to a chain of shifts
 group: converging-entrances-and-shifts
-settings: {}
+settings:
+  approach: shifts
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -27,22 +28,18 @@ purpose: >-
   index and at each index misses one.
 sigma_scope: any Σ
 definition: >-
-  The root $Z$ has only its identity as a loop and one entrance to a second object, followed by all the
-  arrows out of that object; nothing returns to $Z$. An entity of relational type at $Z$ is an actual
-  extension together with a whole value at the second object, and that value must have the same extension
-  after every sufficiently long shift and at the limit. Every arrow fixes the individuals. Relational
-  constants of Σ denote top, individual constants one fixed individual. Evaluate at $Z$. Fix a free ultrafilter
-  $U$ on $\omega$. There are three objects, $Z$, $s$ and $r$, each with the elements of $\omega$ as individuals.
-  An entity of relational type at $r$ is an actual extension together with the class modulo $U$ of a sequence
-  $(V_i)$ of extensions at $s$, called here its *predicted extension*. An entity at $s$ is a sequence
-  $A_0,A_1,\dots$ of extensions at $s$, of which $A_0$ is the actual one, together with an entity at $r$.
-  The shift $L$ at $s$ drops $A_0$; the return $j:s\to r$ gives the entity at $r$. From $r$ one reaches
-  $s$ along $h_i$, which gives the constant sequence $V_i,V_i,\dots$ and the original entity at $r$; so
-  $jh_i=1$ and $Lh_i=h_i$. An entity at $Z$ is an arbitrary actual extension together with an entity at
-  $s$ such that, for some $D$, $A_n=D$ for all large $n$ and the predicted extension is the class of the
-  constant sequence $D$. This is not literally an action model: the maps $h_i$ respect the term operations
-  only for $U$-almost all $i$, and a proposition at $r$ is necessary when it is true at $r$ and after
-  $h_i$ for almost all $i$.
+  Fix a free ultrafilter $U$ on $\omega$. There are three objects, $Z$, $s$ and $r$, each with the
+  elements of $\omega$ as individuals. An entity of relational type at $r$ is an actual extension
+  together with the class modulo $U$ of a sequence $(V_i)$ of extensions at $s$, called here its
+  *predicted extension*. An entity at $s$ is a sequence $A_0,A_1,\dots$ of extensions at $s$, of
+  which $A_0$ is the actual one, together with an entity at $r$. The shift $L$ at $s$ drops $A_0$;
+  the return $j:s\to r$ gives the entity at $r$. From $r$ one reaches $s$ along $h_i$, which gives
+  the constant sequence $V_i,V_i,\dots$ and the original entity at $r$; so $jh_i=1$ and $Lh_i=h_i$.
+  An entity at $Z$ is an arbitrary actual extension together with an entity at $s$ such that, for
+  some $D$, $A_n=D$ for all large $n$ and the predicted extension is the class of the constant
+  sequence $D$. This is not literally an action model: the maps $h_i$ respect the term operations
+  only for $U$-almost all $i$, and a proposition at $r$ is necessary when it is true at $r$ and
+  after $h_i$ for almost all $i$.
 meets:
   finitely-many-propositions-after-an-arrow: >-
     Going from $Z$ to $s$ and returning to $r$. A proposition at $r$ is given by two truth values, its

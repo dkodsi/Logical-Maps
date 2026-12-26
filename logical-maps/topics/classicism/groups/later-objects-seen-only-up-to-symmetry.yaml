@@ -1,23 +1,30 @@
 id: later-objects-seen-only-up-to-symmetry
 name: Later objects seen only up to symmetry
 about: >-
-  In these models a group of permutations acts on the domains of a later object, usually a [[terminals|sink]],
-  and an entity at an earlier object may be transported there only to something unchanged by a large part
-  of the group. The later object itself admits entities with less symmetry, so distinctions can be drawn
-  after a move that could not be drawn before it. This is close to [[external-support|support under an
-  external group]], the condition being imposed on transports to the later object.
+  In these models an entity of an earlier object can be carried to a certain later object only as
+  something that is unchanged there by many symmetries or loops. The later object itself admits
+  entities with less symmetry, so distinctions can be drawn after a move that could not be drawn
+  before it: an atom may come to divide, and principles about choice, rigidity or least upper bounds
+  may hold at first and fail later. This is close to [[external-support|support under an external
+  group]], but the condition is imposed only on transports to the later object, and the actual
+  extensions of the earlier entities are arbitrary.
 
 
-  Most of these models have an isolated [[roots-and-entrances|root]] whose entities have arbitrary actual
-  extensions and whose arrows all lead to one further object. The members differ in which entities at
-  that object may be transports from the root: all of them, only those fixed by its loops, or only those
-  that become fixed after finitely many moves. The remaining member, [[permutation-loops-with-stone-exits]],
-  has no such root: it starts at the permutation object that serves as the target in another member, and
-  adds exits to sinks.
+  The members differ in the symmetry required. In [[indistinguishable-pairs-at-an-exit]] it consists
+  of exchanges of the two members of a pair, one exchange in one version and infinitely many in the
+  other. [[nested-terminal-supports-on-a-four-site-chain]] has a chain of objects, each of which can
+  draw finer distinctions about the last one than the object before it. In
+  [[symmetric-permutation-entrance-without-return]] a transport must be unchanged by the loops of the
+  later object, which are permutations or other functions on infinitely many classes. In
+  [[central-entrance]] the transport need not be fixed at once, but must become fixed by every loop
+  after finitely many steps of one particular loop.
+
+
+  In all of them nothing returns to the evaluation object.
 parameters: {}
 order:
   - indistinguishable-pairs-at-an-exit
   - nested-terminal-supports-on-a-four-site-chain
-  - central-entrance
   - symmetric-permutation-entrance-without-return
+  - central-entrance
 arguments: []

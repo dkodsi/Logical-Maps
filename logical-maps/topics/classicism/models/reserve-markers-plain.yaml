@@ -1,7 +1,22 @@
 id: reserve-markers-plain
 name: Reserve markers
-group: incoming-externally-supported-action-models
+group: externally-supported-action-models
 settings:
+  frame:
+    text: >-
+      Let $I$ be an uncountable set and $A$ an uncountable abelian group. The markers are the
+      pairs in $I\times A$, and for $b\in I$ the markers $(b,x)$ form a block. A cut is a set of
+      markers that lies within finitely many blocks. There is one object, with one individual,
+      and the arrows are the cuts, composed by union.
+  details: >-
+    $G$ consists of the permutations of the markers that send $(b,x)$ to $(\pi b,x+z_b)$, for a
+    permutation $\pi$ of $I$ and elements $z_b$ of $A$; they are not arrows, but they act on the
+    cuts. The support points are the markers, and supports are countable. More exactly, a
+    relational entity assigns an extension to each cut, and it is admitted if there is a countable
+    set $C$ of markers such that its extension at a cut $D$ depends only on $D\cap C$ and is
+    unchanged by the permutations that fix every member of $C\setminus D$. Evaluate at the empty
+    cut. The individual constants of Σ denote the individual, relational constants the top
+    elements.
   heads: single
 parameters:
   heads:
@@ -56,15 +71,7 @@ purpose: >-
   be moved away from the deleted ones. The other versions add Second-Order Analytic Necessitism, necessary
   Finite Weak Inextensibility, or Mathematical Possibilism.
 definition: >-
-  Let $I$ be an uncountable set and $A$ an uncountable abelian group. The markers are the pairs in $I\times
-  A$, and for $b\in I$ the markers $(b,x)$ form a block. A cut is a set of markers that lies within finitely
-  many blocks. There is one object, with one individual, and the arrows are the cuts, composed by union.
-  The permutations considered are those that send $(b,x)$ to $(\pi b,x+z_b)$, for a permutation $\pi$
-  of $I$ and elements $z_b$ of $A$; they are not arrows (see [[external-support]]). A relational entity
-  assigns an extension to each cut. It is admitted if there is a countable set $C$ of markers such that
-  its extension at a cut $D$ depends only on $D\cap C$ and is unchanged by the permutations that fix every
-  member of $C\setminus D$. Evaluate at the empty cut. The individual constants of Σ denote the individual,
-  relational constants the top elements. {{heads}}
+  {{heads}}
 meets:
   one-individual: There is a single individual, by definition.
   crossing-persistent-propositions: >-

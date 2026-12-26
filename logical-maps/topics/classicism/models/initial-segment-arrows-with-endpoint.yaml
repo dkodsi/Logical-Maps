@@ -1,7 +1,15 @@
 id: initial-segment-arrows-with-endpoint
 name: Initial-segment arrows with an endpoint
 group: cuts-with-a-fresh-point
-settings: {}
+settings:
+  points:
+    text: >-
+      There are two objects, $W$ and $V$. Each has a linearly ordered set of
+      [[words-and-coefficients|index points]], which are not individuals. The order of $W$ is the
+      dense homogeneous order $I$ of [[dense-paired-cuts]], and that of $V$ is $I$ with a greatest
+      point $m$ added. An arrow is any strictly increasing partial map whose domain is an initial
+      segment of the source order, possibly empty or full; arrows are composed as partial maps.
+      There are such arrows from either object to either.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,21 +36,11 @@ purpose: >-
   pins can be merged by listing them in order, which gives the joins.
 sigma_scope: any Σ
 definition: >-
-  Each object has a linearly ordered set of [[words-and-coefficients|index points]], which are not individuals.
-  Arrows are increasing partial maps between these orders, composed as partial maps, and there is one
-  individual at each object. An entity of relational type assigns to each outgoing arrow an extension
-  over the domains at its target.
-
-
-  There are two objects: $W$, whose order is the dense homogeneous order $I$ of [[dense-paired-cuts]],
-  and $V$, whose order is $I$ with a greatest point $m$ added. An arrow is any strictly increasing partial
-  map whose domain is an initial segment of the source order, possibly empty or full. There are such arrows
-  from either object to either.
-
-
-  An entity must have a countable [[pinning|pin]], where agreement on a pin includes agreement about which
-  points are lost, and it must obey the [[symmetry-constraint|symmetry constraint]] for the order automorphisms
-  of each target. Evaluate at $W$. Relational constants denote top.
+  There is one individual at each object. An entity of relational type assigns to each outgoing arrow
+  an extension over the domains at its target. It must have a countable [[pinning|pin]], where
+  agreement on a pin includes agreement about which points are lost, and it must obey the
+  [[symmetry-constraint|symmetry constraint]] for the order automorphisms of each target. Relational
+  constants denote top. Evaluate at $W$.
 meets:
   one-individual: There is one individual at each object.
   finitely-many-individuals-everywhere: There is one individual at each object.

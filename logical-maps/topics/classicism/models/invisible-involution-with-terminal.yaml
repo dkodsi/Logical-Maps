@@ -1,22 +1,28 @@
 id: invisible-involution-with-terminal
 name: An involution fixing the entrance
-group: incoming-full-action-models
+group: full-action-models
 settings:
-  construction: no-return
+  construction: >-
+    There are two objects, $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$ such that $g\circ
+    g=1_S$ and $g\circ f=f$. The rest of the category is described at the end. Evaluation is at
+    $1_R$.
+  individuals: singleton
+  sigma:
+    text: >-
+      Every relational constant denotes the top element of its type, and every individual
+      constant the one individual.
+    sigma_scope: any Σ
+  category: no-return
 parameters:
-  construction:
-    text: The category, the intensions admitted, the evaluation point and the interpretation of Σ.
+  category:
+    text: What else the category contains, a way back from $S$ to $R$, a sink, or both.
     generate: true
     values:
       no-return:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. The objects are $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$
-          such that $g\circ g=1_S$ and $g\circ f=f$. No arrow leads from $S$ to $R$. There is also a [[terminals|sink]],
-          with exactly one arrow to it from each object. Evaluation is at $1_R$. Individual constants
-          denote the individual and relational constants the intension that is true everywhere.
+          No arrow leads from $S$ to $R$. There is a [[terminals|sink]], with exactly one
+          arrow to it from each object.
         label: sink, no arrow back
-        sigma_scope: any Σ
         meets:
           finitely-many-arrows-everywhere: >-
             The objects are finitely many, and the equations leave finitely many arrows between any two
@@ -59,14 +65,9 @@ parameters:
           maximal-partial-order: The arrows out of $R$ form a chain of three.
       free:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. The objects are $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$
-          such that $g\circ g=1_S$ and $g\circ f=f$. There is also an arrow $j:S\to R$, on which no equation
-          is imposed: $j\circ g\ne j$, and $j\circ f$ and its powers are distinct arrows from $R$ to itself.
-          Evaluation is at $1_R$. Individual constants denote the individual and relational constants
-          the intension that is true everywhere.
+          There is an arrow $j:S\to R$, on which no equation is imposed: $j\circ g\ne j$,
+          and $j\circ f$ and its powers are distinct arrows from $R$ to itself.
         label: free arrow back
-        sigma_scope: any Σ
         meets:
           nonidentity-arrow: $f$.
           unretracted-arrow: >-
@@ -113,14 +114,9 @@ parameters:
           individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
       split:
         text: >-
-          The [[action-model|action model]] with every intension in its domains, and with one individual,
-          on the following category. The objects are $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$
-          such that $g\circ g=1_S$ and $g\circ f=f$. There is also an arrow $j:S\to R$, with $j\circ f=1_R$
-          and $j\circ g=j$. There is also a [[terminals|sink]], with exactly one arrow to it from each
-          object. Evaluation is at $1_R$. Individual constants denote the individual and relational constants
-          the intension that is true everywhere.
+          There is an arrow $j:S\to R$, with $j\circ f=1_R$ and $j\circ g=j$. There is also
+          a [[terminals|sink]], with exactly one arrow to it from each object.
         label: left inverse and a sink
-        sigma_scope: any Σ
         meets:
           finitely-many-arrows-everywhere: >-
             The objects are finitely many, and the equations leave finitely many arrows between any two
@@ -166,33 +162,6 @@ parameters:
             $g$ factor only through $1_S$ and $g$, which are invertible. So none of them factors in two
             ways through one arrow.
           recurrent-proposition: '$\{1_R\}$: go along $f$ and return by $j$.'
-      components:
-        text: >-
-          The objects are $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$ such that $g\circ g=1_S$
-          and $g\circ f=f$. There is also an arrow $j:S\to R$, with $j\circ f=1_R$ and $j\circ g=j$. $R$
-          and $S$ have the same individuals, fixed by these arrows and including a different one for each
-          individual constant. As in a [[coalesced-sum|coalesced sum]], further models are added, with
-          one arrow from $R$ to each and no arrows back: one for each formula of Σ of the form that Possibility+
-          says to be possible and each tuple of individuals such that the formula is consistent, in which
-          the formula is true of that tuple. An entity of relational type at $R$ or $S$ has an arbitrary
-          extension at each arrow between $R$ and $S$ and, for each added model, an arbitrary entity of
-          it as its value there. Relational constants denote entities that are true everywhere at $R$
-          and $S$ and have in each added model the value it requires. Evaluation is at $1_R$.
-        label: left inverse and added components
-        sigma_scope: any Σ
-        meets:
-          disjoint-persistent-propositions: >-
-            At $R$, two propositions, each true throughout one added model and at no other arrow, for
-            two different added models. Nothing leads out of an added model.
-          disjoint-persistent-propositions-somewhere: >-
-            At $R$, two propositions, each true throughout one added model and at no other arrow, for
-            two different added models. Nothing leads out of an added model.
-          crossing-persistent-propositions: >-
-            At $R$, two propositions, each true throughout one added model and at no other arrow, for
-            two different added models. Nothing leads out of an added model.
-          crossing-persistent-propositions-somewhere: >-
-            At $R$, two propositions, each true throughout one added model and at no other arrow, for
-            two different added models. Nothing leads out of an added model.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -229,128 +198,35 @@ references:
     role: background
     locator: §1.3, the definition of C
 purpose: >-
-  Adds a sink to [[full-folded-involution]]: an entrance is fixed by a nontrivial symmetry of the object
-  it leads to, so that at that object some truth is not 5-necessary. The basic model has □McKinsey, Irrecoverability
-  and Vanishing Actuality without □Truths are 5-necessary. The variants add a way back: when it undoes
-  the entrance, two-hat necessities need not be ND-necessary, and with independent added components this
-  is compatible with Possibility+.
-sigma_scope: any Σ
-definition: '{{construction}}'
+  Adds a sink to [[full-folded-involution]]: an entrance is fixed by a nontrivial symmetry of the
+  object it leads to, so that at that object some truth is not 5-necessary. The basic model has
+  □McKinsey, Irrecoverability and Vanishing Actuality without □Truths are 5-necessary. The variants
+  add a way back: when it undoes the entrance, two-hat necessities need not be ND-necessary.
+definition: '{{category}}'
 meets:
-  pure-named-constant:
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-    text: >-
-      Every relational constant denotes the universal relation of its type, which is the top element.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
   arrows-back-fixing-names:
-    when:
-      construction: free
+    when: {category: free}
     text: >-
-      The arrow $j$ leads from $S$ back to $R$. There is one individual, relational constants denote top,
-      and top is carried to top by every arrow.
+      The arrow $j$ leads from $S$ back to $R$. There is one individual, relational constants
+      denote top, and top is carried to top by every arrow.
   well-founded-layers:
-    when:
-      construction: no-return
+    when: {category: no-return}
     text: >-
-      Give $R$ rank 2, $S$ rank 1 and the sink rank 0. The arrows from each to itself are invertible.
-  full-model:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  full-action-model:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  identity-singletons:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  finitely-many-individuals-everywhere:
-    text: Every object has one individual.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
+      Give $R$ rank 2, $S$ rank 1 and the sink rank 0. The arrows from each to itself are
+      invertible.
   dead-end-arrows-everywhere:
-    text: Every object has an arrow to the sink, which sees only itself.
-    when:
-      construction:
-        - no-return
-        - split
+    when: {category: [no-return, split]}
+    text: >-
+      Every object has an arrow to the sink, which sees only itself.
   directed-arrows-everywhere:
-    text: Two arrows out of one object, followed by the arrows to the sink, give the same arrow.
-    when:
-      construction:
-        - no-return
-        - split
-  extensionally-full:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  codomain-intensions:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  finite-extension-properties-everywhere:
-    text: Every intension is admitted.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  rigid-haecceity-disjunctions:
+    when: {category: [no-return, split]}
     text: >-
-      Every intension is admitted, so for any set $E$ of tuples the intension whose extension at $k$ is
-      $k\cdot E$ is in the domain, and it is rigid. It is the only rigid relation with actual extension
-      $E$: by persistence a rigid relation $X$ with that extension includes it, and since the members
-      of $E$ necessarily fall under it, inextensibility makes it include $X$.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  one-individual:
-    text: By construction.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
-  actuality-contingent:
-    text: >-
-      $\{1\}$ is a proposition, and some arrow out of the evaluation object is not its identity; $\{1\}$
-      is false there, and it is necessary nowhere.
-    when:
-      construction:
-        - no-return
-        - free
-        - split
+      Two arrows out of one object, followed by the arrows to the sink, give the same arrow.
 arguments:
   - id: full-tables
-    when:
-      construction:
-        - no-return
-        - free
-        - split
     by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -372,18 +248,17 @@ arguments:
     writeup: witnessing-excludes-the-second-hat-gap
     text: >-
       At $S$ consider the operator $M$ that holds, at any arrow into $S$, of the propositions true at
-      both $1_S$ and $g$; at any other arrow it holds of the propositions that are true there. (In an
-      added model this is the operator $\lambda p\,.\,p$.) It is admitted, since its extension depends
+      both $1_S$ and $g$; at any other arrow it holds of the propositions that are true there.  It is admitted, since its extension depends
       only on the target of the arrow. Since $\{1_S,g\}$ is a group, $M$ necessarily obeys N, K and B,
       so it is an S5 operator in the sense of [[varieties|Varieties of necessity]]. The proposition $\{1_S\}$
-      (with the value $\bot$ in any added models) is true at $S$, but false at $g$, so $M$ does not hold
+      is true at $S$, but false at $g$, so $M$ does not hold
       of it. So at $S$ some truth is not 5-necessary. As $f$ leads from $R$ to $S$, □Truths are 5-necessary
       fails.
     fails:
       - necessary-truth-implies-five-necessity
   - id: settled
     when:
-      construction:
+      category:
         - no-return
         - split
     by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -402,7 +277,7 @@ arguments:
       - irrecoverability
   - id: vanishing
     when:
-      construction: no-return
+      category: no-return
     by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -419,7 +294,7 @@ arguments:
       - vanishing-actuality
   - id: length
     when:
-      construction: free
+      category: free
     by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -438,15 +313,13 @@ arguments:
       - signature-b-r
   - id: section
     when:
-      construction:
-        - split
-        - components
+      category: split
     by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     writeup: witnessing-excludes-the-second-hat-gap
     text: >-
-      Let $w$ be the proposition $\{1_R\}$ (with the value $\bot$ in any added models). After any arrow
+      Let $w$ be the proposition $\{1_R\}$. After any arrow
       it is true at one arrow at most: after $f$ it is $\{j\}$, and it is $\bot$ after an arrow from which
       nothing leads back. So after every arrow it entails each proposition or its negation, and since
       it is true Strong Actuality holds. It is not ND-necessary: every truth at $R$ is still possible
@@ -454,25 +327,9 @@ arguments:
       it is enough that, wherever $w$ is false, $\neg w$ is ND-necessary; for then $w$ itself is the truth
       that the definition requires. After $f$ the truth $\{1_S\}$ shows this: the only way to $w$ is by
       $j$, after which $\{1_S\}$ is impossible, since $f\circ j\ne1_S$ and $f$ is the only arrow from
-      $R$ to $S$. After an arrow to the sink or to an added model, $w$ is impossible. So a two-hat necessity
+      $R$ to $S$. After an arrow to the sink, $w$ is impossible. So a two-hat necessity
       need not be ND-necessary.
     holds:
       - strong-actuality
     fails:
       - two-hat-implies-nd-necessity
-  - id: component-values
-    when:
-      construction: components
-    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-    date: '2026-12-25'
-    choice: uses
-    writeup: witnessing-excludes-the-second-hat-gap
-    text: >-
-      Let $P$ be a formula of Σ and $\bar a$ a tuple of individuals at $R$ of which the schema says that
-      $P$ is possible. Then $P$ is consistent, and the individuals $\bar a$ are distinct from each other
-      and from those that the constants in $P$ denote. So one of the added models was included for $P$
-      and $\bar a$. The arrow from $R$ to it takes $\bar a$ to a tuple of which $P$ is true there, the
-      constants having there the values that it requires. The values of an entity of $R$ in the different
-      added models are independent of each other, so all these requirements can be met together.
-    holds:
-      - possibility-plus-signature-r

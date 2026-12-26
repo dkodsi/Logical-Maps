@@ -87,24 +87,15 @@ purpose: >-
   Σ) as well, and the one with finite sinks has Arithmetic Necessitism and Mathematical Possibilism.
 sigma_scope: any Σ
 definition: >-
-  Let $D$ be a set consisting of infinitely many *unpaired* points and infinitely many disjoint pairs,
-  and let $s$ be one of the unpaired points. There is one main object. An arrow from it to itself is a
-  function $h\colon D\to D$ together with a word in letters that each carry a *priority* $i$ and a *column*
-  $n$; functions and words are composed independently. The function must satisfy $h(s)=s$, and may send
-  two points to the two members of a pair only if they were themselves the two members of a pair.
-
-
-  An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities,
-  the set at the identity being the actual extension. It must be [[pinning|finitely pinned]]: for some
-  finite set $S$ of points, the set assigned to a word and a function depends only on the word and on
-  the values of the function on $S$. Tables are compared only for almost all columns, so this is not literally
-  an [[action-model|action model]].
+  The points form a set $D$ that consists of infinitely many *unpaired* points and infinitely many disjoint
+  pairs; these are the pairs singled out. One of the unpaired points is called $s$, and every function
+  $h\colon D\to D$ must satisfy $h(s)=s$.
 
 
   {{construction}}
 
 
-  The evaluation point is the identity.
+  The evaluation point is the identity at the main object.
 meets:
   one-individual:
     when:

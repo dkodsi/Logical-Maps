@@ -1,7 +1,24 @@
 id: independent-pair-terminals
 name: Independently swappable pairs at countably many sinks
-group: incoming-externally-supported-action-models
-settings: {}
+group: externally-supported-action-models
+settings:
+  frame:
+    text: >-
+      There is a root and, for each natural number $i$, an [[terminals|extensionalist sink]].
+      The root has its identity and one arrow to each sink, and a sink has only its identity.
+      Each sink has three individuals, $\ast$, $0$ and $1$, and full domains over them. An
+      individual at the root is a sequence of these, one for each sink, equal to $\ast$ from
+      some point on; the $i$th arrow sends it to its $i$th term.
+  details: >-
+    $G$ consists of all ways of exchanging $0$ and $1$ at some of the sinks while leaving the
+    others alone; it fixes every arrow and acts on entities of every type through the individuals.
+    The support points are the sinks, one being fixed by an exchange that leaves it alone, and
+    support is required only at the root. An entity of relational type there is a set of tuples,
+    its extension at the identity, together with one entity of the type at each sink. For some
+    finite set of sinks, both the extension and every entity at a sink must be unchanged by all
+    exchanges that leave those finitely many sinks alone. The evaluation point is the identity
+    arrow of the root. Every relational constant of Σ denotes the top element of its type, and
+    every individual constant denotes the sequence with constant value $\ast$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,23 +41,6 @@ purpose: >-
   Comprehension, □Strong Atomicity and □Grz, while Intensional Choice fails: a choice from each pair would
   have to break infinitely many symmetries.
 sigma_scope: any Σ
-definition: >-
-  There is a root and, for each natural number $i$, an [[terminals|extensionalist sink]]. The root has
-  its identity and one arrow to each sink, and a sink has only its identity. Each sink has three individuals,
-  $\ast$, $0$ and $1$, and full domains over them. An individual at the root is a sequence of these, one
-  for each sink, equal to $\ast$ from some point on; the $i$th arrow sends it to its $i$th term.
-
-
-  The restriction at the root is [[external-support|support under an external group]]. The group consists
-  of all ways of exchanging $0$ and $1$ at some of the sinks while leaving the others alone; it fixes
-  every arrow and acts on entities of every type through the individuals. An entity of relational type
-  at the root is a set of tuples, its extension at the identity, together with one entity of the type
-  at each sink. For some finite set of sinks, both the extension and every entity at a sink must be unchanged
-  by all exchanges that leave those finitely many sinks alone.
-
-
-  The evaluation point is the identity arrow of the root. Every relational constant of Σ denotes the top
-  element of its type, and every individual constant denotes the sequence with constant value $\ast$.
 meets:
   finite-extension-properties-everywhere: >-
     At the root, the property that holds at every arrow of exactly the properties with finite extension

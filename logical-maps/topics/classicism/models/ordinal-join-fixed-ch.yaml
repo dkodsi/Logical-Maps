@@ -5,76 +5,34 @@ settings:
   construction: fixed-ch
 parameters:
   construction:
-    text: The source, the inner model of set theory $M$, and the model at the exit.
+    text: >-
+      The model of set theory $M$ in which the model at the exit is built, and the universe in which the
+      source is built.
     generate: true
     values:
       fixed-ch:
         label: fixed CH
         text: >-
-          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
-          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
-          extensions, one at the identity and one at each move, equal to the actual extension above some
-          countable priority; tables are identified when, at each priority, they agree for almost all
-          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
-          with the natural numbers as individuals. There is one exit, to the same construction carried
-          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
-          An entity at the source also has an arbitrary value at the exit, which no move changes. The
-          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
-          argument replaces them by independent ones for the claim about Independence. Evaluation is at
-          the source. It is an interpretation of the terms and not literally an [[action-model|action
-          model]]. Here $M$ is a countable model of a fragment of set theory that agrees with the real
-          universe about the continuum hypothesis but satisfies the false arithmetical statement that
-          the fragment is inconsistent.
+          Here $M$ is a countable model of a fragment of set theory that agrees with the real universe
+          about the continuum hypothesis but satisfies the false arithmetical statement that the fragment
+          is inconsistent.
       different-ch:
         label: different CH and arithmetic
         text: >-
-          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
-          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
-          extensions, one at the identity and one at each move, equal to the actual extension above some
-          countable priority; tables are identified when, at each priority, they agree for almost all
-          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
-          with the natural numbers as individuals. There is one exit, to the same construction carried
-          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
-          An entity at the source also has an arbitrary value at the exit, which no move changes. The
-          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
-          argument replaces them by independent ones for the claim about Independence. Evaluation is at
-          the source. It is an interpretation of the terms and not literally an [[action-model|action
-          model]]. Here $M$ is a countable model of a fragment of set theory that disagrees with the real
-          universe about the continuum hypothesis and satisfies the false arithmetical statement that
-          the fragment is inconsistent.
+          Here $M$ is a countable model of a fragment of set theory that disagrees with the real universe
+          about the continuum hypothesis and satisfies the false arithmetical statement that the fragment
+          is inconsistent.
       fixed-arithmetic:
         label: fixed arithmetic
         text: >-
-          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
-          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
-          extensions, one at the identity and one at each move, equal to the actual extension above some
-          countable priority; tables are identified when, at each priority, they agree for almost all
-          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
-          with the natural numbers as individuals. There is one exit, to the same construction carried
-          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
-          An entity at the source also has an arbitrary value at the exit, which no move changes. The
-          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
-          argument replaces them by independent ones for the claim about Independence. Evaluation is at
-          the source. It is an interpretation of the terms and not literally an [[action-model|action
-          model]]. Here the real universe is Gödel's $L$, and $M$ is a countable model with the same true
-          arithmetical sentences, in which the continuum hypothesis fails and some real is not constructible.
+          Here the real universe is Gödel's $L$, and $M$ is a countable model with the same true arithmetical
+          sentences, in which the continuum hypothesis fails and some real is not constructible.
       fixed-reals:
         label: fixed reals
         text: >-
-          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
-          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
-          extensions, one at the identity and one at each move, equal to the actual extension above some
-          countable priority; tables are identified when, at each priority, they agree for almost all
-          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
-          with the natural numbers as individuals. There is one exit, to the same construction carried
-          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
-          An entity at the source also has an arbitrary value at the exit, which no move changes. The
-          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
-          argument replaces them by independent ones for the claim about Independence. Evaluation is at
-          the source. It is an interpretation of the terms and not literally an [[action-model|action
-          model]]. Here $M$ is the set of sets of rank below $\omega_1+\omega$ in a universe where the
-          continuum hypothesis fails, and the source is built in a forcing extension of that universe
-          which adds no reals but makes the continuum $\aleph_1$.
+          Here $M$ is the set of sets of rank below $\omega_1+\omega$ in a universe where the continuum
+          hypothesis fails, and the source is built in a forcing extension of that universe which adds
+          no reals but makes the continuum $\aleph_1$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
@@ -98,7 +56,18 @@ purpose: >-
   Necessity of Analysis fail; the variants make both, or only CH and analysis, or only CH contingent.
   □Grz, □.3, □Atomicity, □Finite Weak Inextensibility and Modal Well-Ordering hold throughout.
 sigma_scope: any Σ
-definition: '{{construction}}'
+definition: >-
+  The main object is that of the ultrafilter version of [[ordinal-priority-cofinite-full]], with the natural
+  numbers as individuals. The priorities are the countable ordinals, and a word of moves reduces to its
+  first move of least priority. Any set of tuples may occur in a table, and "almost all" columns is understood
+  in the sense of a free ultrafilter. There is one exit, to the same construction carried out inside a
+  model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter. An entity may have any
+  entity there as its component. The exit sends every individual to $0$. $0$ and top interpret the constants,
+  except that a compactness argument replaces them by independent ones for the claim about Independence.
+  Evaluation is at the identity of the main object.
+
+
+  {{construction}}
 meets:
   omission-after-fresh-moves: >-
     Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds

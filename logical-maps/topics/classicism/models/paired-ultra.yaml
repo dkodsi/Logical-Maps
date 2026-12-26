@@ -26,28 +26,18 @@ purpose: >-
   fails at a reachable object.
 sigma_scope: any Σ
 definition: >-
-  First define objects $H_0,H_1,\dots$. The object $H_{j+1}$ has two arrows, left and right, to $H_j$.
-  At a relational type an entity of $H_{j+1}$ is any extension together with any two entities of $H_j$.
-  So the arrows out of $H_j$ form a finite binary tree, followed by the arrows of $H_0$.
-
-
-  Next take an object $S$ with a family of exits to $H_j$ for each $j$, indexed by a compact space. The
-  left and right arrows after an exit to $H_{j+1}$ are again exits, to $H_j$, with specified indices.
-  An entity of $S$ is an extension together with a value at each exit that agrees with these identifications
-  and is a continuous function of the index, where the set of values is given the discrete topology. In
-  each case there are isolated indices whose left and right indices differ, and others for which they
-  are the same. Relational constants denote top. The natural numbers are the individuals at every object.
-  Let $r$ be the root of [[ultrafilter-retraction]] and $s$ its other object, which has a return to $r$.
-  Use the levels, the indices and the left and right arrows of the version with convergent sequences,
-  but let $H_0$ be the ultrapower of $s$ by the free ultrafilter of that model, and let the extensions
-  at the higher $H_j$ also be sets of the ultrapower. All objects of a tree have the same return, to the
-  ultrapower of $r$. For any two exits add a further one, leading to an object with an extension of its
-  own from which the objects of both can be reached, and repeat this through all finite stages. A new
-  root $R$ has arrows to $r$ and to all these exits. An entity of $R$ is any extension there, an entity
-  of $r$, and values at the exits, whose returns are all the diagonal image of that entity of $r$. The
-  value at the limit exit of level zero is the image of that entity under the entrance of the retraction.
-  At each level the values at $n$ equal the value at the limit for all large $n$; the added exits are
-  under no such condition. Individual constants denote zero. Evaluate at $R$.
+  The natural numbers are the individuals at every object. Let $r$ be the root of
+  [[ultrafilter-retraction]] and $s$ its other object, which has a return to $r$. Use the levels, the
+  indices and the left and right arrows of the version with convergent sequences, but let $H_0$ be the
+  ultrapower of $s$ by the free ultrafilter of that model, and let the extensions at the higher $H_j$ also
+  be sets of the ultrapower. All objects of a tree have the same return, to the ultrapower of $r$. For any
+  two exits add a further one, leading to an object with an extension of its own from which the objects of
+  both can be reached, and repeat this through all finite stages. The source is a new root $R$, with arrows
+  to $r$ and to all these exits. An entity of $R$ is any extension there, an entity of $r$, and values at
+  the exits, whose returns are all the diagonal image of that entity of $r$. The value at the limit exit of
+  level zero is the image of that entity under the entrance of the retraction. At each level the values at
+  $n$ equal the value at the limit for all large $n$; the added exits are under no such condition.
+  Individual constants denote zero. Evaluate at $R$.
 meets:
   full-actual-extensions-everywhere: >-
     At $R$ and at $r$ the actual extension is any set of tuples; at $s$, at every exit and after every

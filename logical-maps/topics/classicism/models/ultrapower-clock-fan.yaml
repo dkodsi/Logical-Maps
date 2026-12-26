@@ -2,6 +2,7 @@ id: ultrapower-clock-fan
 name: Limit fans with an ultrapower terminal
 group: fans-with-a-limit-arrow
 settings:
+  fan: intermediate-object
   limit: clock
 parameters:
   limit:
@@ -72,17 +73,7 @@ purpose: >-
   individuals, which has the shape of [[ultralimit-fork]], □BF holds and Arithmetic Necessitism fails.
 sigma_scope: any Σ
 definition: >-
-  The objects are $W$, $V$ and $T$, with an arrow $h:W\to V$, *numbered* arrows $t_n:V\to T$ for $n\ge1$
-  and a *limit* arrow $t_\infty:V\to T$, together with their composites with $h$ and with any loops at
-  $T$. Different numbers and different loops give different composites, except that in some settings $t_\infty$
-  absorbs the loops. No arrow returns to an earlier object. (In the settings "quotient on individuals"
-  and "finite middle" the numbered arrows start directly at $W$, and only the limit arrow passes through
-  $V$.) An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
-  At $T$ and at $V$ every profile is admitted, except that a value at an arrow absorbing the loops at
-  $T$ must be fixed by them. At $W$ the actual extension and the extension at $h$ are arbitrary; the whole
-  values at the numbered arrows and the limit are tied together as the setting says. Unless otherwise
-  stated there is one individual at each object. Relational constants denote top, and individual constants
-  one fixed individual (zero, where the individuals are numbers). {{limit}}
+  {{limit}}
 meets:
   split-proposition:
     when:

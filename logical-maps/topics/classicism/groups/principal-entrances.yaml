@@ -17,44 +17,65 @@ name: Principal entrances with ultrapower returns
 # Kept apart from reduced-power-retractions, which it is cross-referenced with: its generated
 # `setting` bundles the number of entrances, individuals, signature, λ and forcing, which that
 # group's template states in separate slots.
+# Widened 26 December 2026 (Claude Opus 5.6, prompted by Cian Dorr) by principal-return-with-a-separate-branch
+# and ascending-tables-with-cofinite-returns. The fixed sentences on the stages and on the ground became values
+# of the new parameters `stages` and `ground`; the earlier members' definitions are unchanged. The new members'
+# `return` is prose of their own, so that no shared argument applies to them.
 about: >-
-  Like the [[reduced-power-retractions]], these models alternate two kinds of
-  [[core-and-stages|stage]], roots and sites, but they move the [[reduced-returns|reduced power]]
-  from the entrances to the returns. A root entity has its actual extension and one independent extension for
-  each of one or countably many *principal* [[roots-and-entrances|entrances]]: each entrance reads
-  off its own extension exactly, with no ideal involved. A site reached in this way (an *ordinary site*)
-  remembers the entire root entity it came from (all its coordinates, not just an extension), as the germ
-  of a constant sequence of root entities modulo an ideal or ultrafilter, and its [[loops-and-returns|returns]]
-  are ultrapowers taken at that germ: every generic ultrapower for the finite ideal on the
-  naturals, the single ultrapower by one fixed ultrafilter, or every generic ultrapower for the
-  ideal of sets of size at most $\lambda$ on $\lambda^+$. Everything is computed in a countable ground
-  with standard natural numbers, and the stages iterate along finite histories.
+  Like the [[reduced-power-retractions]], these models alternate two kinds of [[core-and-stages|stage]],
+  roots and sites, but they move the [[reduced-returns|reduced power]] from the entrances to the returns.
+  A root entity has its actual extension and one independent extension for each of one or countably many
+  *principal* [[roots-and-entrances|entrances]]: each entrance reads off its own extension exactly, with
+  no ideal involved. A site reached in this way (an *ordinary site*) remembers the entire root entity it
+  came from (all its coordinates, not just an extension), as the germ of a constant sequence of root
+  entities modulo an ideal or ultrafilter, and its [[loops-and-returns|returns]] are ultrapowers taken at
+  that germ: every generic ultrapower for the finite ideal on the naturals, the single ultrapower by one
+  fixed ultrafilter, or every generic ultrapower for the ideal of sets of size at most $\lambda$ on
+  $\lambda^+$. Except in the last two members everything is computed in a countable ground with standard
+  natural numbers, and the stages iterate along finite histories.
 
 
-  The construction comes from [[countable-entrances-with-finite-ideal-returns]] by replacing its
-  first generic ultrapower with principal entrances. Besides the return, the members vary, as the
-  generated parameter `setting`, the number of principal entrances, the individuals and signature,
-  the cardinal $\lambda$, and an optional forcing entrance adding Cohen reals or collapsing the
-  continuum. These settings are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi.
-  The variant by OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, keeps one principal
-  entrance and uses Cantor rotations at roots and sites to split every scalar without
-  affecting the obstruction at the countable cutoff. With a single ultrafilter, adding
-  [[free-returns|forecast trees]] above the sites makes Finite Inextensibility
+  The construction comes from [[countable-entrances-with-finite-ideal-returns]] by replacing its first
+  generic ultrapower with principal entrances. Besides the return, the members vary, as the generated
+  parameter `setting`, the number of principal entrances, the individuals and signature, the cardinal
+  $\lambda$, and an optional forcing entrance adding Cohen reals or collapsing the continuum. These
+  settings are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi. The variant by OpenAI Codex (New
+  R-to-T), prompted by Daniel Kodsi, keeps one principal entrance and uses Cantor rotations at roots and
+  sites to split every scalar without affecting the obstruction at the countable cutoff. With a single
+  ultrafilter, adding [[free-returns|forecast trees]] above the sites makes Finite Inextensibility
   necessary. The root still observes each entrance exactly.
+
+
+  Two further members are built in the universe of sets, where the returns can use actual free
+  ultrafilters on the naturals. [[principal-return-with-a-separate-branch]], by OpenAI Codex (New R-to-T),
+  prompted by Daniel Kodsi, has one principal entrance and the return of
+  [[principal-entrances-with-an-ultrafilter-return]], and adds to the root a separate branch into an old
+  model: into [[coalesced-definable-root-signature]], which gives Possibility+, or into one of the
+  [[fans-with-a-limit-arrow|fans with a limit]], which makes Rigid Power fail at a later world. In
+  [[ascending-tables-with-cofinite-returns]], by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, there
+  is an ascending sequence of levels, each of which is a root for the level above and a site for the level
+  below. An ascent reads one extension exactly, and from every level but the lowest one can also return,
+  by any free ultrafilter, to an ultrapower of the level below. Atomicity holds at the lowest level and
+  fails at the next.
 definition: >-
-  Start with two kinds of [[core-and-stages|stage]], [[roots-and-entrances|roots]] and *ordinary
-  sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root
-  relation has its actual extension and one independent extension at the site for each principal entrance, which
-  that entrance evaluates. In the rotation setting each such extension, and the actual
-  extension at either kind of stage, is a table of extensions indexed by rotations,
-  evaluated at the identity. Outside that setting an *entrance address* is the proposition
-  whose only true coordinate is its bit at one principal entrance. {{return}}
+  {{stages}} {{return}}
   An ordinary entrance remembers the entire root entity as the constant
-  [[reduced-returns|germ]] at the bottom return. {{setting}} Iterate along
-  finite histories, starting from a countable ground structure with standard natural numbers (unless said otherwise, a countable
-  elementary substructure of a sufficiently large regular $H_\theta$), and evaluate at the initial
-  root.
+  [[reduced-returns|germ]] at the bottom return. {{setting}} {{ground}}
 parameters:
+  stages:
+    text: >-
+      The kinds of stage, and what an entity is at each.
+    values:
+      roots-and-sites:
+        text: >-
+          Start with two kinds of [[core-and-stages|stage]], [[roots-and-entrances|roots]] and *ordinary
+          sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root
+          relation has its actual extension and one independent extension at the site for each principal
+          entrance, which that entrance evaluates. In the rotation setting each such extension, and the
+          actual extension at either kind of stage, is a table of extensions indexed by rotations,
+          evaluated at the identity. Outside that setting an *entrance address* is the proposition whose
+          only true coordinate is its bit at one principal entrance.
+        brief: roots and ordinary sites
   return:
     text: How a site returns to a root.
     values:
@@ -162,6 +183,16 @@ parameters:
           some representative of the sequence. Rotate all those entries together.
         label: countable ideal with Cantor rotations
         requires: [cardinal-ideal-returns]
+  ground:
+    text: >-
+      Where the construction is carried out, how it is repeated, and the evaluation point.
+    values:
+      countable:
+        text: >-
+          Iterate along finite histories, starting from a countable ground structure with standard natural
+          numbers (unless said otherwise, a countable elementary substructure of a sufficiently large
+          regular $H_\theta$), and evaluate at the initial root.
+        brief: a countable ground structure
 conditions:
 - id: unique-ultrapower
   text: Each ordinary bottom return uses a single ultrapower by a fixed ultrafilter.
@@ -177,6 +208,8 @@ order:
 - principal-entrances-with-generic-returns
 - principal-entrances-with-an-ultrafilter-return
 - principal-entrances-over-cardinal-ideals
+- principal-return-with-a-separate-branch
+- ascending-tables-with-cofinite-returns
 arguments:
 # From the former group principal-entrances-with-generic-returns.
 - id: complete-choice-root

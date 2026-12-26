@@ -32,11 +32,10 @@ purpose: >-
 sigma_scope: any Σ
 definition: >-
   Fix a free ultrafilter $U$ on the natural numbers. The objects are *fronts*: well-founded trees of finite
-  paths. A node that is not a leaf either *branches*, having one child for each natural number, or, in
-  some members, has a single child. Here every node that is not a leaf branches. There is a single individual.
+  paths. Every node that is not a leaf *branches*, having one child for each natural number. There is a single
+  individual, which no arrow moves.
   Relational constants have the full extension at every path. Each front carries an ultrafilter on its
-  leaves: at a branching node a set is large if it is large below $U$-almost every child, and at a node
-  with a single child, if it is large below that child. The arrows out of a front extend it by attaching
+  leaves: at a branching node a set is large if it is large below $U$-almost every child. The arrows out of a front extend it by attaching
   a front at each leaf. Evaluate at the trivial front, whose only path is the empty one.
 
 
@@ -44,8 +43,7 @@ definition: >-
   path. Two functions give the same entity when, for every front, they agree at almost all of its leaves.
   At another front the domain of each type is the [[reduced-returns|ultrapower]] of the corresponding
   domains by the ultrafilter on the leaves. An arrow attaching a front at a leaf replaces the function
-  there by the one giving the extensions along paths that continue that leaf; individuals are moved by
-  the maps attached to the steps. Moving to a child of a branching node leaves individuals unchanged.
+  there by the one giving the extensions along paths that continue that leaf.
 meets:
   one-individual: There is one individual at every stage.
   split-proposition: >-

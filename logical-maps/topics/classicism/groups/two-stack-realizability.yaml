@@ -1,10 +1,19 @@
 id: two-stack-realizability
 name: Two-stack realizability
 about: >-
-  Fitelson's [[realizability-two-stack-bottoms]] satisfies □Modalized Relational Choice although Transversal
-  Choice fails. These models keep his method, in which every class of equivalent representatives has a
-  definable least member, and enrich the entities so that other principles hold as well: a finite word
-  that shifts, a coordinate valued in another model, or a table indexed by priorities.
+  Fitelson's [[realizability-two-stack-bottoms]] satisfies □Modalized Relational Choice, although Transversal
+  Choice and Transversal fail at every type. It is a realizability model: a proposition is necessary when
+  some program realizes it, and entities are ground objects counted as identical when they are necessarily
+  equivalent. In every class of ground objects identified in this way a least member can be defined, since
+  only countably many programs could show members to be equivalent, and these can be searched. For an
+  arbitrary equivalence relation there need be no such search, and this is why Transversal Choice fails.
+
+
+  The other models keep this method and enrich the entities so that further principles hold as well. In
+  [[two-stack-words]] an entity depends on a finite word, which necessity can lengthen. In [[common-end-priorities]]
+  it is a table indexed by priorities, as in [[ordinal-priority-cofinite-full]], with one finite sink;
+  this gives □Finite Weak Inextensibility. In [[two-stack-henkin-exits]] it has a further coordinate valued
+  in another model, or in a sequence of finite ones. None of these is an [[action-model|action model]].
 parameters: {}
 order:
   - realizability-two-stack-bottoms

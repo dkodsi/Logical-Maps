@@ -1,7 +1,30 @@
 id: witnessed-entrances-with-a-terminal-detector
 name: Witnessed entrances with a detecting sink
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      A [[symmetry-constraint|symmetric ideally-full]] model with countable pinning sets and with words on
+      the arrows: an entity's extension at an arrow depends only on the arrow's target, its word, and its
+      values at countably many points. The relational domains hold exactly the symmetric entities
+      [[pinning|pinned down]] in this way.
+  category: >-
+    The objects are $R$, $E$, $O$ and $D$. Each has a set of $\aleph_1$ points; one point $*$ is marked at
+    $O$ and one point $\dagger$ at $D$. An arrow consists of a function on points and a word. The
+    functions among $R$, $E$ and $O$ are those of [[symmetric-entrances]]; into $D$ go all injections from
+    $R$, $E$ and $O$, and, from $D$ itself, the permutations fixing $\dagger$. No arrow leaves $D$ for
+    another object. Words are joined end to end under composition. The symmetries of an object are the
+    permutations that are arrows with the empty word. Evaluate at $R$.
+  individuals:
+    text: >-
+      The individuals form one set $I$ at every object, and are not the points. Each letter of a word is a
+      pair of a requirement of Witnessed Possibility and a function from $I$ to $I$, which says how the
+      letter moves the individuals.
+  sigma:
+    text: >-
+      Distinct individual constants denote distinct individuals; after an arrow whose word begins with a
+      letter for a requirement, the constants take values that witness that requirement (see
+      [[sigma-interpretations]]).
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,24 +50,10 @@ purpose: >-
   Possibility; a further object, with a marked point, lets propositions do the work that individuals do
   there, so that Inextensible Comprehension fails for properties of propositions.
 sigma_scope: any Σ
-definition: >-
-  The objects are $R$, $E$, $O$ and $D$. Each has an auxiliary set of $\aleph_1$ points, which are not
-  its individuals; one point $*$ is marked at $O$ and one point $\dagger$ at $D$. An arrow consists of
-  a function on points and a word. The functions among $R$, $E$ and $O$ are those of [[symmetric-entrances]];
-  into $D$ go all injections from $R$, $E$ and $O$, and, from $D$ itself, the permutations fixing $\dagger$.
-  No arrow leaves $D$ for another object. The individuals form one set $I$ at every object. Each letter
-  of a word is a pair of a requirement of Witnessed Possibility and a function from $I$ to $I$, which
-  says how the letter moves the individuals; words are joined end to end under composition. A relational
-  entity assigns an extension to each arrow. All assignments are admitted that, for a given word, depend
-  on countably many points (see [[pinning]]) and that respect, at each target, the permutations that are
-  arrows with the empty word. Evaluate at $R$. Distinct individual constants denote distinct individuals;
-  after an arrow whose word begins with a letter for a requirement, the constants take values that witness
-  that requirement (see [[sigma-interpretations]]).
 meets:
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty pin and does
-    not depend on the word, and it respects the permutations when its values are closed under them. Identity
-    of entities is literal.
+  ideally-full-action-model: >-
+    By definition, the word of an arrow being settled by a single further point, the empty word, on which
+    arrows act by adding their word.
   finite-extension-properties-everywhere: >-
     The property that holds, at every arrow, of the properties with finite extension there depends only
     on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.

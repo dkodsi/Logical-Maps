@@ -1,7 +1,13 @@
 id: settling-doublet
 name: Branchwise settlement with two coefficients
 group: settling-words
-settings: {}
+settings:
+  arrows:
+    text: >-
+      An arrow is a pair $(b,u)$ of a coefficient $b\in\{0,1\}$ and a word $u$ over an infinite
+      alphabet that has a letter for each sentence, and is countable if Σ is; words are concatenated
+      and the coefficient of a composite is the smaller of the two.
+  settlement: letters
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -27,19 +33,8 @@ purpose: >-
   word})$ becomes, along that arrow, true at two arrows.
 sigma_scope: any Σ
 definition: >-
-  There is one object with one individual. Its arrows are words over an alphabet with a separate letter
-  for each request made in interpreting Σ, possibly with further letters, coefficients or moves. Here
-  an arrow is a pair $(b,u)$ of a coefficient $b\in\{0,1\}$ and a word $u$ over an infinite alphabet that
-  has a letter for each sentence, and is countable if Σ is; words are concatenated and the coefficient
-  of a composite is the smaller of the two. Settling is required separately for each coefficient: along
-  every infinite sequence of letters there is a finite word after which the extension depends only on
-  the coefficient. An entity of relational type assigns to each arrow an extension, and transport is precomposition.
-  It is admitted when it *settles*: along every infinite sequence of successive letters there is a finite
-  initial word after which its extensions are the same whatever further letters follow. Σ is [[gluing|glued]]:
-  each sentence of $\mathcal L(\Sigma)$ true under some interpretation in this domain has a letter of
-  its own, and after an arrow whose first letter it is (any moves before it being ignored), the constants
-  have the values given by that interpretation; at all other arrows the extensions of relational constants
-  are empty. Individual constants denote the one individual. Evaluate at the identity, the empty word.
+  Settling is required separately for each coefficient: along every infinite sequence of letters
+  there is a finite word after which the extension depends only on the coefficient.
 meets:
   identity-singletons: >-
     The proposition true at $(1,\text{empty word})$ only is false after any letter, at both coefficients,

@@ -27,18 +27,18 @@ purpose: >-
   identifies two individuals, which no letter after the exit does.
 sigma_scope: any Σ
 definition: >-
-  An entity of relational type is given by an extension at each arrow out, and transport is precomposition;
-  the arrows are words in a free monoid, letters being read from the first traversed to the last. Every
-  set of tuples is an actual extension. The objects are $r$ and $d$, with the same infinite set $I$ of
-  individuals, and one arrow $r\to d$ fixing the individuals; nothing returns. The set $I$ includes a
-  label for each individual constant, continuum many further elements and a spare pair. At both objects
-  there are *designated* letters $H_0,H_1,\dots$, which fix the individuals. At $r$ there are also many
-  letters for each finite prescription of new values for the constants' labels, and one letter sending
-  the spare pair to a single individual. An arrow from $r$ to $d$ is a word at $r$, the exit, and a word
-  at $d$. An entity at either object is admitted when, after any arrow, its transport along $H_n$ is unchanged
-  for all but finitely many $n$. The constants of Σ are [[gluing|glued]]: a pure formula and matching
-  list of distinct constants witnessed at $r$ or $d$ has a letter of its own at $r$, along which the constants
-  take the values of a chosen witness, whatever designated letters came before. Evaluate at $r$.
+  Every set of tuples is an actual extension. The objects are $r$ and $d$, with the same infinite
+  set $I$ of individuals, and one arrow $r\to d$ fixing the individuals; nothing returns. The loops
+  of $d$ too are the words over its letters. The set $I$ includes a label for each individual
+  constant, continuum many further elements and a spare pair. At both objects there are *designated*
+  letters $H_0,H_1,\dots$, which fix the individuals. At $r$ there are also many letters for each
+  finite prescription of new values for the constants' labels, and one letter sending the spare pair
+  to a single individual. An arrow from $r$ to $d$ is a word at $r$, the exit, and a word at $d$. An
+  entity at either object is admitted when, after any arrow, its transport along $H_n$ is unchanged
+  for all but finitely many $n$. The constants of Σ are [[gluing|glued]]: a pure formula and
+  matching list of distinct constants witnessed at $r$ or $d$ has a letter of its own at $r$, along
+  which the constants take the values of a chosen witness, whatever designated letters came before.
+  Evaluate at $r$.
 meets:
   extensionally-full: >-
     An entity with the same extension at every arrow to a given object is admitted, since its transport

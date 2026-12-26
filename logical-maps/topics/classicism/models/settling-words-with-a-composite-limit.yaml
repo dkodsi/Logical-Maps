@@ -1,7 +1,13 @@
 id: settling-words-with-a-composite-limit
 name: Settling words with a composite limit
 group: settling-words
-settings: {}
+settings:
+  arrows:
+    text: >-
+      The arrows are the words over an alphabet with a separate letter for each request made in
+      interpreting Σ (see below), and further letters $a$, $d$ and $c_n$ ($n\in\mathbb N$). Write
+      $uv$ for $v$ followed by $u$.
+  settlement: letters
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,18 +33,8 @@ purpose: >-
   but can be after the first of its two letters.
 sigma_scope: any Σ
 definition: >-
-  There is one object with one individual. Its arrows are words over an alphabet with a separate letter
-  for each request made in interpreting Σ, possibly with further letters, coefficients or moves. Besides
-  the letters for Σ there are letters $a$, $d$ and $c_n$ ($n\in\mathbb N$). Write $uv$ for $v$ followed
-  by $u$. In addition to settling, an entity must respect the convergence of $c_n$ to $ad$: for all words
-  $u,v$, its transports along $uc_nv$ and along $uadv$ are the same for all but finitely many $n$. An
-  entity of relational type assigns to each arrow an extension, and transport is precomposition. It is
-  admitted when it *settles*: along every infinite sequence of successive letters there is a finite initial
-  word after which its extensions are the same whatever further letters follow. Σ is [[gluing|glued]]:
-  each sentence of $\mathcal L(\Sigma)$ true under some interpretation in this domain has a letter of
-  its own, and after an arrow whose first letter it is (any moves before it being ignored), the constants
-  have the values given by that interpretation; at all other arrows the extensions of relational constants
-  are empty. Individual constants denote the one individual. Evaluate at the identity, the empty word.
+  In addition to settling, an entity must respect the convergence of $c_n$ to $ad$: for all words
+  $u,v$, its transports along $uc_nv$ and along $uadv$ are the same for all but finitely many $n$.
 meets:
   identity-singletons: >-
     The proposition true at the empty word only is false after any letter, so it settles. It also respects

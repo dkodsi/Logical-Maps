@@ -1,7 +1,43 @@
 id: binary-string-returns
 name: A return through sites indexed by binary strings
-group: incoming-reduced-power-retractions
-settings: {}
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      Worlds are of three kinds, visited in the order $r,s,v,r,\ldots$: the root $r$, the site $s$, and a
+      further [[core-and-stages|stage]] $v$ on the way back.
+  bound:
+    text: >-
+      For each $\ell\in\mathbb N$ there is a separate sequence of entrance indices $n\in\mathbb N$, and
+      such sequences are compared by one fixed free ultrafilter on $\mathbb N$.
+  coordinates:
+    text: >-
+      An entity of relational type at $r$ consists of an extension and, for each $\ell\in\mathbb N$, a
+      sequence of pairs $(B_{\ell n},C_{\ell n})_n$ of an extension at $s$ and an extension at $v$;
+      sequences that agree for almost all $n$ are identified ([[reduced-returns]]).
+  loops: none
+  return:
+    text: >-
+      An entity at $v$ consists of an extension and an entity of $r$. An entity at $s$ consists of an
+      extension, an extension $C_d$ at $v$ for each finite binary string $d$, and an entity of $r$. From
+      $s$ there is an arrow to $v$ for each $d$, which gives $C_d$ and the entity of $r$; from $v$ one
+      returns to that entity.
+  entrances:
+    text: >-
+      From $r$ there is an entrance for each $\ell$, to an ultrapower of $s$: at $n$ it gives $B_{\ell
+      n}$, with every $C_d$ equal to $C_{\ell n}$, and the entity of $r$ itself. Within an ultrapower
+      $\ell$ and $d$ may vary with the index.
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      There is one individual.
+  names:
+    text: >-
+      Relational constants denote the intension that is true everywhere.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -27,19 +63,10 @@ purpose: >-
   to finite binary strings. Mathematical Possibilism, Gallin Extensional Comprehension and □Atomicity
   (type t) hold, while Atomicity fails at type $tt$ and Intensional Choice fails.
 definition: >-
-  Worlds are of three kinds, visited in the order $r,s,v,r,\ldots$, and there is one individual. An entity
-  of relational type at $v$ consists of an extension and an entity of $r$. An entity at $s$ consists of
-  an extension, an extension $C_d$ at $v$ for each finite binary string $d$, and an entity of $r$. An
-  entity at $r$ consists of an extension and, for each $\ell\in\mathbb N$, a sequence of pairs $(B_{\ell
-  n},C_{\ell n})_n$ of an extension at $s$ and an extension at $v$; sequences that agree for almost all
-  $n$, by a fixed free ultrafilter on $\mathbb N$, are identified. From $r$ there is an entrance for each
-  $\ell$, to an ultrapower of $s$: at $n$ it gives $B_{\ell n}$, with every $C_d$ equal to $C_{\ell n}$,
-  and the entity of $r$ itself. From $s$ there is an arrow to $v$ for each $d$, which gives $C_d$ and
-  the entity of $r$; from $v$ one returns to that entity. Within an ultrapower $\ell$ and $d$ may vary
-  with the index. For each position $k$ there is a symmetry that changes the $k$th bit of every string
-  that has one. An entity of $s$ must be fixed by all combinations of these that leave some finite set
-  of positions alone, and for each $\ell$ one finite set must serve for all the $B_{\ell n}$. Evaluation
-  is at the initial $r$. Relational constants denote the intension that is true everywhere.
+  The entities at $s$ are restricted. For each position $k$ there is a symmetry that changes the $k$th bit
+  of every string that has one. An entity of $s$ must be fixed by all combinations of these that leave
+  some finite set of positions alone, and for each $\ell$ one finite set must serve for all the $B_{\ell
+  n}$.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.

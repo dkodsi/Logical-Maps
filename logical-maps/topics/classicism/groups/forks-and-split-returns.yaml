@@ -1,42 +1,48 @@
 id: forks-and-split-returns
 name: Forks and split returns
 about: >-
-  In each of these models an arrow, or a whole family of arrows, has one or more left inverses. What a
-  relation says along such an arrow can vary with the arrow, even though returning always leads back to
-  the same relation at the source. The members differ in how that variation is restricted: by local constancy
-  over Cantor space, by finite support, by pinning, or by agreement in a limit.
+  In these models some arrow, at the evaluation object or at one after it, can be undone: there is a
+  [[loops-and-returns|return]] that gives back the relation one started from. In most of them the
+  arrow belongs to a large family, and an entity's extensions along the family are restricted: they
+  are a locally constant function of a point of Cantor space, or depend on finitely many coordinates
+  of a label, or have finite [[pins-and-supports|support]]. Typically a strong principle holds at
+  the evaluation object, while its necessitation, or a related principle about atoms or choice,
+  fails, because a later object is less restricted or can tell two returns apart. The simplest
+  models of this shape, with no restriction, are [[full-two-object-retract]] and
+  [[full-two-object-double-retraction]].
 
 
-  In these models the evaluation object, or one after it, has many arrows to another object, all with
-  the same left inverse or, in one member, indexed by infinite sequences. An intension may depend on only
-  finitely many (or countably many) terms of the index of such an arrow. The members show what this restriction
-  excludes and what it leaves.
+  *One return.* In [[asymmetric-support-retraction]] finite support is required at the first object
+  only. In [[cantor-sections-with-unique-retraction]] and [[cantor-family-of-retractions]] the
+  points of Cantor space label a family of entrances. [[tree-of-approximated-retraction-entrances]]
+  places a two-object model with one return beside each node of a tree.
 
 
-  These models are built around an arrow, the *entrance*, that remains the same when it is followed by
-  certain other arrows. So no relation at its source distinguishes those arrows, although relations at
-  its target do. In most of them there is also a way back. If the entrance has a single left inverse,
-  relations at the source can be recovered from their transports, and when all intensions are admitted
-  this gives Functional Choice there. If it has two, they split the only true atom at its source, so Strong
-  Actuality fails there. An arrow back that is not a left inverse need not recover anything. The members
-  differ in the category, in which intensions are admitted, and in what the constants denote.
+  *Two or more returns.* [[decorated-retractions-at-the-source]] lets every arrow also flip finitely
+  many bits, which removes the atoms. [[a-split-entrance-with-pair-indexed-returns]] has a return
+  for each pair from an infinite set. In [[cylinder-returns]],
+  [[an-atomic-entrance-to-a-tower-of-split-retractions]] and
+  [[recurrent-finite-coordinate-entrances]] there are two returns and a family of entrances, and
+  □Strong Actuality fails.
 
 
-  In these models an object whose individuals or points come in interchangeable pairs is connected by
-  an arrow back to another object. What an entity from elsewhere says at the paired object must be invariant
-  under interchanging the members of a pair.
+  *Agreement at almost all arrows, or on a broad set of paths.* In [[recurrent-fork]] and
+  [[pair-return]] a relation contains sequences of extensions, two sequences being identified when
+  they agree from some point on, and the return reads the whole relation.
+  [[equivariant-pairs-with-cancellable-entrances]] adds an object with loops that can be undone to a
+  model on paired points. The last two are not [[action-model|action models]]; all the others are.
 parameters: {}
 order:
-  - cantor-family-of-retractions
-  - cantor-sections-with-unique-retraction
-  - decorated-retractions-at-the-source
-  - an-atomic-entrance-to-a-tower-of-split-retractions
   - asymmetric-support-retraction
-  - cylinder-returns
+  - cantor-sections-with-unique-retraction
+  - cantor-family-of-retractions
   - tree-of-approximated-retraction-entrances
+  - decorated-retractions-at-the-source
+  - a-split-entrance-with-pair-indexed-returns
+  - cylinder-returns
+  - an-atomic-entrance-to-a-tower-of-split-retractions
+  - recurrent-finite-coordinate-entrances
   - recurrent-fork
   - pair-return
   - equivariant-pairs-with-cancellable-entrances
-  - a-split-entrance-with-pair-indexed-returns
-  - recurrent-finite-coordinate-entrances
 arguments: []

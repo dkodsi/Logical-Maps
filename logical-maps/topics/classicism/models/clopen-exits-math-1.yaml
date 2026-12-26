@@ -6,8 +6,7 @@ settings:
 parameters:
   construction:
     text: >-
-      The objects at the bottom of the hierarchy, and the entities at the later levels; or, for the third
-      member, the interpretation of Σ.
+      The bases, and the actual extensions allowed at the later levels.
     generate: true
     values:
       different:
@@ -53,27 +52,6 @@ purpose: >-
 sigma_scope: any Σ
 definition: >-
   {{construction}}
-
-
-  Above the bases there is a level for each positive integer. A level has an arrow to a copy of each base
-  and of each earlier level for every point of Cantor space. The transports of an entity along such a
-  family of arrows must be locally constant: the same throughout each of finitely many clopen sets. An
-  individual consists of nothing but these transports; a relational entity has in addition an extension
-  at the arrows within its own level, chosen independently of the transports.
-
-
-  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level under a
-  suitable interpretation of Σ: the constants act as the required witnesses on disjoint clopen sets of
-  arrows. The model is obtained by compactness. It satisfies all these instances, and every closed pure
-  sentence true at all the levels. It is not itself an action model.
-meets:
-  countable-family-without-join: >-
-    At each level above the bases take the family of arrows to the copies of one base, and let $p_n$ become
-    the top proposition along those whose point begins with exactly $2n$ zeros, and be false elsewhere.
-    Transports along the family are locally constant, so a proposition $z$ entailed by every $p_n$ becomes
-    top along all those whose point begins with $m$ zeros, for some $m$. Let $r$ become top along those
-    whose point begins with exactly $2m+1$ zeros, and be false elsewhere. Extensions within a level are
-    independent of the transports, so the property and the pairing with numerals are admitted.
 arguments:
   - id: common
     choice: uses

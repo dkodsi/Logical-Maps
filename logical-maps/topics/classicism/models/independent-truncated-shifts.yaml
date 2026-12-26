@@ -1,7 +1,25 @@
 id: independent-truncated-shifts
 name: Independent truncated shifts
-group: incoming-finite-support-one-object
-settings: {}
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There is one object. The points are the individuals, and the pinning sets are the finite
+      sets of them. The evaluation point is the identity arrow.
+  category: >-
+    The arrows are the functions $a:\mathbb N\to\mathbb N$ under pointwise addition, the identity
+    being the zero function, and $a$ sends the point $(i,j)$ to $(i,\max(0,j-a(i)))$. A *cap* is a
+    function $s:\mathbb N\to\mathbb N$ that is zero at all but finitely many arguments. A relation
+    is then admitted just when for some cap $s$ its extension at $a$ depends only on the pointwise
+    minimum of $a$ and $s$.
+  individuals:
+    text: >-
+      The individuals are the pairs $(i,j)$ of natural numbers, moved by the arrows as just
+      said.
+  sigma:
+    text: >-
+      The constants of Σ have arbitrary fixed values.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,19 +44,9 @@ purpose: >-
   weakly rigid with the failure of Inextensible Comprehension. A weakly rigid relation can be lifted using
   shifts in coordinates it does not depend on; a shift in such a coordinate also shows that no relation
   has exactly the images of all individuals.
-sigma_scope: any Σ
-definition: >-
-  There is one object. Its arrows are the functions $a:\mathbb N\to\mathbb N$ under pointwise addition.
-  The individuals are the pairs $(i,j)$ of natural numbers, and $a$ sends $(i,j)$ to $(i,\max(0,j-a(i)))$.
-  A *cap* is a function $s:\mathbb N\to\mathbb N$ that is zero at all but finitely many arguments. A relation
-  is admitted when for some cap $s$ its extension at $a$ depends only on the pointwise minimum of $a$
-  and $s$. The constants of Σ have arbitrary fixed values. Evaluate at the identity, the zero function.
 meets:
   one-object-action-model: >-
     There is one object. An entity assigns an extension to each arrow, and entities are compared exactly.
-  extensionally-full: >-
-    An entity with the same extension at every arrow is admitted, with the zero function as cap; so every
-    set of tuples is an actual extension.
   codomain-intensions: >-
     There is one object, so these are the entities with the same extension at every arrow. They are admitted,
     with the zero function as cap.

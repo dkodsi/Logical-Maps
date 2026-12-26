@@ -1,32 +1,39 @@
 id: entities-supported-by-clopen-partitions
 name: Entities supported by clopen partitions
 about: >-
-  In each of these models a Cantor space indexes the arrows out of some object, or its worlds, and an
-  entity's extensions may vary over the space only in a restricted way. Two kinds of restriction are used:
-  the extension must be a locally constant function of the point, or it must be [[external-support|supported]],
-  that is, invariant under the symmetries of the space that preserve some finite partition. Either way
-  a set of points singled out by a proposition is clopen, and so divides further. The models differ in
-  their other objects and arrows, each given in full below.
+  In each of these models there is a space that can be divided again and again, usually Cantor space,
+  and an entity may depend on the points of the space only through some partition of it into finitely
+  many cells, clopen ones in the case of Cantor space. More exactly, the entity must be unchanged by
+  the symmetries of the space that preserve each cell of the partition, where a symmetry moves the
+  arguments along with the points ([[external-support]]). In most members the points index arrows or
+  worlds. A proposition then picks out a clopen set of them, which divides further, so these arrows
+  contribute no atoms.
 
 
-  A cluster of worlds indexed by Cantor space is placed in front of a Cantor family of copies of a small
-  finite diagram. Entities are [[external-support|supported]] by finite clopen partitions, so neither
-  the cluster nor the family contributes atoms. The choice of diagram decides which atoms fail to be strong
-  atoms or self-atoms later.
+  In three members the model begins with a cluster of worlds, one for each point of Cantor space. In
+  [[cantor-cluster-with-a-hyperfinite-successor]] it is followed by an ultraproduct of finite
+  clusters; in [[cantor-cluster-with-mergers]] by a Cantor family of copies of a small finite diagram,
+  whose choice decides which atoms later fail to be [[strong-atoms|strong atoms]] or [[self-atoms]];
+  in [[normalizing-cantor-vicinity]] by a model of Maximalism. In
+  [[cantor-loops-with-a-full-terminal-action]] the points are the loops of the evaluation object,
+  which form a group and act as the symmetries themselves. In
+  [[paired-entrances-to-a-cantor-family-of-exits]] and [[recurrent-cantor-retraction]] the Cantor
+  family of arrows begins one step after the evaluation object, and in the second a return closes the
+  circle. In [[dyadic-stabilizers-over-a-terminal-site]] the points are individuals, and it is
+  properties of individuals that divide without end.
 
 
-  The evaluation object has a family of arrows, or reaches one after a step, indexed by a Cantor space,
-  on which entities must be locally constant or [[external-support|supported]] by finite clopen partitions.
-  A set of these arrows picked out by a proposition is clopen, so it divides further and contains no atom.
-  The models combine this with different later objects, chosen to separate principles about atoms at the
-  evaluation object from the same principles later on.
+  The usual purpose is to separate principles about atoms, least upper bounds, choice or rigid
+  relations at the evaluation object from the same principles later on, or from the principles for
+  another type. Compare [[locally-constant-families]], where the extension itself must be the same
+  throughout each cell; here it moves with the point.
 parameters: {}
 order:
   - cantor-cluster-with-a-hyperfinite-successor
   - cantor-cluster-with-mergers
-  - recurrent-cantor-retraction
-  - dyadic-stabilizers-over-a-terminal-site
   - normalizing-cantor-vicinity
   - cantor-loops-with-a-full-terminal-action
   - paired-entrances-to-a-cantor-family-of-exits
+  - recurrent-cantor-retraction
+  - dyadic-stabilizers-over-a-terminal-site
 arguments: []

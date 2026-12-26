@@ -1,7 +1,28 @@
 id: moving-marker
 name: Moving markers over three objects
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      A [[symmetry-constraint|symmetric ideally-full]] model in which the arrows carry digits as well as
+      functions, and the pinning sets settle finitely many of each: a relational entity's extensions are
+      determined, for each target, by the values of the function at finitely many points and by finitely
+      many digits. The relational domains hold exactly the symmetric entities [[pinning|pinned down]] in
+      this way.
+  category: >-
+    The objects are $W$, $V$ and $U$, in that order. Each has countably many ordinary points, one of them
+    called $0$, and $V$ has also a marked point $*$. An arrow consists of a function on points and an
+    infinite sequence of binary digits; functions are composed, and digits are added place by place
+    without carrying. From an object to itself the functions are the permutations that fix $0$ and, at
+    $V$, also $*$. From an object to a later one they are the injections that fix $0$ and send ordinary
+    points to ordinary ones; so $V\to U$ sends $*$ to an ordinary point, and $W\to V$ misses it. The
+    symmetries of an object are these permutations of it, with all digits $0$. Evaluate at $W$.
+  individuals:
+    text: >-
+      The individuals at each object are its points; the digits do not act on them.
+  sigma:
+    text: >-
+      Individual constants denote $0$, relational constants the top elements.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -25,21 +46,10 @@ purpose: >-
   every later proposition be copied back. A property that tracks the new individual of the middle object
   cannot be copied back, and Tame Rigidity fails for the same reason.
 sigma_scope: any Σ
-definition: >-
-  The objects are $W$, $V$ and $U$, in that order. Each has countably many ordinary individuals, one of
-  them called $0$, and $V$ has also a marked individual $*$. An arrow consists of a function on individuals
-  and an infinite sequence of binary digits; functions are composed, and digits are added place by place
-  without carrying. From an object to itself the functions are the permutations that fix $0$ and, at $V$,
-  also $*$. From an object to a later one they are the injections that fix $0$ and send ordinary individuals
-  to ordinary ones; so $V\to U$ sends $*$ to an ordinary individual, and $W\to V$ misses it. A relational
-  entity assigns extensions to arrows. All assignments are admitted that are determined, for each target,
-  by the values of the function at finitely many individuals and by finitely many digits, and that respect
-  the permutations of the target (with all digits $0$). Evaluate at $W$. Individual constants denote $0$,
-  relational constants the top elements.
 meets:
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
-    it is symmetric when its values are closed under the symmetries. Identity of entities is literal.
+  ideally-full-action-model: >-
+    By definition, the digits at the different places counting as further points, on which arrows act by
+    addition.
   finite-extension-properties-everywhere: >-
     The property that holds, at every arrow, of the properties with finite extension there depends only
     on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.

@@ -5,29 +5,18 @@ settings:
   construction: centre
 parameters:
   construction:
-    text: The structure, the parts that may survive, and whatever the erasures are combined with.
+    text: >-
+      The evaluation point.
     generate: true
     values:
       centre:
         label: centre
         text: >-
-          There are three objects $R$, $S$ and $T$, with one arrow $i:R\to S$ and distinct arrows $e_0,e_1,\dots$
-          from $S$ to $T$; the composites $e_n\circ i$ are distinct too. Each arrow of the model is one
-          of these, or an identity, paired with an erasure of the rational order as in [[ordered-erasures]];
-          pairs compose coordinatewise. There is one individual at each object. An entity has one finite
-          pin for all its extensions together. An entity at $S$ must have the same [[coalesced-sum|whole
-          value]] at $e_n$ for all sufficiently large $n$, and an entity at $R$ the same whole value at
-          $e_n\circ i$ for every $n$. Evaluate at $S$. Relational constants denote top.
+          Evaluate at $S$.
       entrance:
         label: entrance
         text: >-
-          There are three objects $R$, $S$ and $T$, with one arrow $i:R\to S$ and distinct arrows $e_0,e_1,\dots$
-          from $S$ to $T$; the composites $e_n\circ i$ are distinct too. Each arrow of the model is one
-          of these, or an identity, paired with an erasure of the rational order as in [[ordered-erasures]];
-          pairs compose coordinatewise. There is one individual at each object. An entity has one finite
-          pin for all its extensions together. An entity at $S$ must have the same [[coalesced-sum|whole
-          value]] at $e_n$ for all sufficiently large $n$, and an entity at $R$ the same whole value at
-          $e_n\circ i$ for every $n$. Evaluate at $R$. Relational constants denote top.
+          Evaluate at $R$.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -55,15 +44,13 @@ purpose: >-
   and [[necessary-inextensible-comprehension-r]].
 sigma_scope: any Σ
 definition: >-
-  Fix an infinite structure of [[words-and-coefficients|index points]], which are not individuals. An
-  *erasure* is an isomorphism from a part of the structure onto the whole of it. Erasures compose as partial
-  maps, so a point is erased by a composite if either step erases it. An entity of relational type assigns
-  to each outgoing arrow an extension over the domains at its target. It must have a [[pinning|pin]],
-  where agreement on a pin includes agreement about which points are erased, and it must obey the [[symmetry-constraint|symmetry
-  constraint]] for the automorphisms of the structure.
-
-
-  {{construction}}
+  There are three objects $R$, $S$ and $T$, with one arrow $i:R\to S$ and distinct arrows
+  $e_0,e_1,\dots$ from $S$ to $T$; the composites $e_n\circ i$ are distinct too. Each arrow of the
+  model is one of these, or an identity, paired with an erasure of the rational order as in the
+  version of [[ordered-erasures]] with the plain order; pairs compose coordinatewise. An entity has
+  one finite pin for all its extensions together. An entity at $S$ must have the same
+  [[coalesced-sum|whole value]] at $e_n$ for all sufficiently large $n$, and an entity at $R$ the same
+  whole value at $e_n\circ i$ for every $n$. {{construction}} Relational constants denote top.
 meets:
   one-individual: There is one individual at each object.
   finitely-many-individuals-everywhere: There is one individual at each object.

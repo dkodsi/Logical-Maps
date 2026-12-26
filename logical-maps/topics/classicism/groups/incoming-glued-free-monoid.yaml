@@ -1,22 +1,12 @@
 id: incoming-glued-free-monoid
 name: 'Incoming: Full action models with constants glued on free generators'
 about: >-
-  These models are built around an arrow, the *entrance*, that remains the same when it is followed by
-  certain other arrows. So no relation at its source distinguishes those arrows, although relations at
-  its target do. In most of them there is also a way back. If the entrance has a single left inverse,
-  relations at the source can be recovered from their transports, and when all intensions are admitted
-  this gives Functional Choice there. If it has two, they split the only true atom at its source, so Strong
-  Actuality fails there. An arrow back that is not a left inverse need not recover anything. The members
-  differ in the category, in which intensions are admitted, and in what the constants denote.
-
-
-  Each model has a family of arrows indexed by the Stone space of a Boolean algebra, on which entities
-  must be locally constant. A proposition true only at arrows of this family then corresponds to a member
-  of the algebra. Taking the algebra to be a product representing all sufficiently small complete Boolean
-  algebras gives Forcing Possibilism; the rest of each model is designed to make some other principle
-  fail.
+  [[free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet]] glues its constants on free letters, as the
+  members of [[glued-free-monoid]] do, but it is not a full action model: entities must respect an involution, and must
+  be locally constant along a family of arrows indexed by the Stone space of a Boolean algebra. A
+  proposition true only at arrows of this family corresponds to a member of the algebra. Taking the algebra
+  to be a product representing all sufficiently small complete Boolean algebras gives Forcing Possibilism.
 parameters: {}
 order:
-  - free-witnesses-with-splitting-returns
   - free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet
 arguments: []

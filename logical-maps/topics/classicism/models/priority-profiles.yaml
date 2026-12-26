@@ -31,25 +31,22 @@ purpose: >-
   a cutoff, so a tester can use a fresh index to challenge it without changing it.
 sigma_scope: any Σ
 definition: >-
-  There is one new object. Its arrows are finite words in the letters $H_{i,n}$ (*entrances*) and $R_i$
-  (*returns*), for natural numbers $i$ and $n$, together with any extra letters named below; $i$ is the
-  *priority* of the letter and $n$ its *column*. No arrow moves the individuals. An entity of relational
-  type is given by a table, which assigns to each word a set of tuples of entities, the set at the empty
-  word being its actual extension. Every table must satisfy three conditions after every word: letters
-  of priority above some finite bound change nothing; $R_i$ immediately after $H_{i,n}$ undoes it; and
-  immediately after $H_{i,n}$ no letter of priority above $i$ changes anything. The extra letters are
-  under no such condition.
+  There is one object and one individual. The arrows are finite words in the letters $H_{i,n}$ (*entrances*)
+  and $R_i$ (*returns*), for natural numbers $i$ and $n$; $i$ is the *priority* of the letter and $n$
+  its *column*. An entity of relational type is given by a table, which assigns to each word a set of
+  tuples of entities, the set at the empty word being its actual extension. Every table must satisfy three
+  conditions after every word: letters of priority above some finite bound change nothing; $R_i$ immediately
+  after $H_{i,n}$ undoes it; and immediately after $H_{i,n}$ no letter of priority above $i$ changes anything.
 
 
   Two tables give the same entity when they agree on a *broad tree* of words: a set of words that contains
   the empty word, contains every initial segment of its members, and contains with each word its continuations
-  by every return, by every extra letter and, for each $i$, by all but finitely many of the $H_{i,n}$.
-  So a proposition is necessary when it is true throughout some broad tree. A single entrance $H_{i,n}$
-  acts on tables but not on entities, so this is not literally an [[action-model|action model]]. Where
-  there are exits to other models, an entity also has an independent component in each of them, which
-  no letter changes. The evaluation point is the empty word. Use one individual, no extra letters or coordinates,
-  and top for relation names. The standalone Lean replay concerns the original profiles and the conclusions
-  specified in the write-up.
+  by every return and, for each $i$, by all but finitely many of the $H_{i,n}$. So a proposition is necessary
+  when it is true throughout some broad tree. A single entrance $H_{i,n}$ acts on tables but not on entities,
+  so this is not literally an [[action-model|action model]]. The evaluation point is the empty word. Relational
+  constants denote top.
+notes: >-
+  The standalone Lean replay concerns the original profiles and the conclusions specified in the write-up.
 meets:
   omission-after-fresh-moves: >-
     By the return $R_j$, for an index $j$ above the bound of $F$, with the tester described in the argument.

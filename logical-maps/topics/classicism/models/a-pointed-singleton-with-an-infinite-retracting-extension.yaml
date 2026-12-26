@@ -1,7 +1,17 @@
 id: a-pointed-singleton-with-an-infinite-retracting-extension
 name: Symmetric maps between finite and infinite bases
-group: incoming-symmetric-ideally-full
+group: symmetric-ideally-full
 settings:
+  frame: finite-pins-as-given
+  category: >-
+    There are two objects, one with a finite set of points and the other with a countably infinite set of
+    points. The arrows are maps between these sets, composed as maps.
+  individuals:
+    text: >-
+      What the individuals are depends on the version, as stated below.
+  sigma:
+    text: >-
+      The interpretation of Σ depends on the version, as stated below.
   maps: pointed
 parameters:
   maps:
@@ -57,25 +67,8 @@ purpose: >-
   Functional Choice and □Inextensible Comprehension without □Vicinity. In the second the point is replaced
   by a set of two elements, which makes every proposition at the infinite object divisible: Atomlessness
   holds there although □Axiom of Infinity (type $t$) fails.
-definition: >-
-  A [[symmetry-constraint|symmetric ideally-full]] model with two objects, one with a finite set of points
-  and the other with a countably infinite set of points. Arrows are maps between these sets, composed
-  as maps, and the pinning sets are the finite ones: an entity's extension at an arrow depends only on
-  the arrow's target and its values at finitely many points, and following the arrow by a symmetry of
-  its target moves the extension by that symmetry. {{maps}}
+definition: '{{maps}}'
 meets:
-  finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension at its
-    target depends only on the target and is closed under the symmetries, so it is in the domain; and
-    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
-  invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
-    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
-    identity is literal.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of points.
-  symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of points.
   split-proposition: >-
     The proposition that one is at the object at which the model is evaluated. From each of the two objects
     one can go to either.

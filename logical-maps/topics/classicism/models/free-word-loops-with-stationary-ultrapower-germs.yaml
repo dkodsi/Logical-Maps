@@ -1,7 +1,17 @@
 id: free-word-loops-with-stationary-ultrapower-germs
 name: Free-word loops with stationary ultrapower germs
 group: growing-domains-along-elementary-extensions
-settings: {}
+settings:
+  objects:
+    text: >-
+      There is one individual. The loops of each object are the words of a free monoid with infinitely many
+      letters. At a relational type an entity assigns to each word an extension and a
+      [[reduced-returns|germ]]: the class of a sequence of extensions modulo a free ultrafilter on the
+      natural numbers. The extension of the entity is its entry at the empty word, and the loop for a word
+      $w$ replaces the entry at $v$ by the entry at $wv$. After each word $w$ there is also an arrow into
+      the ultrapower of the whole construction. It takes the germ at $w$, reads it as an extension there,
+      and gives every word that same extension and that same germ. The constants are given values
+      satisfying the required conditions after different first letters. Evaluate at the empty word.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,15 +36,6 @@ purpose: >-
   Each word also has its own ultrapower, in which there are new numbers of propositions, so Arithmetic
   Necessitism fails; joins of countably many propositions still exist.
 sigma_scope: any Σ
-definition: >-
-  There is one individual. The loops of each object are the words of a free monoid with infinitely many
-  letters. At a relational type an entity assigns to each word an extension and a [[reduced-returns|germ]]:
-  the class of a sequence of extensions modulo a free ultrafilter on the natural numbers. The extension
-  of the entity is its entry at the empty word, and the loop for a word $w$ replaces the entry at $v$
-  by the entry at $wv$. After each word $w$ there is also an arrow into the ultrapower of the whole construction.
-  It takes the germ at $w$, reads it as an extension there, and gives every word that same extension and
-  that same germ. The constants are given values satisfying the required conditions after different first
-  letters. Evaluate at the empty word.
 meets:
   one-individual: There is one individual at every stage.
   actual-world-isolated-everywhere: >-

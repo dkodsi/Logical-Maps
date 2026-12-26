@@ -22,24 +22,24 @@ purpose: >-
   lengths of words, and some atom is not a strong atom, since $a$ and $c$ agree when they follow
   $b$. The model thus shows that Logical Necessity with necessary Rigid Comprehension does not
   give [[strong-atomicity-t]].
-group: full-action-models
+group: glued-free-monoid
 settings:
-  construction: >-
-    There is one object. Its arrows are the words in the letters $a,b,c$ and infinitely many
-    further letters $f_i$, one for each request for a witness described below. They are
-    composed by concatenation, subject only to $ab=cb$. Each word has a unique normal form,
-    obtained by replacing every $cb$ by $ab$, and equal words have the same length. No
-    relation involves the letters $f_i$. Evaluate at the empty word.
-  individuals: singleton
-  sigma:
+  construction:
     text: >-
-      The constants are [[gluing|glued]]. For each pure formula and each matching list of
-      distinct constants of Σ such that the formula is satisfied in this model, choose a
-      tuple satisfying it and a letter $f_i$. After the arrow $f_i$ the listed constants
-      agree with the chosen tuple. These requirements are compatible, because no arrow
-      continues two different letters $f_i$. The values at other arrows are arbitrary, and
-      individual names denote the sole individual.
-sigma_scope: any Σ
+      There is one object. Its arrows are the words in the letters $a,b,c$ and infinitely many
+      further letters $f_i$, one for each request for a witness described below. They are
+      composed by concatenation, subject only to $ab=cb$. Each word has a unique normal form,
+      obtained by replacing every $cb$ by $ab$, and equal words have the same length. No
+      relation involves the letters $f_i$. Evaluate at the empty word. There is a single
+      individual at every object, and every arrow sends it to the single individual at its
+      target. The constants of Σ are glued as follows. For each pure formula and each matching
+      list of distinct constants of Σ such that the formula is satisfied in this model, choose a
+      tuple satisfying it and a letter $f_i$. After the arrow $f_i$ the listed constants agree
+      with the chosen tuple. These requirements are compatible, because no arrow continues two
+      different letters $f_i$. The values at other arrows are arbitrary, and individual names
+      denote the sole individual.
+    sigma_scope: any Σ
+  sigma: glued
 arguments:
 - id: construction
   choice: uses
@@ -72,8 +72,6 @@ meets:
     $a$ and $c$: they are different and both have length $1$, so neither comes after the other.
   one-object-action-model: The arrows are a monoid at one object.
   infinitely-many-propositions: Take the singletons of words of different lengths.
-  infinitely-many-propositions-everywhere: Take the singletons of words of different lengths. There is
-    only one object.
   trivial-left-stabilisers-everywhere: Length is additive and only the identity has length zero.
   incomparable-free-arrows: The arrows $a,c$ are distinct and of length one, so neither is a left multiple
     of the other and each is fixed only by the identity.
@@ -89,3 +87,14 @@ meets:
     There is one object, so what is true of some entities at a reachable object is true of some
     at the evaluation object. Each case has a further final letter of its own; words ending in
     different such letters have no continuation in common.
+  one-individual: >-
+    There is a single individual at every object.
+  finitely-many-individuals-everywhere: >-
+    There is a single individual at every object.
+  rigid-haecceity-disjunctions: >-
+    Every intension is present, so for any set $E$ of tuples the intension $k\mapsto k\cdot E$ is
+    in the domain, and it is rigid. It is the only rigid relation with actual extension $E$: by
+    persistence a rigid relation $X$ with that extension includes it, and since the members of $E$
+    necessarily fall under it, inextensibility makes it include $X$.
+  identity-singletons: >-
+    The model is full.

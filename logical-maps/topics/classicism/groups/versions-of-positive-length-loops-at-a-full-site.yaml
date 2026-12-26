@@ -1,9 +1,19 @@
 id: versions-of-positive-length-loops-at-a-full-site
-name: Graded loops at the full site
+name: A root before loops that have lengths
 about: >-
-  A [[roots-and-entrances|root]] where every entity ignores some loops, above a full target whose loops
-  carry a nonnegative length. Finer and finer groups of loops split every proposition at the root. At
-  the target every entity is admitted, and the lengths are used to control its atoms.
+  A [[roots-and-entrances|root]] in front of an object where every entity is admitted. The loops at
+  the root form a group, and an entity there ignores all the loops in some small subgroup; since
+  smaller and smaller subgroups are available, every proposition at the root divides. A loop at the
+  later object carries a number, which adds up under composition, and a bit, and in one version also a
+  member of the group at the root. There are atoms there, and some of them divide later.
+
+
+  The two versions differ in the bit and in how the loops of the later object act on the entrances.
+  With positive lengths, every loop but the identity has length at least 1, a composite keeps the bit
+  of the loop taken first, and the loops leave entrances unchanged; since no loop of positive length
+  can be cancelled, atoms are still necessarily [[self-atoms]]. With a collapsing bit, bits are added
+  but lost once the number is positive, and the loops move the entrances. Arrows are then comparable,
+  which gives [[necessary-modal-dot-three]].
 parameters: {}
 order:
   - positive-length-loops-at-a-full-site

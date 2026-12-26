@@ -1,57 +1,15 @@
 id: incoming-finite-support-one-object
 name: 'Incoming: Ideally full (pinned) action models'
 about: >-
-  One-object models with many independent coordinates that arrows change, in which an entity may depend
-  on only a few of them: on countably many in two of the models, and in the third on finitely many together
-  with one label. They separate the forms of Boolean Completeness, since a join can need more coordinates
-  than any one entity may use. The two with countable pins are [[pinning|ideally full]] models, differing
-  from most of those in [[finite-support-one-object]] only in the size of the pinning sets.
-
-
-  Models whose arrows preserve structure on part of a set and destroy it, irreversibly, on the rest: injections
-  that keep pairs together only below a threshold, or linear isomorphisms defined on a subspace. Entities
-  are [[pinning|pinned down]] by small sets. In both, some further arrows absorb the loops and settle
-  every proposition, which gives □McKinsey.
-
-
-  Two models whose arrows carry infinite sequences of binary digits, added coordinate by coordinate when
-  arrows are composed, so that every nontrivial proposition can be divided by an unused digit. In one
-  a new individual appears after an arrow; in the other the individuals stay the same and the permutations
-  that entities must respect become fewer.
-
-
-  Models in which some object has one or more new, marked individuals. An arrow into that object misses
-  the marked individual, but a later arrow may send it to an ordinary individual, and entities at the
-  earlier object cannot tell the difference. This is the obstruction to comprehension of [[one-new-individual-upper-point]];
-  the models differ in what lies before and after the marked individual.
-
-
-  In these models arrows truncate: they fix whatever lies below a bound and move everything beyond it,
-  or leave an entity unchanged from some bound on. The bound for an entity may be any size, but it must
-  serve for all its arguments. The members use this for different purposes and are not settings of one
-  construction: a one-object action by shifts that stop at zero; a root in front of a two-way sequence
-  of objects linked by truncations; and a root in front of a model of Possibility+, with loops or entrances
-  indexed by bounds.
-
-
-  In each of these models an arrow, or a whole family of arrows, has one or more left inverses. What a
-  relation says along such an arrow can vary with the arrow, even though returning always leads back to
-  the same relation at the source. The members differ in how that variation is restricted: by local constancy
-  over Cantor space, by finite support, by pinning, or by agreement in a limit.
-
-
-  In these models the evaluation object, or one after it, has many arrows to another object, all with
-  the same left inverse or, in one member, indexed by infinite sequences. An intension may depend on only
-  finitely many (or countably many) terms of the index of such an arrow. The members show what this restriction
-  excludes and what it leaves.
+  Two models that use [[pinning]] together with something else. In [[sparse-injections-with-tail]] injections keep
+  pairs of points together only below a threshold, and further arrows absorb these and settle every proposition,
+  which gives □McKinsey; the version with fixed constants is an [[pinning|ideally full]] action model with countable
+  pinning sets, while the other two are obtained from such models by compactness, to make the constants
+  independent, and need not be literally action models. In [[double-retractions-with-a-movable-rational-cut]] an
+  arrow has two left inverses and also moves the rational numbers, and entities must be finitely pinned
+  and respect the order automorphisms, which are themselves arrows.
 parameters: {}
 order:
-  - countable-pins-right-zeros
-  - countably-pinned-shift-group
   - sparse-injections-with-tail
-  - binary-shifts-with-a-new-individual
-  - marker-reserves
-  - independent-truncated-shifts
   - double-retractions-with-a-movable-rational-cut
-  - countably-pinned-one-hot-sections
 arguments: []

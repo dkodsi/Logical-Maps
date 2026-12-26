@@ -1,7 +1,8 @@
 id: atomic-tail
 name: Atomic entrance above a nonatomic tail
 group: converging-entrances-and-shifts
-settings: {}
+settings:
+  approach: shifts
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -26,17 +27,12 @@ purpose: >-
   below them; at the root the values at all limit loops must be equal.
 sigma_scope: any Σ
 definition: >-
-  The root $Z$ has only its identity as a loop and one entrance to a second object, followed by all the
-  arrows out of that object; nothing returns to $Z$. An entity of relational type at $Z$ is an actual
-  extension together with a whole value at the second object, and that value must have the same extension
-  after every sufficiently long shift and at the limit. Every arrow fixes the individuals. Relational
-  constants of Σ denote top, individual constants one fixed individual. Evaluate at $Z$. The second object
-  $M$ has as loops the natural numbers under addition and a further *limit loop* $E_x$ for each $x\in\{0\}\cup[1,2)$,
-  with $E_xE_y=E_{\max(x,y)}$ and $E_xn=nE_x=E_x$ for every natural number $n$. There is one individual.
-  An entity at $M$ is admitted when, for some finite list of numbers $c$, its extension at $E_x$ depends
-  only on which of the comparisons $x\ge c$ hold. An entity at $Z$ has an arbitrary actual extension,
-  and an admitted value at $M$ whose extension is the same at every $E_x$ and at all sufficiently large
-  $n$.
+  The second object $M$ has as loops the natural numbers under addition and a further *limit loop*
+  $E_x$ for each $x\in\{0\}\cup[1,2)$, with $E_xE_y=E_{\max(x,y)}$ and $E_xn=nE_x=E_x$ for every
+  natural number $n$. There is one individual. An entity at $M$ is admitted when, for some finite
+  list of numbers $c$, its extension at $E_x$ depends only on which of the comparisons $x\ge c$
+  hold. An entity at $Z$ has an arbitrary actual extension, and an admitted value at $M$ whose
+  extension is the same at every $E_x$ and at all sufficiently large $n$.
 meets:
   extensionally-full: >-
     At both objects every set of tuples is an actual extension: the conditions concern only extensions

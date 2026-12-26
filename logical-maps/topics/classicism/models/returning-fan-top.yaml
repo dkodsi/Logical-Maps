@@ -11,31 +11,14 @@ parameters:
       top:
         label: top
         text: >-
-          Let $D$ be Cantor space together with one isolated point. There are two objects $R$ and $S$
-          and one individual. The arrows are composites of the following: an arrow $f$ and arrows $f_{r,n}$
-          from $R$ to $S$, for $r$ in $D$ and $n$ a natural number; a [[loops-and-returns|return]] $u$
-          from $S$ to $R$; loops $z_r$ at $S$ for $r$ in $D$; and infinitely many loops at $R$, at least
-          as many as there are constants in Σ. The only identifications are $z_sz_r=z_r$ and $z_sf_{r,n}=z_rf$.
-          An entity of relational type is any assignment of extensions to arrows meeting two conditions,
-          which are also required of its transports: at $S$, its transport along $z_r$ is a locally constant
-          function of $r$; at $R$, for each $r$, its transports along $f_{r,n}$ and along $z_rf$ are equal
-          for all sufficiently large $n$. Evaluate at $R$. Every relational constant denotes top and every
-          individual constant the one individual.
+          Every relational constant denotes top and every individual constant the one individual.
       witnesses:
         label: witnesses
         text: >-
-          Let $D$ be Cantor space together with one isolated point. There are two objects $R$ and $S$
-          and one individual. The arrows are composites of the following: an arrow $f$ and arrows $f_{r,n}$
-          from $R$ to $S$, for $r$ in $D$ and $n$ a natural number; a [[loops-and-returns|return]] $u$
-          from $S$ to $R$; loops $z_r$ at $S$ for $r$ in $D$; and infinitely many loops at $R$, at least
-          as many as there are constants in Σ. The only identifications are $z_sz_r=z_r$ and $z_sf_{r,n}=z_rf$.
-          An entity of relational type is any assignment of extensions to arrows meeting two conditions,
-          which are also required of its transports: at $S$, its transport along $z_r$ is a locally constant
-          function of $r$; at $R$, for each $r$, its transports along $f_{r,n}$ and along $z_rf$ are equal
-          for all sufficiently large $n$. Evaluate at $R$. The constants of Σ are [[gluing|glued]]: for
-          each pure formula that some entities at $R$ or $S$ satisfy, and each choice of constants to
-          replace its variables, a different loop at $R$ leads to an interpretation of those constants
-          satisfying the formula there or after $f$.
+          The constants of Σ are [[gluing|glued]]: for each pure formula that some entities at $R$
+          or $S$ satisfy, and each choice of constants to replace its variables, a different loop at
+          $R$ leads to an interpretation of those constants satisfying the formula there or after
+          $f$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -58,7 +41,16 @@ purpose: >-
   by isolated ones, which is designed to give Strong Atomicity at $R$ although Atomicity for propositions
   fails at $S$, where only the family itself is seen. With all constants denoting top, the return gives
   B for the signature. The variant uses further loops at $R$ to make Σ satisfy Possibly Witnessed Possibility.
-definition: '{{names}}'
+definition: >-
+  Let $D$ be Cantor space together with one isolated point. There are two objects $R$ and $S$ and one
+  individual. The arrows are composites of the following: an arrow $f$ and arrows $f_{r,n}$ from $R$
+  to $S$, for $r$ in $D$ and $n$ a natural number; a [[loops-and-returns|return]] $u$ from $S$ to $R$;
+  loops $z_r$ at $S$ for $r$ in $D$; and infinitely many loops at $R$, at least as many as there are
+  constants in Σ. The only identifications are $z_sz_r=z_r$ and $z_sf_{r,n}=z_rf$. An entity of
+  relational type is any assignment of extensions to arrows meeting two conditions, which are also
+  required of its transports: at $S$, its transport along $z_r$ is a locally constant function of $r$;
+  at $R$, for each $r$, its transports along $f_{r,n}$ and along $z_rf$ are equal for all sufficiently
+  large $n$. Evaluate at $R$. {{names}}
 meets:
   one-individual: There is one individual at every object.
   sigma-top:

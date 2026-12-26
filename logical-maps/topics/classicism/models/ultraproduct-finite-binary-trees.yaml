@@ -21,6 +21,8 @@ references:
   role: background
   locator: §2.5, n. 57, p. 38, and §3.5, pp. 58–61
   note: Signature schemata for possibility and full action models.
+# Moved to finite-witness-trees on 26 December 2026; its settings there are again its own definition, and
+# the parameter exits, which only it varied, is its own.
 # Joined ultraproducts-and-hyperfinite-models on 2 December 2026 (Claude Opus 5.5, prompted by Cian
 # Dorr). Its definition, formerly its own, now fills the group's slots; the text before the move was:
 #   For each finite list of Possibly Witnessed Possibility instances for a fixed set-sized signature,
@@ -29,33 +31,62 @@ references:
 #   Copy its witness tuple into its named constants on the corresponding subtree. At all other extensions
 #   complete the assignments arbitrarily. Take the Henkin ultraproduct over an ultrafilter on
 #   the finite lists containing each cone of lists that include a given instance. Evaluate at the root.
-group: ultraproducts-and-hyperfinite-models
+group: finite-witness-trees
 settings:
-  factors:
-    text: >-
-      Fix a set-sized signature. Index the factors by finite lists of instances of Possibly
-      Witnessed Possibility and take an ultrafilter $U$ containing each cone of lists that
-      include a given instance. Start each factor with a finite perfect binary tree, one
-      individual everywhere, one arrow to each descendant including the vertex itself,
-      and unrestricted extensions on the ordinary vertices. After fixing any exits,
-      take a height at least the list length and large enough for disjoint subtrees
-      witnessing the realizable demands. Evaluate at the root.
   exits: bare
-  assembly: ultraproduct
-  sigma:
-    text: >-
-      The names of Σ are [[gluing|glued]]. On each chosen subtree or terminal entrance,
-      the specified constants copy the witnessing tuple. Complete the assignments
-      arbitrarily elsewhere, respecting the entrance conditions.
+parameters:
+  exits:
+    text: Optional group exits from the leaves before taking the ultraproduct.
+    generate: true
+    values:
+      bare:
+        label: no additional exits
+        text: >-
+          Regard each factor as a many-sorted first-order structure
+      periodic:
+        label: periodic exits
+        text: >-
+          Give each leaf a copy of the periodic integer action of
+          [[witness-tree-with-collapsed-periodic-leaves]]. Use entrances labelled by $\mathbb
+          Z/k\mathbb Z$, where $k$ is a common period of the chosen terminal witness tuples for the
+          finite list. An ancestor carries a terminal table fixed by $k\mathbb Z$. Regard each
+          enlarged factor as a many-sorted first-order structure
+      hyperfinite:
+        label: hyperfinite and finite cyclic exits
+        text: >-
+          Give each leaf the ultraproduct of finite cyclic actions from
+          [[absorbing-entrance-hyperfinite-group]] with a single entrance, requiring an invariant
+          terminal value. For each listed matrix realized there, also attach a finite cyclic factor
+          realizing it. Label these latter entrances by the whole finite group at that site,
+          allowing arbitrary terminal values. Regard each enlarged factor as a many-sorted
+          first-order structure
+definition: >-
+  Fix a set-sized signature. Index the factors by finite lists of instances of Possibly Witnessed
+  Possibility and take an ultrafilter $U$ containing each cone of lists that include a given
+  instance. Start each factor with a finite perfect binary tree, one individual everywhere, one
+  arrow to each descendant including the vertex itself, and unrestricted extensions on the ordinary
+  vertices. After fixing any exits, take a height at least the list length and large enough for
+  disjoint subtrees witnessing the realizable demands. Evaluate at the root. {{exits}}, with sorts
+  for the arrows and for each type, composition, transport, application, the logical constants, the
+  constants of Σ, and a predicate on the sort of $t$ for truth at the evaluation point. By Łoś's
+  theorem a first-order sentence holds in the ultraproduct of the factors over $U$ iff it holds in
+  $U$-many factors. The conditions on a model of C (closure under each fixed term among them) and
+  the truth of each fixed sentence of the object language are such sentences, one at a time, so the
+  ultraproduct is a Henkin model of C, and a sentence of the object language is true in it iff it is
+  true in $U$-many factors (see the write-ups). It is not full: its domains consist of the internal
+  entities, hyperfinite where the factors are finite. The model is the ultraproduct $M$ of the
+  factors over $U$ itself, its evaluation point being the class of the factors' evaluation points.
+
+
+  The names of Σ are [[gluing|glued]]. On each chosen subtree or terminal entrance, the specified
+  constants copy the witnessing tuple. Complete the assignments arbitrarily elsewhere, respecting
+  the entrance conditions.
 purpose: >-
   Disjoint subtrees realize named witnesses while the root internally counts all its
   propositions. The bare tree bounds possible counts internally. Periodic exits
   make an infinite domain accessible. A hyperfinite exit realizes every standard
   numeral while still counting all its propositions as finite.
 meets:
-  finite-witness-tree: >-
-    The signature demands determine the terminal systems first. All leaves receive
-    the same attachments, so equal remaining heights give isomorphic pure subtrees.
   supported-extensions-in-agreeing-universes:
     when: {exits: periodic}
     text: >-

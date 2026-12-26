@@ -28,34 +28,20 @@ purpose: >-
   world to disagree, while Necessity of Arithmetic fails; Gallin Extensional Comprehension also holds.
 sigma_scope: any Σ
 definition: >-
-  Two kinds of world, positive and negative; each can see the other, and evaluation is at a positive one.
-  $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an arithmetical sentence
-  true in $A$ (in [[recurrent-discrete]] and [[recurrent-priorities]] it is also chosen to disagree with
-  $A$ about the Continuum Hypothesis); and $T$ is an elementary copy of $A$, a set structure in $B$ that
-  $B$ regards as countably saturated. The individuals are the natural numbers of $A$ at a positive world
-  and those of $B$ at a negative one, except where another domain is specified. A relation at a negative
-  world consists of an extension there, from $B$, and an entire relation of $T$, its *return part*. The
-  arrow back to a positive world identifies $T$ with $A$ and reads the return part. A relation at a positive
-  world consists of an extension there and enough information to compute its extension at the negative
-  worlds, coded by reals of $B$; its return part there is its own image in $T$. So going to a negative
-  world and back acts as an elementary map of $A$, and saturation makes the interpretation of every term
-  denote. Names are interpreted by zero and by relations true of everything at every world.
-
-
   Work in $B$ with two infinite index sets $I$ and $J$. Force with finite conditions to add a function
   $f:I\to J$ and a real for each $j\in J$. There is one negative world for each generic filter, and one
   positive world. An arrow from the positive world to a negative one also carries a label, a set of natural
   numbers of $B$. All negative worlds see each other and the positive world.
 
 
-  A negative relation is a function from tuples to the complete Boolean algebra of this forcing, with
-  a return part. The function must have finite support in $I$ and be invariant under finite permutations
-  of $J$, which act together on the values of $f$ and on the reals. At a given negative world, a tuple
-  is in the extension when its value is in the generic filter. A positive relation has an arbitrary extension
-  at the positive world and an extension at each arrow to a negative world, which must be unaffected by
-  finite permutations of $I$ and may depend only on a bounded initial part of the label. So that generic
-  filters exist, a countable elementary substructure of the three universes and the maps between them
-  is used. Evaluation point: the positive world.
+  A negative relation is a function from tuples to the complete Boolean algebra of this forcing, with a
+  return part. The function must have finite support in $I$ and be invariant under finite permutations of
+  $J$, which act together on the values of $f$ and on the reals. At a given negative world, a tuple is in
+  the extension when its value is in the generic filter. A positive relation has an arbitrary extension at
+  the positive world and an extension at each arrow to a negative world, which must be unaffected by finite
+  permutations of $I$ and may depend only on a bounded initial part of the label. So that generic filters
+  exist, a countable elementary substructure of the three universes and the maps between them is used.
+  Evaluation point: the positive world.
 meets:
   actual-world-regained-at-a-loss: >-
     At the positive world let $a$ be true there and false at every arrow to a negative one. At a negative

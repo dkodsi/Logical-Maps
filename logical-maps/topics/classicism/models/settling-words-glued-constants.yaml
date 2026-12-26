@@ -1,7 +1,12 @@
 id: settling-words-glued-constants
 name: Settling words with glued constants
 group: settling-words
-settings: {}
+settings:
+  arrows:
+    text: >-
+      The arrows are the words over an alphabet with one letter for each sentence, composed by
+      concatenation.
+  settlement: letters
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -23,17 +28,6 @@ purpose: >-
   to those that settle along every infinite sequence of letters. It is designed to combine Logical Necessity
   with □Grz, and hence with □McKinsey and □Irrecoverability.
 sigma_scope: any Σ
-definition: >-
-  There is one object with one individual. Its arrows are words over an alphabet with a separate letter
-  for each request made in interpreting Σ, possibly with further letters, coefficients or moves. Here
-  the arrows are just the words, one letter for each sentence, composed by concatenation. An entity of
-  relational type assigns to each arrow an extension, and transport is precomposition. It is admitted
-  when it *settles*: along every infinite sequence of successive letters there is a finite initial word
-  after which its extensions are the same whatever further letters follow. Σ is [[gluing|glued]]: each
-  sentence of $\mathcal L(\Sigma)$ true under some interpretation in this domain has a letter of its own,
-  and after an arrow whose first letter it is (any moves before it being ignored), the constants have
-  the values given by that interpretation; at all other arrows the extensions of relational constants
-  are empty. Individual constants denote the one individual. Evaluate at the identity, the empty word.
 meets:
   identity-singletons: The proposition true at the empty word only is false after any letter, so it settles.
   unique-retractions-everywhere: The arrows form a free monoid, so only the identity has a left inverse,

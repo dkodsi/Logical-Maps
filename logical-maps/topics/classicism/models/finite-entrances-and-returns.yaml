@@ -1,8 +1,44 @@
 id: finite-entrances-and-returns
 name: Finite approximations at the entrance
-group: incoming-reduced-power-retractions
+group: reduced-power-retractions
 settings:
   construction: individuals
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      There is a root $R$ and, in place of a single site, a family of sites $S_i$, so that the site
+      changes with the index of the entrance. An [[roots-and-entrances|entrance]] $H_i$ leads from $R$ to
+      $S_i$ and a [[loops-and-returns|return]] $J$ from $S_i$ to $R$.
+  bound:
+    text: >-
+      The indices, and the ultrafilter by which sequences are compared, are given with the version.
+  coordinates:
+    text: >-
+      At each relational type an entity $x$ of the root is a pair $(X,[Y])$: any extension $X$ at $R$, and
+      the [[reduced-returns|germ]] of a sequence whose $i$-th term $Y_i$ is an extension at $S_i$.
+  loops:
+    text: >-
+      The root has arrows to itself other than the identity in one version only.
+  return:
+    text: >-
+      An entity of $S_i$ is a pair $(Z,x)$ of an extension $Z$ at $S_i$ and an entity $x$ of the root, on
+      which some versions place a restriction. The return $J$ sends $(Z,x)$ to $x$.
+  entrances:
+    text: >-
+      The entrance $H_i$ sends $(X,[Y])$ to $(Y_i,(X,[Y]))$. Since $Y_i$ depends on the representative
+      chosen, a single $H_i$ is not a map on entities. Only statements about almost all $i$ are well
+      defined, so this is not literally an [[action-model|action model]]: necessity at $R$ is truth at $R$
+      and at $S_i$ for almost all $i$, and C is verified directly in the write-up.
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      The individuals are given with the version.
+  names:
+    text: >-
+      Individual constants denote zero, or the single individual, and relational constants denote top.
 parameters:
   construction:
     text: The particular action and its interpretation.
@@ -64,20 +100,6 @@ purpose: >-
   translations the root is moreover atomless.
 definition: >-
   {{construction}}
-
-
-  There is a root $R$ and a family of sites $S_i$. At each relational type an entity $x$ of the root is
-  a pair $(X,[Y])$: any extension $X$ at $R$, and the [[reduced-returns|germ]] of a sequence whose $i$-th
-  term $Y_i$ is an extension at $S_i$. An entity of $S_i$ is a pair $(Z,x)$ of an extension $Z$ at $S_i$
-  and an entity $x$ of the root, on which some variants place a restriction. The return $J$ sends $(Z,x)$
-  to $x$. The entrance $H_i$ sends $(X,[Y])$ to $(Y_i,(X,[Y]))$.
-
-
-  Since $Y_i$ depends on the representative chosen, a single $H_i$ is not a map on entities. Only statements
-  about almost all $i$ are well defined, so this is not literally an [[action-model|action model]]: necessity
-  at $R$ is truth at $R$ and at $S_i$ for almost all $i$, and C is verified directly in the write-up.
-  Individual constants denote zero, or the single individual, and relational constants denote top. Evaluate
-  at the root.
 meets:
   one-individual:
     when:

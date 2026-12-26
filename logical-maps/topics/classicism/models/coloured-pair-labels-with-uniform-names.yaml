@@ -1,7 +1,27 @@
 id: coloured-pair-labels-with-uniform-names
 name: Shrinking colours on pair labels
-group: incoming-symmetric-ideally-full
+group: symmetric-ideally-full
 settings:
+  frame:
+    text: >-
+      In the version with No Contingency this is a [[symmetry-constraint|symmetric ideally-full]] model
+      with finite pinning sets: the relational domains hold exactly the symmetric entities
+      [[pinning|pinned down]] by finitely many points. The version with Logical Necessity is obtained from
+      models of this kind by compactness.
+  category: >-
+    There is one object, a countable set of points in which each pair of distinct points $x,y$ has a
+    positive integer $d(x,y)=d(y,x)$ as its *label*, and each point has a nonempty finite set of natural
+    numbers as its *colours*. Having an even label (or being identical) is an equivalence relation. The
+    labels and colours are otherwise unrestricted, and the structure is generic: every way of adding one
+    new point to a finite set, consistent with the condition on even labels, is realized. The arrows are
+    the surjections $h$ with $d(hx,hy)\le d(x,y)$ for which every colour of $hx$ is a colour of $x$. The
+    symmetries are the permutations that preserve all labels and colours. Evaluation is at the identity.
+  individuals:
+    text: >-
+      The individuals are the points, and the arrows act on them as functions.
+  sigma:
+    text: >-
+      The interpretation of Σ is what distinguishes the two versions of this record; it is given next.
   names: uniform
 parameters:
   names:
@@ -47,17 +67,13 @@ purpose: >-
   and without Weakly Rigid Weak Rigidity, together with Analytic Necessitism. The colours supply the propositions
   needed to hold different interpretations of the constants apart, and so allow a version with Logical
   Necessity beside the version with No Contingency (signature Σ).
-definition: >-
-  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a countable
-  set in which each pair of distinct individuals $x,y$ has a positive integer $d(x,y)=d(y,x)$ as its *label*,
-  and each individual has a nonempty finite set of natural numbers as its *colours*. Having an even label
-  (or being identical) is an equivalence relation. The labels and colours are otherwise unrestricted,
-  and the structure is generic: every way of adding one new individual to a finite set, consistent with
-  the condition on even labels, is realized. The arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$
-  for which every colour of $hx$ is a colour of $x$. The symmetries are the permutations that preserve
-  all labels and colours. A relational entity is admitted if and only if it is symmetric and [[pinning|pinned
-  down]] by finitely many individuals. Evaluation is at the identity. {{names}}
+definition: '{{names}}'
 meets:
+  ideally-full-action-model:
+    when:
+      names: uniform
+    text: >-
+      By definition, in this version.
   one-object-action-model:
     when:
       names: uniform
@@ -66,10 +82,6 @@ meets:
     when:
       names: uniform
     text: By definition.
-  infinitely-many-individuals-everywhere:
-    when:
-      names: uniform
-    text: There is one object, with infinitely many individuals.
   bounded-rank-on-finite-sets-everywhere:
     when:
       names: uniform
@@ -91,13 +103,6 @@ meets:
     when:
       names: uniform
     text: The individuals are the points on which the arrows act.
-  invariant-codomain-intensions:
-    when:
-      names: uniform
-    text: >-
-      An intension whose extension at an arrow depends only on the arrow's target is pinned down by the
-      empty set, and it is symmetric when its values are closed under the symmetries. Identity of entities
-      is literal.
   finite-extension-properties-everywhere:
     when:
       names: uniform
@@ -173,13 +178,6 @@ meets:
       Given an arrow in a proposition pinned down by $N$, take two individuals outside $N$ with one and
       the same single colour and with large labels to each other and to $N$. An arrow with the same values
       on $N$ may merge them or not, so the proposition that they are merged divides the given one.
-  full-continuum-everywhere:
-    when:
-      names: uniform
-    text: >-
-      Fix an individual $a$, and for each set $A$ of positive integers let $d_A$ be the property of having
-      a label in $A$ to $a$. These are continuum many and are fixed by the symmetries fixing $a$, so every
-      set of $k$-tuples of them is the extension of an admitted relation pinned down by $a$.
   movable-outputs: >-
     Let the finite set $N$ pin $S$ down. As the structure is generic, there are individuals $a,b$ outside
     $N$ with the same colours and the same labels to the members of $N$, and a symmetry that fixes $N$

@@ -1,7 +1,19 @@
 id: symmetric-entrances
 name: Injective entrances with root permutations
-group: incoming-symmetric-ideally-full
-settings: {}
+group: symmetric-ideally-full
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    The objects are $R$, $E$ and $O$. Each has countably many points, those of $O$ being those of $E$ and
+    one new one, $*$. The arrows from $R$ to itself are all permutations; from $R$ to $E$ and to $O$, all
+    injections, including those that have $*$ as a value. The arrows from $E$ and from $O$ into $E$ are
+    all injections; into $O$ they are the injections that do not have $*$ as a value, and, from $O$, the
+    permutations that fix $*$. No arrow leads back to $R$. The symmetries at $R$ and $E$ are all
+    permutations and, at $O$, those that fix $*$. Evaluate at $R$.
+  individuals: base
+  sigma:
+    text: >-
+      Relational constants denote the top elements, and individual constants any individuals of $R$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,36 +36,10 @@ purpose: >-
   Strong Atomicity and Barcan still hold at the initial object at every relational type. Inextensible
   Comprehension still fails at a later object, because of the new individual, as in [[one-new-individual-upper-point]].
 sigma_scope: any Σ
-definition: >-
-  The objects are $R$, $E$ and $O$. Each has countably many individuals, those of $O$ being those of $E$
-  and one new one, $*$. The arrows from $R$ to itself are all permutations; from $R$ to $E$ and to $O$,
-  all injections, including those that have $*$ as a value. The arrows from $E$ and from $O$ into $E$
-  are all injections; into $O$ they are the injections that do not have $*$ as a value, and, from $O$,
-  the permutations that fix $*$. No arrow leads back to $R$. The model is [[symmetric-ideally-full|symmetric
-  and ideally full]]: the admitted relational entities are all the [[pinning|finitely pinned]] assignments
-  of extensions to arrows that respect, at $R$ and $E$, all permutations and, at $O$, those that fix $*$.
-  Evaluate at $R$. Relational constants denote the top elements, and individual constants any individuals
-  of $R$.
 meets:
   pin-amalgamation: >-
     Identify common images before extending the merged injection. Include the marked point in pins at
     O to distinguish permutations from old-range arrows.
-  symmetric-domains: >-
-    By definition the admitted entities at each object are symmetric and pinned down by finitely many
-    individuals, and the symmetries are themselves arrows.
-  finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of points;
-    arrows agreeing on such a set transport the entity alike, since they still agree on it after any further
-    arrow.
-  construction-individuals: The individuals are the points on which the arrows act.
-  invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
-    it is symmetric when its values are closed under the symmetries. Identity of entities is literal.
-  finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there depends only
-    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
-    Identity is literal.
-  infinitely-many-individuals: By definition.
   infinitely-many-individuals-everywhere: By definition, at each of the three objects.
   infinitely-many-propositions: >-
     At $R$ the propositions that the target is $O$ and $a$ goes to $*$, one for each individual $a$.

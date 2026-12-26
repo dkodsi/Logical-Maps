@@ -1,7 +1,23 @@
 id: generic-slots-over-a-singleton
 name: Generic slots over a singleton
 group: roots-with-a-free-choice-of-parameters
-settings: {}
+settings:
+  individuals: one
+parameters:
+  individuals:
+    text: How many individuals the root has.
+    generate: true
+    values:
+      one:
+        label: one individual at the root
+        text: >-
+          The root has a single individual, so such a function just picks an individual of $u$.
+      finite-ultraproduct:
+        label: an ultraproduct, with finitely many individuals in each factor
+        text: >-
+          For each $n\ge1$ take the model just described in which the root has $n$ individuals. The
+          model is their ultraproduct over the positive integers by a nonprincipal ultrafilter. It
+          is not itself an action model.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -21,38 +37,55 @@ references:
     role: background
     locator: §1.3, the definition of C
 purpose: >-
-  Adds a root with one individual in front of [[coalesced-definable-root-signature]], with an entrance
-  for every assignment of entities to infinitely many slots. BF (relational types) then holds at the root,
-  since an unused slot can take any value needed for a counterexample, and Possibility+ (signature Σ)
-  is preserved. Compare [[ultraproduct-of-generic-slot-entrances]], which has infinitely many individuals.
+  Adds a root with one individual in front of [[coalesced-definable-root-signature]], with an
+  entrance for every assignment of entities to infinitely many slots. BF (relational types) then
+  holds at the root, since an unused slot can take any value needed for a counterexample, and
+  Possibility+ (signature Σ) is preserved. In the variant the root has $n$ individuals, and an
+  ultraproduct is taken as $n$ grows. The same principles are kept, and the Infinity Schema (type e)
+  now holds although the Axiom of Infinity (type e) fails: every finite lower bound on the number of
+  individuals is true, but their number still counts internally as finite.
 sigma_scope: Σ consists of one propositional constant.
 definition: >-
-  There is a root in front of the model $K$ of [[coalesced-definable-root-signature]], which has Possibility+
-  (signature Σ) at its evaluation object $w$. The root has a single individual. It has countably many
-  slots for each relational type. For every object $u$ reachable from $w$, every individual of $u$ and
-  every assignment $a$ to the slots of entities of their types at $u$, there is an entrance to $u$, which
-  sends the root's individual to the given one. Following it by an arrow of $K$ gives the entrance with
-  the transported individual and assignment. There are no arrows back to the root.
+  There is a root in front of the model $K$ of [[coalesced-definable-root-signature]], which has
+  Possibility+ (signature Σ) at its evaluation object $w$. The root has countably many slots for
+  each relational type. For every object $u$ reachable from $w$, every function from the root's
+  individuals to those of $u$ and every assignment to the slots of entities of their types at $u$,
+  there is an entrance to $u$, acting on individuals by that function. Following it by an arrow of
+  $K$ gives the entrance with the transported function and assignment. There are no arrows back to
+  the root.
 
 
-  A root entity of relational type has an arbitrary extension at the identity, and at each entrance to
-  $u$ an entity of $K$ at $u$, its transport there. These transports must commute with the arrows of $K$,
-  and must depend on the values of only finitely many slots. Σ consists of one propositional constant.
-  At every entrance its transport is its denotation in $K$; its truth value at the root is arbitrary.
-  The model is evaluated at the root.
+  A root entity of relational type has an arbitrary extension at the identity, and at each entrance
+  to $u$ an entity of $K$ at $u$, its transport there. These transports must commute with the arrows
+  of $K$, and must depend on the values of only finitely many slots. Σ consists of one propositional
+  constant. At every entrance its transport is its denotation in $K$; its truth value at the root is
+  arbitrary. The model is evaluated at the root.
+
+
+  {{individuals}}
 meets:
-  full-actual-extensions: A root entity has an arbitrary extension at the identity, whatever its transports.
-  entrance-to-possibility-plus: >-
-    Some entrance leads to the evaluation object of [[coalesced-definable-root-signature]], where Possibility+
-    (signature Σ) holds and the propositional constant is carried to its denotation. There is a single
-    individual at the root, so distinct individuals go to distinct ones.
-  isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. An entity at the root has an
-    arbitrary actual extension; the bottom element at every entrance commutes with the arrows of $K$ and
-    depends on no slot.
-  nonidentity-arrow: There is an arrow to another object.
+  full-actual-extensions: >-
+    A root entity (in the ultraproduct, one in each factor) has an arbitrary extension at the
+    identity, whatever its transports.
+  entrance-to-possibility-plus:
+    when: {individuals: one}
+    text: >-
+      Some entrance leads to the evaluation object of [[coalesced-definable-root-signature]], where
+      Possibility+ (signature Σ) holds and the propositional constant is carried to its denotation.
+      There is a single individual at the root, so distinct individuals go to distinct ones.
+  isolated-free-root:
+    when: {individuals: one}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at the root
+      has an arbitrary actual extension; the bottom element at every entrance commutes with the
+      arrows of $K$ and depends on no slot.
+  nonidentity-arrow:
+    when: {individuals: one}
+    text: >-
+      There is an arrow to another object.
 arguments:
   - id: construction
+    when: {individuals: one}
     choice: uses
     holds:
       - barcan-relational
@@ -63,6 +96,19 @@ arguments:
     text: >-
       The construction verifies BF (relational types), Possibility+ (signature Σ). It refutes Infinity
       Schema (type e).
+  - id: construction-ultraproduct
+    when: {individuals: finite-ultraproduct}
+    choice: uses
+    holds:
+      - infinity-e
+      - barcan-relational
+      - possibility-plus-signature-r
+    fails:
+      - axiom-of-infinity-e
+    writeup: singleton-entrance-to-infinite-individuals
+    text: >-
+      The construction verifies Infinity Schema (type e), BF (relational types), Possibility+ (signature
+      Σ). It refutes Axiom of Infinity (type e).
   - id: isolated-root
     choice: free
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
@@ -71,12 +117,13 @@ arguments:
       - vanishing-actuality
       - inextensible-comprehension-r
     text: >-
-      There are no arrows back to the root, and an entity at the root has an arbitrary extension at the
-      identity and, independently, any admitted transports along the entrances. So the proposition true
-      at the identity and $\bot$ along every entrance is admitted; it entails every truth, and is impossible
-      after every entrance, which gives Vanishing Actuality. Given any relation, the entity with its actual
-      extension, and $\bot$ along every entrance, is coextensive with it and is inextensible, since nothing
-      has it after any entrance.
+      There are no arrows back to the root, and an entity at the root has an arbitrary extension at
+      the identity and, independently, any admitted transports along the entrances. So the
+      proposition true at the identity and $\bot$ along every entrance is admitted; it entails every
+      truth, and is impossible after every entrance, which gives Vanishing Actuality. Given any
+      relation, the entity with its actual extension, and $\bot$ along every entrance, is
+      coextensive with it and is inextensible, since nothing has it after any entrance. At the
+      variant this holds in each of the models of which the model is an ultraproduct, and so in it.
   - id: well-orders-at-the-root
     choice: uses
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
@@ -84,5 +131,7 @@ arguments:
     holds:
       - well-ordering-r
     text: >-
-      An entity at the root may have any set of tuples as its actual extension, with $\bot$ along every
-      entrance. Take a well-ordering of the domain of the type in question as the actual extension.
+      An entity at the root may have any set of tuples as its actual extension, with $\bot$ along
+      every entrance. Take a well-ordering of the domain of the type in question as the actual
+      extension. At the variant this holds in each of the models of which the model is an
+      ultraproduct, and so in it.

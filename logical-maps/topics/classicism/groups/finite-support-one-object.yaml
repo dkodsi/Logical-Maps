@@ -73,6 +73,17 @@ about: >-
   individual, the arrows still acting on the points, is generated, as is the variant with Σ denoting the
   true atom where the actual world is pinned.
 
+
+  Six members have a frame of their own, and no variants. Two show what countable pinning sets do for
+  joins, over arrows that settle everything in one step ([[countable-pins-right-zeros]]) and over a group
+  ([[countably-pinned-shift-group]]): countable joins exist, but some uncountable ones do not.
+  [[countably-pinned-one-hot-sections]] combines countable pinning with arrows that can all be undone. The
+  other three have finite pinning sets. In [[independent-truncated-shifts]] the points move down towards zero in
+  infinitely many independent coordinates. In [[binary-shifts-with-a-new-individual]] and
+  [[marker-reserves]] some arrows carry an infinite sequence of binary digits, so that every
+  nontrivial proposition can be divided by an unused digit; the first shows BF failing at type $e$ only, and the
+  second that BF at every type does not give Tame Rigidity.
+
 definition: >-
   An ideally full action model in the sense of Classicism, Appendix D (Definitions D.1–D.3): the arrows
   out of each object act on a set of points, each object carries an ideal of pinning sets of points, and
@@ -101,6 +112,7 @@ parameters:
         label: one object, monoid on ℕ
         brief: one object, a monoid acting on ℕ, finite pinning sets
         meets:
+          frame-with-variants: The frame is one of the group's own.
           naturals-points: The points are the natural numbers, acted on by the monoid.
           one-object-action-model: >-
             Each such model is a one-object category acting on $\mathbb N$ (Appendix D, Definitions
@@ -132,6 +144,7 @@ parameters:
         label: several objects, finite pins
         brief: a category of sets and functions with several objects, finite pinning sets
         meets:
+          frame-with-variants: The frame is one of the group's own.
           # From finite-support-two-object's group meets (16 October 2026).
           finite-extension-properties-everywhere: >-
             At each object the domain holds every intension pinned down by a finite set, among them those
@@ -154,6 +167,7 @@ parameters:
         label: κ-supported product
         brief: one object; arrows carry free words at κ⁺ index points, and entities depend on at most κ of them
         meets:
+          frame-with-variants: The frame is one of the group's own.
           one-object-action-model: There is one object.
           no-actuality-anywhere: >-
             One object, so Actuality, a closed pure sentence, holds at every world iff at the identity,
@@ -187,6 +201,7 @@ parameters:
           (on $\mathbb N$, in a one-object model of a monoid on $\mathbb N$), which supply the pinning sets.
         label: one individual
         brief: a single individual, fixed by every arrow; the arrows still act on the points
+        requires: [frame-with-variants]
         meets:
           one-individual: The only individual is fixed by every arrow, at every object.
   sigma:
@@ -204,6 +219,7 @@ parameters:
           denotes the top element of its type.
         label: Σ top
         brief: every constant of Σ denotes the top element of its type
+        requires: [frame-with-variants]
         meets:
           sigma-top: This is the interpretation.
       # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): a second designated constant
@@ -234,7 +250,7 @@ parameters:
           the propositions $p, q$ given for this record under the condition independent-pair.
         label: Σ independent pair
         brief: two propositional constants for disjoint possible propositions, neither a pure function of the other
-        requires: [independent-pair]
+        requires: [frame-with-variants, independent-pair]
         meets:
           sigma-independent-pair: This is the interpretation.
 
@@ -281,6 +297,12 @@ order:
 - paired-individuals-two-object-surjective
 - paired-individuals-two-object-surjective-at-v
 - finite-support-cantor-fan
+- countable-pins-right-zeros
+- countably-pinned-shift-group
+- countably-pinned-one-hot-sections
+- independent-truncated-shifts
+- binary-shifts-with-a-new-individual
+- marker-reserves
 - supported-product-free-monoids-glued-constants
 - supported-product-surjections-glued-constants
 
@@ -312,6 +334,13 @@ meets:
       A non-identity arrow is non-injective, so no arrow composes it back to the identity.
 
 conditions:
+
+- id: frame-with-variants
+  # 26 December 2026: bookkeeping, so that a member with a frame of its own has only the versions it
+  # was recorded in.
+  text: >-
+    The frame is one of the group's named ones, for whose members the variants with a single individual, with Σ
+    top, and with two propositional constants for an independent pair, are generated.
 
 - id: naturals-points
   # Claude Opus 5.5, 2 December 2026: bookkeeping, so that the value individuals: naturals is generated

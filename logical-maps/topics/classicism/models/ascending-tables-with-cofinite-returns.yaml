@@ -1,7 +1,29 @@
 id: ascending-tables-with-cofinite-returns
 name: Ascending tables with cofinite returns
-group: incoming-principal-entrances
-settings: {}
+group: principal-entrances
+settings:
+  stages:
+    text: >-
+      There is one individual, and a level for each natural number $n$. Each level is the root for the
+      level above it, which is its *ordinary site*, and the ascent from one to the other is the principal
+      [[roots-and-entrances|entrance]]. At a relational type let $P_n$ be the set of all extensions at
+      level $n$ and $D_n$ the domain there. An entity of level $n$ is a sequence of extensions, one in
+      $P_{n+j}$ for each $j\geq0$, together with, if $n>0$, a last part, its bottom return coordinate: the
+      class of a sequence of entities of level $n-1$ up to finitely many terms. The extension of the
+      entity is the first extension in its sequence.
+  return:
+    text: >-
+      There is a return from level $n+1$ to level $n$ for each free ultrafilter on the natural numbers,
+      evaluating the last part [[reduced-returns|modulo that ultrafilter]]; it lands in the corresponding
+      ultrapower.
+  setting:
+    text: >-
+      Thus the ascent from level $n$ to level $n+1$ drops the first extension, and its new last part is
+      the class of the constant sequence whose terms are the original entity; ascending and then returning
+      leads to the diagonal image of that entity.  The constants may be interpreted in any way.
+  ground:
+    text: >-
+      Work in the universe of sets, iterate along finite histories, and evaluate at level zero.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,20 +48,6 @@ purpose: >-
   there. The returns, compared up to finite sets, produce an interval without atoms at the next level,
   and they force every inextensible relation to have a finite extension at every level.
 sigma_scope: any Σ
-definition: >-
-  There is one individual, and a level for each natural number $n$. At a relational type let $P_n$ be
-  the set of all extensions at level $n$ and $D_n$ the domain there. An entity of level $n$ is a sequence
-  of extensions, one in $P_{n+j}$ for each $j\geq0$, together with, if $n>0$, the class of a sequence
-  of entities of level $n-1$ up to finitely many terms. The extension of the entity is the first extension
-  in its sequence.
-
-
-  The ascent from level $n$ to level $n+1$ drops the first extension, and its new last part is the class
-  of the constant sequence whose terms are the original entity. There is a return from level $n+1$ to
-  level $n$ for each free ultrafilter on the natural numbers, evaluating the last part [[reduced-returns|modulo
-  that ultrafilter]]; it lands in the corresponding ultrapower. Ascending and then returning leads to
-  the diagonal image of the original entity. The constants may be interpreted in any way. Evaluate at
-  level zero.
 meets:
   one-individual: There is one individual at every level.
   split-proposition: >-

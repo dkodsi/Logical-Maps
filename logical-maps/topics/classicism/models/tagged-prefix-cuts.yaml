@@ -2,6 +2,7 @@ id: tagged-prefix-cuts
 name: Filtered copies of paired prefix cuts
 group: cuts-with-a-fresh-point
 settings:
+  points: pairs
   setting: paired
 parameters:
   setting:
@@ -48,30 +49,29 @@ purpose: >-
   and [[relational-choice-r]] fail. The variants drop the supports, drop the exit, or evaluate at $V$,
   where [[two-hat-implies-nd-necessity]] fails instead.
 definition: >-
-  The objects $W$ and $V$ have [[words-and-coefficients|index points]] that are not individuals: at $W$
-  pairs $\{b_i,b'_i\}$ for $i<\omega_1$, and at $V$ the same pairs and one extra point $*$. The arrows
-  between them are the identities, the inclusion $W\to V$, and cuts. A *cut at $i$* fixes the pairs below
-  $i$ and sends every other point to a single point at or above $i$, or to $*$. Each cut occurs in a plain
-  copy and in copies tagged by the natural numbers. A composite has the lesser index, plain counting as
-  less than tagged at the same index, and the first tag met at that index.
+  The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. The arrows between
+  $W$ and $V$ are the identities, the inclusion $W\to V$, and cuts. A *cut at $i$* fixes the pairs
+  below $i$ and sends every other point to a single point at or above $i$, or to $*$. Each cut occurs
+  in a plain copy and in copies tagged by the natural numbers. A composite has the lesser index, plain
+  counting as less than tagged at the same index, and the first tag met at that index.
 
 
-  The individuals are an uncountable set, the same at each object and fixed by all arrows. A table assigns
-  an extension to each outgoing arrow. At arrows into $W$ and $V$ it must have a finite [[pinning|pin]]
-  of index points and ignore the index and tag of cuts beyond some countable bound. This is not literally
-  an [[action-model]]: an entity of relational type is a class of tables that agree at every plain arrow
-  and, at each index, at almost all tags, in the sense of a fixed free ultrafilter. Relational constants
-  denote top, and individual constants a fixed individual.
+  The individuals are an uncountable set, the same at each object and fixed by all arrows. A table
+  assigns an extension to each outgoing arrow. At arrows into $W$ and $V$ it must have a finite
+  [[pinning|pin]] of index points and ignore the index and tag of cuts beyond some countable bound.
+  This is not literally an [[action-model]]: an entity of relational type is a class of tables that
+  agree at every plain arrow and, at each index, at almost all tags, in the sense of a fixed free
+  ultrafilter. Relational constants denote top, and individual constants a fixed individual.
 
 
   {{setting}}
 
 
-  Here *countable supports* means that a table must be unchanged by all permutations of the individuals
-  fixing some countable set of them. The *one-way exit* is an object $T$, entered by one arrow from $W$
-  and one from $V$ and with no arrow back, whose loops are plain and tagged cuts without index points
-  and whose entities are those of [[ordinal-priority-cofinite-full|well-ordered priorities]] with the
-  ultrafilter.
+  Here *countable supports* means that a table must be unchanged by all permutations of the
+  individuals fixing some countable set of them. The *one-way exit* is an object $T$, entered by one
+  arrow from $W$ and one from $V$ and with no arrow back, whose loops are plain and tagged cuts
+  without index points and whose entities are those of [[ordinal-priority-cofinite-full|well-ordered
+  priorities]] with the ultrafilter.
 meets:
   omission-after-fresh-moves: >-
     Lower priority, a cut at $i$ having priority $i$ and its tag as its column. Countably many finitely

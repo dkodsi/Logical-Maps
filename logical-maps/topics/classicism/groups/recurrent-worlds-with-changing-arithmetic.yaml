@@ -1,16 +1,40 @@
 id: recurrent-worlds-with-changing-arithmetic
 name: Recurrent worlds with changing arithmetic
 about: >-
-  A positive world sees a negative world that disagrees with it on an arithmetic sentence, then returns
-  by an elementary map. Changing one axiom in the theory used for the negative world makes CH change with
-  the arithmetic verdict. The point of evaluation matters for choice and modal principles.
+  There are two kinds of world, *positive* and *negative*, and each can see the other. They disagree about
+  a sentence of arithmetic. After a visit to a world of the other kind one can come back to a world of the
+  first kind, where the same sentences are true as before; so either verdict can always be reached again.
+  So B holds for pure sentences and for sentences of the signature, while Necessity of Arithmetic fails:
+  the arithmetical truths can vary even among worlds each of which is possible from the other.
 
 
-  Two kinds of world, *positive* and *negative*, each of which can see the other, and which disagree about
-  an arithmetical sentence. The members keep the three set universes of [[recurrent-worlds-with-disagreeing-arithmetic]]
-  and change what a relation at one kind of world is allowed to be, and which arrows each kind has to
-  itself. That decides the remaining questions: whether truths are strong atoms, which forms of choice
-  are necessary, and whether there are real number structures for the two kinds of world to disagree about.
+  [[recurrent-worlds-with-disagreeing-arithmetic]] is the basic model, with one world of each kind; in one
+  version the two also disagree about CH. The others keep the way it combines three set universes, and
+  change what a relation at one kind of world may be and which arrows each kind of world has to itself. In
+  [[recurrent-discrete]] and [[recurrent-priorities]] a positive relation has many extensions, arranged in
+  an array or by ordinal priorities, so that positive worlds have loops of their own; this decides which
+  truths are strong atoms and which forms of choice are necessary. In [[branching-forecasts-with-barcan]]
+  the extensions form a tree, and the Barcan Formula is necessary. In [[duplicated-generic-rows]] and
+  [[finite-column-recurrence]] the relations come from a forcing construction with symmetries. There no
+  type has real number structures at worlds of both kinds, so that the worlds cannot disagree about
+  analysis or about CH.
+
+
+  All are [[action-model|action models]] except [[recurrent-priorities]], where a single move does not act
+  on the priority tables, which are compared only up to finitely many columns.
+definition: >-
+  The basic construction, which each member uses or modifies as described below, is this. There are two
+  kinds of world, positive and negative, and each can see the other. $A$ is a set universe; $B$ is another,
+  a set structure in $A$, which denies an arithmetical sentence true in $A$; and $T$ is an elementary copy
+  of $A$, a set structure in $B$ that $B$ regards as countably saturated. The individuals are the natural
+  numbers of $A$ at a positive world and those of $B$ at a negative one, except where another domain is
+  specified. A relation at a negative world consists of an extension there, from $B$, and an entire
+  relation of $T$, its *return part*. The arrow back to a positive world identifies $T$ with $A$ and reads
+  the return part. A relation at a positive world consists of an extension there and enough information to
+  compute its extension at the negative worlds, coded by reals of $B$; its return part there is its own
+  image in $T$. So going to a negative world and back acts as an elementary map of $A$, and saturation
+  makes the interpretation of every term denote. Names are interpreted by zero and by relations true of
+  everything at every world.
 parameters: {}
 order:
   - recurrent-worlds-with-disagreeing-arithmetic

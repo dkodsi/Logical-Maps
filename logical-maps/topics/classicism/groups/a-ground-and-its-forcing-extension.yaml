@@ -1,15 +1,31 @@
 id: a-ground-and-its-forcing-extension
 name: A ground and its forcing extension
 about: >-
-  Models in which a ground universe sees worlds built in its forcing extensions. An entity of the ground
-  has an ordinary extension there, together with a forcing name that specifies its extensions at the later
-  worlds. The members differ in which arrows lead on from those worlds: none back to the ground, arrows
-  back to the ground, or further arrows within the extension. They differ also in which names are admitted:
-  all names in the ground universe, or only those invariant under symmetries of the forcing, as in [[stitched-forcing]].
+  In these models a *ground* world, built in one universe of sets, sees worlds built in forcing
+  extensions of that universe. An entity of the ground has an ordinary extension there, together with
+  a forcing name that specifies its extensions at the later worlds. The later worlds have new subsets
+  of old sets, so mathematics can change on the way: nearly every version makes the truth value of the
+  Continuum Hypothesis contingent, and several do the same for analysis. In most versions an arrow
+  leads back from a later world to the ground, and an entity of the later world then includes a
+  specification of the ground entity it returns to.
 
 
-  Compare forcing extensions that preserve the theory of analysis with extensions that change it. The
-  constructions use different arrangements of extensions and different ways of changing cardinal arithmetic.
+  [[cohen-only-retraction]] adds Cohen reals; its versions vary the later worlds and the number and
+  position of the returns, to combine contingency about CH with strong principles about choice and
+  rigid relations, or to separate principles about atoms. In
+  [[split-forcing-evaluations-with-finite-proposition-algebras]] the ground keeps only names that are
+  invariant under the symmetries of the forcing, as in [[stitched-forcing]], so there are only
+  finitely many propositions. In [[invariant-tags-over-elementary-returns]] the return acts by an
+  elementary map into a larger universe with new reals, in place of leading back to the same entities,
+  and it is the later world that must use invariant names. In
+  [[profile-towers-with-a-continuum-collapse-entrance]] the forcing changes CH without adding reals,
+  and above every world there is an infinite tower of levels, which makes weakly rigid relations
+  finite.
+
+
+  [[split-forcing-evaluations-with-finite-proposition-algebras]] is not literally an
+  [[action-model|action model]], since truth at its second object takes values in a Boolean algebra;
+  the other members are.
 parameters: {}
 order:
   - cohen-only-retraction

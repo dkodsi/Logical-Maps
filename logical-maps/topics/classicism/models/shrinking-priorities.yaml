@@ -25,14 +25,11 @@ purpose: >-
   holds without □Potential Infinity (type e).
 sigma_scope: any Σ
 definition: >-
-  The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves reduces
-  to its first move of least priority. The individuals are countably infinite in number and fixed by the
-  moves. An entity of relational type is a table of arbitrary extensions, one at the identity and one
-  at each move, equal to the actual extension above some countable priority; tables are identified when,
-  at each priority, they agree at all but finitely many columns. There is one exit, to the same construction
-  on a single individual. An entity at the source also has an arbitrary entity there as its value at the
-  exit, which no move changes. Evaluation is at the source. It is an interpretation of the terms and not
-  literally an [[action-model|action model]].
+  The priorities are the countable ordinals. Every arrow from the main object to itself is the identity
+  or a move, so a word of moves reduces to its first move of least priority. The individuals are countably
+  infinite in number and fixed by the moves. Any set of tuples may occur in a table. "Almost all" columns
+  are all but finitely many. There is one exit, to the same construction on a single individual, and an
+  entity may have any entity there as its component. Evaluation is at the identity.
 meets:
   no-atoms-anywhere: >-
     A proposition at the source that is not bottom is true, at some priority, at infinitely many columns,

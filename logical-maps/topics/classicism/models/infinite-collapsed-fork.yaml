@@ -1,7 +1,18 @@
 id: infinite-collapsed-fork
 name: 'Full action model: a fork with infinitely many parallel arrows'
-group: incoming-full-action-models
-settings: {}
+group: full-action-models
+settings:
+  construction: >-
+    There are three objects, $W$, $V$ and $Z$. Besides the identities there are one arrow $h$ from $W$ to
+    $V$, arrows $j_0,j_1,\ldots$ from $V$ to $Z$, one for each natural number, and one arrow from $W$ to
+    $Z$, which is $j_n\circ h$ for every $n$. The model is evaluated at $W$.
+  individuals:
+    text: >-
+      The individuals at each object are the natural numbers, fixed by every arrow.
+  sigma:
+    text: >-
+      The constants of Σ may be interpreted in any way.
+    sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,12 +35,6 @@ purpose: >-
   (type t) fails, together with □Grz, □Self-Atomicity, □Boolean Completeness and the □Axiom of Infinity
   (type e).
 sigma_scope: any Σ
-definition: >-
-  There are three objects, $W$, $V$ and $Z$. Besides the identities there are one arrow $h$ from $W$ to
-  $V$, arrows $j_0,j_1,\ldots$ from $V$ to $Z$, one for each natural number, and one arrow from $W$ to
-  $Z$, which is $j_n\circ h$ for every $n$. The individuals at each object are the natural numbers, fixed
-  by every arrow. Every intension of relational type is admitted, so this is a [[full-action-models|full
-  action model]]. It is evaluated at $W$. The constants of Σ may be interpreted in any way.
 meets:
   full-model: Every intension of relational type is admitted at every object.
   full-action-model: It is an action model with every intension of relational type admitted at every object.

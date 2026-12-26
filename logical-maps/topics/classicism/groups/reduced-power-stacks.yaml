@@ -1,56 +1,37 @@
 id: reduced-power-stacks
 name: Reduced-power stacks
 about: >-
-  These models are [[reduced-power-stack]] with a bottom added: the [[core-and-stages|stages]] have depths
-  0, 1, 2, …, a return lowers the depth by one, and depth 0 has no return. They differ from [[stationary-floor-stack]]
-  in that entities at the bottom have a forecast as well, so that different entrances from it can be told
-  apart. The parameter sets the filter for comparing forecasts and says whether all extensions are admitted.
+  In the simplest of these models, [[reduced-power-stack]], there are two kinds of move. One can go on by
+  any of infinitely many numbered [[roots-and-entrances|entrances]], and one can make a
+  [[loops-and-returns|return]], which undoes the last entrance if there has been one, and can be repeated
+  for ever. What an entity is after a return is fixed exactly; its extension after an entrance is fixed
+  only for almost all of the entrances. Its *forecast* is a function giving an extension for each finite
+  sequence of entrances, and two such functions count as the same when they agree at almost all sequences
+  ([[reduced-returns]]). A proposition is necessary when it is true after any number of returns followed by
+  almost any sequence of entrances. Since a single entrance does not act on entities, none of these models
+  is an [[action-model|action model]].
 
 
-  These models are [[reduced-power-stack]] with a bottom added. There one can go on returning for ever;
-  here the [[core-and-stages|stages]] have depths 0, 1, 2, …, a return lowers the depth by one, and depth
-  0, the *floor*, has no return. An entity at the floor fixes its later extensions exactly, one for each
-  depth, and they are the same whichever entrances lead there. In this sense the floor is *stationary*:
-  nothing at it tells one entrance from another. In [[forecast-floor-cofinite-full]] the bottom stage
-  does distinguish entrances.
+  Such a model has infinitely many propositions, and yet every inextensible relation at the point of
+  evaluation is finite. Given infinitely many tuples, a property can omit a different one after each
+  entrance. Each of the tuples then has the property necessarily, being omitted after negligibly many
+  entrances, although after no entrance is the property universal; and the return says which old tuple a
+  new one came from. In most of the models the same argument makes weakly rigid relations finite. It does
+  not in [[index-symmetric-stack-base]], [[stationary-floor-stack]],
+  [[the-partition-valued-stationary-floor]] and [[protected-shift-letters]].
 
 
-  In these models an entity settles its extensions after an entrance only for almost all of the entrances:
-  its *forecast* is a sequence of extensions, or of longer data, counted up to changes on a small set
-  of indices ([[reduced-returns]]). An entrance can be undone by a return, which hands back the original
-  entity. Two arguments recur. First, a property can omit a different tuple after each entrance: each
-  old tuple then still has the property after almost every entrance, so it has it necessarily, although
-  after no entrance is the property universal. This makes extensions finite where each entrance has a
-  forecast of its own. Secondly, a stage whose forecasts are constant may lead to one that has varying
-  forecasts by an arrow which a return undoes. Finiteness of inextensible relations carries back along
-  the return, while infinite weakly rigid relations may survive. The models develop [[reduced-power-retraction]]
-  and [[reduced-power-stack]].
-
-
-  Models of two sorts. In the first, later objects to which nothing returns supply all small complete
-  Boolean algebras as algebras of propositions, giving Mathematical Possibilism without infinite inextensible
-  relations. In the second, later objects are built within different set universes, so that arithmetic
-  and the continuum hypothesis are contingent.
-
-
-  Each of these models takes a construction in the style of [[reduced-power-stack]], with [[core-and-stages|stages]]
-  at depths 0, 1, 2, …, [[roots-and-entrances|entrances]] that raise the depth and [[loops-and-returns|returns]]
-  that lower it, and restricts or reinterprets the extensions by means of partitions. In [[iterated-returns-with-finite-partitions]]
-  a finite partition limits how an entity's extensions can vary with the first entrance. In [[the-partition-valued-stationary-floor]]
-  extensions take values in a Boolean algebra which adds a generic partition of an uncountable set.
-
-
-  These models are the ultrafilter version of [[reduced-power-stack]] with many returns in place of one.
-  All the returns undo an entrance, so they agree on whatever has just come in, but on other entities
-  they can differ freely. That freedom allows the constants of Σ to be [[gluing|glued]], so that Logical
-  Necessity holds, without disturbing the argument that inextensible and weakly rigid relations are finite.
-
-
-  These models have one [[core-and-stages|stage]], and their moves are words. Some moves are read exactly,
-  so that an entity has a definite extension after each of them; others are numbered [[roots-and-entrances|entrances]]
-  whose extensions count only for almost all numbers, in the sense of an ultrafilter ([[reduced-returns]]).
-  The words that are read exactly leave room for freely chosen propositions and constants, and the numbered
-  entrances give the omission arguments.
+  [[reduced-power-stack-with-cantor-loops]] adds a loop for each member of a group,
+  [[baire-property-reduced-power-stack]] builds the same structure without the axiom of choice, and
+  [[index-symmetric-stack-base]] admits at some stages only entities that treat all entrances alike. Other
+  members have a last stage, or *floor*, from which there is no return. In [[forecast-floor-cofinite-full]]
+  the entities at the floor have forecasts too; [[iterated-returns-with-finite-partitions]] limits how
+  these may vary, and [[linear-atomic-stack]] and [[disagreeing-atomic-stacks]] (which has no floor) attach
+  copies of the construction made inside other models of set theory, so that arithmetic is contingent. In
+  [[stationary-floor-stack]] all entrances from the floor look the same;
+  [[the-partition-valued-stationary-floor]] gives it extensions with values in a Boolean algebra. In
+  [[free-returns]] there are many returns, which agree after an entrance, and in
+  [[protected-shift-letters]] a return does not quite undo an entrance.
 parameters: {}
 order:
   - reduced-power-stack
@@ -58,18 +39,19 @@ order:
   - baire-property-reduced-power-stack
   - index-symmetric-stack-base
   - forecast-floor-cofinite-full
-  - stationary-floor-stack
+  - iterated-returns-with-finite-partitions
   - linear-atomic-stack
   - disagreeing-atomic-stacks
-  - iterated-returns-with-finite-partitions
+  - stationary-floor-stack
   - the-partition-valued-stationary-floor
   - free-returns
   - protected-shift-letters
 conditions:
   - id: direct
     text: >-
-      At the designated point one can omit a single chosen tuple in each first forecast row, with other
-      tests full. A tuple passes necessarily if its possible omission indices are negligible.
+      At the evaluation point a relation may omit one chosen tuple after each single entrance and hold
+      of everything elsewhere. A tuple necessarily has it if the entrances after which that tuple is the
+      one omitted are negligible.
 arguments:
   - id: single-omission
     members:
