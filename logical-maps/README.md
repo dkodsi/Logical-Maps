@@ -52,6 +52,7 @@ topics/<topic>/provenance/<id>.yaml   provenance moved verbatim out of model rec
 topics/<topic>/groups/<id>.yaml       a model group: shared definition and shared arguments for models written as arguments
 topics/<topic>/conditions.yaml        conditions a model may meet, which general arguments require
 topics/<topic>/arguments/<id>.yaml    a general argument: any model record meeting its conditions gets it
+topics/<topic>/visibility.yaml       optional: which verdicts pass between a model and one it `sees`
 topics/<topic>/papers.yaml           source-paper catalogue and external links
 topics/<topic>/ratings.yaml          optional interest ratings (0–3 stars) for models and results
 topics/<topic>/sources/              documents authorised for redistribution
@@ -556,6 +557,32 @@ model's general arguments after its group's, and lists on a group's page the gen
 arguments its models use and the conditions every member meets. A general argument, and
 a reason for meeting a condition, are where Lean references will attach: a theorem for
 the argument, a theorem that the model has the property for the reason.
+
+### Models that see others
+
+When every closed pure sentence necessary at one model is true at another, as when an arrow
+leads from the first model's actual object to the second's, verdicts pass between the two. The
+first model's record says so once:
+
+```yaml
+sees:
+- model: other-model                 # the id of a model or of one of its variants
+  text: …                            # why what is necessary here is true there
+  by: …
+  date: …
+  when: {size: two}                  # optional: only at these settings of this model
+```
+
+The topic's `visibility.yaml` says which verdicts pass. For `boxed` principles, the necessitation
+fails here when the principle fails there, and the principle holds there when its necessitation
+holds here. `persistent` principles are such that C proves they are necessary if true, so they
+pass from here to there when they hold, and from there to here when they fail; `inherited`
+principles pass the other way. `impure` principles contain constants of Σ and never pass.
+`uniform` names a principle on which, if it holds here, the two models agree about every pure
+principle. A link reaches the variants of this model that differ from it only in
+`ignored_settings`. The loader (`apply_sees`) turns each link into arguments that give only
+verdicts not already recorded or derivable, repeating until nothing is added; so do not write
+those arguments by hand, and do not record a link whose reason has not been checked.
 
 ## Viewer
 

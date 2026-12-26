@@ -52,6 +52,44 @@
       "when": {"$ref": "#/$defs/argument/properties/when"}}}]},
    "description": "Each condition it meets, with the reason: a condition of its group's, or of the topic's (conditions.yaml), which brings the topic's general arguments that require it. A reason given as {text, when} holds only at the group settings its `when` names."
   },
+  "sees": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "text",
+        "by",
+        "date"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "description": "The models it sees: those at whose evaluation point every closed pure sentence necessary here is true, with why. Verdicts pass along such a link by the rules of the topic's visibility.yaml. `when` names the settings, other than its own, of the variant the link is for; `model` is the record or variant seen."
+  },
   "construction": {
    "type": "object",
    "additionalProperties": false,

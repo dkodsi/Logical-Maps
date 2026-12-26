@@ -199,6 +199,8 @@ def load_topic(topic_id: str) -> dict:
             d.setdefault("status", "conjectured")
             d.setdefault("certificate", {}).setdefault("lean", "none")
             lst.append(d)
+    visibility = _load_yaml(tdir / "visibility.yaml") if (tdir / "visibility.yaml").exists() else {}
+    apply_sees(models, sources, results, principles, visibility if isinstance(visibility, dict) else {}, groups_by_id, topic.get("background") or [])
     # A generated companion takes the place a file with its id would have.
     models.sort(key=lambda m: str(m.get("id")) + ".yaml" if m.get("_companion_of") else Path(m["_file"]).name)
     order_group_members(models, groups_by_id)
@@ -212,6 +214,7 @@ def load_topic(topic_id: str) -> dict:
     ratings = _load_yaml(tdir / "ratings.yaml") if (tdir / "ratings.yaml").exists() else {}
     return {"ratings": ratings if isinstance(ratings, dict) else {},"topic": topic, "principles": principles, "results": results, "models": models, "paper_catalogue": papers, "papers": papers.get("papers", []) if isinstance(papers, dict) else [],
             "model_sources": sources, "retired_models": retired, "provenance": provenance, "groups": groups,
+            "visibility": visibility if isinstance(visibility, dict) else {},
             "conditions": conditions, "general_arguments": general, "conditions_file": str((tdir / "conditions.yaml").relative_to(ROOT)),
             "background": load_background(tdir, topic)}
 
@@ -634,6 +637,111 @@ def expand_member(rec: dict, groups: dict, settings: dict | None = None, library
             args.append(_applied(c, {"general": c.get("id")}, met, texts))
     out["arguments"] = args
     return out
+
+
+def _sees_text(why: str, target: str, forward: bool, got: dict) -> str:
+    """The text of the argument a link gives: why the one model sees the other, then what passes."""
+    both = lambda xs: ", ".join(f"[[{x}]]" for x in xs)
+    out = [(f"[[{target}]] is seen from this model: " if forward else f"This model is seen from [[{target}]]: ") + why.strip(),
+           "So every pure sentence necessary here is true there." if forward else "So every pure sentence necessary there is true here."]
+    say = {"box-fails": "Not necessary here, since they or their necessitations fail there: {}.",
+           "box-holds": "True here, and necessarily so, since they are necessary there: {}.",
+           "holds": "These hold there, and pass from the one model to the other: {}.",
+           "fails": "These fail there, and so fail here: {}.",
+           "differ": "The two models differ on a pure principle ({}), so not every pure truth here is necessary."}
+    out += [say[k].format(both(v)) for k, v in got.items() if v]
+    return " ".join(out)
+
+
+def apply_sees(models: list, sources: list, results: list, principles: list, rules: dict, groups: dict, background=()) -> list:
+    """The verdicts that pass along the links `sees` of the model records, as arguments of the
+    records they reach, marked `sees`. A link stands for the record at its own settings, with those
+    its `when` names, and for the variants that differ from it only in the settings the rules
+    ignore. Verdicts are closed under the proved results, passed, and closed again until nothing is
+    new; each is given by the first link to reach it, so no explanation is circular."""
+    flat = {m["id"]: m for m in models}
+    skip = set(rules.get("ignored_settings") or [])
+    core = lambda settings: {k: v for k, v in (settings or {}).items() if k not in skip}
+    family: dict = {}
+    for m in models:
+        if not m.get("_companion_of"):
+            family.setdefault(m.get("variant_of") or m["id"], []).append(m)
+    links = []
+    for rec in sources:
+        base = flat.get(rec.get("id"))
+        for e in (base or {}).get("sees") or []:
+            if not (isinstance(e, dict) and e.get("model") in flat):
+                continue  # validation reports it
+            want = core({**(base.get("settings") or {}), **(e.get("when") or {})})
+            links += [(m, flat[e["model"]], e) for m in family[base["id"]]
+                      if core(m.get("settings")) == want and m["status"] == flat[e["model"]]["status"] == "proved"]
+    if not links:
+        return []
+    known = {p["id"] for p in principles}
+    boxed = [(p, f"necessary-{p}") for p in rules.get("boxed") or [] if p in known and f"necessary-{p}" in known]
+    persistent, inherited = rules.get("persistent") or [], rules.get("inherited") or []
+    uniform, impure = rules.get("uniform"), set(rules.get("impure") or [])
+    linked = list({m["id"]: m for a, b, _ in links for m in (a, b)}.values())
+    proved = [r for r in results if r.get("status") == "proved"]
+    source = {s.get("id"): s for s in sources}
+    made: dict = {}
+
+    def give(m, other, e, forward, got, holds, fails):
+        if not (holds or fails):
+            return False
+        key = (m["id"], other["id"], forward)
+        a = made.get(key)
+        if a is None:
+            a = made[key] = {"id": ("sees-" if forward else "seen-from-") + other["id"], "sees": other["id"], "by": e.get("by"),
+                             "date": e.get("date"), "holds": [], "fails": [], "_got": {}}
+            a = {k: v for k, v in a.items() if v is not None}
+            made[key] = a
+            m["arguments"] = [*(m.get("arguments") or []), a]
+            if not m.get("variant_of") and m["id"] in source:
+                source[m["id"]]["arguments"] = m["arguments"]
+        for k, v in got.items():
+            a["_got"].setdefault(k, []).extend(x for x in v if x not in a["_got"].get(k, []))
+        a["holds"] += holds
+        a["fails"] += fails
+        a["text"] = _sees_text(e.get("text", ""), other["id"], forward, a["_got"])
+        m["satisfies"] = m["satisfies"] + holds
+        m["violates"] = m["violates"] + fails
+        one = Engine(E.ids, proved, [m], background)  # close it again, so that what is given next is new
+        for table in ("holds", "fails", "model_conflicts"):
+            getattr(E, table).update(getattr(one, table))
+        return True
+
+    E = Engine([p["id"] for p in principles], proved, linked, background)
+    while not E.model_conflicts:  # validation reports a contradiction
+        changed = False
+        for m, n, e in links:
+            hm, fm, hn, fn = E.holds[m["id"]], E.fails[m["id"]], E.holds[n["id"]], E.fails[n["id"]]
+            there = [(p, b) for p, b in boxed if b not in fm and (p in fn or b in fn)]
+            fails = [p for p in persistent if p in fn and p not in fm]
+            holds = [p for p in inherited if p in hn and p not in hm]
+            differ = []
+            if uniform in known and uniform not in fm and uniform not in fails:
+                differ = sorted(p for p in known - impure if (p in hm and p in fn) or (p in fm and p in hn))[:1]
+            changed |= give(m, n, e, True, {"box-fails": [p for p, _ in there], "holds": holds, "fails": fails, "differ": differ},
+                            holds, [b for _, b in there] + fails + ([uniform] if differ else []))
+            if E.model_conflicts:
+                break
+            hm, fm = E.holds[m["id"]], E.fails[m["id"]]
+            here = [(p, b) for p, b in boxed if b in hm and (p not in hn or b not in hn)]
+            holds = [p for p in persistent if p in hm and p not in hn]
+            fails = [p for p in inherited if p in fm and p not in fn]
+            changed |= give(n, m, e, False, {"box-holds": [p for p, _ in here], "holds": holds, "fails": fails},
+                            [x for pair in here for x in pair if x not in hn] + holds, fails)
+            if E.model_conflicts:
+                break
+        if not changed:
+            break
+    for a in made.values():
+        a.pop("_got")
+        for key in ("holds", "fails"):
+            if not a[key]:
+                a.pop(key)
+    return list(made.values())
 
 
 def is_argument_record(rec) -> bool:
@@ -2706,6 +2814,33 @@ def group_errors(data: dict, ids) -> list[str]:
     return errors
 
 
+def visibility_errors(data: dict, ids) -> list[str]:
+    """The errors of the topic's visibility rules and of the links `sees` of its models."""
+    errors, rules = [], data.get("visibility") or {}
+    lists = {k: rules.get(k) or [] for k in ("boxed", "persistent", "inherited", "impure")}
+    for key, pids in lists.items():
+        for p in pids:
+            for x in [p, f"necessary-{p}"] if key == "boxed" else [p]:
+                if x not in ids:
+                    errors.append(f"visibility.yaml: {key} names unknown principle '{x}'")
+            if key != "impure" and p in lists["impure"]:
+                errors.append(f"visibility.yaml: '{p}' is listed both as {key} and as impure")
+    flat = {m["id"]: m for m in data["models"]}
+    for rec in data.get("model_sources", []):
+        for e in rec.get("sees") or []:
+            if not isinstance(e, dict):
+                continue
+            n = flat.get(e.get("model"))
+            if n is None or n.get("_companion_of"):
+                errors.append(f"{rec['_file']}: sees unknown model '{e.get('model')}'")
+            skip = set(rules.get("ignored_settings") or [])
+            want = {k: v for k, v in {**(rec.get("settings") or {}), **(e.get("when") or {})}.items() if k not in skip}
+            if not any({k: v for k, v in (m.get("settings") or {}).items() if k not in skip} == want
+                       for m in data["models"] if rec["id"] in (m["id"], m.get("variant_of"))):
+                errors.append(f"{rec['_file']}: sees '{e.get('model')}' at settings no variant has: {e.get('when')}")
+    return errors
+
+
 def argument_errors(data: dict, ids) -> list[str]:
     """The errors of argument-format model records that need no engine. A group's shared arguments are
     checked once, in group_errors; here they count only towards a member's clashes."""
@@ -2823,7 +2958,7 @@ def model_coverage(data: dict, an: dict) -> list[dict]:
             sat, vio = m["satisfies"], m["violates"]
             # A group's shared argument lists everything its argument shows; only a record's own arguments
             # are held to minimal verdicts.
-            shared = {p for _, a in _live_arguments(rec) if a.get("group") or a.get("general") for p in (a.get("holds") or []) + (a.get("fails") or [])}
+            shared = {p for _, a in _live_arguments(rec) if a.get("group") or a.get("general") or a.get("sees") for p in (a.get("holds") or []) + (a.get("fails") or [])}
             redundant = [f"holds {p}" for p in sat if p not in shared and p in E.cl([x for x in sat if x != p])[0]]
             redundant += [f"fails {v}" for v in vio if v not in shared and E._reaches(sat, v, [x for x in vio if x != v])]
             if redundant:
@@ -3051,6 +3186,7 @@ def validate_topic(topic_id: str, *, quiet=False) -> bool:
                 errors.append(f"{r['_file']}: conclusion is among the premises")
 
     errors += argument_errors(data, ids)
+    errors += visibility_errors(data, ids)
     for side in data.get("provenance", []):
         check(_schema("provenance"), side, side["_file"])
     top_entries = {g.get("id") for g in data.get("groups", [])} | {m.get("id") for m in data.get("model_sources", []) if not m.get("group")} | {m.get("id") for m in data["models"] if not m.get("group") and not m.get("variant_of") and not m.get("_companion_of")}
@@ -4253,7 +4389,7 @@ def lean_coverage(data: dict) -> dict:
             # A whole-model certificate proving only the record's own arguments' verdicts: its statement
             # leaves out what a group's shared or a general argument adds.
             own = [a for a in item.get("arguments") or [] if isinstance(a, dict) and not a.get("withdrawn")
-                   and not a.get("group") and not a.get("general")]
+                   and not a.get("group") and not a.get("general") and not a.get("sees")]
             item = {**item, "satisfies": [p for p in item["satisfies"] if any(p in (a.get("holds") or []) for a in own)],
                     "violates": [p for p in item["violates"] if any(p in (a.get("fails") or []) for a in own)]}
         used = (item["premises"] + [item["conclusion"]]) if "premises" in item \
@@ -6035,6 +6171,32 @@ def _selftest_possibilities():
     assert E2.holds["m"] == {"a"} and E2.fails["m"] == {"c", "d"}, "the engine ignores can_* verdicts"
 
 
+def _selftest_sees():
+    """Verdicts pass along `sees` by the rules alone, reach the right variants, and settle no more."""
+    P = [{"id": x} for x in ("p", "necessary-p", "q", "back", "free", "sig")]
+    rules = {"ignored_settings": ["sigma"], "boxed": ["p"], "persistent": ["q"], "inherited": ["back"], "impure": ["sig"]}
+    results = [{"id": "t", "premises": ["necessary-p"], "conclusion": "p", "status": "proved"}]
+    link = {"model": "n", "text": "An arrow leads there.", "by": "X", "date": "2026-01-01"}
+    def run(sat_m, vio_m, sat_n, vio_n, **kw):
+        M = lambda i, s, v, **k: {"id": i, "satisfies": s, "violates": v, "status": "proved", "arguments": [], "settings": {"sigma": "top", "size": "one"}, **k}
+        m = M("m", sat_m, vio_m, sees=[{**link, **kw}])
+        ms = [m, M("m-s", sat_m, vio_m, variant_of="m", settings={"sigma": "atom", "size": "one"}),
+              M("m-z", sat_m, vio_m, variant_of="m", settings={"sigma": "top", "size": "two"}), M("n", sat_n, vio_n)]
+        made = apply_sees(ms, [{"id": x["id"], "_file": x["id"], "sees": x.get("sees")} for x in (m, ms[3])], results, P, rules, {})
+        return [(sorted(x["satisfies"]), sorted(x["violates"])) for x in ms], made
+    got, made = run([], [], ["back", "free", "sig"], ["p", "q"])
+    assert got[0] == got[1] == (["back"], ["necessary-p", "q"]), got
+    assert got[2] == ([], []), "a variant that differs in more than an ignored setting does not see it"
+    assert got[3] == (["back", "free", "sig"], ["p", "q"]) and {a["sees"] for a in made} == {"n"}, "nothing else passes"
+    assert "An arrow leads there." in made[0]["text"] and "_got" not in made[0]
+    got, _ = run(["necessary-p", "q", "free", "sig"], ["back"], [], [])
+    assert got[3] == (["necessary-p", "p", "q"], ["back"]), got
+    got, _ = run([], [], [], ["p"], when={"size": "two"})
+    assert got == [([], []), ([], []), ([], ["necessary-p"]), ([], ["p"])], got
+    data = {"visibility": {"boxed": ["q"]}, "models": [{"id": "m", "settings": {}}], "model_sources": [{"id": "m", "_file": "m", "sees": [{**link, "model": "x"}]}]}
+    assert len(visibility_errors(data, {"q"})) == 2, "a rule without its box and a link to no model"
+
+
 def _selftest_groups():
     """Expansion and validation of a group's members."""
     import copy
@@ -6213,6 +6375,7 @@ def selftest():
     _selftest_arguments()
     _selftest_possibilities()
     _selftest_groups()
+    _selftest_sees()
     P = lambda i: {"id": i, "name": i}
     R = lambda i, prem, c: {"id": i, "premises": prem, "conclusion": c, "status": "proved", "certificate": {"provenance": "human", "lean": "none"}}
     M = lambda i, sat, viol: {"id": i, "satisfies": sat, "violates": viol, "status": "proved", "certificate": {"provenance": "human", "lean": "none"}}

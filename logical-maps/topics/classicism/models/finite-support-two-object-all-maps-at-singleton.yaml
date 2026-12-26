@@ -222,3 +222,17 @@ arguments:
 notes: 'Suggested by Cian Dorr on 16 October 2026 as a separation of Atomicity from □Atomicity, which no
   recorded model gave: Atomicity holds at every type at the singleton object, and fails at type t at the
   worlds into $W_0$. No Lean verification is claimed.'
+sees:
+- model: finite-support-two-object-all-maps
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.
+- model: finite-support-two-object-all-maps-individuals-singleton
+  when: {individuals: singleton}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  text: >-
+    The two records evaluate the same model at different objects, and there are arrows from this
+    one to the other.

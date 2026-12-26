@@ -37,6 +37,8 @@ Read a matching `writeups/<id>.md` when it exists.
   they require in `conditions.yaml`.
   Full Henkin and full action constructions are in `models/full-*.yaml`;
   choice failure also has `models/henkin-without-relational-choice.yaml`.
+- Models from which others can be reached record it under `sees`; `visibility.yaml`
+  says which verdicts pass.
 - Symmetry-constrained full models (finite, Dorr's symmetry condition on a full model;
   Intensional Choice fails with Actuality and Atomicity) are `models/symmetry-constrained-full-*.yaml`,
   grouped in `groups/symmetry-constrained-full.yaml`; their Intensional Choice failure is the
