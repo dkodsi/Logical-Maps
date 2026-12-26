@@ -41,6 +41,32 @@ meets:
   unique-retractions-everywhere: >-
     Lengths of words add, and a composite has coefficient $1$ only if both factors do. So only
     the identity has a left inverse, namely itself.
+  actual-world-isolated-everywhere: >-
+    The proposition true at $(1,\text{empty word})$ alone settles, so it is admitted. Lengths of
+    words add, and a composite has coefficient $1$ only if both factors do, so no other arrow
+    has a left inverse.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the word consisting of $y$ after $i$ occurrences of $x$ (two letters
+    $x\ne y$), with $i$ the number $2n$ only. An admitted entity settles along the infinite
+    sequence $x,x,x,\dots$. So a proposition $z$ entailed by every $p_n$ is true at the word
+    consisting of $y$ after $i$ occurrences of $x$ (two letters $x\ne y$), with $i$ the number
+    $2m+1$ for some $m$, and $r$ may be the proposition true there only. Each of these
+    propositions settles along every sequence. Any set of tuples may be the actual extension of
+    an admitted entity here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take two one-letter words with different letters; an admitted proposition may be true at one
+    of them alone, and nothing cancels.
+  propositions-mergeable: >-
+    Any three propositions settle together: along an infinite sequence of letters there is a
+    word after which the truth value of each of the three depends only on the coefficient,
+    whatever letters follow. There the value depends on the coefficient alone, so after a
+    further step with coefficient $0$ each is top or bottom, and two of them are sent to the
+    same proposition. Here $n=3$.
+  real-number-structure-of-propositions-possible: >-
+    Every set of tuples may be the actual extension of an admitted entity, and there are
+    continuum many propositions: for any set of the infinitely many letters that belong to
+    sentences, one is true at exactly the words whose first letter is in the set, and this
+    settles. So the sets of natural numbers inject into the propositions.
 arguments:
 - id: construction
   choice: uses

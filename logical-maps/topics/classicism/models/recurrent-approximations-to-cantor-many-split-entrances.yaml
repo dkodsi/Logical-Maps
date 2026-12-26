@@ -107,3 +107,39 @@ meets:
     since $m\circ k$ is $u_a$ only if $k$ is $1_Z$ or $u_a$. It satisfies the conditions: it is true
     at every arrow $h_b\circ f$, and false at just one of the arrows $L^n\circ u_a$, that with
     $n=0$. For $a\ne b$, $p_a$ is true at $u_b$ and false at $u_a$, and $p_b$ the reverse.
+  actual-world-isolated: >-
+    Take the proposition at $Z$ true at $1_Z$ alone. It is admitted, since both conditions on
+    entities compare extensions at arrows into $s$, all empty here. No relation reduces a
+    composite to $1_Z$: arrows do lead back to $Z$ through $v$, but $v\circ d$ and its
+    continuations differ from $1_Z$.
+  trivial-isomorphisms-everywhere: >-
+    No relation reduces a composite to $1_Z$ or $1_s$, and $j_b\circ h_a=1_r$ with $h_a\circ
+    j_b\neq1_s$. So only identities are invertible.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $r$, the arrow $h_a$ has a retraction, and the proposition true at $1_r$ alone is false
+    there; it is admitted, since the conditions on entities concern only extensions at
+    composites into $s$, where these are empty.
+  separated-retractions-somewhere: >-
+    At $r$, the arrow $h_a$ has the two retractions $j_0$ and $j_1$, and the proposition true at
+    the first alone is admitted, since the conditions on entities concern only extensions at
+    composites into $s$, where these are empty.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $r$, the arrow $h_a$ has the retractions $j_0$ and $j_1$, but $h_a\circ j_b\neq1_s$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  arrows-back-fixing-names: >-
+    $v$ leads from $r$ to $Z$, and $v\circ j_0$ from $s$ to $Z$. There is one individual,
+    relational constants denote top, and top is carried to top by every arrow.
+  countable-family-without-join: >-
+    Fix a point $a$ and let $p_n$ be true only at $L^{2n}\circ u_a$. The extension of an
+    admitted entity at $L^i\circ u_a$ is its extension at $h_a\circ d$ for all sufficiently
+    large $i$, so a proposition entailed by every $p_n$ is true at $L^{2m+1}\circ u_a$ for some
+    $m$; let $r$ be true there only. These propositions are admitted, being false at every
+    $h_a\circ d$. Any set of tuples may be the actual extension of an admitted entity here, so
+    the property and the pairing with numerals are in the domain.
+  infinitely-many-propositional-atoms: >-
+    For each $a\in A$ and each $n$ there is the proposition true at $L^n\circ u_a$ alone: the
+    conditions compare it with $h_a\circ d$ only for all sufficiently large $n$.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.

@@ -52,6 +52,27 @@ meets:
       The extensions at the stages $K_m$ with $m\geq i$ are independent, which gives
       infinitely many propositions at $K_i$. At $H$ there are infinitely many sequences of
       truth values no two of which agree from some index on.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join-somewhere:
+    when: {blocks: iterated}
+    text: >-
+      At $H$ in the version with $\kappa=\omega$, divide the numbers into infinitely many
+      infinite sets $D_0,D_1,\dots$, and let $p_k$ be true exactly at the $K_i$ with $i\in
+      D_k$. A proposition $z$ entailed by every $p_k$ is true at $K_i$ for all but finitely
+      many $i\in D_k$. Choose the least such $d_k$ in each and let $r$ be true exactly at the
+      $K_{d_k}$; it is compatible with $z$ and, sequences being identified when they agree
+      from some index on, incompatible with each $p_k$. Actual extensions at $H$ are
+      arbitrary.
+  countable-joins-everywhere:
+    when: {blocks: single}
+    text: >-
+      Here $\kappa=\omega_1$. At $K_i$ extensions are arbitrary at every later stage. At $H$
+      they are arbitrary sequences taken up to agreement from some countable index on. For
+      countably many sequences choose representatives; the least upper bound is the class of
+      their union index by index, since, if a class has each member below it from some index
+      on, then it has them all below it from the supremum of these countably many indices on.
+      Actual extensions are arbitrary, so the numerals are the extension of a property.
 arguments:
 - id: construction
   choice: uses

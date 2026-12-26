@@ -52,6 +52,15 @@ meets:
     Two complementary clopen subsets of one Stone space.
   recurrent-proposition: >-
     The maps from 0 to 0 that fix a given individual, with everything else false.
+  countable-family-without-join: >-
+    Take one individual $a_k$ from each block, and let $p_n$ be true at the maps from $0$ to $0$
+    for which $a_{2n}$ is the first of $a_0,a_1,\dots$ to be fixed; it is pinned by
+    $a_0,\dots,a_{2n}$. A proposition $z$ entailed by every $p_n$ has a finite pin. Choose $m$
+    with every block that meets the pin numbered below $2m+1$. Some map that fixes none of
+    $a_0,\dots,a_{2m}$ and fixes $a_{2m+1}$ agrees on the pin with a map at which $p_{m+1}$ is
+    true, so $z$ is true at it. Let $r$ be true at the maps for which $a_{2m+1}$ is the first to
+    be fixed. All are false at the sinks. Any set of tuples may be the actual extension of an
+    admitted entity here, so the property and the pairing with numerals are in the domain.
 arguments:
 - id: construction
   choice: uses

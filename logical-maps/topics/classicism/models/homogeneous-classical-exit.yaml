@@ -172,3 +172,26 @@ arguments:
 meets:
   boundedly-many-propositions-somewhere: >-
     The model at the exit is a single world with two propositions, and sees only itself.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
+    true at the identity and at the moves of priority above $\beta$, and false at those of
+    priority up to $\beta$, and false at the exit. It is fixed by the order automorphisms that
+    fix everything up to $\beta$. It entails $p$. A composite has the least priority met, so
+    once $q$ is false no move makes it true again. The exit leads to a world that sees only
+    itself.
+  movable-outputs: >-
+    The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some
+    bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all
+    letters except those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$
+    when $i<k$, and everything else to $\bot$: it is fixed by all order automorphisms, so a
+    constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For each $k>i$ an order
+    automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves-here: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved; $X$ is top at the exit.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal-everywhere: >-
+    A constant table satisfies every condition on tables, and the set of entities with constant
+    tables is mapped to itself by every symmetry. The component at the exit is arbitrary, and
+    the exit is one world, where an entity is just its extension.

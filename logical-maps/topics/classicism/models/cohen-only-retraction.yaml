@@ -99,6 +99,47 @@ meets:
     text: >-
       There are finitely many propositions at every site, the same number for each $G$, and
       infinitely many at $R$, where a name can give a proposition any value in the forcing algebra.
+  trivial-isomorphisms-everywhere:
+    when: {construction: [single, double, distant]}
+    text: >-
+      An arrow to a site followed by a return is the identity, but a return followed by an
+      arrow to a site is not; in the setting with sites $Y$ and $S$, $h\circ j$ and $h\circ k$
+      are not the identity of $S$. So only identities are invertible.
+  full-actual-extensions-everywhere:
+    when: {construction: [double, distant, fork]}
+    text: >-
+      The extensions at the ground are all sets of tuples in $M$ (in the fork, all names for
+      such sets, read in $M[G]$), and those at a site all sets of tuples in $M[G]$.
+  uniform-well-orders:
+    when: {construction: [double, distant, fork]}
+    text: >-
+      At the ground a well-order in $M$ of the domain; at the arrows into the sites, one name
+      for a well-order of the domain there. A return brings the same ground entity back.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {construction: fork}
+    text: >-
+      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
+      sequence in the ground, and let $c$ be an infinite set of numbers, with infinite
+      complement, generic over the ground, so that no infinite ground set is included in it or
+      in its complement. At the evaluation object truth values are determined by $G$. The
+      property with extension $\{a_n:n\in c\}$ is admitted, being given by Boolean values in
+      the ground, and the $a_n$, being given by a ground sequence, are propositions. If $z$ is
+      entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails $z$ is in
+      the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be $a_n$.
+  countable-family-without-join-somewhere:
+    when: {construction: [single, double]}
+    text: >-
+      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
+      sequence in the ground, and let $c$ be an infinite set of numbers, with infinite
+      complement, generic over the ground, so that no infinite ground set is included in it or
+      in its complement. At a site, whose actual extensions are arbitrary sets of the forcing
+      extension, the $a_n$ are taken as ground propositions, reached by the return and false
+      at the site itself. The property with extension $\{a_n:n\in c\}$ is admitted there. If
+      $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails $z$
+      is in the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be
+      $a_n$.
 definition: >-
   In every version, $M$ is a countable transitive model of enough of ZFC together with $V=L$,
   and $G$ ranges over the $M$-generic filters for the forcing that adds $\aleph_2$ Cohen reals.

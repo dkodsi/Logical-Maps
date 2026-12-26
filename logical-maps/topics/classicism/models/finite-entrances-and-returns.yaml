@@ -101,6 +101,79 @@ meets:
     when: {construction: individuals}
     text: >-
       There are four propositions at the root and eight at each site.
+  actual-world-regained-at-a-loss-everywhere:
+    when: {construction: individuals}
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true in
+      every part that belongs to the site and empty in the part that is an entity of the root.
+      The return is the only way in which $a$ becomes true again, and there $v$ has become
+      empty. At a site take the proposition true there and empty in the part that is an entity
+      of the root; once false, it stays false.
+  undivided-actual-world-everywhere:
+    when: {construction: individuals}
+    text: >-
+      At the root let $a$ be true there and empty at every site. After an entrance it is true
+      again only after a return, and every return gives back the same root entity, so no
+      proposition is true after one and false after another. At a site take the proposition
+      true there and empty in the part that is an entity of the root; after any move it is
+      false for good.
+  full-actual-extensions-everywhere:
+    when: {construction: [individuals, translations]}
+    text: >-
+      The extensions at the root and at the sites are arbitrary sets of tuples. (In the
+      version with translations, let the extension not depend on the binary sequence.)
+  uniform-well-orders:
+    when: {construction: [individuals, translations]}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target. It is the same after every translation.
+  omission-with-returns-here:
+    when: {construction: individuals}
+    text: >-
+      The entrances $H_i$ are compared modulo the filter, and $J$ is the return. $X$ omits
+      $b_i$ in the extension $Y_i$, and $T$ is $(\top,x')$ with $x'$ omitting $x$ at the root
+      alone.
+  recovering-returns:
+    when: {construction: individuals}
+    text: >-
+      In this version any root value may accompany any extension at a site, and $J$ reads it.
+  loops-and-one-return:
+    when: {construction: individuals}
+    text: >-
+      *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples
+      $\bar x_1,\bar x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances.
+      For each $k$, at almost every index $i$ the transports of $\bar x_1,\dots,\bar x_k$
+      along $H_i$ are in the extension of $F$ and are taken back to $\bar x_1,\dots,\bar x_k$
+      by the return. Let $k(i)$ be the largest $k\le i$ of which this is so; it exceeds any
+      given number at almost every $i$. Let $X$ hold of everything, except that at the $i$th
+      site (at every loop) it lacks the transport of $\bar x_{k(i)}$. Any given $\bar x$ is
+      taken back to itself at almost every $i$, and is $\bar x_{k(i)}$ at almost none; so $X$
+      necessarily holds of it. But $F$ does not entail $X$, since at almost every site it
+      holds of the transport of $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension
+      at each loop with an arbitrary root entity, which is what the return reads and which the
+      loops leave alone. The group of loops is trivial. Transport along the return is not
+      one-to-one or onto in general, and need not be.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  finite-propositions-boolean:
+    when: {construction: individuals}
+    text: >-
+      There are four propositions at the root (true or false there, and true or false at
+      almost all sites) and eight at each site.
+  powerset-coordinates-atomic-everywhere:
+    when: {construction: individuals}
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an
+      ultrafilter, of extensions at the sites: a powerset times an ultraproduct of powersets.
+      At a site there is in addition an arbitrary extension.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe at the root and at the sites, and an ultrapower of it, which has the same
+    analytical truths, at the ultrapowers to which entrances lead. An entity of a site has any
+    extension there, so the group is trivial at the sites. At the root it is trivial also in the
+    first and third settings, where every set of tuples is an actual extension (in the third the
+    table may have it at every sequence). In the setting with labels it is, at the root, the
+    group of permutations of $A$, with the subgroups fixing finitely many labels: a set with
+    such a support is an actual extension.
 definition: >-
   There is a root $R$ and a family of sites $S_i$. At each relational type an entity $x$ of
   the root is a pair $(X,[Y])$: any extension $X$ at $R$, and the [[reduced-returns|germ]] of

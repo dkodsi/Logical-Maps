@@ -54,3 +54,17 @@ arguments:
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  real-number-structure-with-finite-rigidity: >-
+    At $D$ no restriction is imposed. The type is $t$. For each set $B$ of natural numbers let
+    the proposition $p_B$ be true after a sequence of moves just when, once each return has
+    cancelled the entrance it undoes, the last entrance left is one with number in $B$, and
+    false after any path that leaves $D$ for another object. When $B$ and $C$ differ infinitely,
+    $p_B\ne p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and for each set
+    $A$ of natural numbers let $B_A$ be the set of numbers of the pairs
+    $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$ are
+    different, one for each set of natural numbers. Every set of tuples is an actual extension
+    at $D$. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved
+    separately for this model.

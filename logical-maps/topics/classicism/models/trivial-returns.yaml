@@ -83,3 +83,79 @@ meets:
   free-return: Use the free ultrafilter on positive stage sizes for each ordinary loop system.
   identity: Use an ultrafilter on the positive integers to join a singleton root to stages with n individuals,
     retaining the root value as the return coordinate.
+  actual-world-regained-at-a-loss-everywhere:
+    when: {construction: identity}
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true in
+      every part that belongs to the site and empty in the part that is an entity of the root.
+      The return is the only way in which $a$ becomes true again, and there $v$ has become
+      empty. At a site take the proposition true there and empty in the part that is an entity
+      of the root; once false, it stays false.
+  actual-world-regained-at-a-loss:
+    when: {construction: cyclic}
+    text: >-
+      At the root let $a$ be true there and empty at every site. At a site let $v$ be true at
+      every loop and empty in the part that is an entity of the root. The return is the only
+      way in which $a$ becomes true again, and there $v$ has become empty.
+  undivided-actual-world-everywhere:
+    when: {construction: [identity, cyclic]}
+    text: >-
+      At the root let $a$ be true there and empty at every site. After an entrance it is true
+      again only after a return, and every return gives back the same root entity, so no
+      proposition is true after one and false after another. At $V_n$ take the proposition
+      true at the identity alone and empty in the part that is an entity of the root. After a
+      loop, if there are any, it is true again only at the inverse loop, and after a return
+      never.
+  isomorphism-changes-a-truth-somewhere:
+    when: {construction: cyclic}
+    text: >-
+      For $n\ge2$ the loops at $V_n$ form a cyclic group, and an entity there assigns an
+      arbitrary extension to each. The operator holds, at every loop, of the propositions true
+      at every loop, and as an entity of the root it holds at every world of the true
+      propositions.
+  every-move-undone:
+    when: {construction: [identity, cyclic]}
+    text: >-
+      From any site the return gives back the root entity one started from.
+  omission-with-returns-here: >-
+    The entrances lead to the sites $V_n$, compared modulo a free ultrafilter, and the return
+    reads the root value. $X$ omits, at every loop of $V_n$, all tuples with the same root value
+    as $b_n$; $T$ omits $x$ in its root value.
+  recovering-returns: >-
+    Every extension is admitted at the root and at every loop of each site, and the return reads
+    the root value, which the loops leave unchanged.
+  loops-and-one-return:
+    when: {construction: [identity, cyclic]}
+    text: >-
+      *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples
+      $\bar x_1,\bar x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances.
+      For each $k$, at almost every index $i$ the transports of $\bar x_1,\dots,\bar x_k$
+      along $H_i$ are in the extension of $F$ and are taken back to $\bar x_1,\dots,\bar x_k$
+      by the return. Let $k(i)$ be the largest $k\le i$ of which this is so; it exceeds any
+      given number at almost every $i$. Let $X$ hold of everything, except that at the $i$th
+      site (at every loop) it lacks the transport of $\bar x_{k(i)}$. Any given $\bar x$ is
+      taken back to itself at almost every $i$, and is $\bar x_{k(i)}$ at almost none; so $X$
+      necessarily holds of it. But $F$ does not entail $X$, since at almost every site it
+      holds of the transport of $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension
+      at each loop with an arbitrary root entity, which is what the return reads and which the
+      loops leave alone. (In the setting with only an identity loop, the group is trivial.)
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  finite-propositions-boolean:
+    when: {construction: [identity, cyclic]}
+    text: >-
+      With one loop or finitely many at each site, there are finitely many propositions at
+      every site and, modulo the ultrafilter, at the root.
+  powerset-coordinates-atomic:
+    when: {construction: priority}
+    text: >-
+      A relational entity at the root is an arbitrary extension with a germ, modulo an
+      ultrafilter, of extensions at the sites: a powerset times an ultraproduct of powersets.
+  supported-extensions-in-agreeing-universes: >-
+    At the root the actual extension of an entity is arbitrary, and at a site so is its
+    extension at each loop (with priorities, take the same set at every loop). The group is
+    trivial. The entrances lead, by the ultrafilter, to an ultrapower of the sites, where every
+    set of tuples in the ultrapower of the universe is an actual extension; this has the same
+    analytical truths.
+  finitely-many-actual-individuals: >-
+    The root has a single individual.

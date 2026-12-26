@@ -1,0 +1,20 @@
+id: missed-entity-inextensible-comprehension
+requires:
+- missed-entity
+choice: free
+fails:
+- inextensible-comprehension-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Suppose some inextensible $Y$ at $V$ is coextensive with the property of being an entity of type
+  $\sigma$, which everything has. Let $N$ pin down $Y$, and take $i$ and $m$ for $N$. Every
+  present instance of $Y$ necessarily has the first property mentioned in the condition, so $Y$
+  entails it, and at $i$ $Y$ does not hold of $b$. Since $Y$ is inextensible, it is weakly
+  inextensible at $i$; and each of its instances there, being different from $b$, necessarily has
+  the second property. So at $i$ $Y$ entails the second property, and at $m\circ i$ there is an
+  entity of $V$ of which $Y$ does not hold. But $m\circ i$ agrees on $N$ with a symmetry $g$ of
+  $V$, so the extension of $Y$ at $m\circ i$ is its extension at $g$, which is the image under $g$
+  of its actual extension, and contains everything. This is a contradiction. So Inextensible
+  Comprehension fails at type $\sigma t$.

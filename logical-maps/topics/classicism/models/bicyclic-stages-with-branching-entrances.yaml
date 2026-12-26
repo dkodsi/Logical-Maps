@@ -129,3 +129,47 @@ meets:
     entities required are admitted.
   individuals-settled-for-analysis: >-
     Case (a): there is one individual at each object.
+  actual-world-isolated: >-
+    The proposition true at the identity of the evaluation object alone is admitted, since the
+    actual extension there is arbitrary and the conditions on entities are met by empty
+    extensions. No arrow leads back to $R$.
+  identity-singletons: >-
+    At $B$ every assignment is admitted. At $R$ the proposition true at the identity alone is
+    empty at every entrance, as the condition there allows.
+  trivial-isomorphisms-everywhere: >-
+    The only loop at $R$ is its identity, and nothing leads back to $R$. Every element of the
+    bicyclic monoid is $a^m\circ b^n$, and only $1$ is invertible.
+  full-actual-extensions: >-
+    An entity at $R$ may have any actual extension; only its values at the entrances are
+    restricted.
+  unattainable-images: >-
+    Let $v$ be the sequence that is constantly $1$. $E$ consists of $\bot$ and the propositions
+    $\{(0,2k\,v)\}$ for $k\ge1$, where $k\,v$ is $v$ with $k$ put in front; $H$ is the set of
+    entrances $(0,k\,v)$ with $k\ge1$. Each such proposition is admitted: a loop that begins by
+    removing the first term sends all the entrances $(n,k'w)$ to the same place, and one that
+    does not sends at most one of them to $(0,2k\,v)$, and not $(n,0w)$. The transport of
+    $\{(0,2k\,v)\}$ along $(0,k'v)$ is $\{1_B\}$ if $k'=2k$ and $\bot$ otherwise. So the
+    transports of $E$ include $\{1_B\}$ just at the even members of $H$, while an admitted
+    extension is the same at $(0,k\,v)$ for all large $k$. A single tuple can be left out at a
+    single member of $H$, for the reason that makes the propositions admitted.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. An entity at $R$ may
+    have any actual extension, and the bottom element at every entrance satisfies the condition
+    on entrances.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  countable-family-without-join: >-
+    Fix a sequence $v$ on which the entrances converge, and let $p_n$, for $n\ge1$, be true only
+    at the entrance with integer $0$ and label $(2n)v$. An admitted entity has the same
+    extension at the entrance labelled $iv$ for all but finitely many $i$, so a proposition
+    entailed by every $p_n$ is true at the one labelled $(2m+1)v$ for some $m$; let $r$ be true
+    there only. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  infinitely-many-propositional-atoms: >-
+    For each integer $n$ and each sequence $v$ whose first term is not $0$ there is the
+    proposition true at the entrance $(n,v)$ alone. The loops of $B$ that lead to it from an
+    entrance $(m,ku)$ either remove the first term, and then lead to it from $(m,0u)$ as well,
+    or raise nothing and remove nothing, and then lead to it for one value of $k$ only; so the
+    condition is met.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.

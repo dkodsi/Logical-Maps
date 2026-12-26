@@ -47,6 +47,17 @@ meets:
     of times, a final column making no difference. After a word $w$ it is true at $w$ or at $wm$
     and false at the other; after a word ending in a column $z_n$, following it by $m$ erases
     the column, and the same applies.
+  actual-world-isolated-everywhere: >-
+    All tables are admitted, so there is a proposition true at the empty word alone. After a
+    marker, or a word of them, no further moves lead back to the empty word. After a column
+    $z_n$ the entry read is that at $z_n$, a further column changes nothing, and a marker leads
+    to a nonempty word; so the proposition stays false. There is one stage.
+  full-actual-extensions-everywhere: >-
+    All assignments of extensions to moves are admitted, and the actual extension is the one at
+    the empty word.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target.
 arguments:
 - id: construction
   choice: uses

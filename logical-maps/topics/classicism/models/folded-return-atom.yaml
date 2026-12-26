@@ -34,6 +34,42 @@ meets:
     entity of $R$ that is returned to, already provides infinitely many propositions: at $R$,
     infinitely many sequences of truth values no two of which agree at all but finitely many
     places.
+  omission-with-returns-here: >-
+    The entrances to $S$ are compared modulo the finite sets, and the return reads the entity of
+    $R$. $X$ omits $b_n$ in the $S$-extension of the $n$th pair and is full at $K$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances from $R$ to $S$ into infinitely many infinite sets
+    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
+    and false elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but
+    finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$
+    be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$,
+    and is incompatible with $p_k$, since they overlap at one number only and tables that agree
+    at all but finitely many numbers are identified. That is, $B_n$ is true just when $n\in
+    D_k$, and every $C_n$ and the extension at $R$ are false. Any set of tuples may be the
+    actual extension of an admitted entity here, so the property and the pairing with numerals
+    are in the domain.
+  atomless-interval: >-
+    Let $p$ be true exactly at $S$, after the entrances from $R$. The propositions entailing it
+    correspond to the sets of numbers, two sets being identified when they differ by a finite
+    set.
+  supported-extensions-in-agreeing-universes: >-
+    At $R$, $S$ and $K$ the actual extension of an entity may be any set of tuples, so the group
+    is trivial. The entrances lead, by the free ultrafilters on the natural numbers, to
+    ultrapowers of the stages, where every set of tuples in the ultrapower of the universe is an
+    actual extension; such ultrapowers have the same analytical truths.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  infinitely-many-individuals: >-
+    The individuals at the evaluation object include the natural numbers.
+  infinitely-many-propositions: >-
+    A proposition at $R$ includes a sequence of truth values, up to finitely many terms, and
+    there are infinitely many classes of these.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the natural numbers, or those of an ultrapower. Successor on them is an
+    extension, any set of tuples being one (in the ultrapower, any internal set).
 settings:
   construction:
     text: >-
@@ -87,3 +123,25 @@ arguments:
     of $b_0$, except that after a return the haecceity of $a$ is rigid. These facts are
     preserved by every move, so $F$ is rigid. It has infinitely many instances, so it is not
     necessary that every rigid relation is finite.
+- id: self-atoms-at-every-stage
+  choice: free
+  by: 'Claude Opus 5.6 (Anthropic), prompted by Cian Dorr'
+  date: '2026-12-26'
+  holds: [necessary-self-atoms-are-atoms-r, necessary-self-atoms-are-strong-atoms-r]
+  text: >-
+    Let $X$ be a self-atom of a relational type at some stage. *It has no instances after an entrance from $R$.* Suppose
+    it does. At any stage from which entrances are reached one can first go to $R$, so there are infinitely many $n$ such
+    that the $R$-entity $x$ belonging to $X$ (or $X$ itself, at $R$) has instances at $S$, or at $K$, after the entrance
+    numbered $n$. As $X$ is a self-atom, for all but finitely many of these $n$ it is an atom there. But $x$ is still its
+    $R$-component there, and is not bottom. So the entity with the same actual extension and nothing else is not bottom,
+    entails $X$ and is not entailed by it: a contradiction. *At $R$*, then, $X$ is just an actual extension; it is an atom
+    if it has instances, so it has exactly one. *At $K$* let $A_0,A_1,\dots$ be the extensions of $X$ and $x$ its
+    $R$-component. If some $A_i$ is not empty, take the first. After $i$ shifts $X$ is an atom with that actual extension,
+    so $A_i$ has one member, all later $A_j$ are empty, and $x$ is bottom. If every $A_i$ is empty, $x$ has a single
+    instance at $R$ and no others, as before. *At $S$* let $X$ be $(B,C,x)$. If $C$ were not empty, $X$ would become at $K$
+    the constant sequence $C,C,\dots$ with $x$, which has instances and is not an atom, since the entity with extension
+    $C$ now and none later lies strictly between it and the bottom entity. So $C$ is empty, and as before either $B$ has
+    one member and $x$ is bottom, or $B$ is empty and $x$ has a single instance at $R$. In every case $X$ has one instance
+    at one of the worlds $S$, $R$, or $K$ after a certain number of shifts, and that entity, unlike one with an instance at
+    $K$ seen from $S$, is an atom, and becomes along every arrow either bottom or again such an entity. So, necessarily,
+    it entails every entity of its type or its negation, and it is a strong atom.

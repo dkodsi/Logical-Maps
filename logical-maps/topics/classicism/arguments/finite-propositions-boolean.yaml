@@ -1,0 +1,17 @@
+id: finite-propositions-boolean
+requires:
+- finite-propositions-boolean
+choice: free
+holds:
+- necessary-boolean-completeness-t
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  At a reachable object let $F$ be a property of propositions. If the propositions are finite in
+  number, the disjunction of the instances of $F$ is a proposition and is their least upper bound.
+  Otherwise the extension of $F$ belongs to the set universe and is finite there. By induction in
+  that universe on the number of its members, every set of propositions belonging to it has a
+  least upper bound: the empty set has the bottom proposition, and if $d$ is one for a set, $d\lor
+  p$ is one for the set with $p$ added. So every property of propositions has a least upper bound
+  at every reachable object.

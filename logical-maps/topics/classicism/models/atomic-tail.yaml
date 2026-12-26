@@ -67,6 +67,57 @@ meets:
     At $M$, of two natural numbers the greater is the smaller followed by their difference;
     $E_x$ comes after every number, since $E_xn=E_x$; and if $x\le y$ then $E_yE_x=E_y$. At
     $Z$ the arrows are the identity and the entrance followed by these loops.
+  actual-world-isolated-everywhere: >-
+    At every object the proposition true at the identity alone is admitted, since the actual
+    extension is unrestricted and independent of the others, and no arrow but an identity has a
+    left inverse.
+  full-actual-extensions: >-
+    An entity at $Z$ has an arbitrary actual extension; only its transport is restricted.
+  forced-limit-member: >-
+    Write $c$ for the entrance. $E$ consists of $\bot$ and the propositions $p_n$ true just
+    after the shift $n$, that is, at $n\circ c$. The transports of $E$ along $i\circ c$ are
+    $\bot$ and the propositions $\{m\}$ for $m$ a shift: the same for every $i$. $F$ has these
+    at every $i\circ c$ and at every $E_x\circ c$, so is admitted. The transport of $p_n$ along
+    $E_x\circ c$ is $\bot$. (b) A relation holding of $\{m\}$ after every shift holds of it at
+    every limit loop. (c) Take $g=c$, $k=E_0$, $\bar y=\{1_M\}$: every $\{m\}$ is transported
+    along the limit loops to $\bot$, so the relation at $M$ that holds just of $\bot$ at the
+    limit loops and of everything after the shifts is as required.
+  unattainable-images: >-
+    With $c$ the entrance, $E$ consists of $\bot$ and the propositions true just at $2n\circ c$;
+    $H$ is the set of arrows $i\circ c$ for $i$ a natural number. The transports of $E$ along
+    $i\circ c$ include $\{1_M\}$ just when $i$ is even, while an admitted extension is the same
+    after all sufficiently long shifts. A single tuple can be left out after a single shift.
+  rigid-subrelation-lifts: >-
+    With $c$ the entrance, let $F$ be rigid at $Z$ with actual extension $E$. Its extension at
+    every arrow is the set of transports of $E$: after a shift one tuple can be left out, and at
+    the limit loops, where $c\cdot F$ is tested, a tuple can be left out at all of them
+    together, the transports of a member of $E$ along the arrows $E_x\circ c$ being all the
+    same. For large $n$ the extensions after $n$ and at the limit are the same; a transport to
+    the limit has the same extension at every loop, so for each $\bar x\in E$ the transports of
+    $\bar x$ along $n\circ c$ and to the limit are the same, from some $n$ on that serves for
+    all of $E$. Let $G$ be rigid at $M$, entail the transport of $F$ along an arrow $h$ and have
+    extension $D$. By the same tests its extensions are the transports of $D$. The relation
+    whose extensions are the transports of $\{\bar x\in E:h\cdot\bar x\in D\}$ is admitted, by
+    what was said about large $n$; it is rigid, entails $F$, and its transport along $h$ is $G$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  isolated-free-root: >-
+    Nothing returns to $Z$, whose only loop is its identity. An entity at $Z$ has an arbitrary
+    actual extension, and the bottom element at $M$ satisfies the condition on its transport.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the shift, taken after the entrance, of number $2n$ only. The value of
+    an admitted entity is the same after every sufficiently long shift. So a proposition $z$
+    entailed by every $p_n$ is true at the shift, taken after the entrance, of number $2m+1$ for
+    some $m$, and $r$ may be the proposition true there only. Any set of tuples may be the
+    actual extension of an admitted entity here, so the property and the pairing with numerals
+    are in the domain.
+  infinitely-many-propositional-atoms: >-
+    For each natural number $n$ there is the proposition true at the entrance followed by the
+    shift $n$ alone; it has the same truth value at every $E_x$ and at all larger shifts.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.
 arguments:
 - id: construction
   choice: uses

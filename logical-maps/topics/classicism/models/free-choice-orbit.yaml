@@ -49,6 +49,35 @@ meets:
     at that label alone (`markers`).
   infinitely-many-propositions: >-
     As for `infinitely-many-propositions-everywhere`.
+  pure-named-constant:
+    when: {world: [free, markers]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {world: free}
+    text: >-
+      Let $c$ be an individual, $a_0,a_1,\dots$ distinct individuals leaving infinitely many
+      others, and let $p_n$ be true at the permutations that send $c$ to $a_n$; it is
+      supported by $a_n$. A proposition $z$ entailed by every $p_n$ has a finite support,
+      which omits some $a_n$, so $z$ is true at the permutations sending $c$ to any $a$
+      outside the support. Take such an $a$ other than every $a_n$, and let $r$ be true at the
+      permutations sending $c$ to it. No other member of $G$ fixes the evaluation world, so
+      any set of tuples is the extension there of an entity with empty support, and the
+      property and pairing are admitted.
+  countable-joins-everywhere:
+    when: {world: markers}
+    text: >-
+      Supports are countable. The union, world by world, of countably many supported entities
+      is supported by the union of chosen supports. The numerals are fixed by $G$, so the
+      property holding of exactly them at every world is admitted. Entailment is inclusion at
+      every world.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At a world $w$ the group consists of the members of
+    $G$ that fix $w$, with the subgroups fixing pointwise a small set $P$ of the kind that
+    serves as a support; the union of two such sets is another. If $E$ is fixed by the members
+    of $G$ that fix $w$ and each member of $P$, let the extension at $gw$ be $gE$ for each $g\in
+    G$ fixing each member of $P$, and let it be empty at other worlds. This is well defined, is
+    supported by $P$, and has the actual extension $E$ at $w$.
 arguments:
 - id: cluster
   choice: uses

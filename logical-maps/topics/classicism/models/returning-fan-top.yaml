@@ -54,4 +54,34 @@ meets:
     The arrows with an even number of returns.
   disjoint-persistent-propositions: >-
     The arrows whose first step is one free loop, and those whose first step is another.
+  unattainable-images: >-
+    Let $r$ be the isolated point of $D$. $E$ consists of $\bot$ and the propositions
+    $\{f_{r,2n}\}$; $H$ is the set of arrows $f_{r,n}$. The transports of $E$ along $f_{r,n}$
+    include $\{1_S\}$ just when $n$ is even, while an admitted extension is the same at
+    $f_{r,n}$ for all large $n$. A single tuple can be left out at a single $f_{r,n}$.
+  forced-limit-member: >-
+    Let $r$ be the isolated point of $D$. $E$ consists of $\bot$ and the propositions
+    $\{f_{r,n}\}$. $F$ has $\bot$ and $\{1_S\}$ at every $f_{r,n}$ and at $z_r\circ f$, and
+    $\bot$ alone at every other arrow but the identity. It is admitted: for the isolated $r$
+    nothing need vary continuously. The transport of $\{f_{r,n}\}$ is $\{1_S\}$ along $f_{r,n}$
+    and $\bot$ along every other arrow but the identity. (b) A relation holding of $\{1_S\}$ at
+    every $f_{r,n}$ holds of it at $z_r\circ f$. (c) Take $g=f$, $k=z_r$, $\bar y=\{1_S\}$. At
+    $f$ the relation $F$ holds just of $\bot$, and the relation at $S$ that holds just of $\bot$
+    at every $z_s$, and of everything at the other arrows, is admitted.
+  pure-named-constant:
+    when: {names: top}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the arrow $f_{*,i}$, where $*$ is the isolated point of $D$, of number
+    $2n$ only. For all sufficiently large $i$ the transports of an admitted entity along
+    $f_{*,i}$ and along $z_*f$ are equal. So a proposition $z$ entailed by every $p_n$ is true
+    at the arrow $f_{*,i}$, where $*$ is the isolated point of $D$, of number $2m+1$ for some
+    $m$, and $r$ may be the proposition true there only. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in
+    the domain.
+  atom-divided-where-true-somewhere: >-
+    At $S$ take $k=z_*$, where $*$ is the isolated point of $D$. It makes up a proposition by
+    itself, since extensions at the loops $z_r$ need only be locally constant in $r$. Also
+    $z_*\circ z_*=z_*$, and some proposition at $S$ contains the identity and not $z_*$.
 arguments: []

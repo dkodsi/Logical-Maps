@@ -56,6 +56,27 @@ meets:
   no-atoms-anywhere: >-
     The algebra of the Cohen forcing has no atoms, and this passes to the elementary substructure.
     Every world sees every world, and entailment is the order of the algebra.
+  full-actual-extensions-everywhere: >-
+    All functions from tuples to the algebra are admitted, and identities have the value top or
+    bottom. So the relational entities are all the names for sets of tuples of members of the
+    ground domains, as the Boolean-valued universe has them.
+  uniform-well-orders: >-
+    Take the relation whose value is top or bottom according to a fixed well-order of the domain
+    in the ground universe. For any property $X$, the join of its values is below the join over
+    $x$ of the meet of $X(x)$ with the complements of the values of $X$ at earlier members, by
+    induction along the order; so the claim that $X$ has a least instance if it has any has
+    value top.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
+    sequence in the ground, and let $c$ be an infinite set of numbers, with infinite complement,
+    generic over the ground, so that no infinite ground set is included in it or in its
+    complement. Such a set is given in the model by a function from numbers to Boolean values.
+    Let the property hold of $a_n$ with the value of "$n\in c$"; with the evaluation, its
+    extension is $\{a_n:n\in c\}$, and pairing $a_n$ with $n$ numbers it. If a proposition $z$
+    is entailed by all of these, the set of $n$ for which $a_n$ entails $z$ is in the ground and
+    includes $c$; so it contains some $n\notin c$, and $r$ may be $a_n$.
 arguments:
 - id: construction
   choice: uses

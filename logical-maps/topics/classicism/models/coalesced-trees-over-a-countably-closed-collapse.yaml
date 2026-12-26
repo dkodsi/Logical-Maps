@@ -51,6 +51,16 @@ meets:
     With $n=3$: a leaf has two propositions and no arrow out of it but its identity, while a vertex
     above the leaves has at least four. This is one sentence, true in every tree of height at least
     one, and so in the model obtained by compactness.
+  actual-world-isolated-everywhere: >-
+    In each tree the extension at a vertex is independent of the entities chosen at its
+    children, so the proposition true at the vertex alone is available, and no arrow leads back
+    to it. This is so at every vertex of every tree, and it is expressed by a sentence, so it is
+    inherited by the model obtained by compactness.
+  full-actual-extensions-everywhere: >-
+    In each factor the extension at a vertex is any set of tuples, and a leaf is the full
+    hierarchy as calculated in $M$ or in $B$, both of which satisfy Choice.
+  uniform-well-orders: >-
+    In each factor, one well-order of the domain at each vertex and leaf.
 arguments:
 - id: construction
   choice: uses

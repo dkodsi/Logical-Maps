@@ -63,6 +63,31 @@ meets:
     At $s$: the proposition true at $j_0$ and $h\circ j_0$ and the one true at $j_1$ and $h\circ
     j_1$. Each is persistent, since $j_b\circ h\circ j_0=j_0$ and $L\circ h\circ j_0=h\circ j_0$,
     and likewise for $j_1$.
+  identity-singletons: >-
+    At $Z$ and at $s$ and $r$ take the proposition true at the identity alone. At $r$ and $s$
+    every intension is admitted; at $Z$ its transport along the entrance is empty, as the
+    conditions allow.
+  trivial-isomorphisms-everywhere: >-
+    The relations are $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$. No composite is $1_s$
+    or $1_Z$ except trivially, so only identities are invertible.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $r$, the arrow $h$ has a retraction, and the proposition true at $1_r$ alone is false
+    there; it is admitted, since every intension is admitted at $r$ and $s$.
+  separated-retractions-somewhere: >-
+    At $r$, the arrow $h$ has the two retractions $j_0$ and $j_1$, and the proposition true at
+    the first alone is admitted, since every intension is admitted at $r$ and $s$.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $r$, the arrow $h$ has the retractions $j_0$ and $j_1$, but $h\circ j_b\neq1_s$.
+  full-actual-extensions: >-
+    An entity at $Z$ has an arbitrary actual extension; only its transport is restricted.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  isolated-free-root: >-
+    No arrow leads back to $Z$, whose only loop is its identity. An entity at $Z$ has an
+    arbitrary extension, and the bottom element at $s$ satisfies both conditions on its
+    transport.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
 arguments:
 - id: construction
   choice: uses

@@ -1,0 +1,15 @@
+id: no-vicinity
+requires:
+- some-truth-lost-within-every-truth
+choice: free
+fails:
+- vicinity
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Vicinity asks for a true proposition $p$ that entails $\Diamond q$ for every true $q$. Given any
+  true $p$, the condition supplies an arrow $h$ at which $p$ is true and a true $q$ that is
+  impossible at $h$. So $p$ does not entail $\Diamond q$. In the case of an ideal: let $N$ be a
+  set that pins $p$, and let $h$ agree with the identity on $N$ and merge points $x$ and $y$
+  outside it; then $p$ is true at $h$, while the proposition that $x$ and $y$ are sent to
+  different points is true, and impossible at $h$.

@@ -129,3 +129,54 @@ meets:
     when: {site: old}
     text: >-
       By definition of $E$.
+  spare-points:
+    when: {site: old}
+    text: >-
+      $\kappa=\aleph_0$. Arrows with the same target are injections or permutations, so on a
+      finite $N$ they agree up to a symmetry, once it is settled whether a member of $N$ goes
+      to the marked individual and which one. Let $N'$ be $N$ with $\lambda+1$ further
+      individuals: at least $\lambda$ of them go to unmarked individuals outside $f(N)$, and
+      those can be exchanged for the unmarked members of $Q$ outside $f(N)$. The marked
+      individual and $d$ are fixed by all symmetries.
+  full-actual-extensions:
+    when: {site: root}
+    text: >-
+      An entity at $R$ has an arbitrary extension there; only its extensions at $E$ and $O$
+      must be symmetric.
+  missed-entity:
+    when: {site: old}
+    text: >-
+      $V=E$, $W=O$ and $b$ is the new individual $*$. Given a finite set $N$, take for $i$ an
+      injection whose values are old individuals and for $m$ one that undoes $i$ on $N$. The
+      first property is that of not being $*$: every individual of $E$ necessarily has it,
+      since no arrow takes an old individual to $*$. The second is that of not being the image
+      of $*$, which at $m$ fails of $m(*)$. Both properties are top at the sink.
+  missed-entity-somewhere: >-
+    $V=E$, $W=O$ and $b$ is the new individual $*$. Given a finite set $N$, take for $i$ an
+    injection whose values are old individuals and for $m$ one that undoes $i$ on $N$. The first
+    property is that of not being $*$: every individual of $E$ necessarily has it, since no
+    arrow takes an old individual to $*$. The second is that of not being the image of $*$,
+    which at $m$ fails of $m(*)$. Both properties are top at the sink. There is an arrow from
+    the root to $E$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  isolated-free-root:
+    when: {site: root}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at $R$
+      is an arbitrary extension together with symmetric extensions at $E$ and $O$ and an
+      extension at $T$, all of which may be empty.
+  nonidentity-arrow:
+    when: {site: root}
+    text: >-
+      There is an arrow to another object.
+  haecceity-disjunctions-here:
+    when: {site: root}
+    text: >-
+      Each object is entered by one arrow from $R$, which its symmetries leave unchanged, so
+      $h\cdot E$ is unchanged by them.
+  union-closed-domains-here:
+    when: {site: root}
+    text: >-
+      An entity at $R$ is an extension at each of the four arrows, unchanged by the symmetries
+      of the target; unions of these are again such.

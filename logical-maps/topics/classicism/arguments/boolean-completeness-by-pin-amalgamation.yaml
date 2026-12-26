@@ -1,11 +1,21 @@
 id: boolean-completeness-by-pin-amalgamation
-requires: [pin-amalgamation]
-holds: [necessary-boolean-completeness-r]
+requires:
+- pin-amalgamation
 choice: uses
-writeup: symmetric-integer-paired-stages
-by: OpenAI Codex, prompted by Daniel Kodsi
-date: '2026-12-25'
+holds:
+- necessary-boolean-completeness-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
 text: >-
-  Union members' rows over all arrows agreeing on the family pin. For leastness,
-  amalgamate the pins of an upper bound and a contributing member, moving the
-  member by a symmetry preserving the family. Use direct unions on independent rows.
+  At a reachable object let $F$ be a property of entities of a relational type, with pin $S$. At
+  other arrows take the union of the extensions of the instances of $F$. At an ordinary arrow $f$
+  take the union $Z(f)$ of the extensions $X(g)$ for all instances $X$ of $F$ and all $g\equiv_S
+  f$. By the condition $Z$ is in the domain, and every instance of $F$ entails it. Let $Y$ be any
+  entity entailed by every instance of $F$, and let $x$ be in $Z(f)$: say $x\in X(g)$, with $X$ an
+  instance of $F$ and $g\equiv_S f$. Let $T$ be a pin of $Y$ and $U$ a pin of $X$, both including
+  $S$. By the condition there are a symmetry $\pi$ fixing $S$ pointwise and an arrow $a$ with
+  $a\equiv_T f$ and $a\pi\equiv_U g$. Then $x\in X(a\pi)$, that is, $x\in(\pi X)(a)$. Since $\pi$
+  fixes $S$, $\pi X$ is also an instance of $F$, so it entails $Y$ and $x\in Y(a)=Y(f)$. So $Z$
+  entails $Y$, and $Z$ is the least upper bound of $F$. (Choice may be used in finding the pins.)
+writeup: symmetric-integer-paired-stages

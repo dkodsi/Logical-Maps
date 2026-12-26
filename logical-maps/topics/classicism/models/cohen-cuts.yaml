@@ -57,6 +57,30 @@ meets:
     when: {construction: veto}
     text: >-
       There are two at the second sink, which sees only itself.
+  movable-outputs: >-
+    Let the finite set $F$ pin the table of $S$ down and exchange two points outside it in one
+    class: a colour-preserving loop, which exchanges the propositions that the one survives and
+    that the other does (false at the sinks).
+  moved-instances: >-
+    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks),
+    and at the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some
+    invertible loop, which preserves the colours or labels, moves any given point; it fixes the
+    generic filter and so preserves the extension of $G$ at $h$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise
+    incompatible ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that
+    have these as their components there and are false elsewhere. There are only countably many
+    propositions at $K$, so some infinite set $E$ of numbers is, for no proposition $z$ of the
+    evaluation object, the set of all $n$ for which $a_n$ entails $z$. Let the $p$'s be the
+    $a_n$ with $n\in E$. If they all entail $z$, then some $a_n$ with $n\notin E$ entails $z$
+    too, and $r$ may be that $a_n$. The enumeration and $E$ are taken in the ground model, which
+    contains the component, an enumeration of it, and the tables of the evaluation object, and
+    the loops and symmetries of the evaluation object do not change components at $K$, so they
+    leave any set of the $a_n$ as it is; so the property and the pairing with numerals are
+    admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in
+    E$", which respects identity.)
 definition: >-
   **The loops.** Let $M$ be a countable transitive model of enough of ZFC, and let $A$ be a
   countably infinite set of [[words-and-coefficients|index points]]. A generic filter partitions

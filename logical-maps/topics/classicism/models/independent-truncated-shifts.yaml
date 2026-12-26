@@ -87,6 +87,23 @@ meets:
     Let $p$ be a proposition with cap $s$, true at $a$, and choose $i$ with $s(i)=0$. Then $p$
     is true at the arrows that differ from $a$ only at $i$, so $p$ is divided into two
     nonempty parts by whether $a(i)=0$.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the functions $a$ with $a(0)=2n$; the cap that is $2n+1$ at zero and
+    zero elsewhere will do for it. Let $z$ be entailed by every $p_n$ and have cap $s$. If
+    $2m+1\ge s(0)$, any $a$ with $a(0)=2m+1$ has the same minimum with $s$ as a function whose
+    value at zero is a larger even number, so $z$ is true at it. Let $r$ be true at the $a$ with
+    $a(0)=2m+1$. The property and the pairing with numerals may be the same at every arrow, and
+    every such relation is admitted.
+  supported-extensions-in-agreeing-universes: >-
+    With the cap that is zero everywhere, a relation with the same extension at every arrow is
+    admitted, so every set of tuples is an actual extension. Take the universe itself, and a
+    trivial group, at each object.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the pairs of natural numbers, and every set of tuples is an actual
+    extension, among them the function taking $(i,j)$ to $(i+1,j)$.
 arguments:
 - id: construction
   choice: uses

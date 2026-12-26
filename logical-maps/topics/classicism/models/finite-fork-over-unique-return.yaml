@@ -47,3 +47,11 @@ arguments: []
 meets:
   fork-or-loops: Use the ordinary fork, with or without extra isolated objects, or replace it by a free
     pair of loops.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  arrows-back-fixing-names:
+    when: {construction: fork}
+    text: >-
+      From every other object there is an arrow back to $R$, and going from $R$ to an object
+      and back is $1_R$.

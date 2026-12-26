@@ -52,6 +52,17 @@ meets:
     pair of $m$ and $d$ has a code no less than $d$, so a string of length $d$ that accepts $p$
     leaves that bit undecided, and both its value 1 and its value 0 can be reached. So the
     conjunction entails $p$ and is neither $p$ nor $\bot$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the natural numbers of $A$ or of $B$. Successor on them is the extension
+    of an old relation, accepted under every condition or under none, which is invariant under
+    all the permutations.
+  no-real-number-structures-anywhere: >-
+    The write-up shows, in its section on excluding real number structures, that there is none
+    at any type at any accessible world: one would give a relation between the properties of
+    numbers and entities of the type that a condition on finitely many columns cannot settle.
 arguments:
 - id: construction
   choice: uses

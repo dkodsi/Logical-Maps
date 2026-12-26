@@ -105,3 +105,35 @@ meets:
     are two left inverses of $f_i$. It is false at $v$, where no arrow other than the identity has a
     left inverse, and at $d$. From $1_Z$ go to $v$ and then by $l_0$ to $w$. From an arrow into $w$
     go along $f_i$ to $v$, and return by $l_0$.
+  actual-world-isolated: >-
+    At $Z$ take the proposition with extension true at the empty word alone and with a closed
+    term for the contradictory proposition at every word. A nonempty word cannot be continued to
+    the empty one, and nothing leads back from $w$, $v$ or $d$.
+  trivial-isomorphisms-everywhere: >-
+    $l_b\circ f_i=1_w$, but $f_i\circ l_b\neq1_v$; the loops at $Z$ are free words, and nothing
+    leads back to $Z$. So only identities are invertible.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $w$, the arrow $f_i$ has a retraction, and the proposition true at $1_w$ alone is false
+    there; it is admitted, since a proposition at $w$ or $v$ need only be locally constant along
+    the $f_i$ and the $f_i\circ l_b$, where these are empty.
+  separated-retractions-somewhere: >-
+    At $w$, the arrow $f_i$ has the two retractions $l_0$ and $l_1$, and the proposition true at
+    the first alone is admitted, since a proposition at $w$ or $v$ need only be locally constant
+    along the $f_i$ and the $f_i\circ l_b$, where these are empty.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $w$, the arrow $f_i$ has the retractions $l_0$ and $l_1$, but $f_i\circ l_b\neq1_v$.
+  full-actual-extensions-everywhere: >-
+    At $Z$, after each word, the extension is arbitrary. At $w$ and $v$ any set of tuples is the
+    extension of an intension that is empty at the arrows $f_i$ and $f_i\circ l_b$, and at $d$
+    the domains are full.
+  countable-family-without-join-somewhere: >-
+    At $w$, let $p_n$ be true at the arrows $f_i$ whose point $i$ begins with exactly $2n$
+    zeros. A proposition entailed by every $p_n$ is, at the $f_i$, a locally constant function
+    of $i$, so it is true wherever $i$ begins with $m$ zeros, for some $m$; let $r$ be true at
+    $f_i$ when $i$ begins with exactly $2m+1$ zeros. Only extensions at the $f_i$ and $f_i\circ
+    l_b$ are restricted, so actual extensions are arbitrary.
+  infinitely-many-propositional-atoms: >-
+    For each word there is the proposition true at that word alone, with $\bot$ as its term
+    everywhere.
+  countable-parts-of-infinite-extensions: >-
+    The extension of an entity of $Z$ at each word is arbitrary.

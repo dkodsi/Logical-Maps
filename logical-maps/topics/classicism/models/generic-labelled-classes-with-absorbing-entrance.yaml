@@ -71,3 +71,26 @@ meets:
     source to the component are the entrance followed by a member of the group of the component; the
     entrance absorbs the loops, so each of these arrows comes after every loop, and any one of them
     comes after any other. Within the component the arrows form a group.
+  moved-instances: >-
+    Let $p_a$ be the proposition whose Boolean value at the source is that the first bit of the
+    class of $a$ is one, and let $F$ hold of $p_a$ with that same value, and at every entrance
+    of everything. Let a finite set $K$ of labels support $G$, and let $h$ be a finite
+    permutation that carries $K$ into classes whose first bit is zero in the generic partition.
+    If $F$ holds of $p_a$ at $h$, then $a$ is in another class. Exchanging $a$ with a further
+    member $a'$ of its class outside $h(K)$ fixes the generic filter and $h(K)$, so it preserves
+    the extension of $G$ at $h$; and it sends $p_a$ to $p_{a'}$, a different proposition.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    The propositions of the group component are infinite and countable in number. Take
+    infinitely many pairwise incompatible ones, and let $a_0,a_1,\dots$ be the propositions of
+    the evaluation object that have these as their components there and are false elsewhere.
+    There are only countably many propositions at the group component, so some infinite set $E$
+    of numbers is, for no proposition $z$ of the evaluation object, the set of all $n$ for which
+    $a_n$ entails $z$. Let the $p$'s be the $a_n$ with $n\in E$. If they all entail $z$, then
+    some $a_n$ with $n\notin E$ entails $z$ too, and $r$ may be that $a_n$. The enumeration and
+    $E$ are taken in the ground model, which contains the component, an enumeration of it, and
+    the tables of the evaluation object, and the loops and symmetries of the evaluation object
+    do not change components at the group component, so they leave any set of the $a_n$ as it
+    is; so the property and the pairing with numerals are admitted. (The property is given by
+    the Boolean value of "$x$ is one of the $a_n$ with $n\in E$", which respects identity.)

@@ -1,0 +1,15 @@
+id: direct-images
+requires:
+- direct-images
+choice: free
+holds:
+- rigid-comprehension-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Given a relation with actual extension $E$, let $Y$ be the relation whose extension at each
+  arrow $k$ is $k\cdot E$. The two are coextensive. For any arrow $h$, the transport $h\cdot Y$
+  has extension $h\cdot E$ at the identity and $k\cdot(h\cdot E)$ at $k$. So whatever $h\cdot Y$
+  holds of it holds of necessarily; and a relation that necessarily holds of the members of
+  $h\cdot E$ has all of $k\cdot(h\cdot E)$ in its extension at each $k$, and so is entailed by
+  $h\cdot Y$. So $h\cdot Y$ is weakly rigid for every $h$, and $Y$ is rigid.

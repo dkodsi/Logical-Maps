@@ -37,6 +37,69 @@ meets:
     never empty.
   unique-retractions-everywhere: >-
     The arrows form a free monoid, so only the identity has a left inverse, namely itself.
+  actual-world-isolated-everywhere: >-
+    At every object the proposition true at the identity alone is admitted, since the actual
+    extension is unrestricted and independent of the others, and no nonempty word has a left
+    inverse.
+  unattainable-images: >-
+    $E$ consists of $\bot$ and the propositions $\{c_{2n}\}$; $H$ is the set of one-letter words
+    $c_n$. The transport of $\{c_{2n}\}$ along $c_j$ is $\{1\}$ if $j=2n$ and $\bot$ otherwise.
+    So the transports of $E$ include $\{1\}$ just at the even members of $H$, while an admitted
+    extension is the same at $c_n$ and at $ad$ for all but finitely many $n$. A single tuple can
+    be left out at the single word $c_n$: settling is unaffected, and $c_n$ is not of the form
+    $l\,uadv$, and is of the form $l\,uc_mv$ only for $m=n$.
+  unlifted-rigid-subrelation: >-
+    Let $\alpha,\beta,x$ and $s_1,s_2,\dots$ be distinct letters for Σ, and write $m\alpha$ for
+    $\alpha$ followed by $m$. Let $\pi$ exchange the proposition $\{s_n\}$ with $\{x^{2n}\}$,
+    for each $n\ge1$, and leave every other proposition alone. For an admitted proposition $p$
+    let $e_p$ be true at the arrows $m\alpha$ with $m\in p$ and $m\beta$ with $m\in\pi(p)$, and
+    nowhere else. Its transport along $\alpha$ is $p$ and along $\beta$ is $\pi(p)$, and it is
+    admitted. Let the extension of $F$ at each arrow consist of the transports of all the $e_p$:
+    after $\alpha$ or $\beta$, whatever follows, these are all the propositions, since transport
+    along any arrow is onto; after any other first letter they are $\bot$ alone. So $F$ settles
+    after one letter, and is admitted and rigid. Take $h=\alpha$. Let the extensions of $G$
+    consist of the transports of $\bot$ and of the propositions $\{s_n\}$. After two letters
+    only $\bot$ is left, so $G$ is admitted; it is rigid and entails $h\cdot F$. Suppose $X$
+    were rigid, entailed $F$, and had $\alpha\cdot X=G$. Its extension after $\alpha$, and at
+    each arrow $x^j\beta$, is the set of transports of its actual members, since a single tuple
+    can be left out at a single such arrow. Its actual members are among the $e_p$, and
+    transport along $\alpha$ is one-to-one on these, so they are $e_\bot$ and the $e_p$ with
+    $p=\{s_n\}$. Their transports along $\beta$ are $\bot$ and the propositions $\{x^{2n}\}$; so
+    for $j\ge1$ the extension of $X$ at $x^j\beta$ contains $\{1\}$ just when $j$ is even, and
+    $X$ never settles along $\beta,x,x,\dots$. So no such $X$ is in the domain, and $Z$ can be
+    the property that holds of everything except that at $\alpha$ it does not hold of $G$. All
+    these entities respect the convergence of $c_n$ to $ad$, since none of the letters used is
+    $a$, $d$ or a $c_n$. Transport along a word $w$ is still onto. Given an admitted $q$, let
+    $p$ have at $mw'$ the value $q$ has at $m$, for every word $w'$ that results from $w$ by
+    exchanging occurrences of $ad$ and of letters $c_n$; and if $w=dw_0$, let $p$ also have at
+    $mc_nw_0'$ the value $q$ has at $ma$, for every $n$ and every $w_0'$ that results from $w_0$
+    in that way; let it be false elsewhere. Then $p$ is admitted, and its transport along $w$ is
+    $q$.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the one-letter word $c_{2n}$ only. The transports of an admitted entity
+    along $c_i$ and along $ad$ are the same for all but finitely many $i$. So a proposition $z$
+    entailed by every $p_n$ is true at $c_{2m+1}$ for some $m$, and $r$ may be the proposition
+    true there only. Each of these propositions settles, and respects the convergence of the
+    $c_i$ since only one of them is concerned. Any set of tuples may be the actual extension of
+    an admitted entity here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take two one-letter words with different letters; an admitted proposition may be true at one
+    of them alone, and nothing cancels.
+  propositions-mergeable: >-
+    Any three propositions settle together: along an infinite sequence of letters there is a
+    word after which each of the three has the same truth value whatever follows. So each is top
+    or bottom there, and two of them are sent to the same proposition. Here $n=3$.
+  real-number-structure-of-propositions-possible: >-
+    Every set of tuples may be the actual extension of an admitted entity, and there are
+    continuum many propositions: for any set of the infinitely many letters that belong to
+    sentences, one is true at exactly the words whose first letter is in the set, and this
+    settles. So the sets of natural numbers inject into the propositions.
+  infinitely-many-propositional-atoms: >-
+    For each word in the letters $b$ reserved for sentences there is the proposition true at
+    that word alone. It settles, being false at all longer words, and it is false along $uc_nv$
+    and $uadv$, and at every continuation of these.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.
 arguments:
 - id: construction
   choice: uses

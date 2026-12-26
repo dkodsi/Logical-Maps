@@ -41,3 +41,13 @@ sigma_scope: any Σ
 arguments: []
 meets:
   upper-involution: The ordinary arrows are the identity and the involution at the upper object.
+  pure-named-constant:
+    when: {construction: [no-return, free, split]}
+    text: >-
+      Every relational constant denotes the universal relation of its type, which is the top
+      element.
+  arrows-back-fixing-names:
+    when: {construction: free}
+    text: >-
+      The arrow $j$ leads from $S$ back to $R$. There is one individual, relational constants
+      denote top, and top is carried to top by every arrow.

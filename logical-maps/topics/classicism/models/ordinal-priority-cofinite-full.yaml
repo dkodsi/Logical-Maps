@@ -50,3 +50,22 @@ meets:
       at infinitely many columns of some priority, its actual truth value being repeated at
       high priorities. Splitting those columns into two infinite sets gives two nonempty
       parts, compared in the same way.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved. Countably many bounds have a countable bound. In the versions with
+    supports or markers, one countable support (or one marker that lists the supports of all the
+    $b_n$) serves for $X$, and $X$ is full once that marker is erased; a given tuple has only
+    finitely many images under cuts, so it still becomes some $b_n$ for only finitely many $n$.
+  countable-family-without-join:
+    when: {columns: [cofinite-full, cofinite-supported, markers]}
+    text: >-
+      Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets
+      $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of
+      $D_k$ and false elsewhere. A proposition $z$ entailed by every $p_k$ is true after all
+      but finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and
+      let $r$ be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible
+      with $z$, and is incompatible with $p_k$, since they overlap at one number only and
+      tables that agree at all but finitely many numbers are identified. With markers, these
+      propositions ignore them. The symmetries and the restrictions on tables do not affect
+      these propositions, so the property that holds of just the $p$'s, and the pairing with
+      numerals, continued unchanged wherever those restrictions require, are admitted.

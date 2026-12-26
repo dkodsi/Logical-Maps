@@ -1,0 +1,17 @@
+id: atom-divided-where-true-somewhere
+requires:
+- atom-divided-where-true-somewhere
+choice: free
+fails:
+- necessary-atoms-are-self-atoms-t
+- necessary-self-atomicity-t
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  At the object given by the condition the principles fail. Let $p$, $k$, $m$, $m'$ be as given,
+  and let $q$ be the proposition at the target of $k$ that contains $m$ and not $m'$. The atom $p$
+  is true at $k$. There the transport $kp$ of $p$ is true at both $m$ and $m'$, so $kp\wedge q$ is
+  not the bottom proposition, entails $kp$ and is not entailed by it. So $p$, though true at $k$,
+  is not an atom there: it is not a self-atom. Nothing but $p$ itself and the bottom proposition
+  entails $p$, so no self-atom entails it.

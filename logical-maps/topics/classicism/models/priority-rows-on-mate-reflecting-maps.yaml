@@ -100,6 +100,81 @@ meets:
     when: {construction: terminals}
     text: >-
       Each exit leads to a one-world model, with two propositions.
+  movable-outputs:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      Let the finite set $N$ of points pin $S$ down and exchange two unpaired points $a,b$
+      outside it, different from $s$: a permutation of the kind the tables must respect. It
+      exchanges the propositions that $a$, or $b$, is sent to $s$.
+  pure-named-constant:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {construction: [terminals]}
+    text: >-
+      Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets
+      $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of
+      $D_k$ and false elsewhere. More exactly, $p_k$ is true at a word just when a single
+      letter $H_{0,n}$ with $n\in D_k$ is left after deleting the letters of positive priority
+      and then, repeatedly, each $H_{0,n}$ with an $R_0$ just after it. This obeys the rules
+      on tables, and the propositions below are to be understood in the same way. A
+      proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in
+      each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately
+      after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is
+      incompatible with $p_k$, since they overlap at one number only and tables that agree at
+      all but finitely many numbers are identified. The function that an arrow carries makes
+      no difference to them, so they are pinned by the empty set; they are false at the exits.
+      Any set of tuples may be the actual extension of an admitted entity here, so the
+      property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows:
+    when: {construction: terminals}
+    text: >-
+      Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only
+      arrow is its identity, and an entity has an arbitrary component at each sink.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      Take the universe itself at each object. In the setting with sinks no symmetry is
+      imposed, so a table with the same entry everywhere is admitted, and the sinks are full;
+      the group is trivial. In the first setting the group consists of the pairs of an order
+      automorphism of the priorities and a permutation of $D$ fixing $s$ and mapping pairs to
+      pairs, with the subgroups leaving alone the priorities up to some bound and finitely
+      many points. A set $E$ fixed by the subgroup for a bound and a finite $N$ is the actual
+      extension of the table whose entry at a word and a function $h$ is $\gamma E$ when $h$
+      agrees on $N$ with such a permutation $\gamma$, and is empty otherwise.
+  finite-types-somewhere:
+    when: {construction: terminals}
+    text: >-
+      The exits lead to copies of the full one-world model on one individual, where every type
+      is finite.
+  finite-extension-properties-at-evaluation:
+    when: {construction: homogeneous}
+    text: >-
+      Identity is literal, and the actual extensions at the evaluation object are the sets of
+      tuples with a support of the kind described; the symmetries preserve finiteness, so the
+      set of properties with finite actual extension is one of them.
+  infinitely-many-individuals:
+    when: {construction: homogeneous}
+    text: >-
+      The individuals are the points of the infinite set $D$.
+  infinitely-many-propositions:
+    when: {construction: homogeneous}
+    text: >-
+      For each finite set of priorities there is the proposition true at the letters of just
+      those priorities; it is fixed by the order automorphisms that leave alone everything up
+      to the greatest of them.
+  real-number-structure-with-finite-rigidity:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      The type is $t$. In the first setting take, for each set $A$ of natural numbers, the
+      proposition true at the words with the effect of a letter of priority $(0,n)$ for some
+      $n\in A$; it does not depend on the function, and all these are fixed by the order
+      automorphisms that leave alone everything up to $(1,0)$, and by every permutation of
+      $D$. In the setting with sinks take the proposition true at just the sinks numbered by
+      members of $A$. Every set of tuples of these propositions is an actual extension. Finite
+      Rigidity follows from [[necessary-finite-weak-rigidity-r]], which is proved separately
+      for this model.
 arguments:
 - id: universal-coordinates
   when: {construction: henkin}

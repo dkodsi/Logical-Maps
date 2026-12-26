@@ -26,3 +26,40 @@ group: forecasts-above-a-floor
 settings:
   table: cofinite-full
 arguments: []
+meets:
+  omission-with-returns: >-
+    The entrances from any depth lead to the next depth and are undone by the return, also at
+    depth 0. $X$ omits $b_n$ in the forecast at the one-term sequence $n$; $T$ omits $x$ in its
+    predecessor. In the versions with supports, countably many supports have a countable union,
+    which supports $X$.
+  ultrafilter-forecasts:
+    when: {table: [ultra-full, ultra-supported]}
+    text: >-
+      The empty sequence and each return are tested individually, and the entrances through
+      the ultrafilter. In the version with supports, every tuple has a countable support.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every
+    $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance
+    numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables (if
+    there is none, let $r$ be false there); $k(n)$ exceeds any given number for almost all $n$.
+    Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is
+    compatible with $z$, being true after almost every entrance only where $z$ is, and
+    incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. The argument uses only
+    that sets of entrances in the filter are infinite and contain all but finitely many members
+    of the complement of any finite set, so it serves for each kind of table. The symmetries and
+    the restrictions on tables do not affect these propositions, so the property that holds of
+    just the $p$'s, and the pairing with numerals, continued unchanged wherever those
+    restrictions require, are admitted.
+  atomless-interval:
+    when: {table: [cofinite-full, cofinite-supported]}
+    text: >-
+      Let $p$ be true exactly after the single entrances. The propositions entailing it
+      correspond to the sets of numbers, two sets being identified when they differ by a
+      finite set.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which
+    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
+    entrance is undone by a return. In the versions with supports, an entity with one tuple at
+    one exact world has the support of that tuple.

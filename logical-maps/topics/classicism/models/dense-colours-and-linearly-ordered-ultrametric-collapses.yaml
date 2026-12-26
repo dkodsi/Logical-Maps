@@ -127,6 +127,19 @@ meets:
     Let $p_n$ be the proposition that $n$ given individuals of different colours are sent to
     individuals of different colours, for $n\ge2$. A symmetry carries it to the like proposition
     about another $n$ individuals.
+  exchangeable-classes: >-
+    $E$ is the set of individuals of a colour not in $P$. $g$ moves the members of $S$ outside
+    $P$ out of $S$, keeping colours and distances to $P$; $f$ preserves distances, is the
+    identity on $S$ and gives the members of $g[S]$ outside $P$ other colours, chosen different
+    from that of $E$ and from one further colour not in $P$; $g'$ exchanges these two colours
+    and fixes $P$ and the images just mentioned.
+  moved-instances: >-
+    $F$ is the property of being different from a fixed individual $a$. Given $N$, let $h$ merge
+    all of $N$ with $a$, by an arrow whose bound exceeds their distances. Every other individual
+    is moved by a symmetry that fixes the image of $a$.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any
+    world.
 arguments:
 - id: construction
   choice: uses

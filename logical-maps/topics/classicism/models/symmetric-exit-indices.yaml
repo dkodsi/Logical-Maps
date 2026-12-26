@@ -53,6 +53,51 @@ meets:
   maximal-partial-order-everywhere: >-
     There are no loops but identities and no arrow back to an earlier object, and at most
     three arrows, each properly later than the one before, follow one another.
+  actual-world-isolated-everywhere: >-
+    At each object take the proposition true at the identity alone. At $R$ it is fixed by every
+    permutation of the indices. The only loops are identities, and nothing leads back.
+  movable-outputs: >-
+    Let the finite set of indices support $S$ and exchange two indices $m,n$ outside it: this
+    moves the proposition true only at $t_m\circ i$ to the one true only at $t_n\circ i$.
+  exact-image-tests-everywhere: >-
+    At $R$ let $A$ be a finite support of $F$, and so of $E$. At the identity or at $i$, leave
+    out the images of $\bar y$ under all permutations that fix $A$ pointwise: none of them is in
+    the transport of $E$, which these permutations preserve, and what is left has support $A$.
+    At $t_j\circ i$ leave out just $\bar y$; this has support $\{j\}$. At $S$ a single tuple can
+    be left out at a single arrow, only finitely many of the $t_n$ being affected. At $T$ the
+    only arrow is the identity and every extension is allowed.
+  direct-images: >-
+    Let the actual extension $E$ of a relation at $R$ have support $A$. The intension whose
+    extensions are the transports of $E$ has support $A$ too. Its part at $S$ is admitted there:
+    any two indices $m,n\notin A$ are exchanged by a permutation that fixes $A$ pointwise and so
+    preserves $E$, and this carries the transports of $E$ along $t_m\circ i$ to those along
+    $t_n\circ i$. Since entities at $T$ are not moved by permutations, the two sets are the
+    same.
+  unlifted-rigid-subrelation: >-
+    For a set $B$ of at most two numbers let $q_B$ be the proposition at $R$ true just at the
+    arrows $t_n\circ i$ with $n\in B$. The set of the $q_B$ is fixed by every permutation, so it
+    is an actual extension; let $F$ have as its extensions the transports of the $q_B$, which is
+    admitted by [[direct-images]] and rigid. Take $h=i$. Let the extensions of $G$, at $S$, be
+    the transports of $\bot$ and of the propositions $i\cdot q_B$ with $B=\{2n,2n+1\}$. At every
+    $t_m$ they are $\{\top,\bot\}$, so $G$ is admitted; it is rigid and entails $i\cdot F$.
+    Suppose $X$ at $R$ were rigid, entailed $F$ and had $i\cdot X=G$. By the reasoning of
+    [[exact-image-tests-everywhere]] the extension of $X$ at $i$ consists of the transports of
+    its actual members. These are among the $q_B$, on which transport along $i$ is one-to-one.
+    So they are $q_\varnothing$ and the $q_B$ with $B=\{2n,2n+1\}$; but no finite set supports
+    the set of these. The same holds of the images of $G$ under permutations, which come from
+    the other ways of dividing the numbers into pairs. So $Z$ can be the property at $R$ that
+    holds of everything at every arrow, except that at $i$ it does not hold of $G$ or of its
+    images under permutations.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join-somewhere: >-
+    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there
+    has the same extension at all but finitely many arrows to $T$, so a proposition entailed by
+    every $p_n$ is true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only.
+    At $S$ the actual extension is arbitrary.
+  isolated-incomparable-arrows: >-
+    Take the arrows $t_0\circ i$ and $t_1\circ i$ to the sink $T$; a proposition true at one of
+    them only is supported by one or two indices.
 arguments:
 - id: construction
   choice: uses

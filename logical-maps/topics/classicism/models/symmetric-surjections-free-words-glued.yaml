@@ -53,6 +53,14 @@ meets:
   moving-individuals:
     when: {individuals: base}
     text: The individuals are the members of $U$, moved by the surjections.
+  later-witnesses-glued:
+    when: {sigma: own}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a last letter of its own, with a surjection
+      sending the individuals denoted by constants to their prescribed values; the relational
+      values are lifted along it and glued, and the result is symmetric with a small enough
+      pin.
 purpose: >-
   Built to add Logical Necessity to the package of Dorr's symmetric all-surjections model
   ([[symmetric-all-surjections]]): Logical Necessity holds with □Boolean Completeness, □BF and □Weakly Rigid

@@ -197,3 +197,58 @@ meets:
       numbers, and for each set $A$ of positive integers the proposition true just at the
       priorities $\omega+j$ with $j\in A$ serves as a real; every set of tuples of entities is
       an actual extension, so this gives a real number structure.
+  full-actual-extensions-everywhere:
+    when: {terms: [bare, terminals]}
+    text: >-
+      The extension at the unit grade may be any set of tuples, at each of the three objects;
+      the extra data, if any, are arbitrary entities of full one-world models.
+  uniform-well-orders:
+    when: {terms: [bare, terminals]}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target. It is unaffected by projections and does not depend on the grade.
+  full-actual-extensions:
+    when: {terms: [signature, cantor, bare, terminals, mates]}
+    text: >-
+      The extension at the unit grade may be any set of tuples; the extra data put no limit on
+      it.
+  omission-after-fresh-moves:
+    when: {terms: [bare, terminals]}
+    text: >-
+      At $W$, $V$ and $U$ countably many entities are unaffected by what happens above some
+      countable ordinal $c$. The moves are the maps of a fixed cut above $c$ in the $n$th
+      column, taken with every map that fixes the ordinals below $c$ (and $s$, if present);
+      $X$ omits $b_n$ there. A cut at a lower ordinal above $c$ forgets the column. In the
+      version with terminals, every type at a terminal is finite, and $X$ is top there.
+  omission-after-fresh-moves-here:
+    when: {terms: [signature, cantor, mates]}
+    text: >-
+      At $W$ countably many entities are unaffected by what happens above some countable
+      ordinal $c$. The moves are a cut above $c$ in the $n$th column, taken with every map
+      that fixes the ordinals below $c$; $X$ omits $b_n$ there and is top at the exits. A cut
+      at a lower ordinal above $c$ forgets the column.
+  pure-named-constant:
+    when: {terms: [terminals, mates]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes:
+    when: {terms: [bare, terminals]}
+    text: >-
+      An entity with the same extension at every graded arrow to its own object, and the empty
+      extension at arrows to the other objects, is admitted, whatever that extension and the
+      extra data are; and the sinks of the setting with terminals are full. Take the universe
+      itself, and a trivial group, at each object.
+  finite-types-somewhere:
+    when: {terms: terminals}
+    text: >-
+      There is an arrow to an extensionalist sink with one individual and full domains, where
+      every type is finite.
+  real-number-structure-with-finite-rigidity:
+    when: {terms: [bare, terminals, mates]}
+    text: >-
+      The type is $t$. For each set $A$ of positive natural numbers there is the proposition
+      true at just the arrows whose grade has its priority in $A$; it is unaffected by
+      projections, and above the bound $\omega$ it is false, as at the unit grade. The entity
+      with the same extension at every arrow is admitted, so every set of tuples is an actual
+      extension. Finite Rigidity follows from [[finite-inextensibility-r]], which is proved
+      separately for this model.

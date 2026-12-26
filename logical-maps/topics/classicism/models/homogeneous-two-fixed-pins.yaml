@@ -114,3 +114,40 @@ meets:
     object the $p_S$ are continuum many. Each depends only on the target of the arrow and is
     fixed by the symmetries, so the same is true of the relation that holds at every arrow
     of a given set of $k$-tuples of them, and it is admitted.
+  truths-with-lasting-guards: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
+    true at the identity and at the moves of priority above $\beta$, and false at those of
+    priority up to $\beta$, and empty at both exits, which any pin allows. It entails $p$. A
+    composite has the least priority met, so once $q$ is false no move makes it true again.
+    Nothing returns from an exit.
+  movable-outputs: >-
+    The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some
+    bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all
+    letters except those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$
+    when $i<k$, and everything else to $\bot$: it is fixed by all order automorphisms, so a
+    constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For each $k>i$ an order
+    automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves-here: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved; $X$ is top in the two further coordinates.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal: >-
+    A constant table satisfies every condition on tables, and the set of entities with constant
+    tables is mapped to itself by every symmetry. The components at the two exits are
+    independent of the table, and the bottom element there needs no pin.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the main object the group is that of the order
+    automorphisms of the priorities, acting trivially on components at the exits, with the
+    subgroups leaving alone the priorities up to a bound; a set fixed by one of these is the
+    actual extension of the table that has it everywhere. The exits lead to
+    [[symmetric-qualitative-links]] and [[symmetric-integer-paired-stages]], whose entities are
+    pinned by finitely, or countably, many points and symmetric under the designated
+    permutations; there the group is that of these permutations, with the subgroups fixing the
+    members of a pin.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $et$, at the main object. The individuals are the natural numbers, fixed by all
+    arrows and symmetries, and for each set $A$ of them there is the property with the extension
+    $A$ everywhere in its table and empty components at the exits. These properties are fixed by
+    every symmetry, so every set of tuples of them is an actual extension. Finite Rigidity
+    follows from [[finite-weak-inextensibility-r]], which is proved separately for this model.

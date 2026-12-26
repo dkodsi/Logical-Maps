@@ -72,6 +72,20 @@ meets:
     world this divides every possible proposition. At a source world a proposition possible in the
     source is divided in its first component, and one possible only in the target is divided in its
     second.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    The propositions of the target are infinite and countable in number. Take infinitely many
+    pairwise incompatible ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation
+    object that have these as their components there and are false elsewhere. There are only
+    countably many propositions at the target, so some infinite set $E$ of numbers is, for no
+    proposition $z$ of the evaluation object, the set of all $n$ for which $a_n$ entails $z$.
+    Let the $p$'s be the $a_n$ with $n\in E$. If they all entail $z$, then some $a_n$ with
+    $n\notin E$ entails $z$ too, and $r$ may be that $a_n$. The target is built in a countable
+    model, and the enumeration and $E$ are taken in the universe in which the source is
+    constructed; what is shown there passes to the elementary substructure, and the loops and
+    symmetries of the evaluation object do not change components at the target, so they leave
+    any set of the $a_n$ as it is; so the property and the pairing with numerals are admitted.
 sigma_scope: any Σ
 arguments:
 - id: clusters

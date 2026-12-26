@@ -96,6 +96,13 @@ meets:
     A round trip between two different objects is a zero arrow at both ends, and the zero loops of
     $W$ and $V$ are not their identities. The loops of $W$ and $V$ other than their identities are
     zero arrows, which are not invertible, and $B$ has only its identity.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  arrows-back-fixing-names: >-
+    The zero arrow leads from every object to $B$. There is one individual, the constants of Σ
+    denote top, and top is carried to top by every arrow.
+  incomparable-free-arrows-somewhere: >-
+    At $W$, the arrows $a$ and $b$ to $V$, whose only loops are its identity and the zero arrow.
 arguments:
 - id: construction
   choice: uses

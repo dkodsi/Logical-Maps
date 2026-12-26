@@ -158,3 +158,24 @@ meets:
     entities required have the empty pin, and the symmetries fix each transported $d_A$.
   individuals-settled-for-analysis: >-
     Case (a): there is one individual at each object.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-joins-everywhere: >-
+    An entity is admitted when it has a countable pin, with no condition of symmetry, and a
+    countable union of countable pins is countable. So the arrow-by-arrow union of countably
+    many admitted entities is admitted, and actual extensions are arbitrary, so the numerals are
+    the extension of a property. Entailment is inclusion of extensions at every arrow.
+  infinitely-many-propositional-atoms:
+    when: {entrance: equivariant}
+    text: >-
+      For each $i$ there is the proposition true at all the arrows to $W_i$. It is an atom,
+      since by the symmetry constraint a proposition true at one of these arrows is true at
+      all of them.
+  countable-parts-of-infinite-extensions:
+    when: {entrance: equivariant}
+    text: >-
+      At $W_0$ the actual extensions are the sets fixed by the members of $G$ that vanish on
+      some countable set of coordinates. From an infinite one choose countably many members,
+      and for each a countable set of coordinates such that the members of $G$ vanishing on it
+      fix that member; the union of these sets is countable and supports every set of tuples
+      of the chosen members.

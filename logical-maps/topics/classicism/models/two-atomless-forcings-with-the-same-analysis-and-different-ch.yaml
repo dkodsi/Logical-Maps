@@ -32,6 +32,37 @@ meets:
     when: {construction: isolated}
     text: >-
       There is one individual at every world.
+  full-actual-extensions-everywhere: >-
+    All functions from tuples to the algebra are admitted, and identities have the value top or
+    bottom. So the relational entities are all the names for sets of tuples of members of the
+    ground domains, as the Boolean-valued universe has them.
+  uniform-well-orders: >-
+    Take the relation whose value is top or bottom according to a fixed well-order of the domain
+    in the ground universe. For any property $X$, the join of its values is below the join over
+    $x$ of the meet of $X(x)$ with the complements of the values of $X$ at earlier members, by
+    induction along the order; so the claim that $X$ has a least instance if it has any has
+    value top.
+  countable-family-without-join:
+    when: {construction: own}
+    text: >-
+      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
+      sequence in the ground, and let $c$ be an infinite set of numbers, with infinite
+      complement, generic over the ground, so that no infinite ground set is included in it or
+      in its complement. Both factors of $B$ add Cohen reals, so such a set is given by a
+      function from numbers to Boolean values. The property holds of $a_n$ with the value of
+      "$n\in c$". If a proposition $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$
+      for which $a_n$ entails $z$ is in the ground and includes $c$; so it contains some
+      $n\notin c$, and $r$ may be $a_n$. The first $n$ members of $c$ are found within the
+      model, so the pairing with numerals is admitted.
+  family-without-join:
+    when: {construction: changing}
+    text: >-
+      Let $a_i$, for $i<\omega_1$, be pairwise incompatible propositions given by a function
+      in the ground, and let $c$ be a subset of $\omega_1$ generic over the ground, which both
+      factors add. The property that holds of $a_i$ with the value of "$i\in c$" has
+      $\{a_i:i\in c\}$ as its extension. If these all entail $z$, the set of $i$ for which
+      $a_i$ entails $z$ is in the ground and includes $c$, so it contains some $i\notin c$;
+      let $r$ be $a_i$.
 settings:
   construction:
     text: >-

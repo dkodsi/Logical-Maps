@@ -1,0 +1,18 @@
+id: finite-inextensibility-by-a-returned-move-everywhere
+requires:
+- finite-after-a-returned-move-everywhere
+choice: free
+holds:
+- necessary-finite-inextensibility-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be an inextensible relation at an object $V$ that can be reached, and take $a$, $r$ and
+  $U$ as the condition provides. It is necessary that $F$ is inextensible, so $F$ is inextensible
+  after $a$, and there it has finitely many instances $c_1,\dots,c_m$. Each of these necessarily
+  is $c_1$ or … or $c_m$. Since $F$ is weakly inextensible at $U$, it is necessary at $U$ that
+  whatever has $F$ is $c_1$ or … or $c_m$. So after the return whatever has $F$ is $rc_1$ or … or
+  $rc_m$. But after the return $F$ is the original relation at $V$, which therefore has at most
+  $m$ instances and is [[finite-relations|finite]]. Since $V$ was any object that can be reached,
+  Finite Inextensibility is necessary.

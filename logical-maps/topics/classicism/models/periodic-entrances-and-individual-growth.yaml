@@ -146,3 +146,35 @@ meets:
       rank stays the same, $g$ is one-to-one on $f(N)$, so it agrees there with a
       permutation $\pi$, and $gf$ agrees with $\pi f$ on $N$. An entrance has a higher rank
       than any loop, and only itself comes after it.
+  isomorphism-changes-a-truth-somewhere: >-
+    At the periodic object the loops are the integers. The proposition true at the even loops
+    has period $2$, and is false at the loop $1$. The operator is constant there, so it has
+    period $1$.
+  some-truth-lost-within-every-truth:
+    when: {diagram: free}
+    text: >-
+      Entities at the root have finite pins. For any finite $P\subset I$ some function $f:I\to
+      I$ is the identity on $P$ and merges two members of $I$ outside $P$. That these are sent
+      to different members of $I$ (and so not into the periodic object) is a truth that has a
+      finite pin and respects permutations; it is impossible afterwards.
+  movable-outputs:
+    when: {diagram: free}
+    text: >-
+      Let the finite set $P\subset I$ pin $S$ down, take $a,b,c$ in $I$ outside it and
+      exchange $a$ and $b$. This moves the proposition true at the loops $f$ with $f(c)=f(a)$,
+      and false after every entrance, to the one for $b$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the periodic object the sequence with the same
+    extension at every loop has period $1$, so every set of tuples is an actual extension and
+    the group is trivial. At the root the group is that of the permutations of $I$, which are
+    loops, with the subgroups fixing finitely many members of $I$. A set $E$ fixed by those that
+    fix each member of $P$ is the actual extension of the entity whose extension is $\pi E$ at a
+    loop agreeing on $P$ with a permutation $\pi$, and is empty at every other loop and at the
+    periodic object.
+  finitely-many-actual-individuals: >-
+    The root has one individual.
+  infinitely-many-individuals-somewhere: >-
+    The periodic object has the natural numbers as individuals, and every set of tuples is an
+    actual extension there, of an entity of period $1$.

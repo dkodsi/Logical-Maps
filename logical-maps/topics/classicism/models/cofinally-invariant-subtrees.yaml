@@ -71,6 +71,27 @@ meets:
     being empty.
   unique-retractions-everywhere: >-
     The arrows form a free monoid, so only the identity has a left inverse.
+  actual-world-isolated-everywhere: >-
+    Take the proposition true at the empty word alone. Its transport along any nonempty word is
+    empty, hence fixed by $h$, so it is admitted; and no nonempty word can be continued to the
+    empty one. There is one object.
+  exact-image-tests-everywhere: >-
+    The relation that holds of everything, except that it lacks $\bar y$ at one word $v$, is
+    admitted. After a word $w$ and then $b_n$ its transport still differs from the universal
+    relation only if $v$ begins with $w$ and then $b_n$, which for a given $w$ happens for at
+    most one $n$; and the universal relation is fixed by $h$. There is one object.
+  countable-family-without-join: >-
+    Let $f$ be a function for which $f\circ h\neq f$, and $j$ an index. Let $p_n$ be true only
+    at the word $b_n$ followed by $(f,j)$. The transport of an admitted entity along $b_n$ is
+    fixed by $h$ for all but finitely many $n$, so a proposition $z$ entailed by every $p_n$ is
+    true, for some $m$, at $b_m$ followed by $(f\circ h,j)$. Let $r$ be true only there. Both
+    kinds of proposition are admitted, since only one of the $b_n$ is concerned. Any set of
+    tuples may be the actual extension of an admitted entity here, so the property and the
+    pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take two one-letter words $b_0$ and $b_1$. A proposition true at one of them alone is
+    admitted, since its transport along $w$ followed by $b_n$ is fixed by $h$ in every case: it
+    is either bottom or true at the identity alone.
 arguments:
 - id: construction
   choice: uses

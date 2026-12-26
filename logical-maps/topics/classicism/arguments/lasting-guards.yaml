@@ -1,0 +1,12 @@
+id: lasting-guards
+requires:
+- truths-with-lasting-guards
+choice: free
+holds:
+- truths-are-nd-necessary
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $p$ be true, and let $q$ be a true proposition that entails $p$ and that stays false once
+  false. Wherever $q$ is possible it is true, and so $p$ is true: $\Box(\Diamond q\to p)$. So $q$
+  witnesses that $p$ is ND-necessary.

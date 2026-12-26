@@ -36,6 +36,30 @@ meets:
     Take the proposition true at the paths of even length. At any front the image of this
     proposition is given at almost all leaves by the proposition itself, or at almost all leaves
     by its negation. Moving on to the front with one branching node changes its truth value.
+  actual-world-isolated-everywhere: >-
+    At the trivial front take the proposition true at the empty path alone. Attaching any
+    nontrivial front leaves an extension along continuations of a nonempty path, so it becomes
+    empty. The same holds, by elementary equivalence, at the ultrapowers that are the other
+    fronts.
+  full-actual-extensions-everywhere: >-
+    The function gives an arbitrary set of tuples at each path; at a later front the domains and
+    extensions are those of an ultrapower.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target.
+  new-number-after-a-move: >-
+    Take propositions to be counted; there are infinitely many, those true at different fixed
+    lengths of path being different, and Łoś's theorem gives the condition on zero and successor
+    at every front. $V$ is the trivial front, where the numbers are the ordinary numerals. $X$
+    omits the $n$th numeral at the one-step path $n$ and is full elsewhere. After the front that
+    branches once, the class of the sequence of numerals is a number and lacks $X$.
+  ultrafilter-forecasts: >-
+    Agreement at almost all leaves of every front is the same as agreement on a tree of the kind
+    described, the children of a node being tested through $U$. The objects beyond the
+    evaluation point are ultrapowers.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
 arguments:
 - id: construction
   choice: uses
@@ -78,3 +102,46 @@ arguments:
     every number is a standard numeral and counts only properties with that many instances, and
     the Axiom of Infinity for propositions holds. Every other front is an ultrapower of the
     trivial one, so by the theorem of Łoś the same holds there.
+- id: lifting-rigid-subrelations-between-fronts
+  choice: uses
+  holds:
+  - necessary-weakly-rigid-power-r
+  - necessary-rigid-power-r
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  text: >-
+    On each path one of two given fronts stops first. In this model a relation is weakly rigid
+    just if its instances at every front are exactly the images of its present ones. For suppose
+    an instance at some front is not such an image; let a property hold of everything except, at
+    each leaf of that front, the value of that instance there. A present instance has that value
+    at a negligible set of leaves only, and two fronts agree on which sets of their common leaves
+    are negligible, so every present instance necessarily has the property. The converse is
+    immediate, and such images compose, so weakly rigid relations are rigid.
+
+
+    Now let $F$ be weakly rigid, and let $G'$ be a weakly rigid subrelation of its image at a
+    front $T$. Define a relation $G$ leaf by leaf at each front $S$. Where $S$ stops at or after
+    $T$, it holds of those instances of $F$ that are in the image of $G'$. Where $S$ stops before
+    $T$, it holds of those instances of $F$ there that go into $G'$ on continuing to $T$. Let $c$
+    be an instance of $G$ at $S$, and let $M$ be the front whose leaves are the earlier of the two
+    on each path. At a leaf of $M$ where $S$ stops first, take $c$ there; at one where $T$ stops
+    first, $G'$ has an instance there whose image is $c$, since $G'$ is weakly rigid. Together
+    these are an instance of $F$ at $M$, so the image of some present instance $x$ of $F$, since
+    $F$ is weakly rigid. At each leaf $x$ becomes an instance of $G'$, there or on continuing to
+    $T$. So $x$ is in $G$, and its image at $S$ is $c$. Conversely, the image of an instance of
+    $G$ is an instance of $G$, since $G'$ is persistent. So $G$ is rigid, and its image at $T$ is
+    $G'$. Hence every weakly rigid subrelation of the image of $F$ is the image of one of $F$, and
+    the property of being a weakly rigid, or a rigid, subrelation of $F$ is rigid. By Łoś's
+    theorem the same holds starting from any front.
+- id: comparing-two-fronts
+  choice: free
+  holds:
+  - necessary-modal-dot-three
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  text: >-
+    Suppose $\Box p$ is true and $q$ false at one front, and $\Box q$ is true and $p$ false at
+    another. At almost all leaves one of the two stops first, and the other continues it. Where
+    the first stops first, $p$ is true at the second; where the second does, $q$ is true at the
+    first. One of these cases occurs at a set of paths that is not negligible, and either
+    contradicts what was supposed. By Łoś's theorem the same holds at every front.

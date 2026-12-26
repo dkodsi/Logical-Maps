@@ -49,14 +49,16 @@ meets:
     text: >-
       At $W_1$ every set of the arrows $1_{W_1}$ and $c_n:0\mapsto n$ is pinned down by $\{0\}$; at $W_0$
       the sets of arrows pinned down by a finite set are infinitely many.
-  codomain-intensions:
-    when: {individuals: own}
-    text: The model is ideally full at both objects, and an intension whose value at an
-      arrow depends only on the arrow's codomain is pinned down by $\emptyset$.
+  codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's codomain is pinned down by
+    the empty set, so it belongs to the domain at each object; and the domains are subject to no
+    symmetry condition. This is so whether or not the points are the individuals.
   extensionally-full:
     when: {individuals: own}
-    text: Every intension at $W_1$ is in the domain (see the argument for Atomicity), so any
-      set of tuples is the extension at the identity of one of them.
+    text: >-
+      Every intension at $W_1$ is in the domain (see the argument for Atomicity), so any set
+      of tuples is the extension at the identity of one of them. At $W_0$ an intension that
+      depends only on the arrow's codomain is pinned down by the empty set.
   actual-world-pinned: >-
     The identity is the only arrow from $W_1$ to itself, so its singleton is pinned down by
     $\varnothing$: pinning compares only arrows with the same codomain.
@@ -68,6 +70,11 @@ meets:
   individuals-settled-for-analysis: >-
     (a): the model is ideally full and holds every intension depending only on the codomain, so it is
     extensionally full at every object, and the individuals at each object are countable (one, in the variant with one individual).
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      All functions between the two objects are arrows, so some arrow leads back from each;
+      every constant is relational and denotes top, and top is carried to top by every arrow.
 arguments:
 - when: {individuals: own}
   holds:

@@ -120,3 +120,17 @@ meets:
     At $r$, true at the sequences of arrows into $w$: after any arrow one can go to $w$, and to $v$.
   split-proposition-somewhere: >-
     At $r$, true at the sequences of arrows into $w$: after any arrow one can go to $w$, and to $v$.
+  trivial-isomorphisms-everywhere: >-
+    $l_0\circ f=l_1\circ f=1_w$, but $f\circ l_b\neq1_v$, and nothing leads back to $r$.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $w$, the arrow $f$ has a retraction, and the proposition true at $1_w$ alone is false
+    there; it is admitted, since the domains at $w$ and $v$ are full.
+  separated-retractions-somewhere: >-
+    At $w$, the arrow $f$ has the two retractions $l_0$ and $l_1$, and the proposition true at
+    the first alone is admitted, since the domains at $w$ and $v$ are full.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $w$, the arrow $f$ has the retractions $l_0$ and $l_1$, but $f\circ l_b\neq1_v$.
+  finitely-many-propositional-atoms: >-
+    There is one, true at the identity alone. A proposition true at some arrow to $U$ is true,
+    for some finite set of positions, at all the sequences that agree with it there; and a
+    condition on a further position, which leaves at least two choices, splits it.

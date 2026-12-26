@@ -92,11 +92,10 @@ meets:
       Definition D.3): for a set $R$ of tuples from the domains at an object $V$, the intension with value
       $R$ at every arrow out of $V$ into $V$ and $\varnothing$ at the arrows into the other object depends
       only on the codomain, so is pinned down by $\varnothing$; it is in the domain with extension $R$ at $1_V$.
-  codomain-intensions:
-    when: {individuals: own}
-    text: >-
-      The model is ideally full at both objects, and an intension whose value at an arrow depends only on
-      the arrow's codomain is pinned down by $\varnothing$ (Appendix D, the remark after Definition D.3).
+  codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's codomain is pinned down by
+    the empty set, so it belongs to the domain at each object; and the domains are subject to no
+    symmetry condition. This is so whether or not the points are the individuals.
   finitely-determined-left-inverses:
     when: {individuals: own}
     text: >-
@@ -113,6 +112,17 @@ meets:
   individuals-settled-for-analysis: >-
     (a): the model is ideally full and holds every intension depending only on the codomain, so it is
     extensionally full at every object, and the individuals at each object are countable (one, in the variant with one individual).
+  isomorphism-changes-a-truth: >-
+    Some permutation of $\mathbb N$ moves $0$; it is an invertible arrow from $W_0$ to itself.
+    The proposition true at the arrows to $W_0$ that fix $0$ is pinned by $0$, and is false
+    there. No symmetry is required. The operator has the same extension at every arrow to a
+    given object, so it is admitted.
+  retractions-in-a-truth: >-
+    Every arrow out of $W_0$ has a retraction, so the proposition true everywhere serves. An
+    arrow to $W_0$ is a permutation. For an arrow $h$ to $W_1$, $\pi_0\circ h$ is a permutation
+    $g$, and $g^{-1}\circ\pi_0$ is an arrow back that undoes $h$.
+  arrow-back-from-everywhere: >-
+    The arrow $\pi_0$ leads from $W_1$ to $W_0$.
 arguments:
 - when: {individuals: own}
   id: distinctness-at-root

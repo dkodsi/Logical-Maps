@@ -56,6 +56,13 @@ meets:
   finite-witness-tree: >-
     The signature demands determine the terminal systems first. All leaves receive
     the same attachments, so equal remaining heights give isomorphic pure subtrees.
+  supported-extensions-in-agreeing-universes:
+    when: {exits: periodic}
+    text: >-
+      In each factor every set of tuples is an actual extension at every object (at a periodic
+      object, take the sequence with the same extension at every loop). For $M_v$ take, at
+      every object of the ultraproduct, the ultrapower of the universe: every set of tuples in
+      it is an actual extension, and the group is trivial.
 sigma_scope: "any set-sized Σ"
 arguments:
 - id: forking-factors-dot-two

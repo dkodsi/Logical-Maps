@@ -126,6 +126,16 @@ meets:
     restrictions to $F$ under composition with permutations, of which there are finitely many. Only
     finitely many propositions being fixed by those permutations, no successor relation among infinitely
     many propositions is in the domain.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down, take points $a,b,c$ outside it, and exchange $a$ and
+    $b$. This moves the proposition that $c$ and $a$ have the same image to the one that $c$ and
+    $b$ have. The two differ, since every function is an arrow to the second object.
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ let $F$ hold of the propositions that $h(a)$ and $y$ have
+    the same image, for $y\ne h(a)$. Given $N$, let $h$ be an entrance to the second object that
+    sends all of $N$ and $a$ to one point $p$. Every $y\ne p$ is moved by a permutation that
+    fixes $p$, and the propositions for different $y$ differ, since every function with finite
+    image is a loop there.
 arguments:
 - holds:
   - atoms-are-self-atoms-r

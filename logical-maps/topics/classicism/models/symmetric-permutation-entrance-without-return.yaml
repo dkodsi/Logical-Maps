@@ -259,3 +259,37 @@ meets:
       The proposition that the number of the arrow's target is even, the objects being
       numbered in order from $0$. It is true at the identity arrow, and every object sees
       later ones of both kinds.
+  full-actual-extensions: >-
+    The actual extension is arbitrary and independent of the later ones.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type or, at the value *pins*, the
+    bottom element.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. The actual extension
+    is arbitrary and independent of the later ones, which may be empty, the empty extension
+    being symmetric.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  haecceity-disjunctions-here: >-
+    Each later object is entered by one arrow, which its symmetries leave unchanged, so $h\cdot
+    E$ is unchanged by them.
+  union-closed-domains-here: >-
+    The extensions are independent, arbitrary at $R$ and unchanged by the symmetries at later
+    objects; unions preserve this.
+  finitely-many-actual-individuals: >-
+    There is one individual at the root (at $R_0$, in the setting where the objects are
+    repeated).
+  finitely-many-actual-propositions:
+    when: {construction: [permutations, functions, pins]}
+    text: >-
+      The arrows out of $R$ are its identity and $j$, so there are four propositions.
+  infinitely-many-individuals-somewhere:
+    when: {construction: [permutations, functions, repeated]}
+    text: >-
+      $V$ (or $V_0$) has infinitely many individuals. The entity whose extension at every
+      arrow is the set of properties with finite actual extension at its target is symmetric
+      and needs no pin.
+  finitely-many-propositional-atoms:
+    when: {construction: [permutations, functions, pins]}
+    text: >-
+      There are two arrows out of $R$, its identity and $j$, and so two atoms.

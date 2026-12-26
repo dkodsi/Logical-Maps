@@ -37,6 +37,44 @@ meets:
   disjoint-persistent-propositions: >-
     Take the propositions at $A$ that are true at $E_0$ only and at $E_1$ only. A sink sees only
     itself, so each stays true wherever it is true.
+  full-actual-extensions-everywhere: >-
+    The extensions at $A$, at $B$ and at the sinks are arbitrary sets of tuples.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target.
+  finite-after-a-returned-move-everywhere: >-
+    From $A$ go to $B$ and return. At $B$ take the identity: inextensible relations are finite
+    there, by the omission of one tuple at each entrance $H_i$, with $R$ as the return. At the
+    sinks every type is finite.
+  countable-family-without-join-somewhere: >-
+    At $B$, let $p_k$ be true exactly after $k+2$ successive entrances $H_i$, with all
+    $A$-entities false. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the
+    greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true wherever
+    $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be false
+    there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond the
+    entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being
+    true after almost every entrance only where $z$ is, and incompatible with each $p_k$, since
+    $k(n)\ne k$ for almost all $n$. At the later stage every set of tuples may be an actual
+    extension.
+  isolated-incomparable-arrows: >-
+    Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only arrow
+    is its identity, and an entity has an arbitrary component at each sink.
+  supported-extensions-in-agreeing-universes: >-
+    At $A$ the extension of an entity is chosen freely, at $B$ a table with the same entry
+    everywhere is admitted, and the sinks are full. So every set of tuples is an actual
+    extension. Take the universe itself, and a trivial group, at each object.
+  finite-types-somewhere: >-
+    Each $E_n$ is the full one-world model on one individual.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  infinitely-many-propositions: >-
+    A proposition at $A$ may have any truth values at the infinitely many sinks.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $A$ of natural numbers there is the proposition of $A$, the
+    evaluation object, true at just the sinks $E_n$ with $n$ in that set. Every set of tuples is
+    an actual extension. Finite Rigidity follows from [[necessary-finite-inextensibility-r]],
+    which is proved separately for this model.
 settings:
   construction: >-
     The [[core-and-stages|stages]] are $A$, where the model is evaluated, $B$, and infinitely many

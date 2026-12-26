@@ -87,10 +87,22 @@ conditions:
     is moved by a member $\sigma$ of the symmetry group that fixes $p$, with $\sigma\circ h$ again an
     arrow.
 - id: moved-instances
-  text: There is a necessarily instantiated entity $F$ of some type $\sigma t$ in the domain at the
-    evaluation object such that, for every finite set $N$ of points of the pinning base there, some arrow $h$ out of
-    the evaluation object has every member of $F$'s extension at $h$ moved by a member $g$ of the
-    symmetry group of $h$'s codomain that fixes $h(N)$ pointwise, with $g\circ h$ again an arrow.
+  text: >-
+    There is a necessarily instantiated entity $F$ of some type $\sigma t$ at the evaluation
+    object such that, for every entity $G$ of that type there, some world $h$ that counts for
+    necessity there has every member of $F$'s extension at $h$ sent to something else by a
+    permutation of the domain that preserves $G$'s extension at $h$. (The usual case: entities
+    are [[symmetry-constraint|symmetric]] and [[pinning|pinned down]] by small sets of points,
+    and for every pinning set $N$ there is an arrow $h$ (where tables are compared by a filter,
+    one in every large set of the arrows compared) such that each member of $F$'s extension at
+    $h$ is moved by a symmetry $g$ of $h$'s target that fixes $h(N)$ pointwise, with $g\circ h$
+    again an arrow. If the model is obtained by compactness from models with the same true pure
+    sentences, this is required of those.) The worlds that *count for necessity* at an object
+    are such that a proposition is necessary there if and only if it is true at all of them; in
+    an action model they are the arrows out of the object. Where tables are compared by a filter
+    or on broad trees, no single arrow counts, and "some world that counts" may be read as some
+    arrow in each large set. In a Boolean-valued model the worlds include all choices of the
+    generic filter that reads the values.
 - id: rigid-haecceity-disjunctions
   text: At every object reachable from the evaluation point, the rigid relations of each relational type
     are exactly the intensions $k\mapsto k\cdot E$, the disjunctions of the haecceities of the members
@@ -617,11 +629,773 @@ conditions:
     point. In particular, any necessary closed pure sentence here holds there.
 - id: pin-amalgamation
   text: >-
-    At every reachable site, including the source, entailment at each relational type is
-    rowwise inclusion. Ordinary rows admit exactly the pinned target-equivariant tables.
-    Pins admit joint enlargements. Write $f\equiv_S k$ for equal restrictions to $S$
-    at fixed target and labels, preserved by target symmetries. Source symmetries act by
-    precomposition. Fixers of a family pin $S$ preserve its current extension. For
-    $f\equiv_S k$ and pins $T,U$ containing $S$, some source symmetry $\pi$ fixing
-    $S$ pointwise and some arrow $a$ satisfy $a\equiv_T f$ and $a\pi\equiv_U k$. Remaining rows are independent
-    of ordinary rows and closed under arbitrary pointwise unions and intersections.
+    At every reachable object, the evaluation object included, one entity of a relational type
+    entails another just when its extension at every arrow is included in the other's. The
+    arrows out of the object are of two kinds, *ordinary* and *other*. The extensions of an
+    entity at ordinary arrows form a table that has a pin, two arrows $f,g$ with $f\equiv_S g$
+    (they agree on $S$, and have the same target and labels) getting the same extension if $S$
+    is the pin, and that respects the symmetries of the arrows' targets. Conversely the admitted
+    tables include, for every property $F$ of such entities in the domain that has a pin $S$,
+    the table whose extension at $f$ is the union of the extensions $X(g)$, for $X$ in the
+    actual extension of $F$ and $g\equiv_S f$, and likewise with intersections for unions. Any
+    two pins are included in a third. The relation $\equiv_S$ is preserved by the symmetries of
+    the target. The symmetries of the object act by precomposition, and those that fix a pin $S$
+    of a property leave its actual extension unchanged. Whenever $f\equiv_S k$ and $T,U$ are
+    pins that include $S$, there are a symmetry $\pi$ of the object that fixes $S$ pointwise and
+    an arrow $a$ with $a\equiv_T f$ and $a\pi\equiv_U k$. The extensions at other arrows are
+    independent of those at ordinary ones, and may be any from a family closed under all unions
+    and intersections.
+- id: actual-world-isolated-everywhere
+  text: >-
+    At the evaluation object, and at the target of every arrow out of it, some proposition $a$
+    in the domain is true and entails every truth there, and no world outside $a$ sees a world
+    in $a$: once false, $a$ is false for good. (So it is when the proposition true at the
+    identity alone is in the domain and no arrow but the identity has a left inverse.) In a
+    model that is not literally an action model, the last clause says that, necessarily, $a$ is
+    impossible if false; in a Boolean-valued model, that these claims have value one. Where a
+    model is obtained by compactness, this is asked of the models it is obtained from: no
+    constant of Σ occurs in the principles concerned.
+- id: truths-with-lasting-guards
+  text: >-
+    Every true proposition at the evaluation object is entailed by a true proposition in the
+    domain that, once false, is false at every later arrow. In a model that is not literally an
+    action model, “arrow” means “world seen”, sets of worlds that necessity disregards are left
+    out, and “false at every later arrow” means “impossible”.
+- id: truths-with-lasting-guards-everywhere
+  text: >-
+    At the evaluation object, and at the target of every arrow out of it, every true proposition
+    is entailed by a true proposition in the domain that, once false, is false at every later
+    arrow. In a model that is not literally an action model, “arrow” means “world seen”, sets of
+    worlds that necessity disregards are left out, and “false at every later arrow” means
+    “impossible”.
+- id: actual-world-regained-at-a-loss
+  text: >-
+    At the evaluation object some proposition $a$ in the domain is true and entails every truth;
+    and for every arrow $h$ at which $a$ is false, some true proposition in the domain at the
+    target of $h$ is impossible at every later arrow at which $a$ is true again. In a model that
+    is not literally an action model, “arrow” means “world seen”, and sets of worlds that
+    necessity disregards are left out.
+- id: actual-world-regained-at-a-loss-everywhere
+  text: >-
+    At the evaluation object, and at the target $V$ of every arrow out of it, some proposition
+    $a$ in the domain is true and entails every truth there; and for every arrow $h$ out of $V$
+    at which $a$ is false, some true proposition in the domain at the target of $h$ is
+    impossible at every later arrow at which $a$ is true again. In a model that is not literally
+    an action model, “arrow” means “world seen”, and sets of worlds that necessity disregards
+    are left out.
+- id: undivided-actual-world-everywhere
+  text: >-
+    At the evaluation object, and at the target $V$ of every arrow out of it, some proposition
+    $a$ in the domain is true, and after no arrow $h$ out of $V$ does a proposition in the
+    domain at the target of $h$ separate two arrows $k,k^{\prime}$ for which $a$ is true at both
+    $k\circ h$ and $k^{\prime}\circ h$. In a model that is not literally an action model, the
+    second clause says that, for every world $h$ seen (sets of worlds that necessity disregards
+    left out) and every proposition $q$ in the domain there, $a$ necessarily entails $q$ or
+    necessarily entails $\neg q$.
+- id: retractions-in-a-truth
+  text: >-
+    The model is an action model, and some proposition in the domain at the evaluation object
+    contains the identity and otherwise only arrows with a retraction.
+- id: retractions-in-a-truth-everywhere
+  text: >-
+    The model is an action model, and at the evaluation object, and at the target of every arrow
+    out of it, some proposition in the domain contains the identity and otherwise only arrows
+    with a retraction.
+- id: some-truth-lost-within-every-truth
+  text: >-
+    For every true proposition $p$ at the evaluation object there is an arrow at which $p$ is
+    true and some truth of the evaluation object is impossible. (For instance: domains are
+    pinned by the sets in an ideal, and for each such set some arrow agrees with the identity on
+    it but merges two points outside it that no later arrow separates.) In a model that is not
+    literally an action model the arrow must be one, or belong to a set, that necessity does not
+    disregard; where a model is obtained by compactness, this is asked of the models it is
+    obtained from.
+- id: isomorphism-changes-a-truth
+  text: >-
+    Some proposition in the domain at the evaluation object is true at the identity and false at
+    an invertible arrow, and the domain there contains the operator that holds, at each arrow
+    $k$, of the propositions at the target $U$ of $k$ that are true at every invertible arrow
+    out of $U$. (On some class of arrows that is closed under following by invertible arrows and
+    does not contain the identity, it may instead hold just of the true propositions.) Where the
+    model is an ultraproduct or is obtained by compactness, this is asked of the models it is
+    obtained from; in other models that are not literally action models, the invertible arrows
+    are those that act on entities and have an inverse.
+- id: isomorphism-changes-a-truth-somewhere
+  text: >-
+    At the evaluation object, or at the target $V$ of some arrow out of it, some proposition in
+    the domain is true at the identity and false at an invertible arrow out of $V$, and the
+    domain at $V$ contains the operator that holds, at each arrow $k$, of the propositions at
+    the target $U$ of $k$ that are true at every invertible arrow out of $U$. (On some class of
+    arrows that is closed under following by invertible arrows and does not contain the
+    identity, it may instead hold just of the true propositions.) Where the model is an
+    ultraproduct or is obtained by compactness, this is asked of the models it is obtained from;
+    in other models that are not literally action models, the invertible arrows are those that
+    act on entities and have an inverse.
+- id: returning-arrow-outside-a-truth-somewhere
+  text: >-
+    The model is an action model, and at the evaluation object, or at the target of some arrow
+    out of it, some true proposition in the domain is false at an arrow that has a retraction.
+- id: separated-retractions-somewhere
+  text: >-
+    At the evaluation object, or at the target of some arrow out of it, some arrow has two
+    retractions that some proposition in the domain at its target separates.
+- id: noninvertible-retracted-arrow-somewhere
+  text: >-
+    At the evaluation object, or at the target of some arrow out of it, some arrow has a
+    retraction but is not invertible.
+- id: new-kind-of-point
+  text: >-
+    The domain at the evaluation object contains a property $Y$ of propositions such that (a)
+    for each proposition $z$ there, some true proposition $q$ there is such that $Y$ holds of
+    $z$ at every arrow at which $q$ is ND-possible; and (b) for every true proposition $q$
+    there, some arrow $h$ is such that $q$ is ND-possible at $h$ and $Y$ fails at $h$ of some
+    proposition in the domain at its target.
+- id: every-move-undone
+  text: >-
+    After every arrow $h$ out of the evaluation object that necessity does not disregard, some
+    further move carries $h\cdot x$ back to $x$, or to the image of $x$ in an elementary
+    extension of the model, for all entities $x$ of the evaluation object at once. (Where moves
+    are compared along a filter, the further moves with this effect must not be negligible.)
+- id: arrow-back-from-everywhere
+  text: >-
+    The model is an action model, and from the target of every arrow out of the evaluation
+    object there is an arrow back to the evaluation object.
+- id: full-actual-extensions
+  text: >-
+    At the evaluation object every set of tuples from the domains there is the extension of some
+    entity there. More generally, the sets may be taken in a universe $M$ that satisfies Zermelo
+    set theory with Choice (the universe of sets, a set model of the theory, or a forcing
+    extension read through names or Boolean values): the domains are then sets of $M$, and the
+    extensions of the relational entities are exactly the sets of tuples in $M$. If the model is
+    an ultraproduct or is obtained by compactness, this is required of each factor. (Unlike
+    extensionally-full, the model need not be an action model.)
+- id: full-actual-extensions-everywhere
+  text: >-
+    What full-actual-extensions says of the evaluation object holds at every world that counts
+    for necessity there, the universe of sets being allowed to vary with the world. (Unlike
+    extensionally-full, the model need not be an action model.) The worlds that *count for
+    necessity* at an object are such that a proposition is necessary there if and only if it is
+    true at all of them; in an action model they are the arrows out of the object. Where tables
+    are compared by a filter or on broad trees, no single arrow counts, and "every world that
+    counts" may be read as every arrow of some large set. In a Boolean-valued model the worlds
+    include all choices of the generic filter that reads the values.
+- id: uniform-well-orders
+  text: >-
+    For each type there is an entity $R$ at the evaluation object whose extension, at every
+    world that counts for necessity there, is a well-order of the domain of that type at the
+    world: every nonempty extension that a property has there contains a least element. (In a
+    Boolean-valued model, all this has value one.) If the model is an ultraproduct or is
+    obtained by compactness, this is required of each factor. The usual case: a table is
+    admitted that has at every arrow one well-order, chosen outside the model, of the domain at
+    the arrow's target. The model need not be an action model. The worlds that *count for
+    necessity* at an object are such that a proposition is necessary there if and only if it is
+    true at all of them; in an action model they are the arrows out of the object. Where tables
+    are compared by a filter or on broad trees, no single arrow counts, and "every world that
+    counts" may be read as every arrow of some large set. In a Boolean-valued model the worlds
+    include all choices of the generic filter that reads the values.
+- id: movable-outputs
+  text: >-
+    There is an entity $U$ of some type $\sigma\tau t$ at the evaluation object that relates
+    everything there to something, such that for every entity $S$ of that type some $x$ of type
+    $\sigma$ has the following property: each $y$ to which $U$ relates $x$ is sent to something
+    else by some permutation $\pi$ of the domains that fixes $x$ and preserves the extension of
+    $S$ there. (Two usual cases. If two distinct entities $a$ and $b$ of one type are exchanged
+    by a symmetry of the model (an arrow, or a member of an external group) that preserves the
+    extension of $S$, let $U$ relate a property $X$ to its instances, or to everything if it has
+    none, and let $x$ be $\lambda z(z=a\lor z=b)$, which such a symmetry fixes because it is
+    defined from $a$ and $b$ symmetrically. And if $S$ is always fixed by the symmetries that
+    fix some small set, it is enough that some $\pi$ among these fixes $x$ and moves $y$.)
+- id: movable-outputs-somewhere
+  text: >-
+    What movable-outputs says of the evaluation object holds at some world that counts for
+    necessity there. The worlds that *count for necessity* at an object are such that a
+    proposition is necessary there if and only if it is true at all of them; in an action model
+    they are the arrows out of the object. Where tables are compared by a filter or on broad
+    trees, no single arrow counts, and "some world that counts" may be read as some arrow in
+    each large set.
+- id: exchangeable-classes
+  text: >-
+    The entities of relational type at the evaluation object $W$ are
+    [[symmetry-constraint|symmetric]] under a group of arrows $W\to W$ and [[pinning|pinned
+    down]] by certain sets of points, any two of which are included in a third. For some type
+    $\sigma t$ and every pinning set $P$, some entity of the type has an extension $E$ such that
+    for every pinning set $S\supseteq P$ there are symmetries $g$ and $g'$ and an arrow $f:W\to
+    W$ with: $g$ fixes $P$ pointwise and $g\cdot E=E$; $f$ agrees with the identity on $S$;
+    $g'\circ f$ agrees with $f$ on $g[S]$; and $g'\cdot E\ne E$. (Agreement on a set includes
+    agreement about which of its points are lost, and in any labels the arrows carry; the
+    symmetries carry the trivial label. Where entities are tables compared by a filter or on a
+    tree, $g$, $f$ and $g'\circ f$ must be arrows at which an entity's extension does not depend
+    on the table chosen for it.)
+- id: exchangeable-classes-somewhere
+  text: >-
+    What exchangeable-classes says of the evaluation object holds at some object reachable from
+    it by an arrow that counts for necessity. The worlds that *count for necessity* at an object
+    are such that a proposition is necessary there if and only if it is true at all of them; in
+    an action model they are the arrows out of the object. Where tables are compared by a filter
+    or on broad trees, no single arrow counts, and "some world that counts" may be read as some
+    arrow in each large set.
+- id: spare-points
+  text: >-
+    The entities of relational type at every reachable object are exactly the assignments of
+    extensions to arrows that are [[symmetry-constraint|symmetric]] and [[pinning|pinned down]]
+    by fewer than $\kappa$ points, for a fixed $\kappa\in\{\aleph_0,\aleph_1\}$; the arrows may
+    also carry labels, unchanged by the symmetries, on which the extensions depend without
+    restriction, a separate pinning set being allowed for each label. Every individual is fixed
+    by all the symmetries that fix some set of fewer than $\kappa$ points (as when the
+    individuals are the points, or are moved by no symmetry). For every reachable object $W$,
+    every target $V$, every label and every set $N$ of fewer than $\kappa$ points of $W$: (1)
+    the arrows $W\to V$ with the label fall into fewer than $\kappa$ classes, if two are put
+    together when a symmetry of $V$ after the one agrees on $N$ with the other; and (2) for each
+    $\lambda<\kappa$ there is a set $N'\supseteq N$ of fewer than $\kappa$ points such that for
+    every such arrow $f$ and every set $Q$ of at most $\lambda$ points of $V$, some symmetry of
+    $V$ that fixes $f(N)$ pointwise carries $Q$ into the union of $f(N')$ and the points fixed
+    by all symmetries of $V$. The number of objects is finite.
+- id: omission-after-fresh-moves
+  text: >-
+    At every object $V$ that can be reached from the evaluation object, either every type has
+    finitely many entities, or the following holds. Let $F$ be an entity of relational type at
+    $V$ and $E$ an infinite set of members of its actual extension. Then there are distinct
+    members $b_0,b_1,\dots$ of $E$, moves $h_0,h_1,\dots$ from $V$ to itself (each $h_n$ may be
+    a family of moves), and an entity $X$ at $V$, such that: (a) after $h_n$, $F$ holds of $b_n$
+    itself; (b) after $h_n$, $X$ does not hold of $b_n$ itself; (c) $X$ necessarily holds of
+    every tuple of $V$; (d) nothing that is false after every $h_n$ is necessary at $V$. (Since
+    $h_n$ leads back to $V$, $b_n$ is also a tuple of the object it leads to. In (a) and (b)
+    that tuple is meant, and not what $b_n$ becomes after $h_n$, of which $X$ does hold, by
+    (c).) A single $h_n$ need only act on the tables that represent entities, not on the
+    entities themselves. Where the entities at an object are those of a model of set theory,
+    'finite', 'infinite' and 'sequence' are understood in that model.
+- id: omission-after-fresh-moves-here
+  text: >-
+    At the evaluation object $V$, either every type has finitely many entities, or the following
+    holds. Let $F$ be an entity of relational type at $V$ and $E$ an infinite set of members of
+    its actual extension. Then there are distinct members $b_0,b_1,\dots$ of $E$, moves
+    $h_0,h_1,\dots$ from $V$ to itself (each $h_n$ may be a family of moves), and an entity $X$
+    at $V$, such that: (a) after $h_n$, $F$ holds of $b_n$ itself; (b) after $h_n$, $X$ does not
+    hold of $b_n$ itself; (c) $X$ necessarily holds of every tuple of $V$; (d) nothing that is
+    false after every $h_n$ is necessary at $V$. (Since $h_n$ leads back to $V$, $b_n$ is also a
+    tuple of the object it leads to. In (a) and (b) that tuple is meant, and not what $b_n$
+    becomes after $h_n$, of which $X$ does hold, by (c).) A single $h_n$ need only act on the
+    tables that represent entities, not on the entities themselves. Where the entities at an
+    object are those of a model of set theory, 'finite', 'infinite' and 'sequence' are
+    understood in that model.
+- id: omission-with-returns
+  text: >-
+    At every object $V$ that can be reached from the evaluation object, either every weakly
+    inextensible relation has finitely many instances, or there are entrances $h_i$ from $V$,
+    compared modulo a proper filter on the indices $i$ that contains sets $D_0\supseteq
+    D_1\supseteq\cdots$ with empty intersection (for instance the filter of cofinite sets of
+    natural numbers, or any larger one), such that: (1) what is necessary at $V$ is true after
+    $h_i$ for almost all $i$; and after $h_i$ there is a return such that for each entity $x$ of
+    $V$, for almost all $i$, the return takes the image of $x$ after $h_i$ back to $x$, and what
+    is necessary after $h_i$ is true after the return; (2) if $A$ is in the filter, and $b_i$ is
+    a tuple available after $h_i$ for each $i\in A$, and each tuple of $V$ is what $b_i$ returns
+    to for only negligibly many $i$, then some $X$ at $V$ necessarily holds of every tuple of
+    $V$ but for no $i\in A$ holds of $b_i$ after $h_i$ (one takes $X$ to fail, after $h_i$, only
+    of tuples that return to the same thing as $b_i$); (3) for each tuple $x$ of $V$ and almost
+    all $i$, some entity $T$ available after $h_i$ necessarily holds of every tuple there that
+    does not return to $x$, but after the return does not hold of $x$. Where the entities at an
+    object are those of a model of set theory, 'finite', 'infinite' and 'sequence' are
+    understood in that model.
+- id: omission-with-returns-here
+  text: >-
+    At the evaluation object $V$, either every weakly inextensible relation has finitely many
+    instances, or there are entrances $h_i$ from $V$, compared modulo a proper filter on the
+    indices $i$ that contains sets $D_0\supseteq D_1\supseteq\cdots$ with empty intersection
+    (for instance the filter of cofinite sets of natural numbers, or any larger one), such that:
+    (1) what is necessary at $V$ is true after $h_i$ for almost all $i$; and after $h_i$ there
+    is a return such that for each entity $x$ of $V$, for almost all $i$, the return takes the
+    image of $x$ after $h_i$ back to $x$, and what is necessary after $h_i$ is true after the
+    return; (2) if $A$ is in the filter, and $b_i$ is a tuple available after $h_i$ for each
+    $i\in A$, and each tuple of $V$ is what $b_i$ returns to for only negligibly many $i$, then
+    some $X$ at $V$ necessarily holds of every tuple of $V$ but for no $i\in A$ holds of $b_i$
+    after $h_i$ (one takes $X$ to fail, after $h_i$, only of tuples that return to the same
+    thing as $b_i$); (3) for each tuple $x$ of $V$ and almost all $i$, some entity $T$ available
+    after $h_i$ necessarily holds of every tuple there that does not return to $x$, but after
+    the return does not hold of $x$. Where the entities at an object are those of a model of set
+    theory, 'finite', 'infinite' and 'sequence' are understood in that model.
+- id: finite-after-a-returned-move-everywhere
+  text: >-
+    For every object $V$ that can be reached from the evaluation object and every inextensible
+    relation $F$ at $V$, there are a move $a$ from $V$ to some object $U$ (possibly the
+    identity) and a return $r$ from $U$ to $V$ such that $r$ after $a$ takes $F$ back to $F$,
+    what is necessary at $V$ is true after $a$, what is necessary at $U$ is true after $r$, and
+    at $U$ every inextensible relation has finitely many instances. The moves $a$ and $r$ may
+    depend on $F$.
+- id: finite-after-a-returned-move
+  text: >-
+    For the evaluation object $V$ and every inextensible relation $F$ at $V$, there are a move
+    $a$ from $V$ to some object $U$ (possibly the identity) and a return $r$ from $U$ to $V$
+    such that $r$ after $a$ takes $F$ back to $F$, what is necessary at $V$ is true after $a$,
+    what is necessary at $U$ is true after $r$, and at $U$ every inextensible relation has
+    finitely many instances. The moves $a$ and $r$ may depend on $F$.
+- id: missed-entity
+  text: >-
+    An entity assigns an extension to each arrow, is [[pinning|pinned down]] by some set of
+    points, and respects the symmetries of the objects; there may also be exits at which it
+    takes values of another kind. At the evaluation object $V$ there are a type $\sigma$, an
+    object $W$ and an entity $b$ of type $\sigma$ at $W$ such that every set $N$ that can pin
+    down an entity at $V$ has arrows $i:V\to W$ and $m:W\to V$ for which: $m\circ i$ agrees on
+    $N$ with a symmetry of $V$; some property at $V$ necessarily holds of every entity of type
+    $\sigma$ at $V$, but at $i$ does not hold of $b$; and some property at $W$ necessarily holds
+    of every entity of type $\sigma$ at $W$ other than $b$, but at $m$ does not hold of some
+    entity of $V$. (Typically $b$ is an individual that is never the image of anything from $V$,
+    and $m$ takes $b$ to something that is not the image of anything else.)
+- id: missed-entity-somewhere
+  text: >-
+    An entity assigns an extension to each arrow, is [[pinning|pinned down]] by some set of
+    points, and respects the symmetries of the objects; there may also be exits at which it
+    takes values of another kind. At some object $V$ that can be reached from the evaluation
+    object there are a type $\sigma$, an object $W$ and an entity $b$ of type $\sigma$ at $W$
+    such that every set $N$ that can pin down an entity at $V$ has arrows $i:V\to W$ and $m:W\to
+    V$ for which: $m\circ i$ agrees on $N$ with a symmetry of $V$; some property at $V$
+    necessarily holds of every entity of type $\sigma$ at $V$, but at $i$ does not hold of $b$;
+    and some property at $W$ necessarily holds of every entity of type $\sigma$ at $W$ other
+    than $b$, but at $m$ does not hold of some entity of $V$. (Typically $b$ is an individual
+    that is never the image of anything from $V$, and $m$ takes $b$ to something that is not the
+    image of anything else.)
+- id: new-number-after-a-move
+  text: >-
+    For some type $\sigma$ it is necessary that zero is not a successor and that successor is
+    injective on the numbers of type $\sigma$. At some object $V$ that can be reached from the
+    evaluation object some property necessarily holds of every number of that type at $V$, but
+    after some further move there is a number of which it does not hold.
+- id: recovering-returns
+  text: >-
+    From the root, where the model is evaluated, entrances lead to sites, and from each site a
+    return leads back to the root or to an [[reduced-returns|ultrapower]] of it. (1) What is
+    necessary at the root is what is true there and, for almost every entrance, necessary at the
+    site it leads to. (2) Every entity $x$ of the root is taken by almost every entrance to an
+    entity whose return is $x$ (or the image of $x$ in the ultrapower). (3) Every other move at
+    a site leaves unchanged what an entity returns to. (4) For any choice of a set of tuples at
+    the root and, for each entrance, of a set of tuples at each world of the site it leads to,
+    if the latter sets respect the symmetries of the site, then some relation of the root has
+    these extensions there.
+- id: ultrafilter-forecasts
+  text: >-
+    At every object that can be reached, the entities of each relational type are given by
+    tables that assign a set of tuples to each finite sequence of moves of certain kinds. (Where
+    one move undoes another, sequences are taken with such pairs cancelled; so which moves may
+    continue a sequence can depend on the sequence.) Each move is either *tested individually*,
+    or is one of countably many entrances tested through a free ultrafilter $U$: two tables give
+    the same entity just if they agree throughout some tree of sequences that contains the empty
+    one and, with each sequence, its continuation by every individually tested move and by
+    $U$-almost every entrance. All tables are admitted, or all that are fixed by the members of
+    a group that fix some countable set of points. (The entities may instead be pairs of such
+    entities and entities of a second model of the same kind, possibly inside a model of set
+    theory; or the object may be an ultrapower of one of this kind.)
+- id: exact-image-tests-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). At every object reachable from the evaluation point: for every
+    relation $F$ in the domain there, with actual extension $E$, every arrow $h$ out of that
+    object and every tuple $\bar y$ at the target of $h$ that is not in $h\cdot E$, some
+    relation in the domain has every member of $k\cdot E$ in its extension at each arrow $k$ and
+    does not have $\bar y$ in its extension at $h$. Here $k\cdot E$ is the set of transports
+    along $k$ of the members of $E$.
+- id: rigid-lifts
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). For every arrow $h$ out of the evaluation object, every rigid
+    relation at the target of $h$ is the transport along $h$ of a rigid relation at the
+    evaluation object.
+- id: rigid-subrelation-lifts
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). For every rigid relation $F$ at the evaluation object and every
+    arrow $h$ out of it, every rigid relation at the target of $h$ that entails $h\cdot F$ is
+    the transport along $h$ of a rigid relation at the evaluation object that entails $F$.
+- id: rigid-subrelation-lifts-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). At every object reachable from the evaluation point: for every
+    rigid relation $F$ there and every arrow $h$ out of that object, every rigid relation at the
+    target of $h$ that entails $h\cdot F$ is the transport along $h$ of a rigid relation at that
+    object that entails $F$.
+- id: unlifted-rigid-subrelation
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). There are a rigid relation $F$ at the evaluation object, an arrow
+    $h$ out of it, a rigid relation $G$ at the target of $h$ that entails $h\cdot F$, and a
+    property $Z$ in the domain at the evaluation object such that $Z$ holds of $k\cdot X$ at
+    $k$, for every arrow $k$ out of the evaluation object and every rigid $X$ there that entails
+    $F$, but does not hold of $G$ at $h$.
+- id: forced-limit-member
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). There are a relation $F$ at the evaluation object with actual
+    extension $E$, arrows $g$ and $k$ with composite $h=k\circ g$, and a tuple $\bar y$ in the
+    extension of $F$ at $h$, such that: (a) $j\cdot E$ is included in the extension of $F$ at
+    $j$, for every arrow $j$ out of the evaluation object; (b) whenever a tuple $\bar z$ is in
+    the extension of $F$ at an arrow $j$ but not in $j\cdot E$, there is a set of arrows $i$
+    with $\bar z\in i\cdot E$ such that every relation in the domain that has $\bar z$ in its
+    extension at all of them has it in its extension at $j$; and (c) some relation in the domain
+    at the target of $g$ has, at each arrow $m$ out of that object, the transport along $m$ of
+    every member of the extension of $F$ at $g$, but does not have $\bar y$ at $k$.
+- id: unattainable-images
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). There are a set $E$ of tuples that is the actual extension of a
+    relation at the evaluation object, and a set $H$ of arrows out of it, such that (a) no
+    relation in the domain with actual extension $E$ has extension exactly $h\cdot E$ at every
+    $h$ in $H$; while (b) for each $h$ in $H$ and each tuple $\bar y$ at its target that is not
+    in $h\cdot E$, some relation in the domain has every member of $k\cdot E$ in its extension
+    at each arrow $k$ and does not have $\bar y$ at $h$.
+- id: direct-images
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). For every relation in the domain at the evaluation object, with
+    actual extension $E$, the intension whose extension at each arrow $k$ is $k\cdot E$, the set
+    of transports along $k$ of the members of $E$, is in the domain.
+- id: independent-unit-extensions-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). At every object reachable from the evaluation point: every arrow
+    out of it that has a left inverse is invertible; and for each set $E$ of tuples that is the
+    actual extension of a relation there, some relation in the domain has extension $u\cdot E$
+    at each invertible arrow $u$ and empty extension at every other arrow, and some relation in
+    the domain has the same extensions at the invertible arrows and holds of everything at every
+    other arrow.
+- id: single-occurrences-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). At every object reachable from the evaluation point: every
+    relation in the domain, other than $\bot$, is entailed by one in the domain that holds of a
+    single tuple at a single arrow $h$, and of nothing elsewhere, where for each arrow $k$ out
+    of that object there is at most one arrow $m$ with $m\circ k=h$.
+- id: loops-and-one-return
+  text: >-
+    The evaluation object is a root, and every other object reachable from it is a site or a
+    root of the same kind. (a) An entity of relational type at a root is an arbitrary actual
+    extension together with a further part. It need not have a value at any one entrance: what
+    is necessary at a root is what holds there and at almost every site. The weakly rigid
+    relations at a root all have finite actual extensions. (If the objects are built in
+    different universes of sets, *finite* is meant in the sense of the universe of the object
+    concerned.) (b) At each site there are a group of loops and one return $J$ to a root, with
+    $J\circ g=J$ for each loop $g$, and everything else reached from the site is reached through
+    $J$. An entity of relational type at the site is an arbitrary extension at each loop
+    together with an arbitrary entity at the root, its transport along $J$.
+- id: pure-named-constant
+  text: >-
+    Some relational constant of Σ denotes, at the evaluation object, the same entity as some
+    closed pure term of its type, for instance the top or the bottom element.
+- id: pure-names
+  text: >-
+    Every relational constant of Σ denotes the same entity as some closed pure term of its type;
+    and either Σ has no individual constants or there is exactly one individual at the
+    evaluation object.
+- id: arrows-back-fixing-names
+  text: >-
+    The model is an action model, its domains perhaps restricted. After every arrow $h$ out of
+    the evaluation object, whatever its target, there is an arrow $k$ back to the evaluation
+    object such that $k\circ h$ leaves the denotation of every constant of Σ unchanged.
+- id: witnesses-glued
+  text: >-
+    The model is an action model, its domains perhaps restricted, and the constants of Σ are
+    [[gluing|glued]]. For every pure formula $P$ true of some entities at the evaluation object,
+    and every matching list of distinct constants of Σ, an arrow $f$ out of the evaluation
+    object has been chosen, together with entities at its target of which $P$ is true there, and
+    the constants are so interpreted that $f$ carries each of them to the corresponding one of
+    these entities.
+- id: later-witnesses-glued
+  text: >-
+    The model is an action model, its domains perhaps restricted, and the constants of Σ are
+    [[gluing|glued]]. For every pure formula $P$ true of some entities at any object reachable
+    from the evaluation object, and every matching list of distinct constants of Σ, an arrow $f$
+    out of the evaluation object has been chosen, together with entities at its target of which
+    $P$ is true there, and the constants are so interpreted that $f$ carries each of them to the
+    corresponding one of these entities.
+- id: entrance-to-possibility-plus
+  text: >-
+    Some arrow, or some exit to another model, leads from the evaluation object to a point at
+    which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity
+    to which its denotation is carried. It carries distinct individuals to distinct individuals,
+    and whatever is possible there of the entities carried there is possible of the original
+    entities at the evaluation point.
+- id: entrance-to-maximalism
+  text: >-
+    Some arrow, or some exit to another model, leads from the evaluation object to a point at
+    which Distinctness Maximalism (signature Σ) holds when each constant of Σ is interpreted by
+    the entity to which its denotation is carried; and what is necessary at the evaluation point
+    is true there of the entities carried there.
+- id: isolated-free-root
+  text: >-
+    The model is an action model, its domains perhaps restricted. No arrow out of the evaluation
+    object, other than its identity, can be followed by an arrow that makes the composite the
+    identity. For every relational type and every set $E$ of tuples from the domains there, the
+    domain contains the entity $E^\circ$ whose actual extension is $E$ and whose extension at
+    every other arrow is empty.
+- id: haecceity-disjunctions-here
+  text: >-
+    The model is an action model, its domains perhaps restricted. For every relational type and
+    every set $E$ of tuples from the domains at the evaluation object, the domain there contains
+    the intension $h\mapsto h\cdot E$, the disjunction of the haecceities of the members of $E$.
+- id: union-closed-domains-here
+  text: >-
+    The model is an action model, its domains perhaps restricted. At the evaluation object,
+    regard an entity of relational type $\tau$ as the set of pairs of an arrow and a tuple in
+    its extension at that arrow. The union of any set of entities of type $\tau$ is again in the
+    domain.
+- id: incomparable-free-arrows-somewhere
+  text: >-
+    Out of some object reachable from the evaluation point there are two distinct arrows $k,k'$,
+    each fixed under post-composition only by the identity, and neither a left multiple of the
+    other.
+- id: constant-tables-form-a-transversal
+  text: >-
+    An entity of relational type is given by a table, which assigns an extension to each move,
+    together perhaps with components at exits. For every set $E$ that is an actual extension at
+    the evaluation object, the entity whose table has $E$ at every move and whose component at
+    every exit is bottom is in the domain; and the set of all these entities, for a given type,
+    is an actual extension.
+- id: constant-tables-form-a-transversal-everywhere
+  text: >-
+    At every object reachable from the evaluation point, an entity of relational type is given
+    by a table, which assigns an extension to each move, together perhaps with components at
+    other objects. For every set $E$ that is an actual extension there, the entity whose table
+    has $E$ at every move and whose component at every other object is bottom is in the domain;
+    and the set of all these entities, for a given type, is an actual extension.
+- id: countable-family-without-join
+  text: >-
+    At the evaluation object there are pairwise distinct propositions $p_0,p_1,\dots$ such that
+    every proposition there entailed by all of them is compatible with some proposition $r$ that
+    is incompatible with each of them. Some property in the domain has $\{p_0,p_1,\dots\}$ as
+    its actual extension, and some relation in the domain has as its actual extension a pairing
+    of these propositions with numerals of some type, different propositions being paired with
+    different numerals. (Where a model is obtained by compactness, this is asked of the models
+    it is obtained from: no constant of Σ occurs in the principle.)
+- id: countable-family-without-join-somewhere
+  text: >-
+    At some object reachable from the evaluation point there are pairwise distinct propositions
+    $p_0,p_1,\dots$ such that every proposition there entailed by all of them is compatible with
+    some proposition $r$ that is incompatible with each of them. Some property in the domain has
+    $\{p_0,p_1,\dots\}$ as its actual extension, and some relation in the domain has as its
+    actual extension a pairing of these propositions with numerals of some type, different
+    propositions being paired with different numerals. In a model that compares tables along a
+    filter or trees, a reachable object is the target of some entrance in every set of entrances
+    belonging to the filter.
+- id: family-without-join
+  text: >-
+    At the evaluation object some property in the domain has as its actual extension a set $F$
+    of propositions such that every proposition entailed by all the members of $F$ is compatible
+    with a proposition $r$ that is incompatible with each member of $F$.
+- id: countable-joins-everywhere
+  text: >-
+    At every reachable object the finite cardinalities of each type are exactly the numerals, as
+    when some property in the domain has the numerals as its actual extension; and any countable
+    set of entities of a relational type in the domain has a least upper bound there, as when
+    entailment is inclusion of extensions at every arrow and the arrow-by-arrow union of
+    countably many admitted entities is admitted.
+- id: finite-propositions-boolean
+  text: >-
+    At every reachable object the propositions are finite in number; or else the construction
+    there is carried out in a set universe in which they are finite in number and which contains
+    the actual extension of every property of propositions in the domain at that object.
+- id: least-entities-everywhere
+  text: >-
+    At every reachable object, one entity of a relational type entails another just when its
+    extension at every arrow is included in the other's; and whenever an entity of the domain
+    has a tuple in its extension at an arrow, some entity of the domain has that tuple in its
+    extension at that arrow and entails every entity of the domain that does. (It may be the
+    entity with that tuple there and nothing else, or, where entities must respect symmetries,
+    the one whose instances are the images of that tuple and arrow.)
+- id: powerset-coordinates-atomic
+  text: >-
+    At the evaluation object the domain of each relational type, ordered by entailment, is a
+    product of orders of the following kinds, or is isomorphic to one: a family of sets, ordered
+    by inclusion and closed under differences, each member of whose members belongs to a least
+    set of the family (as with all subsets of a set, or those invariant under a group); and an
+    ultraproduct of such orders. (Where a model is obtained by compactness, this is asked of the
+    models it is obtained from: no constant of Σ occurs in the principle.)
+- id: powerset-coordinates-atomic-everywhere
+  text: >-
+    At every reachable object the domain of each relational type, ordered by entailment, is a
+    product of orders of the following kinds, or is isomorphic to one: a family of sets, ordered
+    by inclusion and closed under differences, each member of whose members belongs to a least
+    set of the family (as with all subsets of a set, or those invariant under a group); and an
+    ultraproduct of such orders. (Where a model is obtained by compactness, this is asked of the
+    models it is obtained from: no constant of Σ occurs in the principle.)
+- id: homogeneous-refinements
+  text: >-
+    At every reachable object an entity of relational type is any assignment of extensions to
+    arrows that has a pin from a given family of sets, any two of which are included in a third,
+    and that respects the symmetries of the arrows' targets; so one entity entails another just
+    when its extension at every arrow is included in the other's. Moreover, for every arrow
+    $f:W\to U$ out of a reachable object, every pin $N$ at $W$ and every pin $Q$ at $U$ there
+    are an arrow $f'$ that agrees with $f$ on $N$ and a pin $N'\supseteq N$ such that, for every
+    arrow $f''$ that agrees with $f'$ on $N'$ and every pin $T$ at $W$, some symmetry $g$ of $U$
+    that fixes $Q$ pointwise makes $g\circ f'$ agree with $f''$ on $T$. Each entity of $U$ is
+    fixed by the symmetries that fix some pin at $U$ pointwise.
+- id: atomless-interval
+  text: >-
+    At the evaluation object some proposition $p$ other than the bottom one is such that the
+    propositions that entail it form, under entailment, a Boolean algebra without atoms: such as
+    the clopen subsets of Cantor space, or the subsets of an infinite set of numbers, two of
+    them being identified when they differ by a finite set.
+- id: atom-divided-where-true-somewhere
+  text: >-
+    At some object reachable from the evaluation point some atom $p$ among the propositions has
+    the following property. For some arrow $k$ in $p$ and arrows $m,m'$ out of the target of
+    $k$, both $m\circ k$ and $m'\circ k$ are in $p$, while some proposition at the target of $k$
+    contains $m$ and not $m'$. (So it is when $k$ alone makes up a proposition, $m\circ k=k$ for
+    some $m$ other than the identity, and some proposition at the target of $k$ contains the
+    identity and not $m$.)
+- id: atom-divided-after-an-arrow
+  text: >-
+    At the evaluation object some atom $p$ among the propositions has the following property.
+    For some arrow $h$ and arrows $j,j'$ out of the target of $h$, both $j\circ h$ and $j'\circ
+    h$ are in $p$, while some proposition at the target of $h$ contains $j$ and not $j'$. (So it
+    is when an arrow $k=j\circ h=j'\circ h$, with $j\ne j'$, makes up a proposition by itself.)
+- id: atom-divided-after-an-arrow-somewhere
+  text: >-
+    At some object reachable from the evaluation point some atom $p$ among the propositions has
+    the following property. For some arrow $h$ and arrows $j,j'$ out of the target of $h$, both
+    $j\circ h$ and $j'\circ h$ are in $p$, while some proposition at the target of $h$ contains
+    $j$ and not $j'$. (So it is when an arrow $k=j\circ h=j'\circ h$, with $j\ne j'$, makes up a
+    proposition by itself.)
+- id: isolated-incomparable-arrows
+  text: >-
+    Out of the evaluation object there are two distinct arrows $k$ and $k'$, neither of the form
+    $m\circ k'$ or $m\circ k$ respectively, such that $m\circ k=k$ and $m\circ k'=k'$ each hold
+    only when $m$ is the identity; $\{k\}$ and $\{k'\}$ are in the domain of propositions. So it
+    is when there are exits to two extensionalist [[terminals|sinks]] at which extensions may be
+    chosen separately. In a model that compares tables along a filter or trees, $k$ and $k'$ are
+    arrows that act on entities, and the condition is that at the target of each the proposition
+    true at exactly $k$ and $k'$ becomes the proposition true at the identity alone.
+- id: isolated-incomparable-arrows-somewhere
+  text: >-
+    Out of some object reachable from the evaluation point there are two distinct arrows $k$ and
+    $k'$, neither of the form $m\circ k'$ or $m\circ k$ respectively, such that $m\circ k=k$ and
+    $m\circ k'=k'$ each hold only when $m$ is the identity; $\{k\}$ and $\{k'\}$ are in the
+    domain of propositions. So it is when there are exits to two extensionalist
+    [[terminals|sinks]] at which extensions may be chosen separately. In a model that compares
+    tables along a filter or trees, $k$ and $k'$ are arrows that act on entities, and the
+    condition is that at the target of each the proposition true at exactly $k$ and $k'$ becomes
+    the proposition true at the identity alone.
+- id: self-atoms-in-a-line
+  text: >-
+    The model compares tables along a filter or trees. At every reachable stage some worlds are
+    *exact*, that is, tables are compared exactly there. They are linearly ordered, the actual
+    world being the first, and each is accessible from those before it. All other worlds are
+    reached by an entrance, taken at the stage or after moves to an exact world; entrances are
+    compared modulo the filter, and after any entrance, and any further moves that neither undo
+    it nor are entrances themselves, some return leads to the stage it was taken from, with all
+    its entities unchanged. For any relational entity and any exact world, the entity with the
+    same extension at that world and no instances elsewhere is in the domain, and so is any
+    entity with one tuple at one exact world and no other instances; after any arrow the latter
+    is either bottom or again of this kind.
+- id: propositions-mergeable
+  text: >-
+    For some natural number $n$, whenever $p_1,\dots,p_n$ are propositions at the evaluation
+    object, some arrow out of it sends two of them to the same proposition.
+- id: intermediate-value-at-every-world
+  text: >-
+    The model is Boolean-valued. Equality and necessity take only the values zero and one, a
+    proposition being necessary when it has value one throughout some admissible set of worlds;
+    and some proposition has at every world reachable from the evaluation point one and the same
+    value, neither zero nor one.
+- id: finitely-many-actual-individuals
+  text: >-
+    There are finitely many individuals at the evaluation object. (Later objects may have more.)
+- id: finitely-many-actual-propositions
+  text: >-
+    There are finitely many propositions at the evaluation object. (Later objects may have more,
+    and the model need be neither full nor literally an action model.)
+- id: finite-extension-properties-at-evaluation
+  text: >-
+    For $\sigma=e$ and $\sigma=t$, identity at type $\sigma$ is literal at the evaluation
+    object, and some entity of type $(\sigma t)t$ there has as its actual extension exactly the
+    entities of type $\sigma t$ there whose actual extensions are finite: as when every set of
+    tuples is an actual extension at the evaluation object, or every set of tuples with a
+    support of the kind the model requires, finiteness being preserved by every symmetry. This
+    is finite-extension-properties-everywhere at the evaluation object alone, and it does not
+    matter whether the model is literally an action model.
+- id: infinitely-many-individuals-somewhere
+  text: >-
+    At some object $v$ reachable from the evaluation point there are infinitely many
+    individuals, identity at type $e$ is literal, and some entity of type $(et)t$ has as its
+    actual extension exactly the properties whose actual extensions are finite (as when every
+    set of tuples, or every suitably supported one, is an actual extension at $v$). What is true
+    at $v$ is possible at the evaluation point.
+- id: infinitely-many-propositions-somewhere
+  text: >-
+    At some object $v$ reachable from the evaluation point there are infinitely many
+    propositions, identity at type $t$ is literal, and some entity of type $(tt)t$ has as its
+    actual extension exactly the properties of propositions whose actual extensions are finite
+    (as when every set of tuples, or every suitably supported one, is an actual extension at
+    $v$). What is true at $v$ is possible at the evaluation point.
+- id: dedekind-infinite-individuals-everywhere
+  text: >-
+    At every object reachable from the evaluation point identity at type $e$ is literal, and
+    some binary relation between individuals in the domain has as its actual extension a
+    one-to-one function from a set of individuals into that set less one of its members. (The
+    set need not contain every individual, and it may be infinite only from inside the model, as
+    when the individuals are the natural numbers of a nonstandard universe and the function is
+    successor.) A closed sentence that is true at every reachable object is necessary at the
+    evaluation point; in a model that is not literally an action model the reachable objects are
+    to be so understood.
+- id: dedekind-infinite-individuals-eventually-everywhere
+  text: >-
+    From every object reachable from the evaluation point one can go on to an object where
+    identity at type $e$ is literal and some binary relation between individuals in the domain
+    has as its actual extension a one-to-one function from a set of individuals into that set
+    less one of its members. A closed sentence that is true at every reachable object is
+    necessary at the evaluation point; in a model that is not literally an action model the
+    reachable objects are to be so understood.
+- id: finite-types-somewhere
+  text: >-
+    At some object reachable from the evaluation point every type has finitely many entities: as
+    when the object is an extensionalist sink with finitely many individuals, or when it and
+    every object reachable from it have finitely many individuals and finitely many arrows out.
+    What is true at that object is possible at the evaluation point.
+- id: supported-extensions-in-agreeing-universes
+  text: >-
+    For each object $v$ reachable from the evaluation point there is a model $M_v$ of Zermelo
+    set theory, which may be the universe of sets itself or an internal, even nonstandard, one,
+    such that identity is literal at $v$ and, for any finite number of types, the domains of
+    those types at $v$ are sets of $M_v$ and $M_v$ contains a group acting on them, and a
+    nonempty family of its subgroups any two of which include a third, for which: (a)
+    application at $v$ is preserved, $\bar x$ being in the actual extension of $R$ just in case
+    $g\bar x$ is in that of $gR$; (b) every entity in these domains is fixed by all members of
+    some subgroup in the family; (c) actual extensions are sets of $M_v$, and every set in $M_v$
+    of tuples from the domains that is fixed by all members of some subgroup in the family is
+    the actual extension of an entity at $v$. Any two of the $M_v$ verify the same second-order
+    analytical sentences of their own real numbers. The simplest case has the universe itself
+    for every $M_v$ and a trivial group: every set of tuples is an actual extension at every
+    reachable object. A closed sentence that is true at every reachable object is necessary at
+    the evaluation point; in a model that is not literally an action model the reachable objects
+    are to be so understood.
+- id: no-real-number-structures-anywhere
+  text: >-
+    At no object reachable from the evaluation point is there a real number structure at any
+    type. A closed sentence that is true at every reachable object is necessary at the
+    evaluation point; in a model that is not literally an action model the reachable objects are
+    to be so understood.
+- id: real-number-structures-come-and-go
+  text: >-
+    For some one type there is a real number structure at that type at some object reachable
+    from the evaluation point, and none at another object that is the evaluation object or
+    reachable from it.
+- id: real-number-structure-with-finite-rigidity
+  text: >-
+    Finite Rigidity holds in the model, and at some object reachable from the evaluation point
+    there is a real number structure at some type: as when, at that object, there are a
+    countably infinite set $A$ of entities of one type $\tau$ and, for each subset of $A$, an
+    entity of type $\tau t$ with that subset as its actual extension, such that every set of
+    tuples of these entities is an actual extension. For then the $\{a\}$ for $a\in A$ serve as
+    numbers, in the order of some enumeration, and all the subsets as reals. What is true at
+    that object is possible at the evaluation point.
+- id: finitely-many-propositional-atoms
+  text: >-
+    There are finitely many propositional atoms at the evaluation object: propositions $p$ other
+    than $\bot$ that are entailed by no proposition except $p$ and $\bot$.
+- id: infinitely-many-propositional-atoms
+  text: >-
+    There are infinitely many propositional atoms at the evaluation object: propositions $p$
+    other than $\bot$ that are entailed by no proposition except $p$ and $\bot$.
+- id: countable-parts-of-infinite-extensions
+  text: >-
+    At the evaluation object identity is literal, and every infinite actual extension of a
+    property, of any type, has a countably infinite part $Y$ such that every subset of $Y$ and
+    every set of tuples of members of $Y$ is an actual extension: as when every set of tuples is
+    an actual extension there, or every set of tuples with a countable support, countable unions
+    of supports being supports.

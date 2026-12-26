@@ -101,3 +101,22 @@ arguments:
     bound, each of these clopen sets and each column. There are still countably many choices,
     and $G$ is locally constant where $F$ is. Do the same at the exits, whose points also range
     over Cantor space.
+meets:
+  movable-outputs: >-
+    The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some
+    bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all
+    letters except those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$
+    when $i<k$, and everything else to $\bot$: it is fixed by all order automorphisms, so a
+    constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For each $k>i$ an order
+    automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved; $X$ is top at the exit. The priorities above a countable set have a
+    bound in $\omega_1\times\mathbb Q$, and there are priorities between it and any later one.
+    The second object is of the same kind.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal-everywhere: >-
+    A constant table satisfies every condition on tables, and the set of entities with constant
+    tables is mapped to itself by every symmetry. The component at the exit may be bottom. The
+    second object is the same construction inside $M$, where the same reasoning applies.

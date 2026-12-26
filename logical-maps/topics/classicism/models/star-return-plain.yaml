@@ -93,3 +93,93 @@ meets:
       fix them, so every set of $k$-tuples from $D$ is an actual extension. At $r$ every set
       of tuples is an actual extension, and the properties of propositions that hold after
       every arrow to $q$ of just one member of that $D$ are continuum many.
+  actual-world-regained-at-a-loss:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      At $r$ let $a$ be true there and have every $V_n$ empty. After an arrow to $q$ let $v$
+      be the proposition whose table is true everywhere and whose second component is empty.
+      The arrow $j$ is the only way in which $a$ becomes true again, and there $v$ has become
+      empty.
+  full-actual-extensions-everywhere:
+    when: {markers: single}
+    text: >-
+      The only object is $q$, where any set of tuples is the extension, at every arrow, of an
+      entity with empty pin.
+  uniform-well-orders:
+    when: {markers: single}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target. Its pin is empty.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {markers: [single, cohen]}
+    text: >-
+      At the evaluation object $q$, let $e_0,e_1,\dots$ be the isolated points, other than the
+      least point, of the first infinitely many blocks, in order, and let $p_n$ be true at the
+      functions, with any word, that move $e_{2n}$ but no earlier $e_i$. A proposition $z$
+      entailed by every $p_n$ has a finite pin; for some $m$ it does not contain $e_i$ for
+      $i>2m$, and then a function that moves $e_{2m+1}$ and fixes every other point of the pin
+      agrees on the pin with one that moves $e_{2m+2}$ instead, so $z$ is true at it. Let $r$
+      be true at the functions that move $e_{2m+1}$ but no earlier $e_i$. In the
+      Boolean-valued version these propositions take only the values zero and one. All are
+      fixed by every permutation. The symmetries and the restrictions on tables do not affect
+      these propositions, so the property that holds of just the $p$'s, and the pairing with
+      numerals, continued unchanged wherever those restrictions require, are admitted.
+  countable-family-without-join-somewhere:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      At $q$, let $e_0,e_1,\dots$ be the isolated points, other than the least point, of the
+      first infinitely many blocks, in order, and let $p_n$ be true at the functions, with any
+      word, that move $e_{2n}$ but no earlier $e_i$. A proposition $z$ entailed by every $p_n$
+      has a finite pin; for some $m$ it does not contain $e_i$ for $i>2m$, and then a function
+      that moves $e_{2m+1}$ and fixes every other point of the pin agrees on the pin with one
+      that moves $e_{2m+2}$ instead, so $z$ is true at it. Let $r$ be true at the functions
+      that move $e_{2m+1}$ but no earlier $e_i$. The symmetries and the restrictions on tables
+      do not affect these propositions, so the property that holds of just the $p$'s, and the
+      pairing with numerals, continued unchanged wherever those restrictions require, are
+      admitted.
+  intermediate-value-at-every-world:
+    when: {markers: cohen}
+    text: >-
+      Fix a label, and let $b$ be the Boolean value that the first bit of the real assigned to
+      its class is one. The table with value $b$ at every arrow is pinned by the empty set and
+      fixed by the permutations that fix that label.
+  supported-extensions-in-agreeing-universes:
+    when: {markers: [plain, single]}
+    text: >-
+      At $q$ tables need only be finitely pinned, so one with the same entry everywhere is
+      admitted, and where there is an object $r$ the actual extension of its entities is
+      arbitrary. The group is trivial. Take the universe itself, or its ultrapower at the
+      ultrapowers of $q$ to which the arrows from $r$ lead; it has the same analytical truths.
+  finitely-many-actual-individuals:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      The evaluation object $r$ has one individual.
+  finitely-many-actual-propositions:
+    when: {markers: [plain, marked]}
+    text: >-
+      A proposition at $r$ is given by a truth value there and one for almost all of the $V_n$
+      according to an ultrafilter, so there are four.
+  finite-extension-properties-at-evaluation:
+    when: {markers: single}
+    text: >-
+      Every set of tuples is an actual extension at the evaluation object, and identity is
+      literal there.
+  infinitely-many-individuals:
+    when: {markers: single}
+    text: >-
+      The individuals are the points of the $\omega_1$ blocks.
+  infinitely-many-propositions:
+    when: {markers: single}
+    text: >-
+      For each countable ordinal $i$ there is the proposition true at the letters of priority
+      $i$.
+  real-number-structure-with-finite-rigidity:
+    when: {markers: single}
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
+      the identity and true at the letters of just the priorities in $A$, among the first
+      infinitely many; it is constant above a bound, as required. Every set of tuples of these
+      propositions is an actual extension at the evaluation object. Finite Rigidity follows
+      from [[necessary-finite-weak-rigidity-r]], which is proved separately for this model.

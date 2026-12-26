@@ -74,6 +74,13 @@ meets:
     There is one object. The constant profile whose value is the set of entities of type $\sigma t$ with
     finite extension at the identity has support $\varnothing$, so it is in the domain; the haecceity
     $k\mapsto\{k\cdot x\}$ of an entity $x$ has the support of $x$, so identity is literal.
+  later-witnesses-glued:
+    when: {individuals: own, sigma: own}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has an arrow of its own, a fresh coordinate
+      together with a surjection sending the individuals denoted by constants to their
+      prescribed values; the relational values are lifted along it and glued.
 arguments:
 - when: {individuals: own, sigma: own}
   holds: [logical-necessity-r]

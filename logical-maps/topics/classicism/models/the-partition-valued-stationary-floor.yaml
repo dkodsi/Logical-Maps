@@ -45,6 +45,16 @@ meets:
     Take the proposition whose value is 1 at the stages of even depth and 0 at the others,
     whatever moves have led there. It has empty support. From every stage a further entrance
     changes the parity of the depth.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join-somewhere: >-
+    At depth 1 divide the entrances into infinitely many infinite sets $D_0,D_1,\dots$, and let
+    $p_k$ have value one after the single entrances numbered in $D_k$ and value zero elsewhere,
+    with a false predecessor. If $z$ is entailed by every $p_k$, let $d_k$ be the least number
+    in $D_k$ from which on $z$ has value one after every single entrance in $D_k$, and let $r$
+    have value one after those numbered $d_0,d_1,\dots$. It is compatible with $z$, and
+    incompatible with each $p_k$, with which it shares only one entrance. These propositions
+    take only the values zero and one and have the support of $z$, or none.
 arguments:
 - id: construction
   choice: uses

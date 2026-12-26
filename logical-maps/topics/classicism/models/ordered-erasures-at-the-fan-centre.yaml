@@ -136,3 +136,32 @@ meets:
       of rationals, consider the arrows from $R$ to $T$ that erase all of $N$. Every arrow
       out of $R$ can be followed by one that makes the composite one of these, and any two of
       them agree on $N$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {construction: centre}
+    text: >-
+      Let $p_n$ be true at the entrance $e_{2n}$, whatever erasure goes with it. An admitted
+      entity has the same whole value at $e_i$ for all large $i$, so a proposition entailed by
+      every $p_n$ is true at $e_{2m+1}$ for some $m$; let $r$ be true at $e_{2m+1}$, with any
+      erasure. The symmetries and the restrictions on tables do not affect these propositions,
+      so the property that holds of just the $p$'s, and the pairing with numerals, continued
+      unchanged wherever those restrictions require, are admitted.
+  countable-family-without-join-somewhere:
+    when: {construction: entrance}
+    text: >-
+      At the object that is the evaluation point of the version `centre`: there $p_n$ is true
+      at the entrance $e_{2n}$ whatever erasure goes with it, a proposition entailed by every
+      $p_n$ is true at $e_{2m+1}$ for some $m$ since its whole values at the $e_i$ are the
+      same for all large $i$, and $r$ is true at $e_{2m+1}$. The symmetries and the
+      restrictions on tables do not affect these propositions, so the property that holds of
+      just the $p$'s, and the pairing with numerals, continued unchanged wherever those
+      restrictions require, are admitted.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At each object the group is that of the order
+    automorphisms of the rationals, paired with the identity of the object, with the subgroups
+    fixing finitely many rationals. A set $E$ fixed by the automorphisms that fix each member of
+    a finite $N$ is the actual extension of the entity whose extension is $gE$ at an arrow to
+    the same object whose erasure keeps the members of $N$ and agrees there with an automorphism
+    $g$, and is empty elsewhere; so its whole values at the later objects are all empty, as the
+    conditions at $S$ and $R$ require.

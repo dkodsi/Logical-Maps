@@ -47,6 +47,21 @@ arguments:
   writeup: double-retractions-with-a-movable-rational-cut
   text: The movable cut prevents atoms over the section and idempotent labels, while order-isomorphism
     extensions of finite restrictions supply weakly rigid representatives at both objects.
+- id: retractions-on-finite-sets
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - distinctness-necessary-r
+  text: >-
+    Let $g$ be an arrow out of $A$ with map $\varphi$, and $S$ a finite set of rationals. Its label is
+    $1_A$ or $h$. Let $r$ have label $1_A$ or $j_1$ accordingly, with a strictly increasing map that agrees
+    with $\varphi^{-1}$ on the finite set $\varphi[S]$; with these labels any strictly increasing map
+    is allowed. Then $r\circ g$ has label $1_A$ and agrees with the identity on $S$, so it acts as the
+    identity on every entity pinned down by $S$. Two entities are pinned down together by a finite set.
+    So if $x$ and $y$ are distinct at $A$, choose $S$ to pin down both: $r\cdot(g\cdot x)=x$ and $r\cdot(g\cdot
+    y)=y$, and so $g\cdot x\ne g\cdot y$. So what is distinct is necessarily distinct. (Individuals: there
+    is only one.)
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
@@ -95,3 +110,34 @@ meets:
     $0$ if the label is $h$, $e_1$ or $e_2$, and fixes $0$ if it is $1_B$. So it extends to an arrow
     $a$ with the given label, which agrees with $f$ on $T$, while $a\circ\pi$ agrees with $k$ on
     $U$.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At $A$ and at $B$ let $a$ be true at the arrows labelled by the identity. The strictly
+    increasing maps with that label agree on any finite set with an automorphism, one that fixes
+    $0$ in the case of $B$, so $a$ entails every truth. At $A$, $a$ is false only at arrows to
+    $B$; there the proposition true at the label $1_B$ is true, and it is impossible after an
+    arrow back to $A$. At $B$, once $a$ is false it stays false, since $h\circ j_i$ is $e_i$ and
+    not $1_B$.
+  movable-outputs: >-
+    Let the finite set $N$ of rationals pin $S$ down and let $a<b$ be rationals with no member
+    of $N$ in the closed interval between them. Let $U$ relate a property to its instances, or
+    to everything if it has none. Let $x$ be the property that at an arrow $(1_A,f)$ holds of
+    the propositions $p_r$ with $f(a)<r<f(b)$, and is empty at arrows with label $h$, where
+    $p_r$ says that the label is $h$ and the map sends $r$ above $0$. The order automorphisms
+    that fix $N$, $a$ and $b$ fix $S$ and $x$, and for each $r$ between $a$ and $b$ one of them
+    moves $p_r$.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any
+    world.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At each object the group is that of its order
+    automorphisms (those fixing $0$ at $B$), which are arrows with the identity label, and the
+    subgroups are those fixing finitely many rationals. A set $E$ fixed by the automorphisms
+    that fix each member of a finite $N$ is the actual extension of the intension whose
+    extension is $gE$ at an arrow with the identity label whose map agrees on $N$ with an
+    automorphism $g$ of the group, and is empty at all others.
+  finitely-many-propositional-atoms: >-
+    There is one, true at the arrows with label $1_A$: these agree, up to an automorphism of
+    $\mathbb Q$, on any finite set of rationals. The other arrows out of $A$ have label $h$ and
+    omit $0$ from their range; given finitely many rationals, two adjacent ones sent to opposite
+    sides of $0$, or an end, leave it open on which side of $0$ a further rational between them,
+    or beyond them, is sent. So a proposition true at such arrows is always split.

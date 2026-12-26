@@ -1,0 +1,17 @@
+id: infinity-fails-with-finitely-many-actual-propositions
+requires:
+- finitely-many-actual-propositions
+choice: free
+fails:
+- infinity-t
+- axiom-of-infinity-t
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let there be $n$ propositions at the evaluation object. The instance of the Infinity schema at
+  type $t$ that asks for $n+1$ propositions, any two of them distinct, is false there, since a
+  proposition is identical to itself and so propositions that are distinct in the sense of the
+  object language are different members of the domain. The Axiom of Infinity at type $t$ implies
+  every instance of the schema in C ([[axiom-of-infinity-t-implies-infinity-t]]), so it is false
+  too. The domains need not be full. (For full action models this is the argument
+  [[finitely-many-propositions]].)

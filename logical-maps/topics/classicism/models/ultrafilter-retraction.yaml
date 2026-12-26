@@ -291,6 +291,71 @@ meets:
       each place $c$ in the order of its loops there is a proposition false at present that
       some loops at places below $c$ make true and that every loop at $c$ or above leaves
       unchanged. These are different for different $c$.
+  full-actual-extensions-everywhere:
+    when: {construction: [plain, fixed, growing]}
+    text: >-
+      The extensions at the root and at the later stage are arbitrary sets of tuples (in a
+      growing construction, of the domains of the size in question).
+  uniform-well-orders:
+    when: {construction: [plain, fixed, growing]}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target.
+  omission-with-returns:
+    when: {construction: [fixed, growing]}
+    text: >-
+      At the root the entrances are compared modulo the ultrafilter and each is undone by the
+      return. At the sites the stack has entrances and returns of the same kind.
+  omission-with-returns-here:
+    when: {construction: [plain, stone-exit]}
+    text: >-
+      The entrances are compared modulo the ultrafilter, and each is undone by the return. $X$
+      omits $b_n$ at the $n$th site and $T$ omits $x$ after the return. When there is a Stone
+      exit both are top there.
+  recovering-returns:
+    when: {construction: plain}
+    text: >-
+      The root is that of [[reduced-power-retraction]] with a free ultrafilter in place of the
+      filter of cofinite sets. Any extensions are admitted, and nothing but the return leads
+      from a site.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join-somewhere:
+    when: {construction: [fixed, growing, swaps, reversible]}
+    text: >-
+      At the later stage, whose moves include the entrances $H_j$ and the return $J$, let
+      $p_k$ be true exactly after $k+2$ successive entrances $H_j$, with false entries at the
+      root. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the greatest $k\le
+      n$ such that, beyond the entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$
+      are, as the model compares tables (if there is none, let $r$ be false there); $k(n)$
+      exceeds any given number for almost all $n$. Let $r$ be true, beyond the entrance
+      numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true
+      after almost every entrance only where $z$ is, and incompatible with each $p_k$, since
+      $k(n)\ne k$ for almost all $n$. The symmetries and the restrictions on tables do not
+      affect these propositions, so the property that holds of just the $p$'s, and the pairing
+      with numerals, continued unchanged wherever those restrictions require, are admitted.
+  self-atoms-in-a-line:
+    when: {construction: [plain, fixed, growing, swaps]}
+    text: >-
+      The exact worlds are the stage itself and, at the later stage, the root reached by the
+      return; with further moves $H_j$ and $J$ the same holds, the exact worlds being those
+      reached by returns, with the root last. An entrance from the root is undone by the
+      return to it. In the version `swaps`, an entity with one tuple at one exact world has
+      the support of that tuple.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: [plain, fixed, growing, swaps]}
+    text: >-
+      All entities of the described kind are admitted, so at both stages every set of tuples
+      is an actual extension, and the group is trivial; in the setting with exchanged pairs
+      the group is that of the exchanges, with the subgroups fixing the members of finitely
+      many pairs, and every set with such a support is an actual extension. Take the universe
+      itself, or its ultrapowers at the ultrapowers to which entrances and returns lead; they
+      have the same analytical truths.
+  finitely-many-actual-propositions:
+    when: {construction: swaps}
+    text: >-
+      A proposition at the root is given by a truth value there and one after almost all
+      entrances according to an ultrafilter, so there are four.
 definition: >-
   The basic retraction is [[reduced-power-retraction]] with a free ultrafilter on the natural
   numbers in place of the cofinite filter. There are two [[core-and-stages|stages]]. A relational

@@ -86,3 +86,30 @@ arguments:
     instance of $G$ after $h$ is some $L_a$. But one of these permutations moves $a$ to another
     point $b$ of the same run, by a translation, so $L_b$ is an instance of $G$ too, and it is
     distinct from $L_a$, because some loop deletes one of the two points and not the other.
+meets:
+  movable-outputs: >-
+    Let the finite set $F$ pin the table of $S$ down and let $a$ be a point in a run disjoint
+    from $F$. Let $U$ relate a property to its instances, or to everything if it has none, and
+    let $x$ be the property that at a loop holds of the propositions that $b$ survives, for $b$
+    in the run of the image of $a$, and is empty if $a$ is deleted. The translation of that one
+    run preserves the colours, fixes $F$ and $x$, and moves each of these propositions.
+  moved-instances: >-
+    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks),
+    and at the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some
+    invertible loop, which preserves the colours or labels, moves any given point; it fixes the
+    generic filter and so preserves the extension of $G$ at $h$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise
+    incompatible ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that
+    have these as their components there and are false elsewhere. There are only countably many
+    propositions at $K$, so some infinite set $E$ of numbers is, for no proposition $z$ of the
+    evaluation object, the set of all $n$ for which $a_n$ entails $z$. Let the $p$'s be the
+    $a_n$ with $n\in E$. If they all entail $z$, then some $a_n$ with $n\notin E$ entails $z$
+    too, and $r$ may be that $a_n$. The enumeration and $E$ are taken in the ground model, which
+    contains the component, an enumeration of it, and the tables of the evaluation object, and
+    the loops and symmetries of the evaluation object do not change components at $K$, so they
+    leave any set of the $a_n$ as it is; so the property and the pairing with numerals are
+    admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in
+    E$", which respects identity.)

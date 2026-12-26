@@ -126,6 +126,61 @@ arguments:
     m$ some arrow of this kind also sends $x_0,\dots,x_{n-1}$ to $*$ but not $x_n$. Taking $n$
     even, $L$ is true at such an arrow, being entailed by $q_n$. So with $n$ odd, $L$ is also
     true at one, and $L\land\neg q_n$ is a stronger upper bound, a contradiction.
+- id: extensions-on-a-pinning-set
+  by: >-
+    OpenAI Codex, prompted by Daniel Kodsi, for related models; this formulation, Claude Opus 5.6 (Anthropic),
+    prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-inextensible-comprehension-r
+  text: >-
+    This is about the object whose arrows to itself are the functions described (the one object of the
+    ordinary site, and the second object in the setting with a
+    predecessor). Throughout, $S$ is a finite set of points, not that object. *Two facts about the arrows.* Let $S$ be
+    any finite set of points that contains $*$. First, let $h$ agree on $S$ with the symmetry $\pi$, and
+    let $T,U\supseteq S$ be finite. Write $\beta_h$ and $\beta_\pi$ for the permutations of the blocks
+    by $h$ and $\pi$; they agree on the blocks that meet $S\setminus\{*\}$. Let $\pi'$ permute the blocks
+    as $\beta_h^{-1}\beta_\pi$, fix $S$ pointwise, and send each $u\in U\setminus S$ to $t$ if $\pi u=ht$
+    for some $t\in T$, and otherwise to a point outside $T$. This is possible: if $\pi u=ht$ then $t$
+    is unique, since $\pi u\ne*$, and lies in the block required. The map that agrees with $h$ on $T$
+    and with $\pi\circ\pi'^{-1}$ on $\pi'[U]$ respects $\beta_h$, and is one-to-one off the points it
+    sends to $*$, so it extends to an arrow $a$. Secondly, if $x\circ h$ agrees on $S$ with a symmetry
+    for some arrow $x$, then $h$ sends no point of $S$ but $*$ to $*$; so it is one-to-one on $S$, it
+    permutes the blocks, and it agrees on $S$ with a symmetry.
+
+
+    *The construction.* Let $E$ be the actual extension of a relation, and let $S$ be a finite set that
+    contains $*$ and pins down the relation. A symmetry $g$ that fixes every member of $S$ agrees with
+    the identity on $S$, so by pinning and symmetry $g\cdot E=E$. Let $L$ have extension $\pi\cdot E$
+    at each arrow from the object to itself that agrees on $S$ with a symmetry $\pi$, and empty extension
+    at every other arrow. This is well defined, since if $\pi_1$ and $\pi_2$ agree on $S$ then $\pi_1^{-1}\circ\pi_2$
+    fixes every member of $S$. It is pinned down by $S$ and symmetric, so it is in the domain, and it
+    is coextensive with the given relation.
+
+
+    *$L$ is weakly inextensible.* Let $Z$ necessarily hold of every member of $E$, and let $T\supseteq
+    S$ pin down $Z$. Let $h$ agree on $S$ with $\pi$, and let $\bar x\in E$, pinned down by $U\supseteq
+    S$. Take $\pi'$ and $a$ as above. Then $\pi'\cdot\bar x\in E$, so $a\cdot(\pi'\cdot\bar x)$ is in
+    the extension of $Z$ at $a$. But $a\cdot(\pi'\cdot\bar x)=\pi\cdot\bar x$, since $a\circ\pi'$ agrees
+    with $\pi$ on $U$; and $Z$ has the same extension at $a$ as at $h$, since these agree on $T$. So $Z$
+    holds at $h$ of every member of $\pi\cdot E$, and $L$ entails $Z$.
+
+
+    *$L$ is inextensible.* Suppose first that $h$ does not agree on $S$ with a symmetry. Neither does
+    $x\circ h$ for any $x$, as was shown, so the transport of $L$ along $h$ is empty at every arrow, and
+    entails everything. Suppose next that $h$ agrees on $S$ with $\pi$. Then $k\circ h$ agrees on $S$
+    with a symmetry $\rho$ just when $k$ agrees on $\pi[S]$ with $\rho\circ\pi^{-1}$, and then the extension
+    of $L$ at $k\circ h$ is $\rho\cdot E=(\rho\circ\pi^{-1})\cdot(\pi\cdot E)$. So the transport of $L$
+    along $h$ is the relation constructed in the same way from $\pi\cdot E$ and $\pi[S]$; here $\pi\cdot E$
+    is the actual extension of the transport along $\pi$ of the given relation, which $\pi[S]$ pins down.
+    What was shown of $E$ and $S$ holds of $\pi\cdot E$ and $\pi[S]$ too. So this transport is weakly inextensible too.
+
+
+    So Inextensible Comprehension holds at this object. At the predecessor $R$ an actual extension $E$
+    can be combined with the empty relation at the second object. This relation entails whatever necessarily
+    holds of the members of $E$, and its transports to the second object are empty; so Inextensible Comprehension holds
+    at $R$ as well, and is necessary.
 meets:
   losses: The permutations of blocks with finite losses form the one-object action, with its supported
     extensions and all its term values.
@@ -243,3 +298,48 @@ meets:
     extension of an admitted relation. At a root in front, let $d_A$ be the property that has
     this extension at the arrows to the object after it and holds of nothing at the root itself;
     every set of tuples is an extension there.
+  full-actual-extensions:
+    when: {construction: entrance}
+    text: >-
+      An entity at $R$ consists of an arbitrary extension at $R$ and, independently, an entity
+      at $S$.
+  exchangeable-classes:
+    when: {construction: site}
+    text: >-
+      $E$ is a block disjoint from $P$. $g$ moves the members of $S$ outside $P$ out of $S$
+      within their blocks; $f$ is the identity on $S$ and sends the members of $g[S]$ outside
+      $P$ to $*$; $g'$ exchanges $E$ with another block disjoint from $P$.
+  exchangeable-classes-somewhere:
+    when: {construction: entrance}
+    text: >-
+      At $S$, as for the model evaluated there: $E$ is a block disjoint from the first pinning
+      set; the points of the second are moved off it within their blocks and then sent to $*$,
+      and the block is exchanged with another.
+  moved-instances:
+    when: {construction: [site, entrance]}
+    text: >-
+      $F$ is the property of being an individual other than $*$. Given $N$, let $h$ send all
+      of $N$ to $*$. Every other individual is moved by a permutation that fixes $*$ and
+      permutes the blocks.
+  isolated-free-root:
+    when: {construction: entrance}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at $R$
+      is an arbitrary extension and, independently, any admitted entity at $S$; take the
+      bottom element there.
+  nonidentity-arrow:
+    when: {construction: entrance}
+    text: >-
+      There is an arrow to another object.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any
+    world.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: entrance}
+    text: >-
+      At $R$ every set of tuples is an actual extension. Take the universe itself at each
+      object. At $S$ the group is that of the permutations of $D$ fixing $*$ and permuting the
+      blocks, which are arrows, with the subgroups fixing finitely many points; a set $E$
+      fixed by those that fix each member of $N$ is the actual extension of the entity whose
+      extension is $gE$ at a loop agreeing on $N$ with such a permutation $g$, and is empty
+      elsewhere.

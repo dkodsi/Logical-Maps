@@ -1,0 +1,39 @@
+id: ultrafilter-forecasts-atomicity
+requires:
+- ultrafilter-forecasts
+choice: uses
+holds:
+- necessary-atomicity-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let a table $T$ give an entity other than bottom. Call a sequence *forced* if it belongs to the
+  least class that contains each sequence at which $T$ is nonempty, and contains a sequence
+  whenever it contains one of its continuations by an individually tested move or $U$-almost all
+  of its continuations by entrances. The empty sequence is forced: otherwise the sequences that
+  are not forced include a tree of the kind described on which $T$ is empty, since $U$ is an
+  ultrafilter. So there is a well-founded tree $D$ of sequences, starting from the empty one,
+  whose leaves are sequences at which $T$ is nonempty and in which every other member has as its
+  continuations either exactly one, by an individually tested move, or $U$-almost all entrances.
+
+
+  Choose one tuple from $T$ at each leaf of $D$, and let $A$ have that tuple alone there and be
+  empty everywhere else. If tables must be fixed by the members of a group that fix a countable
+  set of points, $A$ is still admitted: $D$ has countably many leaves, and each chosen tuple has a
+  countable support. $A$ is below $T$. It is not bottom, since every tree of the kind described
+  contains a leaf of $D$, by induction on $D$.
+
+
+  $A$ is an atom. Let $B$ be a table everywhere included in $A$. By induction on $D$, starting
+  from its leaves, at each member $s$ of $D$ either $B$ agrees with $A$ on a tree of continuations
+  of $s$ or $B$ is empty on such a tree. At a leaf this holds because $B$ has the chosen tuple
+  there or not, and $A$ is empty beyond it. At a member with one continuation in $D$ it is
+  inherited from that continuation, $A$ being empty along all the others. At a member whose
+  continuations in $D$ are by entrances, one of the two cases obtains for $U$-almost all of them,
+  $U$ being an ultrafilter. So at the empty sequence $B$ is $A$ or bottom.
+
+
+  An entity of a product of two such orders is above an atom of one of them; and by Łoś's theorem
+  an ultrapower of an atomic Boolean algebra is atomic. So Atomicity holds at every object that
+  can be reached. Choice is used to choose the trees and the tuples.

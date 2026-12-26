@@ -50,6 +50,22 @@ meets:
       Take the proposition that is true everywhere before $K$ and has at $K$ a value that is neither
       $\top$ nor $\bot$. Wherever it is true, one can go on into $K$ to a point where it is false;
       and as the arrows of $K$ form a group, one can go on from there to a point where it is true.
+  omission-after-fresh-moves-here:
+    when: {construction: [ultra, cofinite]}
+    text: >-
+      Lower priority in the priority table of the object where the model is evaluated, with
+      $X$ top in the coordinate at $K$. The table is unrestricted, and from some countable
+      ordinal on repeats the actual extension. In the version with a tower of levels this is
+      the argument at each level, with $X$ top also in the coordinates at the earlier levels.
+      The model itself comes from the levels by compactness, and the principle is true in it
+      because it is a closed formula without constants that is true at every level.
+  no-real-number-structures-anywhere:
+    when: {construction: [direct, hierarchy]}
+    text: >-
+      The model $K$ has no real number structure at any type, necessarily, by the choice of
+      $K$. At the other objects the write-up shows that there is none either: the Cohen reals
+      of infinitely many classes cannot be told apart by a table that depends on countably
+      many labels.
 arguments:
 - id: arithmetic
   choice: uses

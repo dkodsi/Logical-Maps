@@ -1,0 +1,23 @@
+id: five-necessity-isomorphism
+requires:
+- isomorphism-changes-a-truth
+choice: free
+fails:
+- truth-implies-five-necessity
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $X$ be the operator of the condition. We check that, at every arrow $k$, it is N, K and B,
+  as an S5 operator must be. If $k$ is in the class on which $X$ holds just of the true
+  propositions, all three are trivial, since each $X$-claim is evaluated at $k$ alone. Otherwise
+  $X$ holds at $k$ of the propositions true at every invertible arrow out of the target $U$. If
+  $m$ out of $U$ is invertible, $m\circ k$ is not in the class either, since $k=m^{-1}\circ(m\circ
+  k)$ and the class is closed under following by invertible arrows. $X$ holds at $k$ of whatever
+  is necessary, distributes over the conditional, and holds only of truths, identities being
+  invertible. Suppose $X$ does not hold of $q$ at $k$, because $q$ is false at an invertible $n$.
+  For invertible $m$ out of $U$, $n\circ m^{-1}$ is invertible and $q$ is false at $(n\circ
+  m^{-1})\circ m$, so $X$ does not hold of $q$ at $m\circ k$; thus $X$ holds of $\neg Xq$. Now if
+  $r$ is true at $k$, $X$ does not hold of $\neg r$, so it holds of $\neg X\neg r$: this is B. So
+  $X$ is an S5 operator, necessarily. Now let $p$ be true at the identity and false at an
+  invertible arrow. Then $X$ does not hold of $p$ at the identity, so the truth $p$ is not
+  necessary under every S5 operator.

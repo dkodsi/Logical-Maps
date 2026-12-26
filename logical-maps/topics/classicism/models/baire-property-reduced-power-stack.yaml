@@ -86,3 +86,25 @@ arguments:
 notes: >-
   Intensional Choice, which [[reduced-power-stack]] verifies by choosing a member of each layer, is
   not settled here.
+meets:
+  omission-with-returns: >-
+    The entrances are those with index $n$ after the present position, compared modulo the
+    filter; the return undoes each. $X$ is full except that right after the $n$th entrance it
+    omits $b_n$; $T$ is full except that right after the return it omits $x$. The argument makes
+    countably many choices one after another, for which Dependent Choice is enough.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false
+    elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of
+    those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true
+    immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is
+    incompatible with $p_k$, since they overlap at one number only and tables that agree at all
+    but finitely many numbers are identified. They are false after longer sequences of
+    entrances. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which
+    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
+    entrance is undone by a return.

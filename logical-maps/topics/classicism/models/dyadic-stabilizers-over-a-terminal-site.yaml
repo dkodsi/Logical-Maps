@@ -65,6 +65,14 @@ meets:
   finite-extension-properties-everywhere: >-
     At every object an entity may have any actual extension, so in particular the property holding
     just of the entities with a finite extension is available there.
+  actual-world-isolated-everywhere: >-
+    At $r$ take the proposition true at the identity and false at the arrow to $s$. Actual
+    extensions at $r$ are arbitrary, and the empty extension at $s$ is invariant. Nothing leads
+    back from $s$, which is a sink.
+  full-actual-extensions-everywhere: >-
+    The actual extension at $r$ is arbitrary, and the sink $s$ is unrestricted.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
 arguments:
 - id: construction
   choice: uses
@@ -75,3 +83,22 @@ arguments:
   - atomicity-r
   writeup: scalar-atomicity-and-self-atomicity-imply-atomicity
   text: The construction verifies □Strong Atomicity (type t), □Weakly Rigid Power. It refutes Atomicity.
+- id: dyadic-intervals-without-a-join
+  choice: uses
+  by: 'OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr'
+  date: '2026-12-26'
+  fails: [countable-boolean-completeness-r]
+  text: >-
+    Take properties of individuals. For a binary string $u$ let $I_u$ be the interval of numbers whose expansion begins
+    with $u$, and let $U_i$ be the property with no instances at $r$ whose extension at $s$ is the set of ultrafilters that
+    contain $I_u$, for $u$ consisting of $2i$ zeros and then a one. It is invariant under the automorphisms that fix the
+    intervals of length $2^{-(2i+1)}$. Actual extensions at $r$ are arbitrary, so some property has the $U_i$ as its
+    instances, and some relation pairs them with distinct numerals (counting properties of individuals, of which there are
+    infinitely many at $r$); so the property is countable. Let $Z$ be entailed by every $U_i$, with an extension at $s$
+    invariant under the automorphisms that fix each interval of length $2^{-m}$. Choose $i$ with $2i\ge m$ and $j\ge i$,
+    and let $v$ consist of $2j+1$ zeros and then a one. The interval $I_v$ is smaller than $I_u$, for the $u$ belonging to
+    $U_i$, and both lie in the interval of numbers beginning with $m$ zeros. So some measure-preserving automorphism that
+    changes nothing outside that interval carries $I_v$ into $I_u$, and it fixes each interval of length $2^{-m}$. Hence
+    every ultrafilter that contains $I_v$ is an instance of $Z$ at $s$. Removing these ultrafilters gives a property that
+    is still invariant, for a larger $m$, and still entailed by every $U_i$, since the intervals are disjoint; and $Z$ does
+    not entail it. So no upper bound is least.

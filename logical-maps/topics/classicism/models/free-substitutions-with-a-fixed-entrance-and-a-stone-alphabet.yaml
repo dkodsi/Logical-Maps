@@ -54,6 +54,23 @@ meets:
     The words with an even number of occurrences of a given free letter.
   split-proposition: >-
     The words with an even number of occurrences of a given letter $b_{j,d}$.
+  full-actual-extensions-everywhere: >-
+    There is one object. For any set $E$ of tuples, the assignment with extension $E$ at the
+    empty word, $s\cdot E$ at the word $s$, and the empty set at every other word respects both
+    conditions.
+  countable-family-without-join: >-
+    Let $C_0,C_1,\dots$ be infinitely many pairwise disjoint nonempty clopen subsets of the
+    Stone space and $b_0,b_1,\dots$ distinct letters among the $b_{j,d}$. Let $p_i$ be true at
+    the words consisting of the letter for a point of $C_i$, then $b_i$, then possibly $s$. Let
+    $z$ be entailed by every $p_i$. The transport of $z$ along the letter for a point is a
+    locally constant function of the point, so it has only finitely many values; so for some
+    distinct $i,j$ it has the same value at some point of $C_i$ and some point of $C_j$. So $z$
+    is true at the letter for some point $x$ of $C_j$ followed by $b_i$, and at the same words
+    for all points in a clopen set $C\subseteq C_j$ containing $x$. Let $r$ be true at the words
+    consisting of the letter for a point of $C$, then $b_i$, then possibly $s$. It is
+    incompatible with $p_j$, whose words continue with $b_j$, and with the others. Any set of
+    tuples may be the actual extension of an admitted entity here, so the property and the
+    pairing with numerals are in the domain.
 arguments:
 - id: construction
   choice: uses

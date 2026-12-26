@@ -117,3 +117,16 @@ meets:
     For each letter $a$ of the infinite alphabet, the profile true at the arrows whose word begins with $a$
     is pinned by the empty set and equivariant (the target symmetries bear the empty word); these are
     pairwise distinct, an arrow whose word is $a$ separating the one for $a$ from every other.
+  moved-instances: >-
+    Fix an auxiliary point $a$. At an arrow with auxiliary map $s$ let $F$ hold of the
+    propositions that $s(a)$ and $y$ have the same image, for auxiliary points $y\ne s(a)$.
+    Given a pinning set, let $h$ have the empty word and an auxiliary map that sends $a$ and all
+    its auxiliary points to one point $p$. The auxiliary permutations that fix $p$ move every
+    other auxiliary point, and nothing else.
+  missed-entity: >-
+    $V$ is stage 0, $W$ is stage 1 and $b$ is the marker $*_1$. Since the ordinary pools are
+    larger than any pin, $i:0\to1$ and $m:1\to0$ can be chosen, with the empty word, so that
+    $m\circ i$ agrees on the pin with a target symmetry. The first property is that of not being
+    $*_1$: a marker is the image only of the same marker, and stage 0 has none. The second is
+    that of not being the image of $*_1$, which at $m$ fails of the ordinary individual
+    $m(*_1)$. The auxiliary surjections can be taken to be identities.

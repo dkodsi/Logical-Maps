@@ -56,6 +56,26 @@ meets:
     Any arrow from $r$ to $l$: the loops of $l$ leave its function unchanged.
   split-proposition-somewhere: >-
     At $l$: the proposition true just at the identity.
+  isomorphism-changes-a-truth-somewhere: >-
+    At $b$ there is a loop that is its own inverse, and every intension is admitted. This is so
+    whatever the constants denote, and is expressed by sentences, so it holds in the
+    ultraproduct.
+  moved-instances: >-
+    $F$ holds, at every loop, of the propositions that $y$ goes to $0$, for $y\in J$, and at the
+    arrows to $b$ and $l$ of everything. Given $N$, let $h$ be a loop that sends all of $N$ to
+    $0$. The permutations of $J$ fix $0$ and $1$ and move every member of $J$. This holds in
+    each factor of the ultraproduct.
+  supported-extensions-in-agreeing-universes: >-
+    The model is an ultraproduct of models that differ only in the interpretation of $\Sigma$;
+    for $M_v$ take the ultrapower of the universe at every object, and argue in it. At $b$ and
+    $l$ every set of tuples is an actual extension. At $r$ the group is that of the permutations
+    of $J$, extended by fixing $0$ and $1$, with the subgroups fixing finitely many members of
+    $J$; a set $E$ fixed by those that fix each member of $N$ is the actual extension of the
+    entity whose extension is $gE$ at a loop agreeing on $N$ with such a permutation $g$, and is
+    empty elsewhere.
+  finite-types-somewhere: >-
+    At $b$ and $l$ there is one individual, finitely many arrows go out, and every intension is
+    admitted, so every type is finite.
 sigma_scope: Every set-sized signature Σ; all relational types simultaneously.
 arguments:
 - id: construction

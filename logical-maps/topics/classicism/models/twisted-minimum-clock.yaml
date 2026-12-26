@@ -170,3 +170,40 @@ meets:
   infinitely-many-propositions-eventually-everywhere: >-
     Every object has an arrow to $v$, where every eventually constant sequence of truth values
     is a proposition.
+  full-actual-extensions:
+    when: {entrance: [free, invariant]}
+    text: >-
+      An entity at the root is an arbitrary extension together with an entity at $v$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  isolated-free-root:
+    when: {entrance: [free, invariant]}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at the
+      root is an arbitrary extension together with an entity at $v$ whose extensions are all
+      the same; take them empty.
+  nonidentity-arrow:
+    when: {entrance: [free, invariant]}
+    text: >-
+      There is an arrow to another object.
+  haecceity-disjunctions-here:
+    when: {entrance: invariant}
+    text: >-
+      The one arrow $j$ satisfies $h_i\circ j=j$ and carries the individual to the constant
+      sequence $*$. So $j\cdot E$, taken at every $h_i$, is a constant sequence of extensions,
+      and it is invariant under $G$, since every entity that $j$ carries over is.
+  union-closed-domains-here:
+    when: {entrance: invariant}
+    text: >-
+      An entity at the root is an arbitrary extension together with one extension at $v$,
+      repeated, that is invariant under $G$; unions preserve this.
+  supported-extensions-in-agreeing-universes:
+    when: {entrance: [clock, free]}
+    text: >-
+      Take the universe itself at each object. At $r$ the actual extension of an entity is
+      arbitrary. At $v$ the group is $G$, with the subgroups all of whose members have only
+      terms fixing each member of some finite subset of $D$. An entity has finitely many
+      different extensions, each with a finite support, and so is fixed by one of these
+      subgroups; the action of $g$ preserves application at the identity, since it moves the
+      extension at $h_\infty$ by $g$ itself. A set with a finite support is the actual
+      extension of the sequence that has it as every term.

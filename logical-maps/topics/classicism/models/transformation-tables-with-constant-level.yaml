@@ -115,3 +115,26 @@ meets:
     $a$ agree with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$; these agree on the overlap
     $S$. At level $0$ the constant functions $f$ and $k$ agree on the nonempty $S$, so they are
     equal, and $a=f$ serves. Entailment is inclusion at every arrow.
+  isomorphism-changes-a-truth: >-
+    The triple of the identity function, level $1$ and the integer $1$ is invertible. The
+    proposition true when the integer is $0$ is admitted, since an extension may depend in any
+    way on the integer, and it is false there. The operator has the same extension at every
+    arrow to a given object, so it is admitted. It is closed under the symmetries, which are
+    invertible arrows.
+  exchangeable-classes: >-
+    The pinning sets are the countable subsets of $A$. $E$ consists of the propositions that $a$
+    and $b$ have the same image, for distinct $a,b$ in a class $K$ disjoint from $P$. $g$ moves
+    the members of $S$ outside $P$ out of $S$ within their classes; $f$, at level $1$, is the
+    identity on $S$ and sends the members of $g[S]$ outside $P$ to classes other than $K$ and a
+    further class $K'$ disjoint from $P$; $g'$ exchanges $K$ and $K'$.
+  moved-instances: >-
+    Fix a point $a$ of $A$. At an arrow with function $f$ let $F$ hold of the propositions that
+    $f(a)$ and $y$ have the same image, for $y\ne f(a)$ (and at the identity of a separate root,
+    of everything). Given a countable set $N$, let $h$ be an arrow of level $1$ that sends $N$
+    and $a$ to one point $p$. Every $y\ne p$ is moved by a symmetry that fixes $p$, and the
+    propositions for different $y$ differ.
+  countable-joins-everywhere: >-
+    The admitted entities are those with a countable pin that respect the symmetries. The
+    arrow-by-arrow union of countably many has the union of chosen pins as a pin and respects
+    the symmetries; and the numerals, being fixed by every arrow and symmetry, are the extension
+    of a property. Entailment is inclusion of extensions at every arrow.

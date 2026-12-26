@@ -72,6 +72,20 @@ meets:
   crossing-persistent-propositions: >-
     For four different members $1,2,3,4$ of $D$, the propositions true at the maps with $h(1)=h(2)$
     and at the maps with $h(3)=h(4)$. Once two members have been identified they remain so.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the propositions that $x$ and $y$ have the same image, for
+    $x\ne y$ in $D$. Given $N$, let $h:a\to a$ send all of $N$ to one point. A permutation of
+    $D$ that fixes this point moves the pair $\{x,y\}$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  pin-amalgamation: >-
+    Pins are the finite subsets of $D$. At $a$ count the arrows $a\to b_G$ as ordinary arrows
+    labelled by $G$, and at $b_G$ all arrows are ordinary. If a property at $a$ has a finite pin
+    $S$, the union of the names of its instances over the arrows that agree on $S$ is a name in
+    $M$ with pin $S$, symmetric and unchanged when finitely many bits are flipped. Given $f$ and
+    $k$ that agree on $S$, and finite $T,U\supseteq S$, let $\pi$ be a permutation of $D$ that
+    fixes $S$ and moves $U\setminus S$ off $T$, and let $a$ agree with $f$ on $T$ and with
+    $k\pi^{-1}$ on $\pi[U]$; then $a\pi$ agrees with $k$ on $U$.
 arguments:
 - id: construction
   choice: uses

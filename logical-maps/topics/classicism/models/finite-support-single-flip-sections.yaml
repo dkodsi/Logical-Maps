@@ -93,11 +93,10 @@ meets:
     text: >-
       Ideally full with the ideal of finite sets at both objects: every intension pinned down by a finite set
       is in the domain, and every entity in a domain is one.
-  codomain-intensions:
-    when: {individuals: own}
-    text: The model is ideally full at both objects, and an intension whose value at an arrow
-      depends only on the arrow's codomain is pinned down by $\emptyset$ (Appendix D, the remark after
-      Definition D.3).
+  codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's codomain is pinned down by
+    the empty set, so it belongs to the domain at each object; and the domains are subject to no
+    symmetry condition. This is so whether or not the points are the individuals.
   identity-singletons:
     when: {individuals: own}
     text: $\{1_{W_0}\}$ is pinned down by $\emptyset$, the identity being the only arrow from
@@ -126,6 +125,11 @@ meets:
     when: {individuals: own}
     text: >-
       The individuals are $\mathbb N$ at $W_0$ and $\mathbb N\times\{0,1\}$ at $W_1$.
+  trivial-isomorphisms-everywhere: >-
+    The nonidentity arrows are the $f_j$, $\pi$ and the $e_j$. None is invertible: $\pi$ is not
+    injective, and no $f_j$ or $e_j$ is onto.
+  arrow-back-from-everywhere: >-
+    The projection $\pi$ leads from $W_1$ to $W_0$.
 arguments:
 - when: {individuals: own}
   id: current-distinctness

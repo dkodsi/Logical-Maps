@@ -52,3 +52,18 @@ arguments:
     it with another. Selecting a different individual in the same class also
     contradicts invariance under the stabilizer of the input. A transversal
     of the given equivalence relation would make a choice in every fresh class.
+meets:
+  exchangeable-classes: >-
+    $E$ consists of the propositions that $a$ survives, for $a$ in a class $K$ disjoint from
+    $P$. $g$ moves the members of $S$ outside $P$ out of $S$ within their classes; $f$ is the
+    identity on $S$ and loses the members of $g[S]$ outside $P$; $g'$ exchanges $K$ with another
+    class disjoint from $P$. These arrows carry the empty word and the greatest tag, and $f$ is
+    a partial identity.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its
+    target. Given a pinning set $N$, let $h$ lose all of $N$ and carry no letter of a word. The
+    symmetries move every point, and the propositions for different points differ, since one of
+    the two can be lost and not the other. (Where the model is obtained by compactness, it has
+    the same true pure sentences as the one described.)
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.

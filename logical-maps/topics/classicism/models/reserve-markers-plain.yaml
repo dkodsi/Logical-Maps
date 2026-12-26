@@ -56,3 +56,48 @@ meets:
     true at every later world once it is true; and a cut can delete either marker and not the
     other. In the versions with priorities, where worlds are compared up to finitely many
     columns, $p$ and $q$ do not depend on the priority or the column.
+  omission-after-fresh-moves:
+    when: {heads: [priorities, exit]}
+    text: >-
+      Lower priority. Let $C$ be a countable set of markers that supports $F$ and all the
+      $b_n$. $X$ omits $b_n$ after the $n$th move of a single priority above all the bounds
+      involved, as long as no member of $C$ has been cut, and is otherwise full. A given tuple
+      meets at most one omission, whatever is cut: if it becomes $b_n$ after one cut and
+      $b_{n'}$ after another, neither touching $C$, make both cuts, which changes neither
+      $b_n$ nor $b_{n'}$, and then a move of lower priority. $X$ is top at the exit, if there
+      is one, and the same argument applies there.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {heads: [exit, priorities]}
+    text: >-
+      Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets
+      $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of
+      $D_k$ and false elsewhere. A proposition $z$ entailed by every $p_k$ is true after all
+      but finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and
+      let $r$ be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible
+      with $z$, and is incompatible with $p_k$, since they overlap at one number only and
+      tables that agree at all but finitely many numbers are identified. They ignore the
+      markers, and are false at the exit. The symmetries and the restrictions on tables do not
+      affect these propositions, so the property that holds of just the $p$'s, and the pairing
+      with numerals, continued unchanged wherever those restrictions require, are admitted.
+  supported-extensions-in-agreeing-universes:
+    when: {heads: exit}
+    text: >-
+      Take the universe itself at each object. At the empty cut the group is that of the
+      permutations $(b,x)\mapsto(\pi b,x+z_b)$, which fix this cut, with the subgroups fixing
+      countably many markers. A set $E$ fixed by those that fix each member of a countable $C$
+      is the actual extension of the entity whose extension is $E$ at the cuts disjoint from
+      $C$, at every priority, and is empty at the others. At a cut $D$ the group consists of
+      the permutations fixing each member of $D$, and the same construction, with the cuts
+      whose members in $C$ are those of $D$, gives every supported set. The exit admits every
+      extension.
+  real-number-structure-with-finite-rigidity:
+    when: {heads: [priorities, exit]}
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
+      the identity and true at the letters of just the priorities in $A$, among the first
+      infinitely many; it is constant above a bound, as required. It does not depend on
+      markers, so it is fixed by every permutation, and every set of tuples of these
+      propositions is an actual extension. Finite Rigidity follows from
+      [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.

@@ -115,3 +115,26 @@ meets:
     along $r_d$ takes a proposition to $\top$ if it contains $r_d$ and to $\bot$ otherwise. For
     (2) let $k,k'$ be arrows $r_d$ with $(d(0),d(1))=(1,1)$ and $(1,0)$; for (3) let $l,l'$ be
     such arrows with $(0,1)$ and $(0,0)$.
+  full-actual-extensions: >-
+    The extension at the identity is arbitrary; only those at the arrows $r_d$ need a pin.
+  isolated-free-root: >-
+    No arrow undoes $r_d$, since $u\circ r_d=r_d$. The extension at the identity is arbitrary,
+    and empty extensions at all the $r_d$ need no pin.
+  nonidentity-arrow: >-
+    Each $r_d$ is one.
+  family-without-join: >-
+    For each countable limit ordinal $\alpha$ let $p_\alpha$ be true at the arrows whose first
+    coordinate with value $1$ is number $\alpha$, and let $F$ contain them all. A proposition
+    $z$ entailed by them all has a countable pin, bounded by some countable $\alpha$, so it is
+    true at every arrow whose coordinates up to $\alpha$ are $0$; let $r$ be true at the arrows
+    whose first coordinate with value $1$ is number $\alpha+1$. The coordinates used for each of
+    these are countable in number. Any set of tuples may be the actual extension of an admitted
+    entity, so the property is in the domain.
+  countable-joins-everywhere: >-
+    An entity is admitted when it has a countable pin, with no condition of symmetry, and a
+    countable union of countable pins is countable. So the arrow-by-arrow union of countably
+    many admitted entities is admitted, and actual extensions are arbitrary, so the numerals are
+    the extension of a property. Entailment is inclusion of extensions at every arrow.
+  finitely-many-propositional-atoms: >-
+    There is one, true at the identity alone. A proposition true at some $r_d$ depends on
+    countably many values of $d$, and the value at a further ordinal splits it.

@@ -47,6 +47,16 @@ meets:
   invertible-arrows: >-
     Any two worlds see each other, by a single arrow, and arrows leave every entity as it is. So
     going to a world and back is the identity.
+  full-actual-extensions-everywhere: >-
+    All functions from tuples to the algebra are admitted, and identities have the value top or
+    bottom. So the relational entities are all the names for sets of tuples of members of the
+    ground domains, as the Boolean-valued universe has them.
+  uniform-well-orders: >-
+    Take the relation whose value is top or bottom according to a fixed well-order of the domain
+    in the ground universe. For any property $X$, the join of its values is below the join over
+    $x$ of the meet of $X(x)$ with the complements of the values of $X$ at earlier members, by
+    induction along the order; so the claim that $X$ has a least instance if it has any has
+    value top.
 arguments:
 - id: construction
   choice: uses

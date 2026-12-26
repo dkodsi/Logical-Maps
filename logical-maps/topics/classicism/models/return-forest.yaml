@@ -91,6 +91,75 @@ meets:
     text: >-
       At the object $L$ of the additional action model take the proposition true at the
       identity and false at the loop of order two. The loop exchanges its two truth values.
+  full-actual-extensions-everywhere:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      The entries of a table, and the actual extensions at positive heights, are arbitrary
+      sets of tuples of entities of the height in question.
+  uniform-well-orders:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target.
+  finite-after-a-returned-move-everywhere:
+    when: {domains: [full, symmetric, saturated-order, paired]}
+    text: >-
+      From the root (either root, if there are two) choose a label that leaves $F$ unchanged,
+      as all but countably many of the labels do, or, over a saturated order, all those above
+      some bound; the entrance to height 1 at that label is undone by the return. At positive
+      heights take the identity: inextensible relations are finite there, by the omission of
+      one tuple at each entrance of the forecast.
+  finite-after-a-returned-move:
+    when: {domains: [new-parts, arithmetic]}
+    text: >-
+      From the root choose an ordinal label that leaves $F$ unchanged; the entrance to height
+      1 at that label is undone by the return. At height 1 inextensible relations are finite,
+      by the omission of one tuple at each entrance of the forecast. The moves leave the
+      additional components of a root entity unchanged, and both testers are top there.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join-somewhere: >-
+    Divide the numbers $n$ of the entrances from a stage of height 1 (forecasts there are
+    compared as in [[reduced-power-stack]]) into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false
+    elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of
+    those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true
+    immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is
+    incompatible with $p_k$, since they overlap at one number only and tables that agree at all
+    but finitely many numbers are identified. They are false after longer sequences of
+    entrances, and their predecessors, with any further components these have, are false. In the
+    version `unpaired` the maps $h$ make no difference to them. In the versions with symmetries
+    they are unchanged by them. The symmetries and the restrictions on tables do not affect
+    these propositions, so the property that holds of just the $p$'s, and the pairing with
+    numerals, continued unchanged wherever those restrictions require, are admitted.
+  supported-extensions-in-agreeing-universes:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      No symmetry is imposed on tables or at positive heights, so the entity that has a given
+      set of tuples as its extension at every arrow to its own stage, and the empty one at
+      arrows to the others, is admitted. Take the universe itself, and a trivial group, at
+      each object.
+  finite-extension-properties-at-evaluation:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      No symmetry is imposed, so every set of tuples is an actual extension at the evaluation
+      object, and identity is literal there.
+  infinitely-many-propositions:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      For each set $A$ of natural numbers there is the proposition true after a path from the
+      root just when the last loop on it with a natural number as its label has its label in
+      $A$, and false at positive heights.
+  real-number-structure-with-finite-rigidity:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition true after
+      a path from the root just when the last loop on it with a natural number as its label
+      has its label in $A$, and false at positive heights. It depends neither on the ordinary
+      arrows nor on the loops with infinite labels, as the conditions require. Every set of
+      tuples is an actual extension at the evaluation object. Finite Rigidity follows from
+      [[necessary-finite-inextensibility-r]] or, with unpaired labels, is part of
+      [[necessary-finite-rigidity-r]], each proved separately for this model.
 arguments:
 - id: basic-construction-over-a-saturated-order
   when: {domains: [saturated-order]}

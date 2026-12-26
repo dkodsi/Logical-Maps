@@ -35,6 +35,29 @@ meets:
     There are just two propositions at the last object of the diagram.
   infinitely-many-propositions: >-
     The clopen sets give infinitely many.
+  movable-outputs: >-
+    $S$ is fixed by the homeomorphisms of $K$ that preserve each cell of some finite clopen
+    partition. Take two disjoint clopen subsets of one cell, neither containing the evaluation
+    point, and a homeomorphism that exchanges them, preserves the cells and fixes the evaluation
+    point: it exchanges the propositions true just at the points of the one and of the other.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  atom-divided-after-an-arrow-somewhere:
+    when: {exit: merger}
+    text: >-
+      At the source of the merger the composite $k=j\circ h=j'\circ h$ makes up a proposition
+      by itself, and at the target of $h$ some proposition contains $j$ and not $j'$.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the objects of the finite diagrams every set of
+    tuples is an actual extension (with the second exit too, where only the extension at $F$ of
+    an entity at $U$ is restricted). At a point $x$ of $K$ the group consists of the pairs of a
+    homeomorphism of $K$ fixing $x$ and one of $Z$, with the subgroups preserving the cells of
+    finite clopen partitions. If $E$ is fixed by such a subgroup, the entity whose extension at
+    a point $y$ in the cell of $x$ is $gE$, for $g$ preserving the cells and taking $x$ to $y$,
+    and which is empty elsewhere, is supported and has the actual extension $E$.
+  finite-types-somewhere: >-
+    At the objects of the finite diagrams there are finitely many arrows and individuals, so
+    every type is finite.
 arguments:
 - id: least-upper-bounds-of-propositions
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr

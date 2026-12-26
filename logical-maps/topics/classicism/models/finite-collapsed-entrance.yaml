@@ -97,6 +97,24 @@ meets:
     $\{r_W\}$: every arrow out of $R$ is followed by one to $W$ and by one to $V$.
   split-proposition-somewhere: >-
     At $R$ itself: $\{r_W\}$.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $W$, the arrow $i$ has a retraction, and the proposition true at $1_W$ alone is false
+    there; it is admitted, since the model is full.
+  separated-retractions-somewhere: >-
+    At $W$, the arrow $i$ has the two retractions $j_0$ and $j_1$, and the proposition true at
+    the first alone is admitted, since the model is full.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $W$, the arrow $i$ has the retractions $j_0$ and $j_1$, but $i\circ j_a\neq1_V$.
+  full-actual-extensions: >-
+    Every intension is admitted.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. Every intension is
+    admitted.
+  incomparable-free-arrows-somewhere: >-
+    At $V$, the arrows $j_0$ and $j_1$: the loops of $W$ are $1$ and $e$, and $e\circ j_0$ is
+    neither $j_0$ nor $j_1$, and likewise for $j_1$.
 arguments:
 - id: construction
   choice: uses

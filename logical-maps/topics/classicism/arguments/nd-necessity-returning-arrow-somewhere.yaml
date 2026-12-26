@@ -1,0 +1,14 @@
+id: nd-necessity-returning-arrow-somewhere
+requires:
+- returning-arrow-outside-a-truth-somewhere
+choice: free
+fails:
+- necessary-truths-are-nd-necessary
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  At the object of the condition let $p$ be true at the identity and false at $h$, and let $j\circ
+  h$ be the identity. Let $q$ be any true proposition there. It is true at $j\circ h$, so possible
+  at $h$, where $p$ is false; so $q$ does not witness that $p$ is ND-necessary. Hence $p$ is a
+  truth that is not ND-necessary at that object, and it is not necessary that every truth be
+  ND-necessary.

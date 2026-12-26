@@ -31,6 +31,30 @@ meets:
     The proposition true at the empty word only is false after any letter, so it settles.
   unique-retractions-everywhere: >-
     The arrows form a free monoid, so only the identity has a left inverse, namely itself.
+  actual-world-isolated-everywhere: >-
+    At every object the proposition true at the identity alone is admitted, since the actual
+    extension is unrestricted and independent of the others, and no nonempty word has a left
+    inverse.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the word consisting of $y$ after $i$ occurrences of $x$ (two letters
+    $x\ne y$), with $i$ the number $2n$ only. An admitted entity settles along the infinite
+    sequence $x,x,x,\dots$. So a proposition $z$ entailed by every $p_n$ is true at the word
+    consisting of $y$ after $i$ occurrences of $x$ (two letters $x\ne y$), with $i$ the number
+    $2m+1$ for some $m$, and $r$ may be the proposition true there only. Each of these
+    propositions settles along every sequence. Any set of tuples may be the actual extension of
+    an admitted entity here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take two one-letter words with different letters; an admitted proposition may be true at one
+    of them alone, and nothing cancels.
+  propositions-mergeable: >-
+    Any three propositions settle together: along an infinite sequence of letters there is a
+    word after which each of the three has the same truth value whatever follows. So each is top
+    or bottom there, and two of them are sent to the same proposition. Here $n=3$.
+  real-number-structure-of-propositions-possible: >-
+    Every set of tuples may be the actual extension of an admitted entity, and there are
+    continuum many propositions: for any set of the infinitely many letters that belong to
+    sentences, one is true at exactly the words whose first letter is in the set, and this
+    settles. So the sets of natural numbers inject into the propositions.
 arguments:
 - id: settling
   choice: uses

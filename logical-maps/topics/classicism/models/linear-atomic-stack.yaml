@@ -31,6 +31,37 @@ meets:
     it is possible in the stack or its second component is not bottom. From every stage of the
     stack a further entrance changes the parity of the depth, and the same is true, by the same
     construction, in the second model.
+  full-actual-extensions-everywhere: >-
+    An actual extension at any stage of the stack may be any set of tuples; the second model is
+    the same construction in a countable model of ZC, and its extensions are all the sets of
+    tuples in that model.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target. In the second component the well-order is chosen inside the second model's
+    own universe.
+  omission-with-returns: >-
+    As in [[forecast-floor-cofinite-full]], $X$ and $T$ being top in the second model. The
+    second model is the same construction inside a model of set theory, and the argument is
+    repeated there.
+  ultrafilter-forecasts: >-
+    Returns are tested individually and entrances through the ultrafilter. The second component
+    is an entity of the same construction inside a model of set theory.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every
+    $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance
+    numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables (if
+    there is none, let $r$ be false there); $k(n)$ exceeds any given number for almost all $n$.
+    Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is
+    compatible with $z$, being true after almost every entrance only where $z$ is, and
+    incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. All second components
+    are false. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which
+    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
+    entrance is undone by a return. The second model is reached from every world of the first
+    and does not lead back; its exact worlds come after the others in the line, and its
+    entrances have returns in the same way.
 settings:
   construction: >-
     The model is the variant of [[forecast-floor-cofinite-full]] with a free ultrafilter and all

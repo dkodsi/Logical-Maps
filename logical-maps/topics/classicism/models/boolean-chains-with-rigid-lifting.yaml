@@ -41,6 +41,26 @@ settings:
 sigma_scope: any Σ
 meets:
   chain-tables: The Cohen branch has an independent extension at each finite level.
+  actual-world-isolated-everywhere: >-
+    At the root the actual extension is arbitrary and independent of the rest, and nothing leads
+    back. At a level of a chain take the proposition with value $1$ at that level and $0$ at the
+    later ones and at any sink. It is true, it entails every truth in the Boolean sense, and it
+    has value $0$ at every later level; passing to a stronger condition does not leave its
+    level.
+  full-actual-extensions-everywhere: >-
+    At $r$ and on the ordinary chain the extensions are arbitrary sets of tuples; on the second
+    chain they are all sets of tuples in the sense of the universe with truth values in $B$. (In
+    the version with a common endpoint: on its single chain, as on the second chain here; and
+    the sink is full, with one well-order, the same for every generic filter.)
+  uniform-well-orders: >-
+    At $r$ and at each level of the first chain, one well-order of the domain; on the second
+    chain, for each level, a name for a well-order of the domain. (In the version with a common
+    endpoint: on its single chain, as on the second chain here; and the sink is full, with one
+    well-order, the same for every generic filter.)
+  pure-named-constant:
+    when: {construction: common-endpoint}
+    text: >-
+      Every relational constant denotes the top element of its type.
 arguments:
 - id: lifting
   choice: uses

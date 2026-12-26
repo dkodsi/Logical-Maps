@@ -122,6 +122,107 @@ meets:
     when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
     text: >-
       One exit leads to a one-world model, with two propositions.
+  full-actual-extensions-everywhere:
+    when: {construction: linked-exits}
+    text: >-
+      There are no symmetries to respect, so any set of tuples may occur in a table; the
+      extensions at $S$ are arbitrary, and the model of $\mathbb Z$ is full.
+  uniform-well-orders:
+    when: {construction: linked-exits}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target. It is the same at every priority, and at $S$ it has as component the
+      entity of the model of $\mathbb Z$ with one well-order at every arrow.
+  movable-outputs:
+    when: {construction: [own, mate-label-exit, bare-priority-exit]}
+    text: >-
+      The extension of $S$ is fixed by the order automorphisms that fix all priorities up to
+      some bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and
+      at all letters except those of priority $i$ (and false at any exit). Let $U$ relate
+      $p_i$ to $p_k$ when $i<k$, and everything else to $\bot$: it is fixed by all order
+      automorphisms, so a constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For
+      each $k>i$ an order automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves:
+    when: {construction: [own, strings, bare-priority-exit]}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved; $X$ is fixed by the automorphisms that fix everything up to
+      that priority and a little beyond. With strings as individuals, $X$ omits the finitely
+      many images of $b_n$ under the flips instead of $b_n$ alone, the $b_n$ being chosen from
+      different orbits, which is possible since the orbits are finite. In the version with
+      exits $X$ is top at them; every type is finite at one, and the other is
+      [[priority-profiles]], where the argument is by returns.
+  omission-after-fresh-moves-here:
+    when: {construction: [mate-label-exit, protected-shift-exit, linked-exits]}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved; $X$ is top at the exits.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal:
+    when: {construction: [own, strings, mate-label-exit, bare-priority-exit]}
+    text: >-
+      A constant table satisfies every condition on tables, and the set of entities with
+      constant tables is mapped to itself by every symmetry. Components at the exits are
+      independent of the table and may be bottom.
+  countable-family-without-join-somewhere:
+    when: {construction: protected-shift-exit}
+    text: >-
+      The exit is the model [[protected-shift-letters]] or its version without letters for
+      constants. There let $p_k$ be true exactly at the words consisting of an entrance $n$
+      followed by $k$ shifts $h$. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$
+      be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
+      wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be
+      false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true,
+      beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible
+      with $z$, being true after almost every entrance only where $z$ is, and incompatible
+      with each $p_k$, since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the
+      actual extension of an admitted entity there, so the property and the pairing with
+      numerals are in the domain.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
+    text: >-
+      Take the universe itself at each object. In all these settings a table with the same
+      entry everywhere is admitted if its entry is, and components at exits are independent of
+      the table. With the order $\omega_1\times\mathbb Q$ the group at the main object is that
+      of the order automorphisms of the priorities, with the subgroups leaving alone the
+      priorities up to a bound, and a set fixed by such a subgroup is an actual extension;
+      with the countable ordinals as priorities any set is. The full one-world model, $S$ and
+      the model of $\mathbb Z$ have every set of tuples as an actual extension. So have
+      [[priority-profiles]] and [[protected-shift-letters]]. In the remaining exit, on paired
+      and unpaired points, tables are finitely pinned and otherwise unrestricted, or symmetric
+      under permutations of the points and order automorphisms, whose subgroups fixing
+      finitely many points and the priorities up to a bound serve in the same way.
+  finite-types-somewhere:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    text: >-
+      One exit leads to the full one-world model on one individual, where every type is
+      finite.
+  infinitely-many-propositional-atoms:
+    when: {construction: own}
+    text: >-
+      For each priority there is the proposition true at the letters of that priority and
+      false at the rest and at the identity. A proposition has a single truth value at each
+      priority, so this is an atom.
+  countable-parts-of-infinite-extensions:
+    when: {construction: own}
+    text: >-
+      The actual extensions are the sets fixed by the order automorphisms that leave alone the
+      priorities up to some bound. From an infinite one choose countably many members and a
+      bound for each; these bounds have a common upper bound, the order being
+      $\omega_1\times\mathbb Q$, and every set of tuples of the chosen members is fixed by the
+      automorphisms that leave alone the priorities up to it.
+  real-number-structure-with-finite-rigidity:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
+      the identity and true at the letters of just the priorities in $A$, among the first
+      infinitely many; it is constant above a bound, as required. Where symmetries are
+      imposed, these propositions, for the priorities $(0,0),(0,1),(0,2),\dots$, are all fixed
+      by the order automorphisms that leave alone the priorities up to $(1,0)$. Every set of
+      tuples of these propositions is an actual extension at the evaluation object. Finite
+      Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately for
+      this model.
 arguments:
 - id: full-scalar-joins
   when: {construction: own}

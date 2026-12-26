@@ -55,6 +55,37 @@ meets:
   disjoint-persistent-propositions-somewhere: >-
     At $V(k)$ the truth values at the $k$ sinks are independent. Take the propositions true at
     just one sink, for two different sinks.
+  actual-world-isolated-everywhere: >-
+    At $W$ and at $V(k)$ take the proposition with extension true and all its other parts empty.
+    The extension is arbitrary and independent of the other parts. There are no loops and no
+    returns, and the exits are sinks.
+  full-actual-extensions-everywhere: >-
+    The extensions at $W$ are arbitrary sets of tuples; those at $V(k)$ are all sets of tuples
+    in the ultrapower of the universe; the sinks are full.
+  uniform-well-orders: >-
+    At $W$ and, uniformly in $k$, at $V(k)$, one well-order of the domain; at every sink the
+    same well-order of the finite domain.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  finite-propositions-boolean: >-
+    At $W$ a proposition is given by three truth values: at $W$, at $V(k)$ for almost all $k$,
+    and at every sink. At a sink there are two. At $V(k)$ there are $2^{k+1}$ in the sense of
+    the ultrapower of the universe, where $k$ is a natural number, and every set of tuples there
+    belongs to that ultrapower.
+  powerset-coordinates-atomic-everywhere: >-
+    At $W$ a relational entity is an arbitrary extension, a germ modulo an ultrafilter of
+    arbitrary extensions, and an entity of the sink. At $V(k)$ it is an arbitrary extension in
+    the ultrapower of the universe and a sequence of $k$ entities of the sink, and this is a
+    powerset in that ultrapower.
+  isolated-incomparable-arrows-somewhere: >-
+    At $V(k)$, for $k\ge2$, take the arrows to two of the sinks; an entity has an arbitrary
+    component at each.
+  supported-extensions-in-agreeing-universes: >-
+    At $W$ and at each $V(k)$ the actual extension of an entity is arbitrary, in the universe at
+    $W$ and in its ultrapower at $V(k)$, and the sinks are full. The group is trivial, and an
+    ultrapower of the universe has the same analytical truths.
+  finite-types-somewhere: >-
+    The sinks have one individual and full domains, so every type is finite there.
 arguments:
 - id: construction
   choice: uses

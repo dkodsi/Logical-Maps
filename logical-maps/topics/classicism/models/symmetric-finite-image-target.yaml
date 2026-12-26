@@ -64,6 +64,28 @@ meets:
     with either pattern are entrances to the second object.
   actuality-contingent: The true scalar consisting of the permutation arrows is false at every entrance.
   hull-conditions: For an entrance arbitrary functions splice on compatible finite prescriptions. The permutation loops are separated by the empty pin. A permutation fixing any finite pin can move the remainder of any finite set away from another finite set.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down, take points $a,b,c$ outside it, and exchange $a$ and
+    $b$. This moves the proposition that $c$ and $a$ have the same image to the one that $c$ and
+    $b$ have. The two differ, since every function is an arrow to the second object.
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ let $F$ hold of the propositions that $h(a)$ and $y$ have
+    the same image, for $y\ne h(a)$. Given $N$, let $h$ be an entrance to the second object that
+    sends all of $N$ and $a$ to one point $p$. Every $y\ne p$ is moved by a permutation that
+    fixes $p$, and the propositions for different $y$ differ, since every function with finite
+    image is a loop there.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  infinitely-many-propositions: >-
+    For each pair of numbers $x,y$ there is the proposition true at the entrances that send $x$
+    and $y$ to the same number.
+  real-number-structure-of-propositions-possible: >-
+    At the second object the pinning sets include the whole base, so every set $E$ of tuples is
+    an actual extension, of the entity with extension $gE$ at each permutation $g$ and the empty
+    one at the other loops. For each set $A$ of positive numbers there is the proposition true
+    at the loops whose image has just $n$ members for some $n\in A$.
 arguments:
 - id: second-object-fewest-values-grz
   holds: [necessary-grz]

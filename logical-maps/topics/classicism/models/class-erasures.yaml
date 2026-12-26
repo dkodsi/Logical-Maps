@@ -103,3 +103,22 @@ meets:
     cancel all its entrances, and after that each further return changes the parity. A broad
     tree contains, with each word, that word followed by $R$, so these returns cannot be
     avoided: at every world both $p$ and its negation are possible.
+  exchangeable-classes: >-
+    $E$ consists of the propositions that $a$ survives, for $a$ in a class $K$ disjoint from
+    $P$. $g$ moves the members of $S$ outside $P$ out of $S$ within their classes; $f$ is the
+    identity on $S$ and loses the members of $g[S]$ outside $P$; $g'$ exchanges $K$ with another
+    class disjoint from $P$. These arrows carry the empty word, or none.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its
+    target. Given a pinning set $N$, let $h$ lose all of $N$ and carry no letter of a word. The
+    symmetries move every point, and the propositions for different points differ, since one of
+    the two can be lost and not the other. (Where the model is obtained by compactness, it has
+    the same true pure sentences as the one described.)
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $et$. The individuals are the natural numbers, fixed by all arrows and
+    symmetries, and for each set $A$ of them there is the property with the extension $A$ at
+    every arrow. These properties are fixed by every symmetry, so every set of tuples of them is
+    an actual extension. Finite Rigidity follows from [[necessary-finite-inextensibility-r]],
+    which is proved separately for this model.

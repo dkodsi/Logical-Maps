@@ -1,0 +1,33 @@
+id: necessary-intensional-choice-spare-points
+requires:
+- spare-points
+choice: uses
+holds:
+- necessary-intensional-choice-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Work at a reachable object $W$. Let $P$ be a necessarily instantiated property there, pinned
+  down by $N$. Fix a target $V$ and a label. By (1) there are fewer than $\kappa$ arrows $f_i:W\to
+  V$ with the label such that every arrow $f:W\to V$ with the label agrees on $N$ with $s\circ
+  f_i$ for some $i$ and some symmetry $s$. For each $i$ choose an instance $y_i$ of $P$ at $f_i$
+  and a set of fewer than $\kappa$ points of $V$ such that every symmetry fixing it pointwise
+  fixes $y_i$ (for a relational entity take a set pinning it down, and use symmetry and pinning;
+  for an individual this is part of the condition). Let $\lambda<\kappa$ bound the sizes of these
+  sets: a finite maximum if $\kappa=\aleph_0$, and $\aleph_0$ if $\kappa=\aleph_1$. Take $N'$ from
+  (2). Every arrow $f:W\to V$ with the label then has an instance $y$ of $P$ that is fixed by all
+  symmetries fixing $f(N')$ pointwise. For $f$ agrees on $N$ with some $s\circ f_i$, so the
+  extension of $P$ at $f$ is that at $s\circ f_i$, which contains $s\cdot y_i$, by symmetry; and
+  $s\cdot y_i$ is fixed by the symmetries that fix a certain set $Q$ of at most $\lambda$ points.
+  By (2) some symmetry $r$ fixes $f(N)$ pointwise and carries $Q$ into $f(N')$ and the points
+  fixed by all symmetries. As $r\circ f$ agrees with $f$ on $N$, $y:=r\cdot s\cdot y_i$ is an
+  instance of $P$ at $f$, and it is as required. Now put two arrows together when a symmetry after
+  the one agrees on $N'$ with the other, and in each class choose one arrow $f$ and such a $y$ for
+  it. At an arrow that agrees on $N'$ with $g\circ f$, $g$ a symmetry, let $Y$ hold of $g\cdot y$
+  alone. This does not depend on the choice of $g$: if $g_1\circ f$ and $g_2\circ f$ agree on
+  $N'$, then $g_2^{-1}\circ g_1$ fixes $f(N')$ pointwise, so it fixes $y$. Do the same for each
+  target and label. $Y$ is symmetric and is pinned down by the union of the sets $N'$ for the
+  finitely many targets (for each label separately, if there are labels), so it is in the domain.
+  It entails $P$, since $g\cdot y$ is in the extension of $P$ at $g\circ f$, and that extension
+  depends only on $N\subseteq N'$. And at every arrow it has exactly one instance. So Intensional
+  Choice holds at $W$, and $W$ was any reachable object.

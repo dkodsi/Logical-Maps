@@ -34,6 +34,41 @@ meets:
     True on half of $K$ and on half of the second cluster.
   infinitely-many-propositions: >-
     The clopen sets give infinitely many.
+  isomorphism-changes-a-truth: >-
+    Any two worlds of $K$ are joined by invertible arrows. A clopen set of $K$ containing the
+    evaluation point but not everything is supported by a partition, and with an empty second
+    part it is a proposition false at some world of $K$. The operator holds at a world of $K$ of
+    the propositions true throughout $K$, and at the second cluster of those true throughout it,
+    which is an internal condition invariant under the permutations of strings.
+  retractions-in-a-truth-everywhere: >-
+    At a world of $K$ take the proposition true throughout $K$ and false in the second cluster;
+    every arrow within $K$ is invertible. In the second cluster every arrow is invertible, and
+    the true proposition serves.
+  movable-outputs: >-
+    $S$ is fixed by the homeomorphisms of $K$ that preserve each cell of some finite clopen
+    partition. Take two disjoint clopen subsets of one cell, neither containing the evaluation
+    point, and a homeomorphism that exchanges them, preserves the cells and fixes the evaluation
+    point: it exchanges the propositions true just at the points of the one and of the other.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the strings of the second cluster whose sequence begins with exactly
+    $2n$ zeros, and false elsewhere. A proposition $z$ entailed by every $p_n$ depends on
+    finitely many digits, say the first $m$, so it is true at all of these whose sequence begins
+    with $m$ zeros. Let $r$ be true at those whose sequence begins with exactly $2m+1$ zeros.
+    Here $z$ is invariant under the permutations of strings that preserve their first $m$
+    digits; and each $p_n$ is wholly false on the first cluster, so the property and the
+    pairing, taken constant there, are supported.
+  supported-extensions-in-agreeing-universes: >-
+    In the first cluster $M_v$ is the universe. At a world $x$ of Cantor space the group is that
+    of the homeomorphisms fixing $x$, with the subgroups preserving each cell of a finite clopen
+    partition. If $E$ is fixed by such a subgroup, let the extension at $y$ in the cell of $x$
+    be $gE$ for any homeomorphism $g$ preserving the cells and taking $x$ to $y$, and be empty
+    at worlds in other cells and at the second cluster; this entity is supported by the
+    partition and has the actual extension $E$. The second cluster is an ultraproduct of full
+    models over $\mathbb N$: $M_v$ is the ultrapower of the universe, the group is trivial, and
+    every set of tuples in $M_v$ is an actual extension. An ultrapower of the universe agrees
+    with it on all analytical sentences.
 arguments:
 - id: construction
   choice: uses

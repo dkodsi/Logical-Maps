@@ -25,6 +25,45 @@ purpose: >-
 group: growth-with-returns
 meets:
   free-arrival: At the root each first letter has a separate copy of the entire tree of words.
+  actual-world-isolated-everywhere: >-
+    At the root an entity gives an extension and an entity of the growing model independently
+    for each word. So there is a proposition true at the empty word alone, with every part in
+    the growing model empty; a nonempty word cannot be continued to the empty one, and nothing
+    returns from the growing model. In that model, whose loops compose by maximum, the
+    proposition true at loop $0$ alone with empty germ is false for good after any move.
+  full-actual-extensions-everywhere: >-
+    The root gives an arbitrary extension at each word, and the growing model has all sets of
+    tuples of its universe as extensions.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target. The entity of the growing model is the one with a well-order of the domain
+    at every size.
+  new-number-after-a-move: >-
+    $V$ is the first stage of the growing model that the root enters. Take individuals to be
+    counted. The size $k$ of a stage counts all its individuals, every number of a stage counts
+    a property at the next one, and different numbers stay different at almost all sizes, so the
+    condition on zero and successor is necessary. Let $X$ have a full table at the present size
+    and, at each size $y$, omit the number $y$. A number present at $V$ is smaller than the size
+    of the next stage, so it is never omitted; but the size of the next stage is a number there
+    and is omitted. At the root, and after its loops, every set is an extension, so the numbers
+    are the ordinary numerals. They are different there because they are different at the
+    stages, so the condition on zero and successor holds at the root too. The version for an
+    arbitrary signature is obtained by compactness, which preserves closed formulas without
+    constants.
+  powerset-coordinates-atomic-everywhere: >-
+    At the root a relational entity gives to each word, independently, an arbitrary extension
+    and an entity of the growing model. An entity there is an arbitrary extension, in the
+    universe of its stage, for each loop, with a germ of such extensions.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: propositions}
+    text: >-
+      At the root every set of tuples is an actual extension, and $M_v$ is the universe. At a
+      stage of the growing model $M_v$ is that stage's own universe, an elementary extension
+      of the standard $V_{\omega+\omega}$, and every set of tuples in it is an actual
+      extension. The group is trivial everywhere. Elementary extensions verify the same
+      analytical sentences.
+  finitely-many-actual-individuals: >-
+    The root has one individual.
 settings:
   construction: propositions
 sigma_scope: One nonlogical constant of type t.

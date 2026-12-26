@@ -74,6 +74,33 @@ meets:
       At $H_0$ the propositions are all sequences of truth values. Every other object has an
       independent choice for each arrow to a copy of $H_0$, or, at $S$, for the infinitely
       many open and closed parts of Cantor space.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      Let $p_n$ be true only at the exit from the evaluation object to $H_0$ of index $2n$ (in
+      the second version, of index $2n$ in one of the sequences of new exits). The value of an
+      admitted entity at index $i$ is its value at the limit for all large $i$, so a
+      proposition entailed by every $p_n$ is true at the exit of index $2m+1$ for some $m$;
+      let $r$ be true there only. The proposition is false at the exits to every $H_{j+1}$,
+      apart from what the identifications of left and right continuations require there, and
+      this too is constant for large indices. Any set of tuples may be the actual extension of
+      an admitted entity here, so the property and the pairing with numerals are in the
+      domain.
+  isolated-incomparable-arrows:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      Take the exits from the evaluation object to the sink $H_0$ of two different finite
+      indices; the value there may be chosen without affecting the value at the limit.
+  supported-extensions-in-agreeing-universes: >-
+    At every object the actual extension of an entity may be any set of tuples, whatever its
+    values at the exits; where $H_0$ has shifts, a constant sequence is an entity there. Take
+    the universe itself, and a trivial group, at each object.
+  finite-types-somewhere:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      $H_0$ is an extensionalist sink with one individual, so every type is finite there.
 settings: {construction: sequence}
 sigma_scope: any Σ
 arguments:

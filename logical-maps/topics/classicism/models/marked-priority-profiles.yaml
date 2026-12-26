@@ -168,3 +168,33 @@ meets:
   no-atoms-anywhere: >-
     Checked for tables compared on broad trees. A nonempty proposition is split by whether a
     marker survives, for a marker outside the finite set on which the proposition depends.
+  omission-after-fresh-moves: >-
+    By the return $R_j$. One marker lists the supports of all the $b_n$ and is the support of
+    $X$, and $X$ is full once that marker is erased; a given tuple has only finitely many images
+    under cuts, so it still becomes some $b_n$ for only finitely many $n$.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets
+    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
+    and false elsewhere. More exactly, $p_k$ is true at a word just when a single letter
+    $H_{0,n}$ with $n\in D_k$ is left after deleting the cuts, the letters of positive priority
+    and then, repeatedly, each $H_{0,n}$ with an $R_0$ just after it. This obeys the rules on
+    tables, and the propositions below are to be understood in the same way. A proposition $z$
+    entailed by every $p_k$ is true after all but finitely many of those in each $D_k$; choose
+    the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered
+    $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they
+    overlap at one number only and tables that agree at all but finitely many numbers are
+    identified. The markers make no difference to them. The symmetries and the restrictions on
+    tables do not affect these propositions, so the property that holds of just the $p$'s, and
+    the pairing with numerals, continued unchanged wherever those restrictions require, are
+    admitted.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true after
+    a sequence of moves just when, once each return has cancelled the entrance it undoes, the
+    last of the entrances $H_{0,n}$ left has $n\in B$. When $B$ and $C$ differ infinitely,
+    $p_B\ne p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and for each set
+    $A$ of natural numbers let $B_A$ be the set of numbers of the pairs
+    $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$ are
+    different, one for each set of natural numbers. They do not depend on markers and are fixed
+    by every permutation, so every set of tuples of these propositions is an actual extension
+    where all markers survive. Finite Rigidity follows from
+    [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.

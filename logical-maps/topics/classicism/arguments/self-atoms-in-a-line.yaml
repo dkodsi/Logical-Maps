@@ -1,0 +1,25 @@
+id: self-atoms-in-a-line
+requires:
+- self-atoms-in-a-line
+choice: free
+holds:
+- necessary-self-atoms-are-atoms-r
+- necessary-self-atoms-are-strong-atoms-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $X$ be a self-atom of a relational type at a reachable stage: it is possible that it has
+  instances, and necessarily, if it has instances, it is an atom. Suppose that $X$ has instances
+  at some world that is not exact. Then at some reachable stage the set of entrances after which
+  $X$ has instances, at once or after moves that neither undo the entrance nor are entrances, is
+  not excluded by the filter. Since $X$ is a self-atom there too, one of these entrances leads to
+  a world $u$, reached at once or after such moves, at which $X$ has instances and is an atom. But
+  from $u$ one can return to that stage, with all its entities unchanged, and $X$ again has
+  instances beyond a set of entrances not excluded by the filter. So at $u$ the entity that has
+  the actual instances of $X$ and no others is not bottom, entails $X$ and is not entailed by it:
+  a contradiction. So $X$ has instances only at exact worlds. Let $w$ be the first of them at
+  which it has any. At $w$ it is an atom, so it has one instance there and none at any later exact
+  world; and all later ones are accessible from $w$. So $X$ has one instance, at one exact world.
+  Such an entity is an atom, and after any arrow it is bottom or again such an entity; so,
+  necessarily, it entails every entity of its type or its negation. It is therefore a strong atom.

@@ -56,6 +56,19 @@ meets:
     The proposition true at $Z$ and at $r$ and false at every position of $s$, and so
     predicted at $r$ to be false. From $Z$ or $r$ one can reach $s$, where it is false, and
     return from there to $r$, where it is true.
+  actual-world-isolated: >-
+    An entity at $Z$ is an arbitrary actual extension together with an entity at $s$. Take the
+    proposition that is true at $Z$ and whose entity at $s$ is empty; its predicted extension is
+    the class of the constant empty sequence, as required. Nothing returns to $Z$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the position, among those that converge to the limit, of number $2n$
+    only. The extensions of an admitted entity converge along these positions. So a proposition
+    $z$ entailed by every $p_n$ is true at the position, among those that converge to the limit,
+    of number $2m+1$ for some $m$, and $r$ may be the proposition true there only. Any set of
+    tuples may be the actual extension of an admitted entity here, so the property and the
+    pairing with numerals are in the domain.
 arguments:
 - id: construction
   choice: uses

@@ -49,6 +49,17 @@ sigma_scope: any Σ
 meets:
   one-individual: >-
     There is one individual at every level.
+  full-actual-extensions-everywhere: >-
+    The extension of a relation is that of its last profile. It may be any set of tuples in $M$
+    at the levels $R_n$, any set of tuples in $M[G]$ at the levels $F_n$, and after an upward
+    move any set of tuples in the ultrapower reached.
+  uniform-well-orders: >-
+    Choose in $M$ one well-order of the domain at each level $R_n$, and in $M[G]$ one at each
+    level $F_n$. Take the profiles whose value at a sequence of length $k$ is the well-order
+    chosen for the level $k$ steps up; for the levels $F_n$, a name for such a profile. Upward
+    moves add profiles of the same kind, and forgetting leaves such profiles.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
 arguments:
 - id: construction
   choice: uses

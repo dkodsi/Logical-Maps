@@ -127,3 +127,30 @@ meets:
     one for each set of integers that are at least $i$. They are continuum many, and the
     permutations fix every proposition, so every set of $k$-tuples of them is the extension of
     an admitted relation.
+  isomorphism-changes-a-truth: >-
+    The loops at $0$ form a group under addition of labels. The proposition true at the loops
+    whose first digit is $0$ is admitted: it depends on one digit, and the groups $H_i$ do not
+    act on labels. It is false at the loop with first digit $1$ and all others $0$. The operator
+    has the same extension at every arrow to a given object, so it is admitted.
+  retractions-in-a-truth-everywhere: >-
+    At each object take the proposition true at every loop of it and at no other arrow. It is
+    admitted, since it depends only on the target, and every loop is invertible.
+  movable-outputs: >-
+    $S$ is unchanged by the members of $H_0$ that fix some finite set of individuals. Exchange
+    two individuals of $B_0$ outside that set.
+  moved-instances: >-
+    $F$ holds, at every arrow to $j$, of the members of $B_j$. $G$ is unchanged by the members
+    of $H_0$ that fix some finite set of individuals; let $h$ be an arrow to some $j\ge0$ with
+    $B_j$ disjoint from that set. Every member of $B_j$ is moved by a member of $H_0$ that fixes
+    everything outside $B_j$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the arrows from $0$ to $1$ whose sequence begins with exactly $2n$
+    zeros, and false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely
+    many digits, say the first $m$, so it is true at all of these whose sequence begins with $m$
+    zeros. Let $r$ be true at those whose sequence begins with exactly $2m+1$ zeros. The
+    symmetries do not affect these propositions. The symmetries and the restrictions on tables
+    do not affect these propositions, so the property that holds of just the $p$'s, and the
+    pairing with numerals, continued unchanged wherever those restrictions require, are
+    admitted.

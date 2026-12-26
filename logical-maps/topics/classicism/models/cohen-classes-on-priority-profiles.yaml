@@ -42,6 +42,47 @@ meets:
     admitted. Wherever $q$ has a nonzero value, that value can be strengthened both by $p_a$ and by
     its negation, because a condition can place $a$ in a new class with either first bit. So $q\land
     p_a$ and $q\land\neg p_a$ are both possible, and $q$ is not an atom.
+  movable-outputs: >-
+    Let the countable set $K$ of labels support $S$. In the partition given by the generic
+    filter there are two labels $a,b$ outside $K$ in one class, since any condition can be
+    extended by adding such a pair to a class. Exchanging them fixes the filter and $S$, and
+    exchanges the propositions, constant in the word, whose Boolean value is that the first bit
+    of the class of $a$, or of $b$, is one; these differ, since a condition can put $a$ and $b$
+    in classes with different bits. (For a large signature the model has the same true pure
+    sentences as one of these.)
+  moved-instances: >-
+    Let $p_a$ be the proposition, constant in the word, whose Boolean value is that the first
+    bit of the class of $a$ is one, and let $F$ hold of $p_a$ with that same value (and of
+    everything at any further model). $F$ has an instance with value one. Let a countable set
+    $K$ of labels support $G$. Read the Boolean values by a generic filter that puts all of $K$
+    in one class with first bit zero, as some condition says. If $F$ holds of $p_a$, then $a$ is
+    in another class, with some other label $a'$ outside $K$. Exchanging $a$ and $a'$ fixes $K$
+    and the filter, and sends $p_a$ to $p_{a'}$, a different proposition. (For a large signature
+    the model has the same true pure sentences as one of these.)
+  pure-named-constant:
+    when: {construction: [priority, frames, satellite]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    In each version there is a sequence of letters compared up to finitely many: $H_{0,n}$, or
+    $h_n$. Divide the numbers into infinitely many infinite sets $D_0,D_1,\dots$ of the ground
+    model, and let $p_k$ have value one immediately after the letters numbered in $D_k$ and
+    value zero elsewhere (in the satellite version, at the empty word of the table at $s$ along
+    $h_n$; in the free one, at the one-letter word $h_n$). In the two versions with letters
+    $H_{i,n}$ and $R_i$, more exactly, $p_k$ has value one at a word just when a single letter
+    $H_{0,n}$ with $n\in D_k$ is left after deleting the letters of positive priority and then,
+    repeatedly, each $H_{0,n}$ with an $R_0$ just after it, as the rules on tables require; $r$
+    is to be understood in the same way. A proposition entailed by every $p_k$ has value one
+    after all but finitely many letters of each $D_k$; let $d_k$ be the least of these, and let
+    $r$ have value one after the letters numbered $d_0,d_1,\dots$. The sequence $d_0,d_1,\dots$
+    is fixed by the permutations that fix the proposition, so $r$ is admitted. The $p_k$ are
+    fixed by all permutations, so the property and the pairing with numerals are admitted.
+  intermediate-value-at-every-world:
+    when: {construction: [priority, free]}
+    text: >-
+      Let $b$ be the value of one bit of one of the reals. The proposition with value $b$ at
+      every word is supported by one label and obeys the rules on tables, which concern
+      changes from word to word. There is one object and there are no exits.
 definition: >-
   **The Boolean values.** Every version is built in a countable transitive model $M$ of enough
   of ZFC. Let $A$ be the first uncountable ordinal of $M$; its members are called *labels*. A
@@ -235,3 +276,19 @@ arguments:
     value $1$. So there is no way for $p$ to be true of the kind that Irrecoverability
     requires. In `free` the passage to larger signatures by compactness preserves the truth
     values of pure sentences, and these are failures of pure sentences.
+- id: testing-boolean-one-with-further-models
+  when: {construction: frames}
+  choice: free
+  by: 'GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr'
+  date: '2026-12-26'
+  fails: [truth-implies-five-necessity]
+  text: >-
+    Let $X$ be the operator that, at every word, accepts with value one the propositions whose value at that word is one,
+    and any others with value zero, and whose components in the two further models are the identity operator
+    $\lambda p\,.\,p$. Its table is the same at every word and is fixed by every permutation of the labels, so it is
+    admitted. It is an S5 operator. In the further models this is clear. At a word, a necessary proposition has value one;
+    if $p\to q$ and $p$ have value one so does $q$; and $X\neg X\neg p$ has value one unless $p$ has value zero, so
+    $p\to X\neg X\neg p$ has value one. All this holds at every word. Now let $b$ be the value of one bit of one of the
+    reals, which is neither zero nor one, and let $p$ and $q$ have at every word the values $b$ and $\neg b$. Neither has
+    value one, so $Xp$ and $Xq$ have value zero, and so do $\Box_5p$ and $\Box_5q$. Hence $p\to\Box_5p$ has value
+    $\neg b$ and $q\to\Box_5q$ value $b$, and the statement that every truth is 5-necessary has value zero.

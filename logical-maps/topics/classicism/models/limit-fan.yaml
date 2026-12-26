@@ -178,6 +178,100 @@ meets:
       Nothing returns to an earlier object, and the loops at each object form a group or are
       just the identity; so an arrow has a left inverse only if it is a loop, and then just
       one.
+  actual-world-isolated:
+    when: {limit: [integer, collapsed]}
+    text: >-
+      At $W$ take the proposition true at the identity alone. The actual extension is
+      arbitrary, and the whole values at the numbered arrows and the limit are all empty. No
+      arrow returns to $W$.
+  isomorphism-changes-a-truth-somewhere:
+    when: {limit: [integer, collapsed]}
+    text: >-
+      At $T$ the loops are the integers under addition and every intension is admitted.
+  actual-world-isolated-everywhere:
+    when: {limit: [single, paired, stone, homogeneous, diagonal]}
+    text: >-
+      At every object the proposition true at the identity alone is admitted, since the actual
+      extension is unrestricted and independent of the others, and no arrow leads back to an
+      earlier object. In these settings $T$ has no loop but its identity.
+  forced-limit-member:
+    when: {limit: collapsed}
+    text: >-
+      $E$ consists of $\bot$ and, for each $n$, the proposition $p_n$ true just at the
+      numbered arrow $s_n:W\to T$ and at the arrows $z\circ s_n$ after it, for the loops $z$
+      at $T$. $F$ has $\top$ and $\bot$ at every $z\circ s_n$ and at the limit arrow
+      $t_\infty\circ h$, and $\bot$ alone at $h$. The transport of $p_n$ is $\top$ along
+      $z\circ s_n$, and $\bot$ along every other arrow but the identity. The values at the
+      numbered arrows are all the same and are fixed by the loops at $T$, so $F$ is admitted.
+      (b) A relation holding of $\top$ at every $z\circ s_n$ holds of it at the limit. (c)
+      Take $g=h$, $k=t_\infty$, $\bar y=\top$: the relation at $V$ holding of everything at
+      the identity and just of $\bot$ at $t_\infty$ is admitted.
+  unattainable-images:
+    when: {limit: [integer, stone, collapsed]}
+    text: >-
+      $E$ consists of $\bot$ and, for each even $n$, the proposition true just at the numbered
+      arrow from $W$ to $T$ of number $n$ and at its composites with the loops at $T$; $H$ is
+      the set of numbered arrows from $W$ to $T$. The transports of $E$ include $\top$ just at
+      the even ones, while an admitted extension is the same at all but finitely many. A
+      single tuple can be left out at a single numbered arrow; the value there then need not
+      be fixed by the loops.
+  independent-unit-extensions-everywhere:
+    when: {limit: [stone, collapsed, homogeneous]}
+    text: >-
+      At every object the only arrows with a left inverse are the invertible ones, the arrows
+      from an object to itself being its identity alone or, at $T$, a group. Actual extensions
+      are arbitrary at every object. A value that is empty everywhere, or full everywhere, at
+      the arrows to later objects meets every requirement: that of the limit, that of being
+      fixed by the loops at $T$, that of being locally constant at the Stone sinks, and that
+      of being the same at all the arrows to $T$ within a copy of the fan. At $T$ every
+      profile is admitted.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when: {limit: [integer, stone, collapsed]}
+    text: >-
+      Let $p_n$ be true at the arrow to $T$, with any loop after it, of number $2n$ only. At
+      $W$ the value at the limit equals the value at all but finitely many numbered arrows. So
+      a proposition $z$ entailed by every $p_n$ is true at the arrow to $T$, with any loop
+      after it, of number $2m+1$ for some $m$, and $r$ may be the proposition true there only.
+      Any set of tuples may be the actual extension of an admitted entity here, so the
+      property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows:
+    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
+    text: >-
+      Take the arrows $t_1$ and $t_2$, composed with $h$ where they start at $V$; composing
+      either with a loop at $T$ other than the identity gives a different arrow. The condition
+      at $W$ allows a proposition true at one of them only. In the setting `homogeneous` take
+      instead the entrances to two of the copies of the fan, at which whole values are
+      arbitrary.
+  supported-extensions-in-agreeing-universes:
+    when: {limit: [diagonal, support]}
+    text: >-
+      At $V$ and $T$ every profile is admitted. In the setting with a support condition at
+      $W$, the group at $W$ is that of the permutations of the indices, with the subgroups
+      fixing finitely many of them, and a supported set of tuples is the actual extension of
+      the entity that is empty at the other arrows; $M_v$ is the universe. In the other,
+      actual extensions at $W$, $A$ and $R$ are unrestricted and the group is trivial; $M_v$
+      is the universe at $R$ and its ultrapower, which has the same analytical truths, at the
+      other objects.
+  finite-types-somewhere:
+    when: {limit: [single, paired, homogeneous, support, diagonal]}
+    text: >-
+      $T$ has only its identity and the full hierarchy over one individual, so every type is
+      finite there, or, after the ultrapower, at an object isomorphic to it.
+  infinitely-many-propositional-atoms:
+    when: {limit: [single, paired, integer, homogeneous, collapsed]}
+    text: >-
+      For each natural number $n$ (and each loop at $T$, where there are loops) there is the
+      proposition true at the numbered arrow $t_n$, followed by that loop, from $W$ alone; the
+      value at the limit is then empty, as the condition requires, $U$ being free. In the
+      setting with copies of the fan, there is for each copy the proposition true at just the
+      entrance to its object $W$.
+  countable-parts-of-infinite-extensions:
+    when: {limit: [single, paired, integer, homogeneous, collapsed]}
+    text: >-
+      The restrictions concern only extensions at other arrows, so every set of tuples is an
+      actual extension at the evaluation object.
 group: fans-with-a-limiting-observation
 settings:
   limit: single

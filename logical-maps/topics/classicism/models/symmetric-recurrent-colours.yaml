@@ -76,6 +76,19 @@ meets:
     on $Q$ agree on $P\cap Q\subseteq M$ and send coloured points to coloured ones, so they extend to an
     arrow, the uncoloured complement being infinite; (B2) a permutation fixing $N\supseteq E_{W_1}$
     pointwise can move the finitely many uncoloured points of $P$ outside $N$ off $Q$.'
+  arrow-back-from-everywhere: >-
+    Every object has arrows to $W_1$: surjections that send its coloured points to the one
+    coloured point there.
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ let $F$ hold of the propositions that $h(a)$ and $y$ have
+    the same image, for $y\ne h(a)$. Given $N$, let $h:W_1\to W_1$ send all of $N$, the point
+    $a$ and the one coloured point to the coloured point $p$. The symmetries fix $p$ and move
+    every other point.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      There are arrows between every two objects; every constant is relational and denotes
+      top, and top is carried to top by every arrow.
 arguments:
 - id: necessary-barcan
   holds: [necessary-barcan-r]

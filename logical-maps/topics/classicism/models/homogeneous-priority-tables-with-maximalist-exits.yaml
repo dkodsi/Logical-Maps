@@ -83,6 +83,29 @@ meets:
       subset of a fixed countable set, and false at any exit. The symmetries that leave
       alone the priorities up to some bound fix them all, and so does every exchange of
       labels; so every set of $k$-tuples from $D$ is an actual extension.
+  omission-after-fresh-moves:
+    when: {construction: single-destination}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved at each of the two objects, using at the labelled object the
+      letters with no label. At the root $X$ is top at the exit.
+  omission-after-fresh-moves-here:
+    when: {construction: [signature-exits, pure-exits, one-proposition]}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved, using the letters with no label; $X$ is top at the exits.
+  pure-named-constant:
+    when: {construction: [pure-exits, single-destination]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  real-number-structure-with-finite-rigidity:
+    when: {construction: single-destination}
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
+      the identity and true at the letters of just the priorities in $A$, among the first
+      infinitely many; it is constant above a bound, as required. Every set of tuples of these
+      propositions is an actual extension at the evaluation object. Finite Rigidity follows
+      from [[finite-weak-inextensibility-r]], which is proved separately for this model.
 arguments:
 - id: construction
   when: {construction: [signature-exits, one-proposition]}

@@ -31,6 +31,39 @@ meets:
     ones. The even sizes and the odd sizes are infinite sets, so every stage has a later stage
     of even size and one of odd size. The proposition is true at the first and false at the
     second, and it keeps its germ.
+  full-actual-extensions-everywhere: >-
+    An extension at a stage is any set of tuples from the domains there, in the sense of the
+    universe reached.
+  uniform-well-orders: >-
+    At every loop, one well-order of the domain at the present size; in the germs, a function
+    giving a well-order of the domain for each size.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved, at the present size, and with a germ that is top. The argument is
+    carried out in the universe of the stage.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the loops of priority $0$ into infinitely many infinite sets
+    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
+    and false elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but
+    finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$
+    be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$,
+    and is incompatible with $p_k$, since they overlap at one number only and tables that agree
+    at all but finitely many numbers are identified. The size of the stage is one at the start;
+    the germs are bottom. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
+  supported-extensions-in-agreeing-universes: >-
+    At each stage $M_v$ is the universe of that stage, an elementary extension of
+    $V_{\omega_1+\omega+\omega}$. A table with the same entry at every loop is admitted, so
+    every set of tuples in $M_v$ is an actual extension, and the group is trivial. Elementary
+    extensions verify the same analytical sentences.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. For each set $A$ of natural numbers there is the proposition false at the
+    identity and true at the letters of just the priorities in $A$, among the first infinitely
+    many; it is constant above a bound, as required. At the first stage, where the universe is
+    the standard one, every set of tuples is an actual extension. Finite Rigidity follows from
+    [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.
 arguments:
 - id: construction
   choice: uses

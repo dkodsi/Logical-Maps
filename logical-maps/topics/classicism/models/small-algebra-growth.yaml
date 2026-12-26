@@ -73,3 +73,29 @@ arguments:
     universe in question, and a real number structure is isomorphic to its numbers and sets of
     numbers, with second-order quantifiers ranging over all its relations on them. As all the
     universes satisfy the same sentences, so do all these structures.
+meets:
+  full-actual-extensions-everywhere:
+    when: {targets: growing}
+    text: >-
+      Every set of tuples is an actual extension at the source, after any path of moves; and
+      at each stage of $K$ the actual extensions are all the sets of tuples in the universe of
+      that stage, which satisfies Zermelo set theory with Choice.
+  uniform-well-orders:
+    when: {targets: growing}
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at
+      the arrow's target. The function from $I$ is constant, its value being the entity of $K$
+      described for [[cofinite-priority-growth]].
+  supported-extensions-in-agreeing-universes:
+    when: {targets: growing}
+    text: >-
+      At the source every set of tuples is an actual extension, as the record says, and the
+      group is trivial. At a stage of $K$ take the universe of that stage, or an ultrapower of
+      it, in which every set of tuples is an actual extension. These are elementary extensions
+      of one another, and have the same analytical truths.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. The propositions whose table is false, and whose value in $K$ is everywhere
+    $\top$ or $\bot$, form the algebra $L$, a product of algebras one of which is that of all
+    sets of natural numbers. Every set of tuples is an actual extension at the source. Finite
+    Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately for this
+    model.

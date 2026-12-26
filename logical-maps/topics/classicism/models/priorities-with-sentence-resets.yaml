@@ -110,3 +110,26 @@ arguments:
 meets:
   one-individual: >-
     There is a single individual, fixed by every move.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. By the condition on tables there is a countable ordinal $\beta$ beyond
+    which no move $H_{i,n}$ changes $p$. Let $q$ be true at the empty word and at the moves
+    $H_{i,n}$ with $i>\beta$, and false at every other word. It satisfies the same condition and
+    entails $p$. A run of moves $H$ reduces to its first of least priority, and nothing undoes a
+    reset, so once $q$ is false it stays false. There is one object.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved. The omission is made only before any reset, and $X$ is full after one;
+    after a word that begins with a reset, a tuple meets no omission.
+  countable-family-without-join: >-
+    Fix a sentence $a$. Let $p_k$ be true exactly at the words that begin with a run whose
+    effect is that of some $H_{0,n}$ and contain exactly $k+1$ resets, all of them $K_a$; moves
+    $H_{i,m}$ made after the first reset are ignored, as they must be from some countable
+    ordinal on. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the greatest
+    $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$
+    are, as the model compares tables (if there is none, let $r$ be false there); $k(n)$ exceeds
+    any given number for almost all $n$. Let $r$ be true, beyond the entrance numbered $n$,
+    exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true after almost every
+    entrance only where $z$ is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost
+    all $n$. Here the entrance numbered $n$ is $H_{0,n}$. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in
+    the domain.

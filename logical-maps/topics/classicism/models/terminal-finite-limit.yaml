@@ -163,3 +163,26 @@ arguments:
     infinite sets of these columns have no least upper bound. And there are real number structures
     and infinitely many numbers at type $t$, while every rigid relation is finite, so neither
     Analytic Necessitism nor Arithmetic Necessitism holds.
+meets:
+  actual-world-isolated-everywhere:
+    when: {factors: [chain, free]}
+    text: >-
+      In each model $M_m$ actual extensions are arbitrary and independent of the others, so
+      the proposition true at the identity alone is admitted, and no arrow but an identity has
+      a left inverse: one object of $M_m$ precedes the other, or the arrows form a free
+      monoid.
+  full-actual-extensions-everywhere:
+    when: {factors: [terminal]}
+    text: >-
+      Each factor is a model in which every set of tuples is an actual extension at every
+      world, being a full one-world model.
+  uniform-well-orders:
+    when: {factors: [terminal]}
+    text: >-
+      In each factor, one well-order of the domain at each world.
+  no-real-number-structures-anywhere:
+    when: {factors: [terminal, chain]}
+    text: >-
+      In each $M_m$ every type is finite at every object, so for each type the sentence that
+      necessarily there is no real number structure at that type is true in it; and the model
+      verifies every sentence true in all the $M_m$.

@@ -261,15 +261,14 @@ meets:
     text: >-
       For an individual $a$ with the colours $0$ and $1$, that $a$ has only the colour $0$, and
       that $a$ has only the colour $1$. Colours can only be lost, and never all of them.
-  moved-instances:
-    when: {names: uniform}
-    text: >-
-      Fix an individual $a$ and let $F$ be the property of having an even label to $a$, which
-      excludes $a$ itself. We may suppose that $a$ is in $N$. Some arrow $h$ sends the members
-      of $N$ to different individuals with label $1$ to one another and with the same colours,
-      so that no other member of $N$ goes into the class of $h(a)$. An instance $y$ of $F$ at
-      $h$ is in that class and is not in $h[N]$, and another individual has the same colours and
-      the same labels to $h[N]$; a symmetry fixing $h[N]$ carries $y$ to it.
+  moved-instances: >-
+    Fix an individual $a$ and let $F$ be the property of having an even label to $a$, which
+    excludes $a$ itself. We may suppose that $a$ is in $N$. Some arrow $h$ sends the members of
+    $N$ to different individuals with label $1$ to one another and with the same colours, so
+    that no other member of $N$ goes into the class of $h(a)$. An instance $y$ of $F$ at $h$ is
+    in that class and is not in $h[N]$, and another individual has the same colours and the same
+    labels to $h[N]$; a symmetry fixing $h[N]$ carries $y$ to it. (When the names are glued the
+    model has the same true pure sentences as this one.)
   no-atoms-anywhere:
     when: {names: uniform}
     text: >-
@@ -284,3 +283,21 @@ meets:
       of having a label in $A$ to $a$. These are continuum many and are fixed by the symmetries
       fixing $a$, so every set of $k$-tuples of them is the extension of an admitted relation
       pinned down by $a$.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down. As the structure is generic, there are individuals
+    $a,b$ outside $N$ with the same colours and the same labels to the members of $N$, and a
+    symmetry that fixes $N$ and exchanges them. (When the names are glued the model has the same
+    true pure sentences as this one.)
+  exchangeable-classes: >-
+    $E$ is a class $K$ of the relation of having an even label, disjoint from $P$. $g$ moves the
+    members of $S$ outside $P$ out of $S$ within their classes; $f$ is the identity on $S$ and
+    sends the members of $g[S]$ outside $P$ to individuals outside $K$ with label $1$ to one
+    another and to all members of $S$, which is allowed since labels may fall; $g'$ fixes $P$
+    and these images and sends some member of $K$ to an individual of another class with the
+    same colours and the same labels to them. All these exist because the structure is generic.
+    (When the names are glued the model has the same true pure sentences as this one.)
+  pure-named-constant:
+    when: {names: uniform}
+    text: >-
+      Every relational constant denotes the universal relation of its type, which is the top
+      element.

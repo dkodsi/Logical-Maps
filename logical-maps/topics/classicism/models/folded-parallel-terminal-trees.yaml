@@ -129,6 +129,16 @@ meets:
     when: {construction: singleton}
     text: >-
       Every factor has one individual at every object, so the ultraproduct has too.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: naturals}
+    text: >-
+      The model is an ultraproduct of full action models. For $M_v$ take, at every object, the
+      ultrapower of the universe: every set of tuples in it is an actual extension, and the
+      group is trivial.
+  finitely-many-actual-individuals:
+    when: {construction: collision}
+    text: >-
+      At the vertices of the tree, and so at the root, the only individual is $a$.
 definition: >-
   Every intension is admitted at every object, so each tree is a [[full-action-models|full action
   model]], evaluated at its root. Any finite list of instances of Witnessed Possibility holds in a

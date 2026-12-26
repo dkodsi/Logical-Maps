@@ -102,6 +102,32 @@ meets:
     text: >-
       (a): every actual extension is available at each object, and the individuals are
       countable, so the sets of natural numbers do not inject into them.
+  full-actual-extensions-everywhere: >-
+    In each factor the extension at a vertex is any set of tuples. At a periodic object any set
+    of tuples is the value, at every loop, of a sequence with period one.
+  uniform-well-orders: >-
+    In each factor, one well-order of the domain at each vertex, and at a periodic object the
+    same well-order at every loop: period one, and fixed by every loop at a collapsed entrance.
+  pure-named-constant:
+    when: {diagram: chain}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes:
+    when: {diagram: chain}
+    text: >-
+      At an even object the actual extension of an entity is arbitrary, and at an odd one the
+      sequence with the same extension at every loop has period $1$. So every set of tuples is
+      an actual extension. Take the universe itself, and a trivial group, at each object.
+  finite-extension-properties-at-evaluation:
+    when: {diagram: chain}
+    text: >-
+      Every set of tuples is an actual extension at the evaluation object, and identity is
+      literal there.
+  dedekind-infinite-individuals-everywhere:
+    when: {diagram: chain}
+    text: >-
+      The individuals are the natural numbers. Every set of tuples is an actual extension at
+      every object, so successor is one.
 sigma_scope: any Σ
 arguments:
 - id: common

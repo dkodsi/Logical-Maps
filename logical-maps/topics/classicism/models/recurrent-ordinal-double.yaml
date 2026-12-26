@@ -56,3 +56,52 @@ meets:
       index is at least the height of $p$. They leave $p$ unchanged, together with its values
       after later switches. Some proposition is made necessary by one of them and impossible
       by the other, so its conjunction with $p$ is neither $p$ nor bottom.
+  truths-with-lasting-guards-everywhere:
+    when: {exits: double}
+    text: >-
+      Let $p$ be true, given by a system of states whose first state has height $\eta$. Let
+      $q$ be given by two states, a true one of height $\eta$ and a contradictory one of
+      height $0$ with empty value beyond, the first passing to the second at every move of
+      index below $\eta$ and at every switch. This meets the conditions on systems. The moves
+      of index at least $\eta$ do not change the state of $p$, so $q$ entails $p$; and the
+      second state is never left. Both objects are of the kind $R$.
+  truths-with-lasting-guards:
+    when: {exits: mixed}
+    text: >-
+      Let $p$ be true, given by a system of states whose first state has height $\eta$. Let
+      $q$ be given by two states, a true one of height $\eta$ and a contradictory one of
+      height $0$ with empty value beyond, the first passing to the second at every move of
+      index below $\eta$ and at every switch. This meets the conditions on systems. The moves
+      of index at least $\eta$ do not change the state of $p$, so $q$ entails $p$; and the
+      second state is never left. Evaluation is at the object $R$.
+  omission-after-fresh-moves:
+    when: {exits: double}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved (the moves $H_{i,n}$ of the present object), and with $X$ full
+      after any reset or switch. Both kinds of object have such moves.
+  omission-after-fresh-moves-here:
+    when: {exits: mixed}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved (the moves $H_{i,n}$ of the evaluation object), and with $X$
+      full after any reset or switch.
+  pure-named-constant: >-
+    The constant of Σ denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets
+    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
+    and false elsewhere. In terms of states: the initial state of $p_k$ is false and has height
+    $1$, so that moves of positive index change nothing; $H_{0,n}$ leads to a state of height
+    $0$ that is true just when $n\in D_k$, and a reset of index $0$ to a false one. A
+    proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each
+    $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those
+    numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$,
+    since they overlap at one number only and tables that agree at all but finitely many numbers
+    are identified. They are false after any switch. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in
+    the domain.
+  supported-extensions-in-agreeing-universes: >-
+    At the objects $R$ a system with a single state may have any extension, and so may a table
+    at $D$ or $L$ with the same entry everywhere, since no symmetry is imposed. Take the
+    universe itself, and a trivial group, at each object.

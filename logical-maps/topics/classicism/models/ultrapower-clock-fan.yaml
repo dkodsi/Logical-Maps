@@ -88,6 +88,17 @@ meets:
     Nothing returns to an earlier object, and the only loops besides identities are natural
     numbers, or elements of their ultrapower, under addition. So only an identity arrow has a
     left inverse.
+  single-occurrences-everywhere:
+    when: {limit: quotient}
+    text: >-
+      At $W$ a relation that holds of something at the limit holds of something at almost all
+      numbered arrows, since its value there is the class of the sequence of values at the
+      numbered arrows. A relation holding of one tuple at one numbered arrow, or at the
+      identity or $h$, and of nothing elsewhere is admitted, its value at the limit being
+      empty. At $V$, $T$ and $T^*$ every such relation is admitted. There are no loops, and no
+      arrow is reached from another in two ways.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
 sigma_scope: any Σ
 arguments:
 - id: construction

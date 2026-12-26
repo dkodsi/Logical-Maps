@@ -29,6 +29,16 @@ purpose: >-
 group: forcing-and-the-theory-of-analysis
 meets:
   recurrent-cones: Each node has a full set of stationary copies with unchanged Boolean values and embeddings.
+  actual-world-isolated-everywhere: >-
+    A proposition assigns an element of the algebra to each node, independently. At a node take
+    the one with value $1$ there and $0$ at every node above. It entails every truth, in the
+    Boolean sense, and once false it stays false, since nothing leads down the tree. The
+    principle therefore has value $1$ at every node, whatever ultrafilter is used for
+    evaluation.
+  full-actual-extensions-everywhere: >-
+    At each node every function from tuples of entities to $\mathbb B_v$ that respects identity
+    is an extension, so the extensions are the sets of tuples of the Boolean-valued universe at
+    $v$.
 settings:
   construction:
     text: >-

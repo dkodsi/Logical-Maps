@@ -77,3 +77,26 @@ arguments:
   text: The successor admits arbitrary current transversals. At the source a fresh flip prevents choosing
     from each pair. One successor request for a predicate choosing simultaneously from all diagonal
     pairs has no supported singleton refinement.
+meets:
+  identity-singletons: >-
+    The flips act on individuals and not on arrows, so every set of arrows is a proposition.
+  trivial-isomorphisms-everywhere: >-
+    The diagonal has two left inverses and no right inverse, and these generate the category; so
+    only identities are invertible.
+  separated-retractions: >-
+    The two projections are distinct retractions of the diagonal, and every set of arrows is a
+    proposition, since the flips act on individuals only.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At $v$ the actual extension is unrestricted. At $w$
+    the group is that of the independent flips of the pairs, with the subgroups fixing the
+    members of finitely many pairs, and a set with such a support is the actual extension of the
+    relation that is empty at the successor.
+  finitely-many-actual-propositions: >-
+    A proposition at $w$ is given by a truth value there and one at the successor, so there are
+    four.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  infinitely-many-individuals: >-
+    The individuals at $w$ are countably many pairs.

@@ -48,6 +48,64 @@ meets:
   fewer-propositions-after: >-
     With $n=3$: there are two propositions at a sink, which leads nowhere else, and infinitely many
     at $P$.
+  actual-world-isolated-everywhere: >-
+    The worlds form a tree without loops or returns, and at each world the extension there is
+    arbitrary and independent of the rest. So the proposition true at that world alone is
+    available.
+  full-actual-extensions-everywhere: >-
+    At $P$ the extensions are all sets of tuples in $A$, at $Q$ all those in $B$, and the sinks
+    are full; $A$ and $B$ satisfy Zermelo set theory with Choice.
+  uniform-well-orders: >-
+    At $P$ a well-order in $A$, at $Q$ one in $B$, and at every sink the same well-order of the
+    finite domain.
+  exact-image-tests-everywhere: >-
+    A single tuple can be left out at a single arrow: at $P$ any set in $A$ is an extension, at
+    $Q$ any set in $B$, and changing one extension at $Q$ or at one sink leaves the relation at
+    $Q$ in $B$. (In the setting with standard numbers read $V_{\omega\cdot3}$ of the extension
+    for $A$ and $V_{\omega+\omega}$ of $L$ for $B$.)
+  rigid-lifts: >-
+    For a tuple $\bar t$ of entities at $Q$ let $\bar t^*$ consist of the entities at $P$ that
+    have empty actual extension and transport $\bar t$ along the arrow to $Q$; there is one
+    individual. For a tuple $\bar t$ at a sink $E_b$ let $\bar t^*$ consist of the entities at
+    $P$ that have its extensions at $E_b$ and are empty elsewhere. In either case let $G$ be
+    rigid at $Q$ or $E_b$ with actual extension $D$. Its extensions are the transports of $D$,
+    since single tuples can be left out. Let $X$ at $P$ have as its extensions the transports of
+    the $\bar t^*$ with $\bar t\in D$. The part of $X$ at $Q$ is $G$ in the first case; in the
+    second it is defined in $B$ from the finite set $D$. So $X$ is admitted; it is rigid, and
+    its transport is $G$. (In the setting with standard numbers read $V_{\omega\cdot3}$ of the
+    extension for $A$ and $V_{\omega+\omega}$ of $L$ for $B$.)
+  rigid-subrelation-lifts-everywhere: >-
+    Let $F$ be rigid with actual extension $E$; its extensions are the transports of $E$, since
+    single tuples can be left out. Let $G$ be rigid at the target of $h$, entail $h\cdot F$ and
+    have extension $D$. Let $X$ have as its extensions the transports of $E':=\{\bar x\in
+    E:h\cdot\bar x\in D\}$. If $h$ goes from $P$ to $Q$, the part of $X$ at $Q$ is $G$. If $h$
+    goes from $P$ to $E_b$, the extension of $X$ at $Q$ consists of the members of the extension
+    of $F$ there whose transport to $E_b$ is in the finite set $D$, so it is in $B$, as are its
+    transports. If $h$ goes from $Q$ to $E_b$, all of this is done in $B$. So $X$ is admitted;
+    it is rigid, entails $F$, and its transport along $h$ is $G$. (In the setting with standard
+    numbers read $V_{\omega\cdot3}$ of the extension for $A$ and $V_{\omega+\omega}$ of $L$ for
+    $B$.)
+  countable-family-without-join: >-
+    In the first version, let $p_n$, for each standard $n$, be true only at $E_n$. A proposition
+    $z$ entailed by every $p_n$ gives, at $Q$, a set of numbers of $B$ that belongs to $B$ and
+    contains every standard number, so it contains a nonstandard $b$; let $r$ be true only at
+    $E_b$. In the version `standard`, the two universes have the same natural numbers, and $A$
+    contains an infinite set $c$ of them that is not in $B$, so that every set in $B$ that
+    includes $c$ has members outside $c$; let the $p_n$ be true only at $E_n$ for $n\in c$, and
+    $r$ at $E_n$ for some such $n\notin c$ at which $z$ is true. Any set of tuples in $A$ is an
+    actual extension at $P$, and $B$ is an element of $A$, so the property and the pairing are
+    admitted.
+  isolated-incomparable-arrows-somewhere: >-
+    At $Q$ take the arrows to $E_0$ and $E_1$; a relation has an arbitrary component at each of
+    finitely many sinks, any such choice being given by a function in $B$.
+  finite-types-somewhere: >-
+    At each $E_b$ the domains are the finite full hierarchy over one individual; what is
+    necessary at $P$ is true there.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal
+    there.
+  infinitely-many-propositions: >-
+    A proposition at $P$ may be true at just $E_b$, for each standard $b$.
 settings:
   construction:
     text: >-

@@ -1,0 +1,34 @@
+id: haecceity-disjunctions-here
+requires:
+- haecceity-disjunctions-here
+choice: free
+holds:
+- rigid-comprehension-r
+- tame-rigidity-r
+- weakly-rigid-power-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Write $X_E$ for the intension $h\mapsto h\cdot E$.
+
+
+  *Rigid Comprehension.* A relation with actual extension $E$ is coextensive with $X_E$. After an
+  arrow $h$, $X_E$ is carried to $X_{h\cdot E}$, whose extension at every later arrow $k$ is
+  $k\cdot(h\cdot E)$; so it is persistent, and it entails any relation that is necessarily true of
+  every member of $h\cdot E$. So $X_E$ is rigid.
+
+
+  *Tame Rigidity.* Let $F$ be weakly rigid with actual extension $E$. By weak persistence $F$ is
+  necessarily true of each member of $E$, so $X_E\le F$. $X_E$ is in the domain and is necessarily
+  true of each member of $E$, so by weak inextensibility $F\le X_E$. So $F=X_E$, which is rigid.
+
+
+  *Weakly Rigid Power.* Let $F=X_E$ be weakly rigid, and let $Q$ be the property of being a weakly
+  rigid relation that entails $F$. By the above its actual extension is $\{X_L:L\subseteq E\}$. We
+  show that $Q$ is the intension $h\mapsto h\cdot\{X_L:L\subseteq E\}$, which is weakly rigid.
+  Each $h\cdot X_L$ is rigid and entails $h\cdot F$, so it is in the extension of $Q$ at $h$.
+  Conversely let $Y$ be in that extension, with actual extension $K$ at the target of $h$. Then
+  $K\subseteq h\cdot E$. Let $L$ be the set of members of $E$ that $h$ carries into $K$. Then
+  $h\cdot L=K$, so $h\cdot X_L$ is a rigid relation in the domain there with the same actual
+  extension as $Y$. Weakly rigid relations with the same actual extension are identical
+  ([[coextensive-weakly-rigid-identical]]). So $Y=h\cdot X_L$.

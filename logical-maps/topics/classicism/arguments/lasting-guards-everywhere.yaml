@@ -1,0 +1,13 @@
+id: lasting-guards-everywhere
+requires:
+- truths-with-lasting-guards-everywhere
+choice: free
+holds:
+- necessary-truths-are-nd-necessary
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  At any object in question let $p$ be true, and let $q$ be a true proposition that entails $p$
+  and that stays false once false. Wherever $q$ is possible it is true, and so $p$ is true:
+  $\Box(\Diamond q\to p)$. So every truth is ND-necessary there, and hence necessarily every truth
+  is ND-necessary.

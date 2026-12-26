@@ -113,3 +113,40 @@ meets:
     fixing $d$, since on a finite set (which at $O$ may be taken to contain $d$) two arrows of
     one kind differ by a symmetry of the target. So there are at most three kinds of arrow out
     of any object, counting the identity of $L$, and at most eight propositions.
+  full-actual-extensions: >-
+    The extension at the identity of $L$ is unrestricted.
+  missed-entity-somewhere: >-
+    $V=E$, $W=O$ and $b$ is the new individual $d$. Given a finite set $N$, take for $i$ an
+    injection whose values are old individuals and for $m$ one that undoes $i$ on $N$. The first
+    property is that of not being $d$: every individual of $E$ necessarily has it, since no
+    arrow takes an old individual to $d$. The second is that of not being the image of $d$,
+    which at $m$ fails of $m(d)$.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. The extension at the
+    identity of $L$ is unrestricted, and it may be combined with empty extensions elsewhere,
+    which are pinned by the empty set and symmetric.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  haecceity-disjunctions-here: >-
+    The symmetries of $E$ and $O$ act on the arrows from $L$ as well as on what they carry over,
+    so $h\mapsto h\cdot E$ respects them; it is pinned by the single individual $a$, which
+    determines every arrow from $L$.
+  union-closed-domains-here: >-
+    The single individual $a$ determines every arrow from $L$ to a given object, so pinning is
+    no restriction, and unions of families that respect the symmetries respect them.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. The model is symmetric ideally-full. At $L$ the
+    group is trivial; at $E$ and $O$ it is the symmetry group, with the subgroups fixing
+    finitely many individuals. A set $X$ of tuples fixed by the symmetries that fix each member
+    of $N$ is the actual extension of the entity whose extension is $gX$ at an arrow to the same
+    object agreeing on $N$ with a symmetry $g$, and is empty elsewhere.
+  finitely-many-actual-individuals: >-
+    $L$ has the single individual $a$.
+  infinitely-many-individuals-somewhere: >-
+    $E$ and $O$ have infinitely many individuals. The entity whose extension at every arrow is
+    the set of properties with finite actual extension at its target is symmetric and needs no
+    pin.
+  finitely-many-propositional-atoms: >-
+    There are three: the identity of $L$; the arrows to $E$, all alike up to a permutation of
+    $E$; and the arrows to $O$, all of which send $a$ to a natural number and so are alike up to
+    a permutation fixing $d$.

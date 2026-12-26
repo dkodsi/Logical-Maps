@@ -54,6 +54,21 @@ meets:
     target automorphisms, which act by bijections. This is an empty-pinned
     profile; equality at each identity is literal. Equivalently, the targetwise
     extension of the external standard closed Frege numerals is admitted and inductive.
+  moved-instances: >-
+    $F$ holds, at every arrow, of the individuals in coordinate $1$ that have a partner. Given a
+    countable $N$, let $h$ be an arrow from stage $0$ to stage $1$, with the empty word, that
+    sends every member of $N$ in coordinate $1$ to the single individual there. Swapping an
+    individual in coordinate $1$ with its partner then fixes $h(N)$. (Where the names are glued,
+    use the words that do not end in one of the reserved letters; $F$ itself does not depend on
+    the word.)
+  later-witnesses-glued:
+    when: {sigma: glued-signature}
+    text: >-
+      Translations of the stages give all of them the same pure theory, so what is true of
+      some entities at a reachable stage is true of some at the evaluation stage. Each case
+      has a last letter of its own, and the glued extensions still have a countable pin. For
+      this one tuple of witnesses is chosen for each formula and used for every list of
+      constants, there being only countably many formulas.
 arguments:
 # Kept on 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from the pure-reduct argument of
 # symmetric-integer-paired-stages-top, now this member's variant at `sigma: top`, restricted to the verdicts the variant would

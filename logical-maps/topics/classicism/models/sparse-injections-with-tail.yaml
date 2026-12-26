@@ -248,3 +248,29 @@ meets:
     text: >-
       The model is extensionally full, and for each set $D$ of integers there is the
       proposition true at exactly the main arrows whose shift is in $D$.
+  full-actual-extensions:
+    when: {construction: entrance}
+    text: >-
+      An entity at $R$ is an arbitrary extension together with an arbitrary entity at the old
+      object.
+  pure-named-constant:
+    when: {construction: fixed}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  isolated-free-root:
+    when: {construction: entrance}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. An entity at $R$
+      is an arbitrary extension together with an arbitrary entity at the old object; take the
+      bottom element there.
+  nonidentity-arrow:
+    when: {construction: entrance}
+    text: >-
+      There is an arrow to another object.
+  countable-joins-everywhere: >-
+    An entity is admitted when it has a countable pin and respects the symmetries of the
+    construction, if any. A countable union of countable pins is countable, and a union of
+    entities that respect the symmetries respects them. So the arrow-by-arrow union of countably
+    many admitted entities is admitted. The numerals are fixed by every arrow and symmetry, so
+    some property has them as its extension. Entailment is inclusion of extensions at every
+    arrow.

@@ -1,0 +1,17 @@
+id: analytic-necessitism-propositions-mergeable
+requires:
+- propositions-mergeable
+- real-number-structure-of-propositions-possible
+choice: free
+fails:
+- analytic-necessitism
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  The instance at type $t$ fails. Its antecedent holds by the second condition. Suppose $\mathfrak
+  R$ were a rigid real number structure of propositions at the evaluation object, with numbers
+  necessarily distinct when distinct. Its zero and first $n-1$ successors are $n$ distinct
+  propositions. By the first condition some arrow sends two of them to the same proposition, so
+  they are not necessarily distinct. So no rigid real number structure of propositions exists
+  there, and the consequent fails.

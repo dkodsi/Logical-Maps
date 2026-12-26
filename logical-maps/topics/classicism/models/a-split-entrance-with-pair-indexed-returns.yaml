@@ -85,3 +85,26 @@ meets:
     At $w$, for $i\ne k$, the proposition true at just $b_i$ and $a\circ b_i$ and the one true at
     just $b_k$ and $a\circ b_k$. They have supports $i$ and $k$, and whatever follows $b_i$ or
     $a\circ b_i$ is one of these two arrows.
+  trivial-isomorphisms-everywhere: >-
+    The arrows between $r$ and $w$ are $a$ and the $b_i$, and $a\circ b_i\neq1_w$. So only
+    identities are invertible.
+  movable-outputs: >-
+    Let the finite set $J$ support $S$ and exchange two individuals outside $J$: this
+    permutation of $D$ acts on all the domains and fixes $S$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  arrows-back-fixing-names: >-
+    $b_i\circ a=1_r$ for every $i$, and every arrow out of $r$ is $1_r$ or $a$.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. The group is that of the permutations of $D$, which
+    act on individuals and on the indices of the arrows and fix every identity arrow; the
+    subgroups are those fixing finitely many members of $D$. Exactly the intensions with such a
+    support are admitted, so a supported set of tuples is the actual extension of the intension
+    that is empty at every other arrow.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  finitely-many-actual-propositions: >-
+    There are two arrows out of $r$, and so four propositions.

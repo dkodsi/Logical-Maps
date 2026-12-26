@@ -107,3 +107,23 @@ meets:
   crossing-persistent-propositions-somewhere: >-
     At $R$, for a nonempty clopen set $K$ with nonempty complement, the arrows that follow some
     $k_c$ with $c\in K$, and those that follow some $k_c$ with $c\notin K$.
+  trivial-isomorphisms-everywhere: >-
+    $j\circ h=1_r$, but $h\circ j\neq1_s$, and nothing leads back to $R$.
+  movable-outputs: >-
+    The extension of $S$ is fixed by the homeomorphisms that map each cell of some finite clopen
+    partition to itself. Divide a cell into two clopen parts and exchange them by a
+    homeomorphism: this moves the proposition that is false at $1_R$ and is true, along $k_c$,
+    just when $c$ is in the first part, to the same proposition for the second part.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
+  finitely-many-actual-individuals: >-
+    There is one individual.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal at $R$. The set of properties of propositions (or individuals) with
+    finite actual extension is fixed by every homeomorphism, and the entity that has it as
+    actual extension and is empty elsewhere is admitted.
+  finitely-many-propositional-atoms: >-
+    There is one, true at $1_R$ alone. A proposition true elsewhere is true at $g\circ k_c$, for
+    some arrow $g$ out of $r$ and all $c$ in some nonempty clopen set, and is entailed by the
+    proposition true at $g\circ k_c$ for $c$ in a smaller clopen set.

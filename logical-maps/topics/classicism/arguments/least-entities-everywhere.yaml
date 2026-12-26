@@ -1,0 +1,17 @@
+id: least-entities-everywhere
+requires:
+- least-entities-everywhere
+choice: free
+holds:
+- necessary-atomicity-r
+by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+  prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  At a reachable object let $X$ be a relational entity other than the bottom one. It has some
+  tuple $\bar y$ in its extension at some arrow $f$. Let $A$ be the entity given by the condition
+  for $\bar y$ and $f$; it entails $X$. It is an atom: let $Z$ entail $A$ and not be bottom. If
+  $Z$ has $\bar y$ in its extension at $f$, then $A$ entails $Z$, so $Z=A$. If not, the entity
+  $A\wedge\neg Z$ has $\bar y$ in its extension at $f$, so $A$ entails it; but then $Z$, which
+  entails $A$, entails $\neg Z$, and so is bottom. So every relational type is atomic at every
+  reachable object.

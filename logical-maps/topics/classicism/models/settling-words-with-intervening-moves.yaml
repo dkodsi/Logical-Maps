@@ -55,3 +55,111 @@ arguments:
     - partial
 meets:
   moves: Use the free product of the letter monoid with the indicated monoid of moves.
+  undivided-actual-world-everywhere:
+    when: {construction: involution}
+    text: >-
+      Let $a$ be the proposition true at the empty word alone. It settles, since after any
+      letter it is false for good. The invertible arrows are $1$ and $h$. After $h$ it is true
+      again at $h$ only, and after any arrow containing a letter never. There is one object.
+  isomorphism-changes-a-truth:
+    when: {construction: involution}
+    text: >-
+      The arrow $h$ is its own inverse. The proposition true at the empty word alone settles,
+      being false after any letter, and is false at $h$. There is one object, so the operator
+      is a constant and settles.
+  unlifted-rigid-subrelation:
+    when: {construction: involution}
+    text: >-
+      Let $\alpha,\beta,x$ and $s_1,s_2,\dots$ be distinct letters for Σ, and write $m\alpha$
+      for $\alpha$ followed by $m$. Let $\pi$ exchange the proposition $\{s_n\}$ with
+      $\{x^{2n}\}$, for each $n\ge1$, and leave every other proposition alone. For an admitted
+      proposition $p$ let $e_p$ be true at the arrows $m\alpha$ with $m\in p$ and $m\beta$
+      with $m\in\pi(p)$, and nowhere else. Its transport along $\alpha$ is $p$ and along
+      $\beta$ is $\pi(p)$, and it is admitted. Let the extension of $F$ at each arrow consist
+      of the transports of all the $e_p$: after $\alpha$ or $\beta$, whatever follows, these
+      are all the propositions, since transport along any arrow is onto; at every other arrow
+      but the identity (at $h$, for example, and wherever a move comes before the first
+      letter) they are $\bot$ alone. So $F$ is the same at all later arrows once a letter has
+      been traversed, and is admitted and rigid. For the arrow $h$ of the condition take
+      $\alpha$. Let the extensions of $G$ consist of the transports of $\bot$ and of the
+      propositions $\{s_n\}$. After two letters only $\bot$ is left, so $G$ is admitted; it is
+      rigid and entails $\alpha\cdot F$. Suppose $X$ were rigid, entailed $F$, and had
+      $\alpha\cdot X=G$. Its extension after $\alpha$, and at each arrow $x^j\beta$, is the
+      set of transports of its actual members, since a single tuple can be left out at a
+      single such arrow. Its actual members are among the $e_p$, and transport along $\alpha$
+      is one-to-one on these, so they are $e_\bot$ and the $e_p$ with $p=\{s_n\}$. Their
+      transports along $\beta$ are $\bot$ and the propositions $\{x^{2n}\}$; so for $j\ge1$
+      the extension of $X$ at $x^j\beta$ contains $\{1\}$ just when $j$ is even, and $X$ never
+      settles along $\beta,x,x,\dots$. So no such $X$ is in the domain, and $Z$ can be the
+      property that holds of everything except that at $\alpha$ it does not hold of $G$.
+      (Moves between the letters are reversible, and do not affect any of this.)
+  single-occurrences-everywhere:
+    when: {construction: involution}
+    text: >-
+      A relation holding of one tuple at one arrow $w$ is empty at every arrow with more
+      letters than $w$, so it settles. Every arrow of a free product of a free monoid and a
+      group can be cancelled on the right, so there is at most one $m$ with $m\circ k=w$.
+      There is one object.
+  independent-unit-extensions-everywhere:
+    when: {construction: involution}
+    text: >-
+      The arrows with a left inverse are $1$ and $h$, which are invertible. Actual extensions
+      are arbitrary, and a relation that is the same at every arrow with a letter settles.
+      There is one object.
+  exact-image-tests-everywhere:
+    when: {construction: involution}
+    text: >-
+      Leaving out a single tuple at a single arrow $w$ from the relation that holds of
+      everything gives a relation that is the same at every arrow with more letters than $w$,
+      so it settles. There is one object.
+  unattainable-images:
+    when: {construction: involution}
+    text: >-
+      For two letters $x,y$ write $x^ny$ for $y$ followed by $n$ occurrences of $x$. $E$
+      consists of $\bot$ and the propositions $\{x^{2n}y\}$; $H$ is the set of arrows $x^ny$.
+      The transports of $E$ along $x^ny$ include $\{1\}$ just when $n$ is even, so no relation
+      that settles along $y,x,x,\dots$ has them as its extensions. A single tuple can be left
+      out at a single arrow.
+  rigid-lifts:
+    when: {construction: involution}
+    text: >-
+      For a tuple $\bar t$ of entities and an arrow $w$, let $\bar t^*$ consist of the
+      entities that have the extension of the corresponding member of $\bar t$ at $m$ at each
+      arrow $m\circ w$, and are empty at every other arrow; arrows can be cancelled on the
+      right, so this is well defined, and it settles. (There is one individual.) Let $G$ be
+      rigid with actual extension $D$. A single tuple can be left out at a single arrow, so
+      its extension at each $m$ is $m\cdot D$. Let $X$ have as its extension at each arrow the
+      set of transports of the $\bar t^*$ with $\bar t\in D$. It settles: along a sequence
+      that does not begin with the letters of $w$, only empty entities are left from some
+      stage on; along one that does, its extensions from then on are those of $G$, up to a
+      move, and $G$ settles. $X$ is rigid, its extensions being the transports of its actual
+      one, and its transport along $w$ is $G$.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the word, or in the second version the words, consisting of $y$ after
+    $i$ occurrences of $x$ (two letters $x\ne y$; in the second version anything may follow, and
+    the moves in $O$ are ignored), with $i$ the number $2n$ only. An admitted entity settles
+    along the infinite sequence $x,x,x,\dots$. So a proposition $z$ entailed by every $p_n$ is
+    true at the word, or in the second version the words, consisting of $y$ after $i$
+    occurrences of $x$ (two letters $x\ne y$; in the second version anything may follow, and the
+    moves in $O$ are ignored), with $i$ the number $2m+1$ for some $m$, and $r$ may be the
+    proposition true there only. Each of these propositions settles along every sequence. Any
+    set of tuples may be the actual extension of an admitted entity here, so the property and
+    the pairing with numerals are in the domain.
+  propositions-mergeable: >-
+    Any three propositions settle together: along an infinite sequence of letters there is a
+    word after which each of the three has the same truth value whatever follows. So each is top
+    or bottom there, and two of them are sent to the same proposition. Here $n=3$.
+  real-number-structure-of-propositions-possible: >-
+    Every set of tuples may be the actual extension of an admitted entity, and there are
+    continuum many propositions: for any set of the infinitely many letters that belong to
+    sentences, one is true at exactly the words whose first letter is in the set, and this
+    settles. So the sets of natural numbers inject into the propositions.
+  infinitely-many-propositional-atoms:
+    when: {construction: involution}
+    text: >-
+      For each arrow there is the proposition true at it alone. It settles, since after
+      finitely many letters no continuation gives that arrow.
+  countable-parts-of-infinite-extensions:
+    when: {construction: involution}
+    text: >-
+      Every set of tuples is an actual extension at the evaluation object.

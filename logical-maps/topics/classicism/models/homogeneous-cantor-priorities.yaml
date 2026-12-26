@@ -145,3 +145,31 @@ meets:
     at any exit). One bound serves for all of them, and the symmetries that leave alone the
     priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual
     extension.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
+    true at the identity and at the moves of priority above $\beta$, and false at those of
+    priority up to $\beta$, for all points of the Cantor space and all columns. It is locally
+    constant and is fixed by the symmetries that leave alone the letters up to $\beta$. It
+    entails $p$. A composite has the least priority met, so once $q$ is false no move makes it
+    true again. There is one object.
+  movable-outputs: >-
+    The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some
+    bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all
+    letters except those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$
+    when $i<k$, and everything else to $\bot$: it is fixed by all order automorphisms, so a
+    constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For each $k>i$ an order
+    automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves: >-
+    Lower priority; here $h_n$ is the family of the moves $(j,x,n)$ for all points $x$ of the
+    Cantor space, and $X$ omits $b_n$ after each of them, so that $X$ does not depend on $x$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal-everywhere: >-
+    A constant table satisfies every condition on tables, and the set of entities with constant
+    tables is mapped to itself by every symmetry. There is one object.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $et$. The individuals are the natural numbers, fixed by all arrows and
+    symmetries, and for each set $A$ of them there is the property with the extension $A$ at
+    every arrow. These properties are fixed by every symmetry, so every set of tuples of them is
+    an actual extension. Finite Rigidity follows from
+    [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.

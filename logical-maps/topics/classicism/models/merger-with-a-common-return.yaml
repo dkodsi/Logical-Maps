@@ -52,6 +52,24 @@ meets:
     At $R$, propositions true just at the arrows to $U$ with index in a clopen set. Every other
     object has an arrow to $R$ back along which each of these is the transport of a proposition true
     at the corresponding composites, and these are distinct.
+  trivial-isomorphisms-everywhere: >-
+    A composite from $U$, $L$ or $V$ to itself through $R$ is not the identity, and the diagram
+    has no loops; so only identities are invertible.
+  arrow-back-from-everywhere: >-
+    From each of $U$, $L$ and $V$ there is a return to $R$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the entrances to $U$ whose sequence begins with exactly $2n$ zeros, and
+    false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely many digits,
+    say the first $m$, so it is true at all of these whose sequence begins with $m$ zeros. Let
+    $r$ be true at those whose sequence begins with exactly $2m+1$ zeros. Any set of tuples may
+    be the actual extension of an admitted entity here, so the property and the pairing with
+    numerals are in the domain.
+  atom-divided-after-an-arrow-somewhere: >-
+    At $U$ the arrow $k=ad=bd$ to $V$ makes up a proposition by itself, and at $L$ some
+    proposition contains $a$ and not $b$: extensions at the arrows within the diagram are
+    arbitrary.
 arguments:
 - id: construction
   choice: uses

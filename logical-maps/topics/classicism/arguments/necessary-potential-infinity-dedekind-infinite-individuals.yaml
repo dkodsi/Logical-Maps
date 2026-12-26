@@ -1,0 +1,18 @@
+id: necessary-potential-infinity-dedekind-infinite-individuals
+requires:
+- dedekind-infinite-individuals-eventually-everywhere
+choice: free
+holds:
+- necessary-potential-infinity-e
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  From any reachable object $v$ go on to an object $u$ where a relation $R$ in the domain is a
+  one-to-one function from a set of individuals into that set less one member. As in the argument
+  necessary-axiom-of-infinity-dedekind-infinite-individuals, the domain of $R$ is a property at
+  $u$ in bijection with a subproperty that omits one of its instances, so it is not finite, and no
+  property that includes it is ([[finite-subrelations-and-minimal-instances]], parts 1 and 2): the
+  Axiom of Infinity at type $e$ is true at $u$. So Possible Infinity (type $e$) is true at $v$,
+  and Potential Infinity (type $e$) follows from it in C
+  ([[possible-infinity-e-implies-potential-infinity-e]]). This holds at every reachable $v$, so
+  Potential Infinity is necessary.

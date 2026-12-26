@@ -65,6 +65,43 @@ meets:
   real-number-structure-of-propositions-possible: >-
     At $R$ itself: every set of words is a proposition, and every actual extension is
     available.
+  actual-world-isolated-everywhere: >-
+    At each object take the proposition true at the identity alone. The conditions on entities
+    concern only extensions at the arrows to $T$, all empty here. A nonempty word cannot be
+    continued to the empty one, and no arrow leads from $S$ or $T$ back to an earlier object.
+  direct-images: >-
+    At $R$ the only restriction is that for each entrance $i$ and word $w$ the extension at
+    $t_n\circ i\circ w$ is the same for all $n\notin A_i$. A tuple of entities at $R$ has the
+    same transport along all these arrows, since an entity at $T$ is just an extension; so a set
+    of tuples has the same set of transports along them.
+  exact-image-tests-everywhere: >-
+    At $R$, a single tuple $\bar y$ can be left out at a word, at an arrow $i\circ w$, or at an
+    arrow $t_n\circ i\circ w$ with $n\in A_i$. If $n\notin A_i$, leave $\bar y$ out at $t_m\circ
+    i\circ w$ for every $m\notin A_i$: the transports of $E$ along these arrows are the same, so
+    they all lack $\bar y$. At $S$ a single tuple can be left out at a single arrow, only one of
+    the $t_n$ being affected. At $T$ the only arrow is the identity.
+  rigid-subrelation-lifts-everywhere: >-
+    At every object the extensions of a rigid relation are the transports of its actual one, by
+    the reasoning of [[exact-image-tests-everywhere]]. At $R$ let $F$ be rigid with actual
+    extension $E$, and let $G$ be rigid at the target of $h$, entail $h\cdot F$ and have
+    extension $D$. The relation whose extensions are the transports of $\{\bar x\in E:h\cdot\bar
+    x\in D\}$ is admitted (see direct-images for this model); it is rigid, entails $F$, and its
+    transport along $h$ is $G$. At $S$ let $F$ be rigid with actual extension $E$, and let $D$
+    be the extension of a relation at $T$ that entails $t_n\cdot F$. There are finitely many
+    entities of each type at $T$, so $D$ is finite; choose one member of $E$ for each member of
+    $D$. The transports of these finitely many tuples are the same along all but finitely many
+    $t_m$, so the relation with these as its extensions is admitted, rigid, entails $F$ and has
+    the right transport. At $T$ there is nothing to show.
+  countable-family-without-join-somewhere: >-
+    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there
+    has the same extension at all but finitely many arrows to $T$, so a proposition entailed by
+    every $p_n$ is true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only.
+    At $S$ the actual extension is arbitrary.
+  infinitely-many-propositional-atoms: >-
+    For each word there is the proposition true at that loop of $R$ alone; only extensions at
+    arrows to $T$ are restricted.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.
 arguments:
 - id: construction
   choice: uses

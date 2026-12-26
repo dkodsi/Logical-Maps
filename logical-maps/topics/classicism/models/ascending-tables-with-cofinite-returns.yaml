@@ -50,6 +50,30 @@ meets:
     at the odd ones. After any ascents and returns its image is, at almost all indices, that of
     this proposition after some number of ascents, since ascending and then returning restores
     it. So a further ascent changes its truth value, and one can always ascend.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At level $n$ let $a$ have as its first extension the true one and as its other extensions,
+    and its last part if any, the empty ones. It entails every truth. Going below level $n$, or
+    above level $n$ and then below it, reads an empty last part, and $a$ is then false for good.
+    At a level $m>n$ let $v$ have all its extensions true and its last part empty. To make $a$
+    true again the moves must return to level $n$ and so must at some point go below $m$; at
+    that point the last part of $v$ is read, and $v$ is false for good.
+  every-move-undone: >-
+    At an ordinary level $n$ reached from level zero, $n$ returns lead to the diagonal image, in
+    an ultrapower, of what one started from: each return undoes an ascent, and returns made on
+    the way have only taken diagonal images. At a world given by a family of levels modulo an
+    ultrafilter the same is done in each coordinate, by a path of returns whose length may vary
+    with the coordinate; the write-up provides for such paths.
+  full-actual-extensions-everywhere: >-
+    The first extension in the sequence is an arbitrary set of tuples at its level; after a
+    return the domains and extensions are those of an ultrapower.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $t$. The truth values of a proposition at the successive ascents from level zero
+    are any sequence, so there is one for each set of natural numbers. Every set of tuples is an
+    actual extension. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which
+    is proved separately for this model.
 arguments:
 - id: construction
   choice: uses

@@ -96,6 +96,34 @@ meets:
     continuum many. Each depends only on the target and is fixed by the symmetries, so every set
     of $k$-tuples of them is the extension of an admitted relation. The translations fix the
     $p_S$ too, since they preserve the number of instances.
+  moved-instances: >-
+    $F$ holds, at every stage, of the individuals that have a partner, and at $s$ of $*$; this
+    corresponds under the translations. Let $h$ be the arrow from $s$ to stage $0$: any pin is
+    sent to $*$, and swapping an individual with its partner fixes $*$.
+  pure-named-constant: >-
+    Every relational constant denotes the bottom element of its type, true of nothing at any
+    world.
+  arrows-back-fixing-names: >-
+    The arrow $\zeta$ leads from every object to $s$; it fixes $*$, which the individual
+    constants denote, and carries the bottom elements, which the relational constants denote, to
+    bottom elements.
+  supported-extensions-in-agreeing-universes: >-
+    At $s$ the arrow $1_s$ is different from every $\zeta$, and every set of tuples is an actual
+    extension. Take the universe itself at each object. At a stage the group is that of the
+    permutations fixing $*$ and preserving blocks and coordinates, with the subgroups fixing
+    countably many individuals. A set $E$ fixed by those that fix each member of a countable $N$
+    is the actual extension of the entity whose extension is $gE$ at an ordinary arrow agreeing
+    on $N$ with a permutation $g$ of the group, and is empty at other ordinary arrows and at
+    every $\zeta$.
+  finitely-many-actual-individuals: >-
+    $s$ has the single individual $*$.
+  finitely-many-actual-propositions: >-
+    The extensions of an entity of $s$ at the arrows $\zeta$ to the stages correspond to one
+    another, so a proposition is given by truth values at $1_s$, at $\zeta_{ss}$ and at the
+    arrows to the stages; there are eight.
+  infinitely-many-individuals-somewhere: >-
+    Each stage has infinitely many individuals. The entity whose extension at every arrow is the
+    set of properties with finite actual extension at its target is symmetric and needs no pin.
 arguments:
 - id: construction
   choice: uses

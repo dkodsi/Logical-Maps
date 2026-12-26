@@ -47,6 +47,44 @@ meets:
   disjoint-persistent-propositions: >-
     The proposition that is $\top$ in the first component and false everywhere else, and the like
     for the second. Nothing returns from a component.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At any object let $a$ be the class of the table true at the empty word alone, with empty
+    components at the root. It entails every truth. At a word at which $a$ is false let $v$ be
+    the like proposition there. If a word $k$ made $a$ true again it would undo the word $h$
+    that led there, so $h$ is a word in the $H_n$ and $k$ a word in $R$. After such a $k$ the
+    proposition $v$ is impossible, since nothing undoes $R$. After an arrow from the root to a
+    component $a$ is false for good. The components are given by the same construction in other
+    universes.
+  full-actual-extensions-everywhere: >-
+    The entries of a table are arbitrary sets of tuples in the universe; in each component they
+    are arbitrary sets of tuples in a model of Zermelo set theory with Choice.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target. In each component the well-order is chosen inside that component's universe.
+  omission-with-returns: >-
+    The entrances are the $H_n$, compared modulo $U$, and $R$ is the return. $X$ omits $b_n$
+    just after $H_n$ and $T$ omits $x$ just after $R$; both are top in the components. A
+    component is the same construction inside a model of set theory, and the argument is
+    repeated there.
+  ultrafilter-forecasts: >-
+    $R$ is tested individually and the $H_n$ through $U$. The further components are entities of
+    the same construction inside models of set theory.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every
+    $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance
+    numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables (if
+    there is none, let $r$ be false there); $k(n)$ exceeds any given number for almost all $n$.
+    Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is
+    compatible with $z$, being true after almost every entrance only where $z$ is, and
+    incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. The entries in the three
+    components are false. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows: >-
+    Take the arrows leading to two of the components, each before any further letter. Entities
+    of the components are chosen independently, so propositions true only at the empty word of
+    one component, or of either, are admitted; within a component nothing leads back to the
+    empty word except what cancels, and there the proposition true at the empty word alone is an
+    atom.
 arguments:
 - id: construction
   choice: uses

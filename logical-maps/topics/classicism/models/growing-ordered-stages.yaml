@@ -46,3 +46,21 @@ arguments:
   text: >-
     Before the first generic move the size is one. There is just one individual,
     and the present loop and future germ give only four propositions.
+meets:
+  new-number-after-a-move:
+    when: {individuals: segment}
+    text: >-
+      Take individuals to be counted, and let their number at each size be that size. The size
+      $k$ of a stage counts all its individuals, every number of a stage counts a property at
+      the next one, and different numbers stay different at almost all sizes, so the condition
+      on zero and successor is necessary. Let $X$ have a full table at the present size and,
+      at each size $y$, omit the number $y$. A number present at $V$ is smaller than the size
+      of the next stage, so it is never omitted; but the size of the next stage is a number
+      there and is omitted.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    At each stage $M_v$ is the universe of that stage, an elementary extension of
+    $V_{\omega+\omega}$. A table assigns an arbitrary extension to each loop, so every set of
+    tuples in $M_v$ is an actual extension, and the group is trivial. Elementary extensions
+    verify the same analytical sentences.

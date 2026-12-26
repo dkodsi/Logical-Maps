@@ -1,0 +1,42 @@
+id: isolated-free-root
+requires:
+- isolated-free-root
+choice: free
+holds:
+- strong-actuality
+- vanishing-actuality
+- truths-are-nd-necessary
+- inextensible-comprehension-r
+- persistent-comprehension-r
+- transversal-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  By the first part of the condition, the transport of $E^\circ$ along any arrow $h$ other than
+  the identity has an empty extension at every arrow, so it is the bottom element; for the
+  extension of $h\cdot E^\circ$ at $k$ is that of $E^\circ$ at $k\circ h$, which is not the
+  identity. Let $p$ be the proposition true at the identity only.
+
+
+  *Strong Actuality, Vanishing Actuality.* $p$ is true, and it entails every truth. After any
+  other arrow it is bottom, so there it entails everything, and $\Diamond p\to p$ holds. So
+  necessarily $p$ entails every proposition or its negation, and necessarily it is true if
+  possible.
+
+
+  *Truths are ND-necessary.* If $q$ is true, then $\Box(\Diamond p\to q)$, since $\Diamond p$ is
+  true at the identity only; and $p$ is true.
+
+
+  *Inextensible and Persistent Comprehension.* Let $X$ have actual extension $E$. $E^\circ$ is
+  coextensive with $X$. It is inextensible: if $Y$ is necessarily true of each member of $E$, then
+  $E^\circ\le Y$, since the extension of $E^\circ$ is empty except at the identity; and after any
+  other arrow $E^\circ$ is bottom. The complement of $D^\circ$, where $D$ is the complement of
+  $E$, is also coextensive with $X$; it is true of everything after every other arrow, so it is
+  persistent.
+
+
+  *Transversal.* Let $\mathcal F$ be the set of all $E^\circ$ for $E$ a set of entities of type
+  $\sigma$. By the condition some property, $\mathcal F^\circ$, has $\mathcal F$ as its actual
+  extension. Any property with actual extension $E$ is coextensive with $E^\circ$ and with no
+  other member of $\mathcal F$.

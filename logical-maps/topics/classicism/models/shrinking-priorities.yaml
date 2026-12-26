@@ -104,3 +104,40 @@ meets:
     columns into two infinite sets divides it into two propositions that are not bottom. The
     same is true at the exit, whose model is of the same kind, and so of a proposition with a
     value there that is not bottom.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
+    true at the identity and at the moves of priority above $\beta$, and false at those of
+    priority up to $\beta$, and empty at the exit. It entails $p$. A composite has the least
+    priority met, so once $q$ is false no move makes it true again. The exit leads to the same
+    construction, where the same proposition serves, and every object reached is one of the two.
+  some-truth-lost-within-every-truth: >-
+    Let $p$ be true and equal to its actual extension at every priority above $\beta$. Let $q$
+    be true at the identity and at the moves of priority above $\beta+1$, and false otherwise.
+    At a move of priority $\beta+1$, $p$ is true; and $q$ is impossible, because a composite has
+    the least priority met.
+  full-actual-extensions-everywhere: >-
+    The first component of an entity is a table of arbitrary extensions, so any set of tuples is
+    an extension at the source, and after a move; at the exit the extensions are again
+    arbitrary, that model being the same construction on one individual.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
+    arrow's target. It is equal to its actual extension at every priority, and its value at the
+    exit has the well-order there at every arrow.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
+    the bounds involved; $X$ is top at the exit. The exit leads to the same construction with
+    one individual, where the same argument applies.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets
+    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
+    and false elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but
+    finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$
+    be true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$,
+    and is incompatible with $p_k$, since they overlap at one number only and tables that agree
+    at all but finitely many numbers are identified. All these propositions are false at the
+    exit. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  supported-extensions-in-agreeing-universes: >-
+    At the source and at the exit a table with the same arbitrary extension everywhere is
+    admitted, so every set of tuples is an actual extension. Take the universe itself, and a
+    trivial group, at each object.

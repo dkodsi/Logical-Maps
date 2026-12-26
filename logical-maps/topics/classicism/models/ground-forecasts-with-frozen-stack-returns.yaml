@@ -37,6 +37,39 @@ meets:
     At $B$ the entries at sequences of returns are independent of each other. At $A$ a forecast
     may have at every index the same table, and different tables of $B$ named in $L$ give
     different forecasts.
+  full-actual-extensions-everywhere: >-
+    The extensions at $A$ are all sets of tuples in $L$, and those at $B$ all sets of tuples in
+    the Cohen extension.
+  uniform-well-orders: >-
+    At $A$ a well-order in $L$ of the domain, and in the forecast, at every index and after
+    every sequence, one name for a well-order of the domain at $B$.
+  omission-with-returns: >-
+    At $A$ the entrances are the indices of the forecast, compared modulo $U$. The $b_n$ are
+    given by a sequence of names in $L$; the function $k$ can be found in $L$ by the
+    definability of forcing, and what is said of almost all $n$ is forced. The return reads the
+    second component of a $B$-entity. At $B$ the argument is that of [[reduced-power-stack]] in
+    the Cohen extension.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly after an entrance and then at the $k$th of a fixed sequence of
+    pairwise incompatible propositions of the later stage. Let $z$ be entailed by every $p_k$.
+    For each $n$ let $k(n)$ be the greatest $k\le n$ for which it is forced that, beyond the
+    entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares
+    tables (if there is none, let $r$ be false there); $k(n)$ exceeds any given number for
+    almost all $n$. Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$
+    is. Then $r$ is compatible with $z$, being true after almost every entrance only where $z$
+    is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. The propositions
+    $p_k$ have constant names, and $k(n)$ is computed from the name of $z$, so $r$ has a name in
+    the ground. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  self-atoms-in-a-line: >-
+    At $A$ the only exact world is $A$ itself. At $B$ the exact worlds are $B$, those got from
+    it by successive returns within the stack, and last $A$, which is reached from each of them
+    and has no exact world after it. Everything else is reached by an entrance, compared modulo
+    a filter; one from $A$ is undone by the return to $A$, one within the stack by a return
+    there. Since $B$ is given by names, read what is said about worlds beyond an entrance from
+    $A$ as forced.
 settings:
   construction: >-
     Work in $L$, with a free ultrafilter $U$ on the natural numbers, and consider the extension by

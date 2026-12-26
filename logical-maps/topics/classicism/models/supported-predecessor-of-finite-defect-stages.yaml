@@ -68,3 +68,47 @@ meets:
       every arrow. The symmetries fix all individuals, so they fix all these properties, and
       every set of $k$-tuples of them is the extension of an admitted relation, with an empty
       pin.
+  actual-world-isolated:
+    when: {extension: words}
+    text: >-
+      Take the proposition at $R$ true at the empty word alone and empty at every stage. A
+      nonempty word cannot be continued to the empty one, and nothing leads back from the
+      stages.
+  pure-named-constant:
+    when: {extension: [supported, trees]}
+    text: >-
+      Every relational constant denotes the universal relation of its type, which is the top
+      element.
+  supported-extensions-in-agreeing-universes:
+    when: {extension: [supported, words]}
+    text: >-
+      Take the universe itself at each object. At a stage the group is that of the
+      permutations preserving parts and blocks, which are arrows, with the subgroups fixing
+      countably many points; a set $E$ fixed by those that fix each member of a countable $N$
+      is the actual extension of the entity whose extension is $gE$ at an arrow to the same
+      stage agreeing on $N$ with such a permutation $g$, and is empty elsewhere. At $R$ it is
+      the group of stage $0$, with the subgroups fixing countably many blocks pointwise, in
+      the first setting, and is trivial in the setting with words, where extensions at words
+      are arbitrary; an entity with empty extensions at the stages may have any supported
+      actual extension.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  infinitely-many-propositions: >-
+    For each doublet of the stage, or of stage $0$ in the case of the root (one in the fixed set
+    $B$, where there is one), there is the proposition true at the arrows that send its two
+    points to one.
+  real-number-structure-with-finite-rigidity:
+    when: {extension: trees}
+    text: >-
+      The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true
+      after a sequence of moves just when, once each return has cancelled the entrance it
+      undoes, the last entrance left is one with number in $B$. When $B$ and $C$ differ
+      infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and
+      for each set $A$ of natural numbers let $B_A$ be the set of numbers of the pairs
+      $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$
+      are different, one for each set of natural numbers. This makes no reference to blocks,
+      so it is fixed by every symmetry, and every set of tuples of these propositions is an
+      actual extension. Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]],
+      which is proved separately for this model.

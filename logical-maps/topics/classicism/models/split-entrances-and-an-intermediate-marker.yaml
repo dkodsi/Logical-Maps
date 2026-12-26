@@ -240,3 +240,71 @@ meets:
     text: >-
       A proposition is a truth value for each object seen, so $R$ has sixteen and $C$, which
       sees only itself, two.
+  actual-world-isolated-everywhere:
+    when: {construction: forward}
+    text: >-
+      At $R$ take the proposition true at the identity alone; nothing returns to $R$. At $A$
+      and $C$ take the one true at every loop. It has an empty pin and entails every truth,
+      because each loop agrees on any finite set with a permutation of the target. At $B$ take
+      the one true at every loop; these fix $d$ and $*$, and the same reasoning applies. No
+      arrow leads back to an earlier object.
+  actual-world-regained-at-a-loss-everywhere:
+    when: {construction: split}
+    text: >-
+      At $R$ take the proposition true at the identity alone. After an entrance to $A$, $B$ or
+      $C$ let $v$ be the proposition that some fixed individual other than $d$ is not sent to
+      $d$; it is impossible after the return. At $A$, $B$ and $C$ take the proposition true at
+      the loops that do not pass through $R$, which is the same condition on one individual.
+      Each of these loops agrees on any finite set with a symmetry, so it entails every truth.
+      Once false it stays false, because the other arrows never lead backwards and the way
+      through $R$ sends everything to $d$.
+  undivided-actual-world-everywhere:
+    when: {construction: split}
+    text: >-
+      At $R$ take the proposition true at the identity alone. After an entrance the one return
+      is the only arrow at which it is true again. At $A$, $B$ and $C$ take the proposition
+      true at the loops that do not pass through $R$. Once false it stays false, and any two
+      of these loops agree on a finite set up to a symmetry, so no proposition separates them.
+  full-actual-extensions:
+    when: {construction: [split, forward]}
+    text: >-
+      The only arrow from $R$ to itself is the identity, and no symmetry acts there, so an
+      entity at $R$ has an arbitrary extension at the identity.
+  movable-outputs-somewhere:
+    when: {construction: [split, forward]}
+    text: >-
+      At $A$: exchange two individuals, different from $d$, outside the finite set that pins
+      the relation down.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  arrows-back-fixing-names:
+    when: {construction: split}
+    text: >-
+      There is an arrow from each object back to $R$, and the only arrow from $R$ to itself is
+      its identity.
+  isolated-free-root:
+    when: {construction: forward}
+    text: >-
+      There are no arrows back to the root, whose only loop is its identity. There is one
+      arrow from $R$ to each object, so nothing connects the actual extension with the later
+      ones, which may be empty.
+  nonidentity-arrow:
+    when: {construction: forward}
+    text: >-
+      There is an arrow to another object.
+  haecceity-disjunctions-here: >-
+    There is one arrow from $R$ to each object, and every arrow from $R$ into an object is
+    unchanged by the permutations that the domains must respect, so $h\cdot E$ is a symmetric
+    extension.
+  union-closed-domains-here: >-
+    There is one arrow from $R$ to each object. So pinning is no restriction, and a union of
+    symmetric extensions is symmetric.
+  homogeneous-refinements: >-
+    Pins are finite, and at $B$ contain $*$. At arrows through $R$ everything is sent to $d$ and
+    there is nothing to choose. For the others, given an injection $f$ and finite $N$ and $Q$,
+    choose $f'$ agreeing with $f$ on $N$ that takes some individual to each member of $Q$ that
+    an arrow of this kind can reach, and let $N'$ consist of $N$, some individual other than
+    $d$, and the individuals taken to $Q$ or to a marked individual. The added individual tells
+    $f'$ from the arrow through $R$. Two such injections that agree on $N'$ then send no other
+    individual into $Q$, so on any finite set they differ by a permutation of the target that
+    fixes $Q$ and the marked individuals.

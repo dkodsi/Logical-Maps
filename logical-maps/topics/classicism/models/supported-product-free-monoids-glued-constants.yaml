@@ -53,6 +53,13 @@ meets:
     trivial) a proposition of this kind goes to everything if it asks for $u$ and to $\varnothing$
     otherwise. So $k,k'$ with words $y,z$ agree on $p$ ($\varnothing$) and differ on $q$, and $l,l'$
     with words $x,z$ agree on $q$ and differ on $p$.
+  later-witnesses-glued:
+    when: {sigma: own}
+    text: >-
+      There is one object, so what is true of some entities at a reachable object is true of
+      some at the evaluation object. Each case has a letter of its own, along which every
+      constant is carried to its prescribed value; the prescribed values have small supports,
+      and so does the glued entity.
 arguments:
 - when: {sigma: own}
   holds: [logical-necessity-r]

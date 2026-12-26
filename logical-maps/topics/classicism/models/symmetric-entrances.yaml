@@ -105,6 +105,45 @@ meets:
     individuals is the extension of an admitted property, so at each object the $p_S$ are
     continuum many. Each depends only on the target and is fixed by the symmetries, so every set
     of $k$-tuples of them is the extension of an admitted relation.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down and exchange two individuals of $R$ outside it.
+  spare-points: >-
+    $\kappa=\aleph_0$. Arrows with the same target are injections or permutations, so on a
+    finite $N$ they agree up to a symmetry, once it is settled whether a member of $N$ goes to
+    the marked individual and which one. Let $N'$ be $N$ with $\lambda+1$ further individuals:
+    at least $\lambda$ of them go to unmarked individuals outside $f(N)$, and those can be
+    exchanged for the unmarked members of $Q$ outside $f(N)$. The marked individual is fixed by
+    all symmetries of its object (as is every individual of an object with a trivial group).
+  missed-entity-somewhere: >-
+    $V=E$, $W=O$ and $b$ is the new individual $*$. Given a finite set $N$, take for $i$ an
+    injection whose values are old individuals and for $m$ one that undoes $i$ on $N$. The first
+    property is that of not being $*$: every individual of $E$ necessarily has it, since no
+    arrow takes an old individual to $*$. The second is that of not being the image of $*$,
+    which at $m$ fails of $m(*)$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  homogeneous-refinements: >-
+    Pins are finite, and at $O$ contain $*$. Given an injection $f$ and finite $N$ and $Q$,
+    choose $f'$ agreeing with $f$ on $N$ that takes some individual to each member of $Q$ that
+    an arrow of this kind can reach, and let $N'$ consist of $N$ and the individuals taken to
+    $Q$ or to a marked individual. Two such injections that agree on $N'$ then send no other
+    individual into $Q$, so on any finite set they differ by a permutation of the target that
+    fixes $Q$ and the marked individuals.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  real-number-structures-come-and-go: >-
+    The type is $tt$. At $E$, arrows to $E$ agree on any finite set up to a permutation, and so
+    do the arrows to $O$, none of which has $*$ as a value. So there are four propositions at
+    $E$ and, the symmetries acting trivially on propositions, finitely many properties of
+    propositions, and no real number structure at type $tt$. At $R$ there are propositions whose
+    least pin has just $n$ members, for each positive $n$: that $*$ is the value of one of $n$
+    given individuals. For each set $A$ of positive numbers the set of propositions whose least
+    pin has a number of members in $A$ is fixed by every permutation, so it is the actual
+    extension of a property that is empty at later objects and is fixed by every permutation.
+    These properties are as many as the sets of positive numbers, and every set of tuples of
+    them is an actual extension, so there is a real number structure at type $tt$ at $R$.
 arguments:
 - id: construction
   choice: uses

@@ -1,0 +1,17 @@
+id: powerset-coordinates-atomic-everywhere
+requires:
+- powerset-coordinates-atomic-everywhere
+choice: uses
+holds:
+- necessary-atomicity-r
+by: OpenAI Codex, prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by
+  Cian Dorr
+date: '2026-12-26'
+text: >-
+  An order of the first kind is atomic: if $y$ belongs to a member $X$ of the family, the least
+  set $A$ of the family containing $y$ is included in $X$, and a nonempty member $Z\subset A$
+  would leave either $Z$ or $A\setminus Z$ as a smaller set of the family containing $y$. Being
+  atomic is a first-order condition on an order with a least element, so ultraproducts of atomic
+  orders are atomic. A product of atomic orders with least elements is atomic: below an element
+  that is not the least, take an atom below one of its coordinates and the least element in all
+  the others. So the domain of each relational type at every reachable object is atomic.

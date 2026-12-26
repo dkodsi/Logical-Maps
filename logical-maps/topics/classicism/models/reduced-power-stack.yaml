@@ -184,3 +184,27 @@ arguments:
     $a$ is $\bot$; and under $h_sj^mg$, $s$ nonempty, it is $\bot$ or the atom with its 1 in
     layer $|s|$ when $m=0$, true only after exactly $|s|$ returns, where the image of the atom
     $v$ with its 1 in layer 0 is $\bot$. So $a$ witnesses that $p$ is two-hat necessary.
+meets:
+  omission-with-returns: >-
+    The entrances are those with index $n$ after the present position, compared modulo the
+    filter; the return undoes each. $X$ is full except that right after the $n$th entrance it
+    omits $b_n$; $T$ is full except that right after the return it omits $x$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Divide the numbers $n$ of the entrances into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false
+    elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of
+    those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true
+    immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is
+    incompatible with $p_k$, since they overlap at one number only and tables that agree at all
+    but finitely many numbers are identified. They are false after longer sequences of
+    entrances. Any set of tuples may be the actual extension of an admitted entity here, so the
+    property and the pairing with numerals are in the domain.
+  atomless-interval: >-
+    Let $p$ be true exactly after the single entrances. The propositions entailing it correspond
+    to the sets of numbers, two sets being identified when they differ by a finite set.
+  self-atoms-in-a-line: >-
+    The exact worlds at a stage are the stage itself and those got by successive returns, which
+    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
+    entrance is undone by a return.

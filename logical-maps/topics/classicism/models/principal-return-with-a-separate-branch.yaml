@@ -152,6 +152,41 @@ meets:
       Take the proposition true only after the first numbered exit of the fan, and the one
       true only after the second. The value at the limit is false in both cases. Each of these
       exits leads to an object that sees only itself.
+  actual-world-regained-at-a-loss:
+    when: {construction: signature}
+    text: >-
+      At $R$ let $a$ be the triple with $P$ true, $Q$ false and the entity of the old model
+      empty. After the entrance to $S$ let $v$ be true at $S$ with the class of the empty root
+      entity; the return makes it empty, and that is the only way in which $a$ becomes true
+      again. After the branch $a$ is false for good.
+  full-actual-extensions: >-
+    In the triple $(P,Q,a)$ the extension $P$ at the root is any set of tuples.
+  entrance-to-possibility-plus:
+    when: {construction: signature}
+    text: >-
+      The branch leads to the evaluation point of [[coalesced-definable-root-signature]],
+      where Possibility+ (signature Σ) holds; the individuals at $R$ are those of that point,
+      and the constants are carried to what they denote there.
+  supported-extensions-in-agreeing-universes:
+    when: {construction: limit}
+    text: >-
+      At $R$ and $S$ the actual extension of an entity may be any set of tuples, and so it may
+      at the objects $W$, $V$ and $T$ of the fan to which the separate branch leads. The group
+      is trivial. Take the universe itself, or its ultrapowers at the ultrapowers of the
+      construction that returns lead to; these have the same analytical truths.
+  finite-types-somewhere:
+    when: {construction: limit}
+    text: >-
+      The separate branch leads to a fan whose object $T$ has only its identity and the full
+      hierarchy over one individual.
+  real-number-structure-with-finite-rigidity:
+    when: {construction: limit}
+    text: >-
+      The separate branch leads to a fan. Its object $V$ has infinitely many arrows out and
+      every profile admitted, so the sets of natural numbers inject into its propositions and
+      every set of tuples is an actual extension there: there is a real number structure at
+      type $t$. Finite Rigidity follows from [[finite-inextensibility-r]], which is proved
+      separately for this model.
 definition: >-
   There are a root $R$, a site $S$ and an old model on a separate branch, whose domain at type
   $\tau$ is $K_\tau$. At a relational type, an entity of the root is a triple $(P,Q,a)$: any

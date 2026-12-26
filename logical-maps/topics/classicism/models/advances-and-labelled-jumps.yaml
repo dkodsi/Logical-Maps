@@ -72,6 +72,51 @@ meets:
   real-number-structure-of-propositions-possible: >-
     At $s$, where every actual extension is available: every set of loops without jumps is a
     proposition there, so the sets of natural numbers inject into the propositions.
+  actual-world-isolated-everywhere: >-
+    At each object take the proposition true at the identity alone. It satisfies the conditions
+    on entities, which concern the extensions at loops with exactly one jump and at the
+    entrances, all empty here. No arrow leads back to the root, and numbers of advances and
+    jumps only grow, so no other loop at $s$ can be continued to the identity.
+  forced-limit-member: >-
+    $E$ consists of $\bot$ and the propositions $\{e_n\}$, for finite $n$. The transports of $E$
+    along $e_i$, $i$ finite, are $\bot$ and the propositions $\{a^m\}$, $m\in\mathbb N$: the
+    same for every $i$. $F$ has these at every $e_i$ and at $e_\infty$, so is admitted. The
+    transport of $\{e_n\}$ along $e_\infty$ is $\bot$. (b) A relation holding of $\{a^m\}$ at
+    every finite $e_i$ holds of it at $e_\infty$. (c) Take $g=e_0$, $k=b_x$, $\bar y=\{1_s\}$:
+    no $\{a^m\}$ is transported along a jump to anything but $\bot$, so the relation at $s$ that
+    holds just of $\bot$ at every loop with a jump, and of everything at the other loops, is as
+    required.
+  unattainable-images: >-
+    $E$ consists of $\bot$ and the propositions $\{e_{2n}\}$; $H$ is the set of $e_i$ with $i$
+    finite. The transports of $E$ along $e_i$ include $\{1_s\}$ just when $i$ is even, while an
+    admitted extension is the same at all but finitely many $e_i$. A single tuple can be left
+    out at a single $e_i$.
+  rigid-subrelation-lifts: >-
+    Let $F$ be rigid at $r$ with actual extension $E$. Its extension at each finite $e_i$ is
+    $e_i\cdot E$, since one tuple can be left out there; and its extension at $e_\infty$ is
+    $e_\infty\cdot E$, since $e_0\cdot F$ is weakly rigid and a tuple can be left out at all the
+    jumps $b_x$ together, $b_x\circ e_0$ being $e_\infty$ for every $x$. For large $i$ the
+    extensions at $e_i$ and $e_\infty$ are the same; every transport along $e_\infty$ has the
+    same extension at every loop, so $e_i\cdot\bar x=e_\infty\cdot\bar x$ for every $\bar x\in
+    E$, from some $i$ on that serves for all of $E$. Let $G$ be rigid at $s$, entail $e_j\cdot
+    F$ and have extension $D$. By the same tests its extension at each loop $m$ is $m\cdot D$,
+    the members of $D$ being sent to the same place by every jump. Let $E'$ be the set of
+    members of $E$ whose transport along $e_j$ is in $D$. The relation with extension $k\cdot
+    E'$ at each $k$ is admitted, by what was said about large $i$; it is rigid, entails $F$, and
+    its transport along $e_j$ is $G$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the entrance $e_i$ of number $2n$ only. An admitted entity has the same
+    extension at all but finitely many of these arrows. So a proposition $z$ entailed by every
+    $p_n$ is true at the entrance $e_i$ of number $2m+1$ for some $m$, and $r$ may be the
+    proposition true there only. Any set of tuples may be the actual extension of an admitted
+    entity here, so the property and the pairing with numerals are in the domain.
+  infinitely-many-propositional-atoms: >-
+    For each natural number $i$ there is the proposition true at $e_i$ alone; it differs from
+    the empty one at a single entrance.
+  countable-parts-of-infinite-extensions: >-
+    The record says that every actual extension is allowed.
 arguments:
 - id: order
   choice: uses

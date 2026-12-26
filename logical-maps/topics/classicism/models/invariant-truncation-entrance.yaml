@@ -135,6 +135,37 @@ meets:
       For two letters $x,y$: the propositions that the first letter traversed is $x$, and
       that it is $y$, whatever follows, arrows to the other objects included. They are the
       same at all integers, as entities at $R$ require.
+  actual-world-isolated:
+    when: {construction: letters}
+    text: >-
+      Take the proposition at $R$ true at the empty word alone and empty at the arrows to the
+      integers and to $T$. Extensions at words are arbitrary, a nonempty word cannot be
+      continued to the empty one, and nothing leads back to $R$.
+  full-actual-extensions-everywhere: >-
+    The extensions at the words from $R$ are arbitrary; at an integer any set of tuples is the
+    extension, at every arrow to that integer, of an entity with empty pin; $T$ has the full
+    hierarchy.
+  uniform-well-orders: >-
+    At every word one well-order of the domain at $R$; at the integer $0$ a well-order of its
+    domain, and at every other integer its translate; at $T$ any well-order. The pin at the
+    integers is empty.
+  supported-extensions-in-agreeing-universes: >-
+    At $R$ the extensions at words are arbitrary, and at $T$ the domains are full. Entities at
+    the integers need only be finitely pinned, so one that has a given set of tuples as its
+    extension at every arrow to its own object, and is empty elsewhere, is admitted. Take the
+    universe itself, and a trivial group, at each object.
+  finite-types-somewhere: >-
+    $T$ is a sink with one individual and the full hierarchy, so every type is finite there.
+  finitely-many-actual-individuals: >-
+    The root has one individual.
+  finitely-many-actual-propositions:
+    when: {construction: empty}
+    text: >-
+      A proposition at $R$ is given by truth values at the identity, at the arrow to $T$ and,
+      all alike, at the arrows to the integers, so there are eight.
+  infinitely-many-individuals-somewhere: >-
+    Each integer has infinitely many individuals, and entities there need only be finitely
+    pinned, so every set of tuples is an actual extension.
 purpose: >-
   Puts a root in front of a two-way infinite sequence of objects linked by inclusions and
   truncations, like the integer stages of [[symmetric-integer-paired-stages]]. It is designed to

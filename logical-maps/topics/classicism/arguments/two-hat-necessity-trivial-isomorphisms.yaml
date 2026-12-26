@@ -1,0 +1,19 @@
+id: two-hat-necessity-trivial-isomorphisms
+requires:
+- identity-singletons
+- trivial-isomorphisms-everywhere
+choice: free
+holds:
+- necessary-truth-implies-two-hat-necessity
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $V$ be the evaluation object or the target of an arrow out of it, let $p$ be true at $1_V$,
+  and let $w:=\{1_V\}$, which is in the domain, is true and entails $p$. Let $h\neq1_V$ be an
+  arrow from $V$ to $U$. The proposition $v:=\{1_U\}$ is true at $h$. Suppose that at some later
+  arrow $k\circ h$ the proposition $w$ is true and $v$ is possible. Then $k\circ h=1_V$, and some
+  $l$ has $l\circ k=1_U$. So $k$ has a right inverse $h$ and a left inverse $l$; these are
+  therefore equal, and $h$ is invertible, contrary to the condition. So at $h$ it is necessary
+  that if $v$ is possible, $w$ is false: at $h$, $\neg w$ is ND-necessary, that is, $w$ is not
+  ND-possible. Hence $w$ is ND-possible only at $1_V$, where $p$ is true, and $w$ witnesses that
+  $p$ is two-hat necessary. So at each such object every truth is two-hat necessary.

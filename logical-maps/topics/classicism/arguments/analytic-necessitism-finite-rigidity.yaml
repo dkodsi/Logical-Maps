@@ -1,0 +1,18 @@
+id: analytic-necessitism-finite-rigidity
+requires:
+- real-number-structure-with-finite-rigidity
+choice: free
+fails:
+- analytic-necessitism
+by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted
+  by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $\sigma$ be the type at which a real number structure is possible. The antecedent of
+  Analytic Necessitism at $\sigma$ is true. Its consequent would give a real number structure
+  whose property $N$ of being a number is rigid. By Finite Rigidity $N$ would be finite. But its
+  successor relation is a bijection between $N$ and the property of being a number other than
+  zero, and no finite property is in bijection with a subproperty that omits one of its instances
+  ([[finite-subrelations-and-minimal-instances]], part 2). So the instance at $\sigma$ fails. This
+  is the reasoning of [[finite-rigidity-excludes-a-necessary-real-structure]], used here in a
+  model where a real number structure is known to be possible.

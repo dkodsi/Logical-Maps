@@ -126,3 +126,23 @@ meets:
     Take $N'=N$. If some arrow after $u$ makes the composite agree with the identity on $N$,
     then $u$ is a loop defined on the span of $N$, and its restriction there preserves
     membership in $W$ both ways, so it extends to a symmetry.
+  movable-outputs: >-
+    Let the finite set $N$ pin $S$ down and let $a,b\in W$ be linearly independent modulo the
+    span of $N$. A linear automorphism that preserves $W$ and fixes $N$ exchanges $a$ and $b$,
+    and with them the propositions that $a$ survives and that $b$ survives.
+  exchangeable-classes: >-
+    $E$ consists of the propositions that $a$ survives, for $a\in c+W$, where $c$ is outside $W$
+    plus the span of $P$. $g$ fixes $P$, induces the identity on $V/W$, and is such that the
+    spans of $S$ and of $g[S]$ meet only in the span of $P$; $f$ is the identity on the span of
+    $S$ and is undefined on the other vectors in the sum of the two spans; $g'$ fixes $P$ and
+    moves $c$ to a vector independent of it modulo $W$ and the span of $P$.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At the sinks every set of tuples is an actual
+    extension. At $r$ the group is that of the linear automorphisms of $V$ mapping $W$ onto
+    itself, which are loops, with the subgroups fixing finitely many vectors. A set $E$ fixed by
+    those that fix each member of $N$ is the actual extension of the entity whose extension is
+    $gE$ at a loop defined on $N$ and agreeing there with such an automorphism $g$, and is empty
+    elsewhere.
+  finite-types-somewhere: >-
+    There is an arrow to an extensionalist sink with one individual and full domains, where
+    every type is finite.

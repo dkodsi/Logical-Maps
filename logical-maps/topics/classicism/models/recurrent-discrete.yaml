@@ -35,6 +35,28 @@ meets:
     Use the opposite-CH fold and the two sets of parameters of the
     array construction. Constant rows respect every shift and period
     condition. Arbitrary current extensions lift by constant arrays.
+  undivided-actual-world-everywhere:
+    when: {construction: [discrete, real]}
+    text: >-
+      At a positive world let $a$ be the array whose entry at $0$ is true, with empty
+      extension at the negative world, and whose other entries are empty. The integers act by
+      translation, so after an integer $n$, and after any excursions to the negative world,
+      which return the image of the whole array, $a$ is true again only at the translation by
+      $-n$, and every proposition has one truth value there. At a negative world take the
+      proposition true there, at the entry in question when there is a table, with empty
+      return part; after the loops, which are invertible, it is true only at the inverse loop,
+      and after a return never.
+  isomorphism-changes-a-truth:
+    when: {construction: discrete}
+    text: >-
+      The integers act invertibly on arrays by translation. The proposition whose entry at $0$
+      is true and whose other entries are false is false after a translation. The operator at
+      a positive world is the constant array whose entries hold of the propositions with every
+      entry true; at the negative worlds let it hold of the true propositions there, which
+      every entity can do uniformly, and its return part is its own image.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top
+    element.
 arguments:
 - id: advancing
   when: {construction: advancing}

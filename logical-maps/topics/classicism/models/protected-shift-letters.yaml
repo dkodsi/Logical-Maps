@@ -80,6 +80,38 @@ meets:
       Fix a free letter $p_l$. Nothing cancels against it, so the number of its occurrences in
       a reduced word is well defined. The proposition true at the words in which that number
       is even can always be made true and always be made false by a further use of $p_l$.
+  actual-world-regained-at-a-loss-everywhere:
+    when: {construction: letters}
+    text: >-
+      All tables are admitted. Let $a$ be the proposition true at the empty word alone. It
+      entails every truth. Suppose $a$ is false after a word $u$ and true again after further
+      moves $k$. Only $j$ cancels anything ($h$ followed by $j$ is the identity, and an
+      entrance followed by $j$ is $j$ followed by $h$), so $k$ reduces to a power $j^m$ with
+      $m\ge1$: for instance, $h$, an entrance and $j$ twice make the identity. After $u$ let
+      $v$ again be the proposition true at the empty word alone; it is impossible after $j^m$,
+      since no later move undoes $j$. There is one object.
+  undivided-actual-world-everywhere:
+    when: {construction: letters}
+    text: >-
+      All tables are admitted. Let $a$ be the proposition true at the empty word alone. If
+      further moves $k$ after a word $u$ lead back to the empty word, $k$ reduces to a power
+      of $j$, since only $j$ cancels anything, and only one power will do, since $j^r$ is not
+      the identity for $r\ge1$. So after any word $a$ is true at one reduced word at most, and
+      no proposition separates the arrows at which it is true. There is one object.
+  pure-named-constant:
+    when: {construction: cantor}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly at the words consisting of an entrance $n$ followed by $k$ shifts
+    $h$, whatever group element the move carries. Let $z$ be entailed by every $p_k$. For each
+    $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is
+    true wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$
+    be false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond
+    the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$,
+    being true after almost every entrance only where $z$ is, and incompatible with each $p_k$,
+    since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the actual extension of an
+    admitted entity here, so the property and the pairing with numerals are in the domain.
 purpose: >-
   Varies [[free-returns]] and [[reduced-power-stack]] so that an entrance is not quite undone by the
   return, and adds a shift which is. An infinite property can then be weakly rigid, refuting Tame

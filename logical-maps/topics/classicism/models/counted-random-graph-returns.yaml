@@ -221,3 +221,48 @@ meets:
       At $E$, which can be reached from both objects, let $p_n$ be the proposition that $n$
       given vertices are all sent to vertices of $O$ joined to $\ast$. Its least pin has $n$
       members, so symmetries carry no two of these to one another.
+  actual-world-isolated:
+    when: {construction: terminal}
+    text: >-
+      At $R$ take the proposition true at every loop. The loops are the symmetries of $R$, so
+      every truth contains them all. Nothing returns to $R$.
+  isomorphism-changes-a-truth:
+    when: {construction: counted}
+    text: >-
+      The arrow from $R$ to itself with the identity embedding, $n=0$ and $m=1$ is invertible,
+      with inverse at $m=-1$. The proposition true when $m=0$ is admitted, since an extension
+      may depend in any way on the two numbers, and it is false there. The operator has the
+      same extension at every arrow to a given object, so it is admitted. It is closed under
+      the symmetries, which are invertible arrows.
+  movable-outputs: >-
+    Let the finite set $N$ of vertices pin $S$ down. There are vertices $a,b$ outside $N$ joined
+    to the same members of $N$, and an automorphism of the random graph that fixes $N$ and
+    exchanges them. It exchanges the individuals $a$ and $b$; and where the vertices are not
+    individuals, the propositions that the arrow goes to $O$ and sends $a$, or $b$, to a vertex
+    joined to $\ast$.
+  missed-entity-somewhere:
+    when: {construction: [counted, terminal]}
+    text: >-
+      $V=E$, $W=O$ and $b$ is the marked individual. Given a finite set $N$, take for $i$ an
+      embedding of the graph that avoids the marked individual and for $m$ one that undoes $i$
+      on $N$ up to an automorphism; both are arrows that count nothing. The first property is
+      that of not being the marked individual after such arrows. The second is that of not
+      being the image of the marked individual. At a terminal object both are top.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  arrows-back-fixing-names:
+    when: {construction: counted}
+    text: >-
+      Arrows of positive count lead from any object to any other. Relational constants denote
+      top, and individual constants denote individuals that every arrow fixes.
+  finite-extension-properties-at-evaluation: >-
+    Identity is literal, and the actual extensions at the evaluation object are the sets of
+    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
+    of properties with finite actual extension is one of them.
+  finitely-many-propositional-atoms:
+    when: {construction: auxiliary}
+    text: >-
+      There is one, true at the arrows into $E$, which agree on any finite set up to an
+      automorphism of the graph. An embedding into $O$ misses $\ast$, and whether a further
+      vertex is sent to one joined to $\ast$ is not settled by its values at finitely many
+      vertices, nor by the symmetries; so a proposition true at arrows into $O$ is split.

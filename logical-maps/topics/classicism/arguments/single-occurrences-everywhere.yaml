@@ -1,0 +1,16 @@
+id: single-occurrences-everywhere
+requires:
+- single-occurrences-everywhere
+choice: free
+holds:
+- necessary-strong-atomicity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $X$ hold of a single tuple at the single arrow $h$. After an arrow $k$, the transport of $X$
+  holds of something only at arrows $m$ with $m\circ k=h$. By the condition there is at most one
+  of these, and there $X$ holds of just that one tuple. So any relation $Y$ at the target of $k$
+  either has that tuple at that arrow, and is entailed by the transport of $X$, or lacks it, and
+  then its negation is entailed. So $X$, which is not $\bot$, is a [[strong-atoms|strong atom]].
+  By the condition every relation other than $\bot$ is entailed by one. The condition holds at
+  every object reachable from the evaluation point, so Strong Atomicity is necessary.

@@ -57,6 +57,22 @@ meets:
     “Coordinate 0 of the label is 0”.
   disjoint-persistent-propositions-somewhere: >-
     At $b$: “at $l$ with mark 0” and “at $l$ with mark 1”.
+  isomorphism-changes-a-truth: >-
+    The loops at $r$ form the group $G$. The proposition true at the loops whose first
+    coordinate is $0$ is unchanged by the linear changes of the other coordinates, and depends
+    on one coordinate; it is false at a loop with first coordinate $1$. The operator has the
+    same extension at every arrow to a given object, so it is admitted. It is unchanged by every
+    linear change of coordinates.
+  retractions-in-a-truth-everywhere: >-
+    At each object take the proposition true at every loop of it and at no other arrow. It is
+    admitted, since it depends only on the target, and every loop is invertible.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At each object the group is that of the invertible
+    linear changes of finitely many coordinates, acting on all labels at once and fixing the
+    identity arrow, with the subgroups that change no coordinate in a finite set $F$. A set $E$
+    fixed by such a subgroup is the actual extension of the entity whose extension is $E$ at the
+    loops whose label vanishes on $F$, and is empty at all other arrows; this depends on
+    finitely many coordinates of the label.
 arguments:
 - id: construction
   choice: uses

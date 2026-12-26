@@ -134,3 +134,46 @@ meets:
     entities required are admitted.
   individuals-settled-for-analysis: >-
     Case (a): there is one individual at each object.
+  actual-world-isolated: >-
+    Take the proposition at $R$ true at the empty word alone. Extensions at words are arbitrary,
+    and at the entrances it is empty. A nonempty word cannot be continued to the empty one, and
+    nothing leads back from $B$.
+  identity-singletons: >-
+    At $B$ every assignment is admitted. At $R$ the proposition true at the identity alone is
+    empty at every entrance, as the condition there allows.
+  trivial-isomorphisms-everywhere: >-
+    The loops at $R$ are free words, and nothing leads back to $R$. Every element of the
+    bicyclic monoid is $a^m\circ b^n$, and only $1$ is invertible.
+  full-actual-extensions: >-
+    The extensions at words, and so that at the identity, are arbitrary.
+  unattainable-images: >-
+    Let $v$ be the sequence that is constantly $1$, and let $K'$ be a subset of
+    $K\setminus\{0,1\}$ that is uncountable and has uncountable complement in $K$. $H$ is the
+    set of entrances $(0,k\,v)$ with $k\in K\setminus\{0,1\}$, by way of the empty word, and $E$
+    consists of $\bot$ and the propositions $\{(0,k\,v)\}$ with $k\in K'$, each admitted with
+    $S=\{0,1,k\}$. The transports of $E$ along $(0,k\,v)$ include $\{1_B\}$ just when $k\in K'$,
+    whereas for some countable $S$ an admitted extension is the same at $(0,k\,v)$ for all
+    $k\notin S$. A single tuple can be left out at a single member $(0,k\,v)$ of $H$, with
+    $S=\{0,1,k\}$.
+  later-witnesses-glued: >-
+    Each pure formula true of some entities at the root or at the target, with a list of
+    constants, has a letter of its own, and the constants are glued on the arrows whose word
+    ends in that letter.
+  isolated-free-root: >-
+    The loops at $R$ are words, no nonempty one of which can be undone, and no arrow leads back
+    from $B$. Extensions at words are arbitrary, and empty extensions at all the entrances do
+    not depend on the letters.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  countable-joins-everywhere: >-
+    At $B$ every assignment of extensions is admitted. At $R$ extensions at words are arbitrary,
+    and at entrances there must be a countable set $S$ of letters outside which it makes no
+    difference to replace a letter by $0$; the union of countably many such sets will do for the
+    arrow-by-arrow union of countably many entities. Actual extensions are arbitrary, so the
+    numerals are the extension of a property. Entailment is inclusion of extensions at every
+    arrow.
+  infinitely-many-propositional-atoms: >-
+    For each word there is the proposition true at that loop of $R$ alone, extensions at words
+    being arbitrary.
+  countable-parts-of-infinite-extensions: >-
+    Every set of tuples is an actual extension at the evaluation object.

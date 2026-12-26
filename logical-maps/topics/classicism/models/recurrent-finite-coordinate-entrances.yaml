@@ -63,6 +63,39 @@ meets:
     The same.
   identity-singletons: >-
     The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  actual-world-isolated: >-
+    Take the proposition at $r$ true at $1_r$ alone; its extensions at the arrows of positive
+    length are empty. Lengths add under composition, so no other arrow out of $r$ can be
+    continued to $1_r$.
+  trivial-isomorphisms-everywhere: >-
+    Lengths add, so an invertible arrow has length zero. In the two-return category $f\circ l_0$
+    and $f\circ l_1$ are not $1_v$, so only identities are invertible.
+  arrow-back-from-everywhere: >-
+    From $w$ and from $v$ there are arrows to $r$, one of each odd length.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $w$, the arrow $f$ has a retraction, and the proposition true at $1_w$ alone is false
+    there; it is admitted, since the condition on entities concerns only arrows of positive
+    length, where these are empty.
+  separated-retractions-somewhere: >-
+    At $w$, the arrow $f$ has the two retractions $l_0$ and $l_1$, and the proposition true at
+    the first alone is admitted, since the condition on entities concerns only arrows of
+    positive length, where these are empty.
+  noninvertible-retracted-arrow-somewhere: >-
+    At $w$, the arrow $f$ has the retractions $l_0$ and $l_1$, but $f\circ l_b\neq1_v$.
+  pure-named-constant: >-
+    Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_n$ be true at the arrows of length one into $w$ whose index has its first nonempty
+    term at place $2n$. A proposition $z$ entailed by every $p_n$ depends, at that length, on
+    finitely many terms of the index, say those before place $m$, so it is true at every arrow
+    of length one into $w$ whose index is empty before place $m$. Let $r$ be true at those whose
+    first nonempty term is at place $2m+1$. Any set of tuples may be the actual extension of an
+    admitted entity here, so the property and the pairing with numerals are in the domain.
+  atomless-interval: >-
+    Let $p$ be true exactly at the arrows of length one into $w$. A proposition that entails it
+    is true at such an arrow according to finitely many terms of the index, and any such
+    dependence is admitted. Each term has more than one possible value, so any of these
+    propositions but the bottom one can be divided by a term on which it does not depend.
 arguments:
 - id: construction
   choice: uses

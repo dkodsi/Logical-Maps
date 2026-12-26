@@ -70,6 +70,56 @@ meets:
   finitely-pinned-domains: >-
     Every object carries the ideal of finite sets: the domains hold every symmetric intension
     pinned down by a finite set, and every entity in them is one.
+  actual-world-isolated: >-
+    The identity is the only arrow to $R$, so the proposition true at it alone has an empty pin,
+    and nothing leads back to $R$.
+  actual-world-regained-at-a-loss-everywhere: >-
+    At $R$ the proposition true at the identity alone is never true again after an entrance. At
+    $E$ let $a$ be true at every loop, and at $O$ at every loop that fixes $*$. Each such loop
+    agrees on any finite set with a symmetry, so $a$ entails every truth. At $E$, $a$ is false
+    only at arrows to $O$, where the proposition that $*$ is fixed is true, and impossible after
+    any arrow back to $E$. At $O$, once $a$ is false it stays false.
+  undivided-actual-world-everywhere: >-
+    At $R$ the proposition true at the identity alone is never true again after an entrance. At
+    $E$ let $a$ be true at every loop, and at $O$ at every loop that fixes $*$. After any arrow,
+    two arrows on to $E$ are injections and differ on a finite set by a permutation of $E$; and
+    at $O$, once $a$ is false it stays false. So no proposition separates later arrows at which
+    $a$ is true.
+  spare-points: >-
+    $\kappa=\aleph_0$. Arrows with the same target are injections or permutations, so on a
+    finite $N$ they agree up to a symmetry, once it is settled whether a member of $N$ goes to
+    the marked individual and which one. Let $N'$ be $N$ with $\lambda+1$ further individuals:
+    at least $\lambda$ of them go to unmarked individuals outside $f(N)$, and those can be
+    exchanged for the unmarked members of $Q$ outside $f(N)$. The marked individual is fixed by
+    all symmetries of its object (as is every individual of an object with a trivial group).
+  full-actual-extensions: >-
+    The actual extension at $R$ is unrestricted.
+  missed-entity-somewhere:
+    when: {individuals: base}
+    text: >-
+      $V=E$, $W=O$ and $b$ is the new individual $*$. Given a finite set $N$, take for $i$ an
+      injection whose values are old individuals and for $m$ one that undoes $i$ on $N$. The
+      first property is that of not being $*$: every individual of $E$ necessarily has it,
+      since no arrow takes an old individual to $*$. The second is that of not being the image
+      of $*$, which at $m$ fails of $m(*)$.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. The actual extension
+    at $R$ is unrestricted, and empty extensions at the injections need no pin and are
+    symmetric.
+  nonidentity-arrow: >-
+    There is an arrow to another object.
+  supported-extensions-in-agreeing-universes: >-
+    At $R$ every set of tuples is an actual extension. Take the universe itself at each object.
+    At $E$ and $O$ the group is the symmetry group, with the subgroups fixing finitely many
+    points of the base. A set $X$ of tuples fixed by the symmetries that fix each member of $N$
+    is the actual extension of the entity whose extension is $gX$ at an arrow to the same object
+    agreeing on $N$ with a symmetry $g$, and is empty elsewhere.
+  finite-extension-properties-at-evaluation: >-
+    At $R$ every set of tuples is an actual extension at the evaluation object, and identity is
+    literal there.
+  infinitely-many-propositions: >-
+    For each point $x$ of the base at $R$ there is the proposition true at the arrows into $O$
+    that send $x$ to $*$.
 # Joined the group symmetric-ideally-full on 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr).
 # Its arguments use the individuals and apply only at the base; the group generates its variant with
 # one individual and its variant with Σ top; the signature verdicts are gated to its own Σ.

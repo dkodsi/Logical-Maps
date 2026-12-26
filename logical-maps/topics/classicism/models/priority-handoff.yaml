@@ -95,6 +95,46 @@ meets:
     the $p_S$ are continuum many. Each depends only on the target of the arrow and is fixed
     by the symmetries, so the same is true of the relation that holds at every arrow of a
     given set of $k$-tuples of them, and it is admitted.
+  truths-with-lasting-guards: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
+    true at the identity and at the moves of priority above $\beta$, and false at those of
+    priority up to $\beta$, and empty at every exit; the components are independent of the
+    table, and the empty one is allowed in every setting. It entails $p$. A composite has the
+    least priority met, so once $q$ is false no move makes it true again. Nothing returns from
+    an exit.
+  omission-after-fresh-moves:
+    when: {target: finite-pair}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved; $X$ is top at the exits. One of the exits leads to a model of
+      the same kind and every type is finite at the other two.
+  omission-after-fresh-moves-here:
+    when: {target: [stationary, new-individual, range-gap, finite-image, infinite-pair]}
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
+      all the bounds involved; $X$ is top at the exits.
+  pure-named-constant:
+    when: {target: [stationary, new-individual, range-gap, finite-image]}
+    text: >-
+      Every relational constant denotes the top element of its type.
+  isolated-incomparable-arrows:
+    when: {target: finite-pair}
+    text: >-
+      Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only
+      arrow is its identity, and an entity has an arbitrary component at each sink.
+  supported-extensions-in-agreeing-universes:
+    when: {target: [new-individual, range-gap, finite-image, finite-pair, infinite-pair]}
+    text: >-
+      Take the universe itself at each object. A table with the same entry everywhere is
+      admitted at the new object, so every set of tuples is an actual extension there. The
+      exits lead to models of these kinds: a full action model, or
+      [[ordinal-priority-cofinite-full]], where the same holds; or a symmetric ideally-full
+      model ([[one-new-individual-upper-point]], [[symmetric-range-gap]],
+      [[symmetric-finite-image-target]]), where at each object the group is the symmetry
+      group, with the subgroups fixing the members of a pin, and a set $X$ fixed by the
+      symmetries that fix each member of $N$ is the actual extension of the entity whose
+      extension is $gX$ at an arrow to the same object agreeing on $N$ with a symmetry $g$,
+      and is empty elsewhere.
 arguments:
 - id: construction
   choice: uses

@@ -1,0 +1,22 @@
+id: exact-image-tests-everywhere
+requires:
+- exact-image-tests-everywhere
+choice: free
+holds:
+- necessary-tame-rigidity-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $F$ be weakly rigid with actual extension $E$. By weak persistence $h\cdot E$ is included in
+  the extension of $F$ at $h$, for every arrow $h$ out of the object. If that extension had a
+  further member $\bar y$, the relation given by the condition would necessarily hold of every
+  member of $E$ without being entailed by $F$, against weak inextensibility. So the extension of
+  $F$ at every $h$ is exactly $h\cdot E$. Now take any arrow $h$. The extension of the transport
+  $h\cdot F$ at an arrow $k$ is the extension of $F$ at $k\circ h$, which is $k\cdot(h\cdot E)$,
+  the set of transports along $k$ of the members of the extension of $h\cdot F$ at the identity.
+  So whatever $h\cdot F$ holds of at the identity it holds of necessarily; and a relation that
+  necessarily holds of all the members of $h\cdot E$ has all of $k\cdot(h\cdot E)$ in its
+  extension at $k$, and so is entailed by $h\cdot F$. Thus $h\cdot F$ is weakly rigid for every
+  $h$, which is to say that $F$ is [[rigidity-predicates|rigid]]. The condition holds at every
+  object reachable from the evaluation point, so Tame Rigidity holds at each of them, and is
+  necessary.
