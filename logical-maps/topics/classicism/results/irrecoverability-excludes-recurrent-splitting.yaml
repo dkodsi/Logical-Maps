@@ -25,9 +25,10 @@ references:
   role: background
   locator: §1.3, the definition of C
 proof: >-
-  The [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|loss test (1)]] and a true
-  strong atom exclude later failures on original propositions. Apply (2) to a self-atom entailing
-  the supposed failure of the comparison, as in §5.
+  Say that $L(p)$ if $p$ is true but could not be true in the way Irrecoverability asks for. Self-Atomicity gives a true
+  strong atom, which with claim (1) of [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|the common proof]] implies that
+  $\Box\neg L(p)$ for every $p$. If the conclusion is false, some self-atom entails that two-hat necessities are not all ND-necessary, but
+  claim (2) there shows that it entails that they are. See Section 5 of the write-up.
 notes: >-
   This strengthens the original conclusion, necessary Strong Actuality, by
   [[self-atomicity-t-implies-necessary-actuality]] and
@@ -39,3 +40,7 @@ changes:
   by: OpenAI Codex, prompted by Daniel Kodsi
   summary: >-
     Applied the common loss test to the stronger two-hat conclusion.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

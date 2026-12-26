@@ -24,5 +24,16 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-proof: Under Finitude a finite family of self-atoms covers top. Pass to a rigid copy and preserve the
-  cover by finite joins to get Irrecoverability throughout. See the write-up.
+proof: >-
+  Finitude implies Rigid Comprehension ([[finitude-implies-necessary-rigid-comprehension]]), and so
+  □Self-Atomicity at $t$ ([[rigid-comprehension-and-self-atomicity-t-imply-necessary-self-atomicity-t]]). So
+  necessarily atoms are self-atoms at $t$
+  ([[necessary-self-atomicity-t-implies-necessary-atoms-are-self-atoms-t]]). Necessitate Dorr’s theorem
+  [[finitude-and-atoms-are-self-atoms-t-imply-irrecoverability]], whose other premise, Finitude, is
+  necessary if true ([[finitude-r]]). The write-up also proves a stronger form.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Replaced the proof by a derivation from results already on the map, and restated the write-up in the
+    object language.

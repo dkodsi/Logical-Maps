@@ -1,18 +1,24 @@
-# Reflecting witnesses along a scalar self-atom
+# B carries the principles about propositional atoms to all relational types
 
-**B suffices to lift all four scalar principles** to relations of arbitrary finite arity. Here B is $p\to\Box\Diamond p$ for arbitrary propositions at the current point, equivalently $\Diamond\Box p\to p$. No assumption of B elsewhere is made.
+B is used in the form $\Diamond\Box p\to p$, and only without a box.
 
-Take a relation X and a scalar self-atom w entailing $\exists\bar x\, X\bar x$. There is a possible occurrence of w. At that occurrence choose a witnessing tuple a. Since w is then a true scalar atom, it entails the local truth $Xa$. Hence
-$$
-  Y := \exists\bar x\,\Box(w\to X\bar x)
-$$
-holds there. In C, $Y\to\Box Y$ is a theorem by 4, existential introduction inside the box with the same witnesses, and elimination outside it. It therefore holds at that occurrence. We have $\Diamond\Box Y$ here and B gives Y. This step does not interchange a box with an existential quantifier in the converse direction.
+**Lemma.** Assume B. If $w^t$ is a self-atom and $w\le\exists X$, then there is a tuple $\bar b$ with
+$\Box(w\to X\bar b)$, and $C:=\lambda\bar x\, .\,w\land\bar x=\bar b$ is a self-atom that entails $X$. If $w$ is a
+strong atom, so is $C$.
 
-For an original witness b the relation $C(\bar x)=w\land(\bar x=b)$ lies below X. It is nonzero since w is possible. At every occurrence of w, for each local test Z, the true atom w decides $Zb$, so C decides Z by substitution. Thus C is a self-atom. If w is strong, the decision holds everywhere, giving a strong atom C.
+*Proof.* Put $Y:=\exists\bar x\, .\,\Box(w\to X\bar x)$. Necessarily, if $w$ is true, then some $\bar a$ has $X\bar a$,
+and the true atom $w$ entails this truth ([[true-atoms]]). So $\Box(w\to Y)$. Also $\Box(Y\to\Box Y)$ by 4. As
+$\Diamond w$, we have $\Diamond\Box Y$, and $Y$ follows by B. Let $\bar b$ be a witness. Then $C\le X$, and
+$C\ne\bot$. Necessarily, if $w$ entails $Z\bar b$ or $\neg Z\bar b$, then $C$ entails $Z$ or $\neg Z$. So $C$ is
+necessarily an atom whenever $w$ is. Hence it is a self-atom, and a strong atom if $w$ is. $\square$
 
-1. If every possible scalar has a self-atom below it, apply this to $\exists\bar x\,X\bar x$ for each nonzero X, giving Self-Atomicity at all types. The same reasoning gives Strong Atomicity from its scalar instance.
-2. If X is an atom, $w=\exists\bar x\,X\bar x$ is an atom, by cutting X with each scalar test. If every scalar atom is a self-atom the preceding construction gives a nonzero C below X, necessarily identical to X by minimality. Thus all relational atoms are self-atoms. The strong version follows identically.
+**Atoms are self-atoms.** Suppose this holds at $t$, and let $X^{\bar\sigma t}$ be an atom. Then $\exists X$ is
+an atom ([[atom-instance-proposition]]), so a self-atom. The lemma, with $w=\exists X$, gives a self-atom
+$C\le X$. Since $X$ is an atom, $C=X$. $\square$
 
-These implications also hold with both premises and the conclusion boxed by necessitation and K.
+In the same way, B carries each of the following from type $t$ to all relational types: Atoms are strong atoms;
+Self-Atomicity; and Strong Atomicity. For the last two, given $X\ne\bot$, apply the lemma to a self-atom or a
+strong atom that entails $\exists X$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 25 December 2026.

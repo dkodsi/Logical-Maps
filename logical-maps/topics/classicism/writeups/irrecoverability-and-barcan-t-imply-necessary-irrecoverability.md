@@ -2,90 +2,77 @@
 
 Write
 $$
-G(p)=\forall q\,[q\to\Box(\neg p\to\Box(p\to\Diamond q))],
-\qquad J(p)=p\land G(p),\qquad L(p)=p\land\Box\neg J(p).
+G(p):=\forall q\, .\,q\to\Box\bigl(\neg p\to\Box(p\to\Diamond q)\bigr),\qquad
+J(p):=p\land G(p),\qquad L(p):=p\land\Box\neg J(p).
 $$
-Thus $L(p)$ says that $p$ is true but can never hold with the required recovery property.
-[[irrecoverability|Irrecoverability]] excludes $L(p)$ for each current $p$.
+So $L(p)$ says that $p$ is true but could not be true in the way [[irrecoverability|Irrecoverability]] asks for.
+Irrecoverability says that no $p$ has $L(p)$. To refute $G(p)$ it is enough to find a truth $q$ with
+$\Diamond(\neg p\land\Diamond(p\land\Box\neg q))$. By 4, $L(p)\to\Box(p\to L(p))$.
 
 ## Which truths can be lost?
 
 **Lemma.** Irrecoverability is equivalent in C to
 $$
-\forall p,q\, [q\to\Box(L(p)\to\Diamond q)]. \tag{1}
+\forall p\,\forall q\, .\,q\to\Box(L(p)\to\Diamond q). \tag{1}
 $$
-In other words, if an original proposition holds somewhere although it can
-never again hold with the recovery property, every original truth is still
-possible there.
 
-Suppose Irrecoverability holds. Take $q$ true and suppose
-$v=L(p)\land\Box\neg q$ is possible. Apply Irrecoverability to the truth
+*Proof.* Assume Irrecoverability, and suppose that $q$ is true and $\Diamond v$, where $v:=L(p)\land\Box\neg q$. Consider the
+truth
 $$
-R=(q\land\Diamond v)\lor v .
+r:=(q\land\Diamond v)\lor v .
 $$
-Wherever $v$ holds, $R$ is necessarily equivalent to $p$, since both
-$\Box\neg q$ and $\Box\neg J(p)$ persist. There $G(p)$ fails, so $G(R)$ fails.
-Wherever the first disjunct holds, go to $v$. Failure of $G(p)$ there lets us
-lose $p$ and then regain it. This loses and regains $R$ too, with the truth
-$q$ of the starting point now impossible. Again $G(R)$ fails. Thus $\Diamond J(R)$
-is impossible, a contradiction.
+We show that $\Box(r\to\neg G(r))$, that is, $L(r)$, which contradicts Irrecoverability. Note first that
+$\Box(v\to\Box(r\leftrightarrow p))$, since $\Box\neg J(p)$ and $\Box\neg q$ are necessary if true. Necessarily, suppose $r$.
 
-Conversely, at an actual $L(p)$, failure of $G(p)$ gives a truth $q$
-which is impossible after some loss and recovery of $p$. At that recovery
-$L(p)$ still holds by 4, contradicting (1).
+* If $v$, then $\neg G(p)$, because $L(p)$. Since $\Box(r\leftrightarrow p)$, $\neg G(r)$.
+* If $q\land\Diamond v$, it is possible that $v$. Given $v$, $\neg G(p)$, so $\Diamond(\neg p\land\Diamond p)$; and
+  $\Box(r\leftrightarrow p)$ and $\Box\neg q$. So $\Diamond(\neg r\land\Diamond(r\land\Box\neg q))$. Hence the truth $q$ refutes $G(r)$.
 
-## Scalar Barcan gives necessary Irrecoverability
+Conversely, assume (1) and suppose $L(p)$. Then $\neg G(p)$, so some truth $q$ has $\Diamond(\neg p\land\Diamond(p\land\Box\neg q))$.
+Since $\Box(p\to L(p))$, $\Diamond(L(p)\land\Box\neg q)$, contrary to (1). $\square$
 
-A possible failure would give
+## BF (type t) and Irrecoverability imply □Irrecoverability
+
+Suppose that Irrecoverability is possibly false. Then
 $$
-\Diamond\exists p,q\, [L(p)\land q\land
-                    \Diamond(\neg p\land\Diamond(p\land\Box\neg q))].
+\Diamond\exists p\,\exists q\, .\,L(p)\land q\land\Diamond\bigl(\neg p\land\Diamond(p\land\Box\neg q)\bigr).
 $$
-Apply [[barcan-t|BF at type t]] in dual form twice, both times at the
-original point. We obtain current $p,q$ for which this matrix is possible.
-Now $\Diamond q$ is true here. At the indicated recovery of $p$,
-$L(p)$ holds and even $\Diamond q$ is impossible by 4, contrary to
-(1) with the truth $\Diamond q$. No Barcan instance at a later point is needed.
+By two applications of [[barcan-t|BF at type t]] in its dual form, some $p$ and $q$ are such that this could be true of
+them. So $\Diamond q$. Moreover $\Diamond(L(p)\land\Box\neg q)$, as in the last step of the lemma. But (1), for the truth
+$\Diamond q$, gives $\Box(L(p)\to\Diamond\Diamond q)$, a contradiction. $\square$
 
-## An intermediate conclusion for the ND operator
+BF is used only as a truth, not as a necessary one.
 
-Keep the distinction between
+## An intermediate conclusion for ND-necessity
+
+Put
 $$
-\Theta=\forall p\,\Box\neg L(p)
-\qquad\text{and}\qquad
-\Box\forall p\,\neg L(p).
+\Theta:=\forall p\, .\,\Box\neg L(p).
 $$
-Only the latter tests new propositions as well. For
-$N=\Box_{\ne}$ and $D=\Diamond_{\ne}$, we claim
+This is weaker than □Irrecoverability, $\Box\forall p\, .\,\neg L(p)$, which also concerns propositions that there could be. Write
+$N=\Box_{\ne}$ and $D=\Diamond_{\ne}$. Then
 $$
-\Theta\ \Longrightarrow\ \forall a\,\Box(a\to N D a). \tag{2}
+\Theta\to\forall a\, .\,\Box(a\to NDa). \tag{2}
 $$
-Fix a current $a$ and set $h=a\land\neg N D a$, $u=\neg D a\land\Diamond h$.
-Wherever $h$ holds, $u$ is possible, since $\neg N D a$ applies to the
-local truth $h$. At any $u$, take a local truth $q$ witnessing $N\neg a$,
-so $\Box(a\to\Box\neg q)$. Go to $h$. This loses $u$ by $a\to D a$
-and makes $q$ permanently impossible. Now return to $u$. Thus $G(u)$
-fails wherever $u$ holds, so each occurrence of $u$ satisfies $L(u)$.
-Since $u$ was formed from the original $a$, $\Theta$ excludes even
-$\Diamond u$ and hence excludes $\Diamond h$. This proves (2).
 
-The unboxed law $\forall a\,(a\to N D a)$ is equivalent to
-[[two-hat-implies-nd-necessity|the two-hat comparison]].
-A true $a$ witnesses two-hat necessity of $D a$. Conversely, if $a$ is
-true and $\Box(D a\to b)$, then $N D a$ yields $N b$ by monotonicity.
+*Proof.* Given $a$, put $h:=a\land\neg NDa$ and $u:=\neg Da\land\Diamond h$. Expanding $\neg NDa$, if $h$ is true then every truth $q$ has
+$\Diamond(\Diamond q\land\neg Da)$; taking $h$ for $q$, $\Box(h\to\Diamond u)$.
 
-Under [[necessary-irrecoverability|necessary Irrecoverability]], $\Theta$
-holds everywhere by 4 and instantiation. Thus the B law for $N$ holds
-necessarily by (2). Since $N$ already satisfies the N and K laws
-necessarily, it is an S5 operator in the definition of $\Box_5$. Hence
-$\Box_5 b\to N b$ necessarily for every $b$.
+Also $\Box(u\to\neg G(u))$. Necessarily, suppose $u$. Then $N\neg a$, so some truth $q$ has $\Box(\Diamond q\to\neg a)$, and so
+$\Box(a\to\Box\neg q)$. It is possible that $h$. Given $h$, $a$ is true, so $\Box\neg q$; and $Da$ by T for $N$, so $\neg u$; and
+$\Diamond u$. So $\Diamond(\neg u\land\Diamond(u\land\Box\neg q))$, and $q$ refutes $G(u)$.
 
-The other applications obtain $\Theta$ by
-[[witnessing-excludes-the-second-hat-gap|witnessing]] or
+So $\Box(u\to L(u))$. By $\Theta$, $\Box\neg u$, and so $\Box\neg h$. $\square$
+
+The unboxed law $\forall a\, .\,a\to NDa$ is equivalent to [[two-hat-implies-nd-necessity]]. If $a$ is true, it witnesses that $Da$ is
+two-hat necessary. Conversely, if $a$ is true and $\Box(Da\to b)$, then $NDa$ gives $Nb$.
+
+[[necessary-irrecoverability|□Irrecoverability]] implies $\Box\Theta$, by 4. So by (2) it implies that $N$ is necessarily B. Since
+$N$ is necessarily N and K, it is then an S5 operator ([[varieties]]), and necessarily $\Box_5b\to Nb$ for every $b$.
+
+Two other results obtain $\Theta$ from Irrecoverability, using
+[[witnessing-excludes-the-second-hat-gap|Witnessed Possibility]] and
 [[irrecoverability-excludes-recurrent-splitting|a true strong atom]].
-Only [[irrecoverability-propagates-by-delayed-recurrence|the stronger witnessing argument]]
-there needs to pull a possible new counterexample back to the source.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
-Common proof using (1) and (2) by OpenAI Codex, prompted by Daniel Kodsi,
-25 December 2026.
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026; common proof using (1) and (2), 25 December 2026.
+Restated in the object language by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.

@@ -2,36 +2,29 @@
 
 ## Two witnessing arguments
 
-Use $N=\Box_{\ne}$, $D=\Diamond_{\ne}$, and $G,J,L,\Theta$ from the
-[[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof of (1) and (2)]].
-Fix one relational name $R$ and let $c=C(R)$, where $C(X)$ is existential
-closure, or $X$ itself at type $t$. By [[existence-r|Existence]], the closure of a constant-valued
-relation is necessarily equivalent to its value. Each schema instance below
-uses at most one variable and a pure matrix.
+These are proofs in C. Use $N=\Box_{\ne}$, $D=\Diamond_{\ne}$, and $G,J,L,\Theta$ from the
+[[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof of (1) and (2)]]. Let $R$ be a relational constant, and
+let $c$ be its existential closure, or $R$ itself if it is of type $t$. Every proposition $p$ is the existential closure of
+a relation of the type of $R$, the one that is constantly $p$ ([[existence-r|Existence]]). So for a pure formula $P(x^t)$, Witnessed
+Possibility gives $\exists x\, .\,P(x)\to\Diamond P(c)$.
 
-**Witnessed Possibility and Irrecoverability imply $\Theta$.** Suppose
-$\Diamond L(p)$ for an original proposition $p$. Apply Witnessed Possibility
-to $\Diamond L(C(X))$, using the relation with value $p$ as actual witness.
-This gives $\Diamond\Diamond L(c)$, hence $\Diamond L(c)$ by 4.
-A separate application to $\Box C(X)$ using the constantly true relation
-gives $\Diamond\Box c$ and hence $\Diamond J(c)$. This last truth is
-impossible at any $L(c)$ by 4, contrary to (1). This proves $\Theta$.
-By (2) and T we obtain $\forall a\,(a\to N D a)$, equivalently the
-two-hat comparison.
+**Irrecoverability and Witnessed Possibility imply $\Theta$.** Suppose $\Diamond L(p)$ for some $p$. By Witnessed Possibility, for the
+formula $\Diamond L(x)$, $\Diamond\Diamond L(c)$, and so $\Diamond L(c)$. By Witnessed Possibility again, for the formula $\Box x$ and
+the witness $\top$, $\Diamond\Box c$. Since $\Box(\Box c\to J(c))$, $\Diamond J(c)$ is true. So by (1),
+$\Box(L(c)\to\Diamond\Diamond J(c))$. But $\Box(L(c)\to\Box\neg J(c))$: a contradiction. $\square$
 
-**McKinsey.** Suppose Logical Necessity and Irrecoverability hold but
-McKinsey fails. Choose $p$ with $\Box\Diamond p\land\Box\Diamond\neg p$,
-using its negation instead if necessary so that $p$ is true.
-Apply Irrecoverability here to reach $p\land G(p)$. Both density
-conditions persist.
+By (2) and T, then, $\forall a\, .\,a\to NDa$, which is equivalent to the claim that two-hat necessities are ND-necessary.
 
-There every truth $q$ is necessarily possible. From any continuation we
-can reach a $\neg p$ point and then a $p$ point. By $G(p)$, $q$ is possible
-there, hence possible at the original continuation. Thus the pure sentence
-$S=\forall q(q\to\Box\Diamond q)$ is possible. Logical Necessity applied to
-$\neg S$ yields $S$ actually, using the empty tuple or a dummy variable.
+**Logical Necessity and Irrecoverability imply McKinsey.** Suppose $\Box\Diamond p$ and $\Box\Diamond\neg p$. We may suppose that $p$ is
+true, since otherwise we can take $\neg p$ instead. By Irrecoverability, $\Diamond(p\land G(p))$. Given $p\land G(p)$, every truth $q$
+has $\Box\Diamond q$: necessarily, $\Diamond(\neg p\land\Diamond p)$, and so $\Diamond\Diamond q$ by $G(p)$. So [[modal-b|B]] is
+possible. But Logical Necessity rules this out. It implies No Pure Contingency
+([[logical-necessity-r-implies-no-pure-contingency-r]]), so that B, a closed pure sentence, is true if it is possible; and it implies
+Witnessed Possibility ([[logical-necessity-r-implies-witnessed-possibility-r]]), which is incompatible with B
+([[modal-b-implies-signature-b-r]], [[signature-b-and-witnessed-possibility-incompatible]]). $\square$
 
-Contraposition of Logical Necessity also gives Witnessed Possibility. Using the constantly true and constantly false relations as witnesses gives both $\Diamond\Box c$ and $\Diamond\Box\neg c$. Applying $S$ to whichever of $c,\neg c$ is true contradicts one of these possibilities. This proves McKinsey.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026; the use of (1) and (2) by OpenAI Codex, prompted by Daniel Kodsi,
+25 December 2026. Restated in the object language by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.
 
 ## Action domains
 

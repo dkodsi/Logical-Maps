@@ -26,17 +26,15 @@ For a relational constant $c$, take the pure property saying that there are at l
 
 ## 2. Propagation of Irrecoverability
 
-By [[possibly-witnessed-possibility-r-implies-witnessed-possibility-r|Witnessed Possibility]]
-and Irrecoverability, the [[witnessing-excludes-the-second-hat-gap|one-name argument]]
-gives $\Theta$, that is, $\Box\neg L(p)$ for every original $p$, with
-$L(p)$ as in the [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof]].
+Let $L$ and $\Theta$ be as in the [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof]]. Possibly Witnessed
+Possibility implies [[possibly-witnessed-possibility-r-implies-witnessed-possibility-r|Witnessed Possibility]], which with
+Irrecoverability [[witnessing-excludes-the-second-hat-gap|implies]] $\Theta$, that is, $\forall p\, .\,\Box\neg L(p)$.
 
-If Irrecoverability could fail, $\Diamond\exists p\, L(p)$. Write $C(X)$
-for the existential closure of a relation of the type of a single name $R$,
-taking $C(X)=X$ at type $t$. At the possible failure use a constant-valued
-relation to obtain $\Diamond\exists X\, L(C(X))$. Possibly Witnessed Possibility
-now gives $\Diamond L(C(R))$. This contradicts $\Theta$ for the original
-proposition $C(R)$. Only this last transfer needs the stronger witnessing schema.
+Suppose that Irrecoverability is possibly false, so that $\Diamond\exists p\, .\,L(p)$. Let $c$ be the existential closure of a
+relational constant, or the constant itself if it is of type $t$. Since necessarily every proposition is the existential closure of
+some relation of the type of the constant, Possibly Witnessed Possibility gives $\Diamond L(c)$, contrary to $\Theta$. $\square$
+
+Restated in the object language by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.
 
 ## 3. A group entrance
 

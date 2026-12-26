@@ -1,48 +1,135 @@
-# Moving analysis through one propositional atom
+# Necessity of Analysis from Atomicity and joins of haecceities
 
-The map records Bacon's proof from Atomicity and necessary Rigid Comprehension. Here the extra comprehension or completeness premise is only local.
+* Atomicity and Countable Boolean Completeness imply the Necessity of Analysis.
+* Atomicity, with either Boolean Completeness or Weak Rigid Comprehension, implies the Necessity of
+  Second-Order Analysis.
 
-* Atomicity at relational types and Countable Boolean Completeness at relational types give Necessity of Analysis.
-* For Necessity of Second-Order Analysis use Atomicity at relational types with either Boolean Completeness at relational types or Weak Rigid Comprehension.
+Bacon's proof uses Atomicity and □Rigid Comprehension. Here the second premise is not necessitated.
 
-Use the map's [[arithmetic|arithmetic background]] on analysis and weakly inextensible numbers, Lemmas 2–5 of [the arithmetic proof from Countable Boolean Completeness](countable-boolean-completeness-implies-necessity-of-arithmetic.html) and the persistence of sum and product in [the C5 proof of Necessity of Arithmetic](c5-implies-necessity-of-arithmetic.html). Fix the structure type σ. Put N equal to the Frege numbers for σ and ν equal to their underlying type. If there is no possible real structure at σ we are done. Otherwise Potential Infinity holds at the source. The same is true at every visit with a real structure. There the σ domain admits an injection into itself missing zero by shifting its number part, so the local Axiom of Infinity holds.
+**Strategy.** Fix a type $\sigma$ and put $N=\mathbb N_\sigma$ and $\nu=\nu_\sigma$. Each analytical sentence $A$
+has a translation $A^N$ about $N$ and properties of numbers. We show that if an atom $p$ entails
+$\exists\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)$, then $A^N\to p\le A^N$. The rest is
+short. Suppose $A^N$ is true. Then no such atom entails $\neg A^N$, so by Atomicity
+$\Box(\exists\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)\to A^N)$, and so
+$\Box\forall\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)\to A(\mathfrak R)$ by (1) below. If $A^N$ is
+false, the same holds of $\neg A$.
 
-## Comparison language
+Since $p$ is an atom, $p\le q$ or $p\le\neg q$ for every $q$, and $p\le q$ if $\Diamond(p\land q)$.
+We use this throughout.
 
-Use the usual interpretation with numbers N and reals arbitrary predicates of type νt read only on N, identifying those agreeing there. In second-order analysis take the further relation variables on the indicated tuples of numbers and predicates, requiring invariance under agreement of predicates on N on these tuples. These are ordinary typed translations with a restriction on quantification, no quotient sorts. Where a real structure exists its number part matches N by the least relation matching zero and successors, a bijection by the two inductions. This preserves sum and product by recursion. Each real matches precisely one extension on N, by the structure axioms and abstraction in both directions. Higher relations transfer simply by existentially matching tuples in either direction. Invariance ensures exact recovery on the sorted tuples. Thus this interpretation gives the required verdict at that visit.
+## The translation
 
-Let p be any propositional atom entailing existence of such a structure. Write “on p” for necessary implication from p. A proposition possible together with p holds on p. All source numbers remain numbers and distinct ones stay distinct on p by the arithmetic lemmas. Correct operation values persist, hence incorrect ones remain incorrect on p. The numbers are weakly inextensible by the background lemma. In particular, if on some part of p a number passes any given test with source parameters, some source number passes it on p. Apply weak inextensibility to the test excluding that event.
-
-## Real parameters
-
-Lift a source predicate on N to the join of the haecceities of its member numbers, a countable family. Under Weak Rigid Comprehension take a weakly rigid copy of the restriction to N instead. It too is this join, by weak persistence for the upper bound and weak inextensibility for leastness. The lift is therefore unique and definable jointly in the predicate. It agrees on p on each source number. For an excluded number n use the upper bound λm.(p → m≠n). Equal source reals have identical lifts and different ones stay different by a witnessing number.
-
-Suppose a test of a predicate X is possible together with p. The test may use other fixed source parameters. Assume that on p it respects agreement on N. By Atomicity at the type of predicates of X choose a nonzero atom A below λX.(p ∧ test(X)). The occupancy of A is possible and entails p, hence holds on p. Define a source real by
-
+Read the number quantifiers of $A$ as quantifiers over $N$, with $0$, successor, sum and product as in
+the [[arithmetic|Background]]. Read the real quantifiers as quantifiers over all properties $X^{\nu t}$,
+membership as $Xn$, and identity of reals as agreement on $N$, written $X\equiv_N Y$. For second-order
+sentences, read the relation quantifiers as quantifiers over relations of the corresponding types that
+are *invariant*: whether $R$ holds of a tuple of numbers and properties is unchanged when a property is
+replaced by one that agrees with it on $N$. Then every translated formula is invariant in its real
+variables. This is a theorem, by induction on formulas. In C,
 $$
-S(n)\quad\text{iff}\quad \Diamond\exists X\,(A(X)\land X(n)).
+\operatorname{Real}_\sigma(\mathfrak R)\to(A(\mathfrak R)\leftrightarrow A^N).
+\tag{1}
 $$
+For the numbers of $\mathfrak R$ have an injection into themselves that omits zero, so the Axiom of
+Infinity holds at $\sigma$ ([[finite-subrelations-and-minimal-instances]]), and $N$ with
+$\mathbf 0_\sigma$ and $\operatorname{Suc}_\sigma$ satisfies the Peano conditions
+([[potential-infinity-forms]]). The argument of [[real-structures-isomorphic]] then matches the numbers of
+$\mathfrak R$ with $N$, and each real of $\mathfrak R$ with the properties that hold of just the
+numbers matched with its members.
 
-For each source number n the atom A decides λX.X(n). Thus on p every member of A agrees with the lift of S at n. A possible difference at any local number would give a source number witnessing the possible difference by weak inextensibility, using the test “some member of A differs here from the lift of S.” Hence on p the lift passes the test. This step uses the source atom only. Its later instances need not be atoms or singletons.
+## Numbers
 
-In particular any possible test on p of a finite tuple of numbers and reals, invariant in the reals, can be witnessed on p by a tuple of source numbers and lifted source reals. Take the variables in succession with the rest existentially bound. This proves the required existential step for first-order analysis.
+Let $p$ be an atom that entails $\exists\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)$. So $p$
+entails the Axiom of Infinity at $\sigma$, which is therefore possible, and Potential Infinity
+and $I^*_\sigma$ hold ([[potential-infinity-forms]]). Let $m,n$ range over numbers.
 
-## Relation parameters
+* (a) If $m\ne n$ then $p\le m\ne n$. Otherwise $p\le m=n$. Given the Axiom of Infinity every number holds
+  of some property, so $\Diamond\exists X\, .\,mX\land nX$, and $m=n$ by
+  [[numbers-with-a-common-instance]].
+* (b) Sum and product, if true of given numbers, are necessarily so (Lemma 3 of
+  [the C5 proof](c5-implies-necessity-of-arithmetic.html)). If $k$ is not the sum of $m$ and $n$, let $k'$ be
+  the sum. Then $p$ entails that $k'$ is the sum, that sums are unique and, by (a), that $k\ne k'$. So
+  $p$ entails that $k$ is not the sum. The same goes for products.
+* (c) If $p\le\exists n\in N\, .\,\varphi(n)$, then $p\le\varphi(n)$ for some number $n$. Otherwise
+  $\Box(p\to\neg\varphi(n))$ for each number $n$. The numbers are weakly inextensible
+  ([[weakly-inextensible-numbers]]), so $\Box\forall n\in N\, .\,p\to\neg\varphi(n)$, which is impossible.
 
-For a sorted tuple use the source numbers and the unique lifts of the reals as its addresses. For an invariant source relation R take the join of the haecceities of the address tuples that it accepts. This is a current family by abstraction using the defining formula for the unique lifts. Under Weak Rigid Comprehension the weakly rigid copy of that family of tuples again gives exactly the join. Here full Boolean Completeness, if used instead, is needed only at the source.
+## Reals
 
-Read this join on sorted arguments after closing under local agreement on N in all the real slots, by existentially quantifying related sorted tuples. This saturated relation agrees with R on p on each address tuple. For an accepted tuple this follows from the upper bound. For a rejected tuple every accepted address tuple is inequivalent to it on p, by the number and real comparisons. The predicate excluding all equivalent sorted tuples on p is therefore an upper bound, and the join stays below it. This also covers nullary relations using the unique empty tuple.
+For a property $X$ of numbers let $\hat X$ be the least upper bound of the haecceities of the numbers
+that have $X$. It exists by Countable Boolean Completeness. It also exists under Weak Rigid
+Comprehension: a weakly rigid property coextensive with $\lambda n\, .\,Nn\land Xn$ is an upper bound by
+weak persistence, and entails every upper bound by weak inextensibility. Least upper bounds are unique, so
+$\hat X$ is definable from $X$, and $\hat X=\hat Y$ if $X\equiv_N Y$.
 
-Finally suppose some invariant relation passes a translated test on a possible part of p. Take a source atom below the property of being such a witness on p. As above it is occupied on p. Define the source relation R by possible acceptance of the address tuple by some member of this atom. It is invariant since equivalent inputs have identical addresses. The atom decides acceptance separately on every address tuple. Thus on p every member agrees with the saturated lift of R on every such tuple. A local counterexample on a sorted tuple would give one on an address tuple by the preceding finite-tuple result, applied to the invariant test “some member disagrees with the saturated lift on this tuple.” Hence the lift itself passes the translated test, since relation variables occur only by application on sorted tuples.
+* (d) If $Xn$ then $p\le\hat Xn$, and if $\neg Xn$ then $p\le\neg\hat Xn$, for every number $n$. The first
+  holds because $\hat X$ is an upper bound. For the second, $\lambda m\, .\,p\to m\ne n$ is an upper bound by (a),
+  so $\hat X$ entails it, and $\Box(\hat Xn\to\neg p)$.
+* (e) Let $\varphi(X)$ be a formula that $p$ entails to be invariant in $X$. If
+  $p\le\exists X\, .\,\varphi(X)$, then $p\le\varphi(\hat S)$ for some property $S$ of numbers.
 
-Induction now gives equality of the source verdict and the verdict on p. Atomic cases were checked above, Boolean operations use the atom dichotomy, source witnesses lift and possible witnesses reflect by the three existential steps. Invariance of translated tests follows syntactically from the sorted semantics. If the opposite verdict were possible at a real structure, propositional Atomicity would give just such a p below that event. This proves the stated schemes.
-
-For clarity, if the address tuple has slots ν or νt and τ is its relation type, the last join is at τ and the atom at τt. Explicitly use
-
+*Proof of (e).* Here Atomicity is used at the type of properties of properties of numbers. The property
+$\lambda X\, .\,p\land\varphi(X)$ is not $\bot$. Let $W$ be an atom that entails it. The proposition
+$\exists W$ is possible and entails $p$, so it is $p$. Put
 $$
-R(u)\quad\text{iff}\quad \exists a\,(\operatorname{Address}(u,a)\land\Diamond\exists Q\,(A(Q)\land Q(a))).
+S:=\lambda n\, .\,\Diamond\exists X\, .\,WX\land Xn .
 $$
+For each number $n$, the atom $W$ entails $\lambda X\, .\,Xn$ or its negation, the first just in case $Sn$.
+So by (d), $p$ entails $\forall X\, .\,WX\to(Xn\leftrightarrow\hat Sn)$. By (c), $p$ entails
+$\forall n\in N\,\forall X\, .\,WX\to(Xn\leftrightarrow\hat Sn)$. Since $p\le\exists W$, $p$ entails that some
+$X$ has $\varphi(X)$ and $X\equiv_N\hat S$, and hence $\varphi(\hat S)$. $\square$
 
-The address is taken outside the possibility operator. The defining test for A includes invariance of Q. The only construction performed locally at the visit is saturation of the transported join, with no need to recompute the address map.
+## The induction for first-order sentences
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+For every translated first-order formula $\varphi$, numbers $\bar n$ and properties $\bar X$,
+$$
+\varphi(\bar n,\bar X)\ \leftrightarrow\ p\le\varphi(\bar n,\hat{\bar X}).
+\tag{2}
+$$
+*Atomic formulas.* These are (a), (b) and (d). For $X\equiv_N Y$: if it is true, then $\hat X=\hat Y$, and if it
+is false, (d) at a number on which they differ shows that $p\le\neg(\hat X\equiv_N\hat Y)$. *Boolean
+operations.* These go through because $p$ is an atom. *Quantifiers.* A number that is a witness is
+necessarily a number, and a property $X$ that is a witness gives the witness $\hat X$. Conversely, (c) and
+(e) turn an existential that $p$ entails into an instance that $p$ entails.
+
+For a sentence, (2) says that $A^N\leftrightarrow p\le A^N$, which is what we needed.
+
+## Relation variables
+
+Let $u,v$ range over tuples of numbers and properties, of the sorts of a given relation variable. Write
+$u\equiv v$ when their numbers are identical and their properties agree on $N$, and $\hat u$ for $u$ with
+each property $X$ replaced by $\hat X$. For an invariant $R$ let $J_R$ be the least upper bound of the
+haecceities of the tuples $\hat v$ with $Rv$. It exists by Boolean Completeness, or by Weak Rigid
+Comprehension as before. Put
+$$
+\hat R:=\lambda u\, .\,\exists v\, .\,v\equiv u\land J_Rv ,
+$$
+which is necessarily invariant.
+
+* (d′) If $Ru$ then $p\le\hat R\hat u$, and if $\neg Ru$ then $p\le\neg\hat R\hat u$. The first is immediate.
+  For the second, if $Rv$ then $v\not\equiv u$, as $R$ is invariant, so
+  $p\le\hat v\not\equiv\hat u$ by (a) and (d). So $\lambda v\, .\,p\to v\not\equiv\hat u$ is an upper bound
+  of the haecceities, and $J_R$ entails it.
+* (e′) Let $\varphi(Q)$ be a formula that depends only on which tuples of the right sorts $Q$ holds of. If
+  $p$ entails that some invariant $Q$ has $\varphi(Q)$, then $p\le\varphi(\hat R)$ for some invariant
+  $R$.
+
+*Proof of (e′).* Let $W$ be an atom that entails
+$\lambda Q\, .\,p\land Q\text{ is invariant}\land\varphi(Q)$. As before, $\exists W$ is $p$. Put
+$$
+R:=\lambda u\, .\,\exists a\, .\,a=\hat u\land\Diamond\exists Q\, .\,WQ\land Qa .
+$$
+$R$ is invariant, since $\hat u=\hat v$ if $u\equiv v$. For each $u$, $W$ entails
+$\lambda Q\, .\,Q\hat u$ or its negation, so by (d′) $p$ entails
+$\forall Q\, .\,WQ\to(Q\hat u\leftrightarrow\hat R\hat u)$. Now suppose that $p$ does not entail that every
+$Q$ with $WQ$ agrees with $\hat R$ on all tuples of the right sorts. Then $p$ entails that some tuple $v$ and some
+$Q$ with $WQ$ have $\neg(Qv\leftrightarrow\hat Rv)$. This condition on $v$ is invariant, given $p$. So (c) and (e),
+applied to one coordinate at a time, give a $u$ such that $p$ entails that some $Q$ with $WQ$ has
+$\neg(Q\hat u\leftrightarrow\hat R\hat u)$, a contradiction. So $p$ entails that some $Q$ with
+$\varphi(Q)$ agrees with $\hat R$, and hence $\varphi(\hat R)$. $\square$
+
+With (d′) for atomic formulas and (e′) for quantifiers, the induction for (2) extends to second-order
+sentences. $\square$
+
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 25 December 2026.

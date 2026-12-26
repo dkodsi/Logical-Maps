@@ -31,15 +31,16 @@ references:
   locator: §§5.6–5.9, Theorems 3–7
   note: The representation of reals by rigid properties and the induction on analytical formulas.
 proof: >-
-  See the write-up. Put $H=\Diamond\operatorname{AxInf}_\sigma$ and label number
-  $n$ by $\lambda F.\,H\land nF$. Include a blank label $d$. This rigid domain
-  collapses to $d$ where $H$ fails, and its distinct members remain distinct
-  under $H$. At every point satisfying $H$, take the joins of the haecceities on
-  the two sides of a partition of the nonblank labels, adding $d$ to both.
-  Weak inextensibility transfers coverage and confines overlap to $d$, making
-  both joins rigid. Rigid Power gives a rigid domain of these representatives,
-  with $d$'s haecceity representing the empty real. Repeat on that domain to
-  represent relations on finite tuples by sets of nonempty real codes. The
-  formula induction and comparison of [[necessary-rigid-comprehension-and-rigid-power-imply-necessity-of-second-order-analysis]]
-  now apply under $H$. Rigid Power is used only at the initial point.
+  Put $H=\Diamond\operatorname{AxInf}_\sigma$, and represent the number $n$ by $L_n=\lambda F\, .\,H\land
+  nF$, adding one further entity $\bot$. These are the instances of a rigid property. Necessarily, given
+  $H$, each property of the $L_n$ is represented by a rigid one, constructed from two least upper bounds,
+  and by Rigid Power the representatives are themselves the instances of a rigid property. They serve as the
+  reals. The same step again represents relations among numbers and reals. The formula induction is that of
+  [[necessary-rigid-comprehension-and-rigid-power-imply-necessity-of-second-order-analysis]]. See the
+  write-up.
 notes: ''
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

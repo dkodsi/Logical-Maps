@@ -1,89 +1,122 @@
-# Tame Rigidity and Rigid Power from .3 and necessary relational Barcan
+# .3 and □BF (relational types) imply □Tame Rigidity and □Weakly Rigid Power
 
-## Tame Rigidity
+BF is used at relational types and at $t$. Given BF at $t$, .3 implies □.3
+([[barcan-t-and-modal-dot-three-imply-necessary-modal-dot-three]]), so both premises are necessary. It
+is therefore enough to derive Tame Rigidity and Rigid Power without a box: the derivations can be
+necessitated, and □Tame Rigidity and Rigid Power imply Weakly Rigid Power
+([[necessary-tame-rigidity-and-rigid-power-imply-weakly-rigid-power]]).
 
-Fix weakly rigid F on any tuple type at the source. It is persistent, by applying weak inextensibility to the test λx.□Fx using weak persistence and 4. The empty tuple case follows immediately from persistence and the fact that a true proposition is weakly inextensible. For a nonempty tuple write x,y for tuples.
-
-Suppose weak inextensibility fails somewhere. At such a visit some relation Y of the same type satisfies
-
+.3 is used in two equivalent forms. For all propositions $p,q$, the possibilities
 $$
-r:=\forall x\,(Fx\to\Box Yx)\qquad\text{and}\qquad\Diamond\exists y\,(Fy\land\neg Yy).
+\Diamond(\Box p\land\neg q)\quad\text{and}\quad\Diamond(\Box q\land\neg p)\quad\text{are not both true.}
+\tag{1}
 $$
-
-For any relation U of this same type put
-
+Taking $\neg d$ for $q$: if some possible proposition entails both $d$ and $\Box p$, then
 $$
-v:=(\exists!y\,Uy)\land\exists y\,(Fy\land\neg Yy\land\Box Uy),\qquad s:=r\land\Diamond v.
+\Box(\Box\neg d\to p).
+\tag{2}
 $$
+Variables $x,y,z$ stand for tuples. For the empty tuple, "exactly one tuple" and the like are read in the
+trivial way.
 
-At the later counterexample to inclusion take U to be the haecceity of the offending tuple. It satisfies v there, including □Uy by necessary identity. Thus at the visit with r we have ◇∃U v. Relational Barcan there gives ∃U ◇v. Now source relational Barcan twice applied to ◇∃Y∃U s gives actual Y,U with ◇s. This uses only the relational type of F, even if all its arguments are individuals.
+## 1. Tame Rigidity
 
-Fix these Y,U. Wherever s holds, no tuple z satisfies Fz ∧ □Uz. Indeed r would give □Yz, contradicting the uniqueness in v at a later visit witnessing v. But v gives a tuple that thereafter always satisfies F and necessarily satisfies U, by persistence and 4. Hence necessarily v → □¬s.
-
-Take any current x with Fx. Necessarily s → □Yx by persistence and r. Consequently v ∧ ¬Yx is impossible. Otherwise .3 fails on the propositions Yx and ¬s. At an s-visit Yx is settled and ¬s false. At the other visit ¬s is settled and Yx false.
-
-Thus □(v → Yx) for each actual member x of F. Source weak inextensibility with the single tester λx.(v → Yx) gives □∀x(Fx → (v → Yx)), contradicting ◇v. This proves the implication. Its necessitation gives the necessary conclusion under necessary .3 and necessary relational Barcan.
-
-## Rigid Power
-
-Use the Tame Rigidity argument above. Fix an arbitrary rigid F at the source. We show that the power predicate of F is weakly inextensible here. Its members are relations X with
-
+Let $F$ be weakly rigid. It is persistent ([[weakly-rigid-persistent]]), so if it is not rigid, then it is
+possible that it is not weakly inextensible. Put
 $$
-R(X):=\operatorname{Rigid}(X)\land X\le F.
+\begin{aligned}
+r(Y)&:=\forall x\, .\,Fx\to\Box Yx,\\
+v(Y,U)&:=(\exists!y\, .\,Uy)\land\exists y\, .\,Fy\land\neg Yy\land\Box Uy,\\
+s(Y,U)&:=r(Y)\land\Diamond v(Y,U).
+\end{aligned}
 $$
+It is possible that some $Y$ has $r(Y)\land\Diamond\exists y\, .\,Fy\land\neg Yy$. Necessarily, if $Fy\land\neg Yy$ then
+$v(Y,H_y)$, where $H_y$ is the haecceity of $y$. So by □BF it is possible that some $Y$ and $U$ have
+$s(Y,U)$. By BF, twice, there are $Y$ and $U$ with $\Diamond s(Y,U)$. Fix them, and write $s$ and $v$.
 
-This condition persists. Suppose a tester Z necessarily accepts each current member, but fails on a member somewhere. Source relational Barcan applied to possible existence gives an actual X with
+* $\Box(v\to\Box\neg s)$. Necessarily, if $v$, then some $y$ has $\Box Fy$ and $\Box\Box Uy$. Necessarily, given
+  this and $s$, $\Box Yy$ by $r(Y)$, while possibly the one instance of $U$, which is $y$, is not an instance of
+  $Y$: a contradiction.
+* If $Fx$, then $\Box(v\to Yx)$. We have $\Box(s\to\Box Yx)$ by persistence, and $\Diamond s$, so
+  $\Diamond(\Box Yx\land s)$. If also $\Diamond(v\land\neg Yx)$, then $\Diamond(\Box\neg s\land\neg Yx)$, contrary to (1).
 
+So by weak inextensibility of $F$, $\Box\forall x\, .\,Fx\to(v\to Yx)$. But $\Diamond v$, and $v$ says that some instance of $F$ is
+not one of $Y$: a contradiction. $\square$
+
+## 2. Rigid Power: the strategy
+
+Let $F$ be rigid, and put $\mathcal R:=\lambda X\, .\,\operatorname{Rigid}(X)\land X\le F$. This is
+persistent. We show that it is weakly inextensible. It is then rigid by Tame Rigidity.
+
+Suppose $\forall X\, .\,\mathcal RX\to\Box ZX$ but $\Diamond\exists X\, .\,\mathcal RX\land\neg ZX$. By BF, some $X$ has
+$\Diamond s$, where now
 $$
-s:=R(X)\land\neg Z(X)
+s:=\mathcal RX\land\neg ZX .
 $$
-
-possible. We shall find a rigid Y≤F agreeing as an entire entity with X on some possible part of s. Then Z necessarily accepts Y, a contradiction.
-
-We repeatedly use .3 in the following form. If a possible u entails □b, then □¬u entails b. More generally if a possible u entails both d and □b, then □¬d entails b. Otherwise the occurrence of u and the occurrence of □¬d ∧ ¬b would violate .3 on ¬d and b. Take the conclusion necessarily, i.e. □(□¬d → b).
-
-## Two separable occurrences
-
-Suppose there is a proposition d with q=s∧d and s∧□¬d both possible. Put p=□¬d and take
-
+We find a $Y$ with $\mathcal RY$ and $\Diamond(s\land Y=X)$. As $\Box ZY$, this is a contradiction. In both cases below $Y$
+has the form
 $$
-Yx:=Fx\land\Box(p\to Xx).
+Y:=\lambda x\, .\,Fx\land\Box(p\to Xx),
 $$
+which is persistent and entails $F$. To show that $\mathcal RY$ it is enough, by Tame Rigidity, to show that $Y$ is
+weakly inextensible. We use:
 
-Y is persistent. At p we have R(X) by .3 applied to q, since R(X) persists from q. Thus X and Y have identical current members there, and the same holds at every later point by persistence of p. This is equality of entire entities at p.
+(3) Let $\Diamond d$, and suppose that whenever $Fx$ and $\Diamond(Yx\land\Diamond d)$, then $Yx$. If
+$\forall x\, .\,Yx\to\Box Tx$, then $\Box(\Diamond d\to\forall x\, .\,Yx\to\Box Tx)$.
 
-To show weak inextensibility let T necessarily accept each present Y member. If x is a present F member and Yx ∧ ◇d ever holds, then x belongs to Y already. Indeed at the indicated point □(p→Xx) holds and d is possible, so at some further d-visit □(p→Xx) holds. A point with p∧¬Xx would have □¬d and falsify p→Xx, contrary to .3. Hence □(p→Xx) currently.
+For if $Fx$, then either $\Box\Box Tx$ or $\Box\neg(Yx\land\Diamond d)$, so $\Box(Yx\land\Diamond d\to\Box Tx)$. Apply
+weak inextensibility of $F$.
 
-Consequently the tester
+## 3. First case: some $d$ has $\Diamond(s\land d)$ and $\Diamond(s\land\Box\neg d)$
 
+Let $p:=\Box\neg d$.
+
+*$\Box(p\to Y=X)$.* The possible proposition $s\land d$ entails $d$ and $\Box\mathcal RX$, so $\Box(p\to\mathcal RX)$ by (2).
+Necessarily, if $p$, then $\Box p$ and $\Box\mathcal RX$, so necessarily $\Box(p\to Xx)$ iff $\Box Xx$ iff $Xx$, and
+$X\le F$. So $X$ and $Y$ are necessarily coextensive.
+
+*The condition of (3).* Let $Fx$ and $\Diamond(Yx\land\Diamond d)$. Then $\Diamond(d\land\Box(p\to Xx))$, so by (2)
+$\Box(p\to(p\to Xx))$. So $Yx$.
+
+*$Y$ is weakly inextensible.* Let $\forall x\, .\,Yx\to\Box Tx$. Necessarily, if $s\land d$, then every $x$ with $Xx$ has $Yx$,
+because $X$ is persistent and entails $F$, so $\Box Tx$ by (3), and $X\le T$ because $X$ is rigid. So $\Box(p\to X\le T)$ by (2).
+Now necessarily, $\Diamond d$ or $p$. In the first case $Y\subseteq T$ by (3), and in the second $Y=X\le T$. So $Y\le T$.
+
+So $\mathcal RY$, and $\Diamond(s\land p)$ gives $\Diamond(s\land Y=X)$, as required.
+
+## 4. Second case: there is no such $d$
+
+So for every $d$,
 $$
-x\mapsto((Yx\land\Diamond d)\to\Box Tx)
+\Diamond(s\land d)\to\Box(s\to\Diamond d).
+\tag{4}
 $$
+Let $p:=s\lor\Box\neg s$. Here $p$ need not be necessary if true.
 
-necessarily accepts each present F member, by 4. Weak inextensibility of F gives this test of every F member at every visit. Thus throughout ◇d all Y members satisfy □T. At q this includes all X members by R(X), persistence of X, and the definition of Y. Since X is rigid there, X≤T at q. By .3 the persistent inclusion X≤T holds throughout p, so Y≤T globally as required. Hence Y is weakly rigid and therefore rigid by Tame Rigidity. The possible part s∧p gives the desired contradiction.
+*$\Box(p\to X\equiv Y)$.* We have $\Box(\Box\neg s\to\mathcal RX)$ by (2), since $s$ entails $s$ and $\Box\mathcal RX$. So
+$\Box(p\to\mathcal RX)$. Necessarily, if $p$, then $Yx$ implies $Xx$ by T, and $Xx$ implies $Fx$ and $\Box Xx$, and so $Yx$.
 
-## No separable occurrences
+*The condition of (3), with $s$ for $d$.* Let $Fx$ and $\Diamond(Yx\land\Diamond s)$. Then $\Diamond(s\land Xx)$, and since $s$
+entails that $X$ is persistent, $\Diamond(s\land\Box Xx)$. So $\Box(s\to Xx)$: otherwise $\Diamond(s\land\neg Xx)$, and (4) gives
+$\Box(s\to\Diamond\neg Xx)$. And $\Box(\Box\neg s\to Xx)$ by (2). So $\Box(p\to Xx)$, and $Yx$.
 
-Now suppose there is no such d. Put p=s∨□¬s and again let Yx be Fx ∧ □(p → Xx). At s and at □¬s we have R(X) (in the latter case by .3), so there X and Y have identical current extensions. Y is persistent.
+*$Y$ is weakly inextensible.* Let $\forall x\, .\,Yx\to\Box Tx$. Necessarily, if $s$, then every $x$ with $Xx$ has $Yx$, so
+$\Box Tx$ by (3), and $X\le T$ because $X$ is rigid. So $\Box(\Box\neg s\to X\le T)$ by (2). Now necessarily, $\Diamond s$ or
+$\Box\neg s$. In the first case $Y\subseteq T$ by (3), and in the second $Y\subseteq X\subseteq T$. So $Y\le T$.
 
-Again let T necessarily accept each present Y member. For a present F member x, if Yx ∧ ◇s ever holds, then s∧Xx is possible. Thus s∧¬Xx is impossible, since at s∧Xx we have □Xx and d=¬Xx would separate occurrences. Also □¬s ∧ ¬Xx is impossible by .3 using s∧Xx. It follows that □(p→Xx) holds at the source, so x belongs to Y already. As in the first case F therefore passes
-
+*$\Box(s\to Y=X)$.* Coextensiveness given $s$ is not enough here, since $s$ may be true and $p$ possibly false. Suppose
+$\Diamond(s\land Y\ne X)$. Necessarily, if $s$, then $X\le Y$, as $X$ is persistent and entails $F$. So if $s\land Y\ne X$, it is
+possible that some $y$ has $Yy\land\neg Xy$. Given that, $\Diamond s$, since otherwise $\Box\neg s$ and $Y\subseteq X$. For a
+relation $U$ of the type of $F$ put
 $$
-x\mapsto((Yx\land\Diamond s)\to\Box Tx)
+v(U):=\Diamond s\land\Box(\exists!z\, .\,Uz)\land\exists y\, .\,\Box Uy\land Yy\land\neg Xy .
 $$
+Then $v(H_y)$. So $\Diamond(s\land\Diamond\exists U\, .\,v(U))$, and by □BF and BF some $U$ has $\Diamond(s\land\Diamond v(U))$. By (4),
+$\Box(s\to\Diamond v(U))$. But necessarily, if $v(U)$, then some $y$ has $\Box Uy$ and $\Box Yy$, and it is possible that $s$. Given
+$s$, $Xy$ because $X\equiv Y$, so $\Box Xy$; and $y$ is necessarily the only instance of $U$, so $\Box\neg v(U)$. So
+$\Diamond(s\land\Box\neg v(U))$, a contradiction.
 
-at every visit. At s, X and Y agree currently and X is rigid, so X≤T there. By .3 we also have X≤T at □¬s. This proves Y≤T globally. Again Y is rigid and Y≤F.
+So $\mathcal RY$, and $\Diamond s$ gives $\Diamond(s\land Y=X)$, as required. $\square$
 
-One further argument is essential, since p need not persist. We need literal equality Y=X at s. X is included in Y throughout any future of s by R(X) and persistence. Suppose at some s there is a later tuple y with Yy ∧ ¬Xy. That later point must satisfy ◇s since at □¬s the extensions agree. At the later point take the haecceity U of y, of the same relation type as F. Thus the following holds there:
-
-$$
-v(U):=\Diamond s\land\Box\exists!z\,Uz\land\exists y\,(\Box Uy\land Yy\land\neg Xy).
-$$
-
-The empty tuple is interpreted in the usual way with exactly one tuple. Relational Barcan at the s-visit applied to ◇∃U v(U), then relational Barcan at source applied to ◇∃U(s ∧ ◇v(U)), gives one source U with ◇(s ∧ ◇v(U)). After v(U), go to a further s. Its unique U member belongs to X, by persistence of Y and equality of extensions at s. It remains in X and is necessarily the unique U member. Hence □¬v(U) holds at that further s. This separates occurrences of s by d=◇v(U), impossible. So Y=X literally at s, which gives the contradiction.
-
-## Consequences
-
-This proves weak inextensibility of the power predicate. Persistence is immediate from persistence of R, so Tame Rigidity gives rigidity. Also .3 propagates under BF at t: the pointwise disjunction of boxes defining .3 persists for every old pair, and polyadic BF moves the two quantifiers into the box. Thus these arguments apply necessarily. Tame Rigidity at every visit identifies the weak power predicate with the power predicate throughout. For Rigid Rigidity and its weak variant apply the argument to the universal relation $F$ when necessary BF holds on every argument type. For tuples with individual coordinates this last application also assumes necessary BF at $e$.
-
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 25 December 2026.

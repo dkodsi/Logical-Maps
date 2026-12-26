@@ -17,5 +17,14 @@ sources:
 source_names:
 - OpenAI via Kodsi, 24 Dec
 references: []
-proof: Use B to reflect a possible witness whose success is persistent. Restrict the tuple singleton
-  to the scalar self-atom.
+proof: >-
+  Let $X$ be an atom. Then $\exists X$ is an atom ([[atom-instance-proposition]]), so a self-atom, and
+  necessarily, if it is true, it entails $X\bar a$ for some $\bar a$. So $\Diamond\Box\exists\bar x\,
+  .\,\Box(\exists X\to X\bar x)$, and by B some $\bar b$ has $\Box(\exists X\to X\bar b)$. So $\lambda\bar
+  x\, .\,\exists X\land\bar x=\bar b$ is a self-atom that entails $X$, and is identical to it. See the
+  write-up.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

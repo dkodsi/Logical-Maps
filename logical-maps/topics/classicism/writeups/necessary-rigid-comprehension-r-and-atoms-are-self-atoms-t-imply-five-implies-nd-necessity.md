@@ -1,101 +1,76 @@
-# Recovering a truth partition on a return
+# □Rigid Comprehension and Atoms are self-atoms (type t) imply that 5-necessities are ND-necessary
 
-**Theorem.** Necessary Rigid Comprehension and local Atoms are self-atoms
-at t imply Strong Actuality and that two-hat necessities are ND-necessary.
-Thus 5-necessities are ND-necessary. With both premises boxed, all three
-conclusions hold necessarily.
+It is enough to show that two-hat necessities are ND-necessary. For Rigid Comprehension implies Actuality
+([[rigid-comprehension-r-implies-actuality]]), and by Actuality 5-necessities are two-hat necessary
+([[actuality-implies-five-implies-two-hat]]). Strong Actuality follows as well
+([[actuality-and-two-hat-implies-nd-imply-strong-actuality]]).
 
-We use weak inextensibility by testing. A test necessary of every current
-member holds for every member at every later point. The product of rigid
-fields A and B admits this reasoning. Given a test $T(x,y)$ necessary of
-every current pair, apply weak inextensibility of B at each current x,
-then that of A to $\lambda x.\forall y(By\to T(x,y))$. Binary unions
-of rigid fields are rigid by testing the two parts. Coextensive rigid
-fields are identical by mutual testing and persistence.
+Let $u$ be a true atom. It entails every truth ([[true-atoms]]).
 
-## Original records
-
-Take a true atom u by Rigid Comprehension implies Actuality. By hypothesis
-it is a self-atom. Take $F^{tt}$ rigid with all propositions as its current
-members. At every occurrence of u one has $\forall x\,Fx$, by atomicity
-of u at the start. All original pairs of propositions necessarily pass
-the test
+**Strategy.** We show that
 $$
- x=y\quad\lor\quad\Box(u\to x\ne y).
+\Box\Bigl(\Diamond u\to\exists P\, .\,P\land\operatorname{Atom}(P)\land u\le\Diamond P\Bigr).
+\tag{1}
 $$
-For equals use Necessity of Identity and for unequals use atomicity of u
-and 4. Testing $F\times F$ proves that **distinct members of F at any
-later point remain distinct at every further occurrence of u**.
+This suffices. Let $p$ be two-hat necessary. So some truth $q$ has $\Box(\Diamond_{\ne}q\to p)$, and $u\le q$. Necessarily, if
+$\Diamond u$, take $P$ as in (1). Every truth $v$ has $P\le v$, so $u\le\Diamond v$, and $\Diamond(\Diamond v\land u)$. That is
+$\Diamond_{\ne}u$. So $\Diamond_{\ne}q$, and $p$. So $\Box(\Diamond u\to p)$, and $p$ is ND-necessary, since $u$ is true.
 
-A record is a pair of rigid properties $C,D$ of propositions whose
-current extensions partition all the propositions. Take a rigid binary
-relation $G^{(tt)(tt)t}$ whose current members are precisely the records.
-At every occurrence of u all records there belong to G, by atomicity
-of u. For each original record $C\lor D=F$ by rigid coextension, and
-$\Box(u\to\neg\exists x(Cx\land Dx))$ by atomicity of u. These facts
-and rigidity are necessary, so by weak inextensibility of G they hold of
-each later G-pair. In particular wherever $\Diamond u$ holds each local
-G-pair partitions F, since an overlap would persist to u.
+**Testing pairs.** If $A,B$ are rigid and $\forall x\,y\, .\,Ax\land By\to\Box T(x,y)$, then
+$\Box\forall x\,y\, .\,Ax\land By\to T(x,y)$. Apply weak inextensibility of $B$ for each $x$, and then that of $A$. Binary unions of
+rigid properties are rigid (as in [[internally-finite-rigid-power]]), and coextensive rigid properties are identical
+([[coextensive-weakly-rigid-identical]]).
 
-## Matching
+## Partitions of the propositions
 
-At any later point with $\Diamond u$, take rigid properties $C_+,C_-$
-whose current extensions are the true and false parts of F, using Rigid
-Comprehension there. Their union equals F. Every pair from their current
-extensions consists of distinct members of F, so necessarily passes
-$u\to x\ne y$ by the separation just proved. Testing $C_+\times C_-$
-shows that the two fields are disjoint at every further occurrence of u.
-Hence there they partition all propositions and constitute a member of G.
-
-Some G-pair must already match this partition of F here. Otherwise each
-current G-pair $C,D$ has a member of F in $C\cap C_-$ or $D\cap C_+$.
-This membership persists. By disjointness at u every current G-pair
-therefore necessarily satisfies $u\to C\ne C_+$. Weak inextensibility of
-G here would exclude $C_+,C_-$ at all further occurrences of u,
-contradicting $\Diamond u$.
-
-## A local atom
-
-Back at the start define
+By Rigid Comprehension let $F^{tt}$ be rigid with $\forall x\, .\,Fx$. For all $x,y$, either $x=y$ or $\Box(u\to x\ne y)$, and
+either is necessary if true. Testing pairs from $F$,
 $$
- P_{C,D}=\Diamond u\land\forall x(Fx\to(Cx\leftrightarrow x)).
+\Box\forall x\,y\, .\,Fx\land Fy\land x\ne y\to\Box(u\to x\ne y).
+\tag{2}
 $$
-For each original record P decides every original proposition x, since
-membership in F and the assigned side persists and the two sides are
-disjoint wherever u is possible. Thus if P is possible, it is an atom
-at the start and hence a self-atom. Also $u\le\Diamond P$ in that case
-since u is a true atom. Therefore every original record necessarily
-passes the following test, using 4 on the boxed conjunct:
-$$
- P_{C,D}\to
-  \bigl(\operatorname{Atom}(P_{C,D})\land\Box(u\to\Diamond P_{C,D})\bigr).
-$$
-Weak inextensibility of G transfers this test to every later G-pair.
-By matching, at every visit where u is possible there is a true atom P
-satisfying
-$$
-             P\le\Diamond u,\qquad u\le\Diamond P .
-$$
-The first inclusion follows from the definition. No preimage of the
-matching record at the start was assumed.
 
-## Consequences
+A *partition* is a pair of rigid properties $C,D$ of propositions with $\forall x\, .\,Cx\leftrightarrow\neg Dx$. Let $G$ be a
+rigid relation whose instances are exactly the partitions. The atom $u$ entails that $\forall x\, .\,Fx$ and that every partition is an
+instance of $G$, since these are true. If $G(C,D)$, then $C\lor D=F$, since these are rigid and coextensive; and $u$ entails that $C$ and $D$ are
+disjoint. By weak inextensibility of $G$,
+$$
+\Box\forall C\,D\, .\,G(C,D)\to\operatorname{Rigid}(C)\land\operatorname{Rigid}(D)\land C\lor D=F\land
+\Box\bigl(u\to\neg\exists x\, .\,Cx\land Dx\bigr).
+\tag{3}
+$$
+So necessarily, if $\Diamond u$ and $G(C,D)$, then $C$ and $D$ are disjoint, since a common instance would necessarily be one.
 
-At such a visit suppose a local q splits u. At an occurrence of
-$u\land q$ one has $\Box(u\to q)$ since u is a self-atom. At an
-occurrence of $u\land\neg q$ similarly one has $\Box(u\to\neg q)$.
-From each there is a further P occurrence. The two boxed conclusions
-persist and P entails possibility of u. Thus $\Box(u\to q)$ splits
-P, impossible. Hence u decides every scalar there. Where u is impossible
-this holds trivially. This proves Strong Actuality.
+## Some partition separates the truths from the falsehoods in $F$
 
-Every local truth v follows from the true atom P, so $u\le\Diamond v$.
-Thus u is ND-possible at the visit, since for each such v there is a
-possible occurrence of $u\land\Diamond v$. Given a two-hat necessity p
-at the start witnessed by the truth q, one has $u\le q$. At any visit
-where u is possible it is ND-possible, so q is ND-possible and p holds.
-Hence u witnesses ND-necessity of p. Apply the map's implication from
-Actuality to 5-necessities being two-hat necessary. Necessitation and K
-give the boxed versions from the boxed premises.
+$$
+\Box\Bigl(\Diamond u\to\exists C\,D\, .\,G(C,D)\land\forall x\, .\,Fx\to(Cx\leftrightarrow x)\Bigr).
+\tag{4}
+$$
+*Proof.* Argue under the box, and suppose $\Diamond u$. By □Rigid Comprehension let $C_+$ and $C_-$ be rigid and coextensive with
+$\lambda x\, .\,Fx\land x$ and $\lambda x\, .\,Fx\land\neg x$. Then $C_+\lor C_-=F$. If $C_+x$ and $C_-y$, then $x\ne y$, so
+$\Box(u\to x\ne y)$ by (2). Testing pairs, $u$ entails that $C_+$ and $C_-$ are disjoint. As $u$ entails $\forall x\, .\,Fx$, it entails
+that $C_+,C_-$ is a partition, and so that $G(C_+,C_-)$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+Suppose that no $C,D$ with $G(C,D)$ has $C$ coextensive with $C_+$. For any such $C,D$, by (3) and the disjointness
+just noted, some $x$ has $Cx\land C_-x$ or $Dx\land C_+x$. This is necessary if true. So by disjointness given $u$, $\Box(u\to C\ne C_+)$. Weak
+inextensibility of $G$ gives $\Box\forall C\,D\, .\,G(C,D)\to(u\to C\ne C_+)$. But it is possible that $u\land G(C_+,C_-)$: a contradiction. $\square$
+
+## The true atom
+
+For a property $C$ put $P_C:=\Diamond u\land\forall x\, .\,Fx\to(Cx\leftrightarrow x)$. Let $C,D$ be a partition. Then
+$$
+\Box\bigl(P_C\to\operatorname{Atom}(P_C)\land\Box(u\to\Diamond P_C)\bigr).
+\tag{5}
+$$
+This is trivial if $P_C$ is impossible. If it is possible, it is an atom, because it entails $x$ or $\neg x$ for every $x$. We have
+$\Box Fx$. If $Cx$, then $\Box Cx$, so $P_C\le x$. If $Dx$, then $\Box Dx$, and necessarily, if $\Diamond u$, then $\neg Cx$, so $P_C\le\neg x$. So $P_C$ is a
+self-atom, by the premise that atoms are self-atoms. And $u\le\Diamond P_C$, since $\Diamond P_C$ is true.
+
+By weak inextensibility of $G$, (5) without its outer box holds necessarily of every $C,D$ with $G(C,D)$. With (4) this gives (1): necessarily, if
+$\Diamond u$, then the $C$ of (4) makes $P_C$ true. $\square$
+
+It is not claimed that the partition in (4) is one of those that $G$ holds of actually.
+
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language, with references to results
+already on the map, by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026.

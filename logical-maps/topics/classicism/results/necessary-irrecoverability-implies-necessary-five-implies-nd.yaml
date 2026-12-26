@@ -21,14 +21,16 @@ source_names:
 - Codex via Kodsi, common proof, 25 Dec
 references: []
 proof: >-
-  Under necessary Irrecoverability, $\forall p\,\Box\neg L(p)$ holds everywhere by
-  instantiation and 4, where $L$ is defined in the
-  [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof]].
-  By (2), $N=\Box_{\ne}$ necessarily satisfies $\forall a\,(a\to N\Diamond_{\ne}a)$.
-  Since $N$ necessarily satisfies the N and K laws as well, it is necessarily an
-  S5 operator, giving $\Box_5 b\to N b$ necessarily.
+  Let $N=\Box_{\ne}$ and $D=\Diamond_{\ne}$. By claim (2) of
+  [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|the common proof]], □Irrecoverability implies that necessarily
+  $a\to NDa$ for every $a$. Since $N$ is necessarily N and K, it is then necessarily an S5 operator ([[varieties]]), so
+  necessarily $\Box_5b\to Nb$ for every $b$.
 changes:
 - date: '2026-12-25'
   by: OpenAI Codex, prompted by Daniel Kodsi
   summary: >-
     Shared the proof that the ND operator satisfies B with the two-hat arguments.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

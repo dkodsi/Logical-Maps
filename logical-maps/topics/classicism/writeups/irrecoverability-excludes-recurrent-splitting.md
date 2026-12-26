@@ -59,33 +59,26 @@ A finite Boolean algebra with $k$ atoms is represented by the interval below the
 
 ## 5. Irrecoverability and the two-hat comparison
 
-Assume Irrecoverability and Self-Atomicity at $t$. Use $N=\Box_{\ne}$,
-$D=\Diamond_{\ne}$ and the notation $L,\Theta$ of the
-[[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof, (1) and (2)]].
-Self-Atomicity gives [[self-atomicity-t-implies-necessary-actuality|a true atom]]
-$w$ and [[self-atomicity-t-implies-two-hat-implies-nd|the local comparison]] $H$.
-Hence $w$ is [[actuality-and-two-hat-implies-nd-imply-strong-actuality|strong]].
-Also $N D w$ by $H$, so $\Box(\Diamond w\to D w)$, since $w$ entails
-any true witness to $N D w$.
+Assume Irrecoverability and Self-Atomicity at $t$. Use $N=\Box_{\ne}$, $D=\Diamond_{\ne}$, and $G,L,\Theta$ and the claims (1) and (2) of the
+[[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|common proof]]. Let $H$ be $\forall a\, .\,a\to NDa$, which is equivalent
+to the claim that two-hat necessities are ND-necessary. By Self-Atomicity, there is
+[[self-atomicity-t-implies-necessary-actuality|a true atom]] $w$, and
+[[self-atomicity-t-implies-two-hat-implies-nd|$H$ is true]]. So $w$ is
+[[actuality-and-two-hat-implies-nd-imply-strong-actuality|strong]]. And $NDw$, by $H$: some truth $t$ has $\Box(\Diamond t\to Dw)$, and
+$w\le t$, so $\Box(\Diamond w\to Dw)$.
 
-**Excluding later failures on original propositions.** Suppose $L(p)$
-holds somewhere for an original $p$. By (1), $w$ is possible there,
-hence $D w$ holds there. Take a local truth $q$ which becomes impossible
-after a loss and recovery of $p$, as given by failure of $G(p)$. At the
-recovery $L(p)$ holds again, so $w$ is possible again by (1).
-Thus from the first $L(p)$ we can reach $w\land\neg\Diamond q$.
-But $D w$ applied to $q$ also lets us reach $w\land\Diamond q$.
-This splits $w$ by the local test $\Diamond q$, contrary to strength.
-This proves $\Theta$ even though $q$ may be new.
+**$\Theta$ is true.** Let $p$ be any proposition. Necessarily, suppose $L(p)$. By (1), $\Diamond w$, and so $Dw$. Since $\neg G(p)$, some
+truth $q$ has $\Diamond(p\land\Box\neg q)$. As $\Box(p\to L(p))$, (1) gives $\Diamond(\Diamond w\land\Box\neg q)$, and so
+$\Diamond(w\land\neg\Diamond q)$. But $Dw$ gives $\Diamond(w\land\Diamond q)$. So $w$ entails neither $\Diamond q$ nor its negation.
+Since $w$ is a strong atom, that is impossible. So $\Box\neg L(p)$.
 
-**Covering a possible failure of the comparison.** If $\Diamond\neg H$,
-take a self-atom $a\le\neg H$. Wherever $a$ holds it is a true atom,
-and $N D a$ holds there by (2) since $a$ is an original proposition.
-For every truth $b$ there, $a\le b$, so $N D b$ by monotonicity.
-This gives $H$, a contradiction. We have proved $\Box H$.
+**$H$ is necessary.** Suppose not. By Self-Atomicity some self-atom $a$ entails $\neg H$. Necessarily, suppose $a$. Then $a$ is a true
+atom, and $NDa$ by $\Theta$ and (2). For every truth $b$, $a\le b$, and so $NDb$. So $H$. Hence $a$ entails $H$ as well as $\neg H$, though it is
+possible: a contradiction. $\square$
 
-In particular we obtain [[necessary-strong-actuality|necessary Strong Actuality]] by
-[[self-atomicity-t-implies-necessary-actuality|necessary Actuality]] and the
-[[necessary-actuality-and-necessary-two-hat-implies-nd-imply-necessary-strong-actuality|boxed implication from the two-hat comparison]].
-The [[central-entrance|central entrance]] shows that the hypotheses allow
-failure of necessary Irrecoverability.
+In particular [[necessary-strong-actuality|Strong Actuality is necessary]], by
+[[self-atomicity-t-implies-necessary-actuality|□Actuality]] and
+[[necessary-actuality-and-necessary-two-hat-implies-nd-imply-necessary-strong-actuality]]. The [[central-entrance|central entrance]] shows
+that □Irrecoverability does not follow.
+
+Restated in the object language by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.

@@ -1,23 +1,35 @@
-# Two opposite occurrences of the actual world
+# Self-atoms are atoms (type t) and Witnessed Possibility imply the Axiom of Infinity (type t)
 
-In C, Witnessed Possibility and Self-atoms are atoms at t rule out Actuality. Consequently they imply the Axiom of Infinity at t.
+Suppose the Axiom of Infinity fails at $t$. Then Actuality holds ([[finitely-many-truths]]). We show that this is
+incompatible with the premises.
 
-Let K be the closed pure sentence asserting that every self-atom at t is an atom and that there are at least five propositions. The second conjunct follows here from Witnessed Possibility by the proved Infinity Schema at t. Fix a relational constant c as guaranteed by [[signatures|the signature conventions]]. Let p be the proposition that c is instantiated, or just c for type t. Put
-
+Let $K$ be the closed pure sentence saying that every self-atom at $t$ is an atom and that there are at least five
+propositions. It is true: Witnessed Possibility implies the
+[Infinity Schema at $t$](witnessed-possibility-implies-infinity-schema-t.html). Let $c$ be a relational constant, and let $p$ be the proposition
+that $c$ is instantiated, or $c$ itself if it is of type $t$. Put
 $$
-\begin{aligned}A&=K\land p\land\operatorname{Atom}(p)\\B&=K\land\neg p\land\operatorname{Atom}(\neg p).\end{aligned}
+A:=K\land p\land\operatorname{Atom}(p),\qquad B:=K\land\neg p\land\operatorname{Atom}(\neg p).
 $$
 
-Assume Actuality. Both A and B are possible. Indeed one can witness the corresponding pure matrices at the current point by using a relation constantly equal to a true atom, or constantly equal to its complement. For any type of c the instantiation of the constant-valued relation is necessarily equivalent to the given proposition by nonemptiness of the argument types. Now apply Witnessed Possibility separately.
+**Both are possible.** Let $a$ be a true atom. The relation of the type of $c$ that is constantly $a$ is instantiated just in
+case $a$, necessarily so. So it witnesses the pure formula corresponding to $A$, and the relation constantly $\neg a$ witnesses the
+one corresponding to $B$. Apply Witnessed Possibility to each.
 
-Wherever A holds, A is an atom because A≤p and p is an atom there. Likewise B is an atom wherever it holds. So either of these propositions, whenever possible, is a self-atom.
+**Necessarily, if $A$ then $A=p$, and if $B$ then $B=\neg p$.** If $A$ is true, it is a non-bottom proposition that entails the atom
+$p$. The same goes for $B$. So each of $A$ and $B$ is necessarily an atom if true.
 
-At an A occurrence, p=A by the same inclusion and atomicity. If B were then possible, this identity would persist there. Thus at that B occurrence p is either bottom or a self-atom, hence bottom or an atom by K there. Its complement is already an atom by B. This is impossible with five propositions, since each proposition is the join of its restrictions to p and ¬p and there are at most two possibilities for either restriction. The same argument with signs reversed shows that A is impossible at every B occurrence.
+**Necessarily, if $A$ then $\neg\Diamond B$, and if $B$ then $\neg\Diamond A$.** Suppose $A$ and $\Diamond B$. Then $p=A$, and necessarily
+so. So it is possible that $B$ and $p=A$. Given that, $\neg p$ is an atom. And $p$ is $\bot$ or a self-atom, since $A$ is
+necessarily an atom if true; so by $K$ it is $\bot$ or an atom. But every proposition $r$ is
+$(r\land p)\lor(r\land\neg p)$, and there are at most two propositions of either form, so there are at most four
+propositions, contrary to $K$. The other half is the same with $p$ and $\neg p$ exchanged.
 
-Therefore wherever A ∨ B holds, its other disjunct is impossible and it equals an atom. So A ∨ B is a self-atom here. But both disjuncts are possible and disjoint, contradicting the bridge at the evaluation point.
+**Contradiction.** So necessarily, if $A\lor B$ is true, it is identical to whichever of $A$ and $B$ is true, and is an atom. So
+$A\lor B$ is a self-atom, and hence an atom. But $A$ and $B$ are possible and incompatible, so $A$ is neither $\bot$ nor
+$A\lor B$. $\square$
 
-If all propositions were internally finite, so would be the subproperty of truths. Internal induction on any finite property of truths gives a true lower bound, starting with top and meeting the adjoined truth at each successor. Applied to all truths this yields Actuality, the desired contradiction.
+One relational constant is enough for this argument. With two names for propositions there is a shorter one, in the last section of the write-up for
+[[possible-witnessing-and-strong-self-atoms]].
 
-See [[atoms|atoms]] on self-atoms, [the Infinity schema at t from Witnessed Possibility](witnessed-possibility-implies-infinity-schema-t.html), and [the finite-family argument](finitude-r-and-self-atomicity-t-imply-necessary-irrecoverability.html) on the finite truth induction.
-
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 25 December 2026.

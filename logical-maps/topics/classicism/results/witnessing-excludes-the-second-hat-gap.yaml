@@ -24,12 +24,16 @@ references:
   role: background
   locator: §1.3, the definition of C
 proof: >-
-  Apply Witnessed Possibility twice to one name. Its closure can be necessary, so
-  [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|the loss test (1)]]
-  excludes $\Diamond L(c)$ for that closure $c$. By witnessing this excludes
-  $\Diamond L(p)$ for each original $p$, giving the comparison by (2).
+  Say that $L(p)$ if $p$ is true but could not be true in the way Irrecoverability asks for, and let $c$ be the
+  existential closure of a relational constant. If $\Diamond L(p)$ for some $p$, Witnessed Possibility gives $\Diamond L(c)$, and also
+  $\Diamond\Box c$; by claim (1) of [[irrecoverability-and-barcan-t-imply-necessary-irrecoverability|the common proof]] these are
+  incompatible. So $\Box\neg L(p)$ for every $p$, and the conclusion follows by claim (2) there.
 changes:
 - date: '2026-12-25'
   by: OpenAI Codex, prompted by Daniel Kodsi
   summary: >-
     Separated the single-name transfer and the common ND calculation.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

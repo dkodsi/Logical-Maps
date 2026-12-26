@@ -21,13 +21,17 @@ source_names:
 - Codex via Kodsi, common proof, 25 Dec
 references: []
 proof: >-
-  If a proposition can never again hold with the recovery property, wherever it holds every
-  original truth is still possible. Apply dual BF twice to get original witnesses to a later
-  failure and its lost truth. This violates the preceding test for the original truth that the
-  latter witness is possible. See (1) in the write-up.
+  Say that $L(p)$ if $p$ is true but could not be true in the way Irrecoverability asks for. Irrecoverability implies
+  that for every truth $q$ and every $p$, $\Box(L(p)\to\Diamond q)$: claim (1) of the write-up. If Irrecoverability is possibly
+  false, BF gives propositions $p$ and $q$ with $\Diamond q$ and $\Diamond(L(p)\land\Box\neg q)$, which contradicts (1) for the truth
+  $\Diamond q$.
 changes:
 - date: '2026-12-25'
   by: OpenAI Codex, prompted by Daniel Kodsi
   summary: >-
     Replaced the case split by a characterization of Irrecoverability shared with the ND and
     witnessing arguments.
+- date: '2026-12-26'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

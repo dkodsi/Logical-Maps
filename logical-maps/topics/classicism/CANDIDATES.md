@@ -110,24 +110,6 @@ Comprehension ⇒ □Rigid Power, without the □BF of the earlier result. Atomi
 suffice: the stitched forcing model `stitched-cohen-extension` (Barton and Goodsell) has
 □Atomicity (type $t$), □Rigid Comprehension and □Relational Choice, and Rigid Power fails in it.
 
-## Finiteness of rigid extensions
-
-*Added 3 October 2026.* "Everything rigid has a finite extension":
-$\forall F\, .\,\operatorname{Rigid}(F)\to\operatorname{Finite}(F)$, where $F$ has
-a finite extension when some finite cardinality (`background.md`, Infinity) holds
-of it. Variants replace Rigid by Weakly Rigid, Inextensible or Weakly
-Inextensible, and perhaps Persistent.
-
-Points to settle first:
-- In the finite-support truncation model, every rigid property of individuals
-  has finite extension.
-- $\operatorname{Inextensible}(\top_{\sigma t})$ is equivalent to □BF at
-  $\sigma$. So with infinitely many entities, □BF refutes the Inextensible and
-  Rigid variants at that type, and Rigid Comprehension refutes the rigid variant
-  given the Axiom of Infinity.
-- The variants interact with the Axiom of Infinity and Possible Infinity, and
-  with which types are allowed. Decide the type range before recording.
-
 ## Maximalizations of extensions of C
 
 *Added 3 October 2026.* Bacon, *A Philosophical Introduction to Higher-Order
@@ -138,43 +120,34 @@ Propositions 18.9–18.11, as awaiting a decision. Recording them would need
 relativized Possibility and Distinctness Maximalism principles, one for each base
 theory, and it is not yet decided how to present them.
 
-## Further modal principles
+## Further modal principles: Dum and H1
 
-*Added 3 October 2026.* Propositional modal axioms not yet on the map, each
-closed over $p$ (and $q$):
+*Added 26 December 2026.* Two more propositional modal axioms, each closed over $p$ and each to be
+added with its necessitation. (McKinsey, Grz, .2 and .3, formerly listed here, are recorded.)
 
-- **McKinsey (M):** $\forall p\, .\,\Box\Diamond p\to\Diamond\Box p$.
-- **Grz:** $\forall p\, .\,\Box(\Box(p\to\Box p)\to p)\to p$.
-- **.2 (G):** $\forall p\, .\,\Diamond\Box p\to\Box\Diamond p$.
-- **.3:** $\forall p\,q\, .\,\Box(\Box p\to q)\lor\Box(\Box q\to p)$.
+- **Dum:** $\forall p\, .\,\Box(\Box(p\to\Box p)\to p)\to(\Diamond\Box p\to p)$. Named for Dummett;
+  it is Grz (standard form) with a weaker consequent.
+- **H1** (Sobociński's label; S4 + H1 is his K1.2):
+  $\forall p\, .\,p\to\Box(\Diamond p\to p)$. Every truth, once lost, is lost for good. Its frame
+  condition is that every accessible world other than this one sees only itself. In a full action
+  model: $kh=h$ for every arrow $h$ out of the evaluation object other than the identity, and every $k$
+  composable with it. It needs a descriptive name.
 
-**Checked connections over C.** The following implications concern the displayed, unboxed
-axioms at the evaluation point. OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-26 November 2026.
+**Expected connections over C.** None of these is recorded yet.
 
-- **5 entails .2 and .3.** For .2, $\Diamond\Box p$ gives $\Diamond p$ by T, hence
-  $\Box\Diamond p$ by 5. Failure of .3 would give both
-  $\Diamond(\Box p\land\neg q)$ and $\Diamond(\Box q\land\neg p)$. The first
-  gives $\Diamond\Box p$, hence $\Box p$ by the dual of 5; the second gives
-  $\Diamond\neg p$.
-- **McKinsey together with 5 is equivalent to the Fregean Axiom.** From
-  $\Diamond p$, apply 5, McKinsey and the dual of 5 in turn to get
-  $\Box\Diamond p$, $\Diamond\Box p$ and $\Box p$. If $p$ is true, T gives
-  $\Diamond p$ and hence $\Box p$; apply the same argument to $\neg p$ when
-  $p$ is false. Intensionality gives $p=\top$ or $p=\bot$ respectively.
-- **Grz together with 5 is also equivalent to the Fregean Axiom.** Suppose
-  $\Diamond p$ and $\neg p$. Local 5 gives $\Box\Diamond p$ and
-  $\Box\Diamond\neg p$. Every accessible point therefore sees a $p$-point that
-  itself sees a $\neg p$-point, by 4. At every accessible point
-  $\Box(p\to\Box p)$ is false. The antecedent of Grz holds at the root, so
-  Grz gives $p$, a contradiction. Thus $\Diamond p\to p$ for every $p$.
-  Applying this also to $\neg p$ yields $p\to\Box p$, giving the same Fregean
-  conclusion. Conversely, if every proposition equals $\top$ or $\bot$, direct
-  substitution gives McKinsey, Grz and 5. The map's equivalence of B and 5
-  gives both characterizations with B as well.
-
-Their relations to NPC, Atomicity and the existence of worlds, and the
-relations between their boxed and unboxed forms, remain to be worked out.
+- *H1 implies Grz.* Given a true $p$, H1 is $\Box(\neg p\to\Box\neg p)$, so the actual world is
+  itself a witness for Grz. Hence H1 implies whatever Grz does: Everything Entails Its ND-Necessity,
+  Irrecoverability and McKinsey. It is incompatible with Maximalism (pure), and with 5 it is
+  equivalent to the Fregean Axiom.
+- *H1 and Actuality imply Vanishing Actuality:* apply H1 to the actual-world proposition.
+- *H1 is necessary de re.* Suppose H1, and suppose that possibly $p\land\Diamond(\neg p\land\Diamond p)$.
+  If $p$ is true this contradicts H1 at $p$; if $p$ is false it contradicts H1 at $\neg p$, since
+  $\neg p$ is then lost and regained. So H1 and BF (type $t$) imply □H1.
+- *Grz implies Dum,* by weakening the consequent. *B implies Dum,* since the dual form of B is
+  $\Diamond\Box p\to p$. So Dum, unlike Grz, is compatible with 5 without the Fregean Axiom.
+- *To check:* whether □McKinsey and Dum give Grz (McKinsey unboxed should not be enough); how Dum
+  compares with Irrecoverability, which also follows both from Grz and from B. Dum should hold in a full
+  model whose worlds form an $\omega$-chain, where Irrecoverability fails.
 
 ## No Collapse
 
@@ -205,3 +178,65 @@ fixed round. *Conventions.* The sentence is positive, so it may be recorded as a
 it would be incompatible with each recorded identity principle, and only a model with all
 levels distinct could witness it. $\Box$Actuality refutes it (collapse at the second hat),
 as does $\Box$ND at type $t$ (collapse at $\Box$ itself).
+
+## Self-Atomlessness
+
+*Added 26 December 2026, from a conversation about results of the form "X-atoms are Y-atoms"
+that hold vacuously.* By analogy with Atomlessness (`atomlessness`):
+
+- **Self-Atomlessness:** $\neg\exists p\, .\,\operatorname{SelfAtom}(p)$, with its necessitation
+  **□Self-Atomlessness**.
+
+One type is enough: if $X$ is a self-atom of any relational type, so is the proposition
+$\exists X$ (`background/atoms.md`).
+
+**Expected connections.** None of these is recorded yet. The Background lemma on true atoms and
+self-atoms does most of the work.
+
+- □Self-Atomlessness is equivalent to $\Box\neg$Actuality.
+- Self-Atomlessness implies that Actuality is false, and so the Axiom of Infinity (type $t$). It
+  implies Self-atoms are strong atoms, vacuously, and is incompatible with Self-Atomicity.
+- □Atomlessness implies □Self-Atomlessness. Unboxed Atomlessness does not seem to give even the
+  unboxed form, since it says nothing about atoms at other worlds.
+- The □Axiom of Infinity ($t$) and □Finite Weak Inextensibility imply □Self-Atomlessness.
+- □Self-Atomlessness is incompatible with Maximalist Distinctness, since C + Actuality is
+  consistent. This would strengthen
+  `maximalist-distinctness-incompatible-with-necessary-atomlessness`.
+
+**Recorded results to rework.**
+
+- `necessary-atomlessness-implies-necessary-self-atoms-are-strong-atoms-r` and
+  `necessary-axiom-of-infinity-t-and-necessary-finite-weak-inextensibility-imply-necessary-self-atoms-are-strong-atoms`
+  get their conclusions because there are no self-atoms.
+- `self-atoms-are-atoms-t-and-witnessed-possibility-r-imply-axiom-of-infinity-t`: check whether its proof
+  can go through Self-Atomlessness. If the signature has two names for propositions, Witnessed
+  Possibility and Self-atoms are atoms imply Self-Atomlessness. With one name they do not: in
+  `one-name-visible-pair` both hold, and Self-atoms are strong atoms fails.
+
+**Models.** The shared arguments `no-atoms-no-self-atoms` and `no-actuality-no-self-atoms` already
+establish □Self-Atomlessness, so its verdicts could be added there. Self-atoms are strong atoms
+would then follow in those models.
+
+**Not proposed: Strong-Atomlessness** (no strong atoms). It follows from Atomlessness and from
+Self-Atomlessness, and none of the vacuous results above depends on it.
+
+## The Generalized Continuum Hypothesis
+
+*Added 26 December 2026.* Daniel Kodsi has wanted to add this and, according to Cian Dorr, has
+already proved some facts about it, including that it implies a form of Choice. As of 26 December none
+of that is in his open pull requests or the branches of his fork, so ask him for it before starting.
+
+- **GCH**, roughly: for every type $\sigma$ and every infinite $X^{\sigma t}$, every collection of
+  subproperties of $X$ either injects into $X$ or is in bijection with all of them.
+
+*To settle first.*
+
+- What plays the part of the power set. Properties with the same instances can differ in C, so the
+  subproperties must be counted up to coextensiveness, or else restricted to rigid ones. Background,
+  Analysis, faces the same choice for the reals.
+- Whether $X$ ranges over all properties or only rigid ones, and what "infinite" means without Choice.
+- Which choice principle follows. In ZF, GCH implies the Axiom of Choice (Sierpiński); the counterparts
+  here include Well-Ordering, Transversal Choice and Relational Choice. The usual proof uses power
+  sets of power sets, so GCH at one type gives choice at a lower one.
+- How it relates to Non-contingency of the Continuum Hypothesis (`non-contingency-of-ch`), which is so
+  far the only principle about CH on the map. □GCH should imply it. Decide too whether to add CH itself.

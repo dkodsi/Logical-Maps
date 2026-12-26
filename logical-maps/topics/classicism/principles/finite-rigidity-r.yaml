@@ -13,4 +13,10 @@ notes: >-
   Due to Cian Dorr. $\operatorname{Finite}(F)$ says that some finite cardinality holds of $F$
   ([[finite-relations]]). Its instance for propositions is trivial, every proposition being finite.
   With the Axiom of Infinity it refutes □BF and Rigid Comprehension; it implies Rigid Power.
+
+
+  An instance at a low type can hold where the principle fails. In [[finite-support-truncations]] it fails
+  at type $(et)t$, but every rigid property of individuals is finite: by that model's condition
+  uniformly-pinned-rigidity, the extension of a rigid property is included in $\operatorname{Pin}([0,n])$ for some
+  $n$, and the individuals in $\operatorname{Pin}([0,n])$ are just $0,\ldots,n$.
 lean_def: Classicism.P.FiniteRigidity.listSchemaIn

@@ -21,6 +21,14 @@ references:
   role: background
   note: The comparison with Atomicity and necessary Rigid Comprehension. The present argument uses local
     assumptions.
-proof: Lift subsets of the numbers using joins or weak rigidity. At any propositional atom supporting
-  a structure, use a relational atom to extract the trace of a possible witness. Weak inextensibility
-  of the numbers rules out discrepancies at new arguments. See the write-up.
+proof: >-
+  Let the atom $p$ entail that there is a real number structure. Represent a property of numbers by the
+  least upper bound of the haecceities of its instances. By induction on formulas, an analytical formula is
+  true of given numbers and properties just in case $p$ entails it of them and their representatives. An
+  atom of higher type turns a witness that $p$ entails to exist into one that exists, and the weak
+  inextensibility of the numbers does the rest. See the write-up.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, with no substantive change to the argument.

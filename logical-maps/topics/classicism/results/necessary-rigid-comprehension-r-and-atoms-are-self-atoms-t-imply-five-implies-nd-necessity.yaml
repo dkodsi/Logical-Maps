@@ -16,5 +16,16 @@ sources:
 source_names:
 - OpenAI via Kodsi, 24 Dec
 references: []
-proof: Test a rigid set of partitions against the truth assignment on a return. The resulting atom makes
-  the original witness ND-possible wherever it remains possible.
+proof: >-
+  It is enough to show that two-hat necessities are ND-necessary
+  ([[rigid-comprehension-r-implies-actuality]], [[actuality-implies-five-implies-two-hat]]). Let $u$ be a
+  true atom. Using a rigid relation that holds of the rigid partitions of the propositions into two, we show
+  that necessarily, if $\Diamond u$, there is a true atom $P$ with $u\le\Diamond P$. It follows that
+  necessarily, if $\Diamond u$, then $\Diamond_{\ne}u$, so $u$ witnesses the ND-necessity of whatever is
+  two-hat necessary. See the write-up.
+changes:
+- date: '2026-12-25'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Restated the proof in the object language, citing results already on the map for Actuality, for the step
+    from 5-necessity to two-hat necessity and for Strong Actuality.
