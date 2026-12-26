@@ -1,7 +1,10 @@
 id: returning-fans-over-cantor-space
 name: Returning fans over Cantor space
-about: Locally constant whole-entity projections over a Cantor fan permit isolated entrance refinements
-  and a shared return.
+about: >-
+  Arrows from $R$ to $S$ indexed by a Cantor space are each the limit of a sequence of isolated arrows, and
+  a return leads from $S$ back to $R$. At $R$ the isolated arrows supply atoms below every proposition; at
+  $S$ only the Cantor family is seen, and its clopen sets have none. The two versions differ only in the
+  interpretation of Σ.
 definition: '{{names}}'
 parameters:
   names:
@@ -10,13 +13,32 @@ parameters:
     values:
       top:
         label: top
-        text: Keep the returning fan and the evaluation at R. Interpret every relational constant by
-          top and all individual constants by the sole individual.
+        text: >-
+          Let $D$ be Cantor space together with one isolated point. There are two objects $R$ and $S$ and
+          one individual. The arrows are composites of the following: an arrow $f$ and arrows $f_{r,n}$ from
+          $R$ to $S$, for $r$ in $D$ and $n$ a natural number; a [[loops-and-returns|return]] $u$ from $S$
+          to $R$; loops $z_r$ at $S$ for $r$ in $D$; and infinitely many loops at $R$, at least as many as
+          there are constants in Σ. The only identifications are $z_sz_r=z_r$ and $z_sf_{r,n}=z_rf$. An
+          entity of relational type is any assignment of extensions to arrows meeting two conditions, which
+          are also required of its transports: at $S$, its transport along $z_r$ is a locally constant
+          function of $r$; at $R$, for each $r$, its transports along $f_{r,n}$ and along $z_rf$ are equal
+          for all sufficiently large $n$. Evaluate at $R$. Every relational constant denotes top and every
+          individual constant the one individual.
       witnesses:
         label: witnesses
-        text: Evaluate at R in the two-object fan indexed by Cantor space and an isolated point. Require
-          locally constant transports along the fan and eventual equality along the indexed exits. Use
-          separate free loops to realize the pure existential requests for the signature.
+        text: >-
+          Let $D$ be Cantor space together with one isolated point. There are two objects $R$ and $S$ and
+          one individual. The arrows are composites of the following: an arrow $f$ and arrows $f_{r,n}$ from
+          $R$ to $S$, for $r$ in $D$ and $n$ a natural number; a [[loops-and-returns|return]] $u$ from $S$
+          to $R$; loops $z_r$ at $S$ for $r$ in $D$; and infinitely many loops at $R$, at least as many as
+          there are constants in Σ. The only identifications are $z_sz_r=z_r$ and $z_sf_{r,n}=z_rf$. An
+          entity of relational type is any assignment of extensions to arrows meeting two conditions, which
+          are also required of its transports: at $S$, its transport along $z_r$ is a locally constant
+          function of $r$; at $R$, for each $r$, its transports along $f_{r,n}$ and along $z_rf$ are equal
+          for all sufficiently large $n$. Evaluate at $R$. The constants of Σ are [[gluing|glued]]: for each
+          pure formula that some entities at $R$ or $S$ satisfy, and each choice of constants to replace its
+          variables, a different loop at $R$ leads to an interpretation of those constants satisfying the
+          formula there or after $f$.
 order:
 - returning-fan-top
 arguments:

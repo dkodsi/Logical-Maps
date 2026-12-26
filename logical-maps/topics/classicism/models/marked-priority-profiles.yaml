@@ -22,14 +22,35 @@ group: ordered-priorities-with-extra-data
 settings:
   construction:
     text: >-
-      Add marker rows to [[priority-profiles]]. One marker is a sequence of points in an
-      uncountable family of integer blocks. Each raw profile depends on a fixed finite set of
-      markers, uniformly in the priority word. Finite rows are invariant under the pointwise
-      stabilizer of the markers present. Equivalence requires a single broad tree of agreement
-      on every marker row. Truth is read at the empty word with all markers present. The
-      write-up gives the direct interpretation in ZFC.
+      There is one object and one individual. The words are those of [[priority-profiles]]:
+      finite sequences of letters $H_{i,n}$ (*entrances*) and $R_i$ (*returns*) of priority $i$,
+      where, for any one table, letters of high enough priority change nothing, $R_i$ undoes an
+      immediately preceding $H_{i,n}$, and immediately after $H_{i,n}$ no letter of priority
+      above $i$ changes anything.
+
+
+      Fix uncountably many copies of the integers, whose members are called labels, and the
+      group of permutations of the labels that permute the copies and translate each of them. A
+      *marker* is an infinite sequence of labels. An arrow is a word together with a set of
+      markers that survive, either all of them or finitely many; words are composed as before,
+      and the sets of surviving markers by intersection.
+
+
+      An entity of relational type is given by a table, which assigns to each arrow a set of
+      tuples of entities. That set may depend only on the word and on which members of some
+      finite set of markers, the same for the whole table, survive. If finitely many markers
+      survive, the set must be fixed by every permutation in the group that fixes all labels
+      occurring in them. Two tables give the same entity when there is a *broad tree* of words
+      on which they agree whatever markers survive; a broad tree contains the empty word and all
+      initial segments of its members, and with each word its continuations by every return and,
+      for each $i$, by all but finitely many $H_{i,n}$. So this is not literally an
+      [[action-model|action model]]. The evaluation point is the empty word with all markers
+      surviving. Relational constants denote top.
 purpose: >-
-  Even necessary Finite Weak Inextensibility implies neither Relational Choice nor Transversal.
+  Adds to [[priority-profiles]] arrows that can delete all but finitely many of a large stock of
+  markers, together with a symmetry condition on what an entity can depend on once they are
+  deleted. Designed to make Relational Choice, Transversal Choice and Transversal fail while
+  □Finite Weak Inextensibility and the failure of Finitude are kept.
 sigma_scope: "any Σ"
 arguments:
 - id: signature

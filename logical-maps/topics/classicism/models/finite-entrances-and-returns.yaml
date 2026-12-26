@@ -16,8 +16,14 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: Any set-sized signature Σ.
-purpose: Each fixed object returns correctly on a large set, but one type is finite at each destination.
-  The three choices of approximation distinguish operations, rigid copies and atomlessness.
+purpose: >-
+  A variant of [[ultrafilter-retraction]] in which the domain at the site changes with the
+  index of the entrance. Any fixed entity of the root comes back unchanged from almost every
+  site, so what is possible at the root is also possible after an entrance; but each site has
+  only finitely many entities of one chosen type, so the Axiom of Infinity holds at the root
+  and is not necessary. With finite sets of individuals the root also has Functional Choice;
+  with finite sets of labels the failure moves to type $t$; with translations the root is
+  moreover atomless.
 group: ultrapower-entrances-and-limit-stages
 settings:
   construction: individuals
@@ -76,6 +82,17 @@ meets:
   individuals: Take a reduced product of the entrance extensions alongside the current extension. At
     each site give an object a local extension and a permissible root value as its return tag. Evaluate
     at the root.
-definition: Take a reduced product of the entrance extensions alongside the current extension. At each
-  site give an object a local extension and a permissible root value as its return tag. Evaluate at the
-  root.
+definition: >-
+  There is a root $R$ and a family of sites $S_i$. At each relational type an entity $x$ of
+  the root is a pair $(X,[Y])$: any extension $X$ at $R$, and the [[reduced-returns|germ]] of
+  a sequence whose $i$-th term $Y_i$ is an extension at $S_i$. An entity of $S_i$ is a pair
+  $(Z,x)$ of an extension $Z$ at $S_i$ and an entity $x$ of the root, on which some variants
+  place a restriction. The return $J$ sends $(Z,x)$ to $x$. The entrance $H_i$ sends $(X,[Y])$
+  to $(Y_i,(X,[Y]))$.
+
+
+  Since $Y_i$ depends on the representative chosen, a single $H_i$ is not a map on entities.
+  Only statements about almost all $i$ are well defined, so this is not literally an
+  [[action-model|action model]]: necessity at $R$ is truth at $R$ and at $S_i$ for almost all
+  $i$, and C is verified directly in the write-up. Individual constants denote zero, or the
+  single individual, and relational constants denote top. Evaluate at the root.

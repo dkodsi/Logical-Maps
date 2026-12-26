@@ -1,21 +1,42 @@
 id: injections-between-paired-blocks
 name: Injections between paired blocks
-about: Use a one-way entrance to a site of block injections with a zero endomorphism. Compare evaluation
-  before and after that entrance.
-definition: '{{arrows}}'
+about: >-
+  One object has as its arrows injections of a set of paired points, together with an arrow that
+  destroys everything, and a second object leads into it. The two members are the same model
+  evaluated at the two objects.
+definition: >-
+  Take one block $A$ made up of countably many doublets (pairs of points), and countably many
+  further blocks, each made up of countably many doublets and one single point. There are two
+  objects, $O$ and $D$. The arrows from $D$ to itself are, first, the pairs of a one-to-one map of
+  the blocks and a one-to-one map of the points that sends the points of a block into its image
+  and never makes a doublet out of two points that were not one (a doublet may be separated, and
+  $A$ need not go to $A$); and second an arrow $0$, which composed with any arrow gives $0$. There
+  is one arrow from $O$ to $D$, unaffected by the arrows after it; the only arrow from $O$ to
+  itself is the identity, and none leads from $D$ to $O$. There is a single individual.
+
+
+  An entity assigns an extension to each arrow. Two conditions are imposed, as in
+  [[externally-supported-action-models]]. At $D$ the extension at an injection depends only on
+  where it sends some finite set of blocks and points ([[pinning]]). And the entity must be
+  invariant under all permutations that preserve the blocks and doublets and fix some finite set
+  of blocks and points, where a permutation acts on an injection by conjugation, and on the tuples
+  in the extensions as well ([[external-support|support]]). {{arrows}} The constants denote
+  entities transported to one another by the arrow from $O$ to $D$, for example the one individual
+  and the empty relations.
 parameters:
   arrows:
-    text: The evaluation point in the one-way category.
+    text: >-
+      The evaluation point.
     generate: true
     values:
       one-way:
         label: entrance
-        text: Use the one-way entrance to the supported block-injection site, with a zero endomorphism
-          at the latter site, and evaluate at the entrance.
+        text: >-
+          Evaluation is at $O$.
       returning:
         label: injection site
-        text: Evaluate at the block-injection site of the one-way construction, retaining its zero endomorphism
-          and the two finite-support conditions on tables.
+        text: >-
+          Evaluation is at $D$.
         sigma_scope: The fixed signature Σ, with coherent interpretations; all types and all finite represented-power
           arities.
 order:

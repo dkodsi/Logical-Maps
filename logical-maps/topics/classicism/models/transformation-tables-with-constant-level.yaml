@@ -1,5 +1,5 @@
 id: transformation-tables-with-constant-level
-name: Transformation tables with a constant lower level
+name: Transformations of an uncountable set of classes, with a constant level
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,15 +16,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Free amalgamation of transformations gives Boolean Completeness throughout. A support sufficient
-  to specify an equivalence class need not support a single name for it, defeating Transversal even
-  with Mathematical Possibilism.
+purpose: >-
+  Like [[symmetric-infinite-classes]], a one-object symmetric model over a set divided into
+  infinitely many infinite classes, but with uncountable classes, countable pins and all
+  functions as arrows, together with two extra coordinates. All functions give □Boolean
+  Completeness, the extra coordinates give the infinitely many propositional atoms that
+  Mathematical Possibilism needs, and Transversal still fails.
 group: transformation-levels
 settings:
-  construction: One site with arrows consisting of arbitrary transformations of an uncountable equivalence
-    space, an integer coordinate and a two-level coordinate whose lower level requires a constant transformation.
-    Use countably supported, equivariant tables, with support measured by dependence on the transformation
-    coordinate.
+  construction: >-
+    There is one object. Let $A$ be a set divided into $\aleph_1$ classes of size $\aleph_1$.
+    An arrow is a triple $(f,d,j)$ of a function $f:A\to A$, a level $d\in\{0,1\}$ and an
+    integer $j$; at level $0$ the function $f$ must be constant. Arrows compose by composing
+    the functions, taking the smaller level and adding the integers. So a move to level $0$ is
+    irreversible and collapses $A$ to a point, though later moves can change which point it
+    is.
+
+
+    The model is [[symmetry-constraint|symmetric ideally-full]]. The symmetries are the
+    permutations of $A$ that carry classes to classes, taken at level $1$ and integer $0$; the
+    pinning sets are the countable subsets of $A$. So an entity's extension at $(f,d,j)$ may
+    depend in any way on $d$ and $j$ but on only countably many values of $f$, and following
+    $f$ by a symmetry moves the extension by that symmetry.
+
+
+    There is a single individual, $A$ serving only for pinning. The evaluation point is the
+    identity arrow, and every constant of Σ is relational and denotes the top element of its
+    type.
 sigma_scope: All relational types and all admitted carrier types of forcing-possibilism; singleton individual
   domain; interpret the relational signature by top relations.
 arguments:

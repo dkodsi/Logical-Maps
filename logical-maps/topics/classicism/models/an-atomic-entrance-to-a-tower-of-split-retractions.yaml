@@ -16,15 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Approximation by extra entrances lets each occupied row yield a self-atom at the root. Two
-  distinct returns split the image of the only true atom at level zero, so Strong Actuality fails there.
+purpose: >-
+  Repeats the approximation of [[atomic-two-returns]] along an infinite tower, each level of which
+  has a Cantor family of arrows to the next and two retractions back. Self-Atomicity, □Atoms are
+  self-atoms, □Tame Rigidity and Mathematical Possibilism hold, while □Strong Actuality fails.
 group: retractions-with-varying-entrance-data
 settings:
   construction:
-    text: Designate the free entrance to an infinite tower of Cantor-indexed split retractions with
-      a common integer-group exit. Require local constancy of whole transports in each Cantor index.
-      At the entrance approximate every upward composite by a sequence of additional arrows with the
-      same two returns.
+    text: >-
+      For each $n\in\mathbb N$ there is an object $n$, with arrows $h_{n,c}:n\to n+1$ for each
+      point $c$ of Cantor space and $j_{n,0},j_{n,1}:n+1\to n$, subject only to $j_{n,b}\circ
+      h_{n,c}=1_n$. An object $d$ has the integers, under addition, as its arrows to itself, and
+      each $n$ has an arrow $u_k$ to $d$ for each integer $k$, unchanged by composition with the
+      arrows of the tower. The evaluation object $Z$ has an arrow $w$ to the object $0$. For each
+      arrow $a:Z\to n$ and each $c$ there are, besides $h_{n,c}\circ a$, further arrows
+      $e_{a,c,i}:Z\to n+1$ for $i\in\mathbb N$, with $j_{n,b}\circ e_{a,c,i}=a$. There is one
+      individual, and the domains at $d$ are full. An intension at $n$ or at $Z$ is admitted when,
+      for every arrow $a$ to an object $m$ of the tower, its transport along $h_{m,c}\circ a$ is a
+      locally constant function of $c$; at $Z$ it is also required that its transport along
+      $e_{a,c,i}$ equal its transport along $h_{m,c}\circ a$ for all sufficiently large $i$. Actual
+      extensions are unrestricted. Relational constants denote the intension that is true
+      everywhere.
 sigma_scope: C, at every relational type and every admitted carrier type for Mathematical Possibilism.
   Arbitrary signature Σ, interpreting individual constants by the unique individual and relational constants
   by top.

@@ -16,11 +16,23 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Locally constant vectors of term classes record exactly the closed identities provable in the
-  signature. Two individuals can have the same vector and different labels, defeating pure Possibility+
-  even with Barcan and Atomlessness.
-definition: At any point of Cantor space use supported functions with a separate locally constant vector
-  of provable-identity classes. Give each individual vector two distinct labels.
+purpose: >-
+  A direct construction from closed terms, comparable with [[coalesced-definable-root]]. The vectors are
+  designed to make only provable identities between closed terms true, which gives Maximalism, in a setting
+  with Barcan and Atomlessness. Two individuals with one vector and different labels behave alike at every
+  type, and this defeats Possibility+ even for pure formulas.
+definition: >-
+  The worlds are the points of Cantor space, each accessible from each. Extend the signature by infinitely
+  many constants of each type, and count closed terms as the same when Classicism proves them identical. A
+  *vector* is a locally constant function assigning to each point such a class of closed terms. An
+  individual is a vector of type $e$ with one of two labels. A proposition is a clopen set of points, where
+  it is true, with a vector of type $t$. An entity of a functional type is a function on the domain of its
+  argument type together with a vector, such that the vector of each value is got by applying the vector of
+  the function to that of the argument; the function must be [[external-support|supported]], that is, for
+  some $n$ it commutes with all homeomorphisms of the space that preserve the sets of sequences with a given
+  initial segment of length $n$. A constant of Σ denotes an entity whose vector is constantly that constant.
+  Evaluate at any point. The vectors make identity finer than agreement in extension at every world, so this
+  is not an action model.
 sigma_scope: any Σ
 arguments:
 - id: construction

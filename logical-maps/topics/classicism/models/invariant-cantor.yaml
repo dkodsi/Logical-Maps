@@ -1,5 +1,5 @@
 id: invariant-cantor
-name: Translation-invariant entrance to Cantor observations
+name: Translation-invariant entrance to a Cantor family
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,13 +16,24 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Translation invariance permits rigid copies of current extensions at the entrance but prevents
-  the selection of a single nonconstant clopen event. The next site can distinguish such events and
-  lacks countable propositional joins.
+purpose: >-
+  An object $S$ with a Cantor family of arrows, preceded by an entrance that sees only what is invariant
+  under translation. It is designed to give Rigid Comprehension and Weakly Rigid Power at the entrance while
+  Tame Rigidity and Countable Boolean Completeness fail one step later: at $S$ there are clopen sets of
+  arrows to $T$, and infinitely many of them can lack a least upper bound, but nothing at $R$ singles one
+  out.
 group: cantor-entrances-and-symmetries
 settings:
-  construction: Evaluate at R with a unique entrance to S. At S the observations through H are indexed by
-    Cantor space and terminal rows are continuous. The S projection of each R object is fixed by all translations.
+  construction: >-
+    There are four objects. The evaluation object $R$ has one arrow to $S$; $S$ has one arrow $h_z$ to $H$
+    for each point $z$ of Cantor space, regarded as the group of infinite binary sequences; and $H$ has one
+    arrow to $T$, an [[terminals|extensionalist sink]]. There is one individual, and no loops besides
+    identities. Entities at $H$ and $T$ are unrestricted. An entity of relational type at $S$ has an
+    arbitrary actual extension and an arbitrary extension at each $h_z$, but its extension at the arrow to
+    $T$ through $h_z$ must be a locally constant function of $z$. An entity at $R$ consists of an arbitrary
+    actual extension and an entity at $S$ that is unchanged by every translation of Cantor space. So its
+    extensions at $H$ and $T$ do not depend on $z$, and from $R$ there is in effect one arrow to each
+    object. Relational constants of Σ denote top.
 sigma_scope: any Σ
 arguments:
 - id: construction

@@ -16,13 +16,33 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: Any set-sized signature Σ.
-purpose: The fixed return value supplies root operations while a varying omission at a priority prevents
-  weak inextensibility at the site.
+purpose: >-
+  Puts an object $R$ in front of [[homogeneous-priority-tables]], with an arrow there and an
+  arrow back. At $R$, where every set of tuples is an actual extension, Plenitude and Boolean
+  Completeness hold at every type; but Weakly Inextensible Comprehension is not necessary, since
+  at the priority object no infinite relation is weakly inextensible. □Boolean Completeness
+  (type t) also holds.
 group: ordered-priorities-with-extra-data
 settings:
   construction:
-    text: Give the priority site a whole root coordinate, invariant under shifts. At the root require
-      an invariant entrance extension. Evaluate at the root.
+    text: >-
+      There are two objects. $S$ is the object of [[homogeneous-priority-tables]]: its arrows to
+      itself are finite sequences of letters $(i,n)$, each having the effect of its first letter
+      of least priority, and tables are compared at each priority for almost all columns
+      according to an ultrafilter. $R$ is new. There is an arrow $h$ from $R$ to $S$ and an
+      arrow $g$ back, with $g\circ h=1$ ([[loops-and-returns|a retraction]]); a letter applied
+      after $h$, or before $g$, makes no difference. There is one individual.
+
+
+      An entity of relational type at $R$ consists of an arbitrary extension at $R$ and a set of
+      tuples of entities at $S$ that is fixed by every order automorphism of the priorities. An
+      entity at $S$ consists of a table as in [[homogeneous-priority-tables]] and an independent
+      entity at $R$. The arrow $g$ takes an entity at $S$ to that second component. The arrow
+      $h$ takes an entity $x$ at $R$ to the one whose table has the second component of $x$
+      everywhere and whose own second component is $x$. A proposition at $R$ is thus given by
+      two truth values, so there are four of them. The model is not literally an
+      [[action-model|action model]], because a single letter acts on tables but not on entities.
+      The evaluation point is $R$.
 arguments:
 - id: priorities
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi

@@ -22,21 +22,40 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  A return remembers the input, so Functional Choice survives even when
-  homogeneity makes the proposition algebras finite. Joins of invariant
-  names give Boolean Completeness locally at all types. CH changes, new
-  subsets defeat higher-type Atomicity, and starting in L also changes
-  whether every real is constructible.
+  Adds an arrow back to the ground to a model like those of [[stitched-forcing]], in which the
+  ground keeps only names that are invariant under the symmetries of the forcing. Since the
+  forcing side remembers the whole ground entity, Functional Choice holds; since the names are
+  invariant, there are only finitely many propositions. So Functional Choice, Boolean
+  Completeness and □Atomicity($t$) are compatible with contingency about CH.
 group: entrances-through-forcing-extensions
 meets:
   split: Each forcing-side object retains its whole ground component and the entrance names are invariant.
 settings:
   construction:
     text: >-
-      Use a ground evaluation and a homogeneous forcing evaluation with split transports. At each
-      relational type the ground domain consists of a ground extension and an invariant name for a forcing
-      extension; the forcing domain consists of a ground-domain element and an arbitrary local extension.
-      Individuals form the same sufficiently large ground set at both evaluations.
+      There are two objects, the ground $r$ and its forcing extension $s$. Let $A$ be a complete
+      Boolean algebra that reverses the truth value of CH: if CH holds, use the forcing that
+      adds $\aleph_2$ Cohen reals, and if CH fails, the collapse of the continuum onto
+      $\omega_1$ by countable partial functions. In both cases the automorphisms of $A$ that are
+      used fix only its zero and unit elements. There are arrows $i:r\to s$ and $j:s\to r$ with
+      $ji=1$, so that $ij$ is an idempotent loop at $s$. The individuals at both objects are the
+      members of an infinite ordinal $K$ with at least $|A^\omega|$ members, and both arrows fix
+      them.
+
+
+      At $s$ everything is computed in the Boolean-valued universe $V^A$. A relational entity at
+      $r$ consists of an extension, which may be any set of tuples from $r$, and a name for its
+      extension at $s$, which may be any name for a set of tuples from $s$ that is invariant
+      under the automorphisms of $A$. A relational entity at $s$ consists of an entity from $r$,
+      to which $j$ carries it, and an extension, which may be any set of tuples from $s$. The
+      arrow $i$ carries an entity of $r$ to that same entity paired with the set that its name
+      denotes. Thus there are four propositions at $r$ and eight at $s$.
+
+
+      The model is evaluated at $r$. Constants of type $e$ denote zero, and relational constants
+      denote the top element of their type. Since truth at $s$ takes values in $A$, this is not
+      literally an [[action-model|action model]]. Carrying out the construction in a countable
+      transitive model, with one copy of $s$ for each generic filter, gives one.
 sigma_scope: Any standing signature, with individual names denoting zero and relational names
   denoting top. All Functional Choice instances are included. Non-contingency of CH fails
   at $e$ and relational Atomicity fails at $(et)t$.

@@ -16,15 +16,29 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A return tests whole tuples, forcing finite bounds on weakly rigid and inextensible extensions.
-  Erasing sites in equivalence classes still defeats Transversal even though every current extension
-  has a weakly inextensible spelling.
+purpose: >-
+  Combines the arrows of [[partial-class-isomorphisms-with-terminals]] with a stack of entrances
+  and returns compared modulo an ultrafilter, as in [[linear-atomic-stack]]. It is designed to
+  have [[necessary-finite-inextensibility-r]], [[necessary-finite-weak-rigidity-r]],
+  [[necessary-weakly-inextensible-comprehension-r]] and [[necessary-atomlessness]] while
+  [[transversal-r]] fails. The stack lets one new tuple be excluded at each of infinitely many
+  entrances; the erasures let a symmetry move the class chosen by a proposed transversal.
 group: erasures-and-surviving-classes
 settings:
   construction:
-    text: At one object combine partial class isomorphisms deleting countably many sites with a stack
-      of entrances and returns. Use countably pinned equivariant tables modulo agreement on trees retaining
-      ultrafilter-many entrances.
+    text: >-
+      There is one object. The structure is a set of size $\aleph_1$ with an equivalence
+      relation having $\aleph_1$ classes of size $\aleph_1$. An erasure removes any countable
+      set of points. An arrow pairs an erasure with a word in letters $H_0,H_1,\dots$ and $R$;
+      read from left to right, an entrance $H_i$ immediately followed by the return $R$
+      cancels. Pins are countable. The individuals are the natural numbers, fixed by all
+      arrows.
+
+
+      This is not literally an [[action-model]]. Two assignments of extensions count as the
+      same entity when they agree on a *broad tree* of words: one containing the empty word
+      and, with each word in it, that word followed by $R$ and by $H_i$ for almost all $i$, in
+      the sense of a fixed free ultrafilter. Relational constants denote top.
 sigma_scope: any Σ
 arguments:
 - id: construction

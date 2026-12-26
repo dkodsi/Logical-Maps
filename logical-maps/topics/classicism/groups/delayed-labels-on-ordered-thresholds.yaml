@@ -1,28 +1,89 @@
 id: delayed-labels-on-ordered-thresholds
 name: Delayed labels on ordered thresholds
-about: The minimum threshold in a product preserves its first winning column and last winning label,
-  with columns identified by an ultrafilter.
-definition: Take a homogeneous line of thresholds with plain and tagged ranks. Compose by least rank,
-  retaining the first winning column and the last winning label. Use bounded tables with countable support
-  and agreement on an ultrafilter of columns at each threshold. Individuals form a singleton. {{sites}}
+about: >-
+  An arrow carries a threshold and one of two labels, and labels can be exchanged without
+  detection by arrows of low enough threshold. So no entity can single out one of the two labels
+  at every threshold, which makes Transversal, Relational Choice and Intensional Choice fail.
+  Almost all columns at each threshold are compared, as in [[ordinal-priority-cofinite-full]],
+  so that no infinite relation is weakly inextensible.
+definition: >-
+  Fix a dense linear order $I$ without endpoints in which every countable set has an upper
+  bound, every countable set of points above a point $b$ has a lower bound above $b$, and, for
+  any two points above $b$, some automorphism of $I$ takes one to the other and fixes everything
+  up to $b$. A *threshold* is a pair $(c,b)$ with $b<c$ in $I$, and thresholds are ordered
+  lexicographically; there is also one least threshold. Each $b$ in $I$ has two labels of its
+  own. Besides an identity, the arrows are of the following kind. Each has a threshold $(c,b)$,
+  one of the two labels of $b$, and either no column or a natural number as its column. When two
+  arrows are composed, the one of lower threshold decides; at the same threshold, an arrow with
+  no column counts as lower than one with a column, and between two of the same kind the column
+  of the first and the label of the second are kept. There is one individual.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples
+  of entities, the set at the identity being the actual extension; at thresholds above some
+  bound the set must be the same. The table must be [[external-support|supported]] by a
+  countable subset of $I$: it is fixed by the order automorphisms of $I$, and by the exchanges
+  of the two labels of finitely many points, that leave alone that subset and its labels. In
+  addition, for each $a$ in $I$ there must be some $v>a$ such that at thresholds $(c,b)$ with
+  $c\le v$ exchanging the two labels of $a$ makes no difference, either on the arrow or in the
+  sets. Two tables give the same entity when they agree at the arrows with no column and, at
+  each threshold separately, in almost all columns according to a fixed nonprincipal
+  ultrafilter. So this is not literally an [[action-model|action model]].
+
+
+  {{sites}}
+
+
+  Relational constants denote top.
 parameters:
   sites:
-    text: The choice of sites.
+    text: The objects, and the evaluation point.
     generate: true
     values:
       paired:
-        label: paired
-        text: Use the paired sites with a terminal exit and evaluate at $W$. Use top relation names.
+        label: two objects with an exit
+        text: >-
+          There are two objects, $W$ and $V$. Each comes with a set of points that are not
+          individuals: two points for each threshold and, at $V$ only, one more point $*$. There
+          is an arrow from $W$ to $V$ that keeps every point fixed. The other arrows described
+          above exist between any two of the objects, and each of them also keeps fixed the
+          points at lower thresholds and sends all others to one point, which is at or above its
+          own threshold (or is $*$). A table may also depend on where an arrow sends finitely
+          many points. From each object there is also an exit to
+          [[ordinal-priority-cofinite-full]] in its version with an ultrafilter, no symmetry and
+          one individual; an entity's component there must have the same extension at every
+          arrow, and the other arrows do not change it. The evaluation point is the identity at
+          $W$.
       line:
-        label: line
-        text: Use the one-site line with an absorbing bottom. Use top relation names.
+        label: one object
+        text: >-
+          There is one object, and the arrow of least threshold absorbs every other: composing
+          it with any arrow, in either order, gives the same arrow. The evaluation point is the
+          identity.
       recurrent:
-        label: recurrent
-        text: Use the paired sites without an exit and evaluate at $W$. Use top relation names.
+        label: two objects without an exit
+        text: >-
+          There are two objects, $W$ and $V$. Each comes with a set of points that are not
+          individuals: two points for each threshold and, at $V$ only, one more point $*$. There
+          is an arrow from $W$ to $V$ that keeps every point fixed. The other arrows described
+          above exist between any two of the objects, and each of them also keeps fixed the
+          points at lower thresholds and sends all others to one point, which is at or above its
+          own threshold (or is $*$). A table may also depend on where an arrow sends finitely
+          many points. The evaluation point is the identity at $W$.
       singleton:
-        label: singleton
-        text: Use the paired sites with exit and evaluate at $V$, which has an extra singleton block.
-          Use top relation names.
+        label: two objects with an exit, evaluated at the second
+        text: >-
+          There are two objects, $W$ and $V$. Each comes with a set of points that are not
+          individuals: two points for each threshold and, at $V$ only, one more point $*$. There
+          is an arrow from $W$ to $V$ that keeps every point fixed. The other arrows described
+          above exist between any two of the objects, and each of them also keeps fixed the
+          points at lower thresholds and sends all others to one point, which is at or above its
+          own threshold (or is $*$). A table may also depend on where an arrow sends finitely
+          many points. From each object there is also an exit to
+          [[ordinal-priority-cofinite-full]] in its version with an ultrafilter, no symmetry and
+          one individual; an entity's component there must have the same extension at every
+          arrow, and the other arrows do not change it. The evaluation point is the identity at
+          $V$.
 order:
 - delayed-labels
 arguments:

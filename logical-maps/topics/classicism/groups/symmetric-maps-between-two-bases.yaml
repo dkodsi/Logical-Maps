@@ -1,24 +1,43 @@
 id: symmetric-maps-between-two-bases
 name: Symmetric maps between finite and infinite bases
-about: With all maps of the specified kind, a finite prescription extends whenever it respects the distinguished
-  point, if any. This controls what can be forced by an occurrence at a finite base.
-definition: Use two bases, one finite and one countably infinite. Require finite source pins and target
-  equivariance. Transport takes a pin to its image. The union of the parameter pins determines the whole
-  transported parameters, so it pins abstractions. {{maps}}
+about: >-
+  [[symmetry-constraint|Symmetric ideally-full]] models with two objects, one with a finite set
+  of points and one with a countably infinite set, the arrows being all maps between them or all
+  that preserve a distinguished point. They are variations on [[symmetric-two-object-all-maps]].
+  Points outside a finite pin can always be sent anywhere, so what a proposition at the infinite
+  object requires never settles the behaviour of the remaining points.
+definition: >-
+  A [[symmetry-constraint|symmetric ideally-full]] model with two objects, one with a finite set
+  of points and the other with a countably infinite set of points. Arrows are maps between these
+  sets, composed as maps, and the pinning sets are the finite ones: an entity's extension at an
+  arrow depends only on the arrow's target and its values at finitely many points, and following
+  the arrow by a symmetry of its target moves the extension by that symmetry. {{maps}}
 parameters:
   maps:
-    text: Choice of maps and individual domains.
+    text: >-
+      The points, maps, symmetries, individuals and evaluation point.
     generate: true
     values:
       pointed:
-        label: pointed sets
-        text: Take all pointed maps between a singleton and a countably infinite pointed set. Individuals
-          are the base points. Use every pointed target permutation and evaluate at the singleton.
+        label: maps preserving a point
+        text: >-
+          The finite object has one point and each object has a distinguished point. The
+          arrows are all the maps that send distinguished point to distinguished point,
+          so there is just one arrow from the singleton to the infinite object and one
+          back, and going there and back is the identity of the singleton. The
+          symmetries are all permutations of the infinite set that fix its distinguished
+          point. The individuals are the points. The evaluation point is the identity
+          arrow of the singleton. The constants of Σ may denote any entities there; no
+          recorded verdict depends on the choice.
       all:
         label: all maps
-        text: Take every map between the bases, with a doubleton as finite base. The symmetry group is
-          trivial at the doubleton and full at the infinite base. Use singleton individual domains and
-          evaluate at the infinite base.
+        text: >-
+          The finite object has two points, and the arrows are all maps between the two
+          sets and from each to itself. The symmetries are all permutations at the
+          infinite object and only the identity at the finite one. There is a single
+          individual at each object, the points serving only for pinning. The evaluation
+          point is the identity arrow of the infinite object, and every constant of Σ
+          denotes the top element of its type.
         sigma_scope: any Σ
 order:
 - a-pointed-singleton-with-an-infinite-retracting-extension

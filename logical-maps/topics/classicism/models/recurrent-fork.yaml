@@ -36,12 +36,25 @@ arguments:
     remains an atom or becomes bottom. The fork separates local from necessary .3 and has a self-atom
     supported on its two tips, while no nonzero ground proposition supported only on the sequences contains
     a self-atom.
-purpose: Retaining ground labels recovers the inputs needed for Functional Choice and persistent copies
-  of both signs. The recurrent fork validates .3 locally but refutes its necessity.
+purpose: >-
+  Combines the ultrapower entrances of [[reduced-power-retraction]] with a tree on which two worlds
+  are incomparable. At the evaluation point .3 holds, with Functional Choice, Gallin Extensional
+  Comprehension and □Atoms are strong atoms; □.3 and □Self-atoms are atoms (type t) fail.
 group: forks-and-split-returns
 settings:
   construction:
-    text: At the ground site take a current extension and three sequences of extensions modulo
-      eventual equality, one for each node of a fork. Enter ultrapower copies of the fork along all free
-      ultrafilters. Local values retain a ground label, recovered by a return. Evaluate at the initial
-      ground site with singleton individuals and all relational constants bottom.
+    text: >-
+      There are four kinds of world: a ground world $R$, and worlds $F_0$, $F_u$ and $F_v$, of
+      which the first sees the other two and these do not see each other. There is one individual.
+      An entity of relational type at $R$ consists of an extension there and, for each
+      $j\in\{0,u,v\}$, a sequence of extensions at $F_j$, where sequences that agree from some
+      point on are identified. An entity at $F_i$ consists of an entity of $R$, its *label*, and
+      one extension for each $F_j$ that $F_i$ sees, itself included. An entity of $R$ then gives,
+      for each $n$, an entity of $F_i$: its label is the given entity and its extensions are the
+      $n$th terms of the sequences. So each free ultrafilter on $\mathbb N$ gives an arrow from $R$
+      to an ultrapower of $F_i$. There are also arrows from each $F_i$ to the $F_j$ it sees, and a
+      return to $R$ that reads the label. After an entrance all of this takes place in the
+      ultrapower, and further entrances form further ultrapowers; the objects are the finite
+      histories of such steps. Hence a proposition is necessary at $R$ iff it is true there and,
+      for each $j$, true at $F_j$ for all but finitely many $n$. Evaluation is at the initial $R$.
+      Relational constants denote the intension that is empty everywhere.

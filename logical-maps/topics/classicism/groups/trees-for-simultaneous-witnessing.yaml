@@ -1,45 +1,74 @@
 id: trees-for-simultaneous-witnessing
-name: Trees for simultaneous witnessing
+name: Witness trees
 about: >-
-  Use branches for simultaneous witnesses. Some constructions realize finite fragments
-  and then use compactness. The trees of clusters instead fit all requests into
-  disjoint child cones, with an independent support level at each node.
+  Models in which each constant of Σ can meet many demands at once, because the objects form a
+  tree: the witnesses demanded are copied onto disjoint subtrees, and a constant behaves on each
+  as its own witness there requires ([[gluing]]).
+
+
+  In all but one member the tree is finite and every intension is admitted. A finite list of
+  instances of Witnessed Possibility, or of Possibly Witnessed Possibility, then holds in a tall
+  enough tree, and compactness gives a model of all of them. These members follow
+  [[ultraproduct-finite-binary-trees]] and differ in what is placed at each vertex or below the
+  leaves. In [[independent-diagonal-witness-root]] the tree is infinite and one model meets all
+  the demands without compactness, at the price of a restriction on the relational entities.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects and arrows, the individuals and the relational entities.
     generate: true
     values:
       collision:
-        label: one terminal arrow merging individuals
+        label: one last arrow, merging individuals
         text: >-
-          Use one arrow from Y to Z. At the ordinary vertices the only individual is a.
-          At Y add b and c, both sent to one new individual at Z. Every map fixes a.
-          Every individual name starts at a.
+          Start with finite perfect binary trees. A vertex has one arrow to each of its
+          descendants, itself included. Below each leaf add two objects of its own, $Y$
+          and $Z$, with one arrow from the leaf to $Y$ and one from $Y$ to $Z$. Any vertex
+          above has a single arrow to $Z$ through that leaf. At the vertices of the tree
+          the only individual is $a$. At $Y$ there are two more, $b$ and $c$, which the
+          arrow to $Z$ sends to a single new individual, and $a$ is fixed by every arrow.
+          Every individual constant denotes $a$.
         sigma_scope: Σ includes an individual constant and a relational constant.
         requires: [leaf-diagram]
       singleton:
         label: one individual
-        text: Use two parallel arrows from Y to Z and one individual throughout.
+        text: >-
+          Start with finite perfect binary trees. A vertex has one arrow to each of its
+          descendants, itself included. Below each leaf add two objects of its own, $Y$
+          and $Z$, with one arrow from the leaf to $Y$ and two parallel arrows from $Y$ to
+          $Z$. Any vertex above has a single arrow to $Z$ through that leaf, since the two
+          arrows from $Y$ agree after the arrow from the leaf. There is one individual
+          throughout.
         requires:
         - leaf-diagram
       naturals:
         label: natural numbers
-        text: Use two parallel arrows from Y to Z. Give each vertex natural numbers, with the
-          two child maps the projections of a bijection onto pairs and identity maps at the leaves and beyond.
+        text: >-
+          Start with finite perfect binary trees. A vertex has one arrow to each of its
+          descendants, itself included. Below each leaf add two objects of its own, $Y$
+          and $Z$, with one arrow from the leaf to $Y$ and two parallel arrows from $Y$ to
+          $Z$. Any vertex above has a single arrow to $Z$ through that leaf, since the two
+          arrows from $Y$ agree after the arrow from the leaf. The individuals at every
+          object are the natural numbers. The arrows from a vertex to its two children are
+          the two projections of a bijection of the natural numbers with their pairs, and
+          the arrows below the leaves are identity maps.
         requires:
         - leaf-diagram
       mixed:
         label: singleton root and two kinds of cluster
         text: >-
-          Start with a singleton root. Give every node both singleton children and
-          Cantor children, $\kappa$ of each kind.
+          The objects are the points of the *clusters* placed at the nodes of an infinite
+          tree. A cluster is a single point or a copy of Cantor space. The root's is a
+          single point, and every node has $\kappa$ children of each of the two kinds. The
+          model is evaluated at the root.
         requires: [independent-clusters]
       homogeneous:
         label: homogeneous Cantor tree
         text: >-
-          Use a Cantor cluster at every node, with $\kappa$ children at each node.
-          Evaluate at the all-zero point of the root cluster.
+          The objects are the points of the *clusters* placed at the nodes of an infinite
+          tree. Every cluster is a copy of Cantor space, and every node has $\kappa$
+          children. The model is evaluated at the all-zero point of the root's cluster.
         requires: [independent-clusters]
 order:
 - involutions-throughout-binary-trees

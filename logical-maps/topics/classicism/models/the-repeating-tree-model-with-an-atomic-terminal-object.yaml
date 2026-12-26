@@ -1,5 +1,5 @@
 id: the-repeating-tree-model-with-an-atomic-terminal-object
-name: The repeating-tree model with an atomic terminal object
+name: The repeating-tree model with an atomic sink
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,14 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Repetition and tree symmetries preserve Boolean Completeness and Inextensible Comprehension
-  throughout. The crossing arrows give a self-atom that splits at the root, while a terminal atom splits
-  when transported along an idempotent and so is no self-atom.
-definition: A two-object action model with free-word loops at the root and a full terminal object with
-  monoid $(\mathbb R,+)\times\{1,d\}$, $d^2=d$. Root intensions repeat at cofinitely many children of
-  every word and have hereditary tree-symmetry supports, with the two conditions governed by a common
-  finite-set labelling of the tree. Evaluate at the root identity, with singleton individual domains
-  and empty relational constants.
+purpose: >-
+  A new two-object construction, whose root combines a finite-support condition with the
+  requirement that almost all letters repeat what came before. It is designed to combine
+  Atomlessness, □Boolean Completeness, □Inextensible Comprehension and Second-Order Analytic
+  Necessitism with the failure of Self-atoms are atoms and of □Atoms are self-atoms (type t). The
+  proposition true just at the arrows $(w,1_H)$ to the sink becomes an atom wherever it is true,
+  but splits at the root.
+definition: >-
+  Let $I$ be a countably infinite alphabet. The root $A$ has the finite words over $I$ as loops.
+  The other object, $B$, has as loops the monoid $H=(\mathbb R,+)\times\{1,d\}$ with $d^2=d$. The
+  arrows $A\to B$ are the pairs $(w,h)$ of a word, traversed first, and an element of $H$; nothing
+  returns. There is one individual at each object. An entity of relational type is given by an
+  extension at each arrow out, and transport is precomposition; at $B$ every such profile is
+  admitted. At $A$ admission is governed by a *template*, a function $T$ assigning to each word a
+  finite set of letters, such that the values of $T$ after $wi$ are the same as after $w$ whenever
+  $i\notin T(w)$. An entity is admitted when some template $T$ satisfies two conditions: its
+  transports along $wi$ and along $w$ are the same whenever $i\notin T(w)$; and it is fixed by
+  every automorphism $g$ of the tree of words that, at each word $w$, fixes the letters in $T(w)$
+  and, for all but finitely many letters $i$, acts below $wi$ as it does below $w$. (Automorphisms
+  act on words, hence on arrows and on tuples in extensions, leaving $h$ in $(w,h)$ unchanged.)
+  Relational constants have empty extensions. Evaluate at the identity of $A$.
 sigma_scope: The fixed countable relational signature $\Sigma$; all relational types, all countability
   parameters, and every finite represented-power arity.
 arguments:

@@ -15,12 +15,25 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A return records the original input, allowing an operation to recover its chosen output. Potential
-  Infinity of propositions holds throughout, yet no stage has an infinite propositional domain.
+purpose: >-
+  The version of [[trivial-returns]] with cyclic loops, but with all the natural numbers as
+  individuals at every site. The return recovers the original root entity, which gives
+  Functional Choice. The sites have finitely many propositions, but unboundedly many, so
+  Potential Infinity of propositions is necessary although no object has infinitely many
+  propositions.
 group: growth-with-returns
 settings:
   construction:
-    text: Evaluate the two-site construction with growing stages and the given return at W.
+    text: >-
+      There is a root $W$ with one individual, and a stage $V(k)$ for each of a chain of
+      increasing sizes $k$, integers of successive elementary extensions of the universe
+      of sets, chosen by a free ultrafilter $U$ on the positive integers. The individuals
+      at $V(k)$ are the natural numbers. The loops at $V(k)$ form the cyclic group of
+      order $k$. At a relational type an entity of $W$ is an extension at $W$ and the
+      [[reduced-returns|germ]] of a function giving an extension at $V(y)$ for each size
+      $y$. An entity of $V(k)$ is an arbitrary extension for each loop together with an
+      entity of $W$. The entrance to $V(k)$ gives every loop the value of the germ at $k$
+      and keeps the original root entity; the return reads that entity. Evaluate at $W$.
 sigma_scope: any Σ
 arguments:
 - id: construction

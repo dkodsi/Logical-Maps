@@ -15,14 +15,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A later site admits a rigid subrelation selecting one point from each pair. No earlier finite
-  support can choose those points, so Rigid Power fails there even though the return gives Functional
-  Choice at the root.
+purpose: >-
+  Adds to [[trivial-returns]] a further site $S$ after each entrance, with an infinite set of
+  individuals divided into pairs. At the first site $V$ relations have finite support, so none
+  of them picks one individual from every pair, while at $S$ some do. These are new rigid
+  subrelations of a relation that was rigid at $V$, so Rigid Power fails there, although the
+  returns still give Functional Choice at the root.
 group: returns-to-a-distinguished-site
 settings:
   construction:
-    text: Add the ordinary step at each target in the returning family, allowing the new subrelation
-      in the proof.
+    text: >-
+      At each index there are two sites, with arrows $H:V\to S$ and a return to the root
+      $W$ from each. The individuals at $V$ and $S$ are the same: zero and countably many
+      disjoint pairs, whose members can be swapped independently in each pair; these swaps
+      are loops at both sites. At a relational type, an entity of $V$ consists of an
+      extension at $V$ and one at $S$, both with finite [[pins-and-supports|support]]
+      under the swaps, and an entity of the root. An entity of $S$ is any extension at
+      $S$, with no support condition, and an entity of the root. The map $H$ drops the
+      extension at $V$. A root entity is an extension at $W$ and a sequence of pairs of
+      extensions at $V$ and $S$, invariant under all swaps, taken modulo a free
+      ultrafilter on the positive integers.
 sigma_scope: any Σ
 meets:
   free-return: Use one free ultrafilter on the positive integers for the two invariant entrance rows before and after the ordinary step.

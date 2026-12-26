@@ -31,11 +31,36 @@ arguments:
   text: Inextensible coextensions can be empty in the cones realizing Possibility+. Partial returns on
     pins give the two-hat bound by ND. A new singleton at V separates 5-necessity from two-hat necessity
     by Barcan for 5-necessity.
-purpose: The canonical cones realize signature Possibility+ and can be left empty in inextensible copies.
-  Partial returns on pins give the implication from two-hat necessity to ND-necessity, while an extra
-  singleton separates 5-necessity from two-hat necessity.
+purpose: >-
+  Based on [[symmetric-integer-paired-stages]], with two objects in place of a sequence of stages,
+  and with exits that realize Possibility+ (signature Σ). Inextensible Comprehension is kept,
+  since a relation with given extension can be taken to be empty after every exit. Two-hat
+  necessity implies ND-necessity, but 5-necessity does not imply two-hat necessity, because the
+  second object has an individual that belongs to no pair.
 group: paired-sites-at-a-boundary-of-pure-theories
 settings:
-  construction: Use a site W of doublets, a site V with one extra singleton, and all block-preserving
-    maps, including collapses. Add canonical cones with all assignments into them. Use countably pinned
-    target-equivariant profiles at the paired sites. Evaluate at W.
+  construction: >-
+    Let $\kappa$ be uncountable and at least the number of constants of Σ. The individuals at
+    $W$, where the model is evaluated, form $\kappa$ disjoint pairs. Those at $V$ are the same
+    and one more, which stands alone; it and the pairs are called *blocks*. The arrows within
+    and between $W$ and $V$ are all functions that send each block into a block, possibly
+    merging pairs or the members of a pair.
+
+
+    For each consistent instance of the description schema of Possibility+ choose an action
+    model with an object $o$ at which it is satisfied. From $W$ and from $V$ there is an exit to
+    $o$ for every function from their individuals to those of $o$, with its continuations in
+    that model. A function between $W$ and $V$ followed by such an exit is the exit for the
+    composite function. No arrow returns.
+
+
+    A relational entity at $W$ or $V$ has an extension at each arrow to $W$ or $V$ and, for each
+    exit, an entity of the model it leads to. These must be determined by the arrow's values on
+    some countable set of individuals ([[pinning]]), and the extensions must be
+    [[symmetry-constraint|symmetric]] under the permutations of each object that respect its
+    blocks.
+
+
+    The individual constants denote distinct individuals of $W$. Each relational constant has an
+    empty extension at arrows to $W$ and $V$, and after each exit denotes what it should denote
+    in that model.

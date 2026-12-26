@@ -16,16 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Disjoint word cones supply the witnesses for Logical Necessity. Each word also carries a separate
-  ultrapower value, retaining countable propositional joins while the new numerical elements defeat
-  Arithmetic Necessitism.
+purpose: >-
+  The version of [[free-growth]] with a single individual and with ultrapowers in place of
+  growing stages. Conditions on the constants are satisfied after different first letters,
+  which gives Logical Necessity. Each word also has its own ultrapower, in which there are new
+  numbers of propositions, so Arithmetic Necessitism fails; joins of countably many
+  propositions still exist.
 group: shifts-with-observations-at-later-stages
 settings:
   construction:
-    text: Use free-word loops with a separate ultrapower germ at each word. A strict entrance evaluates
-      the selected germ at a fresh ultrapower index and makes both tables constant across words. Assign
-      the signature constants by splicing witnesses into disjoint first-letter cones. Individuals form
-      a singleton.
+    text: >-
+      There is one individual. The loops of each object are the words of a free monoid
+      with infinitely many letters. At a relational type an entity assigns to each word an
+      extension and a [[reduced-returns|germ]]: the class of a sequence of extensions
+      modulo a free ultrafilter on the natural numbers. The extension of the entity is its
+      entry at the empty word, and the loop for a word $w$ replaces the entry at $v$ by
+      the entry at $wv$. After each word $w$ there is also an arrow into the ultrapower of
+      the whole construction. It takes the germ at $w$, reads it as an extension there,
+      and gives every word that same extension and that same germ. The constants are given
+      values satisfying the required conditions after different first letters. Evaluate at
+      the empty word.
 sigma_scope: At the initial point for every instance of the fixed-signature Logical Necessity and Modal
   Freedom schemas. Scalar completeness and relational atomicity hold throughout. Arithmetic Necessitism
   fails at σ = t.

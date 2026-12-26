@@ -16,11 +16,32 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Singletons in the separate layers preserve atomicity, and the stack admits a strongest truth
-  at every site. The three universes still permit disagreement about arithmetic and the continuum hypothesis.
+purpose: >-
+  Varies [[priority-profiles-disagreeing-mathematics]], replacing the priority tables by the
+  tables of [[linear-atomic-stack]] at the root and in each component. The contingency of
+  arithmetic and of CH is kept, and now relations are necessarily atomic and there is
+  necessarily a strongest truth, which the priority tables exclude.
 group: small-algebras-and-internal-universes
 settings:
-  construction: Use the common root and the whole stack coordinates for the three universes.
+  construction: >-
+    The basic construction, carried out in a set universe, has the natural numbers as
+    individuals, letters $H_n$ and $R$, and the words on them, reduced by cancelling each
+    $H_nR$. A relational entity is a class of tables assigning an extension, any set of
+    tuples in the universe, to each reduced word. Two tables are identified when they agree
+    on a tree containing the empty word and, with each word, its continuation by $R$ and by
+    $H_n$ for $U$-almost every $n$, where $U$ is a fixed free ultrafilter. The entry at the
+    empty word is the actual extension. A proposition is necessary when it is true on such a
+    tree. A single $H_n$ does not act on the classes, so this is not literally an
+    [[action-model|action model]].
+
+
+    Three *components* are given by this construction inside countable models of Zermelo set
+    theory with Choice: one denying the consistency of that theory, one satisfying CH, and
+    one satisfying $\neg$CH. The root uses the construction in the actual universe, except
+    that a relational entity has also one entity of each component, chosen independently and
+    unchanged by the letters. So the root sees each component, and nothing returns.
+    Individuals of the root are all sent to zero. Evaluation point: the root. $\Sigma$ is
+    interpreted by zero and relations true of everything.
 sigma_scope: any Σ
 arguments:
 - id: construction

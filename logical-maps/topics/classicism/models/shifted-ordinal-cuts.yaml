@@ -17,9 +17,13 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: any Σ
-purpose: Shifting an ordinal cut defeats the implication from 5-necessity to two-hat necessity at a
-  reachable site. Without target equivariance fresh bits split the rows, whereas imposing equivariance
-  gives orbit atoms and permits Plenitude.
+purpose: >-
+  Modifies [[shifted-pair-stack]] by indexing the pairs by countable ordinals and collapsing only
+  whole final segments, and evaluates at a root all of whose arrows can be undone. It is designed
+  to have [[necessary-countable-boolean-completeness-t]] and [[distinctness-necessary-r]] at the
+  root while [[necessary-five-implies-two-hat-necessity]] fails, and to do so both with
+  [[necessary-atomlessness]] and, when a symmetry constraint is added, with
+  [[necessary-atoms-are-strong-atoms-r]] and [[plenitude-r]].
 group: entrances-to-shifted-ordinal-cuts
 settings:
   entrance: unrestricted

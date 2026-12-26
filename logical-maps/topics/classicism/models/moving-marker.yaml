@@ -16,13 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Finite bit decorations let every proposition lift along the three ordered sites. A property
-  tracking the new marker cannot lift, separating propositional from relational Barcan even with necessary
-  atomlessness.
+purpose: >-
+  Separates propositional from relational Barcan while Atomlessness and .3 are necessary. Arrows
+  carry binary digits, as in [[binary-shifts-with-a-new-individual]], which split every
+  proposition and let every later proposition be copied back. A property that tracks the new
+  individual of the middle object cannot be copied back, and Tame Rigidity fails for the same
+  reason.
 group: entrances-with-moving-markers
 settings:
   construction:
-    text: Use the ordered three-object system starting at W, with a moving individual at V.
+    text: >-
+      The objects are $W$, $V$ and $U$, in that order. Each has countably many ordinary
+      individuals, one of them called $0$, and $V$ has also a marked individual $*$. An arrow
+      consists of a function on individuals and an infinite sequence of binary digits; functions
+      are composed, and digits are added place by place without carrying. From an object to itself
+      the functions are the permutations that fix $0$ and, at $V$, also $*$. From an object to a
+      later one they are the injections that fix $0$ and send ordinary individuals to ordinary
+      ones; so $V\to U$ sends $*$ to an ordinary individual, and $W\to V$ misses it. A relational
+      entity assigns extensions to arrows. All assignments are admitted that are determined, for
+      each target, by the values of the function at finitely many individuals and by finitely many
+      digits, and that respect the permutations of the target (with all digits $0$). Evaluate at
+      $W$. Individual constants denote $0$, relational constants the top elements.
 sigma_scope: any Σ
 arguments:
 - id: construction

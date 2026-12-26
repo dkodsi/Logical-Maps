@@ -1,36 +1,75 @@
 id: erasures-and-surviving-classes
 name: Erasures and surviving classes
-about: An arrow can forget part of an ordered or partitioned input. A prescription on its surviving
-  part determines which further tests are possible.
-definition: '{{construction}}'
+about: >-
+  An arrow here is an isomorphism from part of a structure onto the whole of it. The points
+  outside its domain are *erased*, and those that survive are rearranged to fill the structure
+  again. So every arrow leads to a world with a full copy of the structure, but nothing that was
+  erased comes back. The erasures of an order remove an initial segment; those of
+  [[class-erasures]] remove countably many points of a set with an equivalence relation, as in
+  [[partial-class-isomorphisms-with-terminals]].
+definition: >-
+  Fix an infinite structure of [[words-and-coefficients|index points]], which are not individuals.
+  An *erasure* is an isomorphism from a part of the structure onto the whole of it. Erasures
+  compose as partial maps, so a point is erased by a composite if either step erases it. An entity
+  of relational type assigns to each outgoing arrow an extension over the domains at its target.
+  It must have a [[pinning|pin]], where agreement on a pin includes agreement about which points
+  are erased, and it must obey the [[symmetry-constraint|symmetry constraint]] for the
+  automorphisms of the structure.
+
+
+  {{construction}}
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The structure, the parts that may survive, and whatever the erasures are combined with.
     generate: true
     values:
       plain:
         label: plain order
-        text: At a single object use isomorphisms from final segments of the rationals onto the whole
-          order, with cuts having no endpoints. Relation tables have finite pins and are equivariant
-          under postcomposition by order automorphisms.
+        text: >-
+          There is one object and one individual. The structure is the rational order. The
+          part that survives an erasure is either the whole order or a final segment above
+          an irrational cut. Pins are finite. Relational constants denote top.
         requires:
         - plain
       pivots:
-        label: predecessor classes
-        text: Use the ordered erasure construction on a countable homogeneous order with an equivalence
-          relation on the predecessors of each point. Arrows and symmetries preserve the extra relations.
+        label: equivalence relations below points
+        text: >-
+          There is one object and one individual. The structure is a countable dense order
+          without endpoints, with an equivalence relation $E_a$ on the points below each
+          point $a$. It is homogeneous: whenever a finite substructure can consistently be
+          extended by one point, such a point exists. The part that survives an erasure is
+          either everything or a final segment with no least point, above an initial
+          segment with no greatest point. Pins are finite. Relational constants denote
+          top.
         requires:
         - plain
       centre:
         label: centre
-        text: Evaluate at S on the ordered-erasure fan, where a sequence of terminal tables need only
-          be eventually constant.
+        text: >-
+          There are three objects $R$, $S$ and $T$, with one arrow $i:R\to S$ and distinct
+          arrows $e_0,e_1,\dots$ from $S$ to $T$; the composites $e_n\circ i$ are distinct
+          too. Each arrow of the model is one of these, or an identity, paired with an
+          erasure of the rational order as in [[ordered-erasures]]; pairs compose
+          coordinatewise. There is one individual at each object. An entity has one finite
+          pin for all its extensions together. An entity at $S$ must have the same
+          [[coalesced-sum|whole value]] at $e_n$ for all sufficiently large $n$, and an
+          entity at $R$ the same whole value at $e_n\circ i$ for every $n$. Evaluate at
+          $S$. Relational constants denote top.
         requires:
         - centre
       entrance:
         label: entrance
-        text: Evaluate at R on a three-site fan multiplied by rational ordered erasures. The terminal
-          coordinates of an entrance profile are identical.
+        text: >-
+          There are three objects $R$, $S$ and $T$, with one arrow $i:R\to S$ and distinct
+          arrows $e_0,e_1,\dots$ from $S$ to $T$; the composites $e_n\circ i$ are distinct
+          too. Each arrow of the model is one of these, or an identity, paired with an
+          erasure of the rational order as in [[ordered-erasures]]; pairs compose
+          coordinatewise. There is one individual at each object. An entity has one finite
+          pin for all its extensions together. An entity at $S$ must have the same
+          [[coalesced-sum|whole value]] at $e_n$ for all sufficiently large $n$, and an
+          entity at $R$ the same whole value at $e_n\circ i$ for every $n$. Evaluate at
+          $R$. Relational constants denote top.
         requires:
         - centre
 order:

@@ -1,28 +1,59 @@
 id: paired-sites-with-a-common-endpoint
 name: Paired sites with a common endpoint
-about: Countably pinned tables are evaluated along block maps that preserve both members and are injective
-  on blocks away from finitely many defects.
-definition: '{{exit}}'
+about: >-
+  Three stages, each a set of doublets with up to two single points, are connected by arrows in
+  all directions that disturb only finitely many doublets, and all lead to a common end. The group
+  varies the end and whether a root is placed before the stages. Its models modify
+  [[symmetric-integer-paired-stages]], in having only three stages and allowing arrows with
+  finitely many irregularities. [[extensions-of-finite-defect-stages]] attaches other objects to
+  the same three stages.
+definition: >-
+  There are three *stages*, $-1$, $0$ and $1$. Each is a set of points in two parts, part $0$ and
+  part $1$, and each part contains $\aleph_1$ doublets (blocks with two points). Part $0$ also has
+  a one-point block at stages $0$ and $1$, and part $1$ has one at stage $1$ only. The arrows,
+  from each stage to itself and to both the others, are the functions that keep each point in its
+  part, send each block into a block, and, with finitely many exceptions, send doublets one-to-one
+  onto doublets, different ones to different ones. An entity at a stage assigns extensions to
+  these arrows. They must be [[pinning|pinned down]] by countably many points, and
+  [[symmetry-constraint|symmetric]] under the permutations of a stage that preserve its blocks and
+  parts. There is a single individual; the points are not individuals. Individual constants denote
+  it, and relational constants the universal relation.
+
+
+  {{exit}}
 parameters:
   exit:
-    text: The exit system.
+    text: >-
+      What follows the stages, what precedes them, and the evaluation point.
     generate: true
     values:
       terminal:
-        label: terminal
-        text: Use stages −1, 0 and 1 with one individual, countably pinned equivariant tables, and block
-          maps with finitely many defects. Adjoin one common terminal T with a full extensional hierarchy and
-          countably many incomparable immediate predecessors of T, reached uniquely from every
-          stage, with one free row per new point. Evaluate at 0.
+        label: common sink
+        text: >-
+          There is also a [[terminals|sink]] $T$, and countably many further objects from
+          which the only arrows are the identity and one arrow to $T$. Each stage has one
+          arrow to each of these objects and one to $T$. An entity at a stage has, besides
+          its extensions at the stages, an arbitrary extension at each of these objects
+          and at $T$. Evaluation is at stage $0$.
       invariant-cluster:
-        label: invariant cluster
-        text: Evaluate at R in the invariant entrance construction with the common terminal replaced
-          by a countable final cluster. The cluster has full tables and identical transports between
-          its sites.
+        label: root and final cluster
+        text: >-
+          After the stages come countably many further objects, with exactly one arrow
+          from each of them to each other and from each stage to each of them. Before the
+          stages comes a [[roots-and-entrances|root]] $R$ with one arrow to every other
+          object and only the identity to itself. An entity at $R$ has an arbitrary
+          extension at $R$ and at each of the final objects; its extension at each stage
+          must be invariant under all the symmetries of that stage. An entity at a stage
+          likewise has arbitrary extensions at the final objects. Evaluation is at $R$.
       invariant-terminal:
-        label: invariant terminal
-        text: Precede the paired sites and their common terminal by R with a single arrow to each. Evaluate
-          at R with unrestricted current rows and invariant projections to the ordinary sites.
+        label: root and common sink
+        text: >-
+          After the stages comes a [[terminals|sink]] $T$, with one arrow to it from each
+          stage. Before them comes a [[roots-and-entrances|root]] $R$ with one arrow to
+          every other object and only the identity to itself. An entity at $R$ has an
+          arbitrary extension at $R$ and at $T$; its extension at each stage must be
+          invariant under all the symmetries of that stage. An entity at a stage likewise
+          has an arbitrary extension at $T$. Evaluation is at $R$.
 order:
 - paired-terminal
 arguments:

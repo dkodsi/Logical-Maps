@@ -1,41 +1,45 @@
 id: doubled-passages
 name: Doubled passages
 about: >-
-  A terminal pair can be visible at the root and split into two copies along
-  a passage, or the entrance can hide the labels altogether. Varying the
-  intermediate site tests both the strength of self-atoms and which witnesses
-  a single name can realize.
+  Models with a root $r$, a last object $l$ whose loops form a group, and usually an object $b$
+  between them with two copies of its arrows to $l$. Which copy was taken is visible from $b$ but
+  not from $r$. At $b$, then, there is a self-atom that is not an atom, true at one arrow of each
+  copy, while at the root self-atoms may all be atoms, or be lacking altogether. The members
+  differ in the loops of the root and in which entities are admitted, and so in how much else
+  holds: Witnessed Possibility with a single constant, □Boolean Completeness, or Second-Order
+  Analytic Necessitism.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The passage structure and the action on the terminal arrows.
+    text: >-
+      The objects and arrows, the individuals and the relational entities, and the
+      interpretation of Σ.
     generate: true
     values:
       finite:
         label: finite intermediate site
         requires: [visible-pair]
         text: >-
-          Use root words with two visible and two fixed terminal arrows. A finite
-          intermediate site has two loops and two copies of the terminal pair.
-          Use full tables there and at the terminal. At the root erase all but
-          countably many dummy letters and designate the empty word.
+          There are three objects: a root $r$, a middle object $b$ and a last object $l$.
+          Both $b$ and $l$ have two loops, the identity and one that is its own inverse.
+          The four arrows from $b$ to $l$ are two copies of a pair exchanged by the loop
+          at $l$; the loop at $b$ makes no difference to them. The arrows from $r$ to $b$
+          record which of the four arrows to $l$ below they lead to, and one further bit.
       free:
         label: free intermediate paths
         requires: [visible-pair]
         text: >-
-          Use free paths at the root and intermediate site with two copies of the
-          terminal pair at the intermediate site. Every equivariant map of
-          terminal arrows in the reverse direction is available along an edge.
-          Erase all but countably many dummy letters on paths, and take full
-          terminal tables. Evaluate at the empty root path.
+          There are three objects: a root $r$, a middle object $b$ and a last object $l$,
+          which has two loops, the identity and one that is its own inverse. From $b$ to
+          $l$ there are four arrows: two copies of a pair exchanged by the loop at $l$.
+          The arrows within and between $r$ and $b$, in both directions, are freely
+          generated paths.
       direct:
         label: direct exits only
         requires: [visible-pair]
         text: >-
-          Use root words acting by all equivariant maps on two visible and two
-          fixed terminal arrows, with no intermediate site. Erase all but
-          countably many dummy letters on words and take full terminal tables.
-          Evaluate at the empty word.
+          There are two objects: a root $r$ and a last object $l$, which has two loops,
+          the identity and one that is its own inverse.
 conditions:
 - id: visible-pair
   text: >-

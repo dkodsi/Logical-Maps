@@ -16,13 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: An ultrafilter combines a choice of one tuple per occupied column into a single atomic forecast.
-  The resulting entrance has strong atoms and preserves atomicity throughout, while Inextensible Comprehension
-  fails at a later site.
+purpose: >-
+  Puts a root in front of a modification of [[ultrafilter-retraction]], in which the object with
+  the returning arrow also has an infinite sequence of shifts. It combines Strong Atomicity at the
+  root and □Atomicity with the failure of □Inextensible Comprehension. An ultrafilter turns a
+  choice of one tuple for each index into a single atom, but it also allows a property that holds
+  of each individual at almost every index and at each index misses one.
 group: shifts-over-limits
 settings:
-  construction: Use Z above the shifting site and the fixed-ultrafilter retraction. The forecast at Z agrees
-    with every sufficiently late shift.
+  construction: >-
+    Fix a free ultrafilter $U$ on $\omega$. There are three objects, $Z$, $s$ and $r$, each with
+    the elements of $\omega$ as individuals. An entity of relational type at $r$ is an actual
+    extension together with the class modulo $U$ of a sequence $(V_i)$ of extensions at $s$,
+    called here its *predicted extension*. An entity at $s$ is a sequence $A_0,A_1,\dots$ of
+    extensions at $s$, of which $A_0$ is the actual one, together with an entity at $r$. The
+    shift $L$ at $s$ drops $A_0$; the return $j:s\to r$ gives the entity at $r$. From $r$ one
+    reaches $s$ along $h_i$, which gives the constant sequence $V_i,V_i,\dots$ and the original
+    entity at $r$; so $jh_i=1$ and $Lh_i=h_i$. An entity at $Z$ is an arbitrary actual extension
+    together with an entity at $s$ such that, for some $D$, $A_n=D$ for all large $n$ and the
+    predicted extension is the class of the constant sequence $D$. This is not literally an
+    action model: the maps $h_i$ respect the term operations only for $U$-almost all $i$, and a
+    proposition at $r$ is necessary when it is true at $r$ and after $h_i$ for almost all $i$.
 sigma_scope: any Σ
 arguments:
 - id: construction

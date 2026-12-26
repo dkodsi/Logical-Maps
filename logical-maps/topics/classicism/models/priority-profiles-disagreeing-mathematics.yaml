@@ -21,14 +21,20 @@ group: priority-profiles-with-auxiliary-components
 settings:
   stack: broad
   construction: >-
-    Without extra letters put a priority model with natural-number individuals inside each of three countable models
-    of Zermelo set theory with Choice. One believes that theory inconsistent, and the other two
-    disagree on CH. A new priority root has ordinary natural numbers as individuals. Each
-    relational entity there carries, in addition to its priority profile, a whole denotation
-    from each of the three components. Truth uses the root row. Identity also tests the components.
+    There are no extra letters, and the individuals are the natural numbers. There are three
+    exits. They lead to copies of [[priority-profiles]], with natural numbers as individuals,
+    built inside three countable models of Zermelo set theory with Choice, one of which says
+    that this theory is inconsistent, while the other two disagree about the continuum
+    hypothesis. In each copy the natural numbers, the tables and the broad trees are those of
+    the model of set theory. An entity of the main object can have any entity of the same type
+    as its component at each exit. Every individual is sent to zero. Relational constants denote
+    top, and individual constants denote zero.
 purpose: >-
-  Necessary Finite Weak Inextensibility is compatible with disagreement on arithmetic,
-  analysis, second-order analysis and CH.
+  Adds to [[priority-profiles]] exits to three versions of the same model, built inside models
+  of set theory that disagree with one another. Designed to show that □Finite Weak
+  Inextensibility is compatible with the failure of Necessity of Arithmetic, of both necessities
+  of analysis, and of Non-contingency of the Continuum Hypothesis; ordinary extensional models
+  at the exits would have destroyed □Finite Weak Inextensibility.
 sigma_scope: "any Σ"
 arguments:
 - id: individuals

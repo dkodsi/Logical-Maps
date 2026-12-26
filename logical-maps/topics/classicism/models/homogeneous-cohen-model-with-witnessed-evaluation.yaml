@@ -16,17 +16,32 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Cohen homogeneity settles every closed sentence in the signature, and a countable elementary
-  restriction allows an ultrafilter that witnesses quantifiers. The new real still prevents a rigid
-  structure from representing all reals necessarily.
+purpose: >-
+  Varies [[mixed-boolean-model-with-infinitely-many-individuals]] by using the Cohen algebra by
+  itself, without a two-element factor. The symmetries of the Cohen algebra settle every closed
+  sentence of the signature, giving No Contingency(Σ), while the Cohen real makes Analytic
+  Necessitism fail. Without the two-element factor there is no designated atom at which to
+  evaluate, so an ultrafilter chosen to supply witnesses is used instead.
 group: boolean-valued-extension-tables
 settings:
   construction:
     text: >-
-      Use the full Boolean-valued relational hierarchy over the Cohen algebra RO(Add(ω,1)), with
-      individuals ω, crisp identity, individual constants zero and relational constants top. Take the restriction
-      to a countable elementary substructure containing the interpretation, and designate an ultrafilter
-      meeting all its quantifier-witness requirements.
+      Let $B$ be the complete Boolean algebra of the forcing that adds one Cohen real. Each type
+      has a single domain. The individuals are the natural numbers, the propositions are the
+      elements of $B$, and at every other type the domain contains all functions of the
+      appropriate kind. Quantifiers are interpreted by joins and meets in $B$; an identity has
+      the value top or bottom according as it is true or false; and $\Box p$ is top if $p$ is
+      top, and bottom otherwise. Constants of type $e$ denote zero, and relational constants
+      denote the top element of their type.
+
+
+      To obtain ordinary truth values, pass to a countable elementary substructure of this
+      structure. Choose an ultrafilter on its algebra which, whenever it contains the value of
+      an existential statement with parameters from the substructure, also contains the value of
+      some instance. A proposition is true when it belongs to the ultrafilter, and necessary
+      when it is top. This is not literally an [[action-model|action model]]. The set of all
+      such ultrafilters, each seeing every other, gives an equivalent model with ordinary
+      worlds.
 sigma_scope: All admitted types and the full fixed signature Σ for the positive schemas. Both negative
   principles fail at σ=t, the second-order principle for every n≥1.
 arguments:

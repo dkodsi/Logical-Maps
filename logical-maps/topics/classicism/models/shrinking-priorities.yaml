@@ -16,12 +16,21 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A separate exit shrinks an infinite individual domain to a singleton. Priority rows split nonzero
-  relations on both sides, preserving necessary atomlessness through the loss of Potential Infinity
-  for individuals.
+purpose: >-
+  Adds to [[ordinal-priority-cofinite-full]] an exit to a copy of itself with only one individual.
+  □Atomlessness survives, since nonbottom relations can be split on both sides, while the Axiom of
+  Infinity (type e) holds without □Potential Infinity (type e).
 group: shrinking-exits
 settings:
-  construction: Use the shrinking priority construction in the second part of the proof.
+  construction: >-
+    The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
+    reduces to its first move of least priority. The individuals are countably infinite in number
+    and fixed by the moves. An entity of relational type is a table of arbitrary extensions, one at
+    the identity and one at each move, equal to the actual extension above some countable priority;
+    tables are identified when, at each priority, they agree at all but finitely many columns. There
+    is one exit, to the same construction on a single individual. An entity at the source also has
+    an arbitrary entity there as its value at the exit, which no move changes. Evaluation is at the
+    source. It is an interpretation of the terms and not literally an [[action-model|action model]].
 sigma_scope: any Σ
 arguments:
 - id: construction

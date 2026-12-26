@@ -1,55 +1,83 @@
 id: symmetric-cohen-diagrams
 name: Symmetric Cohen diagrams
 about: >-
-  There are two ways to exclude real structures. A fresh generic class
-  supplies a real outside any proposed common support. A conditional
-  flip forces a unique code to be fixed and moved by the very same map.
-  Vary the returns and exits to change the available choices and numbers.
+  Boolean-valued models in which no world has a real number structure, so that Analytic
+  Necessitism and Second-Order Analytic Necessitism hold vacuously. The two members secure this
+  by different symmetry conditions. In [[cohen-classes-on-priority-profiles]] the entities of a
+  supposed real number structure would all depend on the same countably many labels, and a real
+  attached to some other label escapes them. In
+  [[symmetric-cohen-hierarchies-with-an-arithmetic-exit]] an entity that uniquely represents a
+  certain set of numbers would have to be both fixed and moved by one symmetry, which flips one
+  generic bit on condition that another has the value one. Varying the later worlds then changes
+  which principles about choice, numbers and rigidity hold.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The word operations or the individual domains of the two Boolean hierarchies.
+    text: The words and rules, or the individuals of the two hierarchies.
     generate: true
     values:
       priority:
-        label: priority stacks
+        label: priority words
         requires: [partition-words]
         text: >-
-          Use the broad stacks of [[priority-profiles]] with a single
-          individual and no exits. Give every relation name the top profile.
+          The worlds are words in the letters $H_{i,n}$ and $R_i$, for natural numbers $i$ and
+          $n$; the number $i$ is the *priority* of the letter. As in [[priority-profiles]], what
+          follows any word in the table of a relational entity obeys three rules. All letters
+          above some finite priority leave it unchanged. $H_{i,n}$ followed at once by $R_i$
+          also leaves it unchanged. And after $H_{i,n}$, every letter of priority greater than
+          $i$ leaves it unchanged. There is one individual, and relational constants denote the
+          top element of their type.
       frames:
-        label: two restricted exits
+        label: priority words with two further models
         requires: [partition-words]
         text: >-
-          Use the priority stacks on natural-number individuals with one
-          whole coordinate for the hidden limit and one for the pair
-          injections and collapses. Map individuals to the sole individual
-          and to zero respectively. Use zero and top names.
+          The worlds include words in the letters $H_{i,n}$ and $R_i$, for natural numbers $i$
+          and $n$, obeying the three rules of [[priority-profiles]], with the natural numbers as
+          individuals. In addition an arrow leads from each word to each of two further models,
+          built with the same Boolean values: one on the worlds of [[hidden-limit-discrete]],
+          with one individual, and one on those of
+          [[finite-support-pair-injections-or-collapses]], with the natural numbers as
+          individuals. Each relational entity includes an arbitrary entity of each of these
+          models, to which these arrows carry it, and which the letters do not change. All
+          individuals are carried to the sole individual of the first, and to zero in the
+          second. Constants of type $e$ denote zero, and relational constants denote the top
+          element of their type.
       satellite:
-        label: compulsory return
+        label: return after every departure
         requires: [partition-words]
         text: >-
-          Give each entrance the same satellite destination and each
-          satellite a compulsory return. An entrance followed by the
-          return restores the original object. Take a single individual
-          and top relation names.
+          There are two objects, a base object $o$ and a *satellite* $s$. Infinitely many
+          letters $h_0,h_1,\dots$ lead from $o$ to $s$, and one letter $r$ leads from $s$ back
+          to $o$. An entity at $s$ is a pair consisting of a table there and an entity at $o$,
+          to which $r$ carries it. An entity at $o$ consists of a table there and a table at $s$
+          for each $h_n$, two such being identified when their tables at $o$ are the same and
+          their tables at $s$ are the same for all but finitely many $n$. An entity of $o$ is
+          carried by $h_n$ to its $n$-th table paired with itself, so $h_n$ followed by $r$ is
+          the identity. There is one individual, and relational constants denote the top element
+          of their type.
       free:
-        label: free exits
+        label: a return and free letters
         requires: [partition-words]
         text: >-
-          With one individual use a single priority, and add compulsory
-          unindexed letters on whose sectors the names can realize prescribed
-          diagrams. Use compactness for arbitrary signatures.
+          The worlds are words in three kinds of letter: departures $h_0,h_1,\dots$, one return
+          $r$, and further letters $l_0,l_1,\dots$. The only rule on the table of a relational
+          entity is that $h_n$ followed at once by $r$ leaves what follows unchanged. A broad
+          set of words may omit finitely many of the departures after each word it contains, but
+          none of the other letters. There is one individual. For a countable signature, each
+          $l_m$ is reserved for one consistent description of finitely many constants, and the
+          constants are [[gluing|glued]] so that they satisfy it after $l_m$. For larger
+          signatures the model is obtained by compactness.
       infinite:
-        label: infinite individual domain
+        label: infinitely many individuals
         requires: [symmetric-clusters]
         text: >-
-          Use the natural numbers of each ground, identified by a bijection
-          preserving zero. Interpret individual names by zero.
+          The individuals of the source are the natural numbers, and those of the target are the
+          natural numbers of its own universe. These are matched by a bijection that preserves
+          zero. Constants of type $e$ denote zero.
       singleton:
-        label: singleton individual domain
+        label: one individual
         requires: [symmetric-clusters]
-        text: Use the same singleton at both sites, including for individual names.
+        text: The source and the target have one individual, which every constant of type $e$ denotes.
 conditions:
 - id: partition-words
   text: >-

@@ -47,18 +47,31 @@ references:
 group: extensions-of-the-two-stack-construction
 settings:
   construction: fixed
-purpose: Even [[necessary-barcan-r]] and [[necessary-modalized-relational-choice-r]] together are compatible
-  with necessary failure of each instance of [[transversal-choice-r]] and [[transversal-r]], in a model
-  satisfying [[necessary-atomlessness]] and [[necessary-truths-are-nd-necessary]].
+purpose: >-
+  Varies [[realizability-two-stack-bottoms]] by letting entities depend on a finite word, which
+  necessity can lengthen. □BF, □Truths are ND-necessary and □Atomlessness then hold together with
+  □Modalized Relational Choice, although Transversal Choice and Transversal still fail, necessarily
+  and at every type.
 sigma_scope: any Σ
 definition: >-
-  Use Fitelson's [[realizability-two-stack-bottoms|two-stack construction]] with the
-  program codes and decoder of the write-up. Guard the auxiliary box by the orientation
-  of the two Boolean atoms. Give each profile a finite word parameter with letters in
-  $\omega_1\times\omega\times\mathcal C$, where $\mathcal C$ is the ground set of bounded-set
-  codes. Require a bound below which the letters determine the value. Compare profiles
-  under the guarded box on all words and related arguments. Read truth at the empty
-  word and shift arguments by prefixing the word in application.
+  Start from the realizability model $M$ of [[realizability-two-stack-bottoms]], with a few more
+  program constants, whose necessity is written $\Box_0$. A *word* is a finite sequence of letters
+  in $\omega_1\times\omega\times\mathcal C$, where $\mathcal C$ is the set of codes for bounded sets
+  used there.
+
+
+  An entity of relational type is a table giving a truth test for each word and each tuple of
+  arguments; an individual is a table for each word and each code. In either case there must be a
+  countable ordinal such that letters whose first component is at or above it make no difference.
+  Two tables give the same entity if it is $\Box_0$-necessary, given a fixed choice between the two
+  atoms of a four-element Boolean algebra of $M$, that they agree at every word on related
+  arguments.
+
+
+  A formula is evaluated at the empty word, and at another word by first shifting its parameters by
+  that word; so words behave like the arrows of a free monoid. A proposition is necessary if
+  $\Box_0$-necessarily, given that choice, it is true at every word. It is a model in the general
+  sense, not an [[action-model|action model]].
 arguments:
 - id: truth-codes
   choice: uses

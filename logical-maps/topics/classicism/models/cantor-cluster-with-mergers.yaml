@@ -18,9 +18,12 @@ references:
   locator: §1.3, the definition of C
 sigma_scope: any Σ
 arguments: []
-purpose: Clopen partition symmetries give an atomless cluster and countable joins throughout. Merging
-  continuations makes propositional atoms lose strength even though atoms remain self-atoms, while a
-  terminal swap preserves propositional strength but splits a higher-type atom.
+purpose: >-
+  Puts a Cantor cluster, whose propositions are its clopen sets, in front of a Cantor family of copies of a
+  small finite diagram. The cluster is designed to give Atomlessness and necessary Countable Boolean
+  Completeness; the diagram decides which principle about atoms fails later. When two continuations merge,
+  an atom among propositions can fail to be a strong atom while remaining a self-atom. In the version with a
+  swap, propositional atoms remain strong, but an atom of a higher type divides.
 group: cantor-clusters-with-finite-exits
 settings:
   exit: merger

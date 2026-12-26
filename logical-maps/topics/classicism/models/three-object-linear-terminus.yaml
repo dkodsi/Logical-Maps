@@ -1,5 +1,5 @@
 id: three-object-linear-terminus
-name: A linear three-object model with a finite terminus
+name: A linear three-object model with a finite sink
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -20,19 +20,33 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  The first two points disagree about arithmetic despite agreeing on CH. Adding a finite
-  last point makes Arithmetic Necessitism hold at the same time. Surjective transport and
-  inverse-image lifts preserve Barcan and the rigidity of rigidity everywhere on the chain.
+  Like [[finite-exits-with-arithmetic-disagreement]], it makes Arithmetic Necessitism hold
+  vacuously, by a finite last world, while Necessity of Arithmetic fails; here the worlds form
+  a chain of three, so that .3, Grzegorczyk's principle and Boolean Completeness for
+  propositions are necessary, and both infinite worlds agree about CH. Every transport is onto
+  and every rigid relation lifts along it, which gives necessary Barcan and the necessary
+  rigidity of rigidity.
 group: arithmetic-comparisons-through-exits
 settings:
   construction:
     text: >-
-      The thin three-object action category a < b < c, with a full singleton-individual terminal
-      model at c, a Henkin two-object tail at b < c chosen by arithmetical incompleteness, and unrestricted
-      current extensions with arbitrary admitted continuations at a. Individual transport from a to b is
-      the identity. The tail has surjective transports, all propositional truth patterns, and lifts by inverse
-      image of terminal relations.
-      The first two points use the same CH verdict as the ambient universe.
+      A [[modal-model|modal model]] with three worlds $a<b<c$. The world $c$ is an
+      [[terminals|extensionalist sink]] with one individual and full domains, so every
+      type is finite there. A relation at $b$ is a pair of an extension at $b$ and a
+      relation at $c$, and a relation at $a$ is a pair of an extension at $a$ and a
+      relation at $b$; transport reads the second member. At $a$ every such pair is
+      admitted. The individuals at $a$ are those at $b$, which are infinitely many.
+
+
+      Not every pair is admitted at $b$. The part of the model on $b<c$ is a Henkin model
+      of a recursively axiomatized theory $T$, obtained from the completeness theorem. $T$
+      requires that transport to $c$ be onto at every type; that, for each relation $Y$ at
+      $c$, the pair of its inverse image and $Y$ be admitted; that all four propositions
+      on $b<c$ be admitted; that arithmetic for properties of individuals satisfy the
+      Peano conditions at $b$; and that real number structures there have the verdict on
+      CH that holds in the universe in which the model is built. $T$ has a model with
+      standard arithmetic, so it leaves some true arithmetical sentence unproved; the tail
+      is chosen to deny one. Evaluation point: $a$.
 sigma_scope: Any admitted signature with individual constants assigned a fixed source individual
   and relational constants assigned bottom. All positive schemas hold at every indicated type; the arithmetic
   counterinstance is at σ = e.

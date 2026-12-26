@@ -15,13 +15,29 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A root tag preserves Functional Choice through a second retraction. Inside that retraction
-  a moving omission defeats weak inextensibility after transport, so Tame Rigidity fails at a reachable
-  point.
+purpose: >-
+  Adds to [[trivial-returns]] a second [[loops-and-returns|retraction]] inside each entrance:
+  from the site $V$ one can go on to $S$ and come back. At the root the return still gives
+  Functional Choice. At $V$, comparing the ways back from $S$ modulo an ultrafilter makes it
+  possible to omit a different member of an infinite relation at each index, so Tame Rigidity
+  holds at the root but not necessarily.
 group: returns-to-a-distinguished-site
 settings:
   construction:
-    text: Use the returning family with a retraction inside each entrance.
+    text: >-
+      At each index there is a site $V$, with an arrow $H:V\to S$ and arrows $L_k:S\to V$
+      for each positive integer $k$. Both sites have the natural numbers as individuals,
+      unchanged by these arrows, and both return to the root $W$. Let $a$ stand for an
+      entity of the root. At a relational type an entity of $V$ is $(P,Q,a)$, with $P$ an
+      extension at $V$ and $Q$ one at $S$. An entity of $S$ is $(Q,[g],a)$, where $Q$ is
+      an extension at $S$ and $g$ is a sequence of pairs of extensions at $V$ and $S$. An
+      entity of the root is an extension at $W$ with a similar class $[f]$. All sequences
+      are taken modulo one free ultrafilter.
+
+
+      Then $H$ sends $(P,Q,a)$ to $(Q,[g],a)$ with $g$ constantly $(P,Q)$, and $L_k$ sends
+      $(Q,[g],a)$ to the entity of $V$ with extensions $g(k)$ and root value $a$. So
+      $L_kH$ is the identity.
 sigma_scope: any Σ
 meets:
   free-return: Use one free ultrafilter on the positive integers for both sites of the inner retraction.

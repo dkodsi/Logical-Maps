@@ -16,9 +16,14 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Ordered erasures give atomlessness and inextensible copies across the fan. Requiring convergence
-  of the terminal bits destroys countable joins at the centre, while the entrance still has Boolean
-  Completeness at every relational type.
+purpose: >-
+  Combines [[ordered-erasures]] with a chain of three objects, the middle one having infinitely
+  many arrows to the last. An entity at the middle object is constant along all but finitely many
+  of these, so an infinite set of propositions can lack a join there; seen from the first object
+  they all look alike. Evaluated at the first object the model has [[boolean-completeness-r]]
+  without [[necessary-countable-boolean-completeness-t]]. Evaluated at the middle object it
+  refutes [[countable-boolean-completeness-t]] itself, keeping [[necessary-atomlessness]] and
+  [[necessary-inextensible-comprehension-r]].
 group: erasures-and-surviving-classes
 settings:
   construction: centre

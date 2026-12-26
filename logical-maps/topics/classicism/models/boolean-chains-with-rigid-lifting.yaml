@@ -18,15 +18,26 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  Rigid relations lift along the chains, yet a Cohen real selects a new rigid
-  subrelation of a fixed bound. Two separate chains allow disagreement on analysis
-  and CH. A single chain with a common finite endpoint instead gives necessary .2.
+  Relates to [[boolean-valued-cohen-with-fixed-analysis]] by using names for a forcing that adds Cohen
+  reals, here along two infinite chains of worlds beyond an isolated root, one of them ordinary. It is
+  designed to show that necessary Rigid Comprehension and necessary Rigidity of Rigidity do not give either
+  power principle: a Cohen real selects a new rigid subrelation of a fixed one. The two chains also disagree
+  about analysis and the continuum hypothesis; the version with a common endpoint gives necessary .2
+  instead.
 group: boolean-valued-extension-tables
 settings:
   construction:
     text: >-
-      Use an isolated root over two chains, one ordinary and one Boolean-valued for forcing that
-      adds Cohen reals. At the root take arbitrary current extensions and names for the two tails.
+      Work in the constructible universe, and let $B$ be the complete Boolean algebra for adding $\aleph_2$
+      Cohen reals. Beyond a root $r$ there are two chains of levels $0,1,2,\ldots$, each accessible from the
+      earlier ones, with nothing leading from one chain to the other or back to $r$. The first chain is
+      ordinary; the second is Boolean-valued, a world being a level with a nonzero condition of $B$, and a
+      world sees the later levels with the same or stronger conditions. There is one individual. An entity
+      of relational type at a level is any sequence of extensions for that level and the later ones, in the
+      sense of the universe with truth values in $B$ on the second chain. An entity at $r$ has an arbitrary
+      actual extension and, independently on each chain, a name for an entity at level $0$. Constants of Σ
+      denote fixed entities. Evaluate at $r$. This is a Boolean-valued construction, not literally an action
+      model.
 sigma_scope: any Σ
 meets:
   chain-tables: The Cohen branch has an independent extension at each finite level.

@@ -16,15 +16,24 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: Appendix D, action models
-purpose: Paired entrances give isolated coordinates for strong atoms at the root. Partition symmetry
-  forces weakly rigid relations to have exact images, yet leaves a nonzero proposition without any atom
-  below it at a successor.
+purpose: >-
+  An object $v$ whose propositions are, apart from its own truth value, clopen sets of arrows, with a paired
+  family of entrances added in front. It is designed to give Strong Atomicity at $r$ and necessary Barcan
+  although Atomicity for propositions fails at $v$: the unmatched arrow of each pair supplies atoms at $r$,
+  and the symmetries at $v$ leave a clopen set with no atom below it.
 group: entrances-indexed-by-nonisolated-points
 settings:
-  construction: Take one individual and a full terminal. Give the terminal a Cantor family of arrows
-    from one site, with tables supported by finite clopen partitions, and a single arrow from another.
-    Pair the root entrances to the second site, identifying one terminal composite of each pair with
-    the corresponding Cantor exit and requiring the two whole projections to agree off a finite set.
+  construction: >-
+    There is one individual, and $o$ is an [[terminals|extensionalist sink]] with unrestricted domains. An
+    object $v$ has an arrow $h_x$ to $o$ for each point $x$ of Cantor space $K$, and an object $w$ has one
+    arrow $b$ to $o$. The evaluation object $r$ has one arrow $a$ to $v$ and, for each $x$, two arrows $s_x$
+    and $u_x$ to $w$; following $u_x$ by $b$ is the same as following $a$ by $h_x$, and there are no other
+    identifications. Entities at $w$ are unrestricted. An entity of relational type at $v$ must be
+    [[external-support|supported]] by a partition of $K$ into finitely many clopen sets: it is invariant
+    under every homeomorphism of $K$ preserving each cell, acting on the points and the arguments together.
+    An entity at $r$ has an arbitrary actual extension and arbitrary compatible transports to $v$ and $w$,
+    except that its transports along $s_x$ and $u_x$ must be equal for all but finitely many $x$. Constants
+    of Σ are relational and denote top.
 sigma_scope: All types, with singleton individuals and top relations as names.
 arguments:
 - id: construction

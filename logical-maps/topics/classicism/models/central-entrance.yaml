@@ -1,5 +1,5 @@
 id: central-entrance
-name: Entrance along a central chain
+name: An entrance that settles along a central element
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -17,15 +17,35 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Eventual constancy under powers of a central generator gives .3 at the entrance. At the full
-  word site disjoint left ideals allow opposite settlements, defeating necessary .2 despite strong atoms
-  throughout.
+purpose: >-
+  Varies [[stationary-entrance-successor]] by replacing the natural numbers under addition with
+  a monoid that also has two free letters. Along the entrance the possibilities are still
+  linearly ordered, so .3 holds there with □Strong Atomicity, while at the target the two
+  letters lead to incompatible futures, so □.2 fails.
 group: entrance-profiles-and-stabilizers
 settings:
   construction:
-    text: At $r$ give every relation a free current extension and an entity in the full action of the
-      monoid of integer-graded words at $s$. Some power of the central generator must make this entity
-      fixed by all further moves. Take one individual and interpret relational constants by top.
+    text: >-
+      There are two objects, $r$ and $s$. An arrow from $s$ to itself is a pair $(z,w)$ of
+      an integer $z$ and a finite word $w$ in two letters $a,b$, where $z$ must be
+      nonnegative if $w$ is empty; pairs compose by adding the integers and concatenating
+      the words. Write $c$ for the pair of $1$ and the empty word: it commutes with every
+      arrow. There is one arrow $h_m:r\to s$ for each arrow $m$ of $s$, with $k\circ
+      h_m=h_{km}$. The only arrow from $r$ to itself is the identity, and nothing leads back
+      to $r$.
+
+
+      At $s$ the domains are full: every intension is admitted. An entity of relational type
+      at $r$ consists of an arbitrary extension at the identity and an entity $B$ at $s$,
+      its transport along $h_1$, with the restriction that for some $N$ the transport of $B$
+      along $c^N$ is fixed by every arrow of $s$. So its extensions along
+      $h_1,h_c,h_{c^2},\dots$ are eventually constant, and its extension at every $h_m$ with
+      a nonempty word is that eventual value.
+
+
+      There is a single individual at each object. The evaluation point is the identity
+      arrow of $r$, and every constant of Σ is relational and denotes the top element of its
+      type.
 sigma_scope: any Σ
 arguments:
 - id: construction

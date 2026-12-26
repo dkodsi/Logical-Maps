@@ -30,11 +30,21 @@ arguments:
   text: Testing tuples by their returns gives persistent coextensions with persistent complements. Atoms
     remain atoms whenever instantiated, but a scalar atom at the accessible diagram entrance splits
     after transport.
-purpose: A common return lets both membership and nonmembership in a root extension persist. At the
-  merger a single propositional atom splits on transport, separating the necessary self-atom and strong-atom
-  principles under Gallin Extensional Comprehension.
+purpose: >-
+  Gives the diagram $U\to L\rightrightarrows V$ a Cantor family of entrances and a single return, so that
+  every object leads back to $R$. The return is designed to secure Gallin Extensional Comprehension. The
+  diagram makes one atom at $U$ divide at $L$, so that atoms are necessarily self-atoms although not
+  necessarily strong atoms. Compare [[cantor-sections-with-unique-retraction]].
 group: finite-diagrams-with-cantor-entrances
 settings:
   construction:
-    text: Use a root R with Cantor-indexed entrances to a finite merging diagram. Each diagram entity
-      has a root entity as a return coordinate preserved by both merging paths. Evaluate at R.
+    text: >-
+      The finite diagram $U\to L\rightrightarrows V$ has an arrow $d$ from $U$ to $L$ and two arrows $a,b$
+      from $L$ to $V$ with $ad=bd$. The evaluation object $R$ has an [[roots-and-entrances|entrance]] to $U$
+      for each point of Cantor space, and from each of $U$, $L$ and $V$ there is one
+      [[loops-and-returns|return]] to $R$; every path from $R$ back to $R$ is the identity. There is one
+      individual. An entity of relational type at $U$, $L$ or $V$ consists of an arbitrary assignment of
+      extensions to the arrows out of that object within the diagram, together with an arbitrary entity at
+      $R$ to which it returns. An entity at $R$ has an arbitrary actual extension and assigns to the points
+      of Cantor space, in a locally constant way, extensions at the arrows to $U$, $L$ and $V$. Relational
+      constants of Σ denote top.

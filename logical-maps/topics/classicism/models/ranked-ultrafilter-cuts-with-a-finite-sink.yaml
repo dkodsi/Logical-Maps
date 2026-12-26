@@ -16,15 +16,36 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The ultrafilter reduces each row of bits to one bit but permits the omitted tuple to vary across
-  columns. Countable joins of propositions and Finite Inextensibility hold throughout, while the parent
-  has an infinite weakly rigid extension.
+purpose: >-
+  Gives the ultrafilter version of [[ordinal-priority-cofinite-full]] a second object $R$ that it
+  can return to, and a sink with finitely many entities of each type. □Finite Inextensibility holds
+  while □Finite Weak Rigidity fails: the priorities at the evaluation point rule out an infinite
+  weakly inextensible relation there, but at $R$ the property of being an individual is infinite and
+  weakly rigid. Truths are ND-necessary and □Countable Boolean Completeness (type t) hold too.
 group: ordinal-priorities-and-target-projections
 settings:
-  construction: At W take a sequence of ultrafilter rows at each countable ordinal, eventually constant
-    in rank.
+  construction: >-
+    There are three objects: $W$, where the model is evaluated, $R$ and $S$. The individuals are one
+    countably infinite set at $W$ and $R$, fixed by the arrows between them, and a single one at
+    $S$. Arrows: $h:R\to W$ and $j:W\to R$ with $j\circ h=1$; an arrow from $R$ to the sink $S$,
+    reached from $W$ through $j$; and at $W$ *cuts* $f_{b,n}$, for $b<\omega_1$ and $n\in\mathbb N$.
+    An entity of relational type at $R$ is any triple of an extension at $R$, an extension at $W$
+    and an entity of $S$. An entity at $W$ consists of an entity at $R$, its value along $j$; an
+    arbitrary actual extension; and an extension at each cut, equal to the actual extension for all
+    $b$ above some countable bound. Two entities at $W$ are the same if they have the same value at
+    $R$ and the same actual extension and, for each $b$, their extensions at $f_{b,n}$ agree for
+    $U$-almost all $n$, where $U$ is a fixed free ultrafilter on $\mathbb N$. The cut $f_{b,n}$
+    keeps the value at $R$ and the extensions of rank below $b$, and makes the extension at
+    $f_{b,n}$ the actual one and the one at every rank from $b$ on. Along $h$, a triple becomes the
+    entity with that triple as its value at $R$ and its second component as its extension
+    everywhere.
   target:
-    text: Retain a parent at R and an absorbing finite sink.
+    text: >-
+      The sink $S$ is the full one-world model on its single individual. Every relational constant
+      of Σ denotes the top element of its type and an individual constant one fixed individual. This
+      is an interpretation of the terms and not literally an [[action-model|action model]]: a single
+      cut acts on the tables that represent entities, but on the entities themselves only up to
+      $U$-few values of $n$.
 sigma_scope: any Σ
 arguments:
 - id: construction

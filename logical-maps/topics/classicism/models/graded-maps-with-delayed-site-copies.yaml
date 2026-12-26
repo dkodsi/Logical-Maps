@@ -16,15 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Delayed copies of every site allow rigid relations to lift, giving necessary Rigid Rigidity.
-  A two-step change in the available site codes nevertheless defeats Tame Rigidity.
+purpose: >-
+  Modifies the version of [[partitioned-graded-maps-with-free-words]] with one individual,
+  changing the graded maps and omitting the free words. It is designed to have
+  [[necessary-rigid-rigidity-r]] while [[tame-rigidity-r]] fails. Every index point has copies
+  that react only after a delay, which lets rigid relations be copied from one world to another; a
+  change that takes two steps gives a weakly rigid property that is not rigid.
 group: graded-actions-and-delays
 settings:
-  construction: One object, one individual, and countably infinite site fibres indexed by {L,B,D}×ℕ. Grade
-    n maps lower the second index by n, with excess grade acting on the first index by L↦B at excess one,
-    L↦{B,D} at larger excess, and B,D↦D at positive excess. All such maps are allowed, including arbitrary
-    fibre-preserving maps at grade zero. Relational profiles have finite input pins and observe the grade.
-    Interpret relational constants by bottom.
+  construction: >-
+    There is one object and one individual. The [[words-and-coefficients|index points]] fall
+    into infinite sets $I_{A,r}$, for $A\in\{L,B,D\}$ and $r\in\mathbb N$; $r$ is the delay
+    after which a point reacts. An arrow is a map on index points together with a *grade*
+    $n\in\mathbb N$. Maps compose as functions, and grades add. An arrow of grade $n$ sends the
+    points of $I_{A,r}$ into $I_{A,r-n}$ if $n\le r$. If $n>r$, it sends the points of $I_{B,r}$
+    and $I_{D,r}$ into $I_{D,0}$, and those of $I_{L,r}$ into $I_{B,0}$ when $n=r+1$ and into
+    $I_{B,0}\cup I_{D,0}$ when $n>r+1$. All such maps are allowed.
+
+
+    An entity is admitted if its extension at an arrow depends only on the grade and on the
+    arrow's values at some finite set of index points, its [[pins-and-supports|pin]]. Relational
+    constants denote bottom.
 sigma_scope: Every fixed signature Σ of Classicism; all relational types, including t.
 arguments:
 - id: construction

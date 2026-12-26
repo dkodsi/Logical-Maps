@@ -1,22 +1,91 @@
 id: shifted-pairs
 name: Shifted pairs
-about: An integer shift across paired coordinates can move the boundary where singleton blocks first
-  occur, while observations record only a pin of the array.
+about: >-
+  Auxiliary points stand at the integers, in pairs everywhere and also singly at positive
+  integers, and an arrow may shift them all. A proposition can detect only finitely many points,
+  so it cannot tell where the single points begin. This separates 5-necessity from two-hat
+  necessity, and it does so in a model with no infinite weakly inextensible relation.
 definition: '{{entrance}}'
 parameters:
   entrance:
-    text: The choice of entrance.
+    text: The individuals, any additional object, and the interpretation of Σ.
     generate: true
     values:
       lower:
-        label: lower
-        text: Use the lower point with natural numbers as individuals, no extra letters and fixed names.
+        label: infinitely many individuals
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at
+          each integer there are infinitely many disjoint pairs of points and, if the integer is
+          positive, one more point on its own; there are also infinitely many *control pairs*,
+          which stand at no integer. A *move* is a function on the points that, for some integer
+          $s$, sends the points at $l$ to points at $l+s$ and each pair, or point on its own,
+          into a pair or a point on its own, and that either exchanges or fixes the two members
+          of each control pair. An arrow is a finite path made up of moves and the letters
+          $H_{i,n}$ and $R_i$ of [[priority-profiles]]. An entity of relational type is given by
+          a table, which assigns to each path a set of tuples of entities. After any path, moves
+          with the same $s$ have different effects on the table only if they differ on some
+          fixed finite set of points; letters of high enough priority change nothing; $R_i$
+          undoes an immediately preceding $H_{i,n}$; and immediately after $H_{i,n}$ no letter
+          of priority above $i$ changes anything. Two tables give the same entity when they
+          agree on a broad tree of paths, one that keeps every continuation of its members
+          except, for each $i$, finitely many $H_{i,n}$. So this is not literally an
+          [[action-model|action model]]. The individuals are the natural numbers, which no arrow
+          moves. The evaluation point is the empty path. Relational constants denote top, and
+          individual constants denote one individual.
       glued:
-        label: glued
-        text: Use the lower point with a singleton individual and a mandatory letter for each sentence.
+        label: one individual, glued constants
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at
+          each integer there are infinitely many disjoint pairs of points and, if the integer is
+          positive, one more point on its own; there are also infinitely many *control pairs*,
+          which stand at no integer. A *move* is a function on the points that, for some integer
+          $s$, sends the points at $l$ to points at $l+s$ and each pair, or point on its own,
+          into a pair or a point on its own, and that either exchanges or fixes the two members
+          of each control pair. An arrow is a finite path made up of moves and the letters
+          $H_{i,n}$ and $R_i$ of [[priority-profiles]], together with one letter for each
+          sentence of the language with Σ. An entity of relational type is given by a table,
+          which assigns to each path a set of tuples of entities. After any path, moves with the
+          same $s$ have different effects on the table only if they differ on some fixed finite
+          set of points; letters of high enough priority change nothing; $R_i$ undoes an
+          immediately preceding $H_{i,n}$; and immediately after $H_{i,n}$ no letter of priority
+          above $i$ changes anything. Two tables give the same entity when they agree on a broad
+          tree of paths, one that keeps every continuation of its members except, for each $i$,
+          finitely many $H_{i,n}$. So this is not literally an [[action-model|action model]].
+          The sentence letters are under no condition. There is one individual. The evaluation
+          point is the empty path. After the first letter for a sentence, each constant takes a
+          value chosen, if possible, so that the sentence is true ([[gluing|glued constants]]).
       ordinal:
-        label: ordinal
-        text: Use the upper point and the independent expansion preserving its pure theory.
+        label: an ordinal entrance
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at
+          each integer there are infinitely many disjoint pairs of points and, if the integer is
+          positive, one more point on its own; there are also infinitely many *control pairs*,
+          which stand at no integer. A *move* is a function on the points that, for some integer
+          $s$, sends the points at $l$ to points at $l+s$ and each pair, or point on its own,
+          into a pair or a point on its own, and that either exchanges or fixes the two members
+          of each control pair. An arrow is a finite path made up of moves and the letters
+          $H_{i,n}$ and $R_i$ of [[priority-profiles]]. An entity of relational type is given by
+          a table, which assigns to each path a set of tuples of entities. After any path, moves
+          with the same $s$ have different effects on the table only if they differ on some
+          fixed finite set of points; letters of high enough priority change nothing; $R_i$
+          undoes an immediately preceding $H_{i,n}$; and immediately after $H_{i,n}$ no letter
+          of priority above $i$ changes anything. Two tables give the same entity when they
+          agree on a broad tree of paths, one that keeps every continuation of its members
+          except, for each $i$, finitely many $H_{i,n}$. So this is not literally an
+          [[action-model|action model]]. The individuals are the natural numbers, which no arrow
+          moves.
+
+
+          In front of this object there is another, the evaluation point, which is like
+          [[ordinal-priority-cofinite-full]]: its arrows to itself are finite sequences of
+          letters $(i,n)$, with $i$ a countable ordinal, that have the effect of their first
+          letter of least priority, and tables are compared at each priority for all but
+          finitely many $n$. It also has an exit to the object already described for each point
+          of the Cantor space. An entity's component there must have the same extension at every
+          path, and must be locally constant as a function of the point. Finally Σ is
+          interpreted by passing to a model with the same true pure sentences in which its
+          constants are independent; the model is so obtained by compactness and is not itself
+          given by such tables.
 order:
 - shifted-pair-stack
 arguments:

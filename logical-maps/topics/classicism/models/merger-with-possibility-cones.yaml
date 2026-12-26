@@ -37,10 +37,21 @@ arguments:
   writeup: mergers-and-cantor-entrances
   text: The cones realize all the required possibilities without adding atoms. Singletons on finite arrows
     satisfy selfhood, but one scalar singleton splits along the merger.
-purpose: Independent entrances realize Possibility+ without adding atoms. A merger splits a propositional
-  atom on transport while preserving selfhood at every type.
+purpose: >-
+  Adds to the finite diagram $U\to L\rightrightarrows V$ canonical models of every sentence that
+  Possibility+ requires to be possible, each repeated along a Cantor space so that no atom is added at $U$.
+  It is designed to combine Possibility+ with an atom among propositions that divides at the next object,
+  and so is not a strong atom, while atoms of every type are self-atoms.
 group: finite-diagrams-with-cantor-entrances
 settings:
-  construction: Use a full finite merging diagram with independent Cantor families of entrances into
-    canonical cones at the distinguished initial site U. Keep the cone projections locally constant and
-    the finite tables unrestricted.
+  construction: >-
+    Start from the finite diagram $U\to L\rightrightarrows V$, with an arrow $d$ from $U$ to $L$ and two
+    arrows $a,b$ from $L$ to $V$ such that $ad=bd$. There are infinitely many individuals at $U$ and one at
+    each of $L$ and $V$, and the extensions of an entity at the arrows of this diagram are unrestricted. For
+    each instance of Possibility+ that has to be made true, by a formula and individuals of $U$, take a tree
+    of Henkin models built from closed terms, whose first world makes the formula true of those individuals.
+    The object $U$ has an entrance to a copy of each tree for every point of Cantor space, and the
+    transports of an entity at $U$ along the entrances to copies of the same tree must be a locally constant
+    function on Cantor space. At $U$ distinct individual constants denote distinct individuals; a relational
+    constant is universal at the arrows of the diagram and has its Henkin interpretation in each tree.
+    Evaluate at $U$.

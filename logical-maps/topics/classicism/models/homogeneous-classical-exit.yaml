@@ -16,13 +16,31 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Homogeneous priority tails give propositional joins and bound weakly inextensible extensions
-  locally. The classical exit changes arithmetic, analysis and CH and supplies an infinite rigid field.
+purpose: >-
+  Adds to [[homogeneous-priority-tables]], with infinitely many individuals, an exit to an
+  [[terminals|extensionalist sink]] built inside a different model of set theory. Finite Weak
+  Inextensibility holds but □Finite Rigidity fails, since at the sink the property of being an
+  individual is infinite and rigid. □Boolean Completeness (type t) holds although arithmetic,
+  analysis and CH are all contingent. Compare [[ordinal-join-fixed-ch]], whose exit leads to another
+  priority model.
 group: joining-an-ordinal-action-to-an-internal-model
 settings:
   construction:
-    text: Use the last section, with priorities ω₁ × ℚ, bounded supports, an ultrafilter on columns
-      and a full classical exit in a model with opposite CH and false Con(T).
+    text: >-
+      The moves $(i,n)$ have a priority $i$ in $\omega_1\times\mathbb Q$, ordered lexicographically,
+      and a column $n\in\mathbb N$; a word of moves reduces to its first move of least priority. The
+      individuals are the natural numbers, fixed by every move. An entity of relational type is a
+      table of extensions, one at the identity and one at each move, all fixed by the order
+      automorphisms of the priorities that fix everything up to some bound, and equal to the actual
+      extension above it; tables are identified when, at each priority, they agree for almost all
+      columns in the sense of a free ultrafilter. There is one exit, to the full type hierarchy over
+      the natural numbers as computed inside a countable model $M$ of a fragment of set theory; this
+      is one world, seeing only itself. $M$ disagrees with the real universe about the continuum
+      hypothesis and satisfies the false arithmetical statement that the fragment is inconsistent.
+      An entity at the source also has an arbitrary value at the exit, which no move changes. The
+      exit sends every individual to $0$. Relational constants denote top. Evaluation is at the
+      source. It is an interpretation of the terms and not literally an [[action-model|action
+      model]].
 sigma_scope: any Σ
 arguments:
 - id: construction

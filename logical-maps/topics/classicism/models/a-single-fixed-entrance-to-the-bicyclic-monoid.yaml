@@ -19,13 +19,19 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The unique entrance makes every incoming proposition constant at the bicyclic site, giving
-  universal entailment of ND-necessity at the root. A local move with a left inverse but no inverse
-  separates 5-necessity from ND-necessity at that site.
+purpose: >-
+  A [[full-action-models|full action model]] like [[constant-exit-with-two-inverses]], with one
+  target and the bicyclic monoid in place of all functions on $\omega$. It is designed to have
+  [[everything-entails-its-nd-necessity]], [[grz]] and [[necessary-strong-actuality]] while
+  [[necessary-five-implies-nd-necessity]] fails. The loops at the target do not move the single
+  entrance, so every proposition at the root is settled by one move; and each of those loops has
+  at most one left inverse.
 group: entrances-to-bicyclic-actions
 settings:
-  construction: The bicyclic endomorphism monoid with a single entrance fixed by the entire monoid, unrestricted
-    profiles, and singleton individual domains.
+  construction: >-
+    The only loop at $R$ is the identity. There is just one entrance $R\to B$, left unchanged by
+    every loop at $B$. Every assignment of extensions is admitted at $R$ too, so this is a full
+    action model. Relational constants denote top.
 sigma_scope: Any signature allowed by the map, with the unique individual and top relations as names.
 arguments:
 - id: construction

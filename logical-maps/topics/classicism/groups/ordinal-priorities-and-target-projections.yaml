@@ -1,49 +1,70 @@
 id: ordinal-priorities-and-target-projections
 name: Ordinal priorities and target projections
-about: A lower ordinal priority overrides a higher one. An exit can lead to a different model, or a reset
-  can start a fresh priority history at the same site.
+about: >-
+  Every model here adds something to the well-ordered priorities of
+  [[ordinal-priority-cofinite-full]]: a move carries a countable ordinal, its priority, and in a run
+  of moves only the first one of least priority matters. The additions are of two kinds. An *exit*
+  is one more arrow, available after every run of moves, into another model; a relation then carries
+  an entity of that model as an independent coordinate. A *reset* is a move that cannot be
+  overridden, after which a new run of priorities begins.
 definition: '{{construction}} {{target}}'
 parameters:
   construction:
-    text: The common construction at the designated point.
+    text: >-
+      The moves, the individuals, the entities of relational type, and the evaluation point.
   target:
-    text: The choice of terminal model or the local interpretation of the constants.
+    text: >-
+      The model an exit leads to, or how the constants of Σ are interpreted.
     generate: true
     values:
       stationary:
         label: stationary entrance
-        text: Take [[stationary-entrance-successor]] as the terminal model. Take top relation names and
-          transport one chosen individual.
+        text: >-
+          An exit leads to the base object of [[stationary-entrance-successor]]. Every relational
+          constant denotes the top element of its type, and an individual constant denotes one
+          individual, sent along the exit.
         requires:
         - terminal-handoff
       new-individual:
         label: one new individual
-        text: Take [[one-new-individual-upper-point]] as the terminal model. Take top relation names and
-          transport one chosen individual.
+        text: >-
+          An exit leads to the base object of [[one-new-individual-upper-point]]. Every relational
+          constant denotes the top element of its type, and an individual constant denotes one
+          individual, sent along the exit.
         requires:
         - terminal-handoff
       range-gap:
         label: range gap
-        text: Take the singleton-individual variant of [[symmetric-range-gap]] as the terminal model.
-          Take top relation names and transport one chosen individual.
+        text: >-
+          An exit leads to the base object of the one-individual version of [[symmetric-range-gap]].
+          Every relational constant denotes the top element of its type, and an individual constant
+          denotes one individual, sent along the exit.
         requires:
         - terminal-handoff
       finite-image:
         label: finite-image target
-        text: Take the singleton-individual variant of [[symmetric-finite-image-target]] as the terminal
-          model. Take top relation names and transport one chosen individual.
+        text: >-
+          An exit leads to the base object of the one-individual version of
+          [[symmetric-finite-image-target]]. Every relational constant denotes the top element of
+          its type, and an individual constant denotes one individual, sent along the exit.
         requires:
         - terminal-handoff
       finite-pair:
         label: two finite exits
-        text: Use one exit to cofinite priorities restricted to constant tables and two full exits to
-          the trivial group. Use one individual throughout.
+        text: >-
+          There are three exits and one individual everywhere. One leads to the well-ordered
+          priorities with the cofinite filter ([[ordinal-priority-cofinite-full]]), and an entity of
+          the source may take only constant tables as its value there. The other two lead to full
+          models of the trivial group (one object, one arrow), with any value allowed.
         requires:
         - terminal-handoff
       infinite-pair:
         label: two integer exits
-        text: Use the same restricted exit to cofinite priorities and two full exits to the action of
-          $\mathbb Z$ by translation. Use one individual throughout.
+        text: >-
+          There are three exits and one individual everywhere. One leads to the well-ordered
+          priorities with the cofinite filter ([[ordinal-priority-cofinite-full]]), and an entity of
+          the source may take only constant tables as its value there. The other two lead to full
+          action models of the group $\mathbb Z$, with any value allowed.
         requires:
         - terminal-handoff
 order:

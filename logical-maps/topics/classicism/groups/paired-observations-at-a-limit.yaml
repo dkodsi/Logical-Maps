@@ -1,17 +1,30 @@
 id: paired-observations-at-a-limit
 name: Paired observations at a limit
 about: >-
-  Equality of two rows at the level above forces equality of two projections
-  on a whole family of tuples at once. This makes limits stable under taking
-  subfamilies. The repeated child can also prevent lifting a proposition.
+  These models have a sequence of exits converging to a limit, and the value of an entity at
+  the limit is fixed by its values along the sequence. Some exits lead to objects with two
+  further arrows, to the *left* and *right*, and among them are some whose two arrows reach
+  the same place. Suppose a weakly rigid relation has the same extension at an exit of the
+  first kind as at one of the second kind. Then for every member the left and right values
+  agree. This applies to all members at once, so any subrelation also settles to its limiting
+  value, and so exists as an entity. This gives Weakly Rigid Power.
+
+
+  At the same time, a proposition true at exactly one of the left and right objects cannot be
+  lifted through an exit where these coincide, which refutes the Barcan Formula at type $t$.
 definition: >-
-  At level zero fix an observation site. Each next level has a free current
-  row and two projections to the preceding level, with all continuations.
-  Give a source a family of exits at each level. A point of the indexing
-  space prescribes two child indices one level down. Choose exit rows
-  continuously with the discrete topology on the set of possible rows.
-  Include isolated observations testing a pair of child indices and others
-  testing a repeated index. {{construction}}
+  First define objects $H_0,H_1,\dots$. The object $H_{j+1}$ has two arrows, left and right,
+  to $H_j$. At a relational type an entity of $H_{j+1}$ is any extension together with any two
+  entities of $H_j$. So the arrows out of $H_j$ form a finite binary tree, followed by the
+  arrows of $H_0$.
+
+
+  Next take an object $S$ with a family of exits to $H_j$ for each $j$, indexed by a compact
+  space. The left and right arrows after an exit to $H_{j+1}$ are again exits, to $H_j$, with
+  specified indices. An entity of $S$ is an extension together with a value at each exit that
+  agrees with these identifications and is a continuous function of the index, where the set
+  of values is given the discrete topology. In each case there are isolated indices whose left
+  and right indices differ, and others for which they are the same. {{construction}}
 conditions:
 - id: ordinary
   text: The binary trees have no shared return and use arbitrary sets.
@@ -26,35 +39,50 @@ parameters:
         label: convergent sequences
         requires: [ordinary]
         text: >-
-          With one individual and a classical terminal, use the convergent
-          sequence with limit $\infty$ at every level. Index $2n$ tests
-          $(n,\infty)$ and the other indices test $(\infty,\infty)$. Evaluate at S.
+          There is one individual and $H_0$ is an extensionalist [[terminals|sink]].
+          The exits from $S$ at each level are indexed by the natural numbers and
+          $\infty$, so continuity means that the value at $n$ equals the value at
+          $\infty$ for all large $n$. The left and right indices of $2n$ are $n$ and
+          $\infty$; those of $2n+1$ and of $\infty$ are both $\infty$. Evaluate at
+          $S$.
       predecessor:
         label: preceding site
         requires: [ordinary]
         text: >-
-          Use the same sequences at S with a classical terminal and one
-          individual. Evaluate at R, adding for each exit from S a sequence
-          of independent full trees converging in whole value to that exit.
+          Start with the version having convergent sequences, and add a root $R$ with
+          an arrow to $S$. For each exit from $S$ to $H_j$ add a sequence of new exits
+          from $R$ to $H_j$, independent of one another and of their left and right
+          continuations. An entity of $R$ is an extension at $R$, an entity of $S$,
+          and a value at each new exit, where each sequence of values is eventually
+          equal to the value at the exit from $S$ to which it belongs. Evaluate at
+          $R$.
       cantor:
         label: Cantor base
         requires: [ordinary]
         text: >-
-          Use one individual and full natural-number shifts at level zero.
-          At S start with Cantor space and an isolated point, restricting
-          level zero to shift-fixed sequences. At each next level add
-          comparisons between representatives of nested clopen cells.
-          Evaluate at R, adding isolated copies dense around the exits of S
-          and comparisons of each added point with its projection.
+          There is one individual. The object $H_0$ has the shifts of sequences as its
+          loops: an entity there is a sequence of extensions, and a loop drops an
+          initial segment. The exits from $S$ to $H_0$ are indexed by Cantor space
+          with one more isolated point, and values there must be constant sequences.
+          At each later level add isolated indices, some with left and right indices
+          taken from nearby pieces of ever finer partitions of the preceding space,
+          and others with the two the same. The root $R$ has an arrow to $S$ and
+          further isolated exits: copies dense around the exits of $S$, and exits
+          comparing each added index with the index of $S$ near which it lies.
+          Evaluate at $R$.
       internal:
         label: internal rows
         requires: [common-return]
         text: >-
-          Use the same sequence indices and child pairs as in the ordinary
-          tower. Use natural individuals, take ultrapowers of the trees
-          with a common return, and prescribe the level-zero limit by the
-          forecast of that return. Add a joint observation over each pair
-          of vertices, iterating through all finite stages. Evaluate at R.
+          Use the indices and the left and right arrows of the version with convergent
+          sequences, with the natural numbers as individuals at every object. Two
+          things change. First, the starting point $R$ is the root of
+          [[ultrafilter-retraction]]: an entity of $R$ gives extensions at the exits
+          modulo a free ultrafilter, and each object it leads to, in the ultrapower,
+          has a return to $R$ recovering the entity one started from. The values at
+          $\infty$ at level zero are those fixed by the ultrafilter. Secondly, for any
+          two objects of the binary trees, add an exit from which both can be reached,
+          and repeat this through all finite levels. Evaluate at $R$.
 order:
 - tower-of-paired-observations
 - paired-ultra

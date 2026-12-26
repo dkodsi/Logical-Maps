@@ -1,33 +1,63 @@
 id: entrances-into-periodic-actions
-name: Entrances into periodic actions
-about: A common period for a whole extension table obstructs weak inextensibility. The entrance may transmit all translates or identify them.
-definition: '{{diagram}} At a periodic site use integer loops, requiring a finite period for the whole sequence of local extensions.'
+name: Entrances to periodic objects
+about: >-
+  A *periodic* object has the integers as loops, and an entity there must have a finite period:
+  some nonzero integer leaves all its extensions unchanged. No relation at such an object holds of
+  exactly the transports of the propositions now true, so Weakly Inextensible Comprehension fails
+  there, and □Weakly Inextensible Comprehension fails at any root that sees it. The settings
+  differ in what lies in front of the periodic object and in whether composing an entrance with a
+  loop gives a new arrow. Compare [[periodic-integer-entrance]], whose sink is unrestricted and
+  whose root is periodic.
+definition: >-
+  An entity of relational type is given by an extension at each arrow out, and transport is
+  precomposition. At a *periodic* object the loops are the integers under addition, which fix the
+  individuals, and an entity is admitted when some positive integer $k$ is a period of the whole
+  sequence of its extensions at the loops, and likewise of its extensions at the arrows to any
+  later periodic object, where those are indexed by integers. An entrance to a periodic object is
+  *free* when its composites with the loops are all distinct, and *collapsed* when they are all
+  equal to it; an entity's whole value at a collapsed entrance must be fixed by every loop.
+  {{diagram}}
 parameters:
   diagram:
-    text: The diagram of ordinary and periodic sites.
+    text: The other objects, the entrances, and what is admitted at the root.
     generate: true
     values:
       free:
-        label: distinct translates
+        label: free entrances
         requires: [growing]
-        text: Keep all integer translates of each entrance separate. Use the same arbitrary periodic value at every untranslated entrance.
+        text: >-
+          Every entrance from the root is free, and the whole value of an entity at the
+          periodic object is the same along every entrance $e_f$ described below.
       collapsed:
-        label: collapsed translates
+        label: collapsed entrances
         requires: [growing]
-        text: Let the translations fix each entrance. Give each its own translation-invariant value depending only on the finite pin.
+        text: >-
+          Every entrance from the root is collapsed, and the whole value of an entity
+          along the entrance $e_f$ described below depends only on the restriction of $f$
+          to its pin.
       tree:
         requires: [ordinary-base]
         label: witness tree
-        text: Take finite perfect binary trees with singleton individuals and one
-          periodic terminal below each leaf, with collapsed entrances. Evaluate at the
-          root and take the indicated ultraproduct over finite lists of witness requests.
+        text: >-
+          For a finite list of requests for witnesses, take a sufficiently deep finite
+          binary tree, a single arrow leading from each vertex to each later one, and
+          below each leaf one periodic object with a collapsed entrance from every vertex
+          above it. There is one individual throughout, and at the vertices entities have
+          arbitrary extensions. The model is an ultraproduct of these over the finite
+          lists of requests, so it is not itself an action model. In each factor the
+          constants take, on disjoint subtrees, the values of the witnesses requested.
+          Evaluate at the root.
       chain:
         requires: [ordinary-base]
         label: alternating chain
-        text: Evaluate at the ordinary root of a chain alternating ordinary and periodic sites with
-          collapsed strict entrances. Use natural-number individuals with identity transport. Interpret
-          individual constants by zero and relational constants by top. All even sites have the same
-          pointed signature structure.
+        text: >-
+          The objects are the natural numbers in order, the odd ones periodic with
+          collapsed entrances from every earlier object, and the even ones with only their
+          identity as a loop and one arrow from each earlier object. The individuals are
+          the natural numbers, fixed by every arrow. At the even objects entities have
+          arbitrary extensions, subject to the condition on later periodic objects.
+          Relational constants denote top and individual constants zero, so all even
+          objects satisfy the same sentences. Evaluate at $0$.
 conditions:
 - id: ordinary-base
   text: An ordinary root has no nonidentity loop and no return after a strict move.

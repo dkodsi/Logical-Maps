@@ -15,14 +15,34 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The surviving initial segments compare the cuts, and homogeneity lets two countable prescriptions
-  be merged to form propositional joins. At the paired site recovery of a pin gives the implication
-  from two-hat to ND-necessity, while added singletons separate 5-necessity from two-hat necessity.
+purpose: >-
+  Combines the ordered cuts of [[paired-prefix-cuts]] with the symmetry constraint of
+  [[symmetric-integer-paired-stages]], over a dense order. It is designed to add
+  [[necessary-boolean-completeness-t]] to [[necessary-modal-dot-three]] and
+  [[two-hat-implies-nd-necessity]] while [[five-implies-two-hat-necessity]] fails. Homogeneity of
+  the order lets two countable pins be merged, which gives the joins. It also defeats
+  [[well-ordering-r]].
 group: cuts-on-indexed-pairs
 settings:
-  construction: Designate W in the countably pinned two-object action on pairs indexed by a dense homogeneous
-    order, with extra singleton blocks at V. Initial segments survive and the other blocks collapse. Add
-    the increasing chain of further objects.
+  construction: >-
+    The pairs are indexed by a dense linear order $I$ of the size of the continuum, chosen so
+    that there is a point strictly between any two countable sets one of which lies below the
+    other, and so that every order isomorphism between countable subsets extends to an
+    automorphism. $V$ has continuum many extra points. The *blocks* are the pairs and the single
+    extra points. An arrow between $W$ and $V$ is a map of index points sending distinct blocks
+    into distinct blocks. On some initial segment of the pairs it is injective on each pair,
+    taking pairs to pairs in increasing order. Every other block goes to a single point, which
+    if it belongs to a pair lies above all the surviving images. There is also a chain of
+    further objects $T_0,T_1,\dots$, with one arrow from $W$ and from $V$ to each $T_n$ and one
+    arrow $T_m\to T_n$ when $m\le n$.
+
+
+    There is one individual at each object. An entity assigns an extension to each arrow. At
+    arrows into $W$ and $V$ it must have a countable [[pinning|pin]] and obey the
+    [[symmetry-constraint|symmetry constraint]] for the target's symmetries: the automorphisms
+    of the order of pairs, combined with swaps within pairs and permutations of the extra
+    points. At arrows into the chain extensions are unrestricted. Relational constants denote
+    top.
 sigma_scope: any Σ
 arguments:
 - id: construction

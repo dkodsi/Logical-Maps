@@ -37,11 +37,22 @@ arguments:
   text: The direct image construction gives rigid copies at every site. A single return to the first
     site suffices for arbitrary choices there. Choosing one of each pair fails at the middle site and
     becomes possible at the last, where a new rigid part appears.
-purpose: Going around the cycle recovers each root input for Functional Choice. At the middle site finite
-  supports block selection from pairs, while dropping the restriction at the last site creates a rigid
-  part that defeats Rigid Power at the middle one.
+purpose: >-
+  Simplifies [[new-rigid-parts]] to one entrance and a cycle of three objects like that of
+  [[recurrent-cantor-retraction]]. Functional Choice, Atomicity and □Rigid Comprehension hold at
+  the evaluation point, while at the next object Relational Choice, Rigid Power and Atomicity all
+  fail.
 group: split-cycles
 settings:
-  construction: The last two sites have countably many pairs. The middle site uses
-    finitely supported extensions, the last unrestricted extensions. Evaluate at the
-    first site, whose projections to those sites are invariant under all swaps.
+  construction: >-
+    There are three objects and a cycle of arrows $i:W\to V$, $H:V\to S$, $j:S\to W$, with $j\circ
+    H\circ i=1_W$ and no other equations. $W$ has one individual. The individuals at $V$ and at $S$
+    are a point $0$ and the members of countably many disjoint pairs; $i$ sends the individual of
+    $W$ to $0$, $H$ changes nothing, and $j$ sends everything to the individual of $W$. Swapping
+    the members of any of the pairs is a symmetry of $V$ and $S$, and acts on the entities of every
+    type there. An intension at $W$ is admitted when its extensions at $i$ and at $H\circ i$ are
+    fixed by all these swaps. An intension at $V$ is admitted when its actual extension and its
+    extension at $H$ are fixed by all swaps outside some finite set of pairs, and its transport to
+    $W$ is admitted. An intension at $S$ is admitted when its transport to $W$ is; its actual
+    extension is arbitrary. Evaluation is at $1_W$. Individual constants denote the individual of
+    $W$ and relational constants the intension that is true everywhere.

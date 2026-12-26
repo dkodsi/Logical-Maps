@@ -16,12 +16,32 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A nested return lets an infinite weakly rigid field lose weak inextensibility. A separate quotient
-  realizes the small complete algebras required for Mathematical Possibilism while every inextensible
-  field remains finite.
+purpose: >-
+  Based on [[nested-returns]], evaluated at $V$ and not at the root, with the quotient of
+  exits used in [[small-algebra-growth]] added at the root. Mathematical Possibilism holds and
+  every inextensible relation is finite, although at the evaluation point there is an infinite
+  weakly rigid relation, so that Tame Rigidity fails.
 group: small-algebras-and-internal-universes
 settings:
-  construction: Use the family of small complete algebras with the nested return in the third construction.
+  construction: >-
+    Three objects $W,V,S$ as in [[nested-returns]], with one individual at $W$ and the
+    natural numbers at $V$ and $S$. Every relational entity begins with its extension, which
+    is arbitrary. An entity at $W$ is a triple $(E,[f],[g])$. Here $f$ is a sequence of
+    pairs of an extension at $V$ and one at $S$, taken modulo a free ultrafilter. The
+    function $g$ goes from a set $I$ to the entities of a fully extensional model $T$ whose
+    individuals are the natural numbers, and is taken modulo an ideal $J$ on $I$; the
+    quotient of the power set of $I$ by $J$ is the product of all complete Boolean algebras
+    of cardinality below a large strong limit. An entity at $V$ is $(P,Q,a)$, with $P$ an
+    extension at $V$, $Q$ one at $S$, and $a$ an entity at $W$. An entity at $S$ is
+    $(Q,[f],a)$.
+
+
+    From $W$ one goes to $V$ by $(f(n),(E,[f],[g]))$, for almost every $n$; from $V$ to $S$
+    by $(Q,[f],a)$ with $f$ constantly $(P,Q)$; from $S$ to $V$ by $(f(n),a)$; from $V$ and
+    $S$ to $W$ by $a$; and from $W$ to $T$ by $g$, modulo $J$. Nothing returns from $T$.
+    Since a single $n$, or a single member of $I$, does not act on the classes, this is not
+    literally an [[action-model|action model]]. Evaluation point: $V$. $\Sigma$ is
+    interpreted by zero and by relations true of everything at every object.
 sigma_scope: any Σ
 arguments:
 - id: construction

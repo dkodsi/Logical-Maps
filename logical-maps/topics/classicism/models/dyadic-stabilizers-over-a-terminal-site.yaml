@@ -1,5 +1,5 @@
 id: dyadic-stabilizers-over-a-terminal-site
-name: Dyadic stabilizers over a terminal site
+name: A sink with dyadic symmetries
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,13 +16,22 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The two propositional rows give strong atoms, but dyadic refinements split every supported
-  nonempty part of the terminal ultrafilters. Thus Atomicity fails for a property of individuals despite
-  necessary Strong Atomicity for propositions and necessary Weakly Rigid Power.
+purpose: >-
+  A two-object model with only four propositions, all the interest being in properties of individuals. It is
+  designed to show that Strong Atomicity for propositions, even necessarily and with necessary Weakly Rigid
+  Power, does not give Atomicity for properties: a property at $r$ whose extension at $s$ is a set of
+  ultrafilters can always be divided by a finer dyadic partition.
 group: cantor-entrances-and-symmetries
 settings:
-  construction: At the singleton root allow an arbitrary current extension and a terminal extension invariant
-    under some dyadic partition stabilizer of the Lebesgue probability algebra.
+  construction: >-
+    There are two objects, $r$ and $s$, and one nonidentity arrow, from $r$ to $s$. The object $s$ is an
+    [[terminals|extensionalist sink]] with unrestricted domains. Its individuals are the ultrafilters of the
+    algebra of Lebesgue measurable subsets of the unit interval modulo null sets, together with one further
+    individual $*$. At $r$ there is one individual, which the arrow sends to $*$. An entity of relational
+    type at $r$ has an arbitrary actual extension; its extension at $s$ must be invariant under all
+    measure-preserving automorphisms of the algebra that fix each interval of length $2^{-n}$ with dyadic
+    endpoints, for some $n$. Relational constants of Σ denote top and individual constants the individual at
+    $r$. Evaluate at $r$.
 sigma_scope: any Σ
 arguments:
 - id: construction

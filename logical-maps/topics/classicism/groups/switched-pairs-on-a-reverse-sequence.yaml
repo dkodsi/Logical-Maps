@@ -1,22 +1,38 @@
 id: switched-pairs-on-a-reverse-sequence
 name: Switched pairs on a reverse sequence
-about: A switch exchanges numbered pairs of individuals, with the admissibility of whole relations depending
-  on how many such exchanges are visible.
-definition: '{{end}}'
+about: >-
+  A relative of [[independent-pair-terminals]] in which the later worlds form a sequence, ordered
+  like the natural numbers in reverse, and not a set of unrelated sinks. At each later world a
+  pair of individuals is marked. The world $R$ must treat the two members of almost every pair
+  alike; the world $U$, which comes before $R$, has entities that avoid almost every pair.
+definition: >-
+  The worlds are $U$, then $R$, then $T_n$ for each natural number $n$, where $T_n$ sees $T_m$
+  just in case $m\le n$. There is one arrow from each world to each world it sees. The individuals
+  at $U$ and at $R$ form a set $A$ of the size of the continuum, with a designated member $a$; at
+  $T_n$ there is also a countably infinite set $D_n$, in which two members are marked. Arrows fix
+  the members of $A$, and arrows from $T_n$ to an earlier-numbered world send $D_n$ to $a$. A
+  relational entity assigns an extension to each world seen. At $T_n$ it must be unchanged by the
+  permutations of $D_0,\ldots,D_n$ that fix some finite set. At $R$ it must be unchanged when the
+  marked pairs are exchanged at any set of worlds $T_n$ outside some finite set. At $U$ its
+  extension at $U$ is arbitrary, the rest must be an entity of $R$, and for some $N$ each
+  extension at a $T_n$ must have a finite support that contains no member of a marked pair in
+  $D_m$ with $m\ge N$. Individual constants of Σ denote $a$ and relational constants the top
+  elements. Evaluate at $U$. {{end}}
 parameters:
   end:
-    text: The final part of the sequence.
+    text: What the worlds $T_n$ lead to.
     generate: true
     values:
       line:
         label: line
-        text: Evaluate at U on the line U, R and the reverse of the natural numbers. Switches at R exchange
-          marked pairs of individuals at the later sites. Projections from U require finite supports
-          avoiding all sufficiently late marked pairs.
+        text: >-
+          The world $T_0$ is a sink: it sees only itself.
       cluster:
         label: cluster
-        text: Use the reverse sequence of switched pairs with U designated, adjoining a countably infinite
-          final cluster. Its full tables are independent of the switch restrictions.
+        text: >-
+          After all the $T_n$ there is a countably infinite set of further worlds that all see one
+          another. Their individuals are those in $A$, and every assignment of extensions to them
+          is admitted, whatever is assigned to the other worlds.
 order:
 - switched-line
 arguments:

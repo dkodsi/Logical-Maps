@@ -1,11 +1,16 @@
 id: graded-actions-and-delays
 name: Graded actions and delays
-about: An arrow carries a grade or a delay that controls when its action on the underlying data can take
-  effect.
-definition: '{{construction}}'
+about: >-
+  In each of these models an arrow has a grade, a delay, or a sequence of delayed steps as well as
+  an action. What an arrow does to a given point, or whether a test comes out true, depends on how
+  much delay there has been. The three constructions are otherwise independent.
+definition: >-
+  An entity of relational type assigns to each outgoing arrow an extension over the domains at its
+  target. {{construction}}
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The objects, the arrows with their delays, and the relational entities admitted.
 order:
 - graded-maps-with-delayed-site-copies
 - lexicographic-integral-delays

@@ -17,15 +17,28 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Translation invariance on the absorbing arrows makes each proposition from the entrance ND-necessary
-  wherever true. The ordinary arrows retain the changing singleton blocks that separate 5-necessity
-  from two-hat necessity at the integer stages.
+purpose: >-
+  Adds an initial object to the stages of [[symmetric-integer-paired-stages]], with an arrow
+  between any two objects that sends every individual to a fixed one, as in
+  [[paired-stages-with-zero-arrows]]. An entity must have corresponding extensions, under
+  translation of the integers, at all these constant arrows. So every proposition at the new
+  object entails its own ND-necessity, and B holds for sentences of the signature, while at the
+  stages 5-necessity still differs from two-hat necessity.
 group: absorbing-maps-and-changes-of-orbit
 settings:
-  construction: Adjoin a one-individual site s and an absorbing arrow between every ordered pair of sites
-    to the word-free symmetric integer paired stages, with a distinguished fixed individual throughout.
-    Require translation equivariance on extensions at absorbing arrows, but not on ordinary arrows. Evaluate
-    at s.
+  construction: >-
+    The objects are $s$, with the single individual $*$, and the integers. At stage $n$ the
+    individuals are $*$ and, for each integer $i$, $\aleph_1$ disjoint pairs, together with one
+    individual without a partner when $i\le n$. The ordinary arrows from stage $m$ to stage $n$,
+    for any $m$ and $n$, are the functions that fix $*$, keep each individual in its coordinate
+    $i$, and send blocks into blocks. In addition there is one arrow $\zeta_{ab}$ between any two
+    objects $a$ and $b$, including $\zeta_{ss}\neq1_s$; it sends every individual to $*$, and any
+    composite that contains a $\zeta$ is again a $\zeta$. A relational entity assigns an extension
+    to each arrow. It must be countably [[pinning|pinned]]; it must respect the permutations of
+    each stage that fix $*$ and preserve blocks and coordinates; and its extensions at
+    $\zeta_{am}$ and $\zeta_{an}$ must correspond under translation by $n-m$. Evaluate at $s$. The
+    individual constants denote $*$, and the relational constants denote the bottom elements of
+    their types.
 sigma_scope: Every fixed set-sized signature Σ of individual and relational constants, including propositional
   constants; all individual constants denote the distinguished individual and all relational constants
   have empty extensions throughout.

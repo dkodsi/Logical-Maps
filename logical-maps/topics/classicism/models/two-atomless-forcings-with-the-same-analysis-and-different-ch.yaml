@@ -19,22 +19,38 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  One forcing adds many Cohen reals. Pairing it with a subsequent
-  collapse keeps analysis fixed while CH changes. A countably closed
-  alternative changes analysis too. Replacing that alternative by
-  isolated points gives finite Boolean intervals and a point at which
-  arbitrary functions can be selected.
+  Varies the models of [[full-boolean-valued]], in which one of the two factors of the algebra
+  is the two-element algebra, by taking two forcing algebras as the factors. Both factors add
+  the same reals, but the second also collapses the continuum, so that Non-contingency of CH
+  fails while □Atomlessness and Necessity of Analysis hold. In the other two versions the
+  factors differ about analysis as well; one of them has a factor with atoms, and satisfies
+  Functional Choice and Forcing Possibilism.
 group: boolean-valued-extension-tables
 meets:
   full-product: Both factors use the same ground domains with all functions available before the elementary restriction.
 settings:
   construction:
     text: >-
-      Put κ = 2^{ℵ₁}, P = Add(ω,κ), and let Q in the P-extension be the countably closed collapse
-      of κ onto ω₁ by countable partial functions. Use the full ground Boolean-valued type hierarchy with
-      D_e = κ and D_t = RO(P) × RO(P*Q). Take a countable elementary restriction of its typed evaluation
-      algebra and the site of ultrafilters realizing all its quantified joins and meets, with universal
-      accessibility and identity transports.
+      Let $\kappa=2^{\aleph_1}$. Let $P$ be the forcing that adds $\kappa$ Cohen reals, and let
+      $P*Q$ be $P$ followed by the collapse of $\kappa$ onto $\omega_1$ by countable partial
+      functions, which adds no further reals. Let $B$ be the product of the complete Boolean
+      algebras of $P$ and of $P*Q$.
+
+
+      Each type has a single domain. There are $\kappa$ individuals, the propositions are the
+      elements of $B$, and at every other type the domain contains all functions of the
+      appropriate kind. Quantifiers are interpreted by joins and meets in $B$; an identity has
+      the value top or bottom according as it is true or false; and $\Box p$ is top if $p$ is
+      top, and bottom otherwise.
+
+
+      To obtain ordinary truth values, pass to a countable elementary substructure of this
+      structure. Choose an ultrafilter on its algebra which, whenever it contains the value of
+      an existential statement with parameters from the substructure, also contains the value of
+      some instance. A proposition is true when it belongs to the ultrafilter, and necessary
+      when it is top. The verdicts recorded do not depend on which factor the ultrafilter comes
+      from. This is not literally an [[action-model|action model]]. The set of all such
+      ultrafilters, each seeing every other, gives an equivalent model with ordinary worlds.
 sigma_scope: All admissible types and all instances of the indicated schemas. The CH disagreement occurs
   at every carrier type. The pure interpretation admits expansions by arbitrary signature constants
   assigned retained typed denotations.

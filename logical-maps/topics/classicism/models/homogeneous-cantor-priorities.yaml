@@ -1,5 +1,5 @@
 id: homogeneous-cantor-priorities
-name: Homogeneous priorities with Cantor rows
+name: Homogeneous priorities with a Cantor coordinate
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,13 +16,39 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A Cantor coordinate splits every occupied priority row. Homogeneous tails still allow arbitrary
-  admitted joins of propositions, and omissions across columns keep weakly inextensible extensions finite.
+purpose: >-
+  Varies [[homogeneous-priority-tables]] by giving each letter, besides its column, a point of
+  the Cantor space. This replaces □Atomicity by □Atomlessness at every type, while □Boolean
+  Completeness (type t), □Finite Weak Inextensibility and both forms of □Axiom of Infinity are
+  kept.
 group: ordered-priorities-with-extra-data
 settings:
   construction:
     text: >-
-      Use the homogeneous priority model with complete scalar rows over Cantor space.
+      There is one object. The priorities are the pairs of a countable ordinal and a rational
+      number, ordered lexicographically. An arrow is a finite sequence of letters $(i,x,n)$,
+      with $i$ a priority, $x$ a point of the Cantor space $2^\omega$ and $n$ a natural number;
+      a nonempty sequence has the same effect as its first letter of least priority. The
+      individuals are the natural numbers, and no arrow moves them.
+
+
+      An entity of relational type is given by a table, which assigns to each arrow a set of
+      tuples of entities. The set at the identity is the actual extension, and above some
+      priority the set at $(i,x,n)$ must be that same set. At each priority $i$ there must be a
+      dense open set of points $x$ on which the whole sequence of sets at
+      $(i,x,0),(i,x,1),\dots$ is locally constant in $x$. Two tables give the same entity when
+      they agree at the identity and when, for each priority $i$ and each $x$ in some dense open
+      set, they agree at $(i,x,n)$ for almost all $n$ according to a fixed nonprincipal
+      ultrafilter. So a proposition amounts to its truth value together with a regular open
+      subset of the Cantor space for each priority, and this is not literally an
+      [[action-model|action model]].
+
+
+      Each set in a table must also be [[external-support|supported]]: fixed by all the
+      symmetries that leave alone the letters up to some priority, where a symmetry consists of
+      an order automorphism of the priorities and an independent homeomorphism of the Cantor
+      space at each of them. The evaluation point is the identity. Relational constants denote
+      top, and individual constants denote $0$.
 sigma_scope: any Σ
 arguments:
 - id: construction

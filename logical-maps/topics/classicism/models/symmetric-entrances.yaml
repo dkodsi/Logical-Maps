@@ -15,15 +15,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Allowing root permutations in the old and new individual model makes joins possible by matching
-  finite restrictions. Strong Atomicity and Barcan hold at the root, but the new point still defeats
-  Inextensible Comprehension at the upper unmarked site.
+purpose: >-
+  Changes [[injective-entrances-to-old-and-new-individuals]] by letting all permutations of the
+  initial object be arrows, which entities there must respect. This makes Boolean Completeness
+  necessary, and Strong Atomicity and Barcan still hold at the initial object at every relational
+  type. Inextensible Comprehension still fails at a later object, because of the new individual,
+  as in [[one-new-individual-upper-point]].
 group: entrances-with-moving-markers
 settings:
   construction:
-    text: At R allow all root permutations and all injections to E and O, where O adds a single marked
-      individual to E. Use finitely pinned tables equivariant under target symmetries, with the old-range
-      restrictions above R.
+    text: >-
+      The objects are $R$, $E$ and $O$. Each has countably many individuals, those of $O$ being
+      those of $E$ and one new one, $*$. The arrows from $R$ to itself are all permutations; from
+      $R$ to $E$ and to $O$, all injections, including those that have $*$ as a value. The arrows
+      from $E$ and from $O$ into $E$ are all injections; into $O$ they are the injections that do
+      not have $*$ as a value, and, from $O$, the permutations that fix $*$. No arrow leads back
+      to $R$. The model is [[symmetric-ideally-full|symmetric and ideally full]]: the admitted
+      relational entities are all the [[pinning|finitely pinned]] assignments of extensions to
+      arrows that respect, at $R$ and $E$, all permutations and, at $O$, those that fix $*$.
+      Evaluate at $R$. Relational constants denote the top elements, and individual constants any
+      individuals of $R$.
 sigma_scope: any Σ
 meets:
   pin-amalgamation: >-

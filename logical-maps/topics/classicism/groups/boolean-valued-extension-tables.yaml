@@ -1,15 +1,18 @@
 id: boolean-valued-extension-tables
 name: Boolean-valued extension tables
 about: >-
-  Restricting a Boolean hierarchy to a countable elementary substructure allows
-  ultrafilters that realize all quantified joins. In the two-coordinate example
-  a Cohen factor can be paired with another atomless forcing or with a countable
-  family of isolated points.
-  In [[boolean-chains-with-rigid-lifting]] a root sees a forcing chain. It can
-  also see a second, ordinary chain, or every realization of the forcing chain
-  can lead to one common endpoint. Compare the [[full-boolean-valued-atom-and-atomless|full
-  Boolean-valued models with a designated atom]], where projection onto the two-element
-  factor already preserves arbitrary joins.
+  Models in which propositions are elements of a complete Boolean algebra coming from forcing.
+  Two of the members, [[homogeneous-cohen-model-with-witnessed-evaluation]] and
+  [[two-atomless-forcings-with-the-same-analysis-and-different-ch]], are close relatives of
+  those in [[full-boolean-valued]], which are evaluated at an atom belonging to a two-element
+  factor of the algebra. Here there need be no atom, so one passes to a countable elementary
+  substructure and evaluates at an ultrafilter that contains, with each existential statement,
+  some instance of it.
+
+
+  In the third, [[boolean-chains-with-rigid-lifting]], a [[roots-and-entrances|root]] sees an
+  infinite chain of worlds whose entities are given by forcing names. It can also see a second
+  chain without forcing; alternatively, the forcing chain can lead to a single common sink.
 definition: '{{construction}}'
 parameters:
   construction:
@@ -20,33 +23,45 @@ parameters:
         label: two atomless coordinates with changing analysis
         requires: [full-product]
         text: >-
-          Work in $L$ with $\omega_2$ individuals. Pair the Cohen forcing
-          adding $\aleph_2$ reals with the countably closed forcing of
-          countable partial binary functions on $\omega_1$. Use the full
-          hierarchy over the product of the two Boolean completions and
-          its countable elementary restriction at quantifier-realizing
-          ultrafilters.
+          Work in Gödel's $L$, with $\omega_2$ individuals. Let $B$ be the product of two
+          complete Boolean algebras. The first belongs to the forcing that adds $\aleph_2$ Cohen
+          reals. The second belongs to the forcing whose conditions are the countable partial
+          functions from $\omega_1$ to $\{0,1\}$, which adds no reals. Each type has a single
+          domain. The propositions are the elements of $B$, and at every other type the domain
+          contains all functions of the appropriate kind. Quantifiers are interpreted by joins
+          and meets in $B$, identities have the value top or bottom, and $\Box p$ is top if $p$
+          is top, and bottom otherwise. Pass to a countable elementary substructure, and
+          evaluate at an ultrafilter on its algebra that contains, with each existential
+          statement, some instance of it. The two factors disagree both about CH and about
+          whether every real is constructible.
       isolated:
-        label: isolated points and a Cohen extension
+        label: a Cohen extension and infinitely many atoms
         requires: [full-product]
         sigma_scope: >-
           All admitted types and standing signatures, with constants assigned
           retained values. Analysis and CH disagree at $t$.
         text: >-
-          Work in $L$ with one individual. Pair the completion of the
-          Cohen forcing adding $\aleph_2$ reals with $\mathcal P(\omega)$.
-          Use the full Boolean hierarchy and its countable elementary
-          restriction, designating a retained principal atom in the latter
-          factor.
+          Work in Gödel's $L$, with one individual. Let $B$ be the product of two complete
+          Boolean algebras: that of the forcing that adds $\aleph_2$ Cohen reals, and the
+          algebra of all sets of natural numbers. Each type has a single domain. The
+          propositions are the elements of $B$, and at every other type the domain contains all
+          functions of the appropriate kind. Quantifiers are interpreted by joins and meets in
+          $B$, identities have the value top or bottom, and $\Box p$ is top if $p$ is top, and
+          bottom otherwise. Pass to a countable elementary substructure. A proposition is true
+          if it lies above a chosen atom $\{n\}$ of the second factor.
       common-endpoint:
-        label: common finite endpoint
+        label: common finite sink
         requires: [chain-tables]
         text: >-
-          Use one chain over the Boolean completion of forcing one Cohen real. Its levels
-          have unrestricted current rows and one common terminal site with singleton
-          individuals and full extensional domains. The isolated root carries arbitrary
-          current extensions and names for the chain tables whose terminal coordinate
-          is forced constant. Use singleton individuals and top relational constants.
+          A [[roots-and-entrances|root]] leads into a single infinite chain of worlds, which in
+          turn leads to one sink. There is one individual. The sink is the full type hierarchy
+          over that individual and sees only itself. Let $B$ be the complete Boolean algebra of
+          the forcing that adds one Cohen real. An entity on the chain has at each level an
+          arbitrary extension with Boolean values in $B$, together with the entity to which it
+          is carried at the sink. An entity at the root has an arbitrary extension at the root
+          and a name for an entity on the chain, where the entity to which that name is carried
+          at the sink must not depend on the generic filter. Relational constants denote the top
+          element of their type.
 conditions:
 - id: full-product
   text: Use the full ground function spaces, with crisp identity, over a product of two complete Boolean algebras.

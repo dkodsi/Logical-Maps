@@ -1,35 +1,65 @@
 id: naming-at-exits-and-in-pure-reducts
-name: Naming at exits and in pure reducts
-about: Start with a model of the pure language. Use the available exits or choose a fixed interpretation
-  for the constants. The signature conditions are specified separately for each member.
+name: Clopen exits, and a maximalist exit with a trivial name
+about: >-
+  Models whose pure theory is fixed first and whose constants are interpreted afterwards. In the
+  two models with clopen exits, every object of an infinite hierarchy has a family of arrows, one
+  for each point of Cantor space, to a copy of every earlier object. Disjoint clopen sets of these
+  arrows can meet the demands made by different descriptions, and this gives Possibly Witnessed
+  Possibility while preserving what is necessary at the objects one starts from.
+  [[priority-profiles-maximalist-exit-top]] is of another kind: it is
+  [[priority-profiles-maximalist-exit]] with a different interpretation of Σ.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects at the bottom of the hierarchy, and the entities at the later levels; or,
+      for the third member, the interpretation of Σ.
     generate: true
     values:
       different:
         label: different arithmetic
-        text: Use the external and internal ordinal models of setting 1 as the two bases.
-          Both bases and all positive levels have cofinite priority rows.
+        text: >-
+          There are two bases. Each is the model of [[ordinal-priority-cofinite-full]],
+          one calculated in the universe of sets and the other inside a model of set
+          theory with a different arithmetic, in which the Continuum Hypothesis has the
+          opposite truth value. Actual extensions and those at the arrows within a level
+          are as in [[ordinal-priority-cofinite-full]]: an entity has a set of tuples for
+          each pair of a countable ordinal and a natural number, constant from some
+          ordinal on, and changing the sets for finitely many numbers at each ordinal
+          makes no difference.
         requires:
         - different
       fixed:
         label: fixed arithmetic
-        text: Use the external and internal ordinal models of setting 3 as the two bases.
-          Both bases and all positive levels have cofinite priority rows.
+        text: >-
+          There are two bases. Each is the model of [[ordinal-priority-cofinite-full]],
+          one calculated in the universe of sets and the other inside a model of set
+          theory which agrees with it about arithmetic but not about analysis or the
+          Continuum Hypothesis. Actual extensions and those at the arrows within a level
+          are as in [[ordinal-priority-cofinite-full]]: an entity has a set of tuples for
+          each pair of a countable ordinal and a natural number, constant from some
+          ordinal on, and changing the sets for finitely many numbers at each ordinal
+          makes no difference.
         requires:
         - different
       free:
-        label: free current rows
-        text: Use the free version of Fitelson bases in the clopen hierarchy. Preserve the common pure
-          theory at positive levels by compactness.
+        label: arbitrary actual extensions
+        text: >-
+          The bases are models of the kind of [[realizability-two-stack-bottoms]]: for
+          each closed pure sentence true in some such model, there is one in which it is
+          true. At each later level an entity has an arbitrary actual extension.
         requires:
         - free
       priorities:
         label: cofinite priorities
-        text: Use the priority version of Fitelson bases. Each positive level has cofinite ordinal rows
-          and clopen families of projections to all earlier points.
+        text: >-
+          The bases are models of the kind of [[realizability-two-stack-bottoms]]: for
+          each closed pure sentence true in some such model, there is one in which it is
+          true. At each later level, actual extensions and those at the arrows within a
+          level are as in [[ordinal-priority-cofinite-full]]: an entity has a set of
+          tuples for each pair of a countable ordinal and a natural number, constant from
+          some ordinal on, and changing the sets for finitely many numbers at each ordinal
+          makes no difference.
         requires:
         - free
 order:

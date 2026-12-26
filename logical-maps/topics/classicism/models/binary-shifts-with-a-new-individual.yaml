@@ -16,13 +16,23 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Unused binary coordinates split propositions and allow relational witnesses to lift through
-  the entrance. A new individual at the target refutes unrestricted Barcan despite necessary Barcan
-  for relational types.
+purpose: >-
+  Shows that the Barcan formula can be necessary at every relational type, together with necessary
+  Atomlessness, while it fails for individuals. It has the simplest frame for a failure at type
+  $e$, two objects with a new individual at the second; the digits carried by the arrows let a
+  witness of relational type at the second object be copied back to the first.
 group: shifts-with-changing-individuals
 settings:
-  construction: At R use finite-coordinate tables on binary shifts with an entrance to S adding one individual.
-    Loops preserve individuals, and each crossing acts by inclusion.
+  construction: >-
+    An [[action-model|action model]] with two objects: $R$, with the single individual $0$, and
+    $S$, with the individuals $0$ and $1$. For each infinite sequence $a$ of binary digits there
+    is one arrow with label $a$ from $R$ to $R$, one from $R$ to $S$, and one from $S$ to $S$.
+    Labels are added digit by digit, without carrying, under composition. Arrows leave the
+    individuals $0$ and $1$ fixed. An entity of relational type assigns to each arrow out of its
+    object a set of tuples of the entities at the arrow's target. All assignments are admitted
+    whose value depends only on the target and on finitely many digits of the label. No symmetry
+    is required, so every set of tuples is an actual extension. Evaluate at $R$. The constants of
+    Σ denote $0$ and the top elements of their types.
 sigma_scope: any Σ
 arguments:
 - id: construction

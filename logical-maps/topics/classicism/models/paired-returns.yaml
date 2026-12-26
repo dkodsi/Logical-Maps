@@ -29,17 +29,24 @@ references:
 - paper: bounds-of-possibility
   role: background
   locator: Appendix D, comparison with ND-necessity and the Barcan theorem for 5-necessity
-purpose: Returning recovers every input and permits whole choices despite a failure of the two-hat comparison.
-  Exact symmetric rows give inextensible spellings. Comparing them cofinitely instead keeps atoms strong
-  but rules out Intensional Choice. Filtered cuts force weakly rigid fields to be finite throughout.
+purpose: >-
+  Places a root with returns, as in [[trivial-returns]], before a pair of sites $W$ and $V$ at
+  which some proposition is necessary in the sense of $\Box_5$ without being so in the two-hat
+  sense. The returns give Functional Choice at the root, whatever happens at the sites. With
+  one index nothing is lost in the comparison, and Inextensible Comprehension is necessary;
+  comparing infinitely many indices modulo finite sets keeps atoms strong but refutes
+  Intensional Choice; paired cuts make every weakly rigid relation finite throughout.
 group: returns-to-a-distinguished-site
 settings:
   construction: symmetric
 meets:
   paired-return: The ordinary sites have respectively the pairs alone and the pairs with their extra
     singleton.
-definition: All individual domains are singletons. Every entrance has a row for each ordinary target.
-  At an ordinary arrow use the row for its endpoint. All relational names denote top.
+definition: >-
+  Every site has a single individual. An index has two sites, $W$ and $V$, and an entity of
+  the root gives an extension for each of them at each index. The entrance at an index assigns
+  to every arrow between or within the sites the root entity's extension for the site at which
+  that arrow ends. All relational constants denote top.
 arguments:
 - id: extra-singleton
   choice: uses

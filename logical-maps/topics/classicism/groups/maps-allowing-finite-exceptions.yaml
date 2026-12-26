@@ -1,31 +1,52 @@
 id: maps-allowing-finite-exceptions
 name: Maps allowing finite exceptions
-about: The maps need only agree with the prescribed block or order behaviour away from a controlled
-  set of inputs. The exceptions govern which inequalities persist.
+about: >-
+  In these models an arrow must respect some structure, a partition into blocks or an order,
+  except on finitely many points, which may be lost or sent elsewhere. The members were built
+  separately: in [[permuted-blocks-with-finite-losses]] the exceptional points are lost, and in
+  [[ordered-defect-many]] and [[ordered-cuts-with-paired-special-classes]], which are closely
+  related to each other, they are the points that survive a cut above its level.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The objects and arrows, the entities admitted, and the evaluation point.
     generate: true
     values:
       site:
         label: ordinary site
         requires:
         - losses
-        text: One-object symmetric ideally-full action model on a distinguished point and countably
-          many countably infinite blocks. Arrows fix the distinguished point, send finitely many other
-          points to it, and otherwise act injectively according to a permutation of the blocks, without
-          an onto requirement. Symmetries are all block automorphisms fixing the distinguished point.
-          Individuals are the moving base. Evaluate at the identity.
+        text: >-
+          A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. Let $D$
+          consist of a distinguished point $*$ and countably many countably infinite
+          blocks. The arrows are the functions $f$ from $D$ to $D$ that fix $*$, send only
+          finitely many other points to $*$, are one-to-one on the rest, and send the
+          surviving points of each block into one block in such a way that the blocks are
+          permuted. An arrow need not be surjective. The individuals are the points of
+          $D$, and the symmetries are the permutations of $D$ that fix $*$ and permute the
+          blocks. A relational entity is admitted if and only if it is symmetric and
+          [[pinning|pinned down]] by finitely many points. Evaluation is at the identity.
         sigma_scope: All admitted relational types, including propositions, for both weak-rigidity schemata.
           Transversal fails at σ=e, and Relational Choice fails at σ=τ=e.
       entrance:
         label: unrestricted predecessor
         requires:
         - losses
-        text: Put a new root before the finite-loss action. Allow any root extension and any whole action
-          value at the entrance. Use the same individuals, with the identity as entrance. Evaluate at
-          the root.
+        text: >-
+          There are two objects, a [[roots-and-entrances|root]] $R$ and an object $S$. Let
+          $D$ consist of a distinguished point $*$ and countably many countably infinite
+          blocks. The arrows are the functions $f$ from $D$ to $D$ that fix $*$, send only
+          finitely many other points to $*$, are one-to-one on the rest, and send the
+          surviving points of each block into one block in such a way that the blocks are
+          permuted. An arrow need not be surjective. These are the arrows from $S$ to
+          itself, and there is a copy of each of them from $R$ to $S$; the only arrow from
+          $R$ to itself is the identity, and none leads from $S$ to $R$. The individuals
+          at both objects are the points of $D$. A relational entity at $S$ is admitted if
+          and only if it is [[pinning|pinned down]] by finitely many points and
+          [[symmetry-constraint|symmetric]] under the permutations of $D$ that fix $*$ and
+          permute the blocks. An entity at $R$ consists of an arbitrary extension at $R$
+          and, independently, any admitted entity at $S$. Evaluation is at $R$.
         sigma_scope: any Σ
 order:
 - permuted-blocks-with-finite-losses

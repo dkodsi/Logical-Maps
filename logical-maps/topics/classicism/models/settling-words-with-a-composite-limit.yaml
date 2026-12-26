@@ -16,15 +16,19 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Independent letters converge to a two-letter word, allowing a weakly rigid property to gain
-  a value after two steps. Eventual settlement along each path gives Grz despite the failure of Tame
-  Rigidity.
+purpose: >-
+  Varies [[settling-words-glued-constants]] by making a sequence of letters converge to a
+  two-letter word. Logical Necessity, □Grz and □Strong Atomicity are kept, while □Tame Rigidity
+  fails: a weakly rigid property of propositions may be given an extra member at the limit word
+  $ad$, which cannot be tested at the start but can be after the first of its two letters.
 group: settling-words
 settings:
   construction:
-    text: One object with singleton individuals and a free word monoid. The letters c_n converge observationally
-      to the two-letter word ad. Profiles respect this convergence in all word contexts and settle on
-      cones along every infinite path. Additional free letters realize the signature assignments.
+    text: >-
+      Besides the letters for Σ there are letters $a$, $d$ and $c_n$ ($n\in\mathbb N$). Write
+      $uv$ for $v$ followed by $u$. In addition to settling, an entity must respect the
+      convergence of $c_n$ to $ad$: for all words $u,v$, its transports along $uc_nv$ and
+      along $uadv$ are the same for all but finitely many $n$.
 sigma_scope: Every fixed set-sized signature Σ, with sufficiently many free letters for its schema instances.
 arguments:
 - id: construction

@@ -1,36 +1,95 @@
 id: joining-an-ordinal-action-to-an-internal-model
 name: Joining an ordinal action to an internal model
-about: The source combines an ordinal-priority table with a whole internal model coordinate, so the
-  two arithmetic or analytical verdicts may differ.
+about: >-
+  An exit leads from a priority model to a model built inside another model $M$ of set theory. An
+  entity at the source carries any entity of the second model as an independent coordinate. Which of
+  arithmetic, analysis and the continuum hypothesis are necessary depends only on how $M$ compares
+  with the real universe.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The source, the inner model of set theory $M$, and the model at the exit.
     generate: true
     values:
       fixed-ch:
         label: fixed CH
-        text: Use setting 2 of the comparison of mathematical universes, with ultrafilter columns and
-          a countable set model sharing the outer verdict on structural CH and satisfying ¬Con(T).
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of
+          moves reduces to its first move of least priority. An entity of relational type is a table
+          of arbitrary extensions, one at the identity and one at each move, equal to the actual
+          extension above some countable priority; tables are identified when, at each priority,
+          they agree for almost all columns in the sense of a free ultrafilter. This is the
+          ultrafilter version of [[ordinal-priority-cofinite-full]], with the natural numbers as
+          individuals. There is one exit, to the same construction carried out inside a model $M$ of
+          set theory, with $M$'s natural numbers, ordinals and ultrafilter. An entity at the source
+          also has an arbitrary value at the exit, which no move changes. The exit sends every
+          individual to $0$; $0$ and top interpret the constants, except that a compactness argument
+          replaces them by independent ones for the claim about Independence. Evaluation is at the
+          source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is a countable model of a fragment of set theory that agrees with the
+          real universe about the continuum hypothesis but satisfies the false arithmetical
+          statement that the fragment is inconsistent.
         requires:
         - fixed-ch
       different-ch:
         label: different CH and arithmetic
-        text: Use setting 1 of the comparison of mathematical universes, with ultrafilter columns and
-          a countable set model satisfying the opposite CH verdict and ¬Con(T).
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of
+          moves reduces to its first move of least priority. An entity of relational type is a table
+          of arbitrary extensions, one at the identity and one at each move, equal to the actual
+          extension above some countable priority; tables are identified when, at each priority,
+          they agree for almost all columns in the sense of a free ultrafilter. This is the
+          ultrafilter version of [[ordinal-priority-cofinite-full]], with the natural numbers as
+          individuals. There is one exit, to the same construction carried out inside a model $M$ of
+          set theory, with $M$'s natural numbers, ordinals and ultrafilter. An entity at the source
+          also has an arbitrary value at the exit, which no move changes. The exit sends every
+          individual to $0$; $0$ and top interpret the constants, except that a compactness argument
+          replaces them by independent ones for the claim about Independence. Evaluation is at the
+          source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is a countable model of a fragment of set theory that disagrees with the
+          real universe about the continuum hypothesis and satisfies the false arithmetical
+          statement that the fragment is inconsistent.
         requires:
         - fixed-ch
       fixed-arithmetic:
         label: fixed arithmetic
-        text: Use setting 3 of the comparison of mathematical universes, with ultrafilter columns.
-          In L choose a countable set model with the same first-order arithmetic as L that satisfies
-          ¬CH and the analytical assertion that some real is not constructible.
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of
+          moves reduces to its first move of least priority. An entity of relational type is a table
+          of arbitrary extensions, one at the identity and one at each move, equal to the actual
+          extension above some countable priority; tables are identified when, at each priority,
+          they agree for almost all columns in the sense of a free ultrafilter. This is the
+          ultrafilter version of [[ordinal-priority-cofinite-full]], with the natural numbers as
+          individuals. There is one exit, to the same construction carried out inside a model $M$ of
+          set theory, with $M$'s natural numbers, ordinals and ultrafilter. An entity at the source
+          also has an arbitrary value at the exit, which no move changes. The exit sends every
+          individual to $0$; $0$ and top interpret the constants, except that a compactness argument
+          replaces them by independent ones for the claim about Independence. Evaluation is at the
+          source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here the real universe is Gödel's $L$, and $M$ is a countable model with the same
+          true arithmetical sentences, in which the continuum hypothesis fails and some real is not
+          constructible.
         requires:
         - fixed-ch
       fixed-reals:
         label: fixed reals
-        text: Use setting 4 of the comparison of mathematical universes, with ultrafilter columns and
-          the old rank segment inside a countably closed collapse of the continuum onto ω₁.
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of
+          moves reduces to its first move of least priority. An entity of relational type is a table
+          of arbitrary extensions, one at the identity and one at each move, equal to the actual
+          extension above some countable priority; tables are identified when, at each priority,
+          they agree for almost all columns in the sense of a free ultrafilter. This is the
+          ultrafilter version of [[ordinal-priority-cofinite-full]], with the natural numbers as
+          individuals. There is one exit, to the same construction carried out inside a model $M$ of
+          set theory, with $M$'s natural numbers, ordinals and ultrafilter. An entity at the source
+          also has an arbitrary value at the exit, which no move changes. The exit sends every
+          individual to $0$; $0$ and top interpret the constants, except that a compactness argument
+          replaces them by independent ones for the claim about Independence. Evaluation is at the
+          source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is the set of sets of rank below $\omega_1+\omega$ in a universe where
+          the continuum hypothesis fails, and the source is built in a forcing extension of that
+          universe which adds no reals but makes the continuum $\aleph_1$.
         requires:
         - fixed-ch
 order:

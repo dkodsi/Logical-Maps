@@ -16,13 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Independent subtrees supply witnesses, and entire families of distinct labels survive transport
-  with all their represented powers. The retraction still provides an accessible failure of Inextensible
-  Comprehension.
+purpose: >-
+  Puts copies of a two-object model like [[finite-support-sections-and-projection]] beside the
+  nodes of a tree. Self-Atomicity (type t), Vanishing Actuality, Second-Order Analytic Necessitism
+  and Witnessed Possibility hold at the root, while □Inextensible Comprehension fails.
 group: sections-controlled-by-pins
 settings:
-  construction: A countably branching tree of identical observation sites, each with a finite-support retraction
-    cone and countably many independently adjustable approximations to each entrance into that cone.
+  construction: >-
+    Let $C$ be a set of the size of the continuum. A *cone* has two objects. The individuals at $r$
+    are the members of $C$ and the natural numbers; those at $s$ are the members of $C$ and the
+    pairs $(m,c)$ with $m\in\mathbb N$, $c\in C$. For each sequence $a$ of members of $C$ there is
+    an arrow $i_a:r\to s$ sending $m$ to $(m,a(m))$, and there is one arrow $j:s\to r$ sending
+    $(m,c)$ to $m$; all arrows fix $C$, and $j\circ i_a=1_r$. An intension at $r$ is admitted when
+    its extension at $i_a$ depends on only finitely many terms of $a$; actual extensions, and those
+    at $s$, are unrestricted. Now take the finite sequences of natural numbers, with an arrow from
+    each to every sequence extending it, and attach to each such node $v$ its own cone, with an
+    arrow $b_v:v\to r_v$ and arrows $d_{v,a,n}:v\to s_v$ ($n\in\mathbb N$) such that $j\circ
+    d_{v,a,n}=b_v$. The nodes have the individuals of $r$. An intension at a node is admitted when
+    its transport along each $b_v$ is admitted and, for each $v$ and $a$, its transports along
+    $d_{v,a,n}$ and along $i_a\circ b_v$ are equal for all but finitely many $n$. Evaluation is at
+    the empty sequence. The constants of Σ are [[gluing|glued]]: a separate node next to the root
+    realizes each pattern of constants that is to be possible.
 sigma_scope: Any countable signature of relational names, including the single-propositional-name signature.
 arguments:
 - id: construction

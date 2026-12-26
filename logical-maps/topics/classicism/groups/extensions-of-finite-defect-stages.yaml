@@ -1,34 +1,76 @@
 id: extensions-of-finite-defect-stages
 name: Entrances and returns at paired stages
-about: A countable set of blocks can support each argument separately, or all images at an entrance
-  together. The latter makes it possible to realize all the demanded witnesses on free words. Attaching
-  returning trees instead forces finite weakly rigid fields while keeping the same comparison of necessities.
-definition: Use the three paired sites of [[paired-terminal]] with countably pinned rows and only finitely
-  many defective images of doublets, without any terminal. {{extension}}
+about: >-
+  These models use the three stages of [[paired-sites-with-a-common-endpoint]] without a common
+  end, and attach other objects to them: a [[roots-and-entrances|root]] whose entities are
+  [[pinning|pinned down]] by countable sets, either a set for each entity or one set for all of
+  them, or else an infinite tree above each stage, with [[loops-and-returns|returns]]. All
+  versions share the comparison between 5-necessity and two-hat necessity at stage $0$.
+definition: >-
+  There are three *stages*, $-1$, $0$ and $1$. Each is a set of points in two parts, part $0$ and
+  part $1$, and each part contains $\aleph_1$ doublets (blocks with two points). Part $0$ also has
+  a one-point block at stages $0$ and $1$, and part $1$ has one at stage $1$ only. The arrows,
+  from each stage to itself and to both the others, are the functions that keep each point in its
+  part, send each block into a block, and, with finitely many exceptions, send doublets one-to-one
+  onto doublets, different ones to different ones. An entity at a stage assigns extensions to
+  these arrows. They must be [[pinning|pinned down]] by countably many points, and
+  [[symmetry-constraint|symmetric]] under the permutations of a stage that preserve its blocks and
+  parts.
+
+
+  {{extension}}
 parameters:
   extension:
-    text: How objects are transported into or out of the stages.
+    text: >-
+      What is attached to the stages, the individuals, and the evaluation point.
     generate: true
     values:
       supported:
-        label: movable supports
-        text: Precede stage 0 by R with one entrance and its ordinary continuations. Use all supported
-          current rows and all stage-0 objects at the entrance. Individuals are the natural numbers
-          with identity transport, and names zero and top. Evaluate at R.
+        label: root with countable supports
+        text: >-
+          Before the stages comes a [[roots-and-entrances|root]] $R$. Its only arrow to
+          itself is the identity, and its arrows to the stages correspond to the arrows
+          from stage $0$. An entity at $R$ has an extension at $R$ and one for each arrow
+          from it to a stage. For some countable set $N$ of blocks of stage $0$, the
+          extension at $R$ must be invariant under the symmetries of stage $0$ that fix
+          $N$ pointwise, and the others must be [[pinning|pinned down]] by $N$ and
+          symmetric under the symmetries of the stage they are at. So each entity at $R$
+          may use its own countable set. The individuals at every object are the natural
+          numbers, unaffected by arrows and symmetries. Evaluation is at $R$. Individual
+          constants denote $0$ and relational constants the universal relation.
         sigma_scope: any Σ
       words:
-        label: witnesses on free words
-        text: Precede the stages by R with free words and one independent exit to stage 0 after each
-          word. Allow unrestricted root rows, but require every landing object to be pinned by a single
-          prescribed countable set of blocks. Use one individual and the simultaneous witness assignment.
-          Evaluate at R.
+        label: root with words
+        text: >-
+          Before the stages comes a [[roots-and-entrances|root]] $R$. Its arrows to itself
+          are the finite words in an infinite alphabet with at least as many letters as Σ
+          has constants. Each word may be followed by an arrow to stage $0$, different for
+          different words, and then by any arrow from there. An entity at $R$ has an
+          arbitrary extension at each word and, independently, for each word an entity of
+          stage $0$ to which the arrow after that word sends it. All these entities must
+          be [[pinning|pinned down]] by one and the same countable set $B$ of blocks,
+          fixed in advance, which contains infinitely many doublets from each part and the
+          one-point block. There is a single individual. Evaluation is at the empty word.
+          The constants of Σ are [[gluing|glued]]: each formula of the kind that Possibly
+          Witnessed Possibility concerns has a letter of its own, after which the
+          constants witness it.
         sigma_scope: Every permitted set-sized signature Σ with one simultaneous assignment for that
           signature.
       trees:
-        label: branching excursions
-        text: Use one individual and top relational names. Attach at every stage a tower of countable
-          branches, each returning to its parent. Compare the branches on cofinite sets at each node.
-          Evaluate at stage 0.
+        label: returning trees
+        text: >-
+          Above each stage there is an infinite tree: at every node, and at the stage
+          itself, there are arrows $n=0,1,2,\ldots$ up to its children, and from every
+          child there is a [[loops-and-returns|return]] to its parent. An entity has an
+          extension at each node reached in this way, after any arrow between stages. Its
+          extensions above a stage must again be determined by countably many blocks. Two
+          entities are identified if their extensions agree at the arrows between stages
+          and, above each, on a tree that contains with each of its nodes all but finitely
+          many of the node's children; what is true throughout such trees is necessary. So
+          this is not literally an [[action-model|action model]]; compare
+          [[return-forest]]. There is a single individual. Evaluation is at stage $0$.
+          Individual constants denote the one individual and relational constants the
+          universal relation.
         sigma_scope: any Σ
 order:
 - supported-predecessor-of-finite-defect-stages

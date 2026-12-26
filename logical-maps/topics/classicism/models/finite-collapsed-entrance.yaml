@@ -1,5 +1,5 @@
 id: finite-collapsed-entrance
-name: Finite actions with a collapsed entrance
+name: 'Full action model: a collapsed entrance to a retraction'
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,12 +16,21 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: At the added root each exit is fixed by a nonidentity continuation, confining self-atoms to
-  the identity row. Beyond it two returns split a true atom, defeating necessary Strong Actuality in
-  a finite model.
+purpose: >-
+  Adds an idempotent loop to [[full-two-object-double-retraction]] and a new object in front of
+  its two objects, with a single arrow to each. Self-atoms are strong atoms and Vanishing
+  Actuality hold there, in a model of Finitude, while □Strong Actuality fails: at one of the later
+  objects the two retractions split the true atom.
 group: coalescing-continuations
 settings:
-  construction: Use construction 3, with continuations coinciding after precomposition with the entrance.
+  construction: >-
+    Two objects $W$ and $V$ are related by an arrow $i$ from $W$ to $V$ and two arrows $j_0,j_1$
+    from $V$ to $W$, each a retraction of $i$ ($j_a\circ i=1_W$), together with an idempotent
+    loop $e$ at $W$, and all composites of these. In front of them is an object $R$ with exactly
+    one arrow to $W$ and one to $V$, so that everything after either arrow is absorbed by it,
+    and with no arrow back. There is one individual throughout, and every intension of
+    relational type is admitted, so this is a finite [[full-action-models|full action model]].
+    It is evaluated at $R$. The constants of Σ denote the top element of their types.
 sigma_scope: any Σ
 arguments:
 - id: construction

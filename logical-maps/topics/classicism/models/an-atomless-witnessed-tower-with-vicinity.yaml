@@ -16,15 +16,37 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Reversible Cantor colours split every nonzero proposition at every level of the tower. Taking
-  the ultraproduct at levels of increasing depth preserves Vicinity and Possibly Witnessed Possibility
-  while Tame Rigidity fails.
+purpose: >-
+  Iterates the construction of [[coalesced-pinned-interpretations-root]], so that the
+  interpretations of the constants include any witnesses required at earlier levels, and
+  multiplies every object by a set of reversibly connected copies. □Atomlessness, □Vicinity and
+  Possibly Witnessed Possibility hold, while Tame Rigidity fails, already for the property of
+  being an individual.
 definition: >-
-  Build an interpretation tower over the two lower levels $D$ and $B$, adding a root $W_n$
-  with interpretation arrows to all earlier levels at each step. Give every level a reversible
-  layer of Cantor colours. Impose finite translation support together with the interpretation
-  pins and landing conditions. Evaluate at the class of $(W_n,0)$ in a nonprincipal ultrapower
-  over the natural numbers.
+  The *levels* are $D$, with two individuals, $B$, with one, and then $W_0,W_1,\ldots$. There is
+  one arrow from $B$ to $D$. The individuals of each $W_n$ are the individual constants of an
+  enlarged signature $L$, with infinitely many constants of each type. For each earlier level $V$
+  and each interpretation $I$ of $L$ by entities at $V$ there is an arrow from $W_n$ to $V$, which
+  sends each constant to its value under $I$. Followed by an arrow of $V$, it gives the arrow for
+  the interpretation transported along that arrow.
+
+
+  Each level has one copy for every infinite binary sequence. Any two copies of a level are
+  connected by one arrow in each direction, which changes nothing, and the arrows between levels
+  are available from every copy to every copy.
+
+
+  Two conditions restrict the relational entities. There must be a finite set of digits such that
+  changing the other digits, by the same changes for all copies, leaves the entity unchanged
+  ([[external-support]]). And at $W_n$ an entity's extensions at arrows to a given object must
+  depend on the values of finitely many constants of $L$ ([[pinning]]). Its transports to earlier
+  levels must be entities there.
+
+
+  A relational constant denotes at $W_n$ the entity whose transport under each interpretation is
+  its value there, with empty actual extension. The model is an ultraproduct of the levels $W_n$,
+  evaluated at the all-zero copy, by a nonprincipal ultrafilter on the natural numbers. It is not
+  itself an action model.
 sigma_scope: Every set-sized signature Σ, including signatures with constants of arbitrary higher types.
 arguments:
 - id: construction

@@ -16,13 +16,39 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Colour entrances by the terminal extensions of the required witness tuples. This realizes possible
-  witnesses and admits Intensional Choice at the entrance while leaving a failure of Intensional Choice
-  at a successor.
+purpose: >-
+  Puts a root whose loops are free words, as in [[uncountable-words-supported-pair-flips]], in
+  front of a two-object model in which Intensional Choice fails, there being no way to choose
+  representatives for infinite sets modulo finite differences. Intensional Choice holds at the
+  root, and with it Possibly Witnessed Possibility, but it is not necessary. The entrances are
+  arranged so that the constants of Σ can take at the later objects any values that a description
+  may require.
 group: entrances-with-fresh-parameters
 settings:
-  construction: The quotient-arrow word entrance with separate middle-object entrances coloured by the last-stage
-    extensions of chosen pure witness tuples, and additional direct entrances to the terminal object.
+  construction: >-
+    There are three objects: a root $r$, where the model is evaluated, $s$ and $z$. The
+    individuals at $s$ and $z$ are the elements of $\omega_1$. The arrows from $s$ to $z$, which
+    fix the individuals, are the countably infinite subsets of $\omega_1$, two counting as the
+    same if they differ finitely.
+
+
+    The loops of $r$ are the words of a free monoid. For each word $w$ and each index $j$ there
+    is an entrance $b_j(w)$ to $s$, and for each index $k$ a direct entrance to $z$. Each $j$
+    comes with a *colouring* of the arrows from $s$ to $z$, and $b_j(w)$ followed by such an
+    arrow is an entrance to $z$ depending only on $j$, $w$ and the arrow's colour. An individual
+    at $r$ assigns an element of $\omega_1$ to each $b_j(w)$ and each direct entrance, taking
+    countably many values in all.
+
+
+    Every relational entity is unchanged by the permutations of $\omega_1$ that fix pointwise
+    some countable set ([[external-support]]); at $r$ only permutations that respect the
+    colourings are considered.
+
+
+    The constants of Σ are [[gluing|glued]]. A description true of something at $r$ has its own
+    letter; one true of something at $s$ has its own index $j$, the colour of an arrow being the
+    extensions there of the entities chosen to satisfy the description; and one true of
+    something at $z$ has its own direct entrance.
 sigma_scope: Every signature Σ in which each immediate argument type of a relational constant is either
   e or a type not containing e; individual constants are unrestricted.
 arguments:

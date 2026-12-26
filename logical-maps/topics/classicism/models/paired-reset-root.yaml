@@ -1,5 +1,5 @@
 id: paired-reset-root
-name: Paired sites with a reset at the root
+name: A split root over paired individuals
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -15,9 +15,13 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Returns recover the original arguments, giving rigid copies of extensions at the root. Resetting
-  through that root preserves the copies while ordinary moves between paired sites still separate 5-necessity
-  from two-hat necessity.
+purpose: >-
+  Adds a [[roots-and-entrances|root]] with a [[loops-and-returns|split return]] leading to
+  copies of the two objects of [[paired-individuals-two-object]]. The return gives
+  [[functional-choice-r]] at the root, along with [[relational-choice-r]] and
+  [[weakly-rigid-power-r]] as necessary truths. The maps between paired sets, which can collapse
+  a pair, still provide a 5-necessity which is not two-hat necessary at one of the copies, so
+  that [[five-implies-two-hat-necessity]] holds but not necessarily.
 group: atomic-partial-injection-and-multiset-returns
 settings:
   stages: paired-maps
@@ -26,7 +30,9 @@ settings:
   returns: one
   point: root
   case:
-    text: Use a fixed set of continuum many individuals. Its transports and symmetry actions are identities.
+    text: >-
+      There is a fixed set of continuum many individuals. No arrow or symmetry moves them;
+      the paired points of the stages are auxiliary and are not individuals.
 sigma_scope: any Σ
 arguments:
 - id: construction

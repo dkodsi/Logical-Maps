@@ -1,24 +1,45 @@
 id: entrances-with-moving-markers
 name: Entrances with moving markers
-about: A marked point affects the extension at a later site. The arrows determine whether a given source
-  parameter can see this point.
+about: >-
+  Models in which some object has one or more new, marked individuals. An arrow into that object
+  misses the marked individual, but a later arrow may send it to an ordinary individual, and
+  entities at the earlier object cannot tell the difference. This is the obstruction to
+  comprehension of [[one-new-individual-upper-point]]; the models differ in what lies before and
+  after the marked individual.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: The objects, the arrows and the admitted entities.
     generate: true
     values:
       split:
         label: split entrances
-        text: Use one entrance to each upper site and a return from each. Include the constant arrows
-          through the singleton root.
+        text: >-
+          The objects are $R$, $A$, $B$ and $C$. The individuals are a point $d$ at $R$; at $A$
+          and at $C$, the point $d$ and countably many others; and at $B$ also a marked individual
+          $*$. There is one arrow from $R$ to each object and one from each object back to $R$;
+          all of these, and the composites through $R$, send everything to $d$. The other arrows
+          never lead backwards in the order $A,B,C$: they are all the injections that fix $d$,
+          subject to two conditions: an arrow from $A$ to $B$ misses $*$, and an arrow from $B$ to
+          $B$ fixes $*$. The model is [[symmetric-ideally-full|symmetric and ideally full]]: the
+          admitted relational entities are all the [[pinning|finitely pinned]] assignments of
+          extensions to arrows that respect the permutations of each target that are arrows.
+          Evaluate at $R$. Individual constants denote $d$, relational constants the top elements.
         requires:
         - intermediate
         sigma_scope: Every purely relational signature Σ, also allowing individual constants.
       forward:
         label: one-way entrances
-        text: Keep the entrances and omit the returns and their constant composites. Use the distinguished
-          individual and top for the names.
+        text: >-
+          The objects are $R$, $A$, $B$ and $C$. The individuals are a point $d$ at $R$; at $A$
+          and at $C$, the point $d$ and countably many others; and at $B$ also a marked individual
+          $*$. There is one arrow from $R$ to each object, and none back to $R$. The other arrows
+          never lead backwards in the order $A,B,C$: they are all the injections that fix $d$,
+          subject to two conditions: an arrow from $A$ to $B$ misses $*$, and an arrow from $B$ to
+          $B$ fixes $*$. The model is [[symmetric-ideally-full|symmetric and ideally full]]: the
+          admitted relational entities are all the [[pinning|finitely pinned]] assignments of
+          extensions to arrows that respect the permutations of each target that are arrows.
+          Evaluate at $R$. Individual constants denote $d$, relational constants the top elements.
         requires:
         - intermediate
         sigma_scope: Any signature Σ of the indicated types, with individual constants denoting the

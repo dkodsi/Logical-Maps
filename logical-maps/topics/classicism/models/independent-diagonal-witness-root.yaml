@@ -17,18 +17,34 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  With a singleton root, rigid copies exist there even though Transversal fails at a
-  Cantor child. Taking Cantor clusters throughout gives Logical Necessity while
-  Transversal fails already at the root. Both trees have Intensional Choice everywhere.
+  Replaces the single cluster of worlds of [[universal-actual-diagonal-tails]] by an infinite tree
+  of clusters, so that a single model has room for witnesses to every pure description.
+  Transversal still fails at each cluster that is a copy of Cantor space, while Intensional Choice
+  and Rigid Rigidity remain necessary. With Cantor clusters throughout, Logical Necessity holds;
+  with an isolated root, Rigid Comprehension and Vanishing Actuality hold there, and Transversal
+  fails only later.
 group: trees-for-simultaneous-witnessing
 settings:
   construction: mixed
 definition: >-
-  Take $\kappa$ infinite and at least the size of the signature. Use a tree of finite
-  sequences with a single individual. Each cluster sees itself and all its descendants.
-  At each type take tables on the whole subtree with clopen fibres at each node,
-  supported by the product of independently chosen diagonal tail groups there.
-  Transport by restriction. Assign the signature witnesses on disjoint child cones.
+  Here $\kappa$ is infinite and at least the number of constants of Σ. There is exactly one arrow
+  from each point of a cluster to each point of the same cluster and of each cluster below it.
+  There is one individual.
+
+
+  A relational entity at an object has an extension at each point of its own cluster and of the
+  clusters below it. It does not depend on which point of the cluster the object is, and transport
+  is restriction to the smaller subtree. Two conditions are imposed. Within each cluster, the set
+  of points at which a given tuple belongs to the extension is clopen. And there are numbers
+  $b(u)$, one for each node $u$, such that the entity is unchanged when points of the cluster at
+  $u$ are moved by any permutation that keeps the first $b(u)$ digits of every point and changes
+  finitely many of the later digits by a rule which is the same whatever those first digits are
+  ([[external-support]]). The numbers for different nodes are chosen independently.
+
+
+  The constants of Σ are relational and [[gluing|glued]]: each description that is to be possible
+  has a child of the root to itself, with the part of the tree below it, and on that part the
+  constants act as a chosen witness.
 sigma_scope: Every set-sized relational signature Σ, with a singleton individual domain; all relational
   types and all matching signature-schema instances.
 meets:

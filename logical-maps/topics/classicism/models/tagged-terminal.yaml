@@ -1,5 +1,5 @@
 id: tagged-terminal
-name: "Disagreeing priority components with a finite terminal"
+name: Disagreeing priority components with a finite sink
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -17,14 +17,32 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Add a finite terminal tag to every entity of the priority construction. The common terminal
-  gives McKinsey and the finitely many tag cases preserve the finiteness of weakly inextensible relations,
-  while the earlier components still disagree on analysis.
+purpose: >-
+  Adds to [[priority-profiles-disagreeing-mathematics]] an exit, from every object, to one world
+  with a single individual. This common [[terminals|sink]] gives □McKinsey, □.2 and Arithmetic
+  Necessitism; □Finite Weak Inextensibility is kept, because only finitely many values are
+  possible at the sink, and so is the disagreement about arithmetic, analysis and the continuum
+  hypothesis.
 definition: >-
-  Adjoin the finite one-individual extensional terminal to the priority construction with
-  disagreeing mathematics. Give each object a terminal tag and a list of old coordinates indexed at
-  relation types by tuples of argument tags. Evaluate at the priority root with a single
-  propositional name for top.
+  Start from [[priority-profiles-disagreeing-mathematics]], which has a main object and three
+  exits to models that disagree about mathematics. Let $T$ be the full one-world model on one
+  individual, in which every type is finite, and add an arrow from each of the four objects to
+  $T$, unaffected by the arrows already present.
+
+
+  An individual is an individual of the old model, sent to the one individual of $T$. An entity
+  of relational type consists of an arbitrary entity of $T$ of the same type, together with one
+  old relation for each way of choosing the values its arguments have at $T$; that relation says
+  which tuples of arguments with those values it holds of, the arguments being described in the
+  same way by finitely many old entities. So the old components are independent of the value at
+  $T$ but may vary with the arguments' values there. A proposition is a pair of an old
+  proposition and a truth value at $T$, and it is necessary when both are true and the first is
+  necessary in the old model. Like the old model, this is not literally an [[action-model|action
+  model]].
+
+
+  The evaluation point is the main object. Σ has a single constant, of type $t$, which denotes
+  the top proposition.
 sigma_scope: "Σ consisting of a single propositional constant"
 arguments:
 - id: construction

@@ -1,29 +1,54 @@
 id: settling-words
 name: Settling words
-about: A letter chooses the interpretation of the names. Settlement along each branch makes this compatible
-  with McKinsey. The ordinary words give Grz. An absorbing coefficient separates atomicity from strong
-  atomicity, reversible moves defeat Grz, and partial isomorphisms separate the two necessity tests.
-definition: Work at one site with one individual. Use extension tables transported by appending continuations
-  to the history. {{construction}} Give each realizable sentence a letter of its own. After that first
-  letter the names take a realizing assignment, independently of any preceding move. Use empty rows on
-  the unused sectors. In each case the whole extension must stabilize along every infinite branch of
-  letters, separately for the two coefficients when these are used.
+about: >-
+  One object, whose arrows are words, sometimes combined with a coefficient or with other moves.
+  An entity must *settle*: along every infinite sequence of letters, there is a finite stage after
+  which its extensions no longer change. The stage may differ from one sequence to another.
+  Settling gives □McKinsey, and with ordinary words □Grz; it still allows each letter to begin its
+  own interpretation of the constants, which gives Logical Necessity. This contrasts with full
+  models on free monoids such as [[full-free-monoid-glued-constants-singleton]], where
+  propositions need never settle. The members add a coefficient that separates Atomicity from
+  Strong Atomicity, a limit that separates weak rigidity from rigidity, or moves that can be
+  undone.
+definition: >-
+  There is one object with one individual. Its arrows are words over an alphabet with a separate
+  letter for each request made in interpreting Σ, possibly with further letters, coefficients or
+  moves. {{construction}} An entity of relational type assigns to each arrow an extension, and
+  transport is precomposition. It is admitted when it *settles*: along every infinite sequence of
+  successive letters there is a finite initial word after which its extensions are the same
+  whatever further letters follow. Σ is [[gluing|glued]]: each sentence of $\mathcal L(\Sigma)$
+  true under some interpretation in this domain has a letter of its own, and after a word whose
+  first such letter it is, the constants have the values given by that interpretation; before any
+  such letter their extensions are empty. Evaluate at the identity, the empty word.
 parameters:
   construction:
-    text: The history monoid and any additional admissibility conditions.
+    text: The monoid of arrows and any further condition on entities.
     generate: true
     values:
       involution:
         label: involution
-        text: Alternate letters with moves in the two-element group. Multiply adjacent moves when concatenating
-          histories.
+        text: >-
+          An arrow is a product of letters and a further generator $h$ with $h^2=1$, and
+          nothing else is identified (the free product of a free monoid with the
+          two-element group). Settling is required along every infinite sequence of arrows
+          each containing a letter.
         requires:
         - moves
       partial:
         label: partial isomorphisms
-        text: Alternate letters with partial isomorphisms of the leaf structures in the proof. Multiply
-          adjacent moves by composition. At each prefix impose finite support for the whole residual
-          as a function of the next move.
+        text: >-
+          Fix a countable structure, used only to define arrows: it has infinitely many
+          components of each of two kinds, each component having a centre and leaves
+          divided into infinitely many classes, all infinite in the first kind, all finite
+          and with infinitely many of each size in the second. Let $O$ be the monoid of
+          all isomorphisms between induced substructures, including the empty one, for the
+          relations "centre", "same component" and "same class of leaves", which do not
+          mention the kind. The arrows form the free product of $O$ with the free monoid
+          on the letters. Settling is required along every infinite sequence of arrows
+          each containing a letter. In addition, for each arrow $w$ there must be a finite
+          set $S$ of elements of the structure such that the entity's transports along $w$
+          followed by $f$ and along $w$ followed by $g$ are the same whenever $f,g\in O$
+          agree on $S$.
         requires:
         - moves
 order:

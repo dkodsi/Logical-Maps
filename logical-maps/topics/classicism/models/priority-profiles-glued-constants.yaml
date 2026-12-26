@@ -21,14 +21,16 @@ group: priority-profiles-with-auxiliary-components
 settings:
   stack: broad
   construction: >-
-    Use one individual and no extra coordinates. Add a compulsory letter for
-    every signature sentence. At the first such letter after a word of indexed
-    letters, splice in whole profiles of the names chosen to realize the
-    corresponding sentence if possible.
+    There is one individual, and there are no exits. There is an extra letter for every sentence
+    of the language with Σ. If the sentence is true in this model under some interpretation of
+    the constants, choose one such interpretation, and let every constant take the values chosen
+    for it after the first occurrence of that letter ([[gluing|glued constants]]). Before any
+    extra letter occurs, each constant has a fixed extension.
 purpose: >-
-  A compulsory letter realizes each demand on the names that is witnessed
-  in the pure model. This gives Logical Necessity while retaining necessary
-  Finite Weak Inextensibility.
+  Adds to [[priority-profiles]] one letter for each sentence about the constants of Σ, which
+  makes that sentence true if any interpretation of them could. This gives Logical Necessity,
+  while □Finite Weak Inextensibility, the failure of Finitude and the modal verdicts of the
+  original model are kept.
 sigma_scope: "any Σ"
 arguments:
 - id: mandatory-letters

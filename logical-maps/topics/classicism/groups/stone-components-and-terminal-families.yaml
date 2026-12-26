@@ -1,11 +1,15 @@
 id: stone-components-and-terminal-families
-name: Stone components and terminal families
-about: The terminal information is indexed by a Stone space. The condition on its sections determines
-  which tests extend to the whole diagram.
+name: Models with a Stone family of entrances
+about: >-
+  Each model has a family of arrows indexed by the Stone space of a Boolean algebra, on which entities must
+  be locally constant. A proposition true only at arrows of this family then corresponds to a member of the
+  algebra. Taking the algebra to be a product representing all sufficiently small complete Boolean algebras
+  gives Forcing Possibilism; the rest of each model is designed to make some other principle fail.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The objects and arrows, the individuals, the entities admitted and the constants.
 order:
 - supported-infinite-stone-terminals
 - free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet

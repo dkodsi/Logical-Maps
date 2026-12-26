@@ -1,11 +1,24 @@
 id: word-actions-with-terminal-fans
-name: Word actions with terminal fans
-about: The terminal rows at the fan settle eventually, but earlier entrances impose an additional restriction
-  on the family of rows.
-definition: '{{construction}}'
+name: Entrances to a fan of eventually constant values
+about: >-
+  An object $S$ has infinitely many arrows to a [[terminals|sink]], and an entity at $S$ has the
+  same extension at all but finitely many of them. No least upper bound then exists at $S$ for the
+  propositions true at just one even-numbered arrow (in the third member, a weakly rigid property
+  loses its rigidity there instead). The members put a root in front of $S$, and restrict the
+  entities at the root further, so that the images of any actual extension form an admitted
+  entity: Rigid Comprehension holds at the root although something fails at $S$. They differ in
+  how the root controls the exceptional arrows: by a finite label on the entrance, by finite
+  supports under permutations, or by a finite partition attached to the entrance.
+definition: >-
+  Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]] with the
+  full hierarchy over it; the object $S$ has a family of arrows to $T$; the root $R$ has entrances
+  to $S$. An entity of relational type is given by an extension at each arrow out, and transport
+  is precomposition. At $S$ the actual extension is arbitrary, and the extensions at the arrows to
+  $T$ are the same for all but finitely many arrows. Evaluate at $R$. {{construction}}
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The entrances, the loops at the root, and the further restriction on entities there.
 order:
 - free-loops-with-labelled-entrances
 - symmetric-exit-indices

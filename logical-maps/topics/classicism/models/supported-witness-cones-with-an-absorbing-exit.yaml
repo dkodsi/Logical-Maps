@@ -16,12 +16,28 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Reserve different generators for actual witnesses and use a fresh generator to split any occupied
-  part of a profile. Both sites are atomless, but the absorbing exit separates Witnessed Possibility
-  from Possibly Witnessed Possibility.
-definition: Two free-monoid actions with an absorbing exit from the singleton-individual source to a
-  two-individual target. At every shift, at most κ generators may move a relational entity. Signature
-  constants paste actual witnesses into separate generator cones.
+purpose: >-
+  Based on Bacon's free-monoid models ([[full-free-monoid-glued-constants]]), with uncountably
+  many generators, entities that depend on few of them, and a second object. □Atomlessness holds,
+  since any proposition can be divided by asking whether some fresh generator occurs, and
+  Witnessed Possibility holds. Possibly Witnessed Possibility fails, because the arrow to the
+  second object absorbs everything after it, so a constant's transport there is always top or
+  bottom.
+definition: >-
+  Let $\kappa$ be infinite and at least the number of constants of Σ, and let $G$ be a set of more
+  than $\kappa$ generators. There are two objects, $r$ with one individual and $s$ with two. The
+  loops of each are the words over $G$. For each word $w$ there is also an arrow $d_w$ from $r$ to
+  $s$, which consists of $w$ followed by a fixed arrow $d$. The arrow $d$ is unaffected by
+  anything done after it: $m\circ d=d$ for every loop $m$ of $s$. All loops fix the individuals.
+
+
+  A relational entity is admitted if, for each of its transports along a word, there are at most
+  $\kappa$ generators that, applied next, change it. The model is evaluated at $r$.
+
+
+  The constants of Σ are [[gluing|glued]]: each pure description true of something at $r$ has a
+  generator to itself, and at the words that begin with it the constants act as chosen entities
+  satisfying that description.
 sigma_scope: Any set-sized Σ containing a relational constant, including a propositional constant as
   a special case; every relational type.
 arguments:

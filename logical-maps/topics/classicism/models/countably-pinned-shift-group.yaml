@@ -1,5 +1,5 @@
 id: countably-pinned-shift-group
-name: Shifts with countable pins
+name: A group of sign changes with countable pins
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,12 +16,29 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The union of countably many countable pins still pins a propositional join. A join distinguishing
-  limit from successor positions of the first nonzero bit would require unboundedly many coordinates.
+purpose: >-
+  Uses pinning by countable sets, as in [[countable-pins-right-zeros]], but over a group of
+  arrows instead of irreversible ones, so that distinctness and □BF hold. Countable joins exist,
+  while the join of an uncountable family of propositions would need uncountably many pins:
+  □Countable Boolean Completeness holds and Boolean Completeness fails at type $t$.
 group: actions-on-coordinates-with-pins
 settings:
-  construction: At the single object take binary shifts indexed by the first uncountable ordinal. Each table
-    depends on countably many coordinates.
+  construction: >-
+    There is one object. Its arrows are the functions from the first uncountable ordinal
+    $\omega_1$ to $\{0,1\}$, composed by adding values modulo 2, so that each arrow is its own
+    inverse. An arrow $g$ acts on the auxiliary points $(i,b)$, with $i\in\omega_1$ and
+    $b\in\{0,1\}$, by $(i,b)\mapsto(i,b+g(i))$.
+
+
+    The model is [[pinning|ideally full]], the pinning sets being the countable sets of
+    points: an entity of relational type may have any family of extensions at the arrows $g$
+    that depends on only countably many of the values $g(i)$. A proposition is thus a set of
+    functions $g$ in which membership is settled by countably many coordinates.
+
+
+    There is a single individual. The evaluation point is the identity arrow. The constants of
+    Σ may denote any admitted entities; the write-up fixes no interpretation, and no recorded
+    verdict depends on one.
 sigma_scope: any Σ
 arguments:
 - id: construction

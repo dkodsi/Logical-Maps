@@ -16,13 +16,24 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Keeping the swapped indices outside entrance supports allows witnesses to be selected for Intensional
-  Choice. At the next site the swap binds two propositions into a single higher-type atom that splits
-  on transport, although each propositional atom remains a self-atom.
+purpose: >-
+  The companion of [[profinite-loops-with-zero-continuations]] in which atoms of type $t$ are necessarily
+  self-atoms and only an atom of a higher type fails to be one. That atom, at $D$, is a property of
+  propositions that must hold at $E$ of both or neither of two propositions, and it divides at $E$. The
+  stricter condition on entities at $R$ is designed to preserve Intensional Choice there.
 group: entrances-indexed-by-nonisolated-points
 settings:
-  construction: At R use Cantor families of entrances to D. Their projections to E have finite supports
-    avoiding the two interchanged exits, while D permits residuals invariant under the transposition.
+  construction: >-
+    There are four objects $R$, $D$, $E$, $S$ and one individual. The loops at $R$ form the Cantor group of
+    infinite binary sequences; the arrows from $R$ to $D$ are indexed by a Cantor space and
+    [[loops-and-returns|absorb]] these loops; there is one arrow from $D$ to $E$; and the arrows $b_i$ from
+    $E$ to $S$ are indexed by a countably infinite set $I$ with two chosen members $0$ and $1$. The object
+    $S$ is an [[terminals|extensionalist sink]] with unrestricted domains. Entities at $E$ are those with
+    finite [[external-support|support]] under the permutations of $I$. An entity at $D$ has an arbitrary
+    actual extension, and its transport to $E$ must be unchanged when $0$ and $1$ are exchanged. An entity
+    at $R$ assigns extensions to the loops, and entities at $D$ to the arrows to $D$, both in a locally
+    constant way, and the transports to $E$ must have finite supports containing neither $0$ nor $1$.
+    Constants of Σ denote the individual and top relations. Evaluate at $R$.
 sigma_scope: any Σ
 arguments:
 - id: construction

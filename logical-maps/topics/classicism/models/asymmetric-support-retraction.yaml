@@ -16,14 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The root has rigid copies and Gallin extensions, but a new field at the return site would require
-  an unsupported parent to have a rigid copy. The same support restriction leaves the propositions atomic
-  while a property of individuals has no atom below it.
+purpose: >-
+  A two-object model with one retraction (compare [[full-two-object-retract]]) in which finite
+  support is required of what is said at the first object but not at the second. Rigid
+  Comprehension, Gallin Extensional Comprehension, □Boolean Completeness (type t) and Atomicity
+  (type t) hold at the evaluation point, while Atomicity fails for properties of individuals and
+  □Rigid Comprehension fails.
 group: retractions-with-varying-entrance-data
 settings:
   construction:
-    text: At the singleton root R impose joint finite support on the two extension rows. At the return
-      site T admit arbitrary current extensions of tuples and retain a supported root parent.
+    text: >-
+      The objects are $R$ and $T$, with arrows $h:R\to T$ and $j:T\to R$ such that $j\circ h=1_R$.
+      The only individual at $R$ is $0$. The individuals at $T$ are $0$ and the infinite subsets of
+      $\mathbb N$ whose complements are infinite; $h$ sends $0$ to $0$ and $j$ sends everything to
+      $0$. Permutations of $\mathbb N$ act on the individuals at $T$ and so on entities of every
+      type. An intension at $R$, which has an extension at $1_R$ and one at $h$, is admitted when
+      it has finite [[external-support|support]]: some finite set of numbers is such that every
+      permutation fixing each of them fixes both extensions. An intension at $T$ is admitted when
+      its transport along $j$ is admitted at $R$; its actual extension is arbitrary. Evaluation is
+      at $1_R$. Individual constants denote $0$ and relational constants the intension that is true
+      everywhere.
 sigma_scope: any Σ
 arguments:
 - id: construction

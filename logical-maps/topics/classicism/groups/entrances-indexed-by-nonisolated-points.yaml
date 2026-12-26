@@ -1,11 +1,16 @@
 id: entrances-indexed-by-nonisolated-points
 name: Entrances indexed by nonisolated points
-about: Neighbourhoods in the index space constrain the allowed entrance data. An occupied patch may split
-  even when some separate coordinates are isolated.
+about: >-
+  The evaluation object has a family of arrows, or reaches one after a step, indexed by a Cantor space, on
+  which entities must be locally constant or [[external-support|supported]] by finite clopen partitions. A
+  set of these arrows picked out by a proposition is clopen, so it divides further and contains no atom. The
+  models combine this with different later objects, chosen to separate principles about atoms at the
+  evaluation object from the same principles later on.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The objects and arrows, the individuals, the entities admitted and the constants.
 order:
 - profinite-loops-with-zero-continuations
 - restricted-entrances-to-swapped-exits

@@ -1,5 +1,5 @@
 id: sparse-injections-with-tail
-name: Sparse injections
+name: Sparse injections with absorbing arrows
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
@@ -16,9 +16,12 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Spare pairs let sparse injections factor through one another, and tail maps settle propositions.
-  With either fixed or independent names a 5-necessity can fail the two-hat test, and adding an isolated
-  entrance leaves this failure accessible.
+purpose: >-
+  A one-object companion to [[paired-prefix-cuts]], which refutes the same implication with two
+  objects joined by collapsing maps. Here injections that split pairs of points replace the
+  collapses. □.3, □McKinsey, □Countable Boolean Completeness and Modal Well-Ordering hold, but a
+  5-necessary proposition need not be two-hat necessary. The value with an entrance adds an
+  isolated root, at which every truth is ND-necessary and only the boxed implication fails.
 group: partial-maps-with-restricted-support
 settings:
   construction: fixed

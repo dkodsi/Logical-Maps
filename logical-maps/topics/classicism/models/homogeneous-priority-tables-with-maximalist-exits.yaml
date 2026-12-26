@@ -21,21 +21,39 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  Delaying each label flip rules out a transversal even when weakly inextensible
-  extensions are finite and the exits realize every guarded signature request.
-  Restricting the requests to pure formulas allows one individual. Putting a full
-  current site first restores Transversal locally while preserving the finiteness
-  bound throughout.
+  Adds two things to [[homogeneous-priority-tables]]: exits to Henkin models, which make
+  possible every consistent pure formula or formula of Σ, and pairs of labels whose exchange is
+  undetectable below a certain priority. Designed to show that Finite Weak Inextensibility
+  together with Possibility+, even for the signature Σ, implies neither Relational Choice nor
+  Transversal. In the last variant a new evaluation object without labels satisfies Transversal,
+  while □Transversal fails.
 group: ordered-priorities-with-extra-data
 settings:
   construction: signature-exits
 definition: >-
-  At the labelled site use $\omega_1\times\mathbb Q$ with bounded supports. Words
-  retain the first letter of least priority. Compare each address separately by
-  one free ultrafilter. Each table has two copies interchanged by a group of order two.
-  At $j$ add pairs of addresses indexed by $b<j$. For every $b$, the flip of all its pairs
-  must fix the whole residual at every letter through some $v>b$. Shifts preserve all
-  exit coordinates.
+  At the labelled object, the priorities are the pairs of a countable ordinal and a rational
+  number, ordered lexicographically. An arrow is a finite sequence of letters together with a
+  bit. A letter has a priority $j$, a column $n$, and possibly a label $(b,d)$, where $b$ is a
+  priority below $j$ and $d$ is 0 or 1. The sequence has the same effect as its first letter of
+  least priority, and bits are added modulo 2. No arrow moves the individuals.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples
+  of entities; for each bit, the set must be the same at the identity and at all letters above
+  some priority. Two tables give the same entity when they agree at the identity with each bit
+  and, for each bit, priority and label (or lack of one) separately, in almost all columns
+  according to a fixed nonprincipal ultrafilter. An entity also has a component at each exit,
+  compared exactly and changed by no letter. So this is not literally an [[action-model|action
+  model]].
+
+
+  The symmetries are the order automorphisms of the priorities and, for each priority $b$, the
+  flip that exchanges the labels $(b,0)$ and $(b,1)$. Each set in a table must be fixed by all
+  symmetries that leave alone the priorities up to some bound ([[external-support|support]]). In
+  addition, for each $b$ there must be a priority $v>b$ such that after any letter of priority
+  at most $v$ the table is unchanged by the flip at $b$. A choice between two entities
+  distinguished only by such a pair of labels is therefore impossible. The bit gives an arrow of
+  order two, which serves only to make Truths are 5-necessary fail.
 sigma_scope: Any fixed set-sized nonlogical signature Σ, with the individual constants interpreted distinctly
   at the current site.
 meets:

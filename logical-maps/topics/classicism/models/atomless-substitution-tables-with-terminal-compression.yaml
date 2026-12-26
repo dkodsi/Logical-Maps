@@ -1,5 +1,5 @@
 id: atomless-substitution-tables-with-terminal-compression
-name: Atomless substitution tables with terminal compression
+name: Atomless substitution tables before an ultrapower
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,16 +16,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Substituting a fresh input splits every nonzero proposition even with compressed terminal supports.
-  Finite pins still give Boolean Completeness at the root, while the terminal ultrapower defeats Arithmetic
-  Necessitism.
+purpose: >-
+  The chain of [[three-object-diagonal-ultrapower]] with substitution loops added at all three
+  objects. Substituting for an index on which a proposition does not depend splits the
+  proposition in two, so there are necessarily no atoms. Finite support still allows greatest
+  lower bounds to be computed at the root, giving Boolean Completeness, while Arithmetic
+  Necessitism fails through the final ultrapower as in the original.
 group: ultrapower-entrances-and-limit-stages
 settings:
   construction:
-    text: Use the compressed terminal ultrapower with all self-substitutions of a countably infinite
-      two-coloured set at each stage. Extension tables have finite source support and are equivariant for
-      colour-preserving target permutations. Middle terminal tags must have support contained in a diagonal
-      finite set. Individuals and constants are as in the three-point construction.
+    text: >-
+      There are three objects $a\to b\to c$, with $c$ belonging to the ultrapower of the
+      set-theoretic universe by a free ultrafilter on the natural numbers. Fix a countably
+      infinite set $I$ divided into two infinite colours. Each object has a loop for every
+      function from $I$ to $I$. A *table* assigns an extension to each such function; it
+      must depend on the values of the function at only finitely many members of $I$, and
+      must be [[symmetry-constraint|equivariant]] under permutations of $I$ that preserve
+      colour. The extension of a table is its value at the identity.
+
+
+      At a relational type, an entity of $c$ is such a table in the sense of the
+      ultrapower. An entity of $b$ is a table together with an entity of $c$ whose support
+      lies in the image of a finite subset of $I$. An entity of $a$ consists of a table at
+      $a$, a table at $b$, and a table $W$ of the kind used at $c$ but in the original
+      universe. The arrow to $b$ keeps the second and sends $W$ to its image under the
+      diagonal embedding; the arrow from $b$ to $c$ keeps the last part. The individuals
+      are the natural numbers, unaffected by substitution. Individual constants denote
+      zero and relational constants top. Evaluate at $a$.
 sigma_scope: At the initial stage, for the entire fixed signature. Boolean Completeness covers every
   relational type, atomlessness holds throughout, and Arithmetic Necessitism fails at σ = e.
 arguments:

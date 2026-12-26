@@ -1,24 +1,40 @@
 id: stage-translations-at-an-entrance
 name: Stage translations at an entrance
-about: Each component receives a single invariant row at stage zero and its translates at every other
-  integer stage.
-definition: Add an isolated root to integer stages. All arrows out of a stage carry its entrance to the
-  next indicated entrance. An incoming value is given by one invariant extension at stage zero and its
-  translates. Take the only individual and top relation names. Evaluate at the root. {{stages}}
+about: >-
+  A new initial object is placed in front of a model whose objects are the integers. What an
+  entity at the new object becomes at stage $0$ determines what it becomes at every other stage,
+  by the translation of the integers. This leaves the new object with very few propositions,
+  although the stages have many.
+definition: >-
+  Start from a model whose objects, the stages, are the integers, and in which translation by any
+  integer is an automorphism. Replace its individuals by a single one, keeping the points on which
+  the arrows act for use in [[pinning|pinning]] the relational entities. Add an object $r$ with
+  one arrow $h_n$ to each stage $n$, and no arrow back; every arrow $f$ from stage $n$ to stage
+  $m$ gives $f\circ h_n=h_m$. An entity of relational type at $r$ consists of an arbitrary actual
+  extension and one extension at stage $0$ that is unchanged by the symmetries of that stage; its
+  extension at stage $m$ is the translate of this by $m$. Evaluate at $r$. The individual
+  constants of Σ denote the one individual and the relational constants denote the top elements.
+  {{stages}}
 parameters:
   stages:
-    text: The choice of stages.
+    text: The model of the stages.
     generate: true
     values:
       truncated:
         label: truncated
-        text: Use one copy of the paired stages with truncated ordinal cutoffs.
+        text: >-
+          The stages are those of [[truncated-paired-stages]], where no symmetry is required.
       symmetric:
         label: symmetric
-        text: Use one copy of the symmetric integer stages with countable pins.
+        text: >-
+          The stages are those of [[symmetric-integer-paired-stages]], where entities are
+          countably pinned and respect the permutations of the pairs at each stage.
       many:
         label: many
-        text: Use countably many disjoint copies of the symmetric stages.
+        text: >-
+          There are countably many copies of the stages of [[symmetric-integer-paired-stages]],
+          with no arrows from one copy to another. An entity at $r$ has a separate extension at
+          stage $0$ of each copy.
 order:
 - translation-entrance-truncated
 arguments:

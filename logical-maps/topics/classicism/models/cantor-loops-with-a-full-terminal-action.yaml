@@ -1,5 +1,5 @@
 id: cantor-loops-with-a-full-terminal-action
-name: Cantor loops with a full terminal action
+name: A Cantor group of loops at two objects
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -15,16 +15,21 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  Root translations preserve the finite support needed for rigid copies. The
-  exit rows split on a fresh bit, defeating propositional Atomicity even
-  with necessary .3 and necessary Rigid Comprehension.
+  A group of loops acts at $r$ so that every loop preserves truth, and the arrows to $z$ are indexed by the
+  same group. It is designed to show that necessary Rigid Comprehension with necessary .3 does not give
+  Atomicity for propositions: images under the loops provide the rigid relations, while any set of arrows to
+  $z$ fixed by finitely many digits is divided by a further digit. Compare
+  [[modal-b-and-necessary-rigid-comprehension-imply-atomicity]], where B does suffice.
 group: cantor-entrances-and-symmetries
 settings:
   construction: >-
-    Take the Cantor group as the loops at two sites and as the arrows from
-    the first to the second. Use finite coordinate dependence at the first,
-    with equivariance only on its loop rows, and full tables at the second.
-    Use singleton individuals and designate the identity at the first site.
+    There are two objects $r$ and $z$. The loops at each, and also the arrows from $r$ to $z$, are the
+    infinite binary sequences; arrows are composed by adding sequences digit by digit modulo two, and
+    nothing leads back from $z$ to $r$. Thus the loops at each object form a group. There is one individual.
+    Entities at $z$ are unrestricted. An entity of relational type at $r$ must satisfy two conditions. Its
+    extension at an arrow depends only on the arrow's target and finitely many of its digits; and its
+    extension at a loop $g$ is the image of its actual extension under transport along $g$. The second
+    condition is not imposed at the arrows to $z$. Relational constants of Σ denote top. Evaluate at $r$.
 sigma_scope: any Σ
 arguments:
 - id: translations

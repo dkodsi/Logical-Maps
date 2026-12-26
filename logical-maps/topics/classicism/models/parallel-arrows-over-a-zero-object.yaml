@@ -1,5 +1,5 @@
 id: parallel-arrows-over-a-zero-object
-name: Parallel arrows over a zero object
+name: 'Full action model: parallel arrows over a zero object'
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,13 +16,22 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The zero object supplies the returns used for Gallin Extensional Comprehension. Two parallel
-  arrows at a later site form a divisible self-atom without splitting the true identity atom, so Strong
-  Actuality holds throughout.
+purpose: >-
+  A new small full action model. A zero object gives every arrow out of the evaluation object a
+  retraction, and so Gallin Extensional Comprehension, while two parallel arrows between the other
+  objects form a self-atom that is not an atom. It shows □Strong Actuality, □Truths are two-hat
+  necessary and Gallin Extensional Comprehension together consistent with the failure of
+  □Self-atoms are atoms.
 group: coalescing-continuations
 settings:
-  construction: At the zero object B of a three-object category take full tables with a singleton individual.
-    Two parallel arrows from W to V supplement the identities and zero arrows.
+  construction: >-
+    There are three objects, $B$, $W$ and $V$. Between any two objects, in either direction, and
+    from each to itself there is a *zero* arrow, and any composite with a zero arrow is a zero
+    arrow; the zero arrow from $B$ to itself is its identity. The only other arrows are the
+    identities of $W$ and $V$ and two parallel arrows $a,b$ from $W$ to $V$. There is one
+    individual throughout, and every intension of relational type is admitted, so this is a
+    finite [[full-action-models|full action model]]. It is evaluated at $B$. The constants of Σ
+    denote the top element of their types.
 sigma_scope: any Σ
 arguments:
 - id: construction

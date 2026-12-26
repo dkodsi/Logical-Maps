@@ -60,8 +60,22 @@ arguments:
     construction: cantor
 meets:
   letters: The member uses this construction throughout its variants.
-purpose: The shift gives an infinite weakly rigid property despite necessary Finite Inextensibility.
-  Free letters give an atomic example with Logical Necessity. Cantor decorations give an atomless example
-  with necessary McKinsey.
-definition: Use a single site and one individual. A numerical entrance followed by a return acts as
-  a return followed by the shift. Compare numerical subtrees modulo a free ultrafilter.
+purpose: >-
+  Varies [[free-returns]] and [[reduced-power-stack]] so that an entrance is not quite undone by the
+  return, and adds a shift which is. An infinite property can then be weakly rigid, refuting Tame
+  Rigidity, although Finite Inextensibility is necessary. The version with free letters is atomic
+  and satisfies Logical Necessity; the version with a group of infinite binary sequences satisfies
+  Atomlessness and McKinsey, both necessarily.
+definition: >-
+  There is one individual. The moves are words in a [[loops-and-returns|return]] $j$, a *shift* $h$
+  and [[roots-and-entrances|entrances]] $0,1,2,\dots$, written in the order in which they are made,
+  with two cancellations: $h$ followed by $j$ is no move at all, and an entrance followed by $j$ is
+  the same as $j$ followed by $h$. So a return from an entrance does not lead back to the original
+  entity, but to what became of it after $j$ and then $h$; the shift can be undone exactly. A
+  relational entity assigns an extension, a set of tuples of entities, to every reduced word, and
+  its actual extension is the one at the empty word. Two tables are identified when they agree at
+  every word that does not begin with some returns followed by an entrance and, for each $a$, for
+  almost all $n$ (in the sense of a fixed free ultrafilter), at every word beginning with $a$
+  returns and the entrance $n$. A proposition is necessary when its table is identified with the one
+  that is true everywhere. The model is this structure evaluated as it stands, not an
+  [[action-model|action model]].

@@ -18,14 +18,32 @@ references:
 - paper: fitelson-rc-without-tc
   role: background
   locator: Theorem 1
-purpose: Protecting finitely many profiles preserves the two-stack membership choice while a common
-  finite end gives both .2 and McKinsey necessarily. Transversal still fails.
+purpose: >-
+  Combines [[realizability-two-stack-bottoms]] with the priorities of
+  [[ordinal-priority-cofinite-full]], and adds one sink with finitely many entities of each type.
+  □Modalized Relational Choice holds and Transversal fails, as in the first; □Finite Weak
+  Inextensibility comes from the priorities, and □.2 and □McKinsey from the sink, which every world
+  sees.
 group: extensions-of-the-two-stack-construction
 settings:
   construction:
-    text: Use Fitelson’s auxiliary two-stack interpretation with priority rows protected by finite lists
-      of truth-test profiles. Add one common finite terminal, restrict the auxiliary guard by each finite
-      list of analytical signs and take the indicated ultraproduct at the guarded points.
+    text: >-
+      Start from the realizability model $M$ of [[realizability-two-stack-bottoms]]; its
+      individuals, the codes for bounded sets, are kept. An entity of relational type has an actual
+      extension and an extension at each *move* $(j,L)$, where the priority $j$ is an element of
+      $M$'s version of $\omega_2$ and the column $L$ is a finite list of *profiles*, a profile being
+      a sequence of truth tests. Above some priority all these extensions equal the actual one. Two
+      entities are the same if necessarily, in the sense of $M$, their actual extensions agree on
+      related arguments and, for each $j$, so do their extensions at $(j,L)$ for every $L$ that
+      includes a certain finite list. The move $(j,L)$ makes the extension there the actual one and
+      the one at every priority from $j$ on.
+
+
+      Each entity also has a value in the full one-world model on one individual. This is a
+      [[terminals|sink]] seen from every world, and the moves do not change the value there.
+      Relational constants denote top. The final model is an ultraproduct of such models, in which
+      necessity is restricted by more and more sentences of analysis, so that each is settled. It is
+      a model in the general sense, not an [[action-model|action model]].
 sigma_scope: any Σ
 arguments:
 - id: construction

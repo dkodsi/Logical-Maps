@@ -1,31 +1,60 @@
 id: forecasts-above-a-floor
 name: Forecasts above a floor
-about: Each depth retains the preceding entries and has a forecast compared on a tree with a large set
-  of children at each node.
-definition: At depth zero use a current extension and a forecast on all nonempty finite numerical words.
-  Compare forecasts on trees retaining a large set of children at every node. At higher depths remember
-  the predecessor as well. Evaluate at zero with uncountably many individuals. {{table}}
+about: >-
+  These models are [[reduced-power-stack]] with a bottom added: the [[core-and-stages|stages]] have
+  depths 0, 1, 2, …, a return lowers the depth by one, and depth 0 has no return. They differ from
+  [[stationary-floor-stack]] in that entities at the bottom have a forecast as well, so that
+  different entrances from it can be told apart. The parameter sets the filter for comparing
+  forecasts and says whether all extensions are admitted.
+definition: >-
+  There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and one uncountable set of
+  individuals, the same at every stage and unaffected by all moves. A relational entity at depth $d$
+  has an actual extension, which is a set of tuples of entities of depth $d$; a *forecast*, which
+  assigns to each nonempty finite sequence $s$ of natural numbers a set of tuples of entities of
+  depth $d+|s|$; and, if $d>0$, a predecessor, which is an entity of depth $d-1$. Forecasts are
+  identified when they agree at every nonempty member of some *broad tree*: a tree of sequences in
+  which the one-step continuations of each member are given by a large set of numbers.
+
+
+  The [[loops-and-returns|return]] takes an entity to its predecessor. The
+  [[roots-and-entrances|entrance]] at a number $n$ makes the old entity the predecessor of a new
+  one, whose extension is the old forecast at $n$ and whose forecast is the part of the old one
+  beyond $n$. A proposition is necessary when it is true now and after any number of returns
+  followed by the sequences of entrances in some broad tree. The model is evaluated at depth 0. It
+  is this structure evaluated as it stands, not an [[action-model|action model]]. {{table}}
 parameters:
   table:
-    text: The comparison filter and the allowed extensions.
+    text: >-
+      Which sets of numbers count as large, which entities are admitted, and how Σ is interpreted.
     generate: true
     values:
       cofinite-full:
         label: cofinite full
-        text: Use the cofinite filter with unrestricted extensions. Use one fixed individual and top
-          relations for the signature.
+        text: >-
+          A set of numbers is large when it omits only finitely many. All such entities are
+          admitted. Individual constants denote one fixed individual and relational constants denote
+          top.
       cofinite-supported:
         label: cofinite supported
-        text: Use the cofinite filter with countable supports under permutations of individuals. Use
-          one fixed individual and top relations for the signature.
+        text: >-
+          A set of numbers is large when it omits only finitely many. An entity is admitted when it
+          has a countable *support*: a countable set of individuals such that every permutation of
+          the individuals fixing each of its members fixes the entity ([[external-support]]).
+          Individual constants denote one fixed individual and relational constants denote top.
       ultra-full:
         label: ultrafilter full
-        text: Use a free ultrafilter on the natural numbers with unrestricted extensions. Use one fixed
-          individual and top relations for the signature.
+        text: >-
+          A set of numbers is large when it belongs to a fixed free ultrafilter. All such entities
+          are admitted. Individual constants denote one fixed individual and relational constants
+          denote top.
       ultra-supported:
         label: ultrafilter supported
-        text: Use a free ultrafilter on the natural numbers with countable supports under permutations
-          of individuals. Use one fixed individual and top relations for the signature.
+        text: >-
+          A set of numbers is large when it belongs to a fixed free ultrafilter. An entity is
+          admitted when it has a countable *support*: a countable set of individuals such that every
+          permutation of the individuals fixing each of its members fixes the entity
+          ([[external-support]]). Individual constants denote one fixed individual and relational
+          constants denote top.
 order:
 - forecast-floor-cofinite-full
 arguments:

@@ -17,15 +17,23 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A spare coordinate allows any tester to keep its value while an identity projection lifts a
-  witness for Barcan. Finite support still prevents Relational Choice, and an atom at a later site splits
-  under transport despite self-atomicity at the root.
+purpose: >-
+  Takes the full two-object model used in [[descriptor-entrance-to-two-returns]], but enters it
+  along infinite sequences of arrows. Self-Atomicity, □Boolean Completeness, BF and □Intensional
+  Choice hold at the evaluation point, while Relational Choice, □Strong Actuality and □Atoms are
+  self-atoms (type t) fail.
 group: sections-controlled-by-pins
 settings:
   construction: >-
-    Enter the full two-return diagram $w\to v\rightrightarrows w$ along sequences of incoming arrows.
-    At the new root $r$ use finitely supported extensions and traces depending on finitely many
-    coordinates. Take one individual and one propositional name for top.
+    Begin with objects $w$ and $v$ and arrows $f:w\to v$ and $l_0,l_1:v\to w$ with $l_0\circ
+    f=l_1\circ f=1_w$, with full domains and one individual. The evaluation object $r$ has, besides
+    its identity, an arrow to $U$ (that is, $w$ or $v$) for each infinite sequence $a_0,a_1,\ldots$
+    of arrows into $U$ from $w$ or $v$; it is composed with an arrow out of $U$ term by term. An
+    intension at $r$ is admitted when two conditions hold. For some finite set of positions, its
+    extensions at two sequences that agree at those positions are the same. And its actual
+    extension has finite [[external-support|support]] under the permutations of positions: every
+    permutation that fixes each member of some finite set of positions fixes it. Evaluation is at
+    $1_r$. Σ consists of a single propositional constant, which denotes $\top$.
 sigma_scope: "Σ consisting of a single propositional constant"
 arguments:
 - id: construction

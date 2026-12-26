@@ -16,13 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Cuts isolate atoms and permit countable joins. Moving the support of a class below a pivot
-  and cutting it away lets a symmetry change the class while fixing its proposed representative, defeating
-  Transversal.
+purpose: >-
+  Modifies the variant of [[ordered-erasures]] with equivalence relations below each point. Here
+  an arrow can cut only between the two halves of a doubled point, and a finite pin can record
+  such a cut exactly. The result has [[necessary-atomicity-r]] in place of Atomlessness, keeps
+  [[necessary-boolean-completeness-t]], [[necessary-countable-boolean-completeness-r]] and
+  [[necessary-modal-dot-three]], and still refutes [[transversal-r]].
 group: cuts-and-initial-segments
 settings:
-  construction: Use one object with cuts at doubled positions in a dense order. Each labelled point has
-    an upper pivot whose classes are dense below it.
+  construction: >-
+    There is one object. Its order is a countable dense order without endpoints whose points are
+    of three kinds, with one kind then doubled. A *double* is replaced by two adjacent points. A
+    *labelled point* $x$ is assigned a *pivot* $a(x)>x$ and one of countably many classes
+    belonging to that pivot. Doubles and pivots are dense, and each class of a pivot $a$ is
+    dense below $a$. Let $G$ be the group of automorphisms of this structure. For each double
+    $b$ let $c_b$ be the identity restricted to the upper half of $b$ and everything above it.
+    The arrows are the members of $G$ and the composites $g\circ c_b$ with $g\in G$.
+
+
+    An entity must have a finite [[pinning|pin]], where agreement on a pin includes agreement
+    about which points are lost, and it must obey the [[symmetry-constraint|symmetry
+    constraint]] for $G$. Relational constants denote top.
 sigma_scope: any Σ
 arguments:
 - id: construction

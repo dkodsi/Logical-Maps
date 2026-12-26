@@ -1,21 +1,42 @@
 id: graded-loops
 name: Graded loops
-about: A freely translating root action splits every root support and the graded target monoid can split
-  a transported singleton.
-definition: '{{grading}}'
+about: >-
+  A [[roots-and-entrances|root]] where every entity ignores some loops, above a full target whose
+  loops carry a nonnegative length. Finer and finer groups of loops split every proposition at the
+  root. At the target every entity is admitted, and the lengths are used to control its atoms.
+definition: >-
+  There are two objects, a root $R$ and a target $W$, with no arrows from $W$ to $R$. The loops at
+  $R$ are the finite-support sequences of $0$s and $1$s, composed by adding modulo 2; call this
+  group $G$, and let $U_j$ be the subgroup of sequences whose first $j$ terms are $0$. {{grading}}
+
+
+  The individuals are the same set, of the size of the continuum, at both objects, and are fixed
+  by all arrows. An entity of relational type assigns to each outgoing arrow an extension over the
+  domains at its target. At $W$ every such assignment is admitted. At $R$ an entity must, for some
+  $j$, have the same extension at any two arrows that differ only by a loop in $U_j$ taken first.
+  Evaluate at $R$. Relational constants denote bottom.
 parameters:
   grading:
-    text: The grading of the target monoid and its action on the entrances.
+    text: >-
+      The loops at $W$, and how they act on the entrances from $R$.
     generate: true
     values:
       length:
         label: positive lengths
-        text: At R use profiles invariant under a small open subgroup of the loop group. The full site
-          W has a graded loop monoid retaining the bit of the rightmost nonidentity factor.
+        text: >-
+          The loops at $W$ are the identity and the pairs $(n,b)$ with $n\ge1$ and
+          $b\in\{0,1\}$. Lengths $n$ add, and a composite keeps the bit of the loop taken
+          first. There is an entrance $R\to W$ for each element of $G$. A loop at $R$
+          taken first adds its sequence to the entrance, and the loops at $W$ leave
+          entrances unchanged.
       collapse:
         label: collapsing bit
-        text: Evaluate at R with finitely pinned translation profiles. The monoid at W identifies the
-          two bit labels at every positive level and retains a group coordinate.
+        text: >-
+          The loops at $W$ are triples $(n,g,b)$ with $n\in\mathbb N$, $g\in G$ and
+          $b\in\{0,1\}$, composed by adding each coordinate (the last two modulo 2),
+          except that triples with the same $n\ge1$ and the same $g$ are identified. The
+          entrances $R\to W$ are the pairs $(n,g)$. Loops at $W$ act on them by addition,
+          ignoring $b$, and loops at $R$ by addition in the second coordinate.
 order:
 - positive-length-loops-at-a-full-site
 arguments: []

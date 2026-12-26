@@ -1,5 +1,5 @@
 id: singleton-entrance-to-infinite-individuals
-name: A singleton entrance to infinitely many individuals
+name: One individual becoming infinitely many
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,18 +16,25 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: An independent terminal coordinate lifts every relational value to the singleton root. Relational
-  Barcan and necessary Strong Atomicity thus allow possible individual infinity while even the Infinity
-  Schema fails at the root.
+purpose: >-
+  Modifies [[full-two-object-chain-new-individual]] by having infinitely many individuals,
+  instead of two, at the second object. It shows that individuals can be possibly infinite in
+  number though actually there is only one, even when BF holds necessarily at all relational
+  types and [[strong-atomicity-r]] and [[grz]] are necessary. The [[infinity-e|Infinity Schema]]
+  fails at the evaluation world.
 group: full-action-models
 settings:
-  construction: Take the two-object chain of [[full-two-object-chain-new-individual]], evaluated at the
-    first object.
+  construction: >-
+    There are two objects, $W_0$ and $W_1$, and one arrow between them, from $W_0$ to $W_1$.
+    The only other arrows are the identities. This is the frame of
+    [[full-two-object-chain-new-individual]]. Evaluate at $W_0$.
   individuals:
-    text: There is one individual at the source and countably infinitely many at the terminal object.
-      Send the first to a fixed terminal individual.
+    text: >-
+      There is one individual at $W_0$ and there are countably infinitely many at $W_1$. The
+      arrow sends the one at $W_0$ to a designated one of those at $W_1$.
   sigma:
-    text: Take one propositional name with arbitrary interpretation.
+    text: >-
+      The signature has a single propositional name, which may denote any proposition.
 sigma_scope: Free signature with a single propositional name
 arguments:
 - id: construction

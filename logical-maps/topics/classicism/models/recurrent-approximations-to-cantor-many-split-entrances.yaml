@@ -16,15 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Discrete approximations supply self-atoms at the root, while Cantor variation keeps the limiting
-  rows from being atoms. Recurrence gives Signature B even though the split entrances defeat necessary
-  Strong Actuality.
+purpose: >-
+  Varies [[atomic-two-returns]] by replacing its one arrow with two retractions by a Cantor family
+  of them, and by adding a free arrow back to the evaluation object. The way back gives B for
+  sentences of Σ, and the approximating arrows give Self-Atomicity; □Atoms are self-atoms (type t)
+  and Second-Order Analytic Necessitism hold too, while □Strong Actuality fails.
 group: forks-and-split-returns
 settings:
   construction:
-    text: A three-object action category with a Cantor-indexed family of split entrances, two returns,
-      discrete approximating arrows, and a free arrow back to the evaluation point. Admit locally constant
-      entrance rows and eventually matching approximation rows at every relational type.
+    text: >-
+      Let $A$ be Cantor space. The objects are $Z$, $r$ and $s$. The generating arrows are
+      $u_a:Z\to s$ and $h_a:r\to s$ for each $a\in A$, $d:Z\to r$, $j_0,j_1:s\to r$, $L:s\to s$ and
+      $v:r\to Z$, subject only to $j_b\circ h_a=1_r$, $L\circ h_a=h_a$, $j_b\circ L=j_b$ and
+      $j_b\circ u_a=d$. There is one individual. An intension $X$ is admitted when it satisfies two
+      conditions, in which $X_k$ is its extension at the arrow $k$. For every arrow $f$ into $r$,
+      $X_{h_a\circ f}$ is a locally constant function of $a$. For every arrow $g$ into $Z$ and
+      every $a$, $X_{L^n\circ u_a\circ g}=X_{h_a\circ d\circ g}$ for all sufficiently large $n$. So
+      the arrows $L^n\circ u_a$ approximate $h_a\circ d$: an intension whose extension at $h_a\circ
+      d\circ g$ is not empty also has a nonempty extension at some $L^n\circ u_a\circ g$. Actual
+      extensions are unrestricted. Evaluation is at $1_Z$. Relational constants denote the
+      intension that is true everywhere.
 sigma_scope: Every fixed signature Σ, with singleton individual domain, individual names denoting its
   member and relational names denoting top. Evaluate at Z.
 arguments:

@@ -16,15 +16,31 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Finite column supports prevent real number structures at either site, giving Analytic Necessitism
-  and Necessity of Second-Order Analysis. The expansion preserves Necessary Distinctness and the original
-  arithmetic disagreement.
+purpose: >-
+  Expands [[recurrent-worlds-with-disagreeing-arithmetic]] by generic properties of numbers,
+  admitting only relations with symmetric names, so that no type has enough entities to label
+  the reals one by one. There is then no real number structure at any world, and Analytic
+  Necessitism, Necessity of Second-Order Analysis and Non-contingency of CH all hold
+  vacuously. Necessity of Arithmetic still fails, and Necessary Distinctness is preserved.
 group: recurrent-arithmetic-and-returns
 settings:
   construction:
-    text: The positive site, at any deciding filter, of the finite-column-support regular-open expansion
-      of the recurrent arithmetic model. The expansion uses all internally finite prefix permutations,
-      with support required at every future site.
+    text: >-
+      Start with a countable elementary substructure of the recurrent model, called here
+      the old model. A *condition* is a finite binary string, in the sense of the
+      arithmetic of the world in question. Its places are indexed by pairs of numbers, and
+      the first member of the pair is called the column. A new world is an old world with
+      a generic filter of conditions; an arrow is an old arrow whose map of conditions
+      carries one filter to the other.
+
+
+      A new relation is given by an old relation with one extra argument for a condition:
+      the conditions under which a tuple is accepted must form a regular open set. For
+      some number $m$ this must be invariant, at every later world, under all permutations
+      of the strings of a fixed length that leave the columns before $m$ unchanged. The
+      extension at a new world consists of the tuples accepted by some condition in its
+      filter. Individuals and the interpretation of $\Sigma$ are as before. Evaluation
+      point: the old positive world with any generic filter.
 sigma_scope: All simple types for distinctness and the three analysis schemas; arithmetic fails at counting
   type e.
 arguments:

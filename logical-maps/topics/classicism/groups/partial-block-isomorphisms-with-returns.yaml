@@ -1,21 +1,48 @@
 id: partial-block-isomorphisms-with-returns
 name: Partial block isomorphisms with returns
-about: A return collapses added individuals while ordinary partial isomorphisms preserve and reflect
-  the block relation on survivors.
-definition: '{{return}}'
+about: >-
+  These models have two objects: a [[roots-and-entrances|root]] $R$ at which every extension is
+  admitted, and a second object $V$ with new individuals divided into blocks. A
+  [[loops-and-returns|return]] from $V$ to $R$ sends the new individuals to an old one, while the
+  other arrows at $V$ preserve the blocks but may lose individuals. They modify
+  [[symmetric-class-return]], where the arrows at $V$ may merge individuals of a block.
+definition: >-
+  There are two objects, $R$ and $V$. The individuals of $R$ form a set $I$ containing $0$; those
+  of $V$ are $I$ together with countably many countably infinite blocks of new individuals. The
+  *ordinary* arrows from $V$ to itself fix the members of $I$, send some of the new individuals to
+  $0$, and send the others one-to-one to new individuals, two of them into the same block if and
+  only if they were in the same block. The [[loops-and-returns|return]] $J:V\to R$ sends the new
+  individuals to $0$ and fixes the rest. {{return}}
+
+
+  At $R$ the extension of an entity is arbitrary, and its extensions after an arrow to $V$ must be
+  invariant under the permutations of the new individuals that permute the blocks. At $V$ an
+  entity consists of extensions at the ordinary arrows, [[symmetry-constraint|symmetric]] under
+  those permutations and [[pinning|pinned down]] by finitely many new individuals, and,
+  independently, an arbitrary admitted entity at $R$ to which $J$ sends it. Evaluation is at $R$.
+  Individual constants denote $0$ and relational constants the universal relation.
 parameters:
   return:
-    text: How the return is defined.
+    text: >-
+      The individuals of $R$ and the arrows from $R$ to $V$.
     generate: true
     values:
       principal:
         label: principal
-        text: Evaluate at R with countably many old individuals and a principal ultrafilter. Ordinary
-          moves at V can erase extras and preserve and reflect the block relation on survivors.
+        text: >-
+          Here $I$ is countably infinite, and there is one arrow $H:R\to V$, the
+          inclusion. It satisfies $JH=1$, and $fH=H$ and $Jf=J$ for every ordinary $f$.
+          This is an [[action-model|action model]].
       free:
         label: free
-        text: Evaluate at R with a singleton old domain and a free ultrafilter on entrance indices. The
-          ordinary site permits erasures and partial block isomorphisms.
+        text: >-
+          Here $I=\{0\}$, and there are arrows $H_n:R\to V$ for all $n\in\mathbb N$, each
+          satisfying $JH_n=1$ and $fH_n=H_n$ for every ordinary $f$. Two entities at $R$
+          are identified if they have the same extension there and their extensions at
+          $H_n$ are the same for almost all $n$, according to a fixed free ultrafilter on
+          $\mathbb N$. So this is a model with [[reduced-returns|reduced returns]], not
+          literally an [[action-model|action model]]: what is necessary at $R$ is what is
+          true there and after almost all the $H_n$.
 order:
 - partial-block-isomorphisms-with-a-principal-return
 arguments: []

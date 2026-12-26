@@ -1,22 +1,46 @@
 id: exits-in-ordinal-descent
 name: Ordinal descent with one mandatory exit
-about: An entrance lowers an ordinal. Different choices of a single exit model change the available witnesses
-  without changing the ordinal argument.
-definition: '{{exit}}'
+about: >-
+  A source in which every move that changes anything lowers an ordinal, with one exit into another
+  model. At the source Finite Weak Inextensibility holds, and so Tame Rigidity and Rigid Power; the
+  choice of exit decides which of these are necessary.
+definition: >-
+  At the source, worlds are finite words in the moves $H_{i,n}$ and the resets $J_{i,B}$, where the
+  index $i$ is a countable ordinal, $n\in\mathbb N$ and $B$ is a closed sentence. The individuals
+  are the natural numbers, fixed by every move. This is [[ordinal-resets]] without markers or
+  symmetries. An entity of relational type is given by a system of states. Each state has an
+  arbitrary extension, an arbitrary entity of the exit model (the value at the exit) and a countable
+  ordinal *height*. Moves of index at least the height change nothing, and the others lead to a
+  state whose height is at most their index; after $H_{i,n}$ and then $H_{k,m}$ with $k<i$, the
+  state does not depend on $n$. Two systems give the same entity if they agree at every word of a
+  tree that at each of its words keeps every reset and, for each $i$, all but finitely many
+  $H_{i,n}$. What is true throughout such a tree, and necessary at the exit from each of its words,
+  is necessary. The exit sends every individual to one fixed individual. Evaluation is at the
+  source, at the empty word. Σ has one constant, of type $t$, [[gluing|glued]] so that each possible
+  pure condition on it is realized after some reset. The source is an interpretation of the terms
+  and not literally an [[action-model|action model]].
+
+
+  {{exit}}
 parameters:
   exit:
-    text: The exit system.
+    text: >-
+      The model the exit leads to.
     generate: true
     values:
       permutation:
         label: permutation
-        text: Use substitution 3, the finite-support permutation model with one individual.
+        text: >-
+          The exit leads to the one-individual version of [[finite-support-permutations]].
       collapse:
         label: collapse
-        text: Use substitution 1, the exit to the finite-support action by pair injections or collapses.
+        text: >-
+          The exit leads to [[finite-support-pair-injections-or-collapses]].
       limit:
         label: limit
-        text: Use substitution 2, the exit to the hidden limit line.
+        text: >-
+          The exit leads to the version of [[hidden-limit-discrete]] whose moves also carry a
+          rational number.
 order:
 - ordinal-portal-3
 arguments:

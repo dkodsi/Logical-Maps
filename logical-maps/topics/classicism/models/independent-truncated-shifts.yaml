@@ -16,14 +16,22 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Independent shifts on unused coordinates lift weakly rigid relations. A shift outside any proposed
-  finite support defeats Inextensible Comprehension despite necessary Transversal Choice and Grzegorczyk’s
-  axiom.
+purpose: >-
+  A one-object relative of [[finite-support-truncated-shifts]], with a separate truncated shift in
+  each of infinitely many coordinates. It combines □Transversal Choice, □Grz and □Weakly rigid
+  implies necessarily weakly rigid with the failure of Inextensible Comprehension. A weakly rigid
+  relation can be lifted using shifts in coordinates it does not depend on; a shift in such a
+  coordinate also shows that no relation has exactly the images of all individuals.
 group: truncation-and-agreement-at-the-limit
 settings:
   construction:
-    text: The one-object additive action of ℕ^ℕ on ℕ×ℕ by independent truncated shifts, with relational
-      extension tables determined by finitely many capped coordinates.
+    text: >-
+      There is one object. Its arrows are the functions $a:\mathbb N\to\mathbb N$ under
+      pointwise addition. The individuals are the pairs $(i,j)$ of natural numbers, and $a$
+      sends $(i,j)$ to $(i,\max(0,j-a(i)))$. A *cap* is a function $s:\mathbb N\to\mathbb N$
+      that is zero at all but finitely many arguments. A relation is admitted when for some
+      cap $s$ its extension at $a$ depends only on the pointwise minimum of $a$ and $s$. The
+      constants of Σ have arbitrary fixed values. Evaluate at the identity, the zero function.
 sigma_scope: Every fixed signature Σ, with designated interpretations at the evaluation site.
 arguments:
 - id: construction

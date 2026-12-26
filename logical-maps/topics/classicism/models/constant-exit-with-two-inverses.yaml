@@ -19,19 +19,24 @@ references:
 group: full-action-models
 settings:
   construction: >-
-    Use a root with no nonidentity loops and countably infinitely many separate targets.
-    At each target take the monoid of all functions from $\omega$ to itself under composition.
-    The unique entrance from the root to that target is fixed by postcomposition with
-    every loop. There are no further arrows. Evaluate at the root.
+    The objects are a root $r$ and countably many others $t_0,t_1,\dots$. The arrows from
+    $t_n$ to itself are all functions from $\omega$ to $\omega$, composed as functions. There
+    is just one arrow $e_n$ from $r$ to $t_n$, so that $i\circ e_n=e_n$ for every function
+    $i$, and $r$ has only its identity. There are no other arrows; in particular nothing
+    passes between different $t_n$. Evaluate at $r$.
   individuals: singleton
   sigma:
-    text: Interpret all individual names by the sole individual and all relation names by top.
+    text: >-
+      Every individual name denotes the sole individual and every relational name denotes
+      the top element of its type.
 sigma_scope: any Σ
 purpose: >-
-  Each entrance hides all the loops at its target, giving Grz at the root. Once there, two
-  left inverses of the same injection rule out Strong Actuality and a permutation refutes
-  the principle that all truths are 5-necessary. The infinitely many entrances supply the
-  intervals needed for Mathematical Possibilism.
+  Places a root below infinitely many copies of [[transformations-with-many-returns]], each
+  entered by one arrow which every loop there fixes. So a proposition at the root is settled by
+  its first move away, and [[grz]], Strong Actuality and the principle that truths are
+  5-necessary hold at the root. None of the three is necessary. At a target Strong Actuality
+  fails because an injection has two left inverses, and truths need not be 5-necessary because
+  there are nontrivial permutations.
 meets:
   maximal-partial-order: >-
     Above the root identity each entrance sees only itself. Any set containing an entrance

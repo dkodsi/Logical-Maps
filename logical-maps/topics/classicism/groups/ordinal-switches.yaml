@@ -1,19 +1,47 @@
 id: ordinal-switches
 name: Ordinal switches
-about: A switch carries the entire continuation through a local ordinal descent system and resets all
-  individuals to the designated one at the next site.
-definition: '{{exits}}'
+about: >-
+  Several objects, each with its own moves, joined by *switches* that lead from any one to any other
+  and send all individuals to a single one. Since one can always switch back, B holds for closed
+  sentences; but no large rigid property survives the trip.
+definition: >-
+  Worlds are finite sequences of moves within an object and switches between objects. Every ordered
+  pair of distinct objects has a switch, which sends every individual to the individual $0$ of its
+  target. At the objects called $R$ the moves are $H_{i,n}$ and resets $J_{i,B}$ with a countable
+  ordinal index $i$, as in [[ordinal-portal-3]] without its exit.
+
+
+  An entity of relational type is given by a table: an arbitrary extension at each sequence, subject
+  to one condition at the start and after each switch. The condition concerns the moves made before
+  the next switch, and applies to the extension together with everything that can follow a switch.
+  At an object $R$ these must come from a system of states with countable ordinal heights, as in
+  [[ordinal-portal-3]]. Two tables give the same entity if they agree on a tree that keeps every
+  switch and every move, except that at each word it may drop, for each $i$, finitely many of the
+  $H_{i,n}$. Evaluation is at the object $R$ with one individual. Σ has one constant, of type $t$,
+  denoting $\top$. It is an interpretation of the terms and not literally an [[action-model|action
+  model]].
+
+
+  {{exits}}
 parameters:
   exits:
-    text: The choice of exits.
+    text: >-
+      The objects.
     generate: true
     values:
       double:
         label: double
-        text: Start at the singleton R and allow switches to the copy with the natural numbers.
+        text: >-
+          There are two objects, both of the kind $R$: one with a single individual and one with the
+          natural numbers as individuals.
       mixed:
         label: mixed
-        text: Start at the singleton R in the system with the other sites D and L.
+        text: >-
+          There are three objects: $R$, with one individual; $D$, with the natural numbers as
+          individuals, whose moves are the pair-preserving injections and collapses of
+          [[finite-support-pair-injections-or-collapses]] and whose tables are [[pinning|finitely
+          pinned]]; and $L$, with one individual, whose moves are the ordinals up to
+          $\omega+\omega$, composed by addition, as in [[hidden-limit-discrete]].
 order:
 - recurrent-ordinal-double
 arguments:

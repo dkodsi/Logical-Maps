@@ -1,31 +1,63 @@
 id: filtered-copies-of-paired-prefix-cuts
 name: Filtered copies of paired prefix cuts
-about: Initial-segment cuts on an ordinal array of doublets preserve the data on a countable pin and
-  permit comparisons on the remaining tail.
-definition: Take doublets indexed by countable ordinals at $W$ and adjoin a singleton at $V$. Use the
-  inclusion and cuts fixing an initial segment and collapsing its complement. Compare tagged copies of
-  each threshold on a common ultrafilter of columns. Individuals form a separate uncountable set. {{setting}}
+about: >-
+  A modification of [[paired-prefix-cuts]]: the pairs are indexed by the countable ordinals, each
+  cut has infinitely many tagged copies, and a difference between two entities counts only if it
+  occurs at almost all tags. A universal test can then be made to fail at one tuple in each copy
+  without failing at any fixed tuple at almost all copies. This keeps weakly inextensible
+  extensions finite, giving [[necessary-finite-weak-inextensibility-r]] although there are
+  infinitely many individuals.
+definition: >-
+  The objects $W$ and $V$ have [[words-and-coefficients|index points]] that are not individuals:
+  at $W$ pairs $\{b_i,b'_i\}$ for $i<\omega_1$, and at $V$ the same pairs and one extra point $*$.
+  The arrows between them are the identities, the inclusion $W\to V$, and cuts. A *cut at $i$*
+  fixes the pairs below $i$ and sends every other point to a single point at or above $i$, or to
+  $*$. Each cut occurs in a plain copy and in copies tagged by the natural numbers. A composite
+  has the lesser index, plain counting as less than tagged at the same index, and the first tag
+  met at that index.
+
+
+  The individuals are an uncountable set, the same at each object and fixed by all arrows. A table
+  assigns an extension to each outgoing arrow. At arrows into $W$ and $V$ it must have a finite
+  [[pinning|pin]] of index points and ignore the index and tag of cuts beyond some countable
+  bound. This is not literally an [[action-model]]: an entity of relational type is a class of
+  tables that agree at every plain arrow and, at each index, at almost all tags, in the sense of a
+  fixed free ultrafilter. Relational constants denote top, and individual constants a fixed
+  individual.
+
+
+  {{setting}}
+
+
+  Here *countable supports* means that a table must be unchanged by all permutations of the
+  individuals fixing some countable set of them. The *one-way exit* is an object $T$, entered by
+  one arrow from $W$ and one from $V$ and with no arrow back, whose loops are plain and tagged
+  cuts without index points and whose entities are those of
+  [[ordinal-priority-cofinite-full|well-ordered priorities]] with the ultrafilter.
 parameters:
   setting:
-    text: The site, exit and restrictions on extensions.
+    text: >-
+      The evaluation point, whether there is a one-way exit, and whether entities must have
+      countable supports.
     generate: true
     values:
       paired:
         label: paired
-        text: Use countable supports and the terminal exit, evaluating at $W$. Interpret names by a fixed
-          individual and top relations.
+        text: >-
+          Require countable supports, include the one-way exit, and evaluate at $W$.
       full:
-        label: full
-        text: Use unrestricted extensions and the terminal exit, evaluating at $W$. Interpret names by
-          a fixed individual and top relations.
+        label: no supports
+        text: >-
+          Require no supports, include the one-way exit, and evaluate at $W$.
       no-exit:
         label: no exit
-        text: Use countable supports without the terminal exit and evaluate at $W$. Interpret names by
-          a fixed individual and top relations.
+        text: >-
+          Require countable supports, omit the one-way exit, and evaluate at $W$.
       singleton:
-        label: singleton
-        text: Use countable supports and the terminal exit, evaluating at $V$, which has an extra singleton
-          block. Interpret names by a fixed individual and top relations.
+        label: evaluated at V
+        text: >-
+          Require countable supports, include the one-way exit, and evaluate at $V$, the
+          object with the extra point $*$.
 order:
 - tagged-prefix-cuts
 arguments:

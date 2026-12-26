@@ -16,15 +16,31 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: One linearly ordered stack of forecasts gives necessary Relational Choice and atomicity. Its
-  projection identifies individuals and prevents Functional Choice, while the mathematical exit changes
-  arithmetic, analysis and CH.
+purpose: >-
+  Joins the ultrafilter version of [[forecast-floor-cofinite-full]] to a copy of the same
+  construction made inside a countable model of set theory that is wrong about arithmetic and about
+  CH. Atomicity and Relational Choice remain necessary, but arithmetic, analysis and the size of the
+  continuum are now contingent. Functional Choice fails, because all individuals have the same image
+  in the second model.
 group: forecasts-and-stacks-with-returns
 meets:
   direct: Each first forecast row is free. Drop the offending first indices from a broad tree and keep the other components full.
 settings:
-  construction: Use the single-component stack of the last section. Its inner ground denies Con(T) and has
-    the opposite CH verdict.
+  construction: >-
+    The model is the variant of [[forecast-floor-cofinite-full]] with a free ultrafilter and all
+    entities admitted, changed in two ways. The individuals are the natural numbers, and each
+    relational entity has a further component, its *whole value* in a second model. To choose the
+    second model, let $T$ be ZC together with whichever of CH and its negation is false in the
+    universe of sets; take a countable model of $T$ in which $T$ is inconsistent, and carry out the
+    same construction inside that model. A relational entity is thus a pair: an entity of the stack,
+    whose extensions now contain tuples of such pairs, and an arbitrary entity of the second model.
+    No return or entrance changes the second component. Every individual is sent to $0$ in the
+    second model. The second component of what a formula defines is the value of the formula in the
+    second model, so a proposition is necessary when it is necessary in the stack and its second
+    component is top. The model is evaluated at the bottom stage of the stack. That describes the
+    model for closed formulas without constants. When Σ is not empty, a compactness argument gives a
+    model of the same pure sentences in which the constants satisfy Independence (Σ); that model
+    need not have this concrete form.
 sigma_scope: any Σ
 arguments:
 - id: construction

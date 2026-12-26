@@ -1,5 +1,5 @@
 id: priority-profiles-maximalist-exit-top
-name: Maximalist exit with a top name
+name: Priority profiles with two kinds of return, constant denoting top
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,13 +16,19 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Interpreting the single symbol by top makes it identical to a pure term and defeats signature
-  Independence. The underlying priority construction still gives pure Possibility+ and Finite Weak Inextensibility.
+purpose: >-
+  The model [[priority-profiles-maximalist-exit]] with its one constant reinterpreted to denote
+  the top element of its type. Finite Weak Inextensibility and Possibility+ (pure) are kept, since
+  they do not concern Σ, but Independence (signature Σ) now fails.
 group: naming-at-exits-and-in-pure-reducts
 settings:
   construction:
-    text: Use the pure reduct of the priority profiles with a maximalist exit, interpreting the single
-      relational symbol as top.
+    text: >-
+      Take the objects, arrows, individuals and relational entities of
+      [[priority-profiles-maximalist-exit]], with the closed terms of the enlarged signature
+      still attached to the entities, and the same evaluation object. Σ consists of one
+      relational constant, which denotes the top element of its type instead of an entity with
+      itself as attached term.
 sigma_scope: One relational constant.
 arguments:
 - id: construction

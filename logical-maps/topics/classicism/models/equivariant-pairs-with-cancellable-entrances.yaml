@@ -16,14 +16,28 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Cancellable entrances force every inextensible extension to be finite. The ordinary pair symmetries
-  retain Boolean Completeness and weakly inextensible copies while allowing a 5-necessity to fail the
-  two-hat test.
+purpose: >-
+  Adds to the paired sites of [[symmetric-paired-sites-at-w]] an object whose loops can be undone,
+  which forces every inextensible relation to have a finite extension. □Finite Inextensibility,
+  □Weakly Inextensible Comprehension and Boolean Completeness hold, while some 5-necessity is not
+  two-hat necessary.
 group: returns-from-paired-sites
 settings:
-  construction: Evaluate at the all-pairs site A of the equivariant paired-site model with a cancellable
-    entrance site D. Ordinary states have finite pins; outputs at ordinary sites are permutation equivariant.
-    The site D has unrestricted counter memory.
+  construction: >-
+    There are three sites. $A$ is a countable union of disjoint pairs, and $B$ is $A$ with one
+    further element, which forms a block by itself; the arrows between these two are all functions
+    that send each block into a block. The third site $D$ has an arrow $j:A\to D$, an arrow $r:D\to
+    A$, and loops $H_n$ ($n\in\mathbb N$) and $R$, with $r\circ j=1_A$, $H_n\circ j=R\circ j=j$ and
+    $R\circ H_n=1_D$. There is one individual. An entity of relational type assigns an extension to
+    every finite path of arrows. The assignment comes from a system of states in which each arrow
+    determines the next state. At $A$ and $B$ a state has a finite set of points such that two
+    arrows that agree on them lead to the same state, and the extensions must be
+    [[symmetry-constraint|invariant]] under the permutations that preserve blocks. At $D$ there is
+    no restriction. Two assignments give the same entity when they agree on some set of paths that
+    contains the empty path and, with each path, all its continuations by one arrow, except perhaps
+    for finitely many $n$ the continuation by $H_n$. So a single $H_n$ does not act on entities,
+    and this is not literally an [[action-model|action model]]. Evaluation is at $A$, at the empty
+    path. Relational constants denote the intension that is true everywhere.
 sigma_scope: Every fixed signature Σ, with singleton individuals and relational names interpreted by
   top. All instances of the listed relational schemas, including arity zero where applicable.
 arguments:

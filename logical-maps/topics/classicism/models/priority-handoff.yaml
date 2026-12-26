@@ -1,5 +1,5 @@
 id: priority-handoff
-name: Priorities before a terminal model
+name: Well-ordered priorities with exits to other models
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -17,15 +17,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Two high priorities bound weakly inextensible extensions. A single exit separates power and rigidity
-  laws under .3 or Grz. With several exits one can separate self-atoms from atoms and distinguish Atomicity
-  from its necessity.
+purpose: >-
+  Puts the priorities of [[ordinal-priority-cofinite-full]], with an ultrafilter, in front of
+  another model. The priorities make Finite Weak Inextensibility hold at the evaluation point,
+  and hence Rigid Power and Tame Rigidity, while one of these laws fails in the model behind the
+  exit; so neither that principle nor □.3 or □Grz makes these laws necessary. The variants with
+  several exits separate self-atoms from atoms, and Atomicity from □Atomicity.
 group: ordinal-priorities-and-target-projections
 settings:
-  construction: At the source use ordinal priorities with a free ultrafilter and unrestricted current
-    extensions. Add the indicated exits, independent of priority history. Each source relation carries
-    a whole entity for each exit, subject to any stated restriction. Use top relation names and a fixed
-    individual. Evaluate at the source.
+  construction: >-
+    The evaluation point is the identity at a new object. An arrow from this object to itself is
+    a finite sequence of letters $(i,n)$, with $i$ a countable ordinal, the *priority*, and $n$
+    a natural number, the *column*; it has the effect of its first letter of least priority. No
+    arrow moves the individuals. An entity of relational type is given by a table, which assigns
+    to each such sequence any set of tuples of entities; the set at the empty sequence is the
+    actual extension, and from some countable ordinal on the set at $(i,n)$ is the same. Two
+    tables count as the same when they agree at the empty sequence and, for each priority
+    separately, in almost all columns according to a fixed nonprincipal ultrafilter. So this is
+    not literally an [[action-model|action model]]. The new object also has exits
+    ([[roots-and-entrances|arrows to other models]]), and an entity has a component at each,
+    independent of its table and unchanged by the letters.
   target: stationary
 sigma_scope: any Σ
 meets:

@@ -16,9 +16,13 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: any Σ
-purpose: Taking the least priority with enough true columns gives Grzegorczyk’s axiom, while varying
-  omissions rule out infinite weakly inextensible fields. An ultrafilter replaces atomlessness by atomicity,
-  support restrictions obstruct Relational Choice, and extra markers also obstruct Transversal.
+purpose: >-
+  Takes the comparison of columns from [[homogeneous-priority-tables]], but with the countable
+  ordinals as priorities. Designed to combine □Grz with □Finite Weak Inextensibility and both
+  forms of □Axiom of Infinity: any truth can be followed to the least priority at which it can
+  still be true, after which it cannot be lost and regained. The variants replace Atomlessness
+  by Atomicity (an ultrafilter on the columns), make Relational Choice fail (supported
+  extensions), or make Transversal and Intensional Choice fail as well (marker cuts).
 group: well-ordered-priorities
 settings:
   columns: cofinite-full

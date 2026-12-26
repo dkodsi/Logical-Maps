@@ -15,11 +15,24 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Project the Cantor priorities onto a finite fork. Clopen splitting leaves the source atomless,
-  while the two branches together form a divisible proposition that becomes an atom wherever it holds.
+purpose: >-
+  Adds to [[homogeneous-cantor-priorities]] a projection to a finite diagram that forks. The evaluation
+  point keeps the Atomlessness of the original model, while the finite diagram supplies possible failures of
+  principles about atoms: at $D$ the proposition true at just $E$ and $F$ divides into two but becomes an
+  atom at each of them, and at $G$ an atom is fixed by the loop.
 group: cantor-entrances-and-symmetries
 settings:
-  construction: Take the homogeneous upper site with a constant projection into the finite fork.
+  construction: >-
+    Start from [[homogeneous-cantor-priorities]] and give each entity of relational type one further,
+    independent coordinate: an entity at an object $D$, chosen locally constantly at the points of a dense
+    open subset of a Cantor space, with two such choices identified when they agree on a dense open set. The
+    arrows of the original model leave this coordinate unchanged. From $D$ there is one arrow to each of
+    three objects $E$, $F$ and $G$. The first two are [[terminals|extensionalist sinks]]; $G$ has one loop
+    $z$ besides its identity, with $zz=z$, and $z$ following the arrow $D\to G$ is that arrow. Entities at
+    these four objects are unrestricted. The individuals are the natural numbers everywhere, and are never
+    moved. Individual constants denote zero and relational constants denote top. Evaluate where
+    [[homogeneous-cantor-priorities]] is evaluated. Because its worlds beyond the evaluation point include
+    germs at points of the added space, this is not literally an action model.
 sigma_scope: any Σ
 arguments:
 - id: construction

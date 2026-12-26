@@ -16,15 +16,40 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Finite exceptions leave only finitely many placement patterns when a cut keeps its column.
-  The resulting model retains propositional completeness and separates 5-necessity from two-hat necessity
-  even though two-hat necessity implies ND-necessity.
+purpose: >-
+  Combines the ultrafilter on columns of [[homogeneous-priority-tables]] and
+  [[paired-prefix-cuts]] with the finite exceptions of [[symmetric-integer-paired-stages]]. Its
+  purpose is to have □Boolean Completeness (type $t$) with □Finite Weak Inextensibility, while
+  5-necessities need not be two-hat necessary though two-hat necessities are all ND-necessary. The
+  sinks add Mathematical Possibilism and □McKinsey.
 group: maps-allowing-finite-exceptions
 settings:
   construction:
-    text: At W use the two-object ordered level construction with a free ultrafilter on columns. Each
-      cut preserves an initial segment by isomorphism and keeps a finite partial injection beyond the boundary.
-      Add countably many independent finite terminals.
+    text: >-
+      There are two main objects. $W$ is a set of labels arranged in levels, $\aleph_1$ at
+      each level, with the levels ordered like $\omega_1\times\mathbb Q$ lexicographically.
+      $V$ has the same labels and $\aleph_1$ *special* labels, which lie at no level. There
+      are two kinds of arrow between them, in all directions. An *uncut* arrow is an
+      isomorphism onto the levelled labels or, from $V$ to $V$, an automorphism, which may
+      permute the special labels arbitrarily. A *cut* has a source level $i$, a target level
+      $j$ and a *column* $n\in\mathbb N$. It maps the labels below $i$ isomorphically onto
+      those below $j$, and maps finitely many of the labels above $i$ and special labels
+      one-to-one to labels above $j$ or special labels; all other labels are lost. Of two
+      successive cuts, the one made at the lower level gives its column to the composite, and
+      the first does if the levels match. There are also countably many [[terminals|sinks]],
+      each with one arrow from each main object. There is a single individual.
+
+
+      The extensions of a relational entity along arrows between main objects are symmetric
+      under the automorphisms of the target, and are [[pinning|pinned down]] by countably many
+      labels, bounded by some level, and finitely many special labels, together with the
+      column of any cut at or below that level. Its extensions at sinks are arbitrary. Two
+      such assignments count as the same entity if they agree at the sinks and uncut arrows
+      and, for each cut considered apart from its column, at almost all columns according to a
+      fixed free ultrafilter on $\mathbb N$. So this is not literally an [[action-model|action
+      model]]: necessity means truth at the sinks, at every uncut arrow and, for each cut, at
+      almost all columns. Evaluation is at $W$. Individual constants denote the one individual
+      and relational constants the universal relation.
 sigma_scope: any Σ
 arguments:
 - id: construction

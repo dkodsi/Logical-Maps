@@ -1,43 +1,81 @@
 id: well-ordered-priorities
 name: Well-ordered priorities
-about: An ordinal cut retains lower rows and freezes higher rows at one selected column, with equality
-  tested by a filter separately at each rank.
-definition: Use letters indexed by a countable ordinal and a numerical column. Reduce a word to its first
-  letter of least ordinal. {{columns}}
+about: >-
+  The common idea is a way of challenging an infinite relation one tuple at a time. An arrow
+  carries a countable ordinal, its *priority*, and a natural number, its *column*, and in a
+  sequence of arrows only the first one of least priority matters. Given infinitely many tuples,
+  choose a priority above everything used to describe them, and let a property omit the $n$-th
+  tuple after the arrow in column $n$. Any fixed tuple meets its omission in at most one column,
+  so it necessarily has the property, although after every one of these arrows some tuple lacks
+  it. So no infinite relation is weakly inextensible, in any version. The versions differ in the
+  filter used to compare columns, and in whether a symmetry condition restricts the extensions.
+definition: >-
+  There is one object. An arrow is a finite sequence of letters $(i,n)$, where the *priority*
+  $i$ is a countable ordinal and the *column* $n$ is a natural number. A nonempty sequence has
+  the same effect as its first letter of least priority; the empty sequence is the identity. The
+  individuals form an infinite set, and no arrow moves them.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples
+  of entities of the appropriate types. The set assigned to the identity is the actual
+  extension, and from some countable ordinal on the set assigned to $(i,n)$ must be that same
+  set. Transport along $(i,n)$ puts the set at $(i,n)$ at the identity and at every priority
+  from $i$ on, and leaves the lower priorities alone. Two tables give the same entity when they
+  agree at the identity and, for each priority $i$ separately, at $(i,n)$ for all $n$ in some
+  member of a fixed filter on the columns. So a proposition is necessary when it is true at the
+  identity and, at each priority, in filter-many columns. Since tables that differ in a few
+  columns are identified, a single arrow acts on tables but not on entities, and the model is
+  not literally an [[action-model|action model]].
+
+
+  {{columns}}
+
+
+  The evaluation point is the identity. Every relational constant denotes the top element of its
+  type, and every individual constant denotes one fixed individual.
 parameters:
   columns:
-    text: Column comparison and restrictions on extensions.
+    text: >-
+      The filter on the columns, and any restriction on the sets in a table.
     generate: true
     values:
       cofinite-full:
-        label: cofinite full
-        text: The priority rows equal the current row above a countable bound and are compared separately
-          at each ordinal modulo a column filter. Evaluate at the empty word. Use the cofinite filter
-          with unrestricted extensions. Use a fixed individual and top relations as names.
+        label: cofinite filter, all extensions
+        text: >-
+          The filter consists of the cofinite sets of columns. Every set of tuples may occur in
+          a table.
       ultra-full:
-        label: ultrafilter full
-        text: The priority rows equal the current row above a countable bound and are compared separately
-          at each ordinal modulo a column filter. Evaluate at the empty word. Use a free ultrafilter
-          on the natural numbers with unrestricted extensions. Use a fixed individual and top relations
-          as names.
+        label: ultrafilter, all extensions
+        text: >-
+          The filter is a nonprincipal ultrafilter on the columns. Every set of tuples may occur
+          in a table.
       cofinite-supported:
-        label: cofinite supported
-        text: The priority rows equal the current row above a countable bound and are compared separately
-          at each ordinal modulo a column filter. Evaluate at the empty word. Use the cofinite filter
-          with countable supports under permutations of individuals. Use a fixed individual and top relations
-          as names.
+        label: cofinite filter, supported extensions
+        text: >-
+          The filter consists of the cofinite sets of columns. There are uncountably many
+          individuals, and each set in a table must be [[external-support|supported]] by a
+          countable set of individuals: every permutation of the individuals that fixes the
+          members of that countable set must map the set in the table to itself.
       ultra-supported:
-        label: ultrafilter supported
-        text: The priority rows equal the current row above a countable bound and are compared separately
-          at each ordinal modulo a column filter. Evaluate at the empty word. Use a free ultrafilter
-          on the natural numbers with countable supports under permutations of individuals. Use a fixed
-          individual and top relations as names.
+        label: ultrafilter, supported extensions
+        text: >-
+          The filter is a nonprincipal ultrafilter on the columns. There are uncountably many
+          individuals, and each set in a table must be [[external-support|supported]] by a
+          countable set of individuals: every permutation of the individuals that fixes the
+          members of that countable set must map the set in the table to itself.
       markers:
-        label: markers
-        text: At each fixed cut the priority rows equal the current row above a countable bound and are
-          compared separately at each ordinal modulo a column filter. Evaluate at the empty word. Use
-          the cofinite filter with an uncountable family of integer blocks, block translations and finite
-          marker cores. Use a fixed individual and top relations as names.
+        label: cofinite filter, marker cuts
+        text: >-
+          The filter consists of the cofinite sets of columns. There are also uncountably many
+          copies of the integers, whose members are called labels and are not individuals. A
+          *marker* is an infinite sequence of labels. There is a further arrow for each finite
+          set $L$ of markers, the *cut* to $L$; it composes with other cuts by intersection and
+          commutes with the letters. A table assigns a set to each pair of a letter (or the
+          identity) and a cut (or no cut); this set may depend only on which members of some
+          finite set of markers, the same for the whole table, survive the cut. It must be
+          mapped to itself by every permutation of the labels that permutes the copies,
+          translates each copy, and fixes the labels occurring in the surviving markers. Every
+          cut counts in testing whether a proposition is necessary.
 order:
 - ordinal-priority-cofinite-full
 arguments:

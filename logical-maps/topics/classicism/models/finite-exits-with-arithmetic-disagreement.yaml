@@ -19,17 +19,30 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  Isolated finite exits preserve Strong Atomicity and defeat the boxed
-  infinity guard. The main sites can disagree on arithmetic and CH.
-  Giving both standard numbers instead fixes arithmetic while changing
-  CH and whether every real is constructible.
+  Varies [[coalesced-two-extensional-arithmetics-root]]: the world with the deviant arithmetic
+  is given finite sinks of its own, one for each of its numbers. Necessity of Arithmetic and
+  Non-contingency of the Continuum Hypothesis still fail, with necessary Strong Atomicity, but
+  Arithmetic Necessitism now holds, vacuously, because no type is necessarily infinite. The
+  variant with standard numbers at both objects keeps the failure for CH and for analysis
+  while restoring Necessity of Arithmetic.
 group: arithmetic-comparisons-through-exits
 meets:
   finite-tags: The terminal tag at each number can be varied alone and the terminal domains are finite.
 settings:
   construction:
-    text: At P use a transitive set universe with a presented successor universe disagreeing on a Gödel
-      sentence. The successor has isolated finite exits indexed by its natural numbers.
+    text: >-
+      The objects are $P$, a successor $Q$ of $P$, and after $Q$ one
+      [[terminals|extensionalist sink]] $E_b$ for each natural number $b$ of a set
+      universe $B$; there are no loops or returns, so this is a [[modal-model|modal
+      model]] whose worlds form a tree. There is one individual at every world. $A$ and
+      $B$ are models of Zermelo set theory with Choice: $A$ is transitive and satisfies
+      CH, and $B$ is a countable structure, itself an element of $A$, which satisfies
+      $\neg$CH and denies an arithmetical sentence true in $A$. At $E_b$ the domains are
+      the finite full hierarchy over one individual. A relation at $Q$ consists of an
+      extension, which may be any set of tuples in $B$, and one relation at each $E_b$,
+      chosen by a function in $B$. A relation at $P$ consists of an extension, which may
+      be any set of tuples in $A$, and one relation at $Q$. Transport reads off the
+      relation at the later world. Evaluation point: $P$.
 sigma_scope: any Σ
 arguments:
 - id: construction

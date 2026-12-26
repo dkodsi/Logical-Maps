@@ -16,14 +16,23 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Entrances with unique factorizations give strong atoms at the root. The full bicyclic action
-  still contains a noninvertible move with a left inverse, so the implication from 5-necessity to ND-necessity
-  fails at the successor.
+purpose: >-
+  Modifies [[a-single-fixed-entrance-to-the-bicyclic-monoid]] by replacing the one entrance with a
+  branching family on which the loops at the target act. It is designed to have
+  [[strong-atomicity-r]], [[necessary-inextensible-comprehension-r]] and
+  [[second-order-analytic-necessitism]] while [[necessary-five-implies-nd-necessity]] fails. Any
+  extension that a root entity has at some entrance it also has at an entrance reachable from each
+  other one by at most one loop, and this gives strong atoms.
 group: entrances-to-bicyclic-actions
 settings:
-  construction: A two-object category with a bicyclic endomorphism monoid at the second object and a branching,
-    integer-graded entrance set. Entrance profiles are locally constant as whole transported entities
-    along sibling sequences.
+  construction: >-
+    The only loop at $R$ is the identity. An entrance is a pair of an integer and an infinite
+    sequence of natural numbers. The loop $a$ raises the integer by one and puts $0$ at the
+    front of the sequence; $b$ lowers the integer by one and removes the first term. A root
+    entity may have any actual extension. Its [[coalesced-sum|whole values]] at entrances must
+    satisfy one condition: for each integer $n$ and sequence $v$, the entrances $(n,kv)$ for
+    $k=0,1,2,\dots$, which differ only in their first term, have the same whole value as
+    $(n,0v)$ from some $k$ on. Relational constants may be taken to denote top.
 sigma_scope: Any set-sized signature Σ; all relational types, including t; Second-Order Analytic Necessitism
   at every type and every finite arity bound.
 arguments:

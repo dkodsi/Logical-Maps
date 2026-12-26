@@ -1,5 +1,5 @@
 id: ultraproduct-of-generic-slot-entrances
-name: An ultraproduct of finite generic entrances
+name: Ultraproduct of generic-slot roots with finitely many individuals
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,13 +16,34 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Taking an ultraproduct of finite entrances preserves the fresh-slot proof of relational Barcan
-  and the instances of signature Possibility+. Every fixed finite lower bound on the number of individuals
-  holds, yet the internal Axiom of Infinity fails.
+purpose: >-
+  Varies [[generic-slots-over-a-singleton]] by giving the root $n$ individuals and taking an
+  ultraproduct as $n$ grows. BF (relational types) and Possibility+ (signature Σ) are kept, and
+  the Infinity Schema (type e) now holds although the Axiom of Infinity (type e) fails: every
+  finite lower bound on the number of individuals is true, but their number still counts
+  internally as finite.
 group: entrances-with-fresh-parameters
 settings:
-  construction: Take the pointed ultraproduct of the generic-slot models with successive positive finite
-    root cardinalities over a nonprincipal ultrafilter.
+  construction: >-
+    For each $n\ge1$ take the following model. There is a root in front of the model $K$ of
+    [[coalesced-definable-root-signature]], which has Possibility+ (signature Σ) at its
+    evaluation object $w$. The root has $n$ individuals and countably many slots for each
+    relational type. For every object $u$ reachable from $w$, every function from the $n$
+    individuals to those of $u$ and every assignment to the slots of entities of their types at
+    $u$, there is an entrance to $u$, acting on individuals by that function. Following it by an
+    arrow of $K$ gives the entrance with the transported function and assignment. There are no
+    arrows back to the root.
+
+
+    A root entity of relational type has an arbitrary extension at the identity, and at each
+    entrance to $u$ an entity of $K$ at $u$, its transport there. These transports must commute
+    with the arrows of $K$, and must depend on the values of only finitely many slots. Σ
+    consists of one propositional constant, whose transports are its denotations in $K$. Each of
+    these models is evaluated at its root.
+
+
+    The model is their ultraproduct over the positive integers by a nonprincipal ultrafilter. It
+    is not itself an action model.
 sigma_scope: Free signature with a single propositional name
 arguments:
 - id: construction

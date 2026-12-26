@@ -1,5 +1,5 @@
 id: isolated-singleton-entrance
-name: An isolated entrance with necessary weak rigid comprehension
+name: An isolated singleton root before one new individual
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,16 +16,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Add an isolated singleton source to the old and new individual construction. Unrestricted current
-  extensions give Transversal Choice at the source, while the omitted individual still obstructs Inextensible
-  Comprehension at a successor despite necessary Weak Rigid Comprehension.
+purpose: >-
+  Adds an isolated root with a single individual in front of [[one-new-individual-upper-point]].
+  At the root Transversal Choice holds and every truth is ND-necessary, and □Weak Rigid
+  Comprehension holds throughout, while the new individual still refutes Inextensible
+  Comprehension at the second object, so □Inextensible Comprehension fails.
 group: embeddings-with-distinguished-points
 settings:
   construction:
-    text: Adjoin an isolated singleton source to the two-object finite-pin action of one-new-individual-upper-point.
-      Its arrows into the unmarked object are all singleton injections, and those into the marked object
-      are all singleton injections with old range. There are no arrows back to the singleton source. Evaluate
-      at its identity.
+    text: >-
+      There are three objects: $L$ with the single individual $a$, $E$ with the natural
+      numbers as individuals, and $O$ with the natural numbers and one new individual $d$.
+      The arrows into $L$ are only its identity. The arrows into $E$, from any object, are
+      all the injections. The arrows into $O$ are all the injections from any object whose
+      values are natural numbers, and the permutations of $O$ that fix $d$. Composition is
+      composition of maps. The objects $E$ and $O$ with their arrows are
+      [[one-new-individual-upper-point]]; $L$ is an isolated [[roots-and-entrances|root]]
+      added in front.
+
+
+      The model is [[symmetry-constraint|symmetric ideally-full]] with finite pinning sets.
+      The symmetries are all permutations at $E$, the permutations fixing $d$ at $O$, and
+      only the identity at $L$. At $L$ the restrictions leave the extension at the identity
+      arrow free, since $L$ has no symmetries and the identity is its only arrow to itself.
+
+
+      The evaluation point is the identity arrow of $L$. Every constant of Σ is relational
+      and denotes the top element of its type.
 sigma_scope: All finite relational arities, including arity zero, over arbitrary admitted argument types;
   all purely relational signatures, with nonlogical symbols interpreted by top.
 arguments:

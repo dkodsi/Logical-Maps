@@ -1,35 +1,46 @@
 id: generic-classes-with-additional-exits
 name: Generic classes with colour-preserving cuts
 about: >-
-  Actual moves preserve the real attached to each surviving class.
-  Cofinite deletions permit simultaneous lifting at every type. Principal
-  final segments instead give atoms and comparable observations.
+  Models in which the loops at the base object delete some of an infinite set of index points
+  and rearrange the rest, while preserving a generic real, or *colour*, attached to each point.
+  One or two arrows then lead to [[terminals|sinks]], where arithmetic may be different. As in
+  [[symmetric-cohen-classes-with-new-numbers]], no world has a real number structure. In
+  [[cohen-cuts]] any finite set of points can be deleted. In [[atomic-cohen-cuts]] only initial
+  segments of a linear order can be deleted, which gives propositional atoms and comparable
+  worlds.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The cuts, individual domain and choice of arithmetic exit.
+    text: The loops, the individuals and the sinks.
     generate: true
     values:
       disagreement:
-        label: arithmetic disagreement
+        label: a sink with different arithmetic
         requires: [cofinite]
         text: >-
-          With infinitely many individuals, add a single exit to a
-          countable model of the recursive action theory disagreeing
-          on its arithmetic consistency sentence.
+          There is one arrow from the base object to a sink $K$. $K$ is a countable one-object
+          [[action-model|action model]] with infinitely many individuals. It satisfies a
+          recursive theory of models of this kind, but declares that theory inconsistent. So a
+          sentence of arithmetic that is true at the base object is false at $K$.
       agreement:
-        label: arithmetic agreement
+        label: a sink with the same arithmetic
         requires: [cofinite]
         text: >-
-          Use the infinite domain and a single exit to a countable
-          elementary equivalent of the original action, with an extra
-          number fixed by every move.
+          There is one arrow from the base object to a sink $K$. $K$ is a countable one-object
+          [[action-model|action model]] with infinitely many individuals. It satisfies the same
+          sentences as the base object satisfies when there is no sink, but it has an additional
+          number, fixed by all its loops. So the base object and $K$ agree on every arithmetical
+          sentence, although $K$ has a nonstandard number.
       veto:
-        label: finite veto
+        label: two sinks, one of them finite
         requires: [cofinite]
         text: >-
-          Use a single individual. Add a disagreement exit and also
-          an independent exit to the full classical singleton model.
+          There is one individual, and there are two arrows from the base object to sinks. One
+          sink is a countable one-object [[action-model|action model]] with one individual,
+          which disagrees with the base object about a sentence of arithmetic. The other is the
+          full type hierarchy over the single individual, and sees only itself. At this second
+          sink every type has finitely many entities, so nothing at the base object satisfies
+          the axioms of arithmetic necessarily, and Arithmetic Necessitism holds vacuously.
 conditions:
 - id: cofinite
   text: >-

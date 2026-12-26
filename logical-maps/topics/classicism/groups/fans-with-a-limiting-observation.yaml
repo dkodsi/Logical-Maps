@@ -1,74 +1,105 @@
 id: fans-with-a-limiting-observation
-name: Fans with a limiting observation
+name: Fans with a limit arrow
 about: >-
-  In the basic fan a relation observed from W has a prescribed value at the limit exit.
-  At V a tester can change that value alone. The gap between those two
-  operations obstructs rigidity and the power laws. Placing an entrance
-  before W restricts the available tests once more. The alternative in
-  §7 restricts supports instead of fixing a limit.
+  Two objects $W$ and $V$ stand in front of a [[terminals|sink]], reached by infinitely many
+  *numbered* arrows and one *limit* arrow. At $W$ an entity's value at the limit is determined by
+  its values at the numbered arrows; at $V$ it is free. So at $W$ a weakly rigid property may have
+  a member at the limit that is not the image of any actual member, and at $V$ this can be
+  detected. In this way Tame Rigidity, Rigid Power and Weakly Rigid Power fail at $W$ in most of
+  the settings. The settings change the sink, the individuals and the way the limit is computed,
+  or put a further root in front of $W$; one replaces the limit by finite supports. In two
+  settings the numbered arrows start at $W$ and only the limit arrow passes through $V$: these
+  have the shape of [[ultralimit-fork]]. The full model on the simplest fan is
+  [[countable-terminal-fan-new-individual]].
 definition: >-
-  Use the fan W to V with numbered exits and one limit exit.
-  The limit exit factors through V. The numbered exits usually do
-  as well, but in the two settings of §8 they start directly at W. Except in the finite-support setting, give each relation a free
-  current extension at W and another on all arguments at V. In those settings at W
-  prescribe the limit of the numbered whole exit values, and leave the
-  limit coordinate independent of the numbered values at V.
-  If the limit arrow absorbs all translations, its value must be
-  translation invariant. {{limit}}
+  The objects are $W$, $V$ and $T$, with an arrow $h:W\to V$, *numbered* arrows $t_n:V\to T$ for
+  $n\ge1$ and a *limit* arrow $t_\infty:V\to T$, together with their composites with $h$ and with
+  any loops at $T$. Different numbers and different loops give different composites, except that
+  in some settings $t_\infty$ absorbs the loops. No arrow returns to an earlier object. (In the
+  settings "quotient on individuals" and "finite middle" the numbered arrows start directly at
+  $W$, and only the limit arrow passes through $V$.) An entity of relational type is given by an
+  extension at each arrow out, and transport is precomposition. At $T$ and at $V$ every profile is
+  admitted, except that a value at an arrow absorbing the loops at $T$ must be fixed by them. At
+  $W$ the actual extension and the extension at $h$ are arbitrary; the whole values at the
+  numbered arrows and the limit are tied together as the setting says. Unless otherwise stated
+  there is one individual at each object. Relational constants denote top, and individual
+  constants one fixed individual (zero, where the individuals are numbers). {{limit}}
 parameters:
   limit:
-    text: The terminal calculation and any additional entrances.
+    text: >-
+      How the value at the limit is determined, with the sink, the individuals and any further
+      entrance.
     generate: true
     values:
       single:
-        label: single
+        label: ultrafilter limit
         requires: [ordinary-terminal]
         text: >-
-          Take singleton individuals and the full classical terminal.
-          Use a free ultrafilter limit. Evaluate at W.
+          The object $T$ has only its identity, with the full hierarchy over its one
+          individual, so every type is finite there. Fix a free ultrafilter $U$. At $W$
+          the whole value at the limit is the value that occurs at $U$-almost all numbered
+          arrows. Evaluate at $W$.
       paired:
         label: paired
         requires: [ordinary-terminal]
         text: >-
-          In the single fan insert an intermediate site with two terminal
-          arrows. The passages to it correspond to pairs of different
-          numbered exits, with one extra passage taking both arrows to
-          the limit. Use the product ultrafilter. Evaluate at W.
+          Take the fan with an ultrafilter limit, and add an object $Z$ with two arrows
+          $\alpha,\beta:Z\to T$ and every profile admitted. For each pair $n\ne m$ there
+          is an arrow $v_{nm}:V\to Z$ with $\alpha v_{nm}=t_n$ and $\beta v_{nm}=t_m$, and
+          there is one more arrow $v_\infty$ with $\alpha v_\infty=\beta
+          v_\infty=t_\infty$. At $W$ the whole value at $v_\infty h$ is the value
+          occurring at almost all the arrows $v_{nm}h$, in the sense of the product
+          ultrafilter $U\times U$. Evaluate at $W$.
       integer:
         label: integer shifts
         requires: [ordinary-terminal]
         text: >-
-          Use integer translations at the terminal and singleton individuals.
-          At W require eventual constancy of the whole terminal values with
-          that value at the limit. Evaluate at W.
+          The loops at $T$ are the integers under addition, and every profile is admitted
+          there. At $W$ the whole value at the limit equals the whole value at all but
+          finitely many numbered arrows. Evaluate at $W$.
       stone:
-        label: Stone sinks
+        label: Stone catalogue
         requires: [ordinary-terminal]
         text: >-
-          Take constant natural individuals with a classical terminal and
-          eventual constancy as in the integer setting. At W add a continuous
-          coordinate over the Stone space of the product in §6. Evaluate at W.
+          The individuals are the natural numbers, fixed by every arrow, and $T$ has only
+          its identity, with the full hierarchy over them. At $W$ the whole value at the
+          limit equals the value at all but finitely many numbered arrows. In addition $W$
+          sees a [[terminals|Stone catalogue]]: one sink with the same full hierarchy for
+          each point of the Stone space of a product of complete Boolean algebras,
+          representing up to isomorphism every nontrivial one below a suitable size. An
+          entity at $W$ also has a locally constant family of values at these sinks,
+          independent of everything else. Evaluate at $W$.
       homogeneous:
         label: homogeneous entrances
         requires: [ordinary-terminal]
         text: >-
-          Evaluate at a new root before countably many copies of the single
-          fan. Use unrestricted current extensions but identical terminal
-          values within each copy, including at infinity.
+          Evaluate at a new root $R$ with one entrance to $W$ in each of countably many
+          copies of the fan with an ultrafilter limit. At $R$ the actual extension is
+          arbitrary, and so are the whole values at the copies, except that within a copy
+          the extensions at all the arrows to $T$, the limit included, are the same.
       diagonal:
         label: internal middle
         requires: [ordinary-terminal]
         text: >-
-          Take an ultrapower of a free entrance to the single fan. Evaluate
-          one step earlier, with free current extensions and only those
-          entrance values projecting into the diagonal copy of the fan.
+          Start with the fan with an ultrafilter limit, add an object $A$ with an arrow to
+          $W$ at which every actual extension is allowed, and take the
+          [[reduced-returns|ultrapower]] of the resulting structure by a free ultrafilter.
+          Evaluate at a new root $R$ with one entrance to the ultrapower of $A$. At $R$
+          the actual extension is arbitrary, and the whole value at the ultrapower of $A$
+          is any entity there whose transport to the ultrapower of $W$ is the image, under
+          the diagonal embedding, of an entity of $W$.
       clock:
         label: additive clock
         requires: [internal-terminal]
         text: >-
-          Use additive natural-number loops on natural individuals. At the
-          extra exit take the ultrapower of the ordinary terminal, with
-          diagonal individual transport. Evaluate at W.
+          The individuals are the natural numbers, and the loops at $T$ are the natural
+          numbers under addition, fixing the individuals; every profile is admitted there.
+          The limit arrow leads instead to a separate object $T^*$, the
+          [[reduced-returns|ultrapower]] of $T$ by a free ultrafilter, whose individuals,
+          loops and entities are the classes of sequences of those of $T$. Individuals are
+          sent to $T^*$ by the diagonal embedding. At $W$ the whole value at the limit is
+          the class of the sequence of whole values at the numbered arrows. Evaluate at
+          $W$.
       quotient:
         label: quotient on individuals
         requires: [internal-terminal]
@@ -76,26 +107,33 @@ parameters:
           Evaluation at the root; arbitrary standing signature Σ, with individual names interpreted
           by the constant zero sequence and relational names by top. The failure is at σ = e.
         text: >-
-          Start the numbered exits directly at W, taking the full classical
-          hierarchy on the naturals at each. Only the limit exit passes
-          through V. Give it the many-sorted ultrapower, and use sequences
-          of individuals at W and their quotient at V. Evaluate at W.
+          The numbered arrows start directly at $W$. The object $T$ has only its identity,
+          with the full hierarchy over the natural numbers. The limit arrow leads from $V$
+          to $T^*$, the [[reduced-returns|ultrapower]] of $T$ by a free ultrafilter. The
+          individuals of $W$ are the sequences of natural numbers, and those of $V$ and
+          $T^*$ their classes in the ultrapower; the $n$th numbered arrow takes a sequence
+          to its $n$th term, $h$ takes it to its class, and the arrow from $V$ to $T^*$
+          fixes individuals. At $W$ the whole value at the limit is the class of the
+          sequence of values at the numbered arrows. Evaluate at $W$.
       collapsed:
         label: finite middle
         requires: [ordinary-terminal]
         text: >-
-          Start the numbered exits directly at W. Use one individual
-          and all integer translations at the terminal. The limit arrow
-          from V absorbs those translations, so its values are fixed.
-          Require eventual equality to the whole limit. Evaluate at W.
+          The numbered arrows start directly at $W$. The loops at $T$ are the integers
+          under addition. Composing the limit arrow with a loop gives the limit arrow
+          again, so its values are the entities of $T$ fixed by every integer, and $V$ has
+          only four propositions. At $W$ the whole value at the limit equals the whole
+          value at all but finitely many numbered arrows. Evaluate at $W$.
       support:
         label: finite support
         requires: [ordinary-terminal]
         text: >-
-          Use the single fan with one individual. At W replace the limit
-          condition and unrestricted rows by finite support of the entire
-          table under permutations of the exit indices, including infinity.
-          Retain all tables at V and T. Evaluate at W.
+          The object $T$ has only its identity, with the full hierarchy over its one
+          individual. No limit is imposed. Instead let the permutations of the set of
+          indices, $\infty$ included, act on entities by permuting the arrows to $T$ and
+          hence the tuples in extensions. At $W$ admit an entity when it is fixed by all
+          permutations that fix pointwise some finite set of indices; this restricts
+          actual extensions too. Evaluate at $W$.
 conditions:
 - id: internal-terminal
   text: The limit observation uses a separate ultrapower of the numbered terminal.

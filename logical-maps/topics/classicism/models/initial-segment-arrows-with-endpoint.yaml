@@ -16,13 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A guard preserving a point above a given pin keeps its images away from the new endpoint. The
-  endpoint still defeats the universal test, separating 5-necessity from two-hat necessity even with
-  necessary Boolean Completeness and .3.
+purpose: >-
+  Replaces the pairs of [[dense-paired-cuts]] by single points, so that an arrow loses the points
+  beyond a cut instead of collapsing them; the extra point at $V$ is now a greatest point. It is
+  designed to have [[necessary-boolean-completeness-r]], at every relational type, together with
+  [[necessary-modal-dot-three]], while [[five-implies-two-hat-necessity]] and
+  [[necessary-inextensible-comprehension-r]] fail. Countable pins can be merged by listing them in
+  order, which gives the joins.
 group: cuts-and-initial-segments
 settings:
-  construction: At W take a homogeneous dense order, adding a greatest point at V. Use increasing partial
-    maps with initial domains and countably pinned equivariant tables.
+  construction: >-
+    There are two objects: $W$, whose order is the dense homogeneous order $I$ of
+    [[dense-paired-cuts]], and $V$, whose order is $I$ with a greatest point $m$ added. An arrow
+    is any strictly increasing partial map whose domain is an initial segment of the source
+    order, possibly empty or full. There are such arrows from either object to either.
+
+
+    An entity must have a countable [[pinning|pin]], where agreement on a pin includes agreement
+    about which points are lost, and it must obey the [[symmetry-constraint|symmetry
+    constraint]] for the order automorphisms of each target. Evaluate at $W$. Relational
+    constants denote top.
 sigma_scope: any Σ
 arguments:
 - id: construction

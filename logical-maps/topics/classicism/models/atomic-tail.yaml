@@ -16,13 +16,22 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Eventual agreement forces every nonzero entrance row to contain a singleton at a finite shift.
-  The ordered tail has a nonzero part without atoms, so strong atomicity at the entrance can lead to
-  failure of propositional atomicity.
+purpose: >-
+  A new two-object construction, varied in [[countably-supported-atomic-entrance]]. It combines
+  Strong Atomicity, □.3 and □Modalized Relational Choice at the root with the failure of
+  □Atomicity (type t). At the second object some propositions distinguish limit loops indexed by
+  an interval and have no atoms below them; at the root the values at all limit loops must be
+  equal.
 group: shifts-over-limits
 settings:
-  construction: Use Z above additive shifts and their ordered ideal. At the entrance require the ideal rows
-    to equal the eventual finite row.
+  construction: >-
+    The second object $M$ has as loops the natural numbers under addition and a further *limit
+    loop* $E_x$ for each $x\in\{0\}\cup[1,2)$, with $E_xE_y=E_{\max(x,y)}$ and $E_xn=nE_x=E_x$
+    for every natural number $n$. There is one individual. An entity at $M$ is admitted when,
+    for some finite list of numbers $c$, its extension at $E_x$ depends only on which of the
+    comparisons $x\ge c$ hold. An entity at $Z$ has an arbitrary actual extension, and an
+    admitted value at $M$ whose extension is the same at every $E_x$ and at all sufficiently
+    large $n$.
 sigma_scope: any Σ
 arguments:
 - id: construction

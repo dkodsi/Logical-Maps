@@ -1,23 +1,33 @@
 id: forks-and-split-returns
 name: Entrances, forks and split returns
-about: An entrance fixed by an entire ordinary action hides that action from transported parameters.
-  With a unique left inverse the base recovers those parameters, giving Functional Choice in full tables.
-  Several left inverses split the identity atom. Free returns, which need not recover anything, behave
-  differently. The first two families vary the category above the base and its returns. The remaining
-  constructions vary the available rows or the signature assignments.
+about: >-
+  These models are built around an arrow, the *entrance*, that remains the same when it is followed
+  by certain other arrows. So no relation at its source distinguishes those arrows, although
+  relations at its target do. In most of them there is also a way back. If the entrance has a
+  single left inverse, relations at the source can be recovered from their transports, and when all
+  intensions are admitted this gives Functional Choice there. If it has two, they split the only
+  true atom at its source, so Strong Actuality fails there. An arrow back that is not a left
+  inverse need not recover anything. The members differ in the category, in which intensions are
+  admitted, and in what the constants denote.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The ordinary arrows, returns, exits and evaluation point.
+    text: >-
+      The category, the intensions admitted, the evaluation point and the interpretation of Σ.
     generate: true
     values:
       fork:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take the ordinary fork $i:W\to V$, $j_0,j_1:V\to W$, subject just to $j_0i=j_1i=1_W$.
-          From each ordinary object add one return to the base, cancelling its entrance. Evaluate at
-          the base.
-        label: finite fork
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and
+          $j_0,j_1:V\to W$, subject only to $j_0\circ i=j_1\circ i=1_W$. The other object is a base
+          $R$. From $R$ there is one arrow to each other object, unchanged by composition with the
+          arrows among those objects. From each other object there is one arrow back to $R$, also
+          unchanged by composition with those arrows; going from $R$ to an object and back is
+          $1_R$. So going through $R$ from one object to another is a single arrow. Evaluation is
+          at $1_R$. Individual constants denote the individual and relational constants the
+          intension that is true everywhere.
+        label: two retractions
         requires:
         - fork-or-loops
         sigma_scope: any Σ
@@ -29,12 +39,18 @@ parameters:
           retractions: The unique arrow back to the base cancels each entrance.
           full-singleton: Unrestricted tables and a single individual at each object.
       infinite:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take the ordinary fork $i:W\to V$, $j_0,j_1:V\to W$, subject just to $j_0i=j_1i=1_W$.
-          Include countably many further isolated ordinary objects. From each ordinary object add one
-          return to the base, cancelling its entrance. Evaluate at the base.
-        label: countably many additional objects
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and
+          $j_0,j_1:V\to W$, subject only to $j_0\circ i=j_1\circ i=1_W$. There are also countably
+          infinitely many objects with no arrows except their identities and those now to be
+          described. The other object is a base $R$. From $R$ there is one arrow to each other
+          object, unchanged by composition with the arrows among those objects. From each other
+          object there is one arrow back to $R$, also unchanged by composition with those arrows;
+          going from $R$ to an object and back is $1_R$. So going through $R$ from one object to
+          another is a single arrow. Evaluation is at $1_R$. Individual constants denote the
+          individual and relational constants the intension that is true everywhere.
+        label: infinitely many additional objects
         requires:
         - fork-or-loops
         sigma_scope: any Σ
@@ -44,10 +60,16 @@ parameters:
           retractions: The unique arrow back to the base cancels each entrance.
           full-singleton: Unrestricted tables and a single individual at each object.
       loops:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. At a single ordinary object take the free monoid on two generators. From each ordinary
-          object add one return to the base, cancelling its entrance. Evaluate at the base.
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. One object $X$ has as its arrows to itself the
+          words in two letters, composed by concatenation. The other object is a base $R$. From $R$
+          there is one arrow to each other object, unchanged by composition with the arrows among
+          those objects. From each other object there is one arrow back to $R$, also unchanged by
+          composition with those arrows; going from $R$ to an object and back is $1_R$. So going
+          through $R$ from one object to another is a single arrow. Evaluation is at $1_R$.
+          Individual constants denote the individual and relational constants the intension that is
+          true everywhere.
         label: two independent loops
         requires:
         - fork-or-loops
@@ -63,12 +85,16 @@ parameters:
           retractions: The unique arrow back to the base cancels each entrance.
           full-singleton: Unrestricted tables and a single individual at each object.
       terminal:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take the ordinary fork $i:W\to V$, $j_0,j_1:V\to W$, subject just to $j_0i=j_1i=1_W$.
-          Add a return from $W$ cancelling its entrance. The returns via $j_0,j_1$ remain distinct.
-          Adjoin a common terminal with one arrow to it per object. Evaluate at $W$.
-        label: two retractions below a terminal
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and
+          $j_0,j_1:V\to W$, subject only to $j_0\circ i=j_1\circ i=1_W$. A base $R$ has one arrow
+          $k$ to $W$, and so also $i\circ k$ to $V$, and there is one arrow $l:W\to R$, with
+          $l\circ k=1_R$. The arrows $l\circ j_0$ and $l\circ j_1$ from $V$ to $R$ are distinct,
+          although both undo $i\circ k$. There is also a [[terminals|sink]], with exactly one arrow
+          to it from each object. Evaluation is at $1_W$. Individual constants denote the
+          individual and relational constants the intension that is true everywhere.
+        label: two retractions and a sink, evaluated above the base
         requires:
         - fork-or-loops
         sigma_scope: any Σ
@@ -82,11 +108,14 @@ parameters:
           full-singleton: Unrestricted tables and a single individual at each object.
           terminal-object: All terminal composites from a given source coincide.
       no-return:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take an involution $g$ at $s$ fixing the entrance $f$ from the base $r$. Do not add
-          a return. Adjoin a common terminal with one arrow to it per object. Evaluate at $r$.
-        label: terminal without return
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. The objects are $R$ and $S$, with arrows $f:R\to
+          S$ and $g:S\to S$ such that $g\circ g=1_S$ and $g\circ f=f$. No arrow leads from $S$ to
+          $R$. There is also a [[terminals|sink]], with exactly one arrow to it from each object.
+          Evaluation is at $1_R$. Individual constants denote the individual and relational
+          constants the intension that is true everywhere.
+        label: sink, no arrow back
         requires:
         - upper-involution
         sigma_scope: any Σ
@@ -99,23 +128,30 @@ parameters:
           full-singleton: Unrestricted tables and a single individual at each object.
           terminal-object: All terminal composites from a given source coincide.
       free:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take an involution $g$ at $s$ fixing the entrance $f$ from the base $r$. Add a free
-          return $j:s\to r$, with no cancellation. Evaluate at $r$.
-        label: free return
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. The objects are $R$ and $S$, with arrows $f:R\to
+          S$ and $g:S\to S$ such that $g\circ g=1_S$ and $g\circ f=f$. There is also an arrow
+          $j:S\to R$, on which no equation is imposed: $j\circ g\ne j$, and $j\circ f$ and its
+          powers are distinct arrows from $R$ to itself. Evaluation is at $1_R$. Individual
+          constants denote the individual and relational constants the intension that is true
+          everywhere.
+        label: free arrow back
         requires:
         - upper-involution
         sigma_scope: any Σ
         meets:
           full-singleton: Unrestricted tables and a single individual at each object.
       split:
-        text: Use full action tables with a singleton individual, individual names unique and relational
-          names top. The base has one entrance to each ordinary object, preserved under every ordinary
-          arrow. Take an involution $g$ at $s$ fixing the entrance $f$ from the base $r$. Add a return
-          $j$ with $jf=1_r$ and $jg=j$. Adjoin a common terminal with one arrow to it per object. Evaluate
-          at $r$.
-        label: split return and terminal
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one
+          individual, on the following category. The objects are $R$ and $S$, with arrows $f:R\to
+          S$ and $g:S\to S$ such that $g\circ g=1_S$ and $g\circ f=f$. There is also an arrow
+          $j:S\to R$, with $j\circ f=1_R$ and $j\circ g=j$. There is also a [[terminals|sink]],
+          with exactly one arrow to it from each object. Evaluation is at $1_R$. Individual
+          constants denote the individual and relational constants the intension that is true
+          everywhere.
+        label: left inverse and a sink
         requires:
         - upper-involution
         sigma_scope: Every set-sized signature Σ.
@@ -128,12 +164,19 @@ parameters:
           full-singleton: Unrestricted tables and a single individual at each object.
           terminal-object: All terminal composites from a given source coincide.
       components:
-        text: The base has one entrance to each ordinary object, preserved under every ordinary arrow.
-          Take an involution $g$ at $s$ fixing the entrance $f$ from the base $r$. Add a return $j$
-          with $jf=1_r$ and $jg=j$. Use distinct individual names and separate Henkin exits for every
-          eligible tuple and locally consistent signature instance. Give each relation arbitrary ordinary
-          rows and a whole value in each component. Evaluate at $r$.
-        label: split return and independent Henkin exits
+        text: >-
+          The objects are $R$ and $S$, with arrows $f:R\to S$ and $g:S\to S$ such that $g\circ
+          g=1_S$ and $g\circ f=f$. There is also an arrow $j:S\to R$, with $j\circ f=1_R$ and
+          $j\circ g=j$. $R$ and $S$ have the same individuals, fixed by these arrows and including
+          a different one for each individual constant. As in a [[coalesced-sum|coalesced sum]],
+          further models are added, with one arrow from $R$ to each and no arrows back: one for
+          each formula of Σ of the form that Possibility+ says to be possible and each tuple of
+          individuals such that the formula is consistent, in which the formula is true of that
+          tuple. An entity of relational type at $R$ or $S$ has an arbitrary extension at each
+          arrow between $R$ and $S$ and, for each added model, an arbitrary entity of it as its
+          value there. Relational constants denote entities that are true everywhere at $R$ and $S$
+          and have in each added model the value it requires. Evaluation is at $1_R$.
+        label: left inverse and added components
         requires:
         - upper-involution
         sigma_scope: Every set-sized signature Σ.

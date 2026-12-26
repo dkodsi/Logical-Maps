@@ -31,10 +31,13 @@ references:
 group: filters-on-columns-and-return-trees
 settings:
   construction: plain
-purpose: Adding a stack gives both finiteness tests at both sites. The return recovers an input, so we
-  can distinguish representing a function from choosing its values. With reversible moves, distinctness
-  persists while names for equivalent properties cannot be selected. An independent Stone exit tests
-  rigid powers.
+purpose: >-
+  Varies [[reduced-power-retraction]] by using an ultrafilter, which gives Atomicity, and in some
+  variants by adding the moves of [[reduced-power-stack]] at the later stage, which makes Finite
+  Inextensibility and Finite Weak Rigidity necessary. The return recovers every root entity, so
+  functions can be represented even where, as in the variants with symmetries, no choice of values
+  can be. With reversible moves distinctness is also necessary, though no transversal for
+  coextensive properties exists. The variant attached to [[stone-retract]] tests Rigid Power.
 sigma_scope: any Σ
 arguments:
 - id: return
@@ -212,7 +215,17 @@ meets:
     has no effect after an entrance. The Stone coordinate, when present, is unchanged along these paths.
   reversible-columns: Use the free product of the indicated two-element groups, with an entrance after
     any reduced word.
-definition: Use [[reduced-power-retraction]] with one free ultrafilter on the natural numbers. Compare
-  whole rows on a broad tree of paths, retaining all returns and reversible moves and a large set of
-  entrances at each node. Use unrestricted tables unless a support restriction is specified. Evaluate
-  at the root.
+definition: >-
+  The basic retraction is [[reduced-power-retraction]] with a free ultrafilter on the natural
+  numbers in place of the cofinite filter. There are two [[core-and-stages|stages]]. A relational
+  entity at the root is an extension, a set of tuples of root entities, together with a sequence of
+  extensions at the later stage, two sequences being identified when they agree for almost all
+  indices, in the sense of the ultrafilter. An entity at the later stage is an extension there
+  together with a root entity. The [[roots-and-entrances|entrance]] at $n$ takes a root entity $x$
+  to the $n$th member of its sequence together with $x$; the [[loops-and-returns|return]] gives the
+  root entity back. Where there are more moves, an entity has an extension after each finite
+  sequence of moves, and two tables are identified when they agree along a tree of such sequences in
+  which each member is continued by every return, every loop and almost every entrance. All entities
+  of this kind are admitted unless a restriction is stated. The model is evaluated at the root, and
+  relational constants denote top. It is this structure evaluated as it stands, not an
+  [[action-model|action model]].

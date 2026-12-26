@@ -6,27 +6,32 @@ about: Compare forcing extensions that preserve the theory of analysis with exte
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The worlds, the relations and the forcings.
     generate: true
     values:
       switching:
         label: changing analysis with witnesses
         requires: [recurrent-cones]
         text: >-
-          Use the same Boolean profiles on a tree with stationary copies.
-          Accumulate finite products of forcings over $L$, alternately
-          adding many Cohen reals and making their index set countable.
-          Settle finite lists of pure B instances on
-          incomparable cones and give the names witnesses on stationary
-          copies.
+          The same tree of complete Boolean algebras, with stages that change analysis
+          and not just CH. Work in $L$. The forcing at an even stage is a finite
+          product of the forcings used so far, ending with one that adds more than
+          $\aleph_1$ Cohen reals; the next stage also makes the index set of those
+          reals countable. So the statement that every real is constructible from a
+          single real alternates in truth value along the tree, as does CH. The
+          evaluation point and the interpretation of $\Sigma$ are chosen as in the
+          main construction, so as to give Possibly Witnessed Possibility.
       fixed-names:
         label: changing analysis with signature B
         requires: [recurrent-cones]
         text: >-
-          Use the same recurrent profiles over alternating Cohen additions
-          and collapses to countable sets in $L$. Give each constant its
-          zero profile and settle finite lists of B instances for the entire
-          signature on incomparable cones.
+          The tree and the forcings are those of the previous setting. Every name is
+          interpreted by the relation that has value zero everywhere (or its copy at
+          type $e$), so its interpretation is the same on every cone. The ultrafilter
+          used for evaluation decides finite lists of closed sentences of the whole
+          signature on incomparable cones, which gives Signature B in place of
+          Possibly Witnessed Possibility.
 conditions:
 - id: recurrent-cones
   text: >-

@@ -16,12 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Reversible marker permutations give a vicinity, and a compulsory return detects the members
-  of an infinite weakly rigid relation. Translations within a fresh block preserve a field of propositions
-  but cannot fix any name for it, defeating Transversal.
-definition: One site with reversible permutations of a marker space, countably supported tables, cancellable
-  countable-fan entrances with a compulsory return, and unrestricted sentence resets interpreted by
-  simultaneous witness assignments.
+purpose: >-
+  Shows that Logical Necessity (for the whole signature), necessary Finite Weak Rigidity and
+  necessary Vicinity do not yield Transversal. Vicinity holds because permutations can be undone.
+  Transversal fails because entities must respect a group of permutations, as in
+  [[reserve-markers-plain]], and an entity that chooses one representative for each class would
+  have to break that symmetry.
+definition: >-
+  Let $D=I\times K$, with $I$ an uncountable set and $K$ an uncountable abelian group, let $A$ be
+  the set of infinite sequences of members of $D$, and let $G$ be the group of permutations of $D$
+  that send $(b,k)$ to $(\pi b,k+z_b)$, acting on $A$ term by term. There is one object. The moves
+  are finite sequences of letters: every permutation of $A$; letters $H_n$ for each natural number
+  $n$, and $R$; and a letter $J_B$ for each closed sentence $B$ of the signature. Permutations
+  multiply as usual and commute with $H_n$ and $R$, and $H_n$ followed by $R$ is no move at all.
+  Each entity is given by a table that assigns to every sequence of moves an extension, or, for
+  individuals, a binary digit. After any sequence of moves the table must respect $G$, and must be
+  unaffected by the permutations of $A$ that fix the members of some countable set. Two tables
+  give the same entity, and a proposition is necessary, if they agree, or it is true, throughout
+  some tree of sequences of moves in which each member can be continued by every letter apart from
+  finitely many of the $H_n$. So this is not literally an [[action-model|action model]]. Evaluate
+  at the empty sequence. After a first $J_B$ the constants of Σ take values that make $B$ true, if
+  any do (see [[sigma-interpretations]]).
 sigma_scope: Every permitted set-sized signature Σ, with a single interpretation satisfying Logical
   Necessity for the entire signature.
 arguments:

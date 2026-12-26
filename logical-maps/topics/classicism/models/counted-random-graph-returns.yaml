@@ -1,5 +1,5 @@
 id: counted-random-graph-returns
-name: The random graph with one forbidden vertex
+name: Random graph embeddings that miss one vertex
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -23,10 +23,12 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Induced embeddings can copy the cross-edges between two finite sets of pins. This gives joins
-  and weakly rigid spellings even where the missing vertex prevents Inextensible Comprehension. Counted
-  returns give B for sentences of the signature, a common terminal gives McKinsey, and using the graph
-  just for pins gives necessary distinctness at the unmarked site.
+purpose: >-
+  Based on [[one-new-individual-upper-point]], with the random graph in place of a bare infinite
+  set, which lets the relations between two finite sets of points be copied. □Weak Rigid
+  Comprehension and □Boolean Completeness then hold although □Inextensible Comprehension fails.
+  Returns that are counted add B (signature Σ) and Analytic Necessitism; a common sink adds
+  □McKinsey instead; and using the graph only for pinning gives ND.
 group: embeddings-with-distinguished-points
 settings:
   construction: counted

@@ -16,14 +16,30 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Cantor variation prevents a propositional atom from occupying a continuously indexed entrance.
-  Two returns still split the true atom at an upper site, while the free letters at the root supply
-  possible witnesses.
+purpose: >-
+  Varies [[descriptor-entrance-to-two-returns]]: the arrow with two retractions is replaced by a
+  Cantor family of such arrows, a sink is added, and the evaluation point gets free letters at
+  which the constants realize possible witnesses. Self-Atomicity, □Atoms are self-atoms (type t),
+  □McKinsey and Possibly Witnessed Possibility hold together, while □Strong Actuality fails.
 group: forks-and-split-returns
 settings:
   construction:
-    text: At Z take free witness letters and descriptor entrances over a Cantor family of split returns
-      with an absorbing terminal point. Use singleton individuals everywhere.
+    text: >-
+      Start with objects $w$, $v$ and a [[terminals|sink]] $d$. For each point $i$ of Cantor space
+      there is an arrow $f_i:w\to v$; there are two arrows $l_0,l_1:v\to w$, with $l_b\circ
+      f_i=1_w$; and each object has exactly one arrow to $d$. There is one individual. The domains
+      at $w$ and $v$ contain the intensions whose extension at $f_i$, and at $f_i\circ l_b$ for
+      each $b$, is a locally constant function of $i$; the domains at $d$ are full. Now add the
+      evaluation object $Z$. Its arrows to itself are the words in countably many letters, composed
+      by concatenation. After each word there is an arrow to each old object for every
+      interpretation there of an auxiliary language $\Theta$, which has a name for the individual
+      and infinitely many constants of each relational type. A relational entity at $Z$ consists,
+      for each word, of an arbitrary extension and a closed term of $\Theta$; its value along an
+      arrow to an old object is what the term for that word denotes under the arrow's
+      interpretation (compare [[descriptive-coalesced-sum|descriptive coalesced sums]]). The
+      constants of Σ are [[gluing|glued]]: each pattern of constants that is to be possible has its
+      own letter, and after a word beginning with that letter the constants behave as a chosen
+      witness does.
 sigma_scope: any Σ
 arguments:
 - id: construction

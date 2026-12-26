@@ -1,81 +1,128 @@
 id: ordered-priorities-with-extra-data
 name: Ordered priorities with extra data
-about: The least priority encountered determines which observations survive. The models vary the markers
-  and names, the comparison filter and the data visible before entering the priority site.
+about: >-
+  An arrow carries a priority, and in a sequence of arrows the one of least priority decides the
+  result (in two members of the group, a letter can instead be undone by a return). Comparing
+  tables only for almost all columns at each priority lets a property omit the members of an
+  infinite extension one at a time, so that at an object with such arrows no infinite relation
+  is weakly inextensible. The members of the group add something to this: symmetries among the
+  priorities, labels or markers that defeat the choice principles, further coordinates, or
+  arrows to and from other objects.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The arrows, the individuals, the entities of relational type, and the interpretation of Σ.
     generate: true
     values:
       strings:
         label: finite binary strings
         requires:
         - homogeneous-tails
-        text: Take priorities in the lexicographic order on $\omega_1\times\mathbb Q$ with bounded order
-          support. Use finite binary strings for individuals. Require every entry of a raw table to be
-          invariant under the simultaneous bit flips fixing a single finite set of positions. Individual
-          names denote the empty string.
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational
+          number, ordered lexicographically. The individuals are the finite sequences of 0s and
+          1s, and every individual constant denotes the empty sequence. For each table there
+          must be a finite set of positions such that flipping the bits at any other positions,
+          in all individuals at once, maps every set in the table to itself. There are no exits.
+          The rest of the construction is as follows.
       mate-label-exit:
-        label: constant entrance to paired and unpaired priorities
+        label: constant exit to paired and unpaired priorities
         requires:
         - constant-exits
-        text: Take homogeneous priorities $\omega_1\times\mathbb Q$ with bounded order support. At the
-          one-site exit use paired and unpaired labels, keeping the action on them separate from the
-          sole individual.
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational
+          number, ordered lexicographically. There is one individual everywhere, and there are
+          two exits ([[roots-and-entrances|arrows to other models]]): one to the full one-world
+          model on one individual, where an entity may have any component, and one to the
+          one-individual form of the construction behind
+          [[priority-rows-on-mate-reflecting-maps]], in which arrows move the paired and
+          unpaired points and a letter can be undone by a return; the points there are labels
+          and not individuals. An entity's component there must have the same extension at every
+          arrow of that model, but may be any such entity. The rest of the construction is as
+          follows.
       bare-priority-exit:
-        label: constant entrance to bare priorities
+        label: constant exit to priority profiles
         requires:
         - constant-exits
-        text: Take homogeneous priorities $\omega_1\times\mathbb Q$ with bounded order support. At the
-          one-site exit use the bare priority profiles without labels.
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational
+          number, ordered lexicographically. There is one individual everywhere, and there are
+          two exits ([[roots-and-entrances|arrows to other models]]): one to the full one-world
+          model on one individual, where an entity may have any component, and one to
+          [[priority-profiles]]. An entity's component there must have the same extension at
+          every arrow of that model, but may be any such entity. The rest of the construction is
+          as follows.
       protected-shift-exit:
-        label: constant entrance to a protected shift
+        label: constant exit to a protected shift
         requires:
         - constant-exits
-        text: Use the ordinal $\omega_1$ as priority order with trivial group. At the one-site exit use
-          the letters version of the protected shift.
+        text: >-
+          The priorities are the countable ordinals, and the group of symmetries is trivial, so
+          that any set may occur in a table. There is one individual everywhere, and there are
+          two exits ([[roots-and-entrances|arrows to other models]]): one to the full one-world
+          model on one individual, where an entity may have any component, and one to
+          [[protected-shift-letters]]. An entity's component there must have the same extension
+          at every arrow of that model, but may be any such entity. The rest of the construction
+          is as follows.
       linked-exits:
-        label: a finite scalar layer before infinitely many propositions
+        label: a finite layer before infinitely many propositions
         requires:
         - constant-exits
-        text: Use ordinal priorities $\omega_1$ with trivial symmetry. Add a site with an unrestricted
-          current row and a single entrance to the full integer group action, fixed by every translation.
-          At the priority root give each relation an independent value at that site.
+        text: >-
+          The priorities are the countable ordinals, and the group of symmetries is trivial, so
+          that any set may occur in a table. There is one individual everywhere. There is one
+          exit, to an object $S$, and from $S$ there is one arrow to the full
+          [[action-model|action model]] of the group $\mathbb Z$. An entity at $S$ consists of
+          an arbitrary extension there together with an entity of the model of $\mathbb Z$ that
+          has the same extension at every arrow. An entity at the main object has an arbitrary
+          entity at $S$ as its component. The rest of the construction is as follows.
       signature-exits:
-        label: Henkin exits for the signature
+        label: Henkin exits for Σ
         requires:
         - delayed-priority-labels
-        text: At the labelled site use distinct tokens for the individual names and one extra individual.
-          For every guarded signature request, including a closed sentence, add an independent countable
-          Henkin exit witnessing that request. Interpret unused names after constructing the exit in
-          the vocabulary of the request.
+        text: >-
+          The individuals are one for each individual constant and one more. There is an exit
+          for each formula $P$ and each tuple of individuals for which Possibility+ (signature
+          Σ) demands that $P$ be possible, leading to a countable Henkin model in which $P$ is
+          true of the images of those individuals. Each constant that occurs in $P$ is
+          interpreted as in that model, and the other constants arbitrarily. Individual
+          constants denote distinct individuals.
       pure-exits:
-        label: pure Henkin exits and one individual
+        label: Henkin exits for pure formulas, one individual
         requires:
         - delayed-priority-labels
         sigma_scope: Any fixed set-sized nonlogical signature Σ. At the current site every individual
           name denotes the sole individual. The exits realize pure requests.
-        text: At the labelled site take a single individual. Give each guarded pure request its own Henkin
-          exit. Interpret the relation names by top and send all individual names to the image of the
-          sole individual.
+        text: >-
+          There is one individual. There is an exit for each pure formula that Possibility+
+          (pure) demands be possible, leading to a Henkin model in which it is true. Relational
+          constants denote top, and every individual constant denotes the single individual, or
+          its image at an exit.
       one-proposition:
-        label: signature exits with one individual
+        label: Henkin exits for one proposition, one individual
         requires:
         - delayed-priority-labels
         sigma_scope: One propositional name and no other nonlogical names.
-        text: Use the signature exits with a singleton individual domain at the labelled site. The propositional
-          name has its prescribed value at each witness.
+        text: >-
+          There is one individual, and Σ has a single constant, of type $t$. There is an exit
+          for each formula that Possibility+ (signature Σ) demands be possible, leading to a
+          Henkin model in which it is true, the constant having there the value it has in that
+          model.
       single-destination:
-        label: a single exit to the labelled site
+        label: a single exit to the labelled object
         requires:
         - delayed-priority-labels
         sigma_scope: Any fixed set-sized nonlogical signature Σ. Every individual name denotes the sole
           root individual, and every relation name denotes top.
-        text: Give the labelled site countably infinitely many individuals and no exits. Start instead
-          at an unlabelled root with priorities $\omega_1$, unrestricted current rows and a single individual
-          sent to a fixed individual at the labelled site. Give every relation an independent whole coordinate
-          there, unchanged by priority shifts.
+        text: >-
+          There are two new objects. One, the labelled object, is as described below, with a
+          countably infinite set of individuals and no exits. The evaluation point is instead
+          the identity at the other. That object has one individual, the countable ordinals as
+          priorities, no labels and no symmetry condition, so that any set may be an actual
+          extension. It has one exit, to the labelled object, which sends its individual to a
+          fixed individual; the component there may be any entity of the labelled object, and
+          the letters do not change it. Relational constants denote top.
 conditions:
 - id: delayed-priority-labels
   text: The model uses a site with an ordinary address at each priority and paired addresses whose labels

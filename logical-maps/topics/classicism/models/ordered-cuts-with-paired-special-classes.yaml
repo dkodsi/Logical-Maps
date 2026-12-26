@@ -16,14 +16,39 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Pairing special classes restricts symmetries without restricting the finite exceptional injections.
-  The two halves can therefore obstruct Transversal while the cut argument still gives propositional
-  completeness and finite weakly inextensible extensions.
+purpose: >-
+  Uses only the second object of [[ordered-defect-many]], without the sinks, and divides the
+  special labels into pairs of classes that the symmetries must respect. Its purpose is to have
+  □Boolean Completeness (type $t$) and □Finite Weak Inextensibility while Transversal fails: a
+  finite set of labels can be moved off one half of a pair, after which no selected property can
+  tell the two halves apart.
 group: maps-allowing-finite-exceptions
 settings:
   construction:
-    text: Use a single object with ordinally ordered levels and paired halves of special components.
-      Symmetries respect the pairs while the finite exceptional injections at cuts are unrestricted.
+    text: >-
+      There is one object, a set of labels of two kinds. *Ordinary* labels are arranged in
+      levels, $\aleph_1$ at each level, with the levels ordered like $\omega_1\times\mathbb Q$
+      lexicographically. *Special* labels lie at no level; they form $\aleph_1$ classes, each
+      divided into two halves of size $\aleph_1$. An *uncut* arrow is a symmetry: an
+      automorphism of the levels, with any bijections between corresponding levels, together
+      with a permutation of the special labels that permutes the classes and sends halves to
+      halves. A *cut* has a source level $i$, a target level $j$ and a *column* $n\in\mathbb
+      N$. It maps the labels below $i$ isomorphically onto those below $j$, and maps finitely
+      many ordinary labels above $i$ and special labels one-to-one to ordinary labels above
+      $j$ or special labels, with no regard to classes or halves; all other labels are lost.
+      Of two successive cuts, the one made at the lower level gives its column to the
+      composite, and the first does if the levels match. There is a single individual.
+
+
+      An entity assigns to each arrow an extension, symmetric under the symmetries and
+      [[pinning|pinned down]] by countably many ordinary labels, bounded by some level, and
+      finitely many special labels, together with the column of any cut at or below that
+      level. Two such assignments count as the same entity if they agree at every uncut arrow
+      and, for each cut considered apart from its column, at almost all columns according to a
+      fixed free ultrafilter on $\mathbb N$. So this is not literally an [[action-model|action
+      model]]: necessity means truth at every uncut arrow and, for each cut, at almost all
+      columns. Evaluation is at the identity. Individual constants denote the one individual
+      and relational constants the universal relation.
 sigma_scope: any Σ
 arguments:
 - id: construction

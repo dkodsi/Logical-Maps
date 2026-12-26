@@ -1,5 +1,5 @@
 id: homogeneous-two-fixed-pins
-name: Homogeneous priorities with two restricted projections
+name: Homogeneous priorities with two restricted exits
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,14 +16,34 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Restricting each projection to a single pin preserves propositional joins at the priority source.
-  One target defeats Tame Rigidity and Rigid Power, while the other separates 5-necessity from two-hat
-  necessity.
+purpose: >-
+  Adds to [[homogeneous-priority-tables]] exits to [[symmetric-qualitative-links]], where Tame
+  Rigidity and Rigid Power fail, and to [[symmetric-integer-paired-stages]], where 5-necessities
+  are not all two-hat necessary. Only entities [[pinning|pinned down]] by one fixed individual
+  count as values there, which keeps □Boolean Completeness (type t); and Finite Weak
+  Inextensibility holds at the evaluation point. So these principles do not make Tame Rigidity,
+  Rigid Power or 5-necessities are two-hat necessary hold necessarily.
 group: ordered-priorities-with-extra-data
 settings:
   construction:
     text: >-
-      Use both projections to the qualitative links and the symmetric paired stages.
+      The main object is that of [[homogeneous-priority-tables]], except that the individuals
+      are the natural numbers: an arrow is a finite sequence of letters $(i,n)$ that has the
+      effect of its first letter of least priority, tables are compared at each priority for
+      almost all columns, and the sets in a table are fixed by the order automorphisms that
+      leave alone the priorities up to some bound. It is not literally an [[action-model|action
+      model]].
+
+
+      There are two exits ([[roots-and-entrances|arrows to other models]]), one to
+      [[symmetric-qualitative-links]] and one to stage zero of
+      [[symmetric-integer-paired-stages]]. An entity of relational type has a component at each,
+      independent of its table and unchanged by the letters. In each of the two models one
+      individual $a$ is fixed, and every individual of the main object is sent to it. Only the
+      entities pinned down by $\{a\}$ are allowed as components: those whose extension along an
+      arrow depends only on where the arrow sends $a$ and, in the second model, on the arrow's
+      word and target. The quantifiers in the two models still range over all their entities.
+      The evaluation point is the identity at the main object. Relational constants denote top.
 sigma_scope: any Σ
 arguments:
 - id: construction

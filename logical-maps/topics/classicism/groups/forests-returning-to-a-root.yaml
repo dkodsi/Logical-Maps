@@ -1,56 +1,131 @@
 id: forests-returning-to-a-root
 name: Forests returning to a root
-about: At each root record, sufficiently high primary letters fix the whole residual. Exact trees of
-  future observations at the root are compared with forecasts at positive heights, which retain their
-  predecessors.
-definition: '{{domains}}'
+about: >-
+  These models combine the root of [[reduced-power-retraction]], where moves can lift any entity,
+  with the layers of [[reduced-power-stack]], where each entrance has its own forecast. A root
+  entity is an exact table, with nothing identified, that records its extensions after every finite
+  sequence of loops and entrances; a loop, and an entrance followed by returns to the root, take it
+  to a later part of its own table. The requirement that all but countably many loops leave an
+  entity as it was does the work of a [[loops-and-returns|return]] that undoes an entrance. So
+  finiteness of inextensible relations carries back from the layers to the root, while each single
+  move is onto, which gives the Barcan Formula at the root. The seven versions rest on three ideas:
+  `full`, `symmetric` and `saturated-order` vary the loops and the entities admitted; `paired` and
+  `unpaired` add maps that are not onto, each approached by a sequence of maps that are; `new-parts`
+  and `arithmetic` attach other models, likewise by converging sequences of arrows.
+definition: >-
+  The basic construction, which each version uses or varies, is this. There is one individual. The
+  [[core-and-stages|stages]] have heights 0, 1, 2, …; the *root* is the stage of height 0, and the
+  model is evaluated there. A relational entity $x$ at the root is a table. It gives a set of tuples
+  of root entities for each finite word $w$ of countable ordinals; and, for each $w$, each countable
+  ordinal $i$ and each finite sequence $s$ of natural numbers, possibly empty, a set of tuples of
+  entities of height $1+|s|$. The entry at the empty word is the actual extension. Write $x_w$ for
+  the part of the table from $w$ on. It is required that, for every $w$, $x_{wi}=x_w$ for all but
+  countably many $i$. A relational entity of positive height has an actual extension, a *forecast*
+  and a predecessor of the next lower height. A forecast assigns extensions of the appropriate
+  heights to nonempty finite sequences of natural numbers; two are identified when they agree at
+  every nonempty member of some tree of sequences in which each member has all but finitely many of
+  its one-step continuations.
+
+
+  The root has a loop for each countable ordinal $i$, taking $x$ to $x_i$, and an
+  [[roots-and-entrances|entrance]] for each $i$ and $s$, which leads to height $1+|s|$: it puts on
+  top of $x_i$ the layers that the table gives at $i$ and the successive initial segments of $s$.
+  From a positive height a [[loops-and-returns|return]] gives the predecessor, and entrances add
+  layers as in [[reduced-power-stack]]. A proposition is necessary at the root when it is true after
+  all finite sequences of loops, with or without a further entrance: that is, when every entry of
+  its table is full. The model is this structure evaluated as it stands, not an
+  [[action-model|action model]].
+
+
+  {{domains}}
 parameters:
   domains:
-    text: The admissible tables, order of letters and any independent exits.
+    text: >-
+      The loops and entrances, the entities admitted, any further models attached, and the
+      interpretation of Σ.
     generate: true
     values:
       full:
         label: full
-        text: At the root keep exact trees of observations over finite words of countable ordinals. At
-          each word all but countably many letters fix the whole residual. Higher layers have a predecessor
-          and forecasts compared on trees with cofinitely many children at each retained node. Evaluate
-          at the root with one individual. Take ordinal letters below $\omega_1$ and unrestricted extensions.
-          Use top relation names.
+        text: >-
+          This is the basic construction with all such entities admitted. Relational constants
+          denote top.
       symmetric:
         label: symmetric
-        text: At the root keep exact trees of observations over finite words. At each word all but countably
-          many letters fix the whole residual. Higher layers have a predecessor and forecasts compared
-          on trees with cofinitely many children at each retained node. Evaluate at the root with one
-          individual. Use letters from doublets on $\omega_1\times\mathbb Q$. Impose countable support
-          and the local restrictions on color flips. Use top relation names.
+        text: >-
+          The countable ordinals $i$ are replaced by pairs $(b,d)$, where $b$ ranges over the
+          lexicographic order $\omega_1\times\mathbb Q$ and $d$ is 0 or 1; the pairs $(b,0)$ and
+          $(b,1)$ form a [[markers-and-doublets|doublet]]. The symmetries are the order
+          automorphisms of $\omega_1\times\mathbb Q$ and the *flips*, each of which exchanges the
+          members of one doublet. An entity is admitted when it has a countable support
+          ([[external-support]]) and, at every word $w$ and every $b$, the part of its table
+          beginning with $w(c,d)$ is unchanged by the flip at $b$ for all $c$ in some interval just
+          above $b$. Relational constants denote top.
       saturated-order:
-        label: countably complete protection intervals
-        text: Use the symmetric return forest on doublets over a nonprincipal ultrapower of the rationals.
-          Require stabilization above a bound at each word. Use countable supports, one individual and
-          top relation names at the root.
+        label: >-
+          symmetric, over a saturated order
+        text: >-
+          This is the version `symmetric` with $\omega_1\times\mathbb Q$ replaced by the order of a
+          nonprincipal ultrapower of the rationals, in which countably many intervals just above a
+          point have a common part of the same kind. Instead of $x_{wi}=x_w$ for all but countably
+          many $i$, this is required for all $i=(b,d)$ with $b$ above some bound, which may depend
+          on $x$ and $w$. Relational constants denote top.
       paired:
         label: paired roots
-        text: Use a full forest over each of the two ordinary sites of [[marked-paired-priority|the marked paired construction]].
-          Add countably many surjective approximations to each ordinary arrow. Evaluate at the root with
-          no singleton block. Use one individual and top relational names.
+        text: >-
+          There are two roots: $W$, a countably infinite set divided into pairs, and $V=W\cup\{*\}$,
+          with one additional point which is a block by itself. The *ordinary* arrows between them
+          are all maps that send each block into a block. Besides these and the loops $r_i$ for
+          countable ordinals $i$, each root has, for every ordinary arrow $h$ and number $n$, a
+          further arrow $d_{h,n}$ parallel to $h$. Words of countable ordinals are replaced by
+          finite paths of such arrows. Three things are required of the table of an entity $x$ at
+          every path $w$: $x_{wr_i}=x_w$ for all but countably many $i$; $x_{wd_{h,n}}=x_{wh}$ for
+          all but finitely many $n$; and, for ordinary $h$, $x_{wh}$ depends only on the values of
+          $h$ at some finite set of points. Otherwise the construction is as before, with positive
+          heights above each root. The model is evaluated at $W$, and relational constants denote
+          top.
       unpaired:
         label: paired and unpaired individuals
-        text: Use the return forest with the individual maps of [[priority-rows-on-mate-reflecting-maps|the mate-reflecting construction]] at
-          positive heights. Each primary entrance has a tree of approximating entrances whose individual
-          maps are surjective. Use the root with top relational names and one distinguished unpaired
-          point for the individual names.
+        text: >-
+          There are countably many individuals, the same at every stage. Infinitely many, among them
+          $o$, are unpaired; the others form infinitely many pairs, as in
+          [[priority-rows-on-mate-reflecting-maps]]. At positive heights there are additional moves,
+          one for each map $h$ of the individuals into themselves that fixes $o$ and sends two
+          individuals to the members of a pair only if they are themselves a pair; entities there
+          have extensions after each such $h$, depending only on the values of $h$ at some finite
+          set of individuals ([[pins-and-supports|pins]]). Entrances from the root carry labels.
+          Those labelled by countable ordinals leave individuals unchanged. For each label $\alpha$,
+          map $h$ and number $n$ there is a further label whose entrance maps the individuals onto
+          themselves and agrees with $\alpha$ followed by $h$ on the first $n$ of them; for each
+          entity all but finitely many of these entrances give what $\alpha$ followed by $h$ gives.
+          The model is evaluated at the root. Individual constants denote $o$ and relational
+          constants top.
       new-parts:
         label: new rigid parts
-        text: Take the pure theory specified in the write-up from [[new-rigid-parts]]. Attach a Henkin
-          action tree for it to the full forest, with countably many converging copies for every old
-          edge. Evaluate at the root, interpreting individual names by a fixed vector and relation names
-          by top.
+        text: >-
+          Take a consistent pure theory which contains the necessitations of the principles wanted
+          later and is true in [[new-rigid-parts]], where Rigid Power is not necessary. Build a tree
+          of Henkin models for it: the first satisfies the theory, and whatever is possible in one
+          of them is true in a model one step further on. Unfold the tree so that each step leads to
+          infinitely many copies of its target. A *vector* chooses at each node an entity of the
+          model there, subject to one condition: for each step from a node, the value at all but
+          finitely many copies of the target is the image of the value at the node. The individuals
+          are now the vectors, and every relational root entity has a vector as an additional,
+          independent component, which no move of the basic construction changes. A proposition is
+          necessary at the root when it is necessary in the basic construction and its vector is
+          top. Individual constants denote one fixed vector and relational constants top.
       arithmetic:
         label: arithmetic and finite exits
-        text: Start with the full forest. Carry an independent whole value in a model with opposite arithmetic
-          and continuum verdicts, and an independent finite component with one entrance fixed by an involution.
-          Allow countably many direct projections converging to this entrance in whole value. Evaluate
-          at the root with one individual and all relation names top.
+        text: >-
+          Each relational root entity has two additional, independent components, which no move of
+          the basic construction changes. One is an entity of a further model $E$ with one
+          individual, obtained by first-order completeness, in which a true sentence of arithmetic
+          is false and CH has the opposite truth value. The other comes from the full action model
+          with two objects $K$ and $L$, each with one individual, in which $L$ has a loop of order
+          two and there is a single arrow $h:K\to L$, which the loop leaves fixed: it consists of an
+          entity $k$ of $K$ and a sequence of entities of $L$, all but finitely many equal to the
+          image of $k$ under $h$. A proposition is necessary at the root when it is necessary in the
+          basic construction and all these components are top. Relational constants denote top.
 order:
 - return-forest
 arguments:

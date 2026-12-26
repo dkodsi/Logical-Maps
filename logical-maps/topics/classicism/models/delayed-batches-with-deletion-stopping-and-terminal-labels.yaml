@@ -1,5 +1,5 @@
 id: delayed-batches-with-deletion-stopping-and-terminal-labels
-name: Delayed batches with deletion, stopping and terminal labels
+name: Delayed batches with deletion and stopping
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,15 +16,37 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A stopping operation forces exact images of weakly rigid relations, and disjoint alphabets
-  let their subfamilies lift. This gives Weakly Rigid Power while distinct retractions prevent necessary
-  Strong Actuality.
+purpose: >-
+  A new root construction, designed to have [[self-atomicity-r]], [[weakly-rigid-power-r]],
+  [[necessary-modal-dot-two]] and [[second-order-analytic-necessitism]] while
+  [[necessary-strong-actuality]] and [[necessary-atoms-are-self-atoms-r]] fail. A stopping
+  operation makes every weakly rigid relation at the root the exact image of its actual extension,
+  and disjoint alphabets let two arrows be combined into one, which gives
+  [[weakly-rigid-power-r]]. At a target, an arrow with two left inverses refutes
+  [[necessary-strong-actuality]].
 group: graded-actions-and-delays
 settings:
-  construction: A finite-pin action model evaluated at a countable source. Ordinary upper objects are nonempty
-    finite alphabets, with maps allowing deletion and an absorbing stop symbol. Source arrows introduce
-    distinct letters in delayed ordered batches. There are also countably many mutually accessible terminal
-    labels, with a unique arrow to each from every object.
+  construction: >-
+    There is a [[roots-and-entrances|root]] $O$, an object for each nonempty finite alphabet,
+    and further objects $D_0,D_1,\dots$. An arrow between alphabets $B\to C$ assigns to each
+    letter of $B$ a letter of $C$ or one of two symbols, *delete* and *stop*. An arrow from $O$
+    to $B$ is an infinite sequence of finite ordered *batches* of letters of $B$, some possibly
+    empty, with no letter occurring twice. An arrow $B\to C$ acts on such a sequence as follows.
+    At the first batch containing a letter sent to *stop*, it discards that batch and all later
+    ones. In the rest it replaces letters by their images, removes deleted letters, and keeps
+    only the first occurrence of each letter. There is exactly one arrow from every object to
+    each $D_n$, so the $D_n$ see one another, and none from a $D_n$ to $O$ or to an alphabet.
+
+
+    The individuals at $O$ are the natural numbers and an extra one, $*$. Those at $B$ are the
+    letters of $B$, the two symbols, and the *histories*, the finite sequences of nonempty
+    batches. An arrow from $O$ sends $n$ to the history of its batches up to the $n$th (empty
+    ones omitted), and $*$ to the empty history. Each $D_n$ has one individual.
+
+
+    This is an [[pinning|ideally full]] action model with finite pins: an entity is admitted if
+    finitely many individuals determine its extensions. Evaluate at $O$. Relational constants
+    denote bottom, and individual constants denote $*$.
 sigma_scope: All relational types and arities; both analysis schemas at every type and every finite
   power bound. Arbitrary signature Σ, interpreting individual constants by the distinguished blank and
   relational constants by bottom.

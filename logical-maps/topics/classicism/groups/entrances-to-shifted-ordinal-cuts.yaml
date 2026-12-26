@@ -1,21 +1,46 @@
 id: entrances-to-shifted-ordinal-cuts
 name: Entrances to shifted ordinal cuts
-about: The target monoid shifts ordinal cuts and roots differ in the restrictions placed on the entrance
-  profiles.
-definition: '{{entrance}}'
+about: >-
+  A modification of [[shifted-pair-stack|shifted pairs]] in which any two loops at the target can
+  be compared. The separation of [[five-implies-two-hat-necessity]] takes place there, below a
+  root. The two variants differ in what the root admits.
+definition: >-
+  There is a root $W_0$, further objects $W_1,W_2,\dots$, and an object $v$. Let $G$ be the
+  additive group of all functions from $\omega_1$ to $\{0,1\}$. Between any two of these objects,
+  in either direction, there is an arrow for each member of $G$, and these labels are added under
+  composition.
+
+
+  At $v$ there are further loops. They act on [[words-and-coefficients|index points]] arranged in
+  integer-numbered columns: each column has pairs indexed by the countable ordinals, and each
+  positive column has one extra point. A *full shift* moves every column forward by some $s\ge0$.
+  A *cut* at $\alpha<\omega_1$ moves every column by some integer $s$, preserving the pairs below
+  $\alpha$, and in each column sends all other points to a single point, the extra one or one in a
+  pair at or above $\alpha$. A loop at $v$ is a full shift, a cut or a zero element, together with
+  a member of $G$. Every arrow that starts or ends at some $W_i$ counts as zero, and a composite
+  with a zero factor is zero.
+
+
+  There is one individual at each object. An entity of relational type assigns an extension to
+  each outgoing arrow. It must have a countable [[pinning|pin]] consisting of coordinates in
+  $\omega_1$ and, for nonzero loops at $v$, index points. {{entrance}} Evaluate at $W_0$.
+  Relational constants denote top.
 parameters:
   entrance:
-    text: The choice of entrance.
+    text: >-
+      Whether entities must respect the symmetries at the objects $W_i$.
     generate: true
     values:
       unrestricted:
         label: unrestricted
-        text: At the first entrance object retain the countable pins and drop target equivariance. A
-          fresh group coordinate splits any occupied scalar row.
+        text: >-
+          No symmetry is imposed, so every actual extension is admitted.
       equivariant:
         label: equivariant
-        text: At the first entrance object use countable group and site pins and impose target equivariance
-          on all entrance objects. The shift-and-cut object witnesses failure of the hat implication.
+        text: >-
+          Entities at $W_0$ (and at each $W_i$) must also obey the
+          [[symmetry-constraint|symmetry constraint]] at arrows into each $W_i$, for the
+          loops there (all the members of $G$). No symmetry is imposed at arrows into $v$.
 order:
 - shifted-ordinal-cuts
 arguments: []

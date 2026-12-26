@@ -1,20 +1,41 @@
 id: shrinking-colours-on-pair-labels
 name: Shrinking colours on pair labels
-about: Arrows are surjections that can only decrease the homogeneous labels on pairs.
-definition: '{{names}}'
+about: >-
+  These models modify [[decreasing-pair-labels]] by giving each individual a finite set of
+  colours, which arrows can only shrink. The two members differ only in the interpretation of the
+  constants.
+definition: >-
+  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a
+  countable set in which each pair of distinct individuals $x,y$ has a positive integer
+  $d(x,y)=d(y,x)$ as its *label*, and each individual has a nonempty finite set of natural numbers
+  as its *colours*. Having an even label (or being identical) is an equivalence relation. The
+  labels and colours are otherwise unrestricted, and the structure is generic: every way of adding
+  one new individual to a finite set, consistent with the condition on even labels, is realized.
+  The arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$ for which every colour of $hx$ is a
+  colour of $x$. The symmetries are the permutations that preserve all labels and colours. A
+  relational entity is admitted if and only if it is symmetric and [[pinning|pinned down]] by
+  finitely many individuals. Evaluation is at the identity. {{names}}
 parameters:
   names:
-    text: How the constants are interpreted.
+    text: >-
+      The interpretation of the constants.
     generate: true
     values:
       uniform:
-        label: uniform
-        text: At the sole object use surjections decreasing pair labels and shrinking finite colours.
-          Interpret relational constants by top and individual constants by one point of singleton colour.
+        label: No Contingency
+        text: >-
+          Relational constants denote the universal relation, and all individual constants
+          denote one individual with a single colour.
       glued:
-        label: glued
-        text: Take the compactness model of the coloured-pair theory with Logical Necessity at its root.
-          Finite sets of naming requirements are realized using disjoint marker colours.
+        label: Logical Necessity
+        text: >-
+          The constants are interpreted so as to give Logical Necessity (signature Σ). For
+          any finitely many instances of it, distinct colours of an extra individual are
+          used to tell apart arrows after which the constants have the required
+          denotations; these interpretations are then combined ([[gluing|glued
+          constants]]). An interpretation that serves for all instances at once is
+          obtained by compactness, so this model has the same true pure sentences as the
+          action model just described, but is not that model itself.
 order:
 - coloured-pair-labels-with-uniform-names
 arguments: []

@@ -1,35 +1,67 @@
 id: truncation-and-agreement-at-the-limit
 name: Truncation and agreement at the limit
-about: Agreement up to a bound on a word, cut or sequence controls the resulting whole profile. The
-  bound must work for all arguments of the relation.
+about: >-
+  In these models arrows truncate: they fix whatever lies below a bound and move everything beyond
+  it, or leave an entity unchanged from some bound on. The bound for an entity may be any size,
+  but it must serve for all its arguments. The members use this for different purposes and are not
+  settings of one construction: a one-object action by shifts that stop at zero; a root in front
+  of a two-way sequence of objects linked by truncations; and a root in front of a model of
+  Possibility+, with loops or entrances indexed by bounds.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects and arrows, the individuals, the admitted entities and the interpretation of
+      Σ.
     generate: true
     values:
       loops:
         label: truncation loops
-        text: A root with truncation loops on countably many unnamed individuals, one maximalist entrance
-          indexed by each loop, and relational tables eventually equal to their identity values in both
-          coordinates.
+        text: >-
+          Let $V_0$ be the evaluation point of [[coalesced-definable-root-signature]] for
+          a signature that extends Σ by infinitely many new constants of each type, with
+          set of individuals $D$, and let $d_0,d_1,\dots$ be distinct elements of $D$ not
+          named in Σ. The new root has the individuals $D$. Its loops are $g_n$ for
+          $n\in\mathbb N\cup\{\infty\}$, composed by taking minima, $g_\infty$ being the
+          identity: $g_n$ sends $d_j$ to $d_{\min(n,j)}$ and fixes the other individuals.
+          Its entrances to $V_0$ are $i_n$, acting on individuals as $g_n$ does, with
+          $i_ng_m=i_{\min(n,m)}$, followed by the old arrows; no old arrow returns. A
+          relation at the root has an extension at each $g_n$ and a whole value at $V_0$
+          along each $i_n$, both equal to those of index $\infty$ for all but finitely
+          many $n$. The constants of Σ keep their values at $V_0$, the same along every
+          $i_n$. Evaluate at the new root.
         requires:
         - loops
       sections:
         label: converging sections
-        text: An isolated root W with a maximalist entrance and countably many sections into V of a
-          common retraction, with eventually constant section-extension tables.
+        text: >-
+          Let $V_0$ and $D$ be as in the setting with truncation loops. The new root $W$
+          has only its identity as a loop, one entrance to $V_0$ fixing the individuals
+          $D$, and entrances $h_n:W\to V$ ($n\in\mathbb N$) to a further object $V$, which
+          has a return $k:V\to W$ with $kh_n=1$. The individuals of $V$ are
+          $D\times\{0,1\}$; $k$ forgets the bit, and $h_n$ adds the bit $1$ to $d_n$ and
+          $0$ to the others. A relation at $W$ has an arbitrary actual extension,
+          extensions at the $h_n$ that are the same for all but finitely many $n$, and any
+          whole value at $V_0$; a relation at $V$ is an arbitrary actual extension
+          together with a relation at $W$. The constants of Σ keep their values at $V_0$.
+          Evaluate at $W$.
         requires:
         - loops
       empty:
         label: trivial loops
-        text: Use the empty alphabet, so there is just one word.
+        text: >-
+          In the construction described below the alphabet is empty, so the root has only
+          its identity as a loop.
         requires:
         - empty
       letters:
         label: witness letters
-        text: Use a separate letter for each witness demand and assign names on the corresponding final-letter
-          sectors.
+        text: >-
+          In the construction described below the alphabet has a letter for each pure
+          formula and matching list of distinct constants of Σ for which some tuple of
+          entities at the root is a witness. The constants are [[gluing|glued]]: along
+          that letter they take the values of a chosen witness, and elsewhere relational
+          constants have empty extensions.
         requires:
         - empty
         sigma_scope: Every set-sized signature Σ, including individual constants; all instances of the

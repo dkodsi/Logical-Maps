@@ -1,5 +1,5 @@
 id: witnessed-entrances-with-a-terminal-detector
-name: Witnessed entrances with a terminal detector
+name: Witnessed entrances with a detecting sink
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,16 +16,31 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A terminal detector encodes the marked point by a proposition, so Inextensible Comprehension
-  fails for a property of propositions at an upper site. Independent word labels realize Witnessed Possibility
-  while preserving Strong Atomicity at the root.
+purpose: >-
+  Shows that Strong Atomicity, Witnessed Possibility (for the whole signature) and necessary
+  Boolean Completeness are together compatible with a failure of necessary Inextensible
+  Comprehension. It starts from [[symmetric-entrances]]. Words on the arrows let the constants
+  take independent values after different arrows, which gives Witnessed Possibility; a further
+  object, with a marked point, lets propositions do the work that individuals do there, so that
+  Inextensible Comprehension fails for properties of propositions.
 group: entrances-with-moving-markers
 settings:
   construction:
-    text: Four sites R,E,O,D with countable pins on auxiliary sets of size ℵ₁, unrestricted entrances
-      from R, old-range entrances at the upper pair, and a terminal marked detector D. Arrows carry free-word
-      labels acting on a separate constant individual domain. Signature values at R simultaneously encode
-      witnesses on disjoint first-letter cones.
+    text: >-
+      The objects are $R$, $E$, $O$ and $D$. Each has an auxiliary set of $\aleph_1$ points, which
+      are not its individuals; one point $*$ is marked at $O$ and one point $\dagger$ at $D$. An
+      arrow consists of a function on points and a word. The functions among $R$, $E$ and $O$ are
+      those of [[symmetric-entrances]]; into $D$ go all injections from $R$, $E$ and $O$, and,
+      from $D$ itself, the permutations fixing $\dagger$. No arrow leaves $D$ for another object.
+      The individuals form one set $I$ at every object. Each letter of a word is a pair of a
+      requirement of Witnessed Possibility and a function from $I$ to $I$, which says how the
+      letter moves the individuals; words are joined end to end under composition. A relational
+      entity assigns an extension to each arrow. All assignments are admitted that, for a given
+      word, depend on countably many points (see [[pinning]]) and that respect, at each target,
+      the permutations that are arrows with the empty word. Evaluate at $R$. Distinct individual
+      constants denote distinct individuals; after an arrow whose word begins with a letter for a
+      requirement, the constants take values that witness that requirement (see
+      [[sigma-interpretations]]).
 sigma_scope: Every set-sized signature Σ of typed nonlogical constants, including individual constants;
   all relational types, including t.
 arguments:

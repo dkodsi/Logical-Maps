@@ -1,34 +1,48 @@
 id: priority-profiles-with-auxiliary-components
-name: Priority profiles with optional letters and exits
+name: Priority profiles with extra letters or exits
 about: >-
-  A fresh priority can challenge an infinite extension one tuple at a time.
-  The stack proof tolerates extra compulsory letters and independent whole
-  values in other priority models. Recurrent exits use a different comparison
-  and require their own proof.
+  Each relation is unaffected by letters of high enough priority, so a property can use a fresh
+  priority to omit the members of an infinite extension one at a time; hence no infinite
+  relation is weakly inextensible. The members of the group all keep this argument. Some add
+  letters after which the constants of Σ change their extensions, and some add exits to other
+  models, so that arithmetic, analysis or the continuum hypothesis can differ from one world to
+  another. In all but one of them a letter can be undone by a matching return; the remaining one
+  uses the words of [[recurrent-priorities]] instead, and needs its own proof.
 definition: '{{stack}} {{construction}}'
 parameters:
   stack:
-    text: The priority rules and comparison of profiles.
+    text: The words, and when two tables give the same entity.
     values:
       broad:
         text: >-
-          At each relational type use all extension profiles on finite words
-          of entrances $H_{i,n}$, returns $R_i$ and the specified extra letters.
-          Individuals are fixed. At each residual a finite cutoff makes all
-          higher indexed letters stutter. An entrance followed by its matching
-          return restores the residual. Immediately after an entrance of index
-          $i$ all higher indexed letters stutter. Extra letters are unindexed.
-          Compare profiles on a prefix tree containing the root and retaining
-          at each node every return and extra letter and, for each $i$, all but
-          finitely many entrances. Evaluate at the empty word. Any extra
-          coordinates are independent whole values in ordinary priority models
-          without further letters or coordinates, possibly internal to a model
-          of Zermelo set theory with Choice. Require equality of these values
-          and keep them fixed throughout the words.
+          There is one new object. Its arrows are finite words in the letters $H_{i,n}$
+          (*entrances*) and $R_i$ (*returns*), for natural numbers $i$ and $n$, together with
+          any extra letters named below; $i$ is the *priority* of the letter and $n$ its
+          *column*. No arrow moves the individuals. An entity of relational type is given by a
+          table, which assigns to each word a set of tuples of entities, the set at the empty
+          word being its actual extension. Every table must satisfy three conditions after every
+          word: letters of priority above some finite bound change nothing; $R_i$ immediately
+          after $H_{i,n}$ undoes it; and immediately after $H_{i,n}$ no letter of priority above
+          $i$ changes anything. The extra letters are under no such condition.
+
+
+          Two tables give the same entity when they agree on a *broad tree* of words: a set of
+          words that contains the empty word, contains every initial segment of its members, and
+          contains with each word its continuations by every return, by every extra letter and,
+          for each $i$, by all but finitely many of the $H_{i,n}$. So a proposition is necessary
+          when it is true throughout some broad tree. A single entrance $H_{i,n}$ acts on tables
+          but not on entities, so this is not literally an [[action-model|action model]]. Where
+          there are exits to other models, an entity also has an independent component in each
+          of them, which no letter changes. The evaluation point is the empty word.
       recurrent:
-        text: Use the two-site comparison and elementary return of [[recurrent-priorities]].
+        text: >-
+          There are two main objects, each with its own words, and arrows between them in both
+          directions; all this is as in [[recurrent-priorities]], where a word has the effect of
+          its first letter of least priority. It is not literally an [[action-model|action
+          model]].
   construction:
-    text: The individuals, signature and additional letters or coordinates.
+    text: >-
+      The individuals, any extra letters or exits, and the interpretation of Σ.
 order:
 - priority-profiles
 - priority-profiles-glued-constants

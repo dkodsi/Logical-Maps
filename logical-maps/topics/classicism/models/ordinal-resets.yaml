@@ -15,16 +15,35 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Each effective move reduces an ordinal height or changes the finite marker data, giving Grz.
-  Sentence resets realize Logical Necessity, while independent translations of markers defeat Relational
-  Choice, Intensional Choice and Transversal.
+purpose: >-
+  Adds to the marker version of [[ordinal-priority-cofinite-full]] a reset for each sentence of the
+  signature, which gives Logical Necessity in place of No Contingency (signature Σ). □Grz, □Finite
+  Weak Inextensibility and □Atomlessness survive, because every move that changes an entity lowers
+  an ordinal or removes a marker. Relational Choice, Intensional Choice and Transversal still fail,
+  by symmetries that move the markers.
 group: ordinal-priorities-and-target-projections
 settings:
-  construction: Use finite marker cores and countable ordinal heights. Compare tables on trees retaining
-    every cut and sentence reset and cofinitely many entrances at each index. At the single site glue
-    assignments for the constants using reset letters.
+  construction: >-
+    There is one object. Worlds are finite words in three kinds of move: $H_{i,n}$, with a countable
+    ordinal $i$ as its index and $n\in\mathbb N$; a *reset* $J_{i,B}$, with an index $i$ and a
+    closed sentence $B$; and a *cut* $S_L$, which erases all markers outside the finite set $L$. A *marker* is a sequence of points of $I\times\mathbb Z$, for a fixed uncountable
+    set $I$. An entity of relational type is given by a table of extensions produced by a system of
+    *states*. Each state has an extension, a countable ordinal *height* and a finite set of markers.
+    Moves of index at least the height change nothing; the others lead to a state whose height is at
+    most their index. After $H_{i,n}$ and then any cut and any $H_{k,m}$ with $k<i$, the state no
+    longer depends on $n$. Each state must be invariant under every permutation of $I$ combined with
+    translations of the copies of $\mathbb Z$ that fixes the points occurring in its markers. Two
+    tables give the same entity if they agree on a tree that at each of its words keeps every cut
+    and reset and, for each $i$, all but finitely many $H_{i,n}$; what is true throughout such a
+    tree is necessary. Evaluation is at the empty word. This is an interpretation of the terms and
+    not literally an [[action-model|action model]]: a single $H_{i,n}$ acts on tables, but not on
+    entities.
   target:
-    text: Glue the names at sentence resets.
+    text: >-
+      For each pattern of a sentence $B$ that some assignment to its constants makes true, one such
+      assignment is chosen; a constant has a default extension until a reset $J_{i,B}$ of a suitable
+      index $i$, and from then on behaves as the assignment chosen for $B$ says ([[gluing|glued
+      constants]]).
 sigma_scope: any Σ
 arguments:
 - id: construction

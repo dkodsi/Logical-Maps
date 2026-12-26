@@ -18,14 +18,40 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Hiding the Cohen coordinates rules out real number structures, making Second-Order Analytic
-  Necessitism vacuous. A compulsory exit gives McKinsey while the paired cuts still separate 5-necessity
-  from two-hat necessity.
+purpose: >-
+  A version of [[tagged-prefix-cuts]] in which extensions take values in a complete Boolean
+  algebra. It keeps the failure of [[five-implies-two-hat-necessity]] and adds
+  [[second-order-analytic-necessitism]] and [[mckinsey]]. Symmetry in the Boolean algebra leaves
+  no structure of real numbers at any object, so [[second-order-analytic-necessitism]] holds
+  vacuously, and the one-way exit gives [[mckinsey]].
 group: cuts-on-indexed-pairs
 settings:
-  construction: The lower paired site W with tagged ordinal cuts, a compulsory exit to a tagged one-site
-    line, and symmetric Boolean-valued rows obtained from countably specified assignments of labels to
-    hidden Cohen reals. The individual domain is a singleton and the signature is uniform.
+  construction: >-
+    The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. A cut at
+    $i$ fixes the pairs below $i$ and sends every other point to a single point at or above $i$,
+    or to $*$. As in [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies
+    tagged by natural numbers. A composite has the lesser index, plain counting as less than
+    tagged at the same index, and the first tag met at that index. One arrow leads from $W$ and
+    one from $V$ to a third object $T$, whose loops are plain and tagged cuts without any index
+    points, under the same rule. No arrow leads back from $T$.
+
+
+    There is one individual at each object. This is not literally an [[action-model]]. An entity
+    assigns to each arrow an extension with values in a complete Boolean algebra $B$, and
+    entities are identified when they agree at every plain arrow and, at each index, at almost
+    all tags in the sense of a fixed free ultrafilter. A sentence with Boolean value one or zero
+    has the corresponding verdict, and passing to an ordinary two-valued model preserves these
+    verdicts.
+
+
+    $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a
+    Cohen real $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be
+    invariant under all permutations of $J$, and have a countable [[external-support|support]]
+    in $A$. So the bits of $c_{\pi(i)}$ are available Boolean values, but which $j$ is $\pi(i)$
+    is not. At arrows into $W$ and $V$ its extensions must also have a finite [[pinning|pin]]
+    and ignore cuts beyond some countable bound. At the arrows into $T$ they must be invariant
+    under permutations of $A$ too, and at $T$ they are constant from some index on. Relational
+    constants denote top.
 sigma_scope: All simple types and relational arities, including propositions; both analytic schemas
   at every sigma, with every finite represented-power bound.
 arguments:

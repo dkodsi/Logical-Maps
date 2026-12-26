@@ -1,5 +1,5 @@
 id: suffix-merger
-name: Word action with a length-preserving merger
+name: Monoid with a length-preserving merger and free generators
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -15,16 +15,30 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The merger identifies two continuations of equal length. Length makes every atom a self-atom,
-  but the two continuations split a transported propositional atom despite Logical Necessity and necessary
-  Rigid Comprehension.
+purpose: >-
+  Adds free generators to [[full-monoid-ac-equals-bc]], whose defining relation is written
+  $ab=cb$ here, and uses them to interpret the constants so that [[logical-necessity-r]] holds.
+  The verdicts on atoms are unchanged. Every atom is a self-atom, since composition adds the
+  lengths of words, and some atom is not a strong atom, since $a$ and $c$ agree when they follow
+  $b$. The model thus shows that Logical Necessity with necessary Rigid Comprehension does not
+  give [[strong-atomicity-t]].
 group: full-action-models
 settings:
-  construction: Use [[full-monoid-ac-equals-bc]] with extra free letters, one for each witness request.
-    In the notation $ab=cb$ the only reduction is $cb\mapsto ab$.
+  construction: >-
+    There is one object. Its arrows are the words in the letters $a,b,c$ and infinitely many
+    further letters $f_i$, one for each request for a witness described below. They are
+    composed by concatenation, subject only to $ab=cb$. Each word has a unique normal form,
+    obtained by replacing every $cb$ by $ab$, and equal words have the same length. No
+    relation involves the letters $f_i$. Evaluate at the empty word.
   individuals: singleton
   sigma:
-    text: Use disjoint cones of the extra letters to realize the satisfiable instances for the signature.
+    text: >-
+      The constants are [[gluing|glued]]. For each pure formula and each matching list of
+      distinct constants of Σ such that the formula is satisfied in this model, choose a
+      tuple satisfying it and a letter $f_i$. After the arrow $f_i$ the listed constants
+      agree with the chosen tuple. These requirements are compatible, because no arrow
+      continues two different letters $f_i$. The values at other arrows are arbitrary, and
+      individual names denote the sole individual.
 sigma_scope: any Σ
 arguments:
 - id: construction

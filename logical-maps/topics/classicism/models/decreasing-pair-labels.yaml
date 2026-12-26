@@ -15,13 +15,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Pair labels can decrease only finitely often on a pin, giving Grz. Freely chosen large labels
-  between pins permit Boolean joins, while moving a pin within its equivalence class defeats Transversal.
+purpose: >-
+  Varies [[symmetric-infinite-classes]] by attaching a positive integer to each pair of
+  individuals, which arrows can only decrease. Its purpose is to have □Boolean Completeness,
+  □Inextensible Comprehension and □Grz without Transversal. Grz holds because the numbers on a
+  finite set can decrease only finitely often; Boolean Completeness survives because pairs from
+  two different finite sets can be given numbers as large as needed; and Transversal fails as in
+  the original model.
 group: pair-images-and-labels
 settings:
-  construction: Use the countable homogeneous set with symmetric positive integer labels on distinct points,
-    even exactly within equivalence classes. Arrows are all surjections nonincreasing on labels. Relations
-    are finitely pinned tables equivariant under isometries.
+  construction: >-
+    A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a
+    countable set in which each pair of distinct individuals $x,y$ has a positive integer
+    $d(x,y)=d(y,x)$ as its *label*. Having an even label (or being identical) is an equivalence
+    relation; apart from that the labels are unrestricted, and the structure is generic: every
+    way of adding one new individual to a finite set, consistent with the condition on even
+    labels, is realized. There is no triangle inequality, and the labels are not distances. The
+    arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$, so an arrow may merge individuals
+    and may change the equivalence relation. The symmetries are the permutations that preserve
+    all labels. A relational entity is admitted if and only if it is symmetric and
+    [[pinning|pinned down]] by finitely many individuals. Evaluation is at the identity.
 sigma_scope: any Σ
 meets:
   pin-amalgamation: >-

@@ -1,5 +1,5 @@
 id: ground-with-terminal-cohen-extensions
-name: Ground with terminal Cohen extensions
+name: Ground with Cohen extensions as sinks
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,16 +16,38 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Witness assignments at the ground persist through the terminal construction. A Cohen real changes
-  analysis at an extension which cannot return to the ground.
+purpose: >-
+  A model in which a ground universe satisfying $V=L$ sees itself and its extensions by a Cohen
+  real, and the extensions see only themselves. It is designed to satisfy Possibly Witnessed
+  Possibility and Rigid Comprehension while Necessity of Analysis fails: a separate arrow is
+  reserved for each demand for witnesses, and an extension contains a real that is not
+  constructible. Because an extension never returns to the ground, Pure B fails too.
 group: entrances-through-forcing-extensions
 settings:
   construction: terminal
 meets:
   free-two-level: The ground has independent edges to each extension and to itself. There are no return
     edges.
-definition: At each relational type take the greatest closed system of represented path behaviours. Use
-  the simultaneous witness assignment at the ground.
+definition: >-
+  The arrows are the finite paths along the edges listed above, and composition is concatenation
+  of paths. The individuals are the natural numbers at every object. Fix an enumeration
+  $f_0,f_1,\dots$ of the maps $\omega\to\omega$ that move only finitely many numbers, each
+  occurring infinitely often; the edges $s_i$ and $u_{i,G}$ both act on individuals by $f_i$.
+
+
+  At $b_G$, which sees only itself, a relational entity is any set in $M[G]$ of tuples of
+  arguments. At $a$, a relational entity is given by three things: an extension at $a$, which
+  may be any set in $M$; for each $i$, the entity to which $s_i$ carries it; and for each $i$ a
+  single forcing name, specifying for all $G$ at once the entity to which $u_{i,G}$ carries it.
+  The domain at $a$ is the largest collection of such entities in $M$ that is closed under
+  transport. So the results of transport along different edges can be chosen independently.
+
+
+  The model is evaluated at the identity of $a$. The constants of type $e$ denote distinct
+  numbers. For each pure formula with constants in place of its variables, and each choice of
+  the ground or an extension as target, an index $i$ is reserved, and the constants are
+  [[gluing|glued]] so that along the edges of that index they denote witnesses for the formula
+  whenever it has any.
 sigma_scope: Every countable typed signature Σ. Analysis fails at σ = et.
 arguments:
 - id: common

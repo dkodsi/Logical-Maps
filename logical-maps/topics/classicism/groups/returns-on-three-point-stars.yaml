@@ -1,40 +1,105 @@
 id: returns-on-three-point-stars
 name: Descending maps on three-point stars
-about: Two tips allow an erasure to factor through a move whose image avoids both. This forces every
-  weakly rigid field to share a finite pin, so the priority columns make that field finite. The isolated
-  points still form an infinite inextensible field. The same test works in the Cohen interpretation
-  and at the upper site of a retraction, where independent marker cuts can obstruct choice.
-definition: Order $\omega_1$ consecutive blocks consisting of one isolated point and a three-point star.
-  Use every adjacency-reflecting map satisfying $h(x)\le x$ for every point. Rows at fixed priorities
-  have a common finite pin on the maps. Compare each priority on a free-ultrafilter-large set of columns,
-  uniformly over ordinary moves. {{markers}}
+about: >-
+  Every arrow moves points downward in a well-order and keeps the shape of small stars. As a
+  result one finite set of points pins down all the members of a weakly rigid relation together,
+  and the priority words then show the relation to be finite; but the isolated points form an
+  infinite inextensible property. So □Finite Weak Rigidity holds and □Finite Inextensibility
+  fails, as in [[priority-rows-on-mate-reflecting-maps]]. With one object □Grz holds as well,
+  because points only move downward. In the other versions the evaluation point is a further
+  object, with an arrow to the object of the stars and an arrow back.
+definition: >-
+  Take a well-ordered sequence of $\omega_1$ blocks of four points each. In a block the points
+  are, in order, an isolated point, the centre of a star, and the two tips of that star; two
+  points are *adjacent* when they are the centre and a tip of the same star. The object $q$ has
+  these points as its individuals. An arrow from $q$ to itself is a function $h$ on the points
+  together with a word. The function must never send a point to a later one, and may send two
+  points to adjacent points only if they were adjacent. A word is a finite sequence of letters
+  $(i,n)$, with $i$ a countable ordinal, its *priority*, and $n$ a natural number, its *column*;
+  it has the effect of its first letter of least priority. Functions and words are composed
+  independently.
+
+
+  An entity of relational type at $q$ is given by a table, which assigns to each arrow a set of
+  tuples of entities. It must be [[pinning|finitely pinned]]: for some finite set of points, the
+  set assigned to a word and a function depends only on the word and on the values of the
+  function on those points. Above some priority the set at $(i,n)$ and $h$ must be the set at
+  the empty word and $h$. Two tables give the same entity when they agree at the empty word and,
+  for each priority separately, at almost all columns according to a fixed nonprincipal
+  ultrafilter, in each case for all functions $h$ at once. So this is not literally an
+  [[action-model|action model]].
+
+
+  {{markers}}
+
+
+  Relational constants denote top, and individual constants denote one individual fixed by all
+  arrows.
 parameters:
   markers:
-    text: The interpretation of the star site, with or without an entrance from a separate base.
+    text: >-
+      Whether there is a second object, how the arrows from it are compared, and whether there
+      are markers.
     generate: true
     values:
       plain:
-        label: plain
-        text: Evaluate at a base whose entrance reads a sequence of invariant extensions and whose entire
-          value is recovered by return. Use the return over three-point stars using an ultrafilter at
-          the entrance without the marker group.
+        label: with a base object
+        text: >-
+          There is a second object $r$, with one individual, an infinite sequence of arrows to
+          $q$ and an arrow $j$ back; going out and coming back is the identity
+          ([[loops-and-returns|a retraction]]). An entity at $r$ consists of an arbitrary
+          extension there and a sequence of sets $V_0,V_1,\dots$ of tuples of entities at $q$,
+          taken modulo a nonprincipal ultrafilter on the indices. An entity at $q$ has, besides
+          its table, an arbitrary entity of $r$ as a second component, to which $j$ leads. The
+          $n$-th arrow from $r$ takes an entity to the one whose table is $V_n$ everywhere and
+          whose second component is the original entity. The evaluation point is $r$.
       marked:
-        label: marked
-        text: Evaluate at a base whose entrance reads a sequence of invariant extensions and whose entire
-          value is recovered by return. Use the return over three-point stars using an ultrafilter at
-          the entrance with the marker group.
+        label: with a base object and markers
+        text: >-
+          At $q$ there are also markers. Fix uncountably many copies of the integers, whose
+          members are called labels; a *marker* is an infinite sequence of labels. An arrow at
+          $q$ may also delete all but finitely many markers; a table may depend on finitely many
+          markers only, and its sets must be fixed by every permutation of the labels that
+          permutes the copies, translates each copy, and fixes the labels in those of its
+          markers that survive. The sets $V_n$ must be fixed by all these permutations. There is
+          a second object $r$, with one individual, an infinite sequence of arrows to $q$ and an
+          arrow $j$ back; going out and coming back is the identity ([[loops-and-returns|a
+          retraction]]). An entity at $r$ consists of an arbitrary extension there and a
+          sequence of sets $V_0,V_1,\dots$ of tuples of entities at $q$, taken modulo a
+          nonprincipal ultrafilter on the indices. An entity at $q$ has, besides its table, an
+          arbitrary entity of $r$ as a second component, to which $j$ leads. The $n$-th arrow
+          from $r$ takes an entity to the one whose table is $V_n$ everywhere and whose second
+          component is the original entity. The evaluation point is $r$.
       cofinite:
-        label: marked, cofinite entrance
-        text: Evaluate at a base whose entrance reads a sequence of invariant extensions and whose entire
-          value is recovered by return. Use the marked return and compare the entrance rows modulo finite
-          differences. Keep the separate ultrafilter on priority columns.
+        label: with a base object and markers, cofinite comparison
+        text: >-
+          At $q$ there are also markers. Fix uncountably many copies of the integers, whose
+          members are called labels; a *marker* is an infinite sequence of labels. An arrow at
+          $q$ may also delete all but finitely many markers; a table may depend on finitely many
+          markers only, and its sets must be fixed by every permutation of the labels that
+          permutes the copies, translates each copy, and fixes the labels in those of its
+          markers that survive. The sets $V_n$ must be fixed by all these permutations. There is
+          a second object $r$, with one individual, an infinite sequence of arrows to $q$ and an
+          arrow $j$ back; going out and coming back is the identity ([[loops-and-returns|a
+          retraction]]). An entity at $r$ consists of an arbitrary extension there and a
+          sequence of sets $V_0,V_1,\dots$ of tuples of entities at $q$, taken modulo the finite
+          sets of indices. An entity at $q$ has, besides its table, an arbitrary entity of $r$
+          as a second component, to which $j$ leads. The $n$-th arrow from $r$ takes an entity
+          to the one whose table is $V_n$ everywhere and whose second component is the original
+          entity. The evaluation point is $r$.
       single:
-        label: one ordinary site
-        text: Evaluate at the star site alone, with arbitrary current extensions and no additional coordinates.
+        label: one object
+        text: >-
+          There are no other objects. The evaluation point is the identity at $q$.
       cohen:
-        label: one site in the Cohen interpretation
-        text: Evaluate at the star site in the Cohen interpretation with countable label support and
-          Boolean-valued rows.
+        label: one object, Boolean-valued
+        text: >-
+          There are no other objects, and the evaluation point is the identity at $q$. The model
+          is built in the symmetric Boolean-valued interpretation used for
+          [[cohen-classes-on-priority-profiles]]: the sets in a table are Boolean-valued, the
+          points, functions, words and ultrafilter are taken from the ground model, and each
+          table must be fixed by the permutations of the Cohen reals that fix some countable set
+          of them.
 order:
 - star-return-plain
 arguments:

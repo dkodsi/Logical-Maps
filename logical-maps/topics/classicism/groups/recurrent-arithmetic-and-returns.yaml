@@ -1,44 +1,73 @@
 id: recurrent-arithmetic-and-returns
 name: Recurrent arithmetic and returns
 about: >-
-  In the arithmetic constructions the two universes of
-  [[recurrent-worlds-with-disagreeing-arithmetic]] assign opposite
-  truth values to a fixed consistency sentence. Arrays, trees and
-  priority rows specify what a parameter at one site can read at the
-  other.
-definition: '{{construction}}'
+  Two kinds of world, *positive* and *negative*, each of which can see the other, and which
+  disagree about an arithmetical sentence. The members keep the three set universes of
+  [[recurrent-worlds-with-disagreeing-arithmetic]] and change what a relation at one kind of
+  world is allowed to be, and which arrows each kind has to itself. That decides the remaining
+  questions: whether truths are strong atoms, which forms of choice are necessary, and whether
+  there are real number structures for the two kinds of world to disagree about.
+definition: >-
+  Two kinds of world, positive and negative; each can see the other, and evaluation is at a
+  positive one. $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an
+  arithmetical sentence true in $A$; and $T$ is an elementary copy of $A$, a set structure in
+  $B$ that $B$ regards as countably saturated. The individuals are the natural numbers of $A$
+  at a positive world and those of $B$ at a negative one, except where another domain is
+  specified. A relation at a negative world consists of an extension there, from $B$, and an
+  entire relation of $T$, its *return part*. The arrow back to a positive world identifies $T$
+  with $A$ and reads the return part. A relation at a positive world consists of an extension
+  there and enough information to compute its extension at the negative worlds, coded by reals
+  of $B$; its return part there is its own image in $T$. So going to a negative world and back
+  acts as an elementary map of $A$, and saturation makes the interpretation of every term
+  denote. Names are interpreted by zero and by relations true of everything at every world.
+
+
+  {{construction}}
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      What a relation is at each kind of world, and the arrows between worlds of the same
+      kind.
     generate: true
     values:
       advancing:
         label: advancing arrays
         requires: [arrays]
         text: >-
-          At positive use unrestricted arrays with natural indices and all
-          left shifts. A jump reads the initial forecast and its return
-          data are the elementary image of the array shifted by one.
-          Negative has a single local reading.
+          A positive relation is an array indexed by the natural numbers of $A$, each
+          entry an arbitrary extension with a code for the extension at the negative
+          world. The loops shift the array to the left, so entries passed over are
+          lost. The arrow to the negative world reads the initial entry, and the
+          return part is the image of the array shifted by one. A negative relation
+          has just one extension.
       discrete:
         label: unrestricted integer arrays
-        text: At the positive point use unrestricted arrays indexed by the internal integers, with all
-          translations. A jump to the negative point carries the image of the current array unchanged
-          by any additional translation. The negative point has a single local reading.
+        text: >-
+          A positive relation is an array indexed by the integers of $A$. Each entry
+          is an arbitrary extension together with a code for the extension at the
+          negative world. The integers act by translation, and the entry at $0$ is the
+          actual one. The arrow to the negative world reads the entry at $0$, and the
+          return part is the image of the whole array. A negative relation has just
+          one extension, and the identity is the only loop there.
         requires:
         - arrays
       periodic:
         label: periodic integer arrays
-        text: Take the positive point of the translation construction with an internal period for each
-          array. Use periodic integer rows also at the negative point, with a common future test and
-          return independent of the local shift.
+        text: >-
+          As for unrestricted integer arrays, except that each positive array must
+          have a period, a positive natural number of $A$. A negative relation
+          likewise has a periodic array of extensions indexed by the integers of $B$,
+          on which translations act, with a single return part common to all its
+          entries.
         requires:
         - arrays
       real:
         label: real translations at the negative point
-        text: Use the positive point with unrestricted integer arrays. At the negative point translate
-          the local rows by symmetric difference in the group of all local reals, retaining a single
-          future test and return.
+        text: >-
+          A positive relation is an unrestricted integer array, as in the first
+          construction. A negative relation has a table of extensions indexed by the
+          reals of $B$, regarded as sets of natural numbers. The reals act on such
+          tables by symmetric difference, and all entries share one return part.
         requires:
         - arrays
 order:

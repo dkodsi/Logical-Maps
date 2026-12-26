@@ -16,15 +16,24 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Stone letters realize the Boolean intervals for Mathematical Possibilism, and disjoint word
-  cones realize Logical Necessity. A fixed entrance prevents an intensional selector from breaking the
-  symmetry of the involution.
+purpose: >-
+  Combines the free-word construction of [[full-free-monoid-glued-constants]] with the locally constant
+  Stone families of [[stone-terminal-root]], in a model with one object. The two parts are designed to give
+  Logical Necessity and Forcing Possibilism respectively. The letters $s$ and $a$ add failure of Intensional
+  Choice: a selection made after $a$ must be fixed by $s$, which exchanges the candidates.
 group: stone-components-and-terminal-families
 settings:
-  construction: One site with a free word monoid enlarged by an involution s and the relation sa=a. Use
-    equivariant extension tables with locally constant whole transports along a Stone alphabet, and independent
-    free letters for the simultaneous realization of pure-formula counterexamples. Individuals form an
-    infinite set.
+  construction: >-
+    There is one object, with infinitely many individuals. Its arrows are the words in these letters: $s$,
+    with $ss=1$; $a$, with $sa=a$; one letter for each point of the Stone space of a product of complete
+    Boolean algebras, representing all those below a chosen cardinal; and letters $b_{j,d}$, where $d$ is
+    any map of individuals to individuals and $j$ any of a sufficiently large set of indices. There are no
+    other identifications of words. The letter $b_{j,d}$ acts on individuals by $d$ and the rest leave them
+    fixed. A relation is any assignment of extensions to words satisfying two conditions: following a word
+    by $s$ transports the extension along $s$, a [[symmetry-constraint|symmetry constraint]]; and for each
+    word, the transport along that word followed by a letter of the Stone space is a locally constant
+    function of the point. The constants of Σ are [[gluing|glued]]: their extensions at words beginning with
+    the various $b_{j,d}$ realize the possibilities required by Logical Necessity.
 sigma_scope: C(Σ), for any fixed set-sized typed nonlogical signature Σ; all admitted types and all
   eligible Logical Necessity instances.
 arguments:

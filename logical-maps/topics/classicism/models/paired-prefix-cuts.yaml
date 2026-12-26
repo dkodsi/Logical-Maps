@@ -20,11 +20,25 @@ references:
 group: cuts-on-indexed-pairs
 settings:
   construction: >-
-    Use [[paired-individuals-two-object]] with auxiliary sites. Keep identities, the inclusion
-    and just those cuts that fix a finite prefix of pairs and collapse everything else
-    to a single point beyond the prefix. Add one absorbing terminal. Evaluate at $W$.
+    The pairs are indexed by $\mathbb N$, and $V$ has one extra point $*$. The arrows between
+    $W$ and $V$ are the identities, the inclusion, and the cuts $T_{n,z}$, which fix each point
+    in a pair of index below $n$ and send every other point (including $*$) to the single point
+    $z$; here $z$ is $*$ or belongs to a pair of index at least $n$. There is also an
+    [[terminals|extensionalist sink]] $o$, with one arrow to it from each object.
+
+
+    There is one individual at each object. An entity of relational type assigns to each
+    outgoing arrow an extension over the domains at its target. It is admitted if some finite
+    set of index points [[pinning|pins]] its extensions at the arrows into $W$ and $V$: they
+    agree for arrows with the same target that agree on that set. The extension at the arrow to
+    $o$ is unrestricted. Relational constants denote top.
 purpose: >-
-  Combines necessary .3 and necessary McKinsey with failure of [[five-implies-two-hat-necessity]].
+  Modifies [[paired-individuals-two-object]] by ordering the pairs as the natural numbers and
+  allowing an arrow to collapse only a whole final segment of them, and by adding a sink. The
+  result combines [[necessary-modal-dot-three]] and [[necessary-mckinsey]] with
+  [[two-hat-implies-nd-necessity]] and the failure of [[five-implies-two-hat-necessity]]. The
+  order makes arrows comparable, the sink settles every proposition, and the extra point at $V$
+  separates the two necessities.
 sigma_scope: "any Σ"
 arguments:
 - id: cuts

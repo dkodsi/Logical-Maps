@@ -1,8 +1,18 @@
 id: marked-shifts-on-tails
 name: Marked shifts on tails
-about: A marked tail shift carries an isolated truth whose behavior after a move depends on which marker
-  is observable.
-definition: '{{construction}}'
+about: >-
+  Two models built on one object $W$, whose individuals are arranged in slots numbered by the
+  integers. A marked individual is added to each slot from $0$ on. An arrow moves every slot $k$
+  places and may send finitely many of the marked individuals to unmarked ones, so shifting up and
+  then back loses marks for good.
+definition: >-
+  The object $W$ has as individuals a neutral individual $c$; for each integer $n$ an infinite set
+  $A_n$, all of the same size; and for each $n\ge0$ a marked individual $b_n$. An arrow $W\to W$
+  has a kind $(k,t)$, where $k$ and $t$ are integers and $t\ge\max(0,-k)$: it is an injection that
+  fixes $c$, sends each $A_n$ into $A_{n+k}$, sends $b_n$ to $b_{n+k}$ when $n\ge t$, and sends
+  $b_n$ into $A_{n+k}$ when $n<t$. All such injections are arrows, and they compose as functions.
+  The symmetries of $W$ are the permutations that fix $c$ and every marked individual and map each
+  $A_n$ onto itself. {{construction}}
 parameters:
   construction:
     text: The particular action and its interpretation.

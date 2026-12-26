@@ -1,5 +1,5 @@
 id: pinned-return-root
-name: A common return over pinned components
+name: A split root over finitely pinned stages
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -16,9 +16,15 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The common parent gives every entrance a left inverse. At the singleton root this permits rigid
-  coextensions and well-orderings, while at the old-individual site the extra marker in its neighbour
-  obstructs Inextensible Comprehension and Transversal Choice.
+purpose: >-
+  Adds a [[roots-and-entrances|root]] with a [[loops-and-returns|split return]] leading to two
+  kinds of [[pinning|finitely pinned]] stage. In one of them, arrows lead from a set of old
+  individuals to the same set with one new individual added; compare
+  [[symmetric-old-new-individuals]]. Evaluated at the root, where there is one individual, the
+  model has [[functional-choice-r]] with Boolean Completeness necessary, although
+  [[intensional-choice-r]] fails and [[inextensible-comprehension-r]] and
+  [[transversal-choice-r]] are not necessary. Evaluated at the stage of old individuals, it
+  refutes these last two outright, since the new individual can appear at the next stage.
 group: atomic-partial-injection-and-multiset-returns
 settings:
   stages: old-new

@@ -1,16 +1,19 @@
 id: forecasts-and-stacks-with-returns
 name: Forecasts and stacks with returns
 about: >-
-  Omit a different tuple on each entrance. Returning determines which
-  original tuple could see the omission, so every fixed tuple may still
-  pass necessarily. Compare a root with its own forecasts to one that
-  projects constantly to a forecast site.
+  In these models an entity settles its extensions after an entrance only for almost all of the
+  entrances: its *forecast* is a sequence of extensions, or of longer data, counted up to changes on
+  a small set of indices ([[reduced-returns]]). An entrance can be undone by a return, which hands
+  back the original entity. Two arguments recur. First, a property can omit a different tuple after
+  each entrance: each old tuple then still has the property after almost every entrance, so it has
+  it necessarily, although after no entrance is the property universal. This makes extensions finite
+  where each entrance has a forecast of its own. Secondly, a stage whose forecasts are constant may
+  lead to one that has varying forecasts by an arrow which a return undoes. Finiteness of
+  inextensible relations carries back along the return, while infinite weakly rigid relations may
+  survive. The models develop [[reduced-power-retraction]] and [[reduced-power-stack]].
 definition: >-
-  Use current extensions and forecast rows indexed by natural numbers,
-  comparing forecasts on a large set of indices. A return recovers
-  the argument sent along an entrance. On a stack this works at any
-  depth, using a tree retaining large sets of children. At a retract
-  first project to a point with such entrances. {{construction}}
+  {{construction}} The structure so defined is a model of Classicism in the general sense, not an
+  [[action-model|action model]].
 conditions:
 - id: direct
   text: >-
@@ -24,7 +27,9 @@ conditions:
     separate forecast rows.
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: >-
+      The stages, the entities at each, the moves between stages, the point of evaluation and the
+      interpretation of Σ.
 order:
 - folded-return-atom
 - stack-retract-with-finite-exits

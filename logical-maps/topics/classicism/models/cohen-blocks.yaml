@@ -16,15 +16,40 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Permuting fresh coordinates permits both joins and the splitting of every nonzero proposition.
-  Cohen exits change the available reals, so necessary Boolean Completeness and Atomlessness coexist
-  with contingent analysis and CH.
+purpose: >-
+  A [[symmetry-constraint|symmetric ideally-full]] model on all maps of a countable set, to
+  which arrows into Cohen extensions of the ground universe are added. Finite pins and full
+  symmetry give □Boolean Completeness and □Atomlessness, and the new reals at the later objects
+  make Necessity of Analysis and Non-contingency of CH fail.
 group: entrances-through-forcing-extensions
 settings:
   construction:
     text: >-
-      Use the ground site with transformation arrows and Cohen exits to the extension sites, without
-      a return.
+      Let $M$ be a countable transitive model of enough of ZFC together with $V=L$, and consider
+      the forcing that adds $\aleph_2$ Cohen reals to $M$. There is a base object $a$, whose
+      domains are built in $M$, and for each $M$-generic $G$ an object $b_G$, whose domains are
+      built in the same way in $M[G]$. Let $D$ be a countably infinite set, used only to index
+      arrows.
+
+
+      The arrows $a\to a$ are all maps $D\to D$ in $M$. The arrows $b_G\to b_G$, and also the
+      arrows $a\to b_G$, are all maps $D\to D$ in $M[G]$. Composition is composition of maps,
+      and nothing leads back from $b_G$ to $a$. The individuals are the natural numbers at every
+      object, and every arrow fixes them.
+
+
+      At $b_G$ a relational entity assigns to each map $h$ an extension at $h$, subject to two
+      conditions: it is [[pinning|finitely pinned]] (for some finite $S\subseteq D$, its
+      extension at $h$ depends only on the restriction of $h$ to $S$), and it is
+      [[symmetry-constraint|symmetric]] under the permutations of $D$. At $a$ a relational
+      entity has two parts. The first gives its extensions at the arrows $a\to a$, subject to
+      the same conditions. The second is a forcing name in $M$ which specifies, uniformly in
+      $G$, its extensions at the arrows $a\to b_G$; it must be symmetric, with a finite pin, and
+      unchanged when finitely many bits of the Cohen reals are flipped.
+
+
+      The model is evaluated at the identity of $a$. Constants of type $e$ denote zero, and
+      relational constants denote the top element of their type.
 sigma_scope: any Σ
 arguments:
 - id: construction

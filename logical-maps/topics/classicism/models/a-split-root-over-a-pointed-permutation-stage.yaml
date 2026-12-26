@@ -1,5 +1,5 @@
 id: a-split-root-over-a-pointed-permutation-stage
-name: A split root over a pointed permutation stage
+name: A split root over permutations with a distinguished point
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,9 +16,14 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A single return lets the root realize whole choice functions. At the next site the point stabilizer
-  gives strong atoms, but permutation symmetry prevents Relational Choice there and Intensional Choice
-  fails at the root.
+purpose: >-
+  Has a [[roots-and-entrances|root]] with a [[loops-and-returns|split return]], as in
+  [[functional-choice-over-supported-stages]], leading to a single [[core-and-stages|stage]]
+  whose loops are the permutations of the natural numbers. The return gives
+  [[functional-choice-r]] at the root. At the stage, relations are required to be symmetric only
+  under the permutations fixing $0$, which is few enough to make [[strong-actuality]] and
+  [[inextensible-comprehension-r]] necessary. But it is still enough to refute
+  [[relational-choice-r]] at the stage and [[intensional-choice-r]] at the root.
 group: atomic-partial-injection-and-multiset-returns
 settings:
   stages: pointed
@@ -27,7 +32,9 @@ settings:
   returns: one
   point: root
   case:
-    text: There is just one individual throughout.
+    text: >-
+      There is just one individual at every object. The permutations therefore act on
+      propositions and other relations but not on individuals.
 sigma_scope: All relational types, including propositions; arbitrary signature Σ with relational constants
   interpreted as top and individual constants, if present, as the unique individual. Evaluation at
   the root.

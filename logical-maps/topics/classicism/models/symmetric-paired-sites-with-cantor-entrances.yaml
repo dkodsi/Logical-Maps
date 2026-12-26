@@ -1,5 +1,5 @@
 id: symmetric-paired-sites-with-cantor-entrances
-name: Symmetric paired sites with Cantor entrances
+name: Symmetric paired sites with entrances to interpretations of Σ
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -18,8 +18,15 @@ references:
   role: background
   locator: Appendix D, Barcan for 5-necessity
 sigma_scope: Any set-sized signature Σ.
-purpose: Changing to one symmetric coordinate keeps Barcan and all the signature witnesses. Every truth
-  becomes 5-necessary while the two-hat test still fails.
+purpose: >-
+  Replaces the core of [[paired-sites-with-barcan]] by that of [[symmetric-paired-sites-at-w]],
+  a single system of paired points with symmetry required, and gives it
+  [[roots-and-entrances|entrances]] to a Cantor space of copies of
+  [[coalesced-pinned-interpretations-root]] in place of copies of
+  [[coalesced-pinned-substitutions-root]]. The entrances provide [[witnessed-possibility-r]] and
+  the finite pins provide [[barcan-r]], as before. The symmetry makes every truth 5-necessary,
+  while some truth is not two-hat necessary, so that 5-necessities need not be two-hat
+  necessary.
 group: paired-sites-with-absorbing-exits
 settings:
   core: symmetric

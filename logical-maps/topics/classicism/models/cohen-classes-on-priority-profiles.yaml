@@ -29,15 +29,36 @@ settings:
 meets:
   partition-words: All four word systems use the same countable-support partition forcing.
 definition: >-
-  In the generic labelled partition take conditions with countably many
-  labels and finitely many assigned bits. Use countably supported profiles
-  of Boolean tables, requiring agreement of whole tables on one ground
-  tree retaining every return and all but finitely many entrances at
-  each priority.
+  **The Boolean values.** Every version is built in a countable transitive model $M$ of enough
+  of ZFC. Let $A$ be the first uncountable ordinal of $M$; its members are called *labels*. A
+  generic filter partitions $A$ into classes and assigns a new real to each class. A forcing
+  condition specifies the partition on a countable set of labels and finitely many bits of the
+  reals. The Boolean values used are those that depend on countably many labels: they are fixed
+  by every permutation of $A$ that fixes each of those labels. Call an entity *supported* if it
+  is unchanged, in the same sense, by the permutations that fix each member of some countable
+  set of labels.
+
+
+  **The worlds.** The worlds are finite [[words-and-coefficients|words]], with the empty word as
+  base point; an arrow adds further letters to a word. A relational entity assigns to each word
+  a table giving every tuple of arguments a Boolean value, and must be supported and obey the
+  rules stated in the setting. Two entities are identified if they agree on a *broad* set of
+  words: one which contains the empty word and, with each word it contains, that word's
+  continuations by every letter, except that it may omit finitely many of the letters in each
+  infinite family $H_{i,0},H_{i,1},\dots$. So a claim is necessary if it has Boolean value one
+  throughout some broad set of words.
+
+
+  A generic filter turns the Boolean values at the empty word into truth values. Because
+  entities that agree on a broad set are identified, a single letter $H_{i,n}$ does not act on
+  them, so this is not literally an [[action-model|action model]].
 purpose: >-
-  A fresh labelled class excludes real structures. Varying the return
-  rules separates omission of numerals from stronger finiteness constraints,
-  and independent exits test the rigidity of powers.
+  The Boolean-valued counterpart of [[priority-profiles]]: a proposition there assigns a truth
+  value to each word, and here it assigns a value in a forcing algebra like that of
+  [[symmetric-cohen-classes-with-new-numbers]]. No world has a real number structure, so both
+  Analytic Necessitisms hold vacuously. The four versions combine this with Finite Weak
+  Inextensibility, with failures of □Tame Rigidity and □Rigid Power, with Distinctness
+  Necessary, or with Modal Freedom(Σ).
 sigma_scope: Every set-sized signature Σ, all finite relational arities. The arithmetic counterinstances are at t.
 arguments:
 - id: fresh-class

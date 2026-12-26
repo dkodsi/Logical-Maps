@@ -15,17 +15,44 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Cutting at principal final segments makes the observations linearly comparable and gives propositional
-  atoms. The arithmetic exit changes arithmetic, while the absence of real structures makes Second-Order
-  Analytic Necessitism vacuous.
+purpose: >-
+  Varies [[cohen-cuts]] by arranging the index points in a linear order and allowing loops to
+  delete only initial segments. What one loop deletes can then be compared with what any other
+  deletes, which gives □.3 and □Atomicity($t$) in addition to □Grz, while Necessity of
+  Arithmetic still fails. No world has a real number structure, so Second-Order Analytic
+  Necessitism holds vacuously.
 group: generic-classes-with-additional-exits
 settings:
   construction:
     text: >-
-      At the source take ordered runs at integer levels with independent
-      generic labelled partitions. Use colour-preserving symmetries and
-      their restrictions to principal final segments, with an exit to a
-      countable model of the corresponding arithmetic presentation.
+      The [[words-and-coefficients|index points]] are triples $(l,q,n)$ in $\mathbb
+      Z\times\mathbb Q\times\mathbb Z$, ordered lexicographically; $l$ is the *level* of the
+      point, and the points with given $l$ and $q$ form a *run*. At each level, independently, a
+      generic filter partitions the runs into infinitely many classes and gives each class its
+      own Cohen real, the *colour* of the points in its runs. Each class is dense in the order
+      of the rationals.
+
+
+      The base object $o$ has as its loops certain colour-preserving maps. Some are symmetries
+      of the ordered set of points, which act on each level by an increasing bijection of the
+      rationals together with a translation of each run. The others are the restrictions of
+      these symmetries to the points from some point $b$ onwards; such a loop deletes the points
+      before $b$. An arrow $j$ leads from $o$ to an object $K$ whose only arrows are its own
+      loops, and $jh=j$ for every loop $h$ at $o$. $K$ is a countable one-object
+      [[action-model|action model]] with infinitely many individuals, which satisfies the
+      arithmetic theory of this construction but declares that theory inconsistent, so it has
+      nonstandard numbers. The individuals are the same at both objects, and every arrow fixes
+      them.
+
+
+      Relational entities are as in [[cohen-cuts]]. Each consists of an arbitrary entity of $K$,
+      to which $j$ carries it, and a table in the ground universe assigning Boolean values to
+      tuples of arguments at each loop. The table must be [[pinning|finitely pinned]], symmetric
+      under the symmetries just described, and respect identity of arguments. The generic filter
+      turns the Boolean values into extensions, and two entities are identified if they then
+      have the same extensions at all loops and are carried to the same entity of $K$. The model
+      is evaluated at the identity of $o$. Constants of type $e$ denote a fixed individual, and
+      relational constants denote the top element of their type.
 sigma_scope: any Σ
 arguments:
 - id: construction

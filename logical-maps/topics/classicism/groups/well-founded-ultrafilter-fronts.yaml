@@ -1,45 +1,55 @@
 id: well-founded-ultrafilter-fronts
 name: Ultrafilters on well-founded fronts
 about: >-
-  A front can stop at a different depth on each branch. This freedom lets us
-  test a relation separately below every leaf and lift arbitrary families of
-  relations. The first branching front already acquires a number outside the
-  image of the original numbers. Deterministic edges allow independent
-  interpretations of names, while with just branching and a single individual
-  even the individual transports are onto.
+  In these models one passes from the starting object by taking ultrapowers repeatedly, and
+  the number of repetitions may differ from one index to another. The pattern of repetitions
+  is a well-founded tree, called a *front*. Because each branch may stop at its own depth, a
+  relation can be tested separately below every leaf, and any family of relations given at the
+  leaves is itself given by a relation. Already the simplest front with infinitely many leaves
+  contains a number that is not the image of any number at the start, so Arithmetic
+  Necessitism fails.
+
+
+  The members differ in whether a tree may also have steps without branching. Such steps,
+  marked by letters, give the constants independent interpretations; without them, and with a
+  single individual, every map on individuals is onto. Compare
+  [[witnessed-diagonal-ultrapowers]], where a single ultrapower is taken.
 definition: >-
-  Fix a nonprincipal ultrafilter $U$ on the natural numbers. Objects are
-  well-founded trees of finite paths, called fronts. A branching node has all
-  the children $i\in\mathbb N$, with each edge acting identically on individuals.
-  {{paths}} Evaluate at the trivial front. Arrows graft arbitrary fronts
-  at the leaves. Starting with principal filters at leaves, take the $U$-sum
-  at branching nodes and retain the child's filter at any deterministic step.
+  Fix a free ultrafilter $U$ on the natural numbers. The objects are *fronts*: well-founded
+  trees of finite paths. A node that is not a leaf either *branches*, having one child for
+  each natural number, or, in some members, has a single child. {{paths}} Each front carries
+  an ultrafilter on its leaves: at a branching node a set is large if it is large below
+  $U$-almost every child, and at a node with a single child, if it is large below that child.
+  The arrows out of a front extend it by attaching a front at each leaf. Evaluate at the
+  trivial front, whose only path is the empty one.
 
 
-  At the trivial front a raw relation assigns a whole extension on local tuples
-  to each finite path. Identify two tables if at every front their extensions
-  agree at almost all leaves. At a front take the ultrapowers of the local
-  domains by its leaf ultrafilter. On refinement each factor transports a
-  relation by taking its residual table at each new leaf path, and transports
-  individuals by the actions along that path.
+  At the trivial front a relational entity is given by a function assigning an extension to
+  each finite path. Two functions give the same entity when, for every front, they agree at
+  almost all of its leaves. At another front the domain of each type is the
+  [[reduced-returns|ultrapower]] of the corresponding domains by the ultrafilter on the
+  leaves. An arrow attaching a front at a leaf replaces the function there by the one giving
+  the extensions along paths that continue that leaf; individuals are moved by the maps
+  attached to the steps. Moving to a child of a branching node leaves individuals unchanged.
 parameters:
   paths:
     text: The allowed steps, the individual domain and the interpretation of names.
     values:
       labelled:
         text: >-
-          Take an infinite individual set $A$ of size at least $|\Sigma|$.
-          Allow also a single child reached by a deterministic letter marked
-          by a map $A\to A$, with at least $\max(\aleph_0,|\Sigma|)$ letters
-          for each map. Give individual names distinct initial values. Install
-          a witnessing assignment for each signature sentence realizable at
-          the trivial front below a separate first letter, choosing its map
-          to realize the individual assignments.
+          Take an infinite set $A$ of individuals with $|A|\geq|\Sigma|$. A node may
+          also have a single child, reached by a step marked with a letter. Each
+          letter has a map from $A$ to $A$ attached to it, which moves the
+          individuals, and each such map has at least $\max(\aleph_0,|\Sigma|)$
+          letters. Individual constants have distinct denotations at the trivial
+          front. For each sentence of the signature that holds at the trivial front
+          under some interpretation of the constants, choose a letter of its own and
+          give the constants the values of such an interpretation below that letter,
+          using the letter's map to give the individual constants theirs.
       branching:
         text: >-
-          Every nonleaf branches. There is just one individual. Interpret
-          relational names by the everywhere-full tables and individual
-          names by that individual.
+          Here every node that is not a leaf branches. There is a single individual.
+          Relational constants have the full extension at every path.
 order:
 - iterated-ultrafilter-fronts
 - ultrapower-fronts-with-unrestricted-residual-trees

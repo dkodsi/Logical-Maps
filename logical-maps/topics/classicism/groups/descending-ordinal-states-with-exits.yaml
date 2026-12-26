@@ -1,22 +1,46 @@
 id: descending-ordinal-states-with-exits
 name: Ordinal descent with cofinite exit sequences
-about: An effective entrance lowers the current ordinal in a broad tree, limiting recovery after a loss.
-definition: Equip each state in the descending ordinal construction with sequences of whole values in
-  specified exit systems. Compare these values cofinitely at each node of a broad tree. Evaluate at the
-  source. {{target}}
+about: >-
+  The model [[ordinal-resets]], with an infinite sequence of exits into other models at every world.
+  Since tables are compared only at almost all the exits, the source stays atomless and keeps Grz,
+  while necessity now also answers to what happens at the exits.
+definition: >-
+  Start from [[ordinal-resets]]: worlds are words of moves, and a relation is given by a system of
+  states, each with an extension, a countable ordinal height and a finite set of markers, where a
+  move changes the state only by lowering the height, resetting, or erasing markers. At every world
+  there is now, for each target listed below, also a sequence of exits indexed by $\mathbb N$. Each
+  state carries, besides its extension, one entity of the target for each exit. Two tables give the
+  same entity if on some tree of the kind described there they have the same extensions and, at each
+  word, the same values at all but finitely many exits; what is necessary is what is true throughout
+  such a tree and necessary at almost all its exits. Evaluation is at the source, at the empty word.
+  It is an interpretation of the terms and not literally an [[action-model|action model]].
+
+
+  {{target}}
 parameters:
   target:
-    text: The choice of target.
+    text: >-
+      The models the exits lead to, and the interpretation of the constants.
     generate: true
     values:
       finite:
         label: finite
-        text: Use the two-element idempotent monoid on a singleton individual domain. Reserve separate
-          reset letters for its witnesses. Glue the names at sentence resets.
+        text: >-
+          The target is the full action model on the monoid $\{1,a\}$ with $a^2=a$ and one
+          individual. Any entity is allowed as a value. The constants are [[gluing|glued]]: after a
+          reset for a sentence they behave as an interpretation chosen to make it true, at the
+          source or, for resets of index $0$, at the exits.
       mixed:
         label: mixed
-        text: Alongside the finite target include additive natural-number time and the paired integer
-          stages, restricting the incoming profiles as in the proof. Glue the names at sentence resets.
+        text: >-
+          There are three targets: the full action model on $\{1,a\}$ with $a^2=a$ and one
+          individual, with any value allowed; the full action model on the additive monoid of
+          natural numbers with infinitely many fixed individuals, where only constant tables are
+          allowed as values; and a model of integer stages of paired points, like
+          [[integer-stages-paired-individuals-glued-constants]] with one individual, where the only
+          values allowed are those with one extension at every arrow, up to translation of the
+          stages. The constants are [[gluing|glued]] at the source: after a reset for a sentence
+          they behave as an interpretation chosen to make it true.
 order:
 - ordinal-exits-finite
 arguments:

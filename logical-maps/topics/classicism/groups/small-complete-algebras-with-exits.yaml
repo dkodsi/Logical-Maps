@@ -1,19 +1,50 @@
 id: small-complete-algebras-with-exits
 name: Small complete algebras with exits
-about: Systems of small complete algebras retain a bounded supply of values through every entrance and
-  return.
-definition: '{{targets}}'
+about: >-
+  A Mathematical Possibilism that does not require infinitely many individuals: propositions
+  alone have, below one proposition, every small complete Boolean algebra as the algebra of
+  its strengthenings, while weakly inextensible relations remain finite. The algebras come
+  from exits, later objects to which nothing returns, taken as a quotient of a large family of
+  copies of one such object.
+definition: >-
+  The source is that of [[shifted-pair-stack]] at the lower point, with one individual: a
+  relational entity is a class of tables giving an extension after each finite sequence of
+  moves, two tables being identified when they agree on a broad tree of such sequences, and
+  every set of tuples is an actual extension. As no single move need act on the classes, this
+  is not literally an [[action-model|action model]].
+
+
+  Let $K$ be the version of [[cofinite-priority-growth]] in which a free ultrafilter replaces
+  the cofinite filter in comparing the stages reached. It starts with one individual and can
+  reach any larger finite number. Let $L$ be the product of the complete Boolean algebras, one
+  from each isomorphism class, of cardinality less than a strong limit $\mu$. As in
+  [[universal-boolean-retraction]], $L$ is the quotient of the power set of a set $I$ by an
+  ideal $J$. A relational entity of the source has, beside its table, a function from $I$ to
+  the entities of $K$, two functions being identified when they differ on a set in $J$. A
+  proposition is necessary when its table is true on a broad tree and its value in $K$ is
+  necessary outside a set in $J$. The propositions whose table is false and whose function
+  takes values below a fixed atom of $K$ form a copy of $L$. Moves of the source leave the
+  function alone. {{targets}} Evaluation point: the source. $\Sigma$ is interpreted by the
+  individual and by relations true of everything.
 parameters:
   targets:
-    text: The choice of targets.
+    text: >-
+      The other exits, if any.
     generate: true
     values:
       growing:
         label: growing
-        text: Use the growing targets K alone in the small-algebra construction.
+        text: >-
+          There are no other exits. So every object that can be reached has finitely
+          many individuals.
       several:
         label: several
-        text: Include the moving, nested and marker-cut exits in addition to the growing targets.
+        text: >-
+          There are three further independent exits, with one unrestricted entity of
+          each in every relational entity of the source: the root of
+          [[nested-returns]]; the root of a model whose returning worlds admit only
+          relations with finite support under permutations of pairs of symbols, where
+          choice fails; and a priority model with infinitely many individuals.
 order:
 - small-algebra-growth
 arguments:

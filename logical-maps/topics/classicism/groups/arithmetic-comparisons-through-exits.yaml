@@ -1,47 +1,97 @@
 id: arithmetic-comparisons-through-exits
 name: Arithmetic comparisons through exits
-about: Arithmetic is interpreted at more than one site. The added coordinates specify what can be recovered
-  at the other site and what survives passage to a terminal.
+about: >-
+  Arithmetic, or the continuum hypothesis, is settled differently at two objects, and an arrow
+  leads from them to an object that changes which hypotheses the mathematical principles can
+  use. In the first two members it is an [[terminals|extensionalist sink]] with one
+  individual, where every type is finite. Since every world can see such a sink, no type is
+  necessarily infinite, so Arithmetic Necessitism holds because its antecedent $\Box
+  I^*_\sigma$ is false, whatever the earlier objects disagree about. In [[cluster-exit-ultra]]
+  the later object has infinitely many propositions but no real number structure; there the
+  necessity of analysis is either vacuous, if the earlier objects have none either, or a
+  matter of the earlier objects alone.
+
+
+  Compare the [[coalesced-two-extensional-arithmetics-root|root over two disagreeing
+  arithmetics]], whose components are not followed by anything.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects, the arrows, the admitted relations and the evaluation point.
     generate: true
     values:
       standard:
         label: standard numbers at both main sites
         requires: [finite-tags]
         text: >-
-          Use the rank at $\omega\cdot3$ after adding $\aleph_2$ Cohen
-          reals over $L$, with the old rank at $\omega+\omega$ as the
-          successor universe. Its numerical indices label the finite exits.
+          As in the main construction, with an object $P$, an object $Q$ after it and
+          finite sinks after $Q$, but with standard numbers at both. Start in $L$. At
+          $Q$ use the set universe $V_{\omega+\omega}$ of $L$. Add $\aleph_2$ Cohen
+          reals, and at $P$ use the set universe $V_{\omega\cdot3}$ of the extension,
+          of which the first is an element. So CH and the statement that every real is
+          constructible hold at $Q$ and fail at $P$. There is one sink for each
+          natural number. Evaluation point: $P$.
       ultra:
         label: group exit
         text: >-
-          Add one ultrafilter priority site with full current extensions
-          and a private factor of natural individuals. The exit is the
-          singleton-individual group model with different arithmetic.
+          Let $K$ be the group model just described. One new object is added in front
+          of it. A relation there consists of a *priority table* and an arbitrary
+          entity of $K$ of the same type, its coordinate at $K$. A priority table
+          gives an extension to the empty word, its actual extension, and one to each
+          letter $(a,n)$, for $a<\omega_1$ and $n\in\mathbb N$; every set of tuples is
+          allowed as an extension, and from some countable ordinal on all entries
+          equal the actual extension. Moving along $(a,n)$ makes the entry at $(a,n)$
+          the actual extension and the entry at every priority from $a$ up, and leaves
+          the earlier priorities and the coordinate at $K$ alone. Two tables are
+          identified when they have the same actual extension and at each priority
+          agree at $U$-almost every column $n$, for a fixed free ultrafilter $U$ on
+          $\mathbb N$. So a proposition is necessary when it is true, true at
+          $U$-almost every column of each priority, and its coordinate is necessary at
+          $K$. A single letter does not act on the classes, so this is not literally
+          an [[action-model|action model]]. The individuals are the natural numbers,
+          all sent to the individual of $K$. Evaluation point: the new object.
         requires: [consistency-test]
       cofinite:
         label: group exit with clopen projections
         text: >-
-          Use the same group model as the base of a clopen hierarchy,
-          taking cofinite priority rows with full current extensions
-          and a private factor of natural individuals.
+          Let $K$ be the group model just described. Build levels $1,2,\ldots$ in
+          front of it. A relation at a level consists of a priority table, defined as
+          for the single group exit except that tables are compared modulo finite sets
+          of columns, and, for $K$ and for each earlier level, a locally constant
+          function from Cantor space to the relations of the same type there. Each
+          point of Cantor space is then an arrow to that level or to $K$. The
+          individuals have an extra coordinate, a natural number, that no arrow moves.
+          The model itself is a Henkin model, obtained by compactness, of the pure
+          sentences true at every level and all instances of Possibly Witnessed
+          Possibility.
         requires: [consistency-test]
       direct:
         label: Cohen classes
         text: >-
-          Use countably supported Boolean-valued priority rows for the
-          new site and the exit theory. Project to one ground-coded
-          arithmetic model with no possible real structure.
+          One new object is added in front of a countable model $K$. $K$ satisfies No
+          Pure Contingency, has infinitely many individuals and propositions and no
+          real number structure at any type, all necessarily, and denies the
+          consistency of its own arithmetical theory. Relations at the new object are
+          priority tables as for the single group exit, together with an entity of
+          $K$, except that an entry gives each tuple a value in a Boolean algebra. The
+          algebra is that of the forcing of [[cohen-classes-on-priority-profiles]],
+          which partitions countably many labels into classes and adds a Cohen real
+          for each class; each table depends on countably many labels. A tuple is in
+          an extension when its value belongs to a fixed generic filter. The
+          individuals are the natural numbers. Evaluation point: the new object.
         requires: [consistency-test]
       hierarchy:
         label: Cohen classes with clopen projections
         text: >-
-          Over the same coded exit use a hierarchy of clopen projections
-          with supported Boolean-valued priority rows. Evaluate all the
-          levels at a common generic.
+          Build levels $1,2,\ldots$ in front of the model $K$ of the previous setting,
+          as in the construction with clopen projections: a relation at a level has a
+          Boolean-valued priority table, with one countable set of labels supporting
+          it, and, for $K$ and each earlier level, a locally constant function from
+          Cantor space to the relations there. One generic filter evaluates the tables
+          at every level. The model itself is a Henkin model, obtained by compactness,
+          of the pure sentences true at every level and all instances of Possibly
+          Witnessed Possibility.
         requires: [consistency-test]
 order:
 - three-object-linear-terminus

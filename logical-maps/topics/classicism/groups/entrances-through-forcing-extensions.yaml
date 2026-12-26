@@ -1,52 +1,70 @@
 id: entrances-through-forcing-extensions
 name: Entrances through forcing extensions
-about: The root keeps names for later extensions. The action specifies how these names are evaluated
-  after forcing and along further arrows.
+about: >-
+  Models in which a ground universe sees worlds built in its forcing extensions. An entity of
+  the ground has an ordinary extension there, together with a forcing name that specifies its
+  extensions at the later worlds. The members differ in which arrows lead on from those worlds:
+  none back to the ground, arrows back to the ground, or further arrows within the extension.
+  They differ also in which names are admitted: all names in the ground universe, or only those
+  invariant under symmetries of the forcing, as in [[stitched-forcing]].
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The particular action and its interpretation.
+    text: The objects, the arrows and the relational entities.
     generate: true
     values:
       terminal:
-        label: terminal extensions
+        label: extensions as sinks
         requires: [free-two-level]
         text: >-
-          Use the two-level Cohen model with countably many self-edges of the
-          ground and edges to each extension. Extensions have no return.
+          Let $M$ be a countable transitive model of enough of ZFC together with $V=L$. There is
+          a base object $a$, whose domains are built in $M$, and for each extension $M[G]$ of
+          $M$ by a Cohen real an object $b_G$, whose domains are built in $M[G]$. For each
+          natural number $i$ there is an edge $s_i$ from $a$ to itself and, for each $G$, an
+          edge $u_{i,G}$ from $a$ to $b_G$. No edge leaves $b_G$, so it is an
+          [[terminals|extensionalist sink]].
       constructible:
         label: constructible ground
         requires: [split]
         text: >-
-          Use the split ground and forcing evaluations in L, adding ℵ₂
-          Cohen reals and taking the large ground ordinal of the main
-          construction for individuals.
+          As in the main version, but carried out in Gödel's $L$, where CH holds. The ground $r$
+          and its extension $s$ by $\aleph_2$ Cohen reals are joined by arrows $i:r\to s$ and
+          $j:s\to r$ with $ji=1$. The individuals at both are the members of the same
+          sufficiently large ordinal. An entity at $r$ consists of an arbitrary extension there
+          and a name, invariant under the automorphisms of the forcing algebra, for its
+          extension at $s$. An entity at $s$ consists of an entity from $r$, to which $j$
+          carries it, and an arbitrary extension at $s$. Every real is constructible at $r$ and
+          not at $s$, so the two disagree about analysis as well as about CH.
       single:
         label: one return
         requires: [root-with-site-rows]
         text: >-
-          Use one site per Cohen extension. Its relations have one
-          unrestricted current row and one ground return coordinate.
+          There is one site $F$ for each $G$. Its only arrow to a site is its identity, and one
+          arrow returns from it to the ground. So an entity at $F$ consists of an extension and
+          a ground entity.
       double:
         label: two returns
         requires: [root-with-site-rows]
         text: >-
-          Use one site per Cohen extension with two independent ground
-          return coordinates. Both returns undo the entrance.
+          There is one site $F$ for each $G$. Its only arrow to a site is its identity, but two
+          arrows return from it to the ground. So an entity at $F$ consists of an extension and
+          two ground entities, which may differ.
       distant:
         label: two returns beyond the entrance
         requires: [root-with-site-rows]
         text: >-
-          In each Cohen extension use a full two-object action with
-          two left inverses of the arrow between the objects.
-          Neither object returns to the ground.
+          There are two sites $Y$ and $S$ for each $G$, with an arrow $h:Y\to S$ and two arrows
+          $j,k:S\to Y$ such that $jh=kh=1$. Nothing returns to the ground.
       fork:
         label: a fork with a common return
         requires: [root-with-site-rows]
         text: >-
-          Read a Boolean-valued current table at every ground generic.
-          In each extension a site branches to two others. All three
-          have one common return to the ground.
+          There are three sites $S$, $U$ and $V$ for each $G$, with arrows $S\to U$ and $S\to
+          V$. An arrow returns from each of them to the ground, and the return from $S$ is the
+          same as going to $U$ or $V$ and returning from there. In this version the ground
+          itself is Boolean-valued: the extension of a ground entity assigns to each tuple a
+          value in the forcing algebra. There is one copy $R_G$ of the ground for each $G$, in
+          which $G$ determines the truth values, and the returns lead to every copy.
 conditions:
 - id: root-with-site-rows
   text: >-

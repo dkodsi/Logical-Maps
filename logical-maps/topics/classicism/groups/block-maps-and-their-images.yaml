@@ -1,47 +1,132 @@
 id: block-maps-and-their-images
 name: Block maps and their images
-about: Partition the points on which the arrows act into blocks. Restrictions on the images of blocks
-  determine which prescriptions for an arrow can be extended.
+about: >-
+  In these models the arrows are functions between sets of points divided into blocks, and send
+  each block into a block. They differ in the sizes of the blocks, in whether different blocks may
+  go into the same one, and in what is required of the image. These choices settle which finite or
+  countable parts of an arrow can be undone, or combined with parts of another, and hence which
+  principles hold. The members were built for different purposes and share few arguments; most are
+  [[symmetry-constraint|symmetric]] as well as [[pinning|pinned]], but the dense surjections, the
+  split return and the finite approximations impose no symmetry.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects and arrows, the entities admitted, and the evaluation point.
     generate: true
     values:
       uniform:
         label: uniform blocks
-        text: Evaluate at the object with only infinite ordinary blocks.
+        text: >-
+          There are two objects, $A$ and $B$, each a set of points divided into blocks.
+          Each has a one-point block $\{c\}$ and countably many countably infinite blocks;
+          $B$ also has countably many blocks of each finite size $n\ge1$. The arrows,
+          within each object and in both directions between them, are all functions that
+          fix $c$ and send each block into a block. Several blocks may go into the same
+          block, and points may be merged. The individuals at an object are its points.
+          The relational entities are those of a [[symmetric-ideally-full|symmetric
+          ideally-full model]]: they are [[pinning|pinned down]] by finitely many points
+          and [[symmetry-constraint|symmetric]] under the permutations of the object that
+          fix $c$ and permute the blocks, and everything satisfying both conditions is
+          admitted. Individual constants denote $c$ and relational constants the empty
+          relation. Evaluation is at $A$, so finite blocks appear only after an arrow to
+          $B$.
         requires:
         - uniform
       mixed:
         label: mixed blocks
-        text: Evaluate at the object with ordinary blocks of every positive finite size as well.
+        text: >-
+          There are two objects, $A$ and $B$, each a set of points divided into blocks.
+          Each has a one-point block $\{c\}$ and countably many countably infinite blocks;
+          $B$ also has countably many blocks of each finite size $n\ge1$. The arrows,
+          within each object and in both directions between them, are all functions that
+          fix $c$ and send each block into a block. Several blocks may go into the same
+          block, and points may be merged. The individuals at an object are its points.
+          The relational entities are those of a [[symmetric-ideally-full|symmetric
+          ideally-full model]]: they are [[pinning|pinned down]] by finitely many points
+          and [[symmetry-constraint|symmetric]] under the permutations of the object that
+          fix $c$ and permute the blocks, and everything satisfying both conditions is
+          admitted. Individual constants denote $c$ and relational constants the empty
+          relation. Evaluation is at $B$, which already has the finite blocks.
         requires:
         - uniform
       chain:
         label: with exits
-        text: Use countably pinned equivariant tables and exits to a chain. Evaluate at W.
+        text: >-
+          There are two core objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets
+          (blocks with two points), and $V$ consists of $\aleph_1$ doublets and $\aleph_1$
+          one-point blocks. The core arrows, within and between them, are all functions
+          that send each block into a block; the images of different blocks may overlap.
+          Beyond the core there is a chain of further objects $0\to1\to2\to\cdots$, with
+          one arrow from each core object to each of them, and one from each of them to
+          every later one. There is a single individual; the points are not individuals. A
+          relational entity at a core object assigns to each core arrow an extension, the
+          whole [[pinning|pinned down]] by countably many blocks and
+          [[symmetry-constraint|symmetric]] under the permutations that permute the
+          blocks, and assigns an arbitrary extension to each object of the chain.
+          Evaluation is at $W$. Individual constants denote the one individual and
+          relational constants the universal relation.
         requires:
         - overlap
         sigma_scope: any Σ
       ranks:
         label: finite approximations
-        text: Use non-equivariant tables without exits. At each finite rank require countable image
-          and at sufficiently high ranks require agreement with the limiting rows. Evaluate at W.
+        text: >-
+          There are two objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks
+          with two points), and $V$ consists of $\aleph_1$ doublets and $\aleph_1$
+          one-point blocks. An arrow is a pair $(f,m)$, where $f$ is a function sending
+          each block into a block and the *rank* $m$ is a natural number or $\infty$. If
+          $m$ is finite, $f$ must have a countable image. Functions are composed, and a
+          composite has the smaller of the two ranks. There is a single individual; the
+          points are not individuals. A relational entity assigns an extension to each
+          arrow, subject to two conditions: its extensions at arrows of rank $\infty$ are
+          [[pinning|pinned down]] by countably many points, and there is an $n$ such that
+          for every finite $m\ge n$ its extension at $(f,m)$ is the same as at
+          $(f,\infty)$. Its extensions at small finite ranks are thus arbitrary, which
+          provides atoms, and there is no symmetry condition. Evaluation is at the
+          identity of $W$, with rank $\infty$. Individual constants denote the one
+          individual and relational constants the universal relation.
         requires:
         - overlap
         sigma_scope: any Σ
       dense:
         label: dense surjections
-        text: At one site use full and restricted maps between blocks with distinguished pairs. A factor
-          of finite-to-one maps separates the assignments of names.
+        text: >-
+          There is one object. Let $\kappa$ be an infinite cardinal at least the size of
+          Σ. The individuals form $\kappa^+$ blocks of size $\kappa^+$, each with a
+          distinguished pair of members. An arrow sends each block into a block in one of
+          two modes: in *full* mode by any function that sends the distinguished pair into
+          the distinguished pair, in *restricted* mode by any function whose whole image
+          lies in the distinguished pair. The mode is part of the arrow, and a composite
+          is restricted on a block if either factor is. An arrow has as a second component
+          a finite-to-one function from an auxiliary set $I$ of size $\kappa^+$ to itself,
+          which does not affect individuals. An entity is admitted if and only if it is
+          [[pinning|pinned down]] by at most $\kappa$ data: where a block goes and in
+          which mode, where an individual goes, and where a member of $I$ goes. There is
+          no symmetry condition. Evaluation is at the identity. The constants are
+          [[gluing|glued]]: distinct individual constants denote individuals of distinct
+          blocks, outside the pairs, and each relational constant has, on arrows with
+          different second components, the extensions called for by different closed
+          sentences.
         requires:
         - collapse
         sigma_scope: any Σ
       split:
         label: split return
-        text: At the root use a split entrance to a single block where positive arrows map the individuals
-          into a distinguished pair. Take a product with the group of binary sequences.
+        text: >-
+          There are two objects, $R$ and $C$. The one individual of $R$ is $0$; the
+          individuals of $C$ form an infinite set $A$, with a distinguished pair
+          $B\subseteq A$ containing $0$. The arrows from $C$ to itself are the identity,
+          all functions from $A$ into $B$ that fix $0$, and a separate arrow $r$ sending
+          everything to $0$. There is one arrow $h:R\to C$ and one arrow $j:C\to R$, a
+          [[loops-and-returns|return]], with $jh=1$, $hj=r$, $fh=h$ and $jf=j$ for each
+          function $f$ just mentioned. In addition every arrow, including those from an
+          object to itself, carries an infinite sequence of $0$s and $1$s, and sequences
+          are added place by place modulo $2$ when arrows are composed. An entity is
+          admitted if and only if its extension at an arrow depends only on the kind of
+          the arrow, finitely many places of the sequence and, for a function $f$, the
+          values of $f$ at finitely many individuals. There is no symmetry condition.
+          Evaluation is at $R$.
         requires:
         - collapse
         sigma_scope: any Σ

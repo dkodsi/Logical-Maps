@@ -1,19 +1,48 @@
 id: constant-projections-to-arithmetic-components
 name: Constant projections to arithmetic components
-about: A priority stage projects to constant rows across lower arithmetic components.
-definition: '{{rows}}'
+about: >-
+  A model of least-priority type is joined to a copy of itself built inside another model of set
+  theory, whose arithmetic, analysis and continuum hypothesis differ. An entity of the first carries
+  an entity of the second as an independent coordinate, but only one with the same extension at
+  every arrow; so the second model adds nothing to the modal behaviour of the first.
+definition: >-
+  Two objects, each with infinitely many individuals (its natural numbers), and an *exit* from the
+  first, where the model is evaluated, to the second. At each object the moves have a priority and a
+  column in $\mathbb N$, and a word of moves reduces to its first move of least priority, as in
+  [[homogeneous-priority-tables]]; the priorities are the pairs in $\omega_1\times\mathbb Q$,
+  ordered lexicographically, with a least one added. An entity of relational type is a table of
+  extensions, one at the identity and one at each move, all fixed by the order automorphisms that
+  fix every priority up to some bound, and equal to the actual extension above it. Tables are
+  identified when they agree, at each priority, for almost all columns in the sense of a free
+  ultrafilter.
+
+
+  The second object is this model built inside a countable model $M$ of a fragment of set theory
+  that disagrees with the real universe about the continuum hypothesis and about the arithmetical
+  statement that the fragment is consistent. An entity at the first object has in addition a value
+  at the second, which no move changes and which must be a constant table there. The exit sends
+  every individual to $0$, and $0$ and top interpret the constants. It is an interpretation of the
+  terms and not literally an [[action-model|action model]].
+
+
+  {{rows}}
 parameters:
   rows:
-    text: The choice of rows.
+    text: >-
+      Whether the moves and the exit also carry a point of Cantor space.
     generate: true
     values:
       discrete:
         label: discrete
-        text: Use the discrete version of the upper priority site with projections to the arithmetic
-          components.
+        text: >-
+          The moves have only a priority and a column, and there is one exit.
       cantor:
         label: cantor
-        text: Use the Cantor version of the upper priority site with projections to the arithmetic components.
+        text: >-
+          As in [[homogeneous-cantor-priorities]], a move also has a point of Cantor space, and a
+          table is locally constant in that point on a dense open set, off which it does not matter.
+          The exit is likewise replaced by a Cantor space of exits, and a value there by a function
+          locally constant on a dense open set.
 order:
 - constant-projection-discrete
 arguments:

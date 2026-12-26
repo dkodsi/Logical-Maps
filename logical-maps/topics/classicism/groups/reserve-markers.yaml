@@ -1,31 +1,54 @@
 id: reserve-markers
 name: Reserve markers
-about: Block translations move markers outside the countably supported data while preserving the restrictions
-  imposed at a chosen block.
-definition: At one individual take markers in blocks indexed by an uncountable set. Within each block
-  use translations by an uncountable abelian group. A cut deletes arbitrary markers in finitely many
-  blocks. Tables have countable marker cores. Evaluate at the empty cut. {{heads}}
+about: >-
+  Models with a single individual and an uncountable supply of markers, any of which can be
+  deleted for good. An entity depends on countably many markers and must respect a group of
+  permutations of the rest. There is always room to move a witness away from the markers already
+  deleted, which makes Intensional Choice necessary, but no entity can choose between markers that
+  a permutation exchanges, so Relational Choice and Transversal fail.
+definition: >-
+  Let $I$ be an uncountable set and $A$ an uncountable abelian group. The markers are the pairs in
+  $I\times A$, and for $b\in I$ the markers $(b,x)$ form a block. A cut is a set of markers that
+  lies within finitely many blocks. There is one object, with one individual, and the arrows are
+  the cuts, composed by union. The permutations considered are those that send $(b,x)$ to $(\pi
+  b,x+z_b)$, for a permutation $\pi$ of $I$ and elements $z_b$ of $A$; they are not arrows (see
+  [[external-support]]). A relational entity assigns an extension to each cut. It is admitted if
+  there is a countable set $C$ of markers such that its extension at a cut $D$ depends only on
+  $D\cap C$ and is unchanged by the permutations that fix every member of $C\setminus D$. Evaluate
+  at the empty cut. The individual constants of Σ denote the individual, relational constants the
+  top elements. {{heads}}
 parameters:
   heads:
-    text: The number of heads and any further exits.
+    text: Whether the arrows carry anything besides a cut.
     generate: true
     values:
       single:
-        label: single
-        text: Take a single head with cuts alone. Use the unique individual and top relations for the
-          signature.
+        label: cuts only
+        text: Nothing is added to this.
       multiple:
-        label: multiple
-        text: Use countably many interchangeable heads with a common core. Use the unique individual
-          and top relations for the signature.
+        label: many objects
+        text: >-
+          Now take countably many objects, each like the one described, with an arrow from every
+          object to every object for each cut. The set $C$ must serve for the arrows to all the
+          objects at once.
       priorities:
-        label: priorities
-        text: Add ordinal priorities with cofinite column comparison. Use the unique individual and top
-          relations for the signature.
+        label: ordinal priorities
+        text: >-
+          In addition, a world has either no priority or a countable ordinal as its priority,
+          together with a natural number, its column. An arrow with a lower priority than the
+          present one replaces both priority and column; any other leaves them, as in
+          [[ordinal-priority-cofinite-full]]. An entity takes no account of priorities above some
+          bound. Entities are compared, and necessity is evaluated, ignoring finitely many columns
+          at each priority, so this is not literally an [[action-model|action model]].
       exit:
-        label: exit
-        text: Add cofinite ordinal priorities and a terminal ultrafilter component. Use the unique individual
-          and top relations for the signature.
+        label: ordinal priorities and an exit
+        text: >-
+          Add ordinal priorities as in the version without an exit, comparing entities up to
+          finitely many columns at each priority. From every world there is also an arrow into a
+          further model with a single individual, which has ordinal priorities but no markers,
+          compares columns by an ultrafilter and admits every extension; an entity has an
+          arbitrary entity of that model as its value there. This is not literally an
+          [[action-model|action model]].
 order:
 - reserve-markers-plain
 arguments:

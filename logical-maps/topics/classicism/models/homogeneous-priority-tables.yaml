@@ -1,5 +1,5 @@
 id: homogeneous-priority-tables
-name: Least-priority tables with optional constant entrances
+name: Least-priority tables with optional constant exits
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -30,20 +30,45 @@ group: ordered-priorities-with-extra-data
 settings:
   construction:
     text: >-
-      Take priorities in the lexicographic order on $\omega_1\times\mathbb Q$. Use
-      bounded supports for the order action on all argument domains. Individual names
-      denote the sole individual.
+      The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number,
+      ordered lexicographically. There is one individual, and there are no exits. The rest of
+      the construction is as follows.
 purpose: >-
-  Finite bit support can destroy relational atoms without changing the scalar algebra.
-  With one individual, constant entrances preserve atomicity and the local finiteness bound
-  while changing which bound holds necessarily. The protected shift also gives Grz at the root.
+  Uses the words of [[priority-profiles]] without returns, and priorities that a group of
+  symmetries cannot tell apart. Designed to combine □Boolean Completeness (type t), □Atomicity,
+  □Finite Weak Inextensibility and □Axiom of Infinity (type t). One variant makes Atomicity fail
+  already at type $et$, by a symmetry condition on individuals; the others add exits, which
+  leave the finiteness principles true at the evaluation point while some of them fail to be
+  necessary.
 definition: >-
-  Compare columns at each priority by the same free ultrafilter on $\omega$ and repeat
-  the current extension beyond a bound. Products keep the first letter of least priority.
-  Evaluate at the empty word and use top for relation names.
-  With exits take one individual throughout. Give every relation a free extension at
-  the extra site and a constant table at the specified one-site exit. Preserve both under
-  priority shifts. The sites are separate unless the first has an entrance to the second.
+  An arrow of the main object to itself is a finite sequence of letters $(i,n)$, where $i$ is a
+  priority and $n$, its *column*, is a natural number. A nonempty sequence has the same effect
+  as its first letter of least priority; the empty sequence is the identity. No arrow moves the
+  individuals. An entity of relational type is given by a table, which assigns to each of these
+  arrows a set of tuples of entities. The set at the identity is the actual extension, and above
+  some priority the set at $(i,n)$ must be that same set. Transport along $(i,n)$ puts the set
+  at $(i,n)$ at the identity and at every priority from $i$ on, and leaves the lower priorities
+  alone.
+
+
+  Two tables give the same entity when they agree at the identity and, for each priority $i$
+  separately, at $(i,n)$ for all $n$ in some member of a fixed nonprincipal ultrafilter. Where
+  there are exits, an entity also has a component at each, independent of the table and
+  unchanged by the letters. So, apart from exits, a proposition amounts to its truth value
+  together with one truth value for each priority, and it is necessary when all of these are
+  true. A single arrow acts on tables but not on entities, so this is not literally an
+  [[action-model|action model]].
+
+
+  The order automorphisms of the priorities act on the whole model ([[external-support|an
+  external group]]). Each set in a table must be mapped to itself by every order automorphism
+  that fixes all priorities up to some bound. As a result the priorities above the bound cannot
+  be told apart, and the union of any admitted set of propositions is constant there, which is
+  what gives Boolean Completeness (type t).
+
+
+  The evaluation point is the identity at the main object. Relational constants denote top, and
+  unless stated otherwise individual constants denote the single individual.
 sigma_scope: "any Σ"
 meets:
   one-individual:

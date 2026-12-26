@@ -1,5 +1,5 @@
 id: isolated-transformation-entrance
-name: An isolated entrance to the transformation tables
+name: An isolated root before the transformations with a constant level
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,13 +16,30 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: An isolated entrance admits rigid copies of real labels and their represented powers. The transformation
-  site still lacks a transversal, so Second-Order Analytic Necessitism does not force necessary Transversal.
+purpose: >-
+  Adds an isolated [[roots-and-entrances|root]] with unrestricted actual extensions in front of
+  [[transformation-tables-with-constant-level]]. The root has Vanishing Actuality and
+  Second-Order Analytic Necessitism, the real numbers being coded by sets of integers, while
+  Transversal still fails at the later object, so □Transversal fails.
 group: transformation-levels
 settings:
-  construction: Adjoin a new initial site to the transformation-table site, with one entrance followed by
-    all its composites. A relational entity at the initial site consists of an arbitrary current extension
-    and an entity at the target of the entrance.
+  construction: >-
+    There are two objects, a new root $o$ and the object $v$ of
+    [[transformation-tables-with-constant-level]] with all its arrows and domains. The only
+    arrow from $o$ to itself is the identity. There is an [[roots-and-entrances|entrance]]
+    $i:o\to v$, and the arrows from $o$ to $v$ are its composites $u\circ i$ with the arrows
+    $u$ of $v$, which are pairwise distinct. No arrow leads back to $o$.
+
+
+    An entity of relational type at $o$ is a pair $(S,X)$: an arbitrary set $S$ of tuples from
+    the domains at $o$, its extension at the identity, and an arbitrary entity $X$ of that
+    type at $v$, its transport along $i$. Its transport along $u\circ i$ is that of $X$ along
+    $u$. The restrictions at $v$ (countable pins and symmetry) thus put no limit on extensions
+    at the root itself.
+
+
+    There is a single individual at each object. The evaluation point is the identity arrow of
+    $o$, and every constant of Σ is relational and denotes the top element of its type.
 sigma_scope: Every structure carrier type and every finite represented-power arity in second-order-analytic-necessitism;
   singleton individual domains; interpret the relational signature by top relations.
 arguments:

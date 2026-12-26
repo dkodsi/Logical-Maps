@@ -1,5 +1,5 @@
 id: branching-forecasts-with-barcan
-name: Branching forecasts with Barcan
+name: Recurrent arithmetic on branching trees, with Barcan
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -15,14 +15,29 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A spare branch realizes a witness without changing the predicate under test. This gives necessary
-  Barcan at every type even though the two recurrent sites disagree about arithmetic.
+purpose: >-
+  Based on [[recurrent-discrete]], with labelled trees in place of linear arrays and a single
+  individual. An unused argument place in the labels can supply a witness without affecting
+  the property being tested, and this gives necessary Barcan at every type, although worlds
+  that see each other disagree about arithmetic.
 group: recurrent-arithmetic-and-returns
 settings:
   construction:
-    text: At the positive point of the recurrent arithmetic diagram, use labelled trees with shared
-      sampling sequences. A spare coordinate supplies a witness while leaving the given predicate’s
-      reading unchanged.
+    text: >-
+      There is one individual at every world. A negative relation has one extension and a
+      return part. A positive relation is a labelled tree. Each node carries an arbitrary
+      extension at the positive world, a natural number $k$, and a code for an extension
+      at the negative world that depends on $k$ natural-number parameters; the children of
+      the node are indexed by the $k$-tuples of natural numbers.
+
+
+      The loops at the positive world move to later nodes: a loop is given by sequences of
+      natural numbers, one for each step, and at a node of arity $k$ the first $k$ members
+      of the sequence choose the child. The same sequences are used for every relation. An
+      arrow to the negative world also carries such a sequence, whose first $k$ members
+      fill the parameters of the extension there. A relation that uses only the first $k$
+      members ignores the later ones, which can therefore be used to select a witness. The
+      return part is the image of the whole tree. Evaluation point: positive.
 sigma_scope: any Σ
 arguments:
 - id: construction

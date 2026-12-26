@@ -16,14 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A marker identifies the present shift as a strong atom, and independent exits realize Possibility+
-  and Distinctness. Shifting past the first marker and returning prevents an inextensible spelling of
-  the universal individual property.
+purpose: >-
+  Combines two devices. At the object $W$ a proposition can say how far the individuals have been
+  shifted, which gives Strong Actuality; and from $W$ there are arrows to models that realize
+  every consistent formula, which gives Possibility+ and Distinctness Maximalism for the whole
+  signature. Inextensible Comprehension fails at the type of properties of individuals, because a
+  move up by one slot followed by a move back is indistinguishable, on any finite set, from a
+  permutation, although it takes the first marked individual to an unmarked one.
 group: marked-shifts-on-tails
 settings:
-  construction: The marked-tail shift monoid with all individual-map entrances to the witnessed diagrams,
-    evaluated at its shift object, with distinct designated individuals and the simultaneous diagram assignment
-    for relational constants.
+  construction: >-
+    Besides $W$ there is a set of further models, built from the terms of a language with enough
+    extra constants: together they realize every formula of the signature that is consistent in C,
+    and falsify every identity that C does not prove. For each of them, $D$, and each function $d$
+    from the individuals of $W$ to those of $D$, there is an arrow $(D,d)$ from $W$ into $D$,
+    after which only the arrows of $D$'s own model are available. An entity of relational type at
+    $W$ assigns an extension to each arrow $W\to W$ and an entity of $D$ to each $(D,d)$; the
+    assignment must be [[pinning|finitely pinned]], and the extensions must respect the symmetries
+    of $W$. The model is not literally an [[action-model|action model]], since the entities of a
+    term model are not all the admissible assignments there. Evaluate at $W$. The individual
+    constants denote distinct individuals, and a relational constant takes at each $(D,d)$ the
+    value required for $D$ to realize its formula.
 sigma_scope: Pure C and every fixed set-sized signature Σ of individual and relational constants.
 arguments:
 - id: construction

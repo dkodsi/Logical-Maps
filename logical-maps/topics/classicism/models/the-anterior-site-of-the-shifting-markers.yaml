@@ -16,15 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The unique entrance hides all shifts of the marker sequence from root propositions. A shift
-  followed by a return defeats necessary Inextensible Comprehension even with necessary Boolean Completeness
-  and Actuality.
+purpose: >-
+  Shows that Boolean Completeness and Actuality can be necessary, and Grz hold, while Inextensible
+  Comprehension is not necessary. As in [[a-predecessor-blind-to-marked-tail-shifts]], an object
+  with one individual comes before an object in which marked individuals can be shifted. Here
+  entities may depend on all the marked individuals at once, which is what makes Boolean
+  Completeness necessary.
 group: entrances-with-moving-markers
 settings:
   construction:
-    text: A singleton anterior site with a unique entrance into a site of ordinary individuals and
-      a countable sequence of markers. Upper injections act on the marker sequence by deleting a finite
-      prefix and shifting the remaining tail. Pins contain all markers and finitely many ordinary individuals.
+    text: >-
+      The objects are $R$, with the single individual $d$, and $S$. The individuals of $S$ are
+      ordinary ones, namely $d$ and countably many others, and marked ones $c_0,c_1,c_2,\ldots$.
+      For natural numbers $m$ and $n$, an arrow $S\to S$ of kind $(m,n)$ is an injection that
+      fixes $d$, sends ordinary individuals and $c_0,\ldots,c_{m-1}$ to ordinary individuals, and
+      sends $c_{m+j}$ to $c_{n+j}$ for each $j$. There is one arrow $R\to S$, sending $d$ to $d$,
+      and none from $S$ to $R$. A relational entity assigns extensions to arrows. The value may
+      depend on where an arrow sends all the marked individuals and finitely many ordinary ones
+      (see [[pinning]]), and must respect the permutations of $S$ that fix $d$ and every marked
+      individual. All such assignments are admitted, so the model is
+      [[symmetric-ideally-full|symmetric and ideally full]]. Evaluate at $R$. Individual constants
+      denote $d$, relational constants the top elements.
 sigma_scope: Every purely relational signature Σ, also allowing individual constants.
 arguments:
 - id: construction

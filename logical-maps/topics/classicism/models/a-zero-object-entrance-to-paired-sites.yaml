@@ -16,14 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The unique return to the zero object gives Gallin Extensional Comprehension there. Away from
-  it, a new singleton among the paired blocks separates 5-necessity from two-hat necessity, with Boolean
-  Completeness at every site.
+purpose: >-
+  Adds an object with a single individual to a two-object model with paired individuals, like
+  [[paired-individuals-two-object]]. There is exactly one arrow from each object back to the new
+  one, which gives Gallin Extensional Comprehension there. At the other two objects an unpaired
+  individual appears that was not available before, so 5-necessity still differs from two-hat
+  necessity, and Boolean Completeness is necessary at every type.
 group: absorbing-maps-and-changes-of-orbit
 settings:
-  construction: A three-site profile model with a zero object R and two paired-individual sites 0 and 1.
-    Ordinary arrows preserve blocks, while zero arrows factor through R. Profiles are finitely pinned
-    on ordinary arrows and equivariant on all arrows. Evaluate at R.
+  construction: >-
+    The objects are $R$, with the single individual $*$, and $0$ and $1$. At $0$ and at $1$ the
+    individuals are $*$ and countably infinitely many disjoint pairs; at $1$ there is also an
+    individual with no partner. The arrows from $0$ to $0$, from $0$ to $1$ and from $1$ to $1$
+    are the functions that fix $*$ and send partners to partners or to one individual, the members
+    of a block going into one block. There is one arrow from $R$ to each object, one from each
+    object to $R$, and, between any two objects, the function that sends everything to $*$, which
+    is the composite through $R$. The model is [[symmetric-ideally-full|symmetric and ideally
+    full]]: the admitted relational entities are all the [[pinning|finitely pinned]] assignments
+    of extensions to arrows that respect, at each target, the permutations that fix $*$ and
+    preserve the pairing. Evaluate at $R$. The constants of Σ may denote any entities of their
+    types at $R$.
 sigma_scope: All relational types, including t, for the comprehension and completeness schemas; every
   type, including e, for transversal choice. Arbitrary signatures of the indicated types, with constants
   interpreted at R and transported along arrows.

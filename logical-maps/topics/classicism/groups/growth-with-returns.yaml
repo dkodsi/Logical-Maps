@@ -1,7 +1,10 @@
 id: growth-with-returns
 name: Growth with returns
-about: Successive stages enlarge the available actions. A return has to recover a previous value, so
-  the construction specifies which earlier observations the larger stage retains.
+about: >-
+  These models combine stages that grow, as in [[elementary-growth-stages]], with some further
+  arrows: a return to the first site, a root placed in front, or [[terminals|sinks]] placed at
+  the end. The members do not share one construction, and each value below describes its own.
+  Most are close to a model in another group, named in the model's own description.
 definition: '{{construction}}'
 parameters:
   construction:
@@ -10,12 +13,30 @@ parameters:
     values:
       propositions:
         label: one proposition
-        text: Use a singleton root with free loops and an independent entrance to the ordered growth model after each word. Give one propositional constant witnesses at both levels.
+        text: >-
+          The root has one individual. Its loops are the words of a free monoid. After
+          each word there is an entrance into the growing model
+          [[growing-ordered-stages]], in the version whose individuals are the
+          segments $0,\dots,k-1$ and whose first size is nonstandard. An entity of the
+          root gives, independently for each word, an extension and an entity of that
+          model; a loop shifts these by prefixing a word. The one propositional
+          constant is given suitable values after different first letters, at the root
+          and at the growing model. Evaluate at the root.
         sigma_scope: One nonlogical constant of type t.
         requires: [free-arrival]
       arbitrary:
         label: arbitrary signature
-        text: Use a singleton root with free loops and an independent entrance to the ordered growth model after each word. Install simultaneous tuples of witnesses at the root.
+        text: >-
+          The root has one individual. Its loops are the words of a free monoid. After
+          each word there is an entrance into the growing model
+          [[growing-ordered-stages]], in the version whose individuals are the
+          segments $0,\dots,k-1$ and whose first size is nonstandard. An entity of the
+          root gives, independently for each word, an extension and an entity of that
+          model; a loop shifts these by prefixing a word. For any finitely many
+          conditions to be shown possible at the root, the constants are given
+          witnessing values after different first letters. The model for all
+          conditions at once is obtained by compactness, and so is not itself a
+          structure of this explicit form. Evaluate at the root.
         sigma_scope: Any Σ.
         requires: [free-arrival]
 conditions:

@@ -16,14 +16,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Freely amalgamating the supported tables gives joins, and a special label separates 5-necessity
-  from two-hat necessity while the latter still implies ND-necessity. Independent finite-algebra exits
-  supply Mathematical Possibilism.
+purpose: >-
+  Relations with countable support on two objects, whose arrows are functions of labels that
+  may or may not count as covering all labels. Necessary Boolean Completeness holds although
+  5-necessity, two-hat necessity and ND-necessity are not all equivalent: the second is weaker
+  than the first and still implies the third. Countably many exits, each a
+  [[full-henkin-finite-base|fully extensional model]] with one individual, give Mathematical
+  Possibilism.
 group: small-algebras-and-internal-universes
 settings:
-  construction: Two sites with countably supported tables on freely assignable labelled functions, recording
-    surjectivity of the strong part, and countably many independent singleton-individual terminal hierarchies.
-    Designate the site without a special label.
+  construction: >-
+    Fix a set $A$ of $\aleph_1$ labels. The object $W$ has the labels $A$, and $V$ has one
+    more, $s$. An arrow between any two of these is a function from labels to labels, in
+    which some of the assignments of members of $A$ to members of $A$ are marked *strong*;
+    the values of the strong assignments must form a countable set or the whole of $A$. An
+    assignment of a composite is strong when both of its steps are. There are also countably
+    many [[terminals|sinks]] $T_n$, each with one individual, full domains and only its
+    identity arrow, and one arrow from $W$ and from $V$ to each. There is one individual
+    everywhere.
+
+
+    A relational entity at $W$ or $V$ assigns an extension to each arrow. On the sinks this
+    assignment is arbitrary. Between $W$ and $V$ it must be invariant under permutations of
+    $A$ at the target, and for some countable set $S$ of labels (containing $s$ if it is
+    present) the extension at an arrow must depend only on its target, on whether its strong
+    values are the whole of $A$, and on its marked values on $S$. Transport composes arrows.
+    Evaluation point: $W$. $\Sigma$ is interpreted by the individual and relations true of
+    everything.
 sigma_scope: Every fixed nonlogical signature Σ; interpret individual names by the unique individual
   and relational names by top.
 arguments:

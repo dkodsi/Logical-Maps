@@ -16,13 +16,28 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Fresh letters isolate strong atoms and separate word sectors supply possible witnesses. The
-  full bicyclic target retains a 5-necessary proposition that fails to be ND-necessary.
+purpose: >-
+  Modifies [[bicyclic-stages-with-branching-entrances]] by taking an uncountable alphabet for the
+  sequences and by adding free-word loops at the root on which the constants of $\Sigma$ can be
+  [[gluing|glued]]. It is designed to add [[possibly-witnessed-possibility-r]] to
+  [[strong-atomicity-r]] and [[necessary-inextensible-comprehension-r]] while
+  [[necessary-five-implies-nd-necessity]] fails. Every countable support omits some letter, and
+  entrances spelled with an omitted letter give the strong atoms.
 group: entrances-to-bicyclic-actions
 settings:
-  construction: A free-word source acts into a full bicyclic target through integer-height sequences eventually
-    equal to one. Source profiles factor through countable alphabet collapses, and names are glued on
-    disjoint final-letter sites.
+  construction: >-
+    The loops at $R$ are the [[words-and-coefficients|words]] in countably many letters. Let $K$
+    be an uncountable alphabet containing $0$ and $1$. An entrance is a triple of an integer, an
+    infinite sequence in $K$ that is eventually constantly $1$, and a word. The loop $a$ raises
+    the integer by one and puts $0$ at the front of the sequence; $b$ lowers the integer by one
+    and removes the first term. The word records the loops taken at $R$ before entering.
+
+
+    A root entity may have any extensions at words. At entrances there must be a countable
+    $S\subseteq K$ containing $0$ and $1$ such that its extension is unchanged when every letter
+    of the sequence outside $S$ is replaced by $0$. The constants of $\Sigma$ are glued on the
+    arrows whose word ends in a given letter, one letter for each case that Possibly Witnessed
+    Possibility requires.
 sigma_scope: Any countable relational signature Σ, with all relational types admitted.
 arguments:
 - id: construction

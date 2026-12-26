@@ -16,15 +16,28 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Fixing each intact doublet pointwise makes every truth 5-necessary and gives the implication
-  from two-hat necessity to ND-necessity. The removable singleton leaves a 5-necessary proposition that
-  is not ND-necessary.
+purpose: >-
+  Modifies the arrows of [[paired-sites-with-barcan]] so that a doublet which is not collapsed
+  stays fixed. Its purpose is to have every truth 5-necessary and every two-hat necessity
+  ND-necessary, although some 5-necessity is neither two-hat nor ND-necessary; that proposition
+  fails when an extra single point appears. As in the original, an entrance to another model gives
+  Possibility+.
 group: pair-images-and-labels
 settings:
-  construction: Two core objects have the same numbered doublets, with an extra singleton at the second
-    object only. Block maps may collapse freely but must preserve each uncollapsed doublet pointwise.
-    Use finitely pinned core tables and one absorbing entrance to a signature Possibility+ model. Evaluate
-    at the object without the singleton.
+  construction: >-
+    There are two core objects $W$ and $V$, both containing the numbered doublets
+    $\{(n,0),(n,1)\}$ for $n\in\mathbb N$; $V$ has one further point, forming a block by itself.
+    The core arrows, within and between the two, are the functions that send each doublet either
+    identically to itself or to a single point, and the extra point anywhere. From each core
+    object there is also one arrow to the evaluation object of [[paired-sites-with-barcan]],
+    attached because it validates Possibility+ (signature Σ), followed by all the arrows of that
+    model; no arrow leads back. All core objects have the individuals of that evaluation object,
+    unchanged by core arrows; the points of the doublets are not individuals. A relational
+    entity at a core object consists of an extension at each core arrow, [[pinning|pinned down]]
+    by finitely many points, and, independently, any entity of the attached model at its
+    evaluation object. There is no symmetry condition. Evaluation is at $W$. The one
+    propositional constant is false throughout the core and has its original value in the
+    attached model.
 sigma_scope: Fixed nonlogical signature Σ consisting of one proposition constant; all types of C, with
   the schemas interpreted over their full indicated ranges.
 arguments:

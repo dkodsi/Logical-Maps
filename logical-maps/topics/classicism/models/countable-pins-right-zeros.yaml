@@ -1,5 +1,5 @@
 id: countable-pins-right-zeros
-name: Countable supports on right zeros
+name: Countable pins on one-step arrows
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -18,12 +18,28 @@ references:
 group: actions-on-coordinates-with-pins
 settings:
   construction: >-
-    Use an identity and a right zero for each point of $2^{\omega_1}$. A relation has an
-    arbitrary current extension and its remaining extensions depend on countably many
-    coordinates.
+    There is one object. Its arrows are the identity and one arrow $r_d$ for each
+    $d\in2^{\omega_1}$, that is, each function $d$ from the first uncountable ordinal to
+    $\{0,1\}$. Composition is $u\circ r_d=r_d$ for every arrow $u$: once $r_d$ has been
+    performed nothing further changes. So the identity world sees every world, and each other
+    world sees only itself.
+
+
+    The arrows act on auxiliary points $u_i,v_{i,0},v_{i,1}$ for $i\in\omega_1$: $r_d$ sends
+    $u_i$ to $v_{i,d(i)}$ and fixes the $v$'s. The model is [[pinning|ideally full]], the
+    pinning sets being the countable sets of points. An entity of relational type therefore
+    has an arbitrary extension at the identity, and its extension at $r_d$ may depend on only
+    countably many of the values $d(i)$.
+
+
+    There is a single individual. The evaluation point is the identity arrow, and the constant
+    of Σ is a proposition denoting $\top$.
 purpose: >-
-  Separates countable Boolean completeness at every relational type from Boolean completeness
-  at the propositional type, even under necessary Grz.
+  Varies [[finite-support-one-object|ideally full]] one-object models such as those of
+  Proposition D.5 by pinning with countable instead of finite sets, over arrows that each settle
+  everything in one step. Countable joins then exist, by uniting countably many countable pins,
+  so □Countable Boolean Completeness and □Grz hold, while Boolean Completeness fails already at
+  type $t$.
 sigma_scope: "Σ has one proposition constant interpreted as top"
 arguments:
 - id: construction

@@ -31,12 +31,22 @@ arguments:
   text: All points see a linearly ordered pair of clusters or just the final one. Cylinder splitting
     eliminates atoms and self-atoms in the first cluster. Potential Infinity fails in the second cluster
     by transfer from the finite factors.
-purpose: Finite clopen partitions allow every occupied part of the Cantor cluster to split. The successor
-  inherits failure of Potential Infinity for propositions from the finite factors, although the two
-  clusters are linearly ordered by accessibility.
+purpose: >-
+  Puts a Cantor cluster, whose propositions are its clopen sets, in front of an ultraproduct of the finite
+  clusters with $2^n$ worlds. It is designed to combine Atomlessness and necessary .3 with the failure of
+  Necessary Potential Infinity for propositions: each part of $K$ splits further, giving infinitely many
+  propositions at the evaluation point, while the second cluster inherits from its finite factors the
+  falsity of Potential Infinity.
 group: cantor-entrances-and-symmetries
 settings:
-  construction: A Cantor cluster sees a many-sorted ultraproduct of full finite S5 clusters on binary
-    strings. Relations at the first cluster have extensions supported by finite clopen partitions and
-    second-cluster projections invariant under permutations preserving a finite prefix. Evaluate at any
-    first-cluster point.
+  construction: >-
+    There are two clusters of worlds, each with exactly one arrow between any two of its members, and one
+    arrow from every world of the first to every world of the second. The worlds of the first are the points
+    of Cantor space $K=2^\omega$. The second is the ultraproduct, over a nonprincipal ultrafilter on the
+    natural numbers, of the full models whose worlds are the binary strings of length $n$, each accessible
+    from each; its domains are the ultraproducts of theirs, so it is not full. There is one individual. An
+    entity of relational type at a world of $K$ has two independent parts: its extensions at the points of
+    $K$, which must be [[external-support|supported]] by a partition of $K$ into finitely many clopen sets
+    (invariant under every homeomorphism preserving each cell), and an entity of the second cluster that is
+    invariant, for some $m$, under the permutations of strings that preserve their first $m$ digits.
+    Constants of Σ are relational and denote top. Evaluate at any point of $K$.

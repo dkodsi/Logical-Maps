@@ -21,22 +21,34 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  Alternating products change CH repeatedly while the choice of collapse
-  determines whether analysis changes too. The same tree supports rigid
-  representatives throughout, with stationary copies giving simultaneous
-  witnesses or fixed names giving B for the entire signature.
+  Combines a tree of forcing extensions, in the manner of [[modalized-lottery-cloud]], with
+  exact repetition of each stage above itself. CH changes truth value again and again above
+  every world, at every type, while all worlds have the same theory of analysis; with Barcan,
+  Pure B and necessary Rigid Comprehension. The two variants let analysis change too, one
+  keeping Possibly Witnessed Possibility and the other gaining B for the entire signature.
 group: forcing-and-the-theory-of-analysis
 meets:
   recurrent-cones: Each node has a full set of stationary copies with unchanged Boolean values and embeddings.
 settings:
   construction:
     text: >-
-      Use a branching tree of complete Boolean algebras, with arbitrarily many stationary successors
-      and successors advancing through alternating Cohen and ground countably closed collapse products.
-      Use separate copies of the Boolean profiles at both base types.
-      Interpret relational types by all equality-respecting Boolean profiles on successor cones. Designate
-      an ultrafilter concentrated on pairwise incomparable cones settling finite lists of pure B instances,
-      and interpret the signature by copying witnesses onto stationary subcones.
+      Take a tree in which each node has infinitely many successors of each of two sorts:
+      *stationary* ones, where the whole tree above is a copy of that above the node, and
+      *advancing* ones, which go to the next stage. The stages are finite products of
+      forcings that alternately add many Cohen reals and collapse the continuum to
+      $\omega_1$ by countable conditions of the ground universe, so CH alternates while
+      the reals are always those of a Cohen extension. Node $v$ has the complete Boolean
+      algebra $\mathbb B_v$ of its forcing, completely embedded in those above.
+
+
+      A proposition assigns to each node an element of its algebra. A relation assigns to
+      each node a function to $\mathbb B_v$ from tuples of the entities there, respecting
+      identity; transport restricts it to the nodes above. Individuals are a separate copy
+      of the propositions. $\Box p$ has at $v$ the largest value that stays below $p$ at
+      every node above. Truth is given by an ultrafilter on the propositions, concentrated
+      on incomparable nodes, each deciding a finite list of closed pure sentences. Names
+      are given values at stationary copies that witness the possibilities required by
+      Possibly Witnessed Possibility.
 sigma_scope: >-
   Every set-sized typed signature Σ, including individual constants. All positive
   schemas at their stated types. Non-contingency of CH fails at every carrier type.

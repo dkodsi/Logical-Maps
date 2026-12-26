@@ -16,12 +16,20 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A Stone retraction lets bounds on the intermediate algebra extend to the root. The root is
-  strongly atomic and Boolean Completeness holds throughout, yet the intermediate algebra is atomless
-  and Rigid Power fails at the root.
-definition: Take the root R of a three-object diagram. The direct exits to T are indexed by the Stone
-  space of a powerset, and those through S by a closed retract dual to a complete atomless Boolean algebra.
-  Require continuous terminal rows.
+purpose: >-
+  A root with a [[terminals|Stone catalogue]] of sinks, some of them reached through an intermediate object.
+  It is designed to give Strong Atomicity at $R$ and necessary Boolean Completeness while Atomicity fails at
+  $S$: the principal ultrafilters on $I$ are atoms at $R$, but none of them lies in $Z$. A rigid relation at
+  $S$ then need not come from one at $R$, and Rigid Power fails.
+definition: >-
+  Let $B$ be an atomless complete Boolean algebra. It is a retract of the algebra of all subsets of some set
+  $I$, so its Stone space $Z$ is a closed subspace and a retract of the Stone space $W$ of that algebra, the
+  space of ultrafilters on $I$. There are three objects: $R$, $S$ and an [[terminals|extensionalist sink]]
+  $T$ with unrestricted domains. There is one arrow from $R$ to $S$, one from $S$ to $T$ for each point of
+  $Z$, and one from $R$ to $T$ for each point of $W$; those indexed by points of $Z$ are the ones that pass
+  through $S$. There is one individual. An entity of relational type at $R$ or $S$ has arbitrary extensions
+  at $R$ and $S$, and its extension at $T$ must be a continuous (locally constant) function of the point of
+  $W$ or $Z$. Constants of Σ denote the individual and top relations. Evaluate at $R$.
 sigma_scope: any Σ
 arguments:
 - id: construction

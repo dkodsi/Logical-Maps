@@ -1,11 +1,17 @@
 id: finite-diagrams-with-cantor-entrances
 name: Finite diagrams with Cantor entrances
-about: A finite diagram is combined with locally constant tables over Cantor space. A merger identifies
-  continuations.
+about: >-
+  Both models contain the finite diagram $U\to L\rightrightarrows V$, in which the two arrows out of $L$
+  have the same composite with the arrow from $U$. A proposition true at that composite alone is an atom at
+  $U$, but its transport to $L$ is true at two arrows and so divides. Arrows indexed by Cantor space, on
+  which entities must be locally constant, are then added without adding atoms: in one model they lead into
+  the diagram, in the other from $U$ to further models.
 definition: '{{construction}}'
 parameters:
   construction:
-    text: The construction and its parameters at the designated point.
+    text: >-
+      The objects and arrows added to the diagram, the entities admitted, the constants and the evaluation
+      point.
 order:
 - merger-with-a-common-return
 - merger-with-possibility-cones

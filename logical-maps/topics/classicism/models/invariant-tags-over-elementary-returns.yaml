@@ -16,12 +16,31 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: An elementary return preserves the original membership tests, and invariant tags name the returning
-  relations. This gives Gallin Extensional Comprehension and necessary Weak Rigid Comprehension across
-  sites that disagree on analysis and CH.
-definition: Start at the recurring symmetric universe of an ordered family of Cohen reals with predecessor
-  enumerations. Intermediate tags name returning entities invariant under tail symmetries, and a round
-  trip acts by an elementary embedding.
+purpose: >-
+  Varies [[cohen-only-retraction]], where a forcing extension sees its ground again, so that
+  the return acts by an elementary map which adds new reals. Gallin Extensional Comprehension
+  and necessary Weak Rigid Comprehension then hold together with failures of the necessity of
+  analysis and Non-contingency of CH. The entities that a later world supplies for the return
+  are given by names invariant under the symmetries of the model.
+definition: >-
+  Work over $L$, or a countable elementary part of it. Take a dense linear order $I$ without
+  endpoints; force a Cohen real $c_i$ for each $i\in I$ and an enumeration of the predecessors
+  of $i$, and let $M$ be the symmetric extension of sets whose names are fixed by the order
+  automorphisms fixing some finite subset of $I$. Let $W$ be the ordered set of the reals
+  $c_i$ with their enumerations. Forcing over $M$ to enumerate $W$ and add a Cohen real gives
+  an extension $N$. Forcing over $N$ to continue the order past $I$ gives a symmetric model
+  $M'$ of the same kind, and there is an elementary map $k:M\to M'$ which fixes every real of
+  $M$.
+
+
+  The worlds are of the two kinds, $M$ and $N$, and each sees the other. Individuals are the
+  reals of the world, unchanged by the arrows. A relation at an $M$-world is any extension in
+  $M$, with a name for a relation at the following $N$-world. A relation at an $N$-world is
+  any extension in $N$, with a name for a relation at the next $M$-world that is invariant
+  under the automorphisms of the added part of the order. Going from $M$ to $N$ evaluates the
+  name, and supplies as second member the name for the image under $k$; so going to $N$ and
+  back acts as $k$. Evaluation point: $M$. $\Sigma$ is interpreted by the empty real and by
+  relations true of everything at every world.
 sigma_scope: any Σ
 arguments:
 - id: construction

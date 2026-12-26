@@ -19,16 +19,33 @@ references:
   role: background
   locator: §1.3, the definition of C
 purpose: >-
-  A ground value retained through every shift identifies the chosen whole
-  output and lets a tester omit different tuples at different entrances.
-  Thus Functional Choice and both finite bounds coexist with disagreement
-  about constructibility and CH.
+  Combines [[reduced-power-retraction]] with a forcing step: the root lies in $L$ and its entrances
+  lead to an ultrafilter version of [[reduced-power-stack]] built in a Cohen extension. Because a
+  whole root entity is kept through every move at the later stage, Functional Choice holds at the
+  root and Finite Inextensibility and Finite Weak Rigidity are necessary, although the two layers
+  disagree about constructibility and about CH.
 group: forecasts-and-stacks-with-returns
 meets:
   direct: Omit in the initial row of each forced forecast. Every shift preserves the old return and the other rows stay full.
 settings:
-  construction: At the ground point use sequences of names for forcing-layer stack tables modulo an ultrafilter.
-    A stack entity retains a ground return coordinate throughout its shifts.
+  construction: >-
+    Work in $L$, with a free ultrafilter $U$ on the natural numbers, and consider the extension by
+    $\aleph_2$ Cohen reals, handled by names. There are two layers: $A$, in $L$, and $B$, in the
+    Cohen extension. The individuals are the natural numbers at both. A relational entity at $B$ has
+    two components. The first is a table giving an extension at $B$ for each finite sequence of
+    [[loops-and-returns|returns]] and [[roots-and-entrances|entrances]], as in
+    [[reduced-power-stack]], two tables being identified when they agree along almost all sequences
+    in the sense of a free ultrafilter in the Cohen extension. The second is an $A$-entity, which no
+    move of the stack changes. An entity at $A$ is an extension at $A$ together with a *forecast*: a
+    sequence in $L$ of names for such tables, two sequences being identified when they are forced to
+    agree at $U$-almost all indices.
+
+
+    The entrance at index $n$ from $A$ to $B$ takes $a$ to the pair of the $n$th table of its
+    forecast and $a$ itself; the return from $B$ to $A$ gives the second component. A proposition is
+    necessary at $A$ when it is true there and, for $U$-almost all $n$, its $n$th table is forced to
+    be true along almost all sequences of moves. The model is evaluated at $A$. Individual constants
+    denote $0$ and relational constants top.
 sigma_scope: any Σ
 arguments:
 - id: construction

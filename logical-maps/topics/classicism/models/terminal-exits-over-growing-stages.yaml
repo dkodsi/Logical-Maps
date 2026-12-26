@@ -1,5 +1,5 @@
 id: terminal-exits-over-growing-stages
-name: Growing stages with finite terminal exits
+name: Growing stages with finitely many sinks
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,14 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Separating the intermediate observation from its terminal projections gives necessary Self-Atomicity.
-  Unbounded finite families of exits yield Potential Infinity of propositions without Possible Infinity
-  or even the Infinity Schema at the root.
+purpose: >-
+  A root enters a stage from which $k$ [[terminals|sinks]] can be reached, where $k$ is finite
+  but exceeds every standard integer. An entity's extension at the stage and its values at the
+  sinks are independent parts, and this gives necessary Self-Atomicity. Since $k$ is as large
+  as desired, Potential Infinity of propositions holds at the root; since every domain of
+  propositions is finite in the sense of its own stage, Possible Infinity and the Infinity
+  Schema fail.
 group: growth-with-returns
 settings:
   construction:
-    text: Evaluate at W using ultrafilter classes of intermediate extensions and a common terminal
-      projection. Intermediate observations have internally finite families of separate exits.
+    text: >-
+      There are three kinds of object: the root $W$, a stage $V(k)$ of size $k$ in the
+      ultrapower of the universe by a free ultrafilter $U$ on the positive integers, and
+      $k$ extensionalist sinks after $V(k)$. Every object has one individual. For each
+      relational type let $E$ be its domain in the one-world model with one individual. At
+      $V(k)$ an entity is an arbitrary extension together with an element of $E$ for each
+      of the $k$ sinks. At $W$ it is an arbitrary extension, the [[reduced-returns|germ]]
+      of a function giving an extension at $V(k)$ for each $k$, and a single element of
+      $E$. The arrow from $W$ to $V(k)$ evaluates the germ and gives that one element of
+      $E$ to every sink. The arrow from $V(k)$ to a sink reads the element belonging to
+      it. Evaluate at $W$.
 sigma_scope: any Σ
 arguments:
 - id: construction

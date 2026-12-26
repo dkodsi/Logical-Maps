@@ -16,13 +16,36 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A tail of ordered thresholds settles every proposition while allowing each occupied row to
-  split. Countable pins give countable joins, and recovery of whole pairs makes two-hat necessity imply
-  ND-necessity even though 5-necessity does not imply two-hat necessity.
+purpose: >-
+  Modifies [[paired-prefix-cuts]]: pins become countable, the pairs are indexed by an order in
+  which every countable set is strictly bounded on both sides, and the sink is replaced by an
+  object with loops. This adds [[necessary-atomlessness]] and
+  [[necessary-countable-boolean-completeness-r]] to [[necessary-modal-dot-three]],
+  [[necessary-mckinsey]] and [[two-hat-implies-nd-necessity]], still without
+  [[five-implies-two-hat-necessity]]. Countably many countable pins have a countable union, and no
+  countable pin isolates an arrow.
 group: cuts-on-indexed-pairs
 settings:
-  construction: Evaluate the paired-site construction at W. Prefix cuts use countable pins and tail rows
-    use countably many thresholds on an order without a first block.
+  construction: >-
+    The pairs are indexed by a linear order $I$ in which every countable set has strict bounds
+    on both sides, and in which any point can be moved a little either way without crossing any
+    other member of a given countable set. $V$ has one extra point $*$. The arrows between $W$
+    and $V$ are the identities, the inclusion, and the cuts that fix every pair before some $i$
+    and send every other point to a single point at or beyond $i$, or to $*$.
+
+
+    A third object $L$ has a loop for each element of $I$ with a new least element $0$ added;
+    loops compose by maximum, and $0$ is the identity. The arrows from $W$ or $V$ to $L$ are
+    indexed in the same way: a later loop $y$ takes the arrow $x$ to $\max(x,y)$, and an earlier
+    arrow between $W$ and $V$ makes no difference.
+
+
+    The individuals at every object are the real numbers, fixed by all arrows. An entity assigns
+    to each arrow any extension over the domains at its target, subject to two conditions. At
+    arrows into $W$ and $V$ it has a countable [[pinning|pin]]. At arrows into $L$ there is a
+    countable set of thresholds $c$ such that the extension at index $x$ depends only on which
+    of them satisfy $x\ge c$. Relational constants denote top, and individual constants a fixed
+    real.
 sigma_scope: any Σ
 arguments:
 - id: construction

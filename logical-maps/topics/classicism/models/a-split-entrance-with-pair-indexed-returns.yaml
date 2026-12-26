@@ -16,15 +16,26 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: A split entrance lets the root realize current selections intensionally. At the other site
-  the returns indexed by unordered pairs would require choosing a member of each pair, which finite
-  support prevents.
+purpose: >-
+  Gives the entrance of [[full-two-object-retract]] one retraction for each pair of atoms, and
+  requires finite support under permutations of the atoms. Intensional Choice and Plenitude hold at
+  the evaluation point. □Intensional Choice fails, because at the later object a selection would
+  have to pick a member of each pair.
 group: forks-and-split-returns
 settings:
   construction:
-    text: Two sites r and w with an arrow a:r→w and retractions b_i:w→r indexed by unordered pairs
-      of atoms, subject only to b_i a=1_r. Use all finitely supported extension tables under simultaneous
-      permutations of atoms and arrow indices, evaluating at r.
+    text: >-
+      Let $D$ be a countably infinite set. There are two objects $r$ and $w$, an arrow $a:r\to w$,
+      and for each two-element subset $i$ of $D$ an arrow $b_i:w\to r$, with $b_i\circ a=1_r$ and
+      no other equations. So the arrows out of $r$ are $1_r$ and $a$; those out of $w$ are $1_w$,
+      the $b_i$ and the $a\circ b_i$. The individuals at both objects are the members of $D$, and
+      every arrow leaves them fixed. A permutation of $D$ acts on the individuals and on the
+      indices $i$, and so on the intensions of every type. The domains contain exactly the
+      intensions with finite [[external-support|support]]: those for which there is a finite
+      $J\subseteq D$ such that every permutation fixing each member of $J$ fixes the intension.
+      Every extension with finite support is the actual extension of some admitted intension.
+      Evaluation is at $1_r$. Each individual constant denotes a fixed member of $D$ and each
+      relational constant the intension that is true everywhere.
 sigma_scope: C(Σ), for any fixed set-sized typed nonlogical signature Σ; Intensional Choice at every
   admitted type and Plenitude at every admitted input and relational output type.
 arguments:

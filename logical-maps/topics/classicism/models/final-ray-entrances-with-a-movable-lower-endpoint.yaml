@@ -16,16 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Moving the lower endpoint of a source ray to the left makes a surjective entrance available
-  on every finite pin, giving Barcan at the root. A least point at the target produces an atom that
-  fails to be a self-atom.
+purpose: >-
+  A variation on [[ordered-erasures]] in which the segments have least points, placed below a root
+  whose order has none. It is designed to have [[barcan-r]] and [[modal-dot-three]] without
+  [[necessary-atoms-are-self-atoms-t]]. At the root any arrow agrees on a given finite pin with an
+  arrow onto the whole target order, which gives [[barcan-r]]; the least point at the target gives
+  an atom that is not a self-atom.
 group: cuts-and-initial-segments
 settings:
-  construction: A two-object action category. The root has only its identity loop. The other object has
-    the monoid of increasing isomorphisms between closed final rays of the nonnegative rationals. Entrances
-    are increasing isomorphisms from closed final rays of the rationals onto closed final rays of the
-    nonnegative rationals. Use finite restriction pins and equivariance under target units, at every relational
-    type.
+  construction: >-
+    There are two objects: a [[roots-and-entrances|root]] $R$, with order $\mathbb Q$, and $B$,
+    with order $\mathbb Q_{\ge0}$. The only loop at $R$ is the identity. The arrows from $B$ to
+    $B$ are the increasing bijections from a closed final ray $[c,\infty)$ of $\mathbb Q_{\ge0}$
+    onto another. The entrances $R\to B$ are the increasing bijections from a closed final ray
+    of $\mathbb Q$ onto one of $\mathbb Q_{\ge0}$. There are no arrows from $B$ to $R$.
+
+
+    At arrows into $B$ an entity must have a finite [[pinning|pin]], where agreement on a pin
+    includes agreement about which points are lost, and it must obey the
+    [[symmetry-constraint|symmetry constraint]] for the order automorphisms of $\mathbb
+    Q_{\ge0}$. A root entity's actual extension is arbitrary. Evaluate at $R$. Relational
+    constants denote bottom.
 sigma_scope: Pure and arbitrary signatures Σ, with singleton individual domains and bottom interpretations
   of relational constants.
 arguments:

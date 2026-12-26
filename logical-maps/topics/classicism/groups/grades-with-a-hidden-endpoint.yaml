@@ -1,22 +1,38 @@
 id: grades-with-a-hidden-endpoint
 name: Grades with a hidden endpoint
-about: Truncated ordinal addition through two successive tails imposes eventual equality of whole extensions
-  without displaying every limit separately.
-definition: Use the grades through $\omega+\omega$ with chronological ordinal addition capped at the
-  endpoint. Impose whole-extension stabilization along each of the two tails, with the second settling
-  to the endpoint. Use one site, one individual and top relations as names. {{grades}}
+about: >-
+  One object, with the ordinals up to $\omega+\omega$ as its arrows. An entity's extensions
+  stabilize along the finite ordinals and again along $\omega,\omega+1,\dots$, the second time to
+  its extension at the last ordinal $\Omega$. From the identity a value at $\Omega$ alone cannot
+  be tested, because $\Omega$ is a limit of other arrows; after moving to $\omega$ it can. So a
+  weakly rigid relation may stop being weakly rigid, although there is only one object, .3 holds
+  necessarily and every proposition settles. Compare the limit entrance of
+  [[advances-and-labelled-jumps]] and the shifts of [[atomic-tail]].
+definition: >-
+  There is one object with one individual. Each arrow has a *grade*, an ordinal at most
+  $\Omega=\omega+\omega$; grades compose by ordinal addition, the earlier arrow on the left, any
+  sum beyond $\Omega$ being $\Omega$. {{grades}} An entity of relational type assigns an extension
+  to each arrow, and transport is precomposition. It is admitted when there are a set $E$ and a
+  number $N$ such that its extension is $E$ at every arrow of finite grade at least $N$, and at
+  every arrow of grade $\omega+n$ with $n\ge N$ is the same as at $\Omega$. Relational constants
+  of Σ denote top and individual constants the one individual. Evaluate at the identity.
 parameters:
   grades:
-    text: The choice of grades.
+    text: The arrows of each grade.
     generate: true
     values:
       discrete:
-        label: discrete
-        text: Use one arrow per grade.
+        label: one arrow per grade
+        text: There is one arrow of each grade.
       rational:
-        label: rational
-        text: Below the endpoint decorate every grade by the rational unit interval and admit finite
-          step functions on each grade.
+        label: an interval of arrows per grade
+        text: >-
+          There is one arrow of grade $\Omega$. Below $\Omega$ an arrow is a pair $(d,k)$
+          of a grade and a rational number $k\in[0,1]$. The arrow $(d,k)$ followed by
+          $(e,l)$ is $(d+e,l)$ if $e>0$ and $d+e<\Omega$, and $(d,\min(k,l))$ if $e=0$;
+          the identity is $(0,1)$. An entity must also, at each grade, have an extension
+          that depends only on finitely many comparisons $k>q$ with $q$ rational and
+          $0<q<1$.
 order:
 - hidden-limit-discrete
 arguments:

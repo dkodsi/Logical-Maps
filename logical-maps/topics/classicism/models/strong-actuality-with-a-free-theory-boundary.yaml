@@ -16,13 +16,30 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: The unique return preserves a strong actual atom, but the proper retract separates two-hat
-  necessity from ND-necessity. Independent theory data at the boundary give signature Distinctness.
+purpose: >-
+  Adds exits to [[full-two-object-retract]], one family for each complete theory. The retraction
+  keeps Strong Actuality and Inextensible Comprehension while separating two-hat necessity from
+  ND-necessity, and the exits give Maximalism (signature Σ), since every unprovable identity is
+  denied at one of them.
 group: paired-sites-at-a-boundary-of-pure-theories
 settings:
-  construction: The two-object proper-retract category with unrestricted principal profiles and the irreversible
-    free theory boundary constructed below, evaluated at A. Each relational constant has top principal
-    profile and its own parameter as boundary coordinate.
+  construction: >-
+    There are two objects, $A$ with one individual and $B$ with two, an arrow $f$ from $A$ to
+    $B$ and an arrow $g$ back with $g\circ f=1_A$. The remaining objects are complete consistent
+    theories $U$ extending Classicism, in a language with many extra constants, in which every
+    true existential claim has a witness. The entities of $U$ are the closed terms of the
+    language, two being the same if $U$ says so, and its arrows to other theories are the
+    substitutions of closed terms for the extra constants that preserve the identities of $U$.
+    From $A$ and from $B$ there is an exit to $U$ for each way of assigning entities of $U$ to
+    the extra constants. Going first from $A$ to $B$ or back makes no difference to the exit,
+    and no arrow returns.
+
+
+    A relational entity at $A$ or $B$ consists of an arbitrary extension at each arrow to $A$ or
+    $B$ and a closed term, two terms being the same if Classicism proves them so. The term gives
+    the transports along the exits, by substitution. All individuals are carried to the value of
+    one fixed extra constant. The model is evaluated at $A$. Each constant of Σ has every tuple
+    in its extension at the arrows to $A$ and $B$, and an extra constant of its own as its term.
 sigma_scope: Any permitted signature Σ without individual constants, with distinct parameters for all its constants; both
   possibility schemas for all matching finite tuples and local comprehension at every indicated type.
 arguments:

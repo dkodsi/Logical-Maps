@@ -15,14 +15,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: At the retract an infinite weakly rigid extension survives, whereas stack tests force every
-  inextensible extension to be finite throughout. The finite exits prevent a necessary arithmetic structure.
+purpose: >-
+  Puts in front of an ultrafilter version of [[reduced-power-stack]] a stage whose entities look the
+  same after all moves of the stack, and adds sinks with finite domains. An infinite property is
+  weakly rigid at the first stage, but every inextensible relation is finite, necessarily, because
+  finiteness carries back from the stack along the return. At the sinks there are only finitely many
+  propositions, so Infinity is not necessary at any type.
 group: forecasts-and-stacks-with-returns
 meets:
   retract: The constant map h has extraction r. At B edit the A-component at the empty reduced word alone, keeping all terminal tags full. Entrance rows use the broad tree test.
 settings:
-  construction: At A use an independent current row, an entrance into a word stack and a sequence of finite
-    extensional exits. The stack returns to A and shares its exit values.
+  construction: >-
+    The [[core-and-stages|stages]] are $A$, where the model is evaluated, $B$, and infinitely many
+    [[terminals|sinks]] $E_0,E_1,\dots$, each the full one-world model on one individual. There is
+    one individual everywhere. A relational entity at $A$ consists of an extension at $A$, an
+    extension at $B$, and one entity of each $E_n$, all chosen independently. An entity at $B$
+    assigns, to each finite sequence of the moves $R$ (a [[loops-and-returns|return]]) and
+    $H_0,H_1,\dots$ ([[roots-and-entrances|entrances]]), an extension at $B$ and an $A$-entity, all
+    these $A$-entities having the same components at the sinks. An entrance followed at once by $R$
+    cancels. Two such tables are identified when they agree along a tree of sequences in which each
+    member has as continuations $R$ and $H_i$ for almost all $i$, in the sense of a fixed free
+    ultrafilter. The actual extension of a $B$-entity is what it assigns to the empty sequence.
+
+
+    The arrow $h:A\to B$ takes an entity to the table with the same value for every sequence, namely
+    its extension at $B$ and the entity itself. The arrow $r:B\to A$ gives the $A$-entity assigned
+    to the empty sequence, so $h$ followed by $r$ is the identity. A proposition is necessary at $A$
+    when it is true at $A$, at $B$ after $h$, and at every $E_n$.
 sigma_scope: any Σ
 arguments:
 - id: construction

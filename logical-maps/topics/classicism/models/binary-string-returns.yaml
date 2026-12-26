@@ -18,15 +18,28 @@ references:
   role: background
   locator: Appendix D, action models
 sigma_scope: Any Σ, interpreting individual constants by the unique individual and relational constants by top.
-purpose: Independent bit flips leave the propositional algebras atomic but prevent finite supports from
-  singling out a string on arbitrarily long levels. This defeats higher-type atomicity and Intensional
-  Choice even with Gallin Extensional Comprehension.
+purpose: >-
+  Varies [[reduced-power-retraction]] by a further object on the way back, entered by arrows that
+  correspond to finite binary strings. Mathematical Possibilism, Gallin Extensional Comprehension
+  and □Atomicity (type t) hold, while Atomicity fails at type $tt$ and Intensional Choice fails.
 group: split-cycles
 settings:
-  construction: From the root enter an ultrapower of the middle site. Its exits are finite
-    binary strings acted on by independent bit flips. A finite set of bit positions
-    supports each sequence of middle extensions at a fixed entrance. The individual
-    domain is a singleton throughout.
+  construction: >-
+    Worlds are of three kinds, visited in the order $r,s,v,r,\ldots$, and there is one individual.
+    An entity of relational type at $v$ consists of an extension and an entity of $r$. An entity at
+    $s$ consists of an extension, an extension $C_d$ at $v$ for each finite binary string $d$, and
+    an entity of $r$. An entity at $r$ consists of an extension and, for each $\ell\in\mathbb N$, a
+    sequence of pairs $(B_{\ell n},C_{\ell n})_n$ of an extension at $s$ and an extension at $v$;
+    sequences that agree for almost all $n$, by a fixed free ultrafilter on $\mathbb N$, are
+    identified. From $r$ there is an entrance for each $\ell$, to an ultrapower of $s$: at $n$ it
+    gives $B_{\ell n}$, with every $C_d$ equal to $C_{\ell n}$, and the entity of $r$ itself. From
+    $s$ there is an arrow to $v$ for each $d$, which gives $C_d$ and the entity of $r$; from $v$
+    one returns to that entity. Within an ultrapower $\ell$ and $d$ may vary with the index. For
+    each position $k$ there is a symmetry that changes the $k$th bit of every string that has one.
+    An entity of $s$ must be fixed by all combinations of these that leave some finite set of
+    positions alone, and for each $\ell$ one finite set must serve for all the $B_{\ell n}$.
+    Evaluation is at the initial $r$. Relational constants denote the intension that is true
+    everywhere.
 arguments:
 - id: binary-strings
   choice: uses

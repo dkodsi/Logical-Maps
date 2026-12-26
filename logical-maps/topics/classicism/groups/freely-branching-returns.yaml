@@ -1,23 +1,47 @@
 id: freely-branching-returns
 name: Freely branching returns
-about: Words of independent returns share the same predecessor after every entrance while the entrance
-  forecasts agree on ultrafilter trees.
-definition: Use return words over an alphabet including a letter for each syntactic test of a pure formula
-  at distinct names. Keep numerical entrance histories and compare forecasts on trees branching on a
-  set in a fixed free ultrafilter at each retained node. Interpret the names by gluing in witnesses on
-  their assigned returns. {{domain}}
+about: >-
+  These models are the ultrafilter version of [[reduced-power-stack]] with many returns in place of
+  one. All the returns undo an entrance, so they agree on whatever has just come in, but on other
+  entities they can differ freely. That freedom allows the constants of Σ to be [[gluing|glued]], so
+  that Logical Necessity holds, without disturbing the argument that inextensible and weakly rigid
+  relations are finite.
+definition: >-
+  There is one [[core-and-stages|stage]]. Let $L$ be a set of at least two letters, one for each way
+  of substituting distinct constants of Σ for the variables of a formula without constants. A
+  relational entity assigns to each finite word $w$ of letters an extension, a set of tuples of
+  entities, and a *forecast*. A forecast assigns extensions to nonempty finite sequences of natural
+  numbers; two are identified when they agree at every nonempty member of some tree of sequences in
+  which the one-step continuations of each member form a set in a fixed free ultrafilter. The actual
+  extension is the one at the empty word.
+
+
+  For each letter $l$ there is a [[loops-and-returns|return]], which gives the part of the table
+  from $l$ on. The [[roots-and-entrances|entrance]] at a number $n$ takes $x$ to an entity which
+  every return takes back to $x$; its extension is the forecast of $x$ at $n$ and the empty word,
+  and its forecast is the part of that forecast beyond $n$. A proposition is necessary when it is
+  true after any number of returns followed by almost any sequence of entrances. The constants are
+  glued: for each formula that is true of some entities, the constants substituted in it have, from
+  the corresponding letter on, the tables of such entities. The model is this structure evaluated as
+  it stands, not an [[action-model|action model]]. {{domain}}
 parameters:
   domain:
-    text: The choice of domain.
+    text: >-
+      The individuals, and the symmetries under which entities have support.
     generate: true
     values:
       symmetric:
         label: symmetric
-        text: Take individuals to be countably supported functions on return words with values in an
-          uncountable pointed set. Use all permutations fixing its distinguished point.
+        text: >-
+          Let $D$ be an uncountable set with a distinguished member $*$. An individual is a function
+          from words of letters to $D$; returns act on it as on tables, and an entrance gives it the
+          new value $*$ at the empty word. Individuals and relational entities are admitted when
+          they have a countable support under the permutations of $D$ that fix $*$
+          ([[external-support]]).
       singleton:
         label: singleton
-        text: Use a singleton value set and trivial group.
+        text: >-
+          There is one individual, and all such relational entities are admitted.
 order:
 - free-returns
 arguments:

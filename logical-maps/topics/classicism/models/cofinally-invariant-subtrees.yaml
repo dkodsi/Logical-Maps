@@ -16,14 +16,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Arbitrary current graphs give Relational Choice. An involution fixes the unordered pair on
-  almost all designated subtrees but fixes neither member, defeating Intensional Choice even with Logical
-  Necessity.
+purpose: >-
+  A restriction of a full model on a free monoid, compare [[full-free-monoid-glued-constants]], by
+  an involution of the individuals. It combines Logical Necessity, Relational Choice and Strong
+  Atomicity with the failure of Intensional Choice. Every actual extension is available, so
+  choices at one world can always be made. But after almost all designated letters an entity is
+  fixed by the involution, so nothing can necessarily select one member of an unordered pair.
 group: invariance-conditions-on-words
 settings:
-  construction: At the root of a full word tree require all but finitely many designated immediate subtrees
-    at each word to be fixed by an involution. Separate ordinary letters realize counterexamples for the
-    named universal formulas.
+  construction: >-
+    There is one object. The individuals form an infinite set $D$, large enough to give distinct
+    names to the individual constants, and $h$ is the involution of $D$ exchanging two elements
+    $1$ and $2$. The letters are the *designated* letters $b_0,b_1,\dots$, which send every
+    individual to a fixed element $0\neq1,2$, and a letter $(f,j)$ for each function $f:D\to D$
+    and each $j$ in a large index set, which acts on individuals as $f$. Extend $h$ to every
+    relational type: $hX$ has as actual extension the image under $h$ of that of $X$, has the
+    same transport as $X$ along each $b_n$, and along $(f,j)$ has the transport of $X$ along
+    $(f\circ h,j)$. An entity $X$ is admitted when, for every word $w$, its transport along $w$
+    and then $b_n$ is fixed by $h$ for all but finitely many $n$. The constants of Σ are
+    [[gluing|glued]]: individual constants denote distinct individuals, and each pure formula
+    and matching list of constants with a falsifying tuple has a letter $(f,j)$ of its own,
+    along which the constants take those values. Evaluate at the identity.
 sigma_scope: any Σ
 arguments:
 - id: construction

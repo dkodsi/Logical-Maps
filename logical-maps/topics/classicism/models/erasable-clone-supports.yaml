@@ -1,5 +1,5 @@
 id: erasable-clone-supports
-name: Erasable Cohen coordinates with a nonstandard terminal
+name: Erasable Cohen coordinates with a nonstandard sink
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -16,14 +16,45 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Deleting a coordinate erases its contribution to the support of a name. This leaves the terminal
-  as the only site with real number structures, so second-order analysis is necessary even though the
-  two sites disagree on arithmetic.
-definition: A two-object action model. The first object has a monoid of cofinite injections of infinitely
-  cloned Cohen coordinates, with finite-support tables whose transported names lose the support of deleted
-  coordinates. It has one absorbing exit to a classical Henkin terminal with nonstandard arithmetic.
-  Individuals are constant, and the terminal component of a relational entity is part of its literal
-  identity.
+purpose: >-
+  Designed to combine Necessity of Second-Order Analysis and □Boolean Completeness($t$) with a
+  failure of Necessity of Arithmetic. The base object and the only other object disagree about
+  arithmetic. Only the other object has real number structures: at the base object, an entity
+  must stop depending on a Cohen real once the index points standing for it have been deleted,
+  and this leaves no entities to represent all the sets of numbers available there.
+  [[cohen-cuts]] also combines deletion of index points with an absorbing arrow into a
+  nonstandard sink.
+definition: >-
+  There are two objects, the base object $o$ and a sink $h$. The sink is the full type hierarchy
+  over the natural numbers, as built inside a countable model of Zermelo set theory with Choice
+  in which that theory is said to be inconsistent. So $h$ is an [[terminals|extensionalist
+  sink]] with nonstandard numbers. The individuals at both objects are the numbers of that
+  model, and every arrow fixes them.
+
+
+  The loops at $o$ act on the set $\omega\times\omega$ of [[words-and-coefficients|index
+  points]]. The point $(i,j)$ is the $j$-th *copy* of the *label* $i$, and each label $i$ has a
+  Cohen real $c_i$. The loops are the injections of $\omega\times\omega$ into itself that
+  preserve labels and miss only finitely many points; the points missed count as deleted.
+  Following $m$ by $n$ gives the injection $m\circ n$. There is one arrow $d$ from $o$ to $h$,
+  which [[loops-and-returns|absorbs]] every loop at $o$, and no arrow back.
+
+
+  A relational entity at $o$ consists of an arbitrary entity of $h$, to which $d$ carries it,
+  and an extension at each loop $m$, specified by a name for the forcing that adds the reals
+  $c_i$. For some finite set $S$ of index points, the *support*, three conditions must hold.
+  First, the extensions are [[symmetry-constraint|symmetric]] under the invertible loops.
+  Secondly, what the entity becomes under $m$ depends only on which points of $S$ are deleted
+  and where the others came from. Thirdly, what it becomes is unchanged, apart from the
+  corresponding renaming, by any permutation of the labels and their reals that fixes the labels
+  of the points of $S$ that have not been deleted. So once all the copies of $i$ in $S$ have
+  been deleted, the entity can no longer depend on $c_i$.
+
+
+  The model is evaluated at the identity of $o$, and relational constants denote the top element
+  of their type. The construction is carried out in a forcing extension of the universe; that
+  ZFC proves the existence of a model with the same verdicts follows by the completeness
+  theorem.
 sigma_scope: All types and all instances of the positive schemas; arithmetic disagreement at e. Any
   signature of relational constants, interpreted by tops.
 arguments:

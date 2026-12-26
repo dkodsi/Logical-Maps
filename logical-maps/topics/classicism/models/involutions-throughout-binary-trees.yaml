@@ -15,13 +15,27 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-purpose: Disjoint subtrees realize simultaneous witnesses and injectivity of precomposition lifts every
-  argument for Barcan. A reversible flip at every node defeats McKinsey’s axiom and makes some truths
-  fail to be ND-necessary.
+purpose: >-
+  Multiplies the trees of [[ultraproduct-finite-binary-trees]] by a group of order two, so that
+  every object has a reversible loop. □BF, Finitude and Witnessed Possibility hold together with
+  the failure of McKinsey and of Truths are ND-necessary: the loop can always be undone, so a
+  truth it destroys can always be regained.
 group: trees-for-simultaneous-witnessing
 settings:
   construction:
-    text: Use the third tree construction with an involution at every vertex.
+    text: >-
+      The objects are the vertices of a finite perfect binary tree. An arrow from a vertex to
+      a descendant, or to itself, is a pair of that descendant and an element of the group of
+      order two; composition adds the group elements. So each vertex has a loop that is its
+      own inverse, and two arrows to each descendant. There is one individual, and every
+      intension of relational type is admitted, so this is a [[full-action-models|full action
+      model]], evaluated at the root.
+
+
+      Any finite list of instances of Witnessed Possibility holds in a tall enough tree under
+      a suitable interpretation of Σ, copying the witnesses onto disjoint subtrees. The model
+      is a Henkin ultraproduct of these trees, as the list and the height grow, and is not
+      itself an action model.
 sigma_scope: any Σ
 arguments:
 - id: construction
