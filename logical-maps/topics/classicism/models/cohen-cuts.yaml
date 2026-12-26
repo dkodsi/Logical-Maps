@@ -1,7 +1,27 @@
 id: cohen-cuts
 name: Coloured cofinite cuts with an arithmetic exit
-group: incoming-generic-labelled-classes
+group: generic-labelled-classes
 settings:
+  source:
+    text: >-
+      The source is the base object $o$. Let $M$ be a countable transitive model of enough of ZFC, and let $A$
+      be a countably infinite set of [[words-and-coefficients|index points]]. A generic filter partitions $A$
+      into infinitely many infinite classes and gives each class its own Cohen real; call this real the
+      *colour* of the points in the class. The loops at $o$ are the colour-preserving bijections from a
+      cofinite subset of $A$ onto the whole of $A$. A loop thus deletes finitely many points and rearranges
+      the rest. Loops compose as partial maps.
+  entrances:
+    text: >-
+      An arrow $j$ leads from $o$ to an object $K$ whose only arrows are its own loops, and $j$
+      [[loops-and-returns|absorbs]] every loop at $o$, so $jh=j$. The last paragraph describes $K$, and says
+      whether there is a second arrow of this kind.
+  individuals:
+    text: >-
+      The individuals are the same at every object, and every arrow fixes them.
+  sigma:
+    text: >-
+      Constants of type $e$ denote a fixed individual, and relational constants denote the top element of
+      their type.
   construction: disagreement
 parameters:
   construction:
@@ -67,35 +87,17 @@ purpose: >-
   that Necessity of Arithmetic and Arithmetic Necessitism can fail together, or either without the other.
 sigma_scope: any Σ
 definition: >-
+  An entity at $o$ of a relational type consists of an arbitrary entity of $K$, to which $j$ carries it
+  (and likewise for the second arrow, if there is one), and a table in $M$ assigning Boolean values to
+  tuples of arguments at each loop. The table must be [[pinning|finitely pinned]]: for some finite
+  $F\subseteq A$, its values at $h$ depend only on which points of $F$ the loop $h$ deletes and where it
+  sends the others. It must also be [[symmetry-constraint|symmetric]] under the permutations of $A$, which
+  act on the Boolean values too, and it must respect identity of arguments. The generic filter turns the
+  Boolean values into extensions, and two entities are identified if they then have the same extensions at
+  all loops and are carried to the same entities at the sinks.
+
+
   {{construction}}
-
-
-  **The loops.** Let $M$ be a countable transitive model of enough of ZFC, and let $A$ be a countably
-  infinite set of [[words-and-coefficients|index points]]. A generic filter partitions $A$ into infinitely
-  many infinite classes and gives each class its own Cohen real; call this real the *colour* of the points
-  in the class. The base object $o$ has as its loops the colour-preserving bijections from a cofinite
-  subset of $A$ onto the whole of $A$. A loop thus deletes finitely many points and rearranges the rest.
-  Loops compose as partial maps.
-
-
-  **The sinks.** An arrow $j$ leads from $o$ to an object $K$ whose only arrows are its own loops, and
-  $j$ [[loops-and-returns|absorbs]] every loop at $o$, so $jh=j$. The setting describes $K$, and says
-  whether there is a second arrow of this kind. The individuals are the same at every object, and every
-  arrow fixes them.
-
-
-  **Relational entities.** An entity at $o$ consists of an arbitrary entity of $K$, to which $j$ carries
-  it (and likewise for the second arrow, if there is one), and a table in $M$ assigning Boolean values
-  to tuples of arguments at each loop. The table must be [[pinning|finitely pinned]]: for some finite
-  $F\subseteq A$, its values at $h$ depend only on which points of $F$ the loop $h$ deletes and where
-  it sends the others. It must also be [[symmetry-constraint|symmetric]] under the permutations of $A$,
-  which act on the Boolean values too, and it must respect identity of arguments. The generic filter turns
-  the Boolean values into extensions, and two entities are identified if they then have the same extensions
-  at all loops and are carried to the same entities at the sinks.
-
-
-  The model is evaluated at the identity of $o$. Constants of type $e$ denote a fixed individual, and
-  relational constants denote the top element of their type.
 meets:
   crossing-persistent-propositions: >-
     For two index points $a$ and $b$, the proposition true at the loops that delete $a$ and at the sinks,

@@ -1,7 +1,20 @@
 id: class-erasures
 name: Stack with erasures of sites in equivalence classes
-group: incoming-partial-class-isomorphisms-with-maximalist-exits
-settings: {}
+group: partial-class-isomorphisms-with-maximalist-exits
+settings:
+  points: classes
+  core:
+    text: >-
+      Here $\kappa=\aleph_0$, so there are $\aleph_1$ classes of size $\aleph_1$. An *erasure* is an
+      isomorphism from a part of this structure, whose complement is countable, onto the whole of it. Erasures
+      compose as partial maps, so a point is erased by a composite if either step erases it. A loop pairs an
+      erasure with a word in letters $H_0,H_1,\dots$, called entrances, and $R$, called the return; read from
+      left to right, an $H_i$ immediately followed by $R$ cancels.
+  profiles: classes
+  exits:
+    text: >-
+      The individuals are the natural numbers. There are no other objects, and so no entrances in the sense
+      just described.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -27,25 +40,10 @@ purpose: >-
   the erasures let a symmetry move the class chosen by a proposed transversal.
 sigma_scope: any Σ
 definition: >-
-  Fix an infinite structure of [[words-and-coefficients|index points]], which are not individuals. An
-  *erasure* is an isomorphism from a part of the structure onto the whole of it. Erasures compose as partial
-  maps, so a point is erased by a composite if either step erases it. An entity of relational type assigns
-  to each outgoing arrow an extension over the domains at its target. It must have a [[pinning|pin]],
-  where agreement on a pin includes agreement about which points are erased, and it must obey the [[symmetry-constraint|symmetry
-  constraint]] for the automorphisms of the structure.
-
-
-  There is one object. The structure is a set of size $\aleph_1$ with an equivalence relation having $\aleph_1$
-  classes of size $\aleph_1$. An erasure removes any countable set of points. An arrow pairs an erasure
-  with a word in letters $H_0,H_1,\dots$ and $R$; read from left to right, an entrance $H_i$ immediately
-  followed by the return $R$ cancels. Pins are countable. The individuals are the natural numbers, fixed
-  by all arrows.
-
-
-  This is not literally an [[action-model]]. Two assignments of extensions count as the same entity when
-  they agree on a *broad tree* of words: one containing the empty word and, with each word in it, that
-  word followed by $R$ and by $H_i$ for almost all $i$, in the sense of a fixed free ultrafilter. Relational
-  constants denote top.
+  Agreement on a pin includes agreement about which points are erased. This is not literally an
+  [[action-model]]. Two assignments of extensions count as the same entity when they agree on a *broad
+  tree* of words: one containing the empty word and, with each word in it, that word followed by $R$ and
+  by $H_i$ for almost all $i$, in the sense of a fixed free ultrafilter. Relational constants denote top.
 meets:
   fixed-infinite-individuals: The individuals are the natural numbers, fixed by all arrows.
   infinitely-many-propositions: >-

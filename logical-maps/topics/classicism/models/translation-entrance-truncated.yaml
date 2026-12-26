@@ -1,7 +1,31 @@
 id: translation-entrance-truncated
 name: Stage translations at an entrance
-group: incoming-integer-stages
+group: integer-stages
 settings:
+  coordinates: doublets-and-singletons
+  individuals: one-individual
+  arrows:
+    text: >-
+      The coefficients are those of [[truncated-paired-stages]] or of [[symmetric-integer-paired-stages]], as
+      stated at the end.
+  words:
+    text: >-
+      Each arrow is also decorated by a word of a free monoid, as there.
+  pins: countable
+  equivariance:
+    text: >-
+      Whether a symmetry condition is imposed also depends on which of the two it is.
+  point:
+    text: >-
+      There is one further object $r$, with one arrow $h_n$ to each stage $n$, and no arrow back; every arrow
+      $f$ from stage $n$ to stage $m$ gives $f\circ h_n=h_m$. An entity of relational type at $r$ consists of
+      an arbitrary actual extension and one extension at stage $0$ that is unchanged by the symmetries of that
+      stage; its extension at stage $m$ is the translate of this by $m$, translation by any integer being an
+      automorphism of the stages. Evaluate at $r$.
+  sigma:
+    text: >-
+      The individual constants of Σ denote the one individual and the relational constants denote the top
+      elements.
   stages: truncated
 parameters:
   stages:
@@ -44,14 +68,7 @@ purpose: >-
   hold, while at the stages 5-necessity, two-hat necessity and ND-necessity remain three different operators.
   The choice of stages decides whether Atomicity or Boolean Completeness is necessary.
 definition: >-
-  Start from a model whose objects, the stages, are the integers, and in which translation by any integer
-  is an automorphism. Replace its individuals by a single one, keeping the points on which the arrows
-  act for use in [[pinning|pinning]] the relational entities. Add an object $r$ with one arrow $h_n$ to
-  each stage $n$, and no arrow back; every arrow $f$ from stage $n$ to stage $m$ gives $f\circ h_n=h_m$.
-  An entity of relational type at $r$ consists of an arbitrary actual extension and one extension at stage
-  $0$ that is unchanged by the symmetries of that stage; its extension at stage $m$ is the translate of
-  this by $m$. Evaluate at $r$. The individual constants of Σ denote the one individual and the relational
-  constants denote the top elements. {{stages}}
+  {{stages}}
 meets:
   one-individual: There is a single individual at every object, by definition.
   actual-world-isolated: >-

@@ -1,7 +1,20 @@
 id: partial-block-isomorphisms-with-a-principal-return
 name: Partial block isomorphisms with returns
-group: incoming-atomic-partial-injection-and-multiset-returns
+group: atomic-partial-injection-and-multiset-returns
 settings:
+  stages: partial-blocks
+  coefficients:
+    text: >-
+      No additional coefficient parameter is used.
+  returns: one
+  case:
+    text: >-
+      The individuals of the root form a set $I$ containing $0$; those of the stage are $I$ together with the
+      members of the blocks. The entrance is the inclusion, and the return sends the new individuals to $0$
+      and fixes the rest.
+  point:
+    text: >-
+      Evaluate at the root.
   return: principal
 parameters:
   return:
@@ -11,14 +24,15 @@ parameters:
       principal:
         label: principal
         text: >-
-          Here $I$ is countably infinite, and there is one arrow $H:R\to V$, the inclusion. It satisfies
+          Here $I$ is countably infinite, and the entrance is one arrow $H:R\to V$. It satisfies
           $JH=1$, and $fH=H$ and $Jf=J$ for every ordinary $f$. This is an [[action-model|action model]].
       free:
         label: free
         text: >-
-          Here $I=\{0\}$, and there are arrows $H_n:R\to V$ for all $n\in\mathbb N$, each satisfying $JH_n=1$
-          and $fH_n=H_n$ for every ordinary $f$. Two entities at $R$ are identified if they have the same
-          extension there and their extensions at $H_n$ are the same for almost all $n$, according to
+          Here $I=\{0\}$, and the one entrance described above is replaced by arrows $H_n:R\to V$ for all
+          $n\in\mathbb N$, each satisfying $JH_n=1$ and $fH_n=H_n$ for every ordinary $f$. An entity at $R$ has an
+          arbitrary extension there and an invariant extension at each $H_n$; but two entities are identified if they have the same
+          extension at $R$ and their extensions at $H_n$ are the same for almost all $n$, according to
           a fixed free ultrafilter on $\mathbb N$. So this is a model with [[reduced-returns|reduced returns]],
           not literally an [[action-model|action model]]: what is necessary at $R$ is what is true there
           and after almost all the $H_n$.
@@ -48,20 +62,10 @@ purpose: >-
   at the second object. The first version also has □Inextensible Comprehension; in the second, an ultrafilter
   on the arrows out of the evaluation point makes every weakly rigid or inextensible relation there finite.
 definition: >-
-  There are two objects, $R$ and $V$. The individuals of $R$ form a set $I$ containing $0$; those of $V$
-  are $I$ together with countably many countably infinite blocks of new individuals. The *ordinary* arrows
-  from $V$ to itself fix the members of $I$, send some of the new individuals to $0$, and send the others
-  one-to-one to new individuals, two of them into the same block if and only if they were in the same
-  block. The [[loops-and-returns|return]] $J:V\to R$ sends the new individuals to $0$ and fixes the rest.
-  {{return}}
+  We write $R$ for the root $r$, $V$ for the stage and $J$ for the return. {{return}}
 
 
-  At $R$ the extension of an entity is arbitrary, and its extensions after an arrow to $V$ must be invariant
-  under the permutations of the new individuals that permute the blocks. At $V$ an entity consists of
-  extensions at the ordinary arrows, [[symmetry-constraint|symmetric]] under those permutations and [[pinning|pinned
-  down]] by finitely many new individuals, and, independently, an arbitrary admitted entity at $R$ to
-  which $J$ sends it. Evaluation is at $R$. Individual constants denote $0$ and relational constants the
-  universal relation.
+  Individual constants denote $0$ and relational constants the universal relation.
 meets:
   infinitely-many-individuals-everywhere:
     when:
@@ -114,6 +118,10 @@ meets:
   crossing-persistent-propositions-somewhere: >-
     At $V$, for two of the new individuals, the propositions that the one and that the other has been
     sent to $0$, both true after a return to $R$.
+  designated-split-root:
+    when: {return: principal}
+    text: >-
+      The evaluation point is the root, and there is one entrance.
 arguments:
   - id: case-principal
     when:

@@ -1,7 +1,21 @@
 id: trace-cover
 name: Observations of a settling component
-group: incoming-sequence-covers
+group: sequence-covers
 settings:
+  base:
+    text: >-
+      The old model has two objects, $S$ and $K$. The object $K$ has the natural numbers under addition as
+      loops, and an entity of relational type there is any sequence of extensions that is eventually constant.
+      Let $M$ be the union of a Cantor space and one isolated point $*$. The object $S$ has an arrow to $K$
+      for each point of $M$, which absorbs the loops of $K$; so an entity at $S$ is an arbitrary actual
+      extension together with an extension $f(d)$ at $K$ for each $d\in M$, constant in time, and we require
+      $f$ to be locally constant. Take $u=S$, and $K$ as the one target. Fix a sequence $d_0,d_1,\dots$
+      meeting every nonempty open subset of $M$ infinitely often; the old arrow to be copied by the $n$th new
+      entrance is the one for $d_n$.
+  individuals:
+    text: >-
+      Every object has the same set of individuals, of the cardinality of the continuum, fixed by every arrow.
+      One of them is designated.
   observations: dense
 parameters:
   observations:
@@ -43,17 +57,8 @@ purpose: >-
   at $K$ is unrestricted there but must be constant for entities of the root, so that BF (type t) fails
   at the root itself.
 definition: >-
-  Every object has the same set of individuals, of the cardinality of the continuum, fixed by every arrow.
-  The object $K$ has the natural numbers under addition as loops, and an entity of relational type there
-  is any sequence of extensions that is eventually constant. Let $M$ be the union of a Cantor space and
-  one isolated point $*$. The object $S$ has an arrow to $K$ for each point of $M$, which absorbs the
-  loops of $K$; so an entity at $S$ is an arbitrary actual extension together with an extension $f(d)$
-  at $K$ for each $d\in M$, constant in time, and we require $f$ to be locally constant. Fix a sequence
-  $d_0,d_1,\dots$ meeting every nonempty open subset of $M$ infinitely often. The root $R$ has one arrow
-  to $S$, and arrows $y_n:R\to K$ ($n\in\mathbb N$) whose composites with the loops are all distinct.
-  An entity at $R$ has an arbitrary actual extension, any whole value at $S$, and whole values along the
-  $y_n$ of which all but finitely many are the constant sequence $f(d_n)$. {{observations}} Relational
-  constants of Σ denote top and individual constants one fixed individual. Evaluate at $R$.
+  Write $R$ for the root and $y_n:R\to K$ for the entrances $b^v_n$. So the whole values of an entity
+  along the $y_n$ are, with finitely many exceptions, the constant sequences $f(d_n)$. {{observations}}
 meets:
   actual-world-isolated-everywhere: >-
     At every object the proposition true at the identity alone is admitted, since the actual extension

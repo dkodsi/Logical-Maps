@@ -56,7 +56,7 @@ about: >-
   are an object with ever more [[terminals|sinks]] after it, and a root is placed in front of their
   ultraproduct, so that Potential Infinity of propositions holds there without Possible Infinity.
 definition: >-
-  {{factor-models}} {{exits}}, with sorts for the arrows and for
+  {{factor-models}} Regard each factor as a many-sorted first-order structure, with sorts for the arrows and for
   each type, composition, transport, application, the logical constants, the constants of Σ, and a predicate
   on the sort of $t$ for truth at the evaluation point. By Łoś's theorem a first-order sentence holds in the
   ultraproduct of the factors over $U$ iff it holds in $U$-many factors. The conditions on a model of C
@@ -88,33 +88,6 @@ parameters:
           object. $U$ is a nonprincipal ultrafilter on the positive integers.
         label: countably many worlds
         brief: full S5 models with countably many worlds and n individuals
-  exits:
-    text: Optional group exits from the leaves before taking the ultraproduct.
-    generate: true
-    default: bare
-    values:
-      bare:
-        label: no additional exits
-        text: Regard each factor as a many-sorted first-order structure
-      periodic:
-        label: periodic exits
-        requires: [finite-witness-tree]
-        text: >-
-          Give each leaf a copy of the periodic integer
-          action of [[witness-tree-with-collapsed-periodic-leaves]]. Use entrances labelled by
-          $\mathbb Z/k\mathbb Z$, where $k$ is a common period of the chosen terminal witness
-          tuples for the finite list. An ancestor carries a terminal table fixed by
-          $k\mathbb Z$. Regard each enlarged factor as a many-sorted first-order structure
-      hyperfinite:
-        label: hyperfinite and finite cyclic exits
-        requires: [finite-witness-tree]
-        text: >-
-          Give each leaf the ultraproduct of finite cyclic actions from
-          [[absorbing-entrance-hyperfinite-group]] with a single entrance, requiring an
-          invariant terminal value. For each listed matrix realized there, also attach a
-          finite cyclic factor realizing it. Label these latter entrances by the whole
-          finite group at that site, allowing arbitrary terminal values. Regard each enlarged
-          factor as a many-sorted first-order structure
   assembly:
     text: How the model is built from the ultraproduct, and where it is evaluated.
     values:
@@ -134,13 +107,6 @@ parameters:
         brief: every constant of Σ denotes the top element of its type
         meets:
           sigma-top: This is the interpretation.
-
-conditions:
-- id: finite-witness-tree
-  text: >-
-    The factors have a finite perfect binary tree of ordinary sites with singleton
-    individuals. A finite list of signature requests is fixed before choosing tree
-    height and interpreting the names on disjoint subtrees.
 
 # Ordered 2 December 2026: Astra's finite-world ultraproduct first, then the countable-world variant; then
 # the Codex models of 26–27 November: the binary trees, the retracts (whose transfer follows the trees), the

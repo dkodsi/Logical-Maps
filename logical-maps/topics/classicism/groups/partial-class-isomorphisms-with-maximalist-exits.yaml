@@ -18,10 +18,16 @@ about: >-
   copies of the pinned-substitution root [[coalesced-pinned-substitutions-root]], with
   [[terminals|locally constant sections]]; that family together with a [[terminals|Stone catalogue]] as in
   [[stone-terminal-maximalist]]; or one old Possibility+ point with a Stone catalogue.
+
+
+  Two members change the core further. In [[partial-filtered-linear-isomorphisms-with-sink-exits]] the
+  index points form a vector space with a distinguished subspace, whose cosets play the part of the
+  classes, and pins are finite, which gives Grz. [[class-erasures]] has no entrances to old models: each
+  loop also carries a word of entrances and returns, and entities are compared modulo an ultrafilter as in
+  [[linear-atomic-stack]], so it is not literally an [[action-model|action model]].
 definition: >-
-  A new point has [[core-and-stages|core]] loops built from partial injections of κ⁺ auxiliary classes of
-  size κ⁺ of [[words-and-coefficients|index points]], for an infinite κ. {{core}} Core relation profiles are
-  left-equivariant under the class automorphisms and [[pins-and-supports|pinned]] on at most κ index points.
+  A new point has [[core-and-stages|core]] loops built from partial
+  injections of a set of [[words-and-coefficients|index points]]. {{points}} {{core}} {{profiles}}
   All core loops act identically on the individuals. Each [[roots-and-entrances|entrance]]
   [[loops-and-returns|absorbs]] the core loops, and at each relational type the entrance coordinates of a
   relation are independent of its extensions at core arrows and are fixed by core transport. {{exits}} Evaluate at the core
@@ -44,7 +50,23 @@ order:
 - partial-class-isomorphisms-with-atomless-maximalist-exits
 - partial-class-isomorphisms-with-maximalist-and-stone-exits
 - stone-terminals-over-bounded-partial-injections
+- partial-filtered-linear-isomorphisms-with-sink-exits
+- class-erasures
 parameters:
+  points:
+    text: The structure on the index points.
+    values:
+      classes:
+        text: The index points are divided into κ⁺ auxiliary classes of size κ⁺, for an infinite κ.
+        brief: κ⁺ classes of κ⁺ index points.
+  profiles:
+    text: The symmetries and the size of pins.
+    values:
+      classes:
+        text: >-
+          Core relation profiles are left-equivariant under the class automorphisms and
+          [[pins-and-supports|pinned]] on at most κ index points.
+        brief: Symmetric under the class automorphisms, with pins of size at most κ.
   core:
     text: The core loops.
     values:
@@ -125,6 +147,7 @@ arguments:
     the exits. Every member then has a preimage and after losing the pin the relation stays
     empty. Liveness of a truth's pin witnesses its ND-necessity.
 - id: two-pins
+  when: {core: [class-isomorphisms, bounded-tagged]}
   fails: [transversal-r, transversal-choice-r, relational-choice-r, actuality]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'

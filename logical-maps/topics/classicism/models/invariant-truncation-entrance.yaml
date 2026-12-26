@@ -1,7 +1,36 @@
 id: invariant-truncation-entrance
 name: Synchronized truncations with a free entrance
-group: incoming-integer-stages
+group: integer-stages
 settings:
+  coordinates:
+    text: >-
+      The points at an integer $a$ are an *anchor* and, in each coordinate $i\in\mathbb Z$, points
+      $0,1,2,\dots$ and, if $i\le a$, a further point $\infty$.
+  individuals: points
+  arrows:
+    text: >-
+      Arrows between integers fix the anchor and preserve coordinates. They are the inclusions $a\to b$ for
+      $a\le b$, and truncations: for some $n$, every ordinary point below $n$ is fixed, and in each coordinate
+      everything else goes to one chosen point, ordinary and at least $n$, or $\infty$ where present.
+  words: none
+  pins:
+    text: >-
+      Entities at the integers are the [[pinning|finitely pinned]] ones, a pin being a finite set of
+      individuals.
+  equivariance: none
+  point:
+    text: >-
+      There are two further objects, a sink $T$ and a root $R$. Each integer has one arrow to $T$, which has
+      one individual, only its identity as a loop, and the full hierarchy; the extensions of an entity of an
+      integer at the arrow to $T$ are unrestricted. The root has one individual, sent to the anchor. Its loops
+      are the words of a free monoid on a given alphabet, and for each word it has one arrow to each integer
+      and one to $T$; following these by an arrow $a\to b$ gives the arrow to $b$ with the same word. An
+      entity at $R$ has arbitrary extensions at the words, and at the arrows to the integers extensions that
+      correspond under the translation taking each object $a$ and coordinate $i$ to $a+1$ and $i+1$. Evaluate
+      at $R$.
+  sigma:
+    text: >-
+      The alphabet, and the interpretation of the constants, are as follows.
   construction: empty
 parameters:
   construction:
@@ -12,12 +41,12 @@ parameters:
       empty:
         label: trivial loops
         text: >-
-          In the construction described below the alphabet is empty, so the root has only its identity
+          The alphabet is empty, so the root has only its identity
           as a loop.
       letters:
         label: witness letters
         text: >-
-          In the construction described below the alphabet has a letter for each pure formula and matching
+          The alphabet has a letter for each pure formula and matching
           list of distinct constants of Σ for which some tuple of entities at the root is a witness. The
           constants are [[gluing|glued]]: along that letter they take the values of a chosen witness,
           and elsewhere relational constants have empty extensions.
@@ -52,20 +81,6 @@ purpose: >-
   holds.
 definition: >-
   {{construction}}
-
-
-  The objects are the integers, a sink $T$ and a root $R$. The individuals of an integer $a$ are an *anchor*
-  and, in each coordinate $i\in\mathbb Z$, points $0,1,2,\dots$ and, if $i\le a$, a further point $\infty$.
-  Arrows between integers fix the anchor and preserve coordinates. They are the inclusions $a\to b$ for
-  $a\le b$, and truncations: for some $n$, every ordinary point below $n$ is fixed, and in each coordinate
-  everything else goes to one chosen point, ordinary and at least $n$, or $\infty$ where present. Each
-  integer has one arrow to $T$, which has one individual, only its identity as a loop, and the full hierarchy.
-  Entities at the integers are the [[pinning|finitely pinned]] ones, a pin being a finite set of individuals.
-  The root has one individual, sent to the anchor. Its loops are the words of a free monoid on a given
-  alphabet, and for each word it has one arrow to each integer and one to $T$; following these by an arrow
-  $a\to b$ gives the arrow to $b$ with the same word. An entity at $R$ has arbitrary extensions at the
-  words, and at the arrows to the integers extensions that correspond under the translation taking each
-  object $a$ and coordinate $i$ to $a+1$ and $i+1$. Evaluate at $R$.
 meets:
   extensionally-full: >-
     At every object every set of tuples is an actual extension. At an integer, the entity with that extension

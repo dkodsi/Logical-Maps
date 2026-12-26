@@ -9,8 +9,8 @@ about: >-
   Bacon's full Boolean-valued models (Could the truths of mathematics have been different?, online
   appendix §B.2). These are not [[action-model|action models]]: every type has a single domain, the
   full function-space hierarchy over the individuals with the propositions the elements of a complete
-  Boolean algebra $B=\mathbf 2\times A$, quantifiers taking meets and joins and identity crisp; $\Box p$
-  is the claim that $p$ is top. Truth is evaluated at the atom $(1,0_A)$, so the model looks from a
+  Boolean algebra $B$, in most members $\mathbf 2\times A$, quantifiers taking meets and joins and identity crisp; $\Box p$
+  is the claim that $p$ is top. In those members truth is evaluated at the atom $(1,0_A)$, so the model looks from a
   two-valued point, where the set theory is that of the universe the construction is carried out in,
   towards the possibilities of $A$, where it is that of the forcing extension by $A$. So claims about the
   reals that the forcing changes, such as CH or the constructibility of every real, can be made
@@ -36,24 +36,33 @@ about: >-
   on the universe.
 
 
+  In three members the algebra need not have a two-element factor.
+  [[homogeneous-cohen-model-with-witnessed-evaluation]] uses the Cohen algebra alone, whose symmetries
+  settle every closed sentence. [[two-atomless-coordinates-without-new-reals]] and
+  [[two-atomless-forcings-with-the-same-analysis-and-different-ch]] take products of two algebras, so that
+  CH is contingent although, in the first and in the main version of the second, propositions are
+  necessarily atomless. With no designated atom, truth is membership in an ultrafilter that contains, with
+  each existential statement, some instance of it. In [[two-atomless-coordinates-without-new-reals]] these
+  are generic ultrafilters over a countable universe, and taken as worlds they present the same structure
+  as an action model.
+
+
 # Bacon's full Boolean-valued models (Could the truths of mathematics have been different?, online
 # appendix §B.2). Made a group on 25 October 2026 by Claude Opus 5.5 (Anthropic), prompted by Cian
 # Dorr, so that the universe in which a member is built can be varied: each member is recorded as a
 # construction in ZFC, and its variant carried out inside Gödel's L is generated. Each member keeps
 # its own file, id and arguments; the member's definition is its setting for `construction`, its
 # text unchanged.
-
 # Revised 25 December 2026 (OpenAI Codex, prompted by Daniel Kodsi). The members
 # now specify the algebra, the individuals and the signature separately. The
 # universe parameter still generates exactly the earlier variants. The two new
 # members use the same designated atom and full domains at all types.
 definition: >-
-  Work in the indicated universe. {{algebra}} {{individuals}} Set
-  $B=\mathbf 2\times A$, $D_t=B$ and $D_{\sigma\tau}=D_\tau^{D_\sigma}$ for each
+  Work in the indicated universe. {{algebra}} {{individuals}}
+  {{evaluation}} Set $D_t=B$ and $D_{\sigma\tau}=D_\tau^{D_\sigma}$ for each
   admitted type $\sigma\tau$ with $\tau\ne e$. Use ordinary application and abstraction,
   Boolean connectives, meets and joins for the quantifiers, and crisp identity at every type.
-  Thus $\Box p$ has value $\top$ if $p=\top$ and $\bot$ otherwise. Evaluate at the atom
-  $a=(1,0_A)$, so truth means that the first coordinate is $1$. {{signature}}
+  Thus $\Box p$ has value $\top$ if $p=\top$ and $\bot$ otherwise. {{signature}}
 
 
   {{universe}}
@@ -102,6 +111,19 @@ parameters:
           on $\omega_1$, adding a Cohen subset of $\omega_1$.
         meets:
           adds-no-countable-sequences: Countable partial functions from $\omega_1$ to 2 form a countably closed forcing.
+  evaluation:
+    text: Whether the algebra has a two-element factor, and what truth is.
+    values:
+      atom:
+        text: >-
+          Set $B=\mathbf 2\times A$, and evaluate at the atom $a=(1,0_A)$, so truth means that the first coordinate is $1$.
+      ultrafilter:
+        text: >-
+          Set $B=A$. To obtain ordinary truth values, pass to a countable elementary substructure of the structure
+          described next, and choose an ultrafilter on its algebra which, whenever it contains the value of an existential
+          statement with parameters from the substructure, also contains the value of some instance. A proposition
+          is true when it belongs to the ultrafilter, and necessary when it is top. The set of all such
+          ultrafilters, each seeing every other, gives an equivalent model with ordinary worlds.
   individuals:
     text: The ground domain of individuals.
     values:
@@ -181,6 +203,9 @@ order:
 - full-boolean-valued-atom-and-cohen-real
 - boolean-valued-collapse-without-new-reals
 - boolean-valued-cohen-with-fixed-analysis
+- homogeneous-cohen-model-with-witnessed-evaluation
+- two-atomless-coordinates-without-new-reals
+- two-atomless-forcings-with-the-same-analysis-and-different-ch
 
 conditions:
 - id: real-carrier
@@ -219,6 +244,7 @@ arguments:
     So each universally closed instance of ND and BF has value $\top$, as does its box.
 
 - id: functional-choice-at-the-atom
+  when: {evaluation: atom}
   holds: [functional-choice-r]
   choice: uses
   by: OpenAI Codex, prompted by Daniel Kodsi, after the specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel Kodsi
@@ -282,6 +308,7 @@ arguments:
       claim for arbitrary box-free formulas with identity between relations.
 
 - id: intervals-under-propositions
+  when: {evaluation: atom}
   holds: [strong-actuality]
   fails: [atomicity-t, forcing-possibilism]
   choice: free
@@ -311,6 +338,7 @@ arguments:
       allows the representing proposition to be top and makes finite smallness explicit.
 
 - id: new-real-and-rigidity
+  when: {evaluation: atom}
   fails: [analytic-necessitism]
   requires: [adds-a-real]
   by: Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell
@@ -456,6 +484,7 @@ arguments:
 
 - id: necessary-countable-boolean-completeness-t-new-real
   requires: [adds-a-real]
+  when: {evaluation: atom}
   fails: [necessary-countable-boolean-completeness-t]
   choice: uses
   by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr

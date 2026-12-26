@@ -1,7 +1,25 @@
 id: supported-infinite-stone-terminals
 name: Supported Stone catalogue with infinitely many individuals
-group: incoming-stone-terminal-roots
-settings: {}
+group: stone-terminal-roots
+settings:
+  catalogue:
+    text: >-
+      The algebra is the Boolean algebra $L$ constructed in [[supported-stone-pairs]].
+  terminals:
+    text: >-
+      Each terminal has the natural numbers as individuals and unrestricted domains. Every individual of the
+      root is sent to $0$, and there are no arrows between terminals.
+  components: none
+  loops:
+    text: >-
+      Only the identity loop is present. The root has as individuals the natural numbers and, for each number,
+      a separate pair. Let $G$ be the group that exchanges the members of any of these pairs, independently;
+      it acts on $L$. The extension of an entity at the root must have finite [[external-support|support]]
+      under $G$, that is, it must be unchanged by every exchange that leaves certain finitely many pairs
+      alone.
+  names:
+    text: >-
+      Constants of Σ denote fixed entities; the verdicts do not depend on which.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,16 +42,6 @@ purpose: >-
   the sinks. It is designed to keep Forcing Possibilism, from the Stone space, and the failure of Transversal
   Choice, from the independent pairs, while making the Axiom of Infinity for individuals necessary.
 sigma_scope: any Σ
-definition: >-
-  The evaluation object has as individuals the natural numbers and, for each number, a separate pair.
-  Let $G$ be the group that exchanges the members of any of these pairs, independently. Let $L$ be the
-  Boolean algebra constructed in [[supported-stone-pairs]], on which $G$ acts. There is one arrow from
-  the evaluation object to an [[terminals|extensionalist sink]] for each point of the Stone space of $L$,
-  sending all individuals to $0$, and no arrows between sinks. Each sink has the natural numbers as individuals
-  and unrestricted domains. An entity of relational type at the evaluation object has an actual extension
-  with finite [[external-support|support]] under $G$, that is, one unchanged by every exchange that leaves
-  certain finitely many pairs alone; its transports to the sinks are an arbitrary locally constant function
-  on the Stone space. Constants of Σ denote fixed entities; the verdicts do not depend on which.
 meets:
   dead-end-arrows-everywhere: Every arrow but the identity leads to a sink.
   maximal-partial-order-everywhere: There are no loops but identities and no returns.

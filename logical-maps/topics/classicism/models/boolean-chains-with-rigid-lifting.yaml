@@ -1,34 +1,48 @@
 id: boolean-chains-with-rigid-lifting
 name: Boolean chains with rigid lifting
-group: incoming-coalesced-sums
+group: coalesced-sums
 settings:
   construction:
     text: >-
-      Work in the constructible universe, and let $B$ be the complete Boolean algebra for adding $\aleph_2$
-      Cohen reals. Beyond a root $r$ there are two chains of levels $0,1,2,\ldots$, each accessible from
-      the earlier ones, with nothing leading from one chain to the other or back to $r$. The first chain
-      is ordinary; the second is Boolean-valued, a world being a level with a nonzero condition of $B$,
-      and a world sees the later levels with the same or stronger conditions. There is one individual.
-      An entity of relational type at a level is any sequence of extensions for that level and the later
-      ones, in the sense of the universe with truth values in $B$ on the second chain. An entity at $r$
-      has an arbitrary actual extension and, independently on each chain, a name for an entity at level
-      $0$. Constants of Σ denote fixed entities. Evaluate at $r$. This is a Boolean-valued construction,
-      not literally an action model.
+      The components, described in full at the end, are chains of levels $0,1,2,\ldots$, each level accessible
+      from the earlier ones of its chain. One of them is Boolean-valued: the extensions there have truth
+      values in a complete Boolean algebra $B$ for adding Cohen reals. So this is not literally an action
+      model. There is one individual. The new root is called $r$. Evaluate at $r$.
+  root-arrows:
+    text: >-
+      The root leads to level $0$ of each chain, and through it to the rest; nothing leads back to $r$.
+  domains:
+    text: >-
+      An entity at $r$ has an arbitrary actual extension and, independently for each chain, a name for an
+      entity at level $0$.
+  sigma:
+    text: >-
+      The interpretation of the constants is also given at the end.
+  chains: two-chains
 parameters:
-  construction:
-    text: The Boolean components, the domains and the evaluation point.
+  chains:
+    text: The Boolean components and the interpretation of Σ.
     generate: true
     values:
+      two-chains:
+        label: two chains
+        text: >-
+          Work in the constructible universe, and let $B$ be the complete Boolean algebra for adding $\aleph_2$
+          Cohen reals. There are two chains, with nothing leading from one to the other. The first chain
+          is ordinary; the second is Boolean-valued, a world being a level with a nonzero condition of $B$,
+          and a world sees the later levels with the same or stronger conditions.
+          An entity of relational type at a level is any sequence of extensions for that level and the later
+          ones, in the sense of the universe with truth values in $B$ on the second chain. Constants of Σ denote fixed entities.
       common-endpoint:
         label: common finite sink
         text: >-
-          A [[roots-and-entrances|root]] leads into a single infinite chain of worlds, which in turn leads
-          to one sink. There is one individual. The sink is the full type hierarchy over that individual
+          There is a single chain, which in turn leads
+          to one sink. The sink is the full type hierarchy over the one individual
           and sees only itself. Let $B$ be the complete Boolean algebra of the forcing that adds one Cohen
           real. An entity on the chain has at each level an arbitrary extension with Boolean values in
-          $B$, together with the entity to which it is carried at the sink. An entity at the root has
-          an arbitrary extension at the root and a name for an entity on the chain, where the entity to
-          which that name is carried at the sink must not depend on the generic filter. Relational constants
+          $B$, together with the entity to which it is carried at the sink. A name for an entity of the
+          chain may be used at the root only if the entity to which it is carried at the sink does not
+          depend on the generic filter. Relational constants
           denote the top element of their type.
 certificate:
   source_id: misc
@@ -57,8 +71,9 @@ purpose: >-
   designed to show that necessary Rigid Comprehension and necessary Rigidity of Rigidity do not give either
   power principle: a Cohen real selects a new rigid subrelation of a fixed one. The two chains also disagree
   about analysis and the continuum hypothesis; the version with a common endpoint gives necessary .2 instead.
+definition: >-
+  {{chains}}
 sigma_scope: any Σ
-definition: '{{construction}}'
 meets:
   actual-world-isolated-everywhere: >-
     At the root the actual extension is arbitrary and independent of the rest, and nothing leads back.
@@ -77,32 +92,32 @@ meets:
     every generic filter.)
   pure-named-constant:
     when:
-      construction: common-endpoint
+      chains: common-endpoint
     text: Every relational constant denotes the top element of its type.
   disjoint-persistent-propositions:
     when:
-      construction: own
+      chains: two-chains
     text: >-
       The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
       throughout the first chain and false throughout the second.
   split-proposition:
     when:
-      construction: own
+      chains: two-chains
     text: The proposition true at the levels with an even number, in both chains.
   truth-regained-after-losses: >-
-    In the version `own`: Take the proposition true at the root and at the levels with an even number.
+    With two chains, take the proposition true at the root and at the levels with an even number.
     Moving to a later level with an odd number makes it false and makes the truth that one had come no
-    further than one had impossible; the level after that makes it true again. In the version `common-endpoint`:
-    Take the proposition true at the root and at the levels with an even number, and false at the sink.
+    further than one had impossible; the level after that makes it true again. With a common sink,
+    take the proposition true at the root and at the levels with an even number, and false at the sink.
     Moving to a later level with an odd number makes it false and makes the truth that one had come no
     further than one had impossible; the level after that makes it true again.
   pure-truth-lost-for-good:
     when:
-      construction: common-endpoint
+      chains: common-endpoint
     text: There are infinitely many propositions; at the sink there are two.
   propositions-settle-everywhere:
     when:
-      construction: common-endpoint
+      chains: common-endpoint
     text: Every world sees the sink, where nothing can change.
 arguments:
   - id: lifting
@@ -131,7 +146,7 @@ arguments:
       with rigidity throughout.
   - id: common-endpoint
     when:
-      construction: common-endpoint
+      chains: common-endpoint
     choice: uses
     by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
     date: '2026-12-25'
@@ -143,7 +158,7 @@ arguments:
       every observation.
   - id: construction
     when:
-      construction: own
+      chains: two-chains
     choice: uses
     holds:
       - necessary-potential-infinity-t

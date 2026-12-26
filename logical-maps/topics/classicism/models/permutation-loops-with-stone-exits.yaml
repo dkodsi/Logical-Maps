@@ -1,7 +1,25 @@
 id: permutation-loops-with-stone-exits
 name: Permutation loops with exits to a Stone catalogue
-group: incoming-stone-terminal-roots
-settings: {}
+group: stone-terminal-roots
+settings:
+  catalogue:
+    text: >-
+      The algebra is chosen, with Stone space $K$, so that it contains, below suitable members, a copy of
+      every complete Boolean algebra smaller than a certain bound below a large cardinal number $\kappa$.
+  terminals:
+    text: >-
+      The individuals are the same countably infinite set at every object, fixed by every arrow, and each
+      terminal has full domains over them.
+  components: none
+  loops:
+    text: >-
+      Write $r$ for the root. Let $A$ be a set divided into $\kappa^+$ classes of size $\kappa^+$; it serves
+      only for pinning. The loops are all permutations of $A$, and every entrance absorbs them. The extensions
+      of an entity at the loops must be [[symmetry-constraint|symmetric]] under the permutations that carry
+      classes to classes, and [[pinning|pinned down]] by at most $\kappa$ members of $A$.
+  names:
+    text: >-
+      The constants of Σ may denote any admitted entities, for instance fixed individuals and empty relations.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,26 +45,8 @@ purpose: >-
   and the catalogue gives Mathematical Possibilism.
 sigma_scope: any Σ
 definition: >-
-  There is an object $r$, and an [[terminals|extensionalist sink]] for each point of a Stone space $K$.
-  Let $A$ be a set divided into $\kappa^+$ classes of size $\kappa^+$, for a large cardinal number $\kappa$.
-  The arrows from $r$ to itself are all permutations of $A$. There is one arrow from $r$ to each sink,
-  unchanged by first performing a permutation, and a sink has only its identity. The space $K$ is chosen
-  so that its Boolean algebra of clopen sets contains, below suitable members, a copy of every complete
-  Boolean algebra smaller than a certain bound below $\kappa$.
-
-
-  An entity of relational type at $r$ has an extension at each permutation and an entity of the type at
-  each sink. The extensions at permutations must be [[symmetry-constraint|symmetric]] under the permutations
-  that carry classes to classes, and [[pinning|pinned down]] by at most $\kappa$ members of $A$. The entities
-  at the sinks must form a [[terminals|locally constant section]]: they may change only finitely often,
-  along clopen sets. Because of this last condition the model is not a symmetric ideally-full model in
-  the strict sense.
-
-
-  The individuals are the same countably infinite set at every object, fixed by every arrow; $A$ serves
-  only for pinning. The sinks have full domains over them. The evaluation point is the identity arrow
-  of $r$. The constants of Σ may denote any admitted entities, for instance fixed individuals and empty
-  relations.
+  Because the values at the terminals must be locally constant, so that they change only finitely often
+  and along clopen sets, the model is not a symmetric ideally-full model in the strict sense.
 meets:
   finite-extension-properties-everywhere: >-
     At $r$, take the property that holds at each permutation of exactly the properties with finite extension

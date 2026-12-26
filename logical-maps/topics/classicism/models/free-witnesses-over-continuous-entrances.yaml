@@ -1,7 +1,30 @@
 id: free-witnesses-over-continuous-entrances
 name: Free witnesses over continuous entrances
-group: incoming-coalesced-sums
-settings: {}
+group: coalesced-sums
+settings:
+  construction:
+    text: >-
+      The sole component has objects $w$, $v$ and a [[terminals|sink]] $d$. For each point $i$ of Cantor space
+      there is an arrow $f_i:w\to v$; there are two arrows $l_0,l_1:v\to w$, with $l_b\circ f_i=1_w$; and each
+      object has exactly one arrow to $d$. There is one individual. The domains at $w$ and $v$ contain the
+      intensions whose extension at $f_i$, and at $f_i\circ l_b$ for each $b$, is a locally constant function
+      of $i$; the domains at $d$ are full. The new root, where the model is evaluated, is called $Z$. $\Theta$
+      is an auxiliary language with a name for the individual and infinitely many constants of each relational
+      type.
+  root-arrows:
+    text: >-
+      The arrows from $Z$ to itself are the words in countably many letters (more, if Σ is uncountable, so
+      that there are enough for what follows), composed by concatenation. After each word there is an arrow to
+      each object of the component for every interpretation of $\Theta$ there.
+  domains:
+    text: >-
+      A relational entity at $Z$ consists, for each word, of an arbitrary extension and a closed term of
+      $\Theta$; its value along an arrow to an old object is what the term for that word denotes under the
+      arrow's interpretation (compare [[descriptive-coalesced-sum|descriptive coalesced sums]]).
+  sigma:
+    text: >-
+      The constants of Σ are [[gluing|glued]]: each pattern of constants that is to be possible has its own
+      letter, and after a word beginning with that letter the constants behave as a chosen witness does.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,21 +49,6 @@ purpose: >-
   realize possible witnesses. Self-Atomicity, □Atoms are self-atoms (type t), □McKinsey and Possibly Witnessed
   Possibility hold together, while □Strong Actuality fails.
 sigma_scope: any Σ
-definition: >-
-  Start with objects $w$, $v$ and a [[terminals|sink]] $d$. For each point $i$ of Cantor space there is
-  an arrow $f_i:w\to v$; there are two arrows $l_0,l_1:v\to w$, with $l_b\circ f_i=1_w$; and each object
-  has exactly one arrow to $d$. There is one individual. The domains at $w$ and $v$ contain the intensions
-  whose extension at $f_i$, and at $f_i\circ l_b$ for each $b$, is a locally constant function of $i$;
-  the domains at $d$ are full. Now add the evaluation object $Z$. Its arrows to itself are the words in
-  countably many letters (more, if Σ is uncountable, so that there are enough for what follows), composed
-  by concatenation. After each word there is an arrow to each old object for every interpretation there
-  of an auxiliary language $\Theta$, which has a name for the individual and infinitely many constants
-  of each relational type. A relational entity at $Z$ consists, for each word, of an arbitrary extension
-  and a closed term of $\Theta$; its value along an arrow to an old object is what the term for that word
-  denotes under the arrow's interpretation (compare [[descriptive-coalesced-sum|descriptive coalesced
-  sums]]). The constants of Σ are [[gluing|glued]]: each pattern of constants that is to be possible has
-  its own letter, and after a word beginning with that letter the constants behave as a chosen witness
-  does.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.

@@ -27,17 +27,24 @@ about: >-
 
   The members differ in the old model and its targets: [[periodic-integer-entrance]] with its
   terminal, a one-individual object entering a classical hierarchy whose loop swaps two
-  individuals, and both later objects of the merged fork [[full-three-object-fork]]. All are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+  individuals, and both later objects of the merged fork [[full-three-object-fork]]. These three are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
   27 November 2026. Related: [[sequence-cover-reduced-retraction]] also covers an old model,
   [[reduced-power-retraction]], by a root with countably many entrances, but its sequence of extensions
   is exact and represents the old entrance germ rather than eventually agreeing with one value.
+
+
+  In [[trace-cover]] the arrow $k_v$ varies with the index, along a dense sequence in a Cantor space with
+  one isolated point. The exceptions supply strong atoms at the root, below entities that have no atom
+  below them at $u$. The individuals there are the same at every object.
 definition: >-
   {{base}} Freely adjoin a [[roots-and-entrances|root]] $r$ with one entrance $a:r\to u$ and, for
   each target $v$, countably many independent entrances $b^v_n:r\to v$, together with all their
   postcomposites with old arrows. A root relation consists of an arbitrary actual extension $R$, an old
   entity $X$ at $u$ (its whole value along $a$), and for each target $v$ old entities $Y^v_n$ at
-  $v$ (its whole values along the $b^v_n$) with $Y^v_n=k_vX$ for all but finitely many $n$.
-  Individuals have the same old-coordinate and sequence specification. Each new arrow projects to
+  $v$ (its whole values along the $b^v_n$) with
+  $Y^v_n=k_{v,n}X$ for all but finitely many $n$. Here $k_{v,n}:u\to v$ is a specified old arrow, the same arrow
+  $k_v$ for every $n$ unless otherwise stated.
+  {{individuals}} Each new arrow projects to
   the corresponding entity, and entailment is inclusion in every coordinate. Evaluate at $r$, with
   relational names top and individual names the individual whose every projection is the old
   model's designated fixed individual.
@@ -46,8 +53,15 @@ parameters:
     text: >-
       The old action model, the old object $u$ entered once, and the targets $v$ of the sequences
       of entrances, each with its specified old arrow $k_v:u\to v$.
+  individuals:
+    text: The individuals at the root.
+    values:
+      sequences:
+        text: Individuals have the same old-coordinate and sequence specification.
+        brief: An old individual at $u$ with a sequence at each target, under the same rule as relations.
 order:
 - sequence-cover-of-periodic-integer-entrance
 - sequence-cover-of-a-swapped-terminal-pair
 - sequence-cover-of-both-levels-of-the-merged-fork
+- trace-cover
 arguments: []

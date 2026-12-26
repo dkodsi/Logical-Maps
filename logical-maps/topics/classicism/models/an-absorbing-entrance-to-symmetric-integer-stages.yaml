@@ -1,7 +1,36 @@
 id: an-absorbing-entrance-to-symmetric-integer-stages
 name: An absorbing entrance to symmetric integer stages
-group: incoming-integer-stages
-settings: {}
+group: integer-stages
+settings:
+  coordinates:
+    text: >-
+      At stage $n$ the points are $*$ and, for each integer $i$, the coordinate, $\aleph_1$ disjoint pairs,
+      together with one point without a partner when $i\le n$. The point $*$ is in no coordinate.
+  individuals: points
+  arrows:
+    text: >-
+      The ordinary arrows from stage $m$ to stage $n$, for any $m$ and $n$, are the functions that fix $*$,
+      keep each other point in its coordinate, and send blocks into blocks. In addition there is one arrow
+      $\zeta_{ab}$ between any two objects $a$ and $b$, the object $s$ introduced below included; it sends
+      every individual to $*$, and any composite that contains a $\zeta$ is again a $\zeta$.
+  words: none
+  pins:
+    text: >-
+      The extensions at ordinary arrows must be countably [[pinning|pinned]].
+  equivariance:
+    text: >-
+      A relational entity must also respect the permutations of each stage that fix $*$ and preserve blocks
+      and coordinates; and its extensions at $\zeta_{am}$ and $\zeta_{an}$ must correspond under translation
+      by $n-m$.
+  point:
+    text: >-
+      There is one further object $s$, with the single individual $*$. The arrows out of it and into it are
+      $1_s$ and the arrows $\zeta$, with $\zeta_{ss}\neq1_s$. Its relational entities are given in the same
+      way by extensions at the arrows out of it, under the same conditions. Evaluate at $s$.
+  sigma:
+    text: >-
+      The individual constants denote $*$, and the relational constants denote the bottom elements of their
+      types.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,17 +57,6 @@ purpose: >-
   arrows. So every proposition at the new object entails its own ND-necessity, and B holds for sentences
   of the signature, while at the stages 5-necessity still differs from two-hat necessity.
 sigma_scope: any Σ
-definition: >-
-  The objects are $s$, with the single individual $*$, and the integers. At stage $n$ the individuals
-  are $*$ and, for each integer $i$, $\aleph_1$ disjoint pairs, together with one individual without a
-  partner when $i\le n$. The ordinary arrows from stage $m$ to stage $n$, for any $m$ and $n$, are the
-  functions that fix $*$, keep each individual in its coordinate $i$, and send blocks into blocks. In
-  addition there is one arrow $\zeta_{ab}$ between any two objects $a$ and $b$, including $\zeta_{ss}\neq1_s$;
-  it sends every individual to $*$, and any composite that contains a $\zeta$ is again a $\zeta$. A relational
-  entity assigns an extension to each arrow. It must be countably [[pinning|pinned]]; it must respect
-  the permutations of each stage that fix $*$ and preserve blocks and coordinates; and its extensions
-  at $\zeta_{am}$ and $\zeta_{an}$ must correspond under translation by $n-m$. Evaluate at $s$. The individual
-  constants denote $*$, and the relational constants denote the bottom elements of their types.
 meets:
   pin-amalgamation: >-
     Separate doublets as at the integer stages, fixing $*$. The entrance has only the identity as ordinary

@@ -1,7 +1,17 @@
 id: support-cycle
 name: Split cycle with paired individuals
-group: incoming-atomic-partial-injection-and-multiset-returns
-settings: {}
+group: atomic-partial-injection-and-multiset-returns
+settings:
+  stages: two-in-a-row
+  coefficients:
+    text: >-
+      No additional coefficient parameter is used.
+  returns: one
+  case:
+    text: >-
+      There is one individual at the root. The entrances send it to the fixed point, called $0$; $H$ changes
+      no individual, and the returns send everything to the individual of the root.
+  point: root
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -28,16 +38,10 @@ purpose: >-
   Functional Choice, Atomicity and □Rigid Comprehension hold at the evaluation point, while at the next
   object Relational Choice, Rigid Power and Atomicity all fail.
 definition: >-
-  There are three objects and a cycle of arrows $i:W\to V$, $H:V\to S$, $j:S\to W$, with $j\circ H\circ
-  i=1_W$ and no other equations. $W$ has one individual. The individuals at $V$ and at $S$ are a point
-  $0$ and the members of countably many disjoint pairs; $i$ sends the individual of $W$ to $0$, $H$ changes
-  nothing, and $j$ sends everything to the individual of $W$. Swapping the members of any of the pairs
-  is a symmetry of $V$ and $S$, and acts on the entities of every type there. An intension at $W$ is admitted
-  when its extensions at $i$ and at $H\circ i$ are fixed by all these swaps. An intension at $V$ is admitted
-  when its actual extension and its extension at $H$ are fixed by all swaps outside some finite set of
-  pairs, and its transport to $W$ is admitted. An intension at $S$ is admitted when its transport to $W$
-  is; its actual extension is arbitrary. Evaluation is at $1_W$. Individual constants denote the individual
-  of $W$ and relational constants the intension that is true everywhere.
+  We write $W$ for the root $r$, $i$ for the entrance $h_V$ and $j$ for the return $j_S$ from $S$. Since
+  $h_S=H\circ i$ and the return from $V$ is $j\circ H$, all the arrows come from a cycle $i:W\to V$,
+  $H:V\to S$, $j:S\to W$ whose only equation is $j\circ H\circ i=1_W$. Individual constants denote the
+  individual of $W$ and relational constants the intension that is true everywhere.
 meets:
   finitely-many-individuals-somewhere: $W$ has one individual.
   infinitely-many-individuals-eventually-everywhere: $V$ can be reached from every object, and has infinitely
@@ -69,9 +73,6 @@ meets:
     $j$, the only arrow from $S$ to $W$. From $V$ and $S$ one can return only through $W$, and such a
     composite is not an identity.
   directed-arrows: >-
-    From any object the arrows follow one another in the order of the cycle, and all those from the first
-    arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
-  directed-arrows-everywhere: >-
     From any object the arrows follow one another in the order of the cycle, and all those from the first
     arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
   comparable-arrows: >-

@@ -1,38 +1,49 @@
 id: maximalist-truncation-root
 name: A maximalist entrance with stabilization
-group: incoming-coalesced-sums
+group: coalesced-sums
 settings:
-  construction: loops
-parameters:
   construction:
     text: >-
-      The objects and arrows, the individuals, the admitted entities and the interpretation of Σ.
+      The one old component is the model of [[coalesced-definable-root-signature]], with evaluation point
+      $V_0$, for a signature that extends Σ by infinitely many new constants of each type. Let $D$ be its set
+      of individuals, and let $d_0,d_1,\dots$ be distinct elements of $D$ not named in Σ. The new root also
+      has the individuals $D$. Evaluate at the new root.
+  root-arrows:
+    text: >-
+      The arrows out of the root are described at the end; none returns to it from $V_0$.
+  domains:
+    text: >-
+      The condition on the entities of the root is given there too.
+  sigma:
+    text: >-
+      The constants of Σ keep their values at $V_0$.
+  arrows: loops
+parameters:
+  arrows:
+    text: >-
+      The arrows out of the root, any further object, and the entities admitted there.
     generate: true
     values:
       loops:
         label: truncation loops
         text: >-
-          Let $V_0$ be the evaluation point of [[coalesced-definable-root-signature]] for a signature
-          that extends Σ by infinitely many new constants of each type, with set of individuals $D$, and
-          let $d_0,d_1,\dots$ be distinct elements of $D$ not named in Σ. The new root has the individuals
-          $D$. Its loops are $g_n$ for $n\in\mathbb N\cup\{\infty\}$, composed by taking minima, $g_\infty$
+          The loops at the root are $g_n$ for $n\in\mathbb N\cup\{\infty\}$, composed by taking minima, $g_\infty$
           being the identity: $g_n$ sends $d_j$ to $d_{\min(n,j)}$ and fixes the other individuals. Its
           entrances to $V_0$ are $i_n$, acting on individuals as $g_n$ does, with $i_ng_m=i_{\min(n,m)}$,
-          followed by the old arrows; no old arrow returns. A relation at the root has an extension at
+          followed by the old arrows. A relation at the root has an extension at
           each $g_n$ and a whole value at $V_0$ along each $i_n$, both equal to those of index $\infty$
-          for all but finitely many $n$. The constants of Σ keep their values at $V_0$, the same along
-          every $i_n$. Evaluate at the new root.
+          for all but finitely many $n$. The constants of Σ have the same value at $V_0$ along
+          every $i_n$.
       sections:
         label: converging sections
         text: >-
-          Let $V_0$ and $D$ be as in the setting with truncation loops. The new root $W$ has only its
+          The new root $W$ has only its
           identity as a loop, one entrance to $V_0$ fixing the individuals $D$, and entrances $h_n:W\to
           V$ ($n\in\mathbb N$) to a further object $V$, which has a return $k:V\to W$ with $kh_n=1$. The
           individuals of $V$ are $D\times\{0,1\}$; $k$ forgets the bit, and $h_n$ adds the bit $1$ to
           $d_n$ and $0$ to the others. A relation at $W$ has an arbitrary actual extension, extensions
           at the $h_n$ that are the same for all but finitely many $n$, and any whole value at $V_0$;
-          a relation at $V$ is an arbitrary actual extension together with a relation at $W$. The constants
-          of Σ keep their values at $V_0$. Evaluate at $W$.
+          a relation at $V$ is an arbitrary actual extension together with a relation at $W$.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -58,8 +69,9 @@ purpose: >-
   the entrances with a common return, are indexed by an infinite list of individuals, and an inextensible
   universal property would need infinitely many different extensions along them, which is not admitted.
   In the variant Actuality holds as well.
+definition: >-
+  {{arrows}}
 sigma_scope: any Σ
-definition: '{{construction}}'
 meets:
   entrance-to-possibility-plus: >-
     The identity entrance to the old point, where Possibility+ (signature Σ) holds, preserves individuals
@@ -79,7 +91,7 @@ arguments:
       - inextensible-comprehension-r
   - id: loops
     when:
-      construction: loops
+      arrows: loops
     choice: uses
     holds:
       - truths-are-nd-necessary
@@ -89,7 +101,7 @@ arguments:
       for ND-necessity.
   - id: sections
     when:
-      construction: sections
+      arrows: sections
     choice: uses
     holds:
       - actuality

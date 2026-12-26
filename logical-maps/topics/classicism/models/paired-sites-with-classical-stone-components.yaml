@@ -1,7 +1,28 @@
 id: paired-sites-with-classical-stone-components
 name: Paired individuals with a Stone catalogue of sinks
-group: incoming-paired-sites-with-absorbing-exits
-settings: {}
+group: paired-sites-with-absorbing-exits
+settings:
+  core:
+    text: >-
+      The core objects $W$ and $V$ are called $0$ and $1$. The core arrows are all maps that send each block
+      into a block; collapsing a block to a point is allowed. Evaluate at $0$.
+  individuals:
+    text: >-
+      The index points are themselves the individuals of $0$ and $1$, and the core arrows act on them.
+  old:
+    text: >-
+      The only entrances are those into the following sinks.
+  stone:
+    text: >-
+      Add a [[terminals|Stone catalogue]]: for each complete Boolean algebra $B$ with more than one element
+      and size less than $\beth_\omega$ (one from each isomorphism class), and each point of the Stone space
+      of $B$, an [[terminals|extensionalist sink]] with countably many individuals and unrestricted domains.
+      There is one arrow to each sink from $0$ and one from $1$; it sends all individuals to a fixed one. The
+      values of a relation at the sinks are, on each Stone space, a locally constant function of the point.
+  extra: none
+  constants:
+    text: >-
+      Constants of Σ may denote anything.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,16 +49,7 @@ sigma_scope: >-
   Any fixed nonlogical signature Σ of C, with arbitrary interpretations of its constants at the first
   ordinary site. The positive and negative sentences are signature-independent.
 definition: >-
-  Two objects $0$ and $1$ have the same countably many two-membered blocks of individuals, and $1$ also
-  has a one-membered block. The arrows between and within them are all maps that send each block into
-  a block; collapsing a block to a point is allowed. Add a [[terminals|Stone catalogue]]: for each complete
-  Boolean algebra $B$ with more than one element and size less than $\beth_\omega$ (one from each isomorphism
-  class), and each point of the Stone space of $B$, an [[terminals|extensionalist sink]] with countably
-  many individuals and unrestricted domains. There is one arrow to each sink from $0$ and one from $1$;
-  it sends all individuals to a fixed one and is unaffected by preceding arrows. An entity of relational
-  type at $0$ or $1$ has [[pinning|finitely pinned]] extensions at the arrows to $0$ and $1$, and extensions
-  at the sinks that are, on each Stone space, a locally constant function of the point. There is no symmetry
-  constraint. Constants of Σ may denote anything. Evaluate at $0$.
+  There is no symmetry constraint.
 meets:
   extensionally-full: >-
     At every object the actual extension of an entity is unrestricted; only its extensions at other arrows

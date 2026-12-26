@@ -1,7 +1,16 @@
 id: split-entrance-to-a-limit-fan
 name: Split entrance to a limit fan
-group: incoming-atomic-partial-injection-and-multiset-returns
-settings: {}
+group: atomic-partial-injection-and-multiset-returns
+settings:
+  stages: limit-fan
+  coefficients:
+    text: >-
+      No additional coefficient parameter is used.
+  returns: one
+  case:
+    text: >-
+      There is one individual at every object.
+  point: root
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -25,15 +34,9 @@ purpose: >-
   Gallin Extensional Comprehension and Boolean Completeness at the base, and □Inextensible Comprehension
   holds, while □Tame Rigidity fails: a weakly rigid relation at $W$ need not stay weakly rigid at $V$.
 definition: >-
-  The objects are $R$, $W$, $V$ and $T$. There is one arrow $W\to V$, and there are arrows $t_n:V\to T$
-  for $n=1,2,\ldots$ and for $n=\infty$. From $R$ there is one arrow $h_X$ to each other object $X$ and
-  from $X$ one arrow $g_X$ back, with $g_X\circ h_X=1_R$; the arrows $h_X$ and $g_X$ are unchanged by
-  composition with the arrows among $W$, $V$ and $T$. So going through $R$ from one object to another
-  is a single arrow. There is one individual. The domains at $V$ and $T$ are full. An intension at $W$
-  is admitted when, for all sufficiently large $n$, its extension at the composite $W\to V\to T$ through
-  $t_n$ is its extension at the composite through $t_\infty$. The domains at $R$ are full: the arrows
-  from $R$ to $T$ are all one arrow, so the condition is met automatically. Evaluation is at $1_R$. Relational
-  constants denote the intension that is true everywhere.
+  We write $R$ for the root $r$ and $g_X$ for the return $j_X$ from a stage $X$. Since the arrows from $R$
+  to $T$ are all one arrow, the transport to $W$ of an entity of $R$ automatically meets the condition on
+  intensions at $W$. Relational constants denote the intension that is true everywhere.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
@@ -54,9 +57,6 @@ meets:
   nonidentity-arrow: $h_W$.
   returning-arrow: $h_W$, since $g_W\circ h_W=1_R$.
   directed-arrows: >-
-    Each object has exactly one arrow to $R$, so any two arrows out of one object, followed by the arrows
-    from their targets to $R$, give the same arrow.
-  directed-arrows-everywhere: >-
     Each object has exactly one arrow to $R$, so any two arrows out of one object, followed by the arrows
     from their targets to $R$, give the same arrow.
   comparable-arrows: >-

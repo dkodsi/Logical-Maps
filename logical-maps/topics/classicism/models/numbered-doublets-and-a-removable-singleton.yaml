@@ -1,7 +1,20 @@
 id: numbered-doublets-and-a-removable-singleton
 name: Numbered doublets and a removable singleton
-group: incoming-paired-sites-with-absorbing-exits
-settings: {}
+group: paired-sites-with-absorbing-exits
+settings:
+  core:
+    text: >-
+      The two core objects are $W$ and $V$, both containing the numbered doublets $\{(n,0),(n,1)\}$ for
+      $n\in\mathbb N$. The core arrows, within and between the two, are the functions that send each doublet
+      either identically to itself or to a single point, and the extra point of $V$ anywhere. Evaluate at $W$.
+  individuals: of-the-old-models
+  old:
+    text: >-
+      One entrance to the evaluation object of [[paired-sites-with-barcan]], attached because it validates
+      Possibility+ (signature Σ). A relation has an independent whole old value there.
+  stone: none
+  extra: none
+  constants: kept
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -29,17 +42,8 @@ sigma_scope: >-
   Fixed nonlogical signature Σ consisting of one proposition constant; all types of C, with the schemas
   interpreted over their full indicated ranges.
 definition: >-
-  There are two core objects $W$ and $V$, both containing the numbered doublets $\{(n,0),(n,1)\}$ for
-  $n\in\mathbb N$; $V$ has one further point, forming a block by itself. The core arrows, within and between
-  the two, are the functions that send each doublet either identically to itself or to a single point,
-  and the extra point anywhere. From each core object there is also one arrow to the evaluation object
-  of [[paired-sites-with-barcan]], attached because it validates Possibility+ (signature Σ), followed
-  by all the arrows of that model; no arrow leads back. All core objects have the individuals of that
-  evaluation object, unchanged by core arrows; the points of the doublets are not individuals. A relational
-  entity at a core object consists of an extension at each core arrow, [[pinning|pinned down]] by finitely
-  many points, and, independently, any entity of the attached model at its evaluation object. There is
-  no symmetry condition. Evaluation is at $W$. The one propositional constant is false throughout the
-  core and has its original value in the attached model.
+  There is no symmetry condition, and no arrow leads back to the core from the attached model. The one
+  propositional constant is false throughout the core.
 arguments:
   - id: construction
     choice: uses

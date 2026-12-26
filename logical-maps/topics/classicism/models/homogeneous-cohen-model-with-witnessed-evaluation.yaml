@@ -1,7 +1,11 @@
 id: homogeneous-cohen-model-with-witnessed-evaluation
 name: Homogeneous Cohen model with witnessed evaluation
-group: incoming-full-boolean-valued
-settings: {}
+group: full-boolean-valued
+settings:
+  algebra: one-cohen-real
+  evaluation: ultrafilter
+  individuals: natural-numbers
+  signature: mixed
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,20 +32,7 @@ purpose: >-
   witnesses is used instead.
 sigma_scope: any Σ
 definition: >-
-  Let $B$ be the complete Boolean algebra of the forcing that adds one Cohen real. Each type has a single
-  domain. The individuals are the natural numbers, the propositions are the elements of $B$, and at every
-  other type the domain contains all functions of the appropriate kind. Quantifiers are interpreted by
-  joins and meets in $B$; an identity has the value top or bottom according as it is true or false; and
-  $\Box p$ is top if $p$ is top, and bottom otherwise. Constants of type $e$ denote zero, and relational
-  constants denote the top element of their type.
-
-
-  To obtain ordinary truth values, pass to a countable elementary substructure of this structure. Choose
-  an ultrafilter on its algebra which, whenever it contains the value of an existential statement with
-  parameters from the substructure, also contains the value of some instance. A proposition is true when
-  it belongs to the ultrafilter, and necessary when it is top. This is not literally an [[action-model|action
-  model]]. The set of all such ultrafilters, each seeing every other, gives an equivalent model with ordinary
-  worlds.
+  This is not literally an [[action-model|action model]].
 meets:
   finite-extension-properties-everywhere: >-
     The worlds are the ultrafilters that supply witnesses for existential statements. The property that

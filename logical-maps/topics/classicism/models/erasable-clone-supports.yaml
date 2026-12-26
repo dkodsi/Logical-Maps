@@ -1,7 +1,27 @@
 id: erasable-clone-supports
 name: Erasable Cohen coordinates with a nonstandard sink
-group: incoming-generic-labelled-classes
-settings: {}
+group: generic-labelled-classes
+settings:
+  source:
+    text: >-
+      The source is the base object $o$. Its loops act on the set $\omega\times\omega$ of
+      [[words-and-coefficients|index points]]. The point $(i,j)$ is the $j$-th *copy* of the *label* $i$, and
+      each label $i$ has a Cohen real $c_i$. The loops are the injections of $\omega\times\omega$ into itself
+      that preserve labels and miss only finitely many points; the points missed count as deleted. Following
+      $m$ by $n$ gives the injection $m\circ n$.
+  entrances:
+    text: >-
+      There is one other object, a sink $h$, and one arrow $d$ from $o$ to $h$, which
+      [[loops-and-returns|absorbs]] every loop at $o$, and no arrow back. The sink is the full type hierarchy
+      over the natural numbers, as built inside a countable model of Zermelo set theory with Choice in which
+      that theory is said to be inconsistent. So $h$ is an [[terminals|extensionalist sink]] with nonstandard
+      numbers.
+  individuals:
+    text: >-
+      The individuals at both objects are the numbers of that model of set theory, and every arrow fixes them.
+  sigma:
+    text: >-
+      Relational constants denote the top element of their type.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -28,33 +48,18 @@ purpose: >-
   all the sets of numbers available there. [[cohen-cuts]] also combines deletion of index points with
   an absorbing arrow into a nonstandard sink.
 definition: >-
-  There are two objects, the base object $o$ and a sink $h$. The sink is the full type hierarchy over
-  the natural numbers, as built inside a countable model of Zermelo set theory with Choice in which that
-  theory is said to be inconsistent. So $h$ is an [[terminals|extensionalist sink]] with nonstandard numbers.
-  The individuals at both objects are the numbers of that model, and every arrow fixes them.
+  A relational entity at $o$ consists of an arbitrary entity of $h$, to which $d$ carries it, and an
+  extension at each loop $m$, specified by a name for the forcing that adds the reals $c_i$. For some
+  finite set $S$ of index points, the *support*, three conditions must hold. First, the extensions are
+  [[symmetry-constraint|symmetric]] under the invertible loops. Secondly, what the entity becomes under
+  $m$ depends only on which points of $S$ are deleted and where the others came from. Thirdly, what it
+  becomes is unchanged, apart from the corresponding renaming, by any permutation of the labels and their
+  reals that fixes the labels of the points of $S$ that have not been deleted. So once all the copies of
+  $i$ in $S$ have been deleted, the entity can no longer depend on $c_i$.
 
 
-  The loops at $o$ act on the set $\omega\times\omega$ of [[words-and-coefficients|index points]]. The
-  point $(i,j)$ is the $j$-th *copy* of the *label* $i$, and each label $i$ has a Cohen real $c_i$. The
-  loops are the injections of $\omega\times\omega$ into itself that preserve labels and miss only finitely
-  many points; the points missed count as deleted. Following $m$ by $n$ gives the injection $m\circ n$.
-  There is one arrow $d$ from $o$ to $h$, which [[loops-and-returns|absorbs]] every loop at $o$, and no
-  arrow back.
-
-
-  A relational entity at $o$ consists of an arbitrary entity of $h$, to which $d$ carries it, and an extension
-  at each loop $m$, specified by a name for the forcing that adds the reals $c_i$. For some finite set
-  $S$ of index points, the *support*, three conditions must hold. First, the extensions are [[symmetry-constraint|symmetric]]
-  under the invertible loops. Secondly, what the entity becomes under $m$ depends only on which points
-  of $S$ are deleted and where the others came from. Thirdly, what it becomes is unchanged, apart from
-  the corresponding renaming, by any permutation of the labels and their reals that fixes the labels of
-  the points of $S$ that have not been deleted. So once all the copies of $i$ in $S$ have been deleted,
-  the entity can no longer depend on $c_i$.
-
-
-  The model is evaluated at the identity of $o$, and relational constants denote the top element of their
-  type. The construction is carried out in a forcing extension of the universe; that ZFC proves the existence
-  of a model with the same verdicts follows by the completeness theorem.
+  The construction is carried out in a forcing extension of the universe; that ZFC proves the existence of
+  a model with the same verdicts follows by the completeness theorem.
 sigma_scope: any Σ all of whose constants are relational
 meets:
   sigma-top: Every constant of Σ is relational and denotes top.

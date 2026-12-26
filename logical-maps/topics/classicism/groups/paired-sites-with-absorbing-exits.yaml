@@ -17,20 +17,24 @@ about: >-
   values then form a [[terminals|locally constant section]]), whether a [[terminals|Stone catalogue]] of
   one-individual terminals is added, as in [[stone-terminal-maximalist]], and an optional further entrance
   into a one-individual model with an idempotent arrow.
+
+
+  [[numbered-doublets-and-a-removable-singleton]] has the core of one coordinate, evaluated at the object
+  without the singleton, and enters one of the other members of the group, whose Possibility+ it inherits.
+  [[paired-sites-with-classical-stone-components]] stays closer to Dorr's construction: its pairs are
+  individuals, all block maps are allowed, there is no old model to enter, and the terminals of its Stone
+  catalogue have infinitely many individuals.
 sigma_scope: "Σ consisting of a single propositional constant"
 definition: >-
   The core is built from paired [[words-and-coefficients|index points]], in the manner of Dorr's
   [[paired-individuals-two-object]]: at W the index points form countably many disjoint pairs and V adds one
-  singleton block. {{core}} The index points only support relational tables; the individuals are those of
-  the old components, and core arrows act identically on them. From every core object add
+  singleton block. {{core}} {{individuals}} From every core object add
   [[loops-and-returns|absorbing]] [[roots-and-entrances|entrances]], with all their old continuations, as
   follows. {{old}} {{stone}} {{extra}} A core relational value has a table of
   [[core-and-stages|extensions at core arrows]] with a finite [[pins-and-supports|pin]] of source index points, together
   with its whole values at the entrances. Every such table is admitted, except that with the symmetric core it must
   also be equivariant under the symmetries of the target. Core transport precomposes the table and
-  fixes the entrance values. At each copy of an old model a constant keeps its interpretation there, and
-  its extension is the same at every core arrow. With the cores that are not symmetric there is one
-  constant, of type $t$, and its value at any further entrances is constant.
+  fixes the entrance values. {{constants}}
 # Created 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): the six paired-site models with
 # absorbing exits, recorded separately on 27 November 2026, as members. Their identical arguments became
 # shared: the strict modal separations of the two-coordinate core (five-and-two-hat, two-hat-and-nd,
@@ -52,6 +56,8 @@ order:
 - paired-descriptor-sites-with-an-idempotent
 - paired-sites-with-barcan
 - paired-sites-with-barcan-and-stone-terminals
+- numbered-doublets-and-a-removable-singleton
+- paired-sites-with-classical-stone-components
 parameters:
   core:
     text: The core objects and arrows, and the evaluation point.
@@ -71,6 +77,14 @@ parameters:
         text: Use all block maps in one coordinate, with equivariance under every target block
           permutation as in [[symmetric-paired-sites-at-w]]. Evaluate at W.
         brief: One symmetric coordinate, evaluated at W.
+  individuals:
+    text: Whether the index points are individuals.
+    values:
+      of-the-old-models:
+        text: >-
+          The index points only support relational tables; the individuals are those of the old components, and
+          core arrows act identically on them.
+        brief: The individuals of the old models; the index points are not individuals.
   old:
     text: The entrances into old models.
     values:
@@ -121,6 +135,15 @@ parameters:
           Add a further independent entrance into a full one-object model with one individual and arrow monoid
           {1, z}, z² = z, with unrestricted typed arrow tables; a relation has an arbitrary whole value there.
         brief: A full one-object, one-individual model with an idempotent.
+  constants:
+    text: The interpretation of Σ.
+    values:
+      kept:
+        text: >-
+          At each copy of an old model a constant keeps its interpretation there, and its extension is the same at
+          every core arrow. With the cores that are not symmetric there is one constant, of type $t$, and its
+          value at any further entrances is constant.
+        brief: As in the old models, with one extension at all core arrows.
 arguments:
 - id: cantor-lifts
   when: {old: [cantor-pinned, interpretations]}
@@ -150,6 +173,7 @@ arguments:
   text: Split a core occurrence by collapsing a fresh doublet and a nonzero section
     on two clopen patches.
 - id: inherited-possibilities
+  when: {old: [definable, descriptor, cantor-pinned, interpretations]}
   holds: [possibility-plus-signature-r]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-26'

@@ -32,13 +32,23 @@ about: >-
   from 5-necessity in [[paired-individuals-two-object]] over integer stages; compare the one-object
   [[pinned-coefficients-with-free-words|pinned coefficients with free words]], whose arrows are decorated
   in the same way.
+
+
+  Three members add a further object, at which they are evaluated, with arrows to the stages. What an
+  entity there becomes at stage $0$ determines what it becomes at every other stage, by translation, so
+  the new object has few propositions although the stages have many. In [[translation-entrance-truncated]]
+  there is one arrow to each stage and none back, so that what fails at the stages fails to be necessary.
+  In [[an-absorbing-entrance-to-symmetric-integer-stages]] an arrow between any two objects sends every
+  individual to a fixed one, and nothing that comes before or after it makes a difference to it. In
+  [[invariant-truncation-entrance]] the arrows between stages are inclusions and truncations, and every
+  stage also leads to a sink.
 definition: >-
-  The objects are [[core-and-stages|stages]] indexed by the integers. {{coordinates}} {{individuals}} Every
-  arrow carries a [[words-and-coefficients|coefficient]], relating the points of its source stage to those
-  of its target as follows. {{arrows}} {{words}} At a relational type an entity is a
+  There are objects indexed by the integers, the
+  [[core-and-stages|stages]]. {{coordinates}} {{individuals}} Every
+  arrow between stages carries a [[words-and-coefficients|coefficient]], relating the points of its source stage to those
+  of its target as follows. {{arrows}} {{words}} At a relational type an entity of a stage is a
   [[tagged-tuples|profile]] assigning to each arrow out of its stage an extension of argument tuples at the
-  arrow's target. {{pins}} {{equivariance}} Transport is precomposition. Evaluate at the identity at stage
-  0.
+  arrow's target. {{pins}} {{equivariance}} Transport is precomposition. {{point}}
 
 
   {{sigma}}
@@ -53,6 +63,9 @@ order:
 - integer-stages-with-blocks-of-new-markers
 - integer-stages-with-compressible-coordinates
 - integer-stages-with-decreasing-subgroups
+- translation-entrance-truncated
+- an-absorbing-entrance-to-symmetric-integer-stages
+- invariant-truncation-entrance
 parameters:
   coordinates:
     text: The points at each stage, arranged in integer-labelled coordinates, and what changes from one stage to the next.
@@ -205,6 +218,13 @@ parameters:
           individuals and fix every marker.
         label: equivariant under target symmetries
         brief: extensions transported by the target's permutations of ordinary individuals
+  point:
+    text: Where the model is evaluated, and whether there are objects besides the stages.
+    values:
+      stage-zero:
+        text: There are no other objects. Evaluate at the identity at stage 0.
+        label: at a stage
+        brief: evaluated at stage 0
   sigma:
     text: The signature and its interpretation.
     generate: true
@@ -233,7 +253,6 @@ parameters:
         requires: [pure-reduct-top-recorded]
         meets:
           sigma-top: The sole constant is propositional and denotes top.
-
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): `sigma` is now generated, but only at
 # `top` and only for the members meeting `pure-reduct-top-recorded`, whose pure reducts with the name
 # denoting top were recorded until this date as models of their own in expansions-of-pure-reducts
@@ -398,7 +417,7 @@ arguments:
     that letter realizes all of the named assignments simultaneously. This gives the
     possible-witness direction; pure homogeneity gives the converse.
 - id: modal-separations
-  when: {coordinates: doublets-and-singletons}
+  when: {coordinates: doublets-and-singletons, point: stage-zero}
   fails: [five-implies-two-hat-necessity, two-hat-implies-nd-necessity]
   choice: free
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi; merged from the members' texts by Claude Opus 5.5,

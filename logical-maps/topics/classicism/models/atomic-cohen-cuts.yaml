@@ -1,7 +1,33 @@
 id: atomic-cohen-cuts
 name: Atomic ordered Cohen cuts
-group: incoming-generic-labelled-classes
-settings: {}
+group: generic-labelled-classes
+settings:
+  source:
+    text: >-
+      The source is the base object $o$. The [[words-and-coefficients|index points]] are triples $(l,q,n)$ in
+      $\mathbb Z\times\mathbb Q\times\mathbb Z$, ordered lexicographically; $l$ is the *level* of the point,
+      and the points with given $l$ and $q$ form a *run*. At each level, independently, a generic filter
+      partitions the runs into infinitely many classes and gives each class its own Cohen real, the *colour*
+      of the points in its runs. Each class is dense in the order of the rationals.
+
+
+      The loops at $o$ are certain colour-preserving maps. Some are symmetries of the ordered set of points,
+      which act on each level by an increasing bijection of the rationals together with a translation of each
+      run. The others are the restrictions of these symmetries to the points from some point $b$ onwards; such
+      a loop deletes the points before $b$.
+  entrances:
+    text: >-
+      An arrow $j$ leads from $o$ to an object $K$ whose only arrows are its own loops, and $jh=j$ for every
+      loop $h$ at $o$. $K$ is a countable one-object [[action-model|action model]] with infinitely many
+      individuals, which satisfies the arithmetic theory of this construction but declares that theory
+      inconsistent, so it has nonstandard numbers.
+  individuals:
+    text: >-
+      The individuals are the same at both objects, and every arrow fixes them.
+  sigma:
+    text: >-
+      Constants of type $e$ denote a fixed individual, and relational constants denote the top element of
+      their type.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,30 +50,12 @@ purpose: >-
   a real number structure, so Second-Order Analytic Necessitism holds vacuously.
 sigma_scope: any Σ
 definition: >-
-  The [[words-and-coefficients|index points]] are triples $(l,q,n)$ in $\mathbb Z\times\mathbb Q\times\mathbb
-  Z$, ordered lexicographically; $l$ is the *level* of the point, and the points with given $l$ and $q$
-  form a *run*. At each level, independently, a generic filter partitions the runs into infinitely many
-  classes and gives each class its own Cohen real, the *colour* of the points in its runs. Each class
-  is dense in the order of the rationals.
-
-
-  The base object $o$ has as its loops certain colour-preserving maps. Some are symmetries of the ordered
-  set of points, which act on each level by an increasing bijection of the rationals together with a translation
-  of each run. The others are the restrictions of these symmetries to the points from some point $b$ onwards;
-  such a loop deletes the points before $b$. An arrow $j$ leads from $o$ to an object $K$ whose only arrows
-  are its own loops, and $jh=j$ for every loop $h$ at $o$. $K$ is a countable one-object [[action-model|action
-  model]] with infinitely many individuals, which satisfies the arithmetic theory of this construction
-  but declares that theory inconsistent, so it has nonstandard numbers. The individuals are the same at
-  both objects, and every arrow fixes them.
-
-
-  Relational entities are as in [[cohen-cuts]]. Each consists of an arbitrary entity of $K$, to which
-  $j$ carries it, and a table in the ground universe assigning Boolean values to tuples of arguments at
-  each loop. The table must be [[pinning|finitely pinned]], symmetric under the symmetries just described,
-  and respect identity of arguments. The generic filter turns the Boolean values into extensions, and
-  two entities are identified if they then have the same extensions at all loops and are carried to the
-  same entity of $K$. The model is evaluated at the identity of $o$. Constants of type $e$ denote a fixed
-  individual, and relational constants denote the top element of their type.
+  Relational entities are as in [[cohen-cuts]]. Each consists of an arbitrary entity of $K$, to which $j$
+  carries it, and a table in the ground universe assigning Boolean values to tuples of arguments at each
+  loop. The table must be [[pinning|finitely pinned]], symmetric under the symmetries just described, and
+  respect identity of arguments. The generic filter turns the Boolean values into extensions, and two
+  entities are identified if they then have the same extensions at all loops and are carried to the same
+  entity of $K$.
 meets:
   movable-outputs: >-
     Let the finite set $F$ pin the table of $S$ down and let $a$ be a point in a run disjoint from $F$.

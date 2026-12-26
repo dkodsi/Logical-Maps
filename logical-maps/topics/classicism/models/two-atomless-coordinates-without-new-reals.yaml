@@ -1,7 +1,25 @@
 id: two-atomless-coordinates-without-new-reals
 name: Two atomless coordinates without new reals
-group: incoming-full-boolean-valued
-settings: {}
+group: full-boolean-valued
+settings:
+  algebra:
+    text: >-
+      Write $\lambda$ for $2^{\aleph_0}$. Let $P$ add a surjection from $\omega_1$ to $\lambda$ by countable
+      partial functions, and let $Q$ add a subset of $\lambda^+$ by partial functions of size at most
+      $\lambda$. Neither adds reals; $P$ forces CH and $Q$ preserves its failure. Let $A$, also written
+      $\mathbb B$, be the product of the complete Boolean algebras of regular open subsets of $P$ and $Q$.
+  evaluation:
+    text: >-
+      Set $B=A$. The worlds are the ultrafilters on $B$ generic over the universe of the construction. Each
+      sees every other, and the arrows leave entities unchanged; the extension of an entity at a world
+      consists of the tuples whose value is in its ultrafilter. Evaluate at an ultrafilter generic for $Q$.
+  individuals: singleton
+  signature:
+    text: >-
+      Every interpretation of Σ is allowed.
+  universe:
+    text: >-
+      The construction is carried out in a countable transitive model $M$ of ZFC satisfying $\neg$CH.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,22 +44,7 @@ purpose: >-
   structures at all relational types; but one forces CH and the other its negation, so CH is contingent,
   and now propositions are necessarily atomless.
 sigma_scope: any Σ
-definition: >-
-  Work over a countable transitive ground $M$ satisfying $\neg$CH, and write $\lambda$ for $2^{\aleph_0}$
-  in $M$. Let $P$ add a surjection from $\omega_1$ to $\lambda$ by countable partial functions, and let
-  $Q$ add a subset of $\lambda^+$ by partial functions of size at most $\lambda$. Neither adds reals;
-  $P$ forces CH and $Q$ preserves its failure. Let $\mathbb B$ be the product of the complete Boolean
-  algebras of regular open subsets of $P$ and $Q$.
-
-
-  There is one individual. An entity of a relational type is any function in $M$ from tuples of the ground
-  domains to $\mathbb B$; two entities are identical only if they are the same function, and quantifiers
-  are the joins and meets of $\mathbb B$. The worlds are the ultrafilters on $\mathbb B$ generic over
-  $M$. Each sees every other, and the arrows leave entities unchanged; the extension at a world consists
-  of the tuples whose value is in its ultrafilter. Evaluation point: an ultrafilter generic for $Q$. Every
-  interpretation of $\Sigma$ is allowed.
 meets:
-  one-individual: There is one individual at every world.
   invertible-arrows: >-
     Any two worlds see each other, by a single arrow, and arrows leave every entity as it is. So going
     to a world and back is the identity.

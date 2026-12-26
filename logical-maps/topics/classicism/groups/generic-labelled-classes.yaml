@@ -23,6 +23,17 @@ about: >-
   arithmetic without the forcing.
 
 
+  In the other members the loops are not permutations: they also delete some of the labels, which here are
+  called [[words-and-coefficients|index points]], and rearrange the rest, while preserving the real
+  attached to each point. A deleted point never comes back. In [[cohen-cuts]] any finite set of points can
+  be deleted; in [[atomic-cohen-cuts]] only an initial segment of a linear order, which gives
+  propositional atoms and comparable worlds. In both, as in [[symmetric-cohen-classes-with-new-numbers]],
+  no world has a real number structure. In [[erasable-clone-supports]] a real belongs to infinitely many
+  copies of a label, and an entity stops depending on it when the copies it depends on have been deleted;
+  there the sink has real number structures and the source has none. The entrances lead to sinks where
+  arithmetic may be different.
+
+
 # Made a group on 1 December 2026 by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, from
 # symmetric-cohen-classes-with-new-numbers and symmetric-cohen-classes-disagreeing-arithmetic, which
 # share the source: finitely supported Boolean-valued actual extensions over a generic partition of
@@ -32,27 +43,36 @@ about: >-
 # for individuals (its write-up's last section), is folded into the first member as its variant with
 # individuals labels. The members' arguments, each specific to its exits, stay their own. Members
 # ordered: the one-exit construction first, the other being built on it.
-
 definition: >-
-  Choose a countable transitive ground by collapsing a countable elementary substructure of a large
-  $H_\kappa$. Finite diagrams on a countably infinite set $A$ of labels force a partition into
-  infinitely many infinite classes with a Cohen real on each class. Take the finitely supported ground
-  regular opens $B$, and a ground-generic filter for current truth. The
-  [[loops-and-returns|loops]] at the source, the model's [[roots-and-entrances|root]], are the finite
-  permutations of the labels. At a relational type a source entity has a ground finitely
-  [[pins-and-supports|supported]] [[tagged-tuples|actual extension]] on source arguments with values in $B$,
-  read at the generic, on which the loops act; and further coordinates for the
-  [[roots-and-entrances|entrances]], which the loops act on or fix as stated.
+  {{source}}
+
+
   {{entrances}} {{individuals}} {{sigma}} Evaluate at the source.
 
-
-  Compute abstractions on the first coordinate by ground Boolean operations, using joins
-  over the whole quantified domain. Ground genericity supplies witnesses. Equivariance
-  gives support in the parameters. A nonzero Boolean difference has a translate true at
-  the generic, since every finite labelled diagram occurs there. The other coordinates
-  use the term operations of the corresponding auxiliary or target model.
-
 parameters:
+  source:
+    text: The forcing, the loops at the source, and what the extensions of a source entity are.
+    values:
+      permutations:
+        meets:
+          loops-are-permutations: This is the setting.
+        text: >-
+          Choose a countable transitive ground by collapsing a countable elementary substructure of a large
+          $H_\kappa$. Finite diagrams on a countably infinite set $A$ of labels force a partition into
+          infinitely many infinite classes with a Cohen real on each class. Take the finitely supported ground
+          regular opens $B$, and a ground-generic filter for current truth. The
+          [[loops-and-returns|loops]] at the source, the model's [[roots-and-entrances|root]], are the finite
+          permutations of the labels. At a relational type a source entity has a ground finitely
+          [[pins-and-supports|supported]] [[tagged-tuples|actual extension]] on source arguments with values in $B$,
+          read at the generic, on which the loops act; and further coordinates for the
+          [[roots-and-entrances|entrances]], which the loops act on or fix as stated.
+
+
+          Compute abstractions on the first coordinate by ground Boolean operations, using joins
+          over the whole quantified domain. Ground genericity supplies witnesses. Equivariance
+          gives support in the parameters. A nonzero Boolean difference has a translate true at
+          the generic, since every finite labelled diagram occurs there. The other coordinates
+          use the term operations of the corresponding auxiliary or target model.
   entrances:
     text: What the source's entrances lead to, and what a source entity has there besides its current
       extension.
@@ -96,6 +116,7 @@ parameters:
         text: Individuals form a singleton at every point.
         label: one individual
         brief: a single individual everywhere
+        requires: [loops-are-permutations]
       labels:
         text: >-
           The source and auxiliary individual sort is all labels and one fixed point. The group permutes
@@ -108,13 +129,13 @@ parameters:
     values:
       bottom: Individual names denote the fixed individual and relational names denote bottom.
       top: Relational names denote top and individual names the sole individual.
-
 conditions:
 - id: entrances-take-the-labels
   text: >-
     The entrances lead into models whose individual sort can be the labels and a fixed point, with the
     label permutations acting on it.
-
+- id: loops-are-permutations
+  text: The loops at the source are the finite permutations of the labels. (Bookkeeping for generation. The members whose loops delete points describe their own individuals.)
 references:
 - paper: bacon-dorr-classicism
   role: background
@@ -129,6 +150,9 @@ order:
 - symmetric-cohen-classes-with-new-numbers
 - symmetric-cohen-classes-disagreeing-arithmetic
 - generic-labelled-classes-with-absorbing-entrance
+- cohen-cuts
+- atomic-cohen-cuts
+- erasable-clone-supports
 
 arguments:
 - id: restricted-generic-traces

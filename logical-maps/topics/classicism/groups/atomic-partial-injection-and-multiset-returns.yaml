@@ -18,6 +18,13 @@ about: >-
   the exact images there. At a designated stage the root arguments do not apply.
 
 
+  In three members the stages themselves form a pattern of interest. In [[split-entrance-to-a-limit-fan]] one stage
+  leads to another by infinitely many parallel arrows with a limit, and in [[support-cycle]] there are two stages in a row,
+  of which only the first requires finite support. [[partial-block-isomorphisms-with-a-principal-return]] varies
+  [[symmetric-class-return]]: the arrows at its stage may lose individuals but never merge two members of a block. Its second version
+  has infinitely many entrances compared modulo an ultrafilter, so it is not an action model, and the arguments about the root do not apply to it.
+
+
   The construction was introduced by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
   in November 2026.
 definition: >-
@@ -68,6 +75,9 @@ order:
 - atomic-partial-multiset-site-with-return
 - gallin-root-over-transformation-monoids
 - split-root-before-integer-stages
+- split-entrance-to-a-limit-fan
+- support-cycle
+- partial-block-isomorphisms-with-a-principal-return
 parameters:
   stages:
     text: The stages, their ordinary arrows, symmetries and profiles, and the signature.
@@ -141,6 +151,31 @@ parameters:
           component index. The ordinary data use a finite pin, a bound and a countable support.
         meets:
           paired-extensions: Use the paired sites with one common parent at the root.
+      limit-fan:
+        text: >-
+          The stages are $W$, $V$ and $T$, with trivial symmetries. Their ordinary arrows are the identities, one arrow
+          $W\to V$, arrows $t_n:V\to T$ for $n=1,2,\ldots$ and for $n=\infty$, and the composites of these. Ordinary
+          profiles at $V$ and $T$ are unrestricted. One at $W$ is admitted when, for all sufficiently large $n$,
+          its extension at the composite $W\to V\to T$ through $t_n$ is its extension at the composite
+          through $t_\infty$.
+        brief: Three stages, with parallel arrows from the second to the third that have a limit.
+      two-in-a-row:
+        text: >-
+          The stages are $V$ and $S$, with one ordinary arrow $H:V\to S$ besides the identities. The individuals
+          at both are divided into a fixed point and countably many pairs. The symmetries of both stages are the
+          permutations that swap the members of any of the pairs. An ordinary profile at $V$ is admitted when its actual
+          extension and its extension at $H$ are fixed by all swaps outside some finite set of pairs; one at $S$ is
+          a single arbitrary extension.
+        brief: Two stages, with finite support required only at the first.
+      partial-blocks:
+        text: >-
+          There is a single stage. Besides the individuals of the root it has countably many countably infinite blocks of new
+          individuals. The ordinary arrows fix the individuals of the root, send some of the new individuals to $0$, and
+          send the others one-to-one to new individuals, two of them into the same block if and only if they
+          were in the same block. The symmetries are the permutations of the new individuals that permute the
+          blocks. Ordinary profiles are [[symmetry-constraint|symmetric]] under these and [[pinning|pinned down]]
+          by finitely many new individuals.
+        brief: One stage whose loops lose some new individuals and respect the blocks of the rest.
   coefficients:
     text: Which partial injections of the auxiliary index points the ordinary arrows of the atomic-multiset stages may carry.
     generate: true
@@ -269,7 +304,7 @@ arguments:
     on every tag.
 - id: pointwise-entrance-powers
   requires: [designated-split-root]
-  when: {stages: [supported, permutation-pair, pointed, transformation-monoid, classes, paired-maps, old-new, atomic-multiset, integer]}
+  when: {stages: [supported, permutation-pair, pointed, transformation-monoid, classes, paired-maps, old-new, atomic-multiset, integer, limit-fan, two-in-a-row, partial-blocks]}
   holds: [rigid-comprehension-r, tame-rigidity-r, rigid-power-r, weakly-rigid-power-r]
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'

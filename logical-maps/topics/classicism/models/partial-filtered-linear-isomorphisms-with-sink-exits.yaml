@@ -1,7 +1,22 @@
 id: partial-filtered-linear-isomorphisms-with-sink-exits
 name: Partial linear isomorphisms with exits to sinks
-group: incoming-partial-class-isomorphisms-with-maximalist-exits
-settings: {}
+group: partial-class-isomorphisms-with-maximalist-exits
+settings:
+  points:
+    text: >-
+      They are the vectors of a rational vector space $V$ of countably infinite dimension. Let $W$ be a
+      subspace of $V$ whose dimension and codimension are both infinite.
+  core:
+    text: >-
+      The new point is called $r$. A loop is a linear isomorphism $h:D_h\to V$ from some subspace $D_h$ of $V$
+      onto all of $V$ that maps $D_h\cap W$ onto $W$. These are composed as partial maps, so vectors outside
+      the domain are lost for good.
+  profiles:
+    text: >-
+      The extensions of an entity at loops must be [[symmetry-constraint|symmetric]] under the linear
+      automorphisms of $V$ that map $W$ onto itself, and [[pinning|pinned down]] by a finite set of vectors:
+      two loops defined on the same members of the set, and agreeing there, give the same extension.
+  exits: terminals
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -27,23 +42,7 @@ purpose: >-
   Possibilism, while Transversal still fails.
 sigma_scope: any Σ
 definition: >-
-  There is a source object $r$ and countably many [[terminals|extensionalist sinks]]. Let $V$ be a rational
-  vector space of countably infinite dimension and $W$ a subspace whose dimension and codimension are
-  both infinite. An arrow from $r$ to itself is a linear isomorphism $h:D_h\to V$ from some subspace $D_h$
-  of $V$ onto all of $V$ that maps $D_h\cap W$ onto $W$. These are composed as partial maps, so vectors
-  outside the domain are lost for good. In addition $r$ has one arrow to each sink, unchanged by first
-  performing a loop, and a sink has only its identity.
-
-
-  An entity of relational type at $r$ has an extension at each loop and an arbitrary entity of the type
-  at each sink. Its extensions at loops must be [[symmetry-constraint|symmetric]] under the linear automorphisms
-  of $V$ that map $W$ onto itself, and [[pinning|pinned down]] by a finite set of vectors: two loops defined
-  on the same members of the set, and agreeing there, give the same extension. The domains at a sink contain
-  everything of their type.
-
-
-  There is a single individual at every object. The evaluation point is the identity arrow of $r$. The
-  constants of Σ may denote any admitted entities; no recorded verdict depends on the choice.
+  The constants of Σ may denote any admitted entities; no recorded verdict depends on the choice.
 meets:
   finite-extension-properties-everywhere: >-
     At $r$, the property that holds at each loop of exactly the properties with finite extension has the
