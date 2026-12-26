@@ -1426,6 +1426,15 @@ def boolean_completeness_and_modalized_relational_choice_imply_necessary_transve
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.ModalizedRelationalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecTransversal.schemaIn
 
+/-- `boolean-completeness-and-necessary-relational-choice-imply-necessary-transversal-choice`
+
+Boolean Completeness ∧ □Relational Choice ⇒ □Transversal Choice -/
+def boolean_completeness_and_necessary_relational_choice_imply_necessary_transversal_choice : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BooleanCompleteness.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecRelationalChoice.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecTransversalChoice.schemaIn
+
 /-- `boolean-completeness-r-implies-boolean-completeness-t`
 
 Boolean Completeness ⇒ Boolean Completeness (type t) -/
@@ -3974,6 +3983,15 @@ def necessary_relational_choice_and_intensional_choice_imply_modalized_relationa
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.IntensionalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.ModalizedRelationalChoice.schemaIn
 
+/-- `necessary-relational-choice-and-necessary-countable-boolean-completeness-t-imply-necessary-transversal-choice`
+
+□Relational Choice ∧ □Countable Boolean Completeness (type t) ⇒ □Transversal Choice -/
+def necessary_relational_choice_and_necessary_countable_boolean_completeness_t_imply_necessary_transversal_choice : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecRelationalChoice.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecCountableBooleanCompletenessT.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecTransversalChoice.schemaIn
+
 /-- `necessary-relational-choice-and-necessary-intensional-choice-imply-necessary-modalized-relational-choice`
 
 □Relational Choice ∧ □Intensional Choice ⇒ □Modalized Relational Choice -/
@@ -3991,6 +4009,15 @@ def necessary_relational_choice_and_necessary_plenitude_imply_necessary_function
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecRelationalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecPlenitude.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecFunctionalChoice.schemaIn
+
+/-- `necessary-relational-choice-and-necessary-weakly-inextensible-comprehension-imply-necessary-actuality`
+
+□Relational Choice ∧ □Weakly Inextensible Comprehension ⇒ □Actuality -/
+def necessary_relational_choice_and_necessary_weakly_inextensible_comprehension_imply_necessary_actuality : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecRelationalChoice.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecWeaklyInextensibleComprehension.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecActuality.schemaIn
 
 /-- `necessary-relational-choice-r-implies-relational-choice-r`
 
@@ -4871,6 +4898,15 @@ def necessary_well_ordering_and_intensional_choice_imply_modal_well_ordering : P
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecWellOrdering.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.IntensionalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.ModalWellOrdering.schemaIn
+
+/-- `necessary-well-ordering-and-necessary-boolean-completeness-t-imply-necessary-vicinity`
+
+□Well-Ordering ∧ □Boolean Completeness (type t) ⇒ □Vicinity -/
+def necessary_well_ordering_and_necessary_boolean_completeness_t_imply_necessary_vicinity : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecWellOrdering.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecBooleanCompletenessT.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecVicinity.schemaIn
 
 /-- `necessary-well-ordering-r-implies-necessary-transversal-choice-r`
 
@@ -5901,6 +5937,15 @@ def relational_choice_and_boolean_completeness_imply_transversal_choice : Prop :
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BooleanCompleteness.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.TransversalChoice.schemaIn
 
+/-- `relational-choice-and-countable-boolean-completeness-t-imply-transversal-choice`
+
+Relational Choice ∧ Countable Boolean Completeness (type t) ⇒ Transversal Choice -/
+def relational_choice_and_countable_boolean_completeness_t_imply_transversal_choice : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.RelationalChoice.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.CountableBooleanCompletenessT.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.TransversalChoice.schemaIn
+
 /-- `relational-choice-and-extensionality-imply-transversal-choice`
 
 Relational Choice ∧ Extensionality ⇒ Transversal Choice -/
@@ -5927,6 +5972,15 @@ def relational_choice_and_weak_rigid_comprehension_imply_transversal_choice : Pr
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.RelationalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.WeakRigidComprehension.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.TransversalChoice.schemaIn
+
+/-- `relational-choice-and-weakly-inextensible-comprehension-imply-actuality`
+
+Relational Choice ∧ Weakly Inextensible Comprehension ⇒ Actuality -/
+def relational_choice_and_weakly_inextensible_comprehension_imply_actuality : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.RelationalChoice.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.WeaklyInextensibleComprehension.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Actuality.schemaIn
 
 /-- `relational-choice-r-implies-transversal-choice-r`  (conjectured)
 
@@ -6882,6 +6936,15 @@ def weakly_rigid_weak_rigidity_implies_rigid_rigidity : Prop :=
   ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.WeaklyRigidWeakRigidity.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.RigidRigidity.schemaIn
+
+/-- `well-ordering-and-boolean-completeness-t-imply-vicinity`
+
+Well-Ordering ∧ Boolean Completeness (type t) ⇒ Vicinity -/
+def well_ordering_and_boolean_completeness_t_imply_vicinity : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.WellOrdering.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BooleanCompletenessT.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Vicinity.schemaIn
 
 /-- `well-ordering-r-implies-transversal-choice-r`
 
