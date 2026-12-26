@@ -1,115 +1,108 @@
 id: atomic-cohen-cuts
 name: Atomic ordered Cohen cuts
+group: incoming-generic-labelled-classes
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Atomic ordered Cohen cuts, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, Atomic ordered Cohen cuts, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[cohen-cuts]] by arranging the index points in a linear order and allowing loops to
-  delete only initial segments. What one loop deletes can then be compared with what any other
-  deletes, which gives □.3 and □Atomicity($t$) in addition to □Grz, while Necessity of
-  Arithmetic still fails. No world has a real number structure, so Second-Order Analytic
-  Necessitism holds vacuously.
-group: generic-classes-with-additional-exits
-settings:
-  construction:
-    text: >-
-      The [[words-and-coefficients|index points]] are triples $(l,q,n)$ in $\mathbb
-      Z\times\mathbb Q\times\mathbb Z$, ordered lexicographically; $l$ is the *level* of the
-      point, and the points with given $l$ and $q$ form a *run*. At each level, independently, a
-      generic filter partitions the runs into infinitely many classes and gives each class its
-      own Cohen real, the *colour* of the points in its runs. Each class is dense in the order
-      of the rationals.
-
-
-      The base object $o$ has as its loops certain colour-preserving maps. Some are symmetries
-      of the ordered set of points, which act on each level by an increasing bijection of the
-      rationals together with a translation of each run. The others are the restrictions of
-      these symmetries to the points from some point $b$ onwards; such a loop deletes the points
-      before $b$. An arrow $j$ leads from $o$ to an object $K$ whose only arrows are its own
-      loops, and $jh=j$ for every loop $h$ at $o$. $K$ is a countable one-object
-      [[action-model|action model]] with infinitely many individuals, which satisfies the
-      arithmetic theory of this construction but declares that theory inconsistent, so it has
-      nonstandard numbers. The individuals are the same at both objects, and every arrow fixes
-      them.
-
-
-      Relational entities are as in [[cohen-cuts]]. Each consists of an arbitrary entity of $K$,
-      to which $j$ carries it, and a table in the ground universe assigning Boolean values to
-      tuples of arguments at each loop. The table must be [[pinning|finitely pinned]], symmetric
-      under the symmetries just described, and respect identity of arguments. The generic filter
-      turns the Boolean values into extensions, and two entities are identified if they then
-      have the same extensions at all loops and are carried to the same entity of $K$. The model
-      is evaluated at the identity of $o$. Constants of type $e$ denote a fixed individual, and
-      relational constants denote the top element of their type.
+  Varies [[cohen-cuts]] by arranging the index points in a linear order and allowing loops to delete only
+  initial segments. What one loop deletes can then be compared with what any other deletes, which gives
+  □.3 and □Atomicity($t$) in addition to □Grz, while Necessity of Arithmetic still fails. No world has
+  a real number structure, so Second-Order Analytic Necessitism holds vacuously.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-atomicity-t
-  - necessary-modal-dot-three
-  - necessary-grz
-  - necessary-axiom-of-infinity-e
-  - necessary-axiom-of-infinity-t
-  - second-order-analytic-necessitism
-  fails:
-  - necessity-of-arithmetic
-  writeup: atomic-cohen-cuts
-  text: The ordered atomic observations preserve the disagreement on arithmetic. No real-number structure
-    is available for the analytical condition.
-- id: every-point-moves
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - intensional-choice-r
-  text: >-
-    Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
-    that do not delete $a$ and false at the sink. Let $F$ hold at each loop of just the propositions
-    $L_a$, for all the index points $a$, and at the sink of the necessary proposition alone. It is
-    admitted, with empty pin, and necessarily has instances. Suppose that $G$ entails $F$ and
-    necessarily has exactly one instance. Let the finite set $N$ pin $G$, and let $h$ be a loop that
-    deletes every member of $N$. After $h$ the pin of $G$ is empty, so its extension is unchanged by
-    the colour-preserving permutations of the index points that belong to the loops. The one
-    instance of $G$ after $h$ is some $L_a$. But one of these permutations moves $a$ to another
-    point $b$ of the same run, by a translation, so $L_b$ is an instance of $G$ too, and it is
-    distinct from $L_a$, because some loop deletes one of the two points and not the other.
+definition: >-
+  The [[words-and-coefficients|index points]] are triples $(l,q,n)$ in $\mathbb Z\times\mathbb Q\times\mathbb
+  Z$, ordered lexicographically; $l$ is the *level* of the point, and the points with given $l$ and $q$
+  form a *run*. At each level, independently, a generic filter partitions the runs into infinitely many
+  classes and gives each class its own Cohen real, the *colour* of the points in its runs. Each class
+  is dense in the order of the rationals.
+
+
+  The base object $o$ has as its loops certain colour-preserving maps. Some are symmetries of the ordered
+  set of points, which act on each level by an increasing bijection of the rationals together with a translation
+  of each run. The others are the restrictions of these symmetries to the points from some point $b$ onwards;
+  such a loop deletes the points before $b$. An arrow $j$ leads from $o$ to an object $K$ whose only arrows
+  are its own loops, and $jh=j$ for every loop $h$ at $o$. $K$ is a countable one-object [[action-model|action
+  model]] with infinitely many individuals, which satisfies the arithmetic theory of this construction
+  but declares that theory inconsistent, so it has nonstandard numbers. The individuals are the same at
+  both objects, and every arrow fixes them.
+
+
+  Relational entities are as in [[cohen-cuts]]. Each consists of an arbitrary entity of $K$, to which
+  $j$ carries it, and a table in the ground universe assigning Boolean values to tuples of arguments at
+  each loop. The table must be [[pinning|finitely pinned]], symmetric under the symmetries just described,
+  and respect identity of arguments. The generic filter turns the Boolean values into extensions, and
+  two entities are identified if they then have the same extensions at all loops and are carried to the
+  same entity of $K$. The model is evaluated at the identity of $o$. Constants of type $e$ denote a fixed
+  individual, and relational constants denote the top element of their type.
 meets:
   movable-outputs: >-
-    Let the finite set $F$ pin the table of $S$ down and let $a$ be a point in a run disjoint
-    from $F$. Let $U$ relate a property to its instances, or to everything if it has none, and
-    let $x$ be the property that at a loop holds of the propositions that $b$ survives, for $b$
-    in the run of the image of $a$, and is empty if $a$ is deleted. The translation of that one
-    run preserves the colours, fixes $F$ and $x$, and moves each of these propositions.
+    Let the finite set $F$ pin the table of $S$ down and let $a$ be a point in a run disjoint from $F$.
+    Let $U$ relate a property to its instances, or to everything if it has none, and let $x$ be the property
+    that at a loop holds of the propositions that $b$ survives, for $b$ in the run of the image of $a$,
+    and is empty if $a$ is deleted. The translation of that one run preserves the colours, fixes $F$ and
+    $x$, and moves each of these propositions.
   moved-instances: >-
-    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks),
-    and at the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some
-    invertible loop, which preserves the colours or labels, moves any given point; it fixes the
-    generic filter and so preserves the extension of $G$ at $h$.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks), and at
+    the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some invertible loop,
+    which preserves the colours or labels, moves any given point; it fixes the generic filter and so preserves
+    the extension of $G$ at $h$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise
-    incompatible ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that
-    have these as their components there and are false elsewhere. There are only countably many
-    propositions at $K$, so some infinite set $E$ of numbers is, for no proposition $z$ of the
-    evaluation object, the set of all $n$ for which $a_n$ entails $z$. Let the $p$'s be the
-    $a_n$ with $n\in E$. If they all entail $z$, then some $a_n$ with $n\notin E$ entails $z$
-    too, and $r$ may be that $a_n$. The enumeration and $E$ are taken in the ground model, which
-    contains the component, an enumeration of it, and the tables of the evaluation object, and
-    the loops and symmetries of the evaluation object do not change components at $K$, so they
-    leave any set of the $a_n$ as it is; so the property and the pairing with numerals are
-    admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in
-    E$", which respects identity.)
+    The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise incompatible
+    ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that have these as their
+    components there and are false elsewhere. There are only countably many propositions at $K$, so some
+    infinite set $E$ of numbers is, for no proposition $z$ of the evaluation object, the set of all $n$
+    for which $a_n$ entails $z$. Let the $p$'s be the $a_n$ with $n\in E$. If they all entail $z$, then
+    some $a_n$ with $n\notin E$ entails $z$ too, and $r$ may be that $a_n$. The enumeration and $E$ are
+    taken in the ground model, which contains the component, an enumeration of it, and the tables of the
+    evaluation object, and the loops and symmetries of the evaluation object do not change components
+    at $K$, so they leave any set of the $a_n$ as it is; so the property and the pairing with numerals
+    are admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in E$",
+    which respects identity.)
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-atomicity-t
+      - necessary-modal-dot-three
+      - necessary-grz
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - second-order-analytic-necessitism
+    fails:
+      - necessity-of-arithmetic
+    writeup: atomic-cohen-cuts
+    text: >-
+      The ordered atomic observations preserve the disagreement on arithmetic. No real-number structure
+      is available for the analytical condition.
+  - id: every-point-moves
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - intensional-choice-r
+    text: >-
+      Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
+      that do not delete $a$ and false at the sink. Let $F$ hold at each loop of just the propositions
+      $L_a$, for all the index points $a$, and at the sink of the necessary proposition alone. It is admitted,
+      with empty pin, and necessarily has instances. Suppose that $G$ entails $F$ and necessarily has
+      exactly one instance. Let the finite set $N$ pin $G$, and let $h$ be a loop that deletes every member
+      of $N$. After $h$ the pin of $G$ is empty, so its extension is unchanged by the colour-preserving
+      permutations of the index points that belong to the loops. The one instance of $G$ after $h$ is
+      some $L_a$. But one of these permutations moves $a$ to another point $b$ of the same run, by a translation,
+      so $L_b$ is an instance of $G$ too, and it is distinct from $L_a$, because some loop deletes one
+      of the two points and not the other.

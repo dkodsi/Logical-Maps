@@ -1,148 +1,136 @@
 id: partial-filtered-linear-isomorphisms-with-sink-exits
 name: Partial linear isomorphisms with exits to sinks
+group: incoming-partial-class-isomorphisms-with-maximalist-exits
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Partial filtered linear isomorphisms without Transversal,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Partial filtered linear isomorphisms without Transversal,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[partial-class-isomorphisms-with-terminals]] by replacing the set divided into classes
-  with a rational vector space and a distinguished subspace, whose cosets play the part of the
-  classes. Because pins are now finite-dimensional, Grz holds at the source as well as □Rigid
-  Rigidity and Mathematical Possibilism, while Transversal still fails.
-group: partial-maps-with-restricted-support
-settings:
-  construction:
-    text: >-
-      There is a source object $r$ and countably many [[terminals|extensionalist sinks]].
-      Let $V$ be a rational vector space of countably infinite dimension and $W$ a subspace
-      whose dimension and codimension are both infinite. An arrow from $r$ to itself is a
-      linear isomorphism $h:D_h\to V$ from some subspace $D_h$ of $V$ onto all of $V$ that
-      maps $D_h\cap W$ onto $W$. These are composed as partial maps, so vectors outside the
-      domain are lost for good. In addition $r$ has one arrow to each sink, unchanged by
-      first performing a loop, and a sink has only its identity.
-
-
-      An entity of relational type at $r$ has an extension at each loop and an arbitrary
-      entity of the type at each sink. Its extensions at loops must be
-      [[symmetry-constraint|symmetric]] under the linear automorphisms of $V$ that map $W$
-      onto itself, and [[pinning|pinned down]] by a finite set of vectors: two loops defined
-      on the same members of the set, and agreeing there, give the same extension. The
-      domains at a sink contain everything of their type.
-
-
-      There is a single individual at every object. The evaluation point is the identity
-      arrow of $r$. The constants of Σ may denote any admitted entities; no recorded verdict
-      depends on the choice.
+  Varies [[partial-class-isomorphisms-with-terminals]] by replacing the set divided into classes with
+  a rational vector space and a distinguished subspace, whose cosets play the part of the classes. Because
+  pins are now finite-dimensional, Grz holds at the source as well as □Rigid Rigidity and Mathematical
+  Possibilism, while Transversal still fails.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - forcing-possibilism
-  - grz
-  - necessary-rigid-rigidity-r
-  fails:
-  - transversal-r
-  writeup: partial-filtered-linear-isomorphisms-with-sink-exits
-  text: Finite-dimensional survival gives Grzegorczyk's axiom, local sections lift rigid relations,
-    and rational shears supply the smallness argument while preventing a transversal of movable cosets.
+definition: >-
+  There is a source object $r$ and countably many [[terminals|extensionalist sinks]]. Let $V$ be a rational
+  vector space of countably infinite dimension and $W$ a subspace whose dimension and codimension are
+  both infinite. An arrow from $r$ to itself is a linear isomorphism $h:D_h\to V$ from some subspace $D_h$
+  of $V$ onto all of $V$ that maps $D_h\cap W$ onto $W$. These are composed as partial maps, so vectors
+  outside the domain are lost for good. In addition $r$ has one arrow to each sink, unchanged by first
+  performing a loop, and a sink has only its identity.
+
+
+  An entity of relational type at $r$ has an extension at each loop and an arbitrary entity of the type
+  at each sink. Its extensions at loops must be [[symmetry-constraint|symmetric]] under the linear automorphisms
+  of $V$ that map $W$ onto itself, and [[pinning|pinned down]] by a finite set of vectors: two loops defined
+  on the same members of the set, and agreeing there, give the same extension. The domains at a sink contain
+  everything of their type.
+
+
+  There is a single individual at every object. The evaluation point is the identity arrow of $r$. The
+  constants of Σ may denote any admitted entities; no recorded verdict depends on the choice.
 meets:
   finite-extension-properties-everywhere: >-
-    At $r$, the property that holds at each loop of exactly the properties with finite extension
-    has the same value at every loop and is closed under the symmetries, and any value is
-    allowed at the sinks. The haecceity of each entity is in the domain, so identity is literal.
-    The domains at a sink contain everything.
-  infinitely-many-propositions: >-
-    Any set of sinks gives a proposition false at every loop.
-  one-individual: >-
-    There is a single individual at every object.
-  dead-end-arrow: >-
-    From $r$ an arrow to a sink, and from a sink its identity.
-  dead-end-arrows-everywhere: >-
-    From $r$ an arrow to a sink, and from a sink its identity.
-  finitely-many-propositions-after-an-arrow: >-
-    A sink sees only itself, so it has two propositions.
-  finitely-many-propositions-somewhere: >-
-    A sink sees only itself, so it has two propositions.
-  boundedly-many-propositions-somewhere: >-
-    A sink sees only itself, so it has two propositions.
+    At $r$, the property that holds at each loop of exactly the properties with finite extension has the
+    same value at every loop and is closed under the symmetries, and any value is allowed at the sinks.
+    The haecceity of each entity is in the domain, so identity is literal. The domains at a sink contain
+    everything.
+  infinitely-many-propositions: Any set of sinks gives a proposition false at every loop.
+  one-individual: There is a single individual at every object.
+  dead-end-arrow: From $r$ an arrow to a sink, and from a sink its identity.
+  dead-end-arrows-everywhere: From $r$ an arrow to a sink, and from a sink its identity.
+  finitely-many-propositions-after-an-arrow: A sink sees only itself, so it has two propositions.
+  finitely-many-propositions-somewhere: A sink sees only itself, so it has two propositions.
+  boundedly-many-propositions-somewhere: A sink sees only itself, so it has two propositions.
   real-number-structure-of-propositions-possible: >-
-    The propositions false at every loop correspond to the sets of sinks, so they are continuum
-    many, and every symmetry fixes them. So for any set of tuples of them, the relation with
-    that extension at every loop is symmetric and pinned by the empty set, and the numbers with
-    all their sets can be copied onto them.
-  disjoint-persistent-propositions: >-
-    The proposition true only at the first sink and the one true only at the second.
-  disjoint-persistent-propositions-somewhere: >-
-    The proposition true only at the first sink and the one true only at the second.
-  crossing-persistent-propositions: >-
-    The proposition true only at the first sink and the one true only at the second.
+    The propositions false at every loop correspond to the sets of sinks, so they are continuum many,
+    and every symmetry fixes them. So for any set of tuples of them, the relation with that extension
+    at every loop is symmetric and pinned by the empty set, and the numbers with all their sets can be
+    copied onto them.
+  disjoint-persistent-propositions: The proposition true only at the first sink and the one true only
+    at the second.
+  disjoint-persistent-propositions-somewhere: The proposition true only at the first sink and the one
+    true only at the second.
+  crossing-persistent-propositions: The proposition true only at the first sink and the one true only
+    at the second.
   bounded-rank-on-finite-sets: >-
-    The points are the vectors, and two loops agree on a set only if they are defined at the
-    same members of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a
-    loop $h$ the rank $n-\dim(\langle N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$.
-    Later loops never enlarge the domain, so ranks never fall. If $m\circ h$ has the same rank
-    as $h$, for loops $m,h$, then the same subspace of $\langle N\rangle$ survives, and $m$
-    gives an isomorphism between the images of it under $h$ and $m\circ h$ that preserves
-    membership in $W$ both ways; since it is finite-dimensional it extends to a symmetry $g$,
-    and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only by the
-    sink's identity.
+    The points are the vectors, and two loops agree on a set only if they are defined at the same members
+    of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a loop $h$ the rank $n-\dim(\langle
+    N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$. Later loops never enlarge the domain, so
+    ranks never fall. If $m\circ h$ has the same rank as $h$, for loops $m,h$, then the same subspace
+    of $\langle N\rangle$ survives, and $m$ gives an isomorphism between the images of it under $h$ and
+    $m\circ h$ that preserves membership in $W$ both ways; since it is finite-dimensional it extends to
+    a symmetry $g$, and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only
+    by the sink's identity.
   bounded-rank-on-finite-sets-everywhere: >-
-    The points are the vectors, and two loops agree on a set only if they are defined at the
-    same members of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a
-    loop $h$ the rank $n-\dim(\langle N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$.
-    Later loops never enlarge the domain, so ranks never fall. If $m\circ h$ has the same rank
-    as $h$, for loops $m,h$, then the same subspace of $\langle N\rangle$ survives, and $m$
-    gives an isomorphism between the images of it under $h$ and $m\circ h$ that preserves
-    membership in $W$ both ways; since it is finite-dimensional it extends to a symmetry $g$,
-    and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only by the
-    sink's identity.
+    The points are the vectors, and two loops agree on a set only if they are defined at the same members
+    of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a loop $h$ the rank $n-\dim(\langle
+    N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$. Later loops never enlarge the domain, so
+    ranks never fall. If $m\circ h$ has the same rank as $h$, for loops $m,h$, then the same subspace
+    of $\langle N\rangle$ survives, and $m$ gives an isomorphism between the images of it under $h$ and
+    $m\circ h$ that preserves membership in $W$ both ways; since it is finite-dimensional it extends to
+    a symmetry $g$, and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only
+    by the sink's identity.
   finitely-pinned-domains: >-
-    This is the definition of the domains at $r$, the points being the vectors. The entity at
-    each sink is unrestricted.
+    This is the definition of the domains at $r$, the points being the vectors. The entity at each sink
+    is unrestricted.
   symmetric-domains: >-
-    This is the definition of the domains at $r$, the points being the vectors. The entity at
-    each sink is unrestricted.
+    This is the definition of the domains at $r$, the points being the vectors. The entity at each sink
+    is unrestricted.
   moved-instances: >-
-    For $a\in V$ let $p_a$ be the proposition true at the loops whose domain contains $a$ and
-    false at the sinks; a symmetry $g$ takes $p_a$ to $p_{g(a)}$. Let $F$ hold at each loop of
-    the $p_a$ with $a\ne0$, and at each sink of $\bot$. Given a finite $N$, take a loop $h$
-    whose domain meets the span of $N$ only in $0$. No nonzero member of $N$ then has a value to
-    be fixed, and for each $a\ne0$ some symmetry takes $a$ to a vector that is not a multiple of
-    it, and so moves $p_a$.
+    For $a\in V$ let $p_a$ be the proposition true at the loops whose domain contains $a$ and false at
+    the sinks; a symmetry $g$ takes $p_a$ to $p_{g(a)}$. Let $F$ hold at each loop of the $p_a$ with $a\ne0$,
+    and at each sink of $\bot$. Given a finite $N$, take a loop $h$ whose domain meets the span of $N$
+    only in $0$. No nonzero member of $N$ then has a value to be fixed, and for each $a\ne0$ some symmetry
+    takes $a$ to a vector that is not a multiple of it, and so moves $p_a$.
   retractable-means-actual-pattern: >-
-    Take $N'=N$. If some arrow after $u$ makes the composite agree with the identity on $N$,
-    then $u$ is a loop defined on the span of $N$, and its restriction there preserves
-    membership in $W$ both ways, so it extends to a symmetry.
+    Take $N'=N$. If some arrow after $u$ makes the composite agree with the identity on $N$, then $u$
+    is a loop defined on the span of $N$, and its restriction there preserves membership in $W$ both ways,
+    so it extends to a symmetry.
   movable-outputs: >-
-    Let the finite set $N$ pin $S$ down and let $a,b\in W$ be linearly independent modulo the
-    span of $N$. A linear automorphism that preserves $W$ and fixes $N$ exchanges $a$ and $b$,
-    and with them the propositions that $a$ survives and that $b$ survives.
+    Let the finite set $N$ pin $S$ down and let $a,b\in W$ be linearly independent modulo the span of
+    $N$. A linear automorphism that preserves $W$ and fixes $N$ exchanges $a$ and $b$, and with them the
+    propositions that $a$ survives and that $b$ survives.
   exchangeable-classes: >-
-    $E$ consists of the propositions that $a$ survives, for $a\in c+W$, where $c$ is outside $W$
-    plus the span of $P$. $g$ fixes $P$, induces the identity on $V/W$, and is such that the
-    spans of $S$ and of $g[S]$ meet only in the span of $P$; $f$ is the identity on the span of
-    $S$ and is undefined on the other vectors in the sum of the two spans; $g'$ fixes $P$ and
-    moves $c$ to a vector independent of it modulo $W$ and the span of $P$.
+    $E$ consists of the propositions that $a$ survives, for $a\in c+W$, where $c$ is outside $W$ plus
+    the span of $P$. $g$ fixes $P$, induces the identity on $V/W$, and is such that the spans of $S$ and
+    of $g[S]$ meet only in the span of $P$; $f$ is the identity on the span of $S$ and is undefined on
+    the other vectors in the sum of the two spans; $g'$ fixes $P$ and moves $c$ to a vector independent
+    of it modulo $W$ and the span of $P$.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At the sinks every set of tuples is an actual
-    extension. At $r$ the group is that of the linear automorphisms of $V$ mapping $W$ onto
-    itself, which are loops, with the subgroups fixing finitely many vectors. A set $E$ fixed by
-    those that fix each member of $N$ is the actual extension of the entity whose extension is
-    $gE$ at a loop defined on $N$ and agreeing there with such an automorphism $g$, and is empty
-    elsewhere.
+    Take the universe itself at each object. At the sinks every set of tuples is an actual extension.
+    At $r$ the group is that of the linear automorphisms of $V$ mapping $W$ onto itself, which are loops,
+    with the subgroups fixing finitely many vectors. A set $E$ fixed by those that fix each member of
+    $N$ is the actual extension of the entity whose extension is $gE$ at a loop defined on $N$ and agreeing
+    there with such an automorphism $g$, and is empty elsewhere.
   finite-types-somewhere: >-
-    There is an arrow to an extensionalist sink with one individual and full domains, where
-    every type is finite.
+    There is an arrow to an extensionalist sink with one individual and full domains, where every type
+    is finite.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - forcing-possibilism
+      - grz
+      - necessary-rigid-rigidity-r
+    fails:
+      - transversal-r
+    writeup: partial-filtered-linear-isomorphisms-with-sink-exits
+    text: >-
+      Finite-dimensional survival gives Grzegorczyk's axiom, local sections lift rigid relations, and
+      rational shears supply the smallness argument while preventing a transversal of movable cosets.

@@ -1,145 +1,133 @@
 id: countable-pins-right-zeros
 name: Countable pins on one-step arrows
+group: incoming-finite-support-one-object
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Countable supports on right zeros, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Countable supports on right zeros, 24 December 2026.
 source_names:
-- GPT-6.3 Astra via Kodsi, 24 Dec
+  - GPT-6.3 Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-group: actions-on-coordinates-with-pins
-settings:
-  construction: >-
-    There is one object. Its arrows are the identity and one arrow $r_d$ for each
-    $d\in2^{\omega_1}$, that is, each function $d$ from the first uncountable ordinal to
-    $\{0,1\}$. Composition is $u\circ r_d=r_d$ for every arrow $u$: once $r_d$ has been
-    performed nothing further changes. So the identity world sees every world, and each other
-    world sees only itself.
-
-
-    The arrows act on auxiliary points $u_i,v_{i,0},v_{i,1}$ for $i\in\omega_1$: $r_d$ sends
-    $u_i$ to $v_{i,d(i)}$ and fixes the $v$'s. The model is [[pinning|ideally full]], the
-    pinning sets being the countable sets of points. An entity of relational type therefore
-    has an arbitrary extension at the identity, and its extension at $r_d$ may depend on only
-    countably many of the values $d(i)$.
-
-
-    There is a single individual. The evaluation point is the identity arrow, and every
-    constant of Σ is relational and denotes the top element of its type.
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[finite-support-one-object|ideally full]] one-object models such as those of
-  Proposition D.5 by pinning with countable instead of finite sets, over arrows that each settle
-  everything in one step. Countable joins then exist, by uniting countably many countable pins,
-  so □Countable Boolean Completeness and □Grz hold, while Boolean Completeness fails already at
-  type $t$.
+  Varies [[finite-support-one-object|ideally full]] one-object models such as those of Proposition D.5
+  by pinning with countable instead of finite sets, over arrows that each settle everything in one step.
+  Countable joins then exist, by uniting countably many countable pins, so □Countable Boolean Completeness
+  and □Grz hold, while Boolean Completeness fails already at type $t$.
 sigma_scope: any Σ all of whose constants are relational
-arguments:
-- id: construction
-  choice: uses
-  holds: [necessary-countable-boolean-completeness-r, necessary-grz]
-  fails: [boolean-completeness-t]
-  writeup: countable-pins-right-zeros
-  text: >-
-    Countable unions of supports give the required joins. Each move away from the identity makes
-    all propositions permanent. A family of cylinders with one extra coordinate per branch has no
-    meet.
+definition: >-
+  There is one object. Its arrows are the identity and one arrow $r_d$ for each $d\in2^{\omega_1}$, that
+  is, each function $d$ from the first uncountable ordinal to $\{0,1\}$. Composition is $u\circ r_d=r_d$
+  for every arrow $u$: once $r_d$ has been performed nothing further changes. So the identity world sees
+  every world, and each other world sees only itself.
+
+
+  The arrows act on auxiliary points $u_i,v_{i,0},v_{i,1}$ for $i\in\omega_1$: $r_d$ sends $u_i$ to $v_{i,d(i)}$
+  and fixes the $v$'s. The model is [[pinning|ideally full]], the pinning sets being the countable sets
+  of points. An entity of relational type therefore has an arbitrary extension at the identity, and its
+  extension at $r_d$ may depend on only countably many of the values $d(i)$.
+
+
+  There is a single individual. The evaluation point is the identity arrow, and every constant of Σ is
+  relational and denotes the top element of its type.
 meets:
-  one-object-action-model: >-
-    There is one object, and the model is ideally full.
+  one-object-action-model: There is one object, and the model is ideally full.
   extensionally-full: >-
-    The arrow $1$ is the only one that does not move the point $u_0$, so the entity with any
-    given extension at $1$ and the empty extension at every $r_d$ is pinned by $\{u_0\}$.
+    The arrow $1$ is the only one that does not move the point $u_0$, so the entity with any given extension
+    at $1$ and the empty extension at every $r_d$ is pinned by $\{u_0\}$.
   codomain-intensions: >-
-    With one object such an intension has the same value at every arrow, so it is pinned by the
-    empty set.
+    With one object such an intension has the same value at every arrow, so it is pinned by the empty
+    set.
   finite-extension-properties-everywhere: >-
-    Every set of entities is the extension, at the identity arrow of any object, of some
-    property in the domain there.
+    Every set of entities is the extension, at the identity arrow of any object, of some property in the
+    domain there.
   infinitely-many-propositions: >-
-    The propositions $\{r_d:d(i)=1\}$, for $i\in\omega_1$, are pinned by $\{u_i\}$ and pairwise
-    distinct; there is one object.
+    The propositions $\{r_d:d(i)=1\}$, for $i\in\omega_1$, are pinned by $\{u_i\}$ and pairwise distinct;
+    there is one object.
   infinitely-many-propositions-everywhere: >-
-    The propositions $\{r_d:d(i)=1\}$, for $i\in\omega_1$, are pinned by $\{u_i\}$ and pairwise
-    distinct; there is one object.
-  one-individual: >-
-    There is a single individual at the one object.
-  sigma-top: >-
-    Every constant of Σ is relational and denotes the top element of its type.
-  dead-end-arrow: >-
-    $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
-  dead-end-arrows-everywhere: >-
-    $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
+    The propositions $\{r_d:d(i)=1\}$, for $i\in\omega_1$, are pinned by $\{u_i\}$ and pairwise distinct;
+    there is one object.
+  one-individual: There is a single individual at the one object.
+  sigma-top: Every constant of Σ is relational and denotes the top element of its type.
+  dead-end-arrow: $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
+  dead-end-arrows-everywhere: $u\circ r_d=r_d$ for every arrow $u$, and there is one object.
   maximal-partial-order: >-
-    The arrow $1$ comes before every $r_d$, and no $r_d$ sees any arrow but itself. So any $r_d$
-    in a set of arrows is maximal in it, and otherwise $1$ is.
+    The arrow $1$ comes before every $r_d$, and no $r_d$ sees any arrow but itself. So any $r_d$ in a
+    set of arrows is maximal in it, and otherwise $1$ is.
   maximal-partial-order-everywhere: >-
-    The arrow $1$ comes before every $r_d$, and no $r_d$ sees any arrow but itself. So any $r_d$
-    in a set of arrows is maximal in it, and otherwise $1$ is.
+    The arrow $1$ comes before every $r_d$, and no $r_d$ sees any arrow but itself. So any $r_d$ in a
+    set of arrows is maximal in it, and otherwise $1$ is.
   disjoint-persistent-propositions: >-
-    $\{r_d:d(0)=0\}$ and $\{r_d:d(0)=1\}$ are pinned by $\{u_0\}$ and disjoint, and each $r_d$
-    sees only itself.
+    $\{r_d:d(0)=0\}$ and $\{r_d:d(0)=1\}$ are pinned by $\{u_0\}$ and disjoint, and each $r_d$ sees only
+    itself.
   disjoint-persistent-propositions-somewhere: >-
-    $\{r_d:d(0)=0\}$ and $\{r_d:d(0)=1\}$ are pinned by $\{u_0\}$ and disjoint, and each $r_d$
-    sees only itself.
-  crossing-persistent-propositions: >-
-    The same two propositions are persistent and neither includes the other.
-  crossing-persistent-propositions-somewhere: >-
-    The same two propositions are persistent and neither includes the other.
-  actual-world-isolated: >-
-    $\{1\}$ is pinned by $\{u_0\}$, so it is a proposition, and no $r_d$ sees $1$.
-  actuality-contingent: >-
-    $\{1\}$ is a proposition, and $r_d$ sees only itself, where it is false.
-  irreversible-arrow: >-
-    $\{1\}$ is a proposition, and $r_d$ sees only itself, where it is false.
-  identity-singletons: >-
-    $\{1\}$ is pinned by $\{u_0\}$, and there is one object.
-  unique-retractions-everywhere: >-
-    No arrow after $r_d$ makes the composite $1$, and $1$ has only itself as a retraction.
+    $\{r_d:d(0)=0\}$ and $\{r_d:d(0)=1\}$ are pinned by $\{u_0\}$ and disjoint, and each $r_d$ sees only
+    itself.
+  crossing-persistent-propositions: The same two propositions are persistent and neither includes the
+    other.
+  crossing-persistent-propositions-somewhere: The same two propositions are persistent and neither includes
+    the other.
+  actual-world-isolated: $\{1\}$ is pinned by $\{u_0\}$, so it is a proposition, and no $r_d$ sees $1$.
+  actuality-contingent: $\{1\}$ is a proposition, and $r_d$ sees only itself, where it is false.
+  irreversible-arrow: $\{1\}$ is a proposition, and $r_d$ sees only itself, where it is false.
+  identity-singletons: $\{1\}$ is pinned by $\{u_0\}$, and there is one object.
+  unique-retractions-everywhere: No arrow after $r_d$ makes the composite $1$, and $1$ has only itself
+    as a retraction.
   finitely-many-propositions-after-an-arrow: >-
-    Only $r_d$ comes after $r_d$, so every proposition is transported along it to $\bot$ or
-    $\top$.
+    Only $r_d$ comes after $r_d$, so every proposition is transported along it to $\bot$ or $\top$.
   real-number-structure-of-propositions-possible: >-
-    The model is extensionally full, and there are at least continuum many propositions: for
-    each set $D\subseteq\mathbb N$, the set of $r_d$ for which the least $n<\omega$ with
-    $d(n)=1$ exists and is in $D$, which is pinned by countably many points.
+    The model is extensionally full, and there are at least continuum many propositions: for each set
+    $D\subseteq\mathbb N$, the set of $r_d$ for which the least $n<\omega$ with $d(n)=1$ exists and is
+    in $D$, which is pinned by countably many points.
   independent-pair: >-
-    Take $p=\{r_d:d(0)=d(1)=0\}$ and $q=\{r_d:d(0)=1,d(1)=0\}$, disjoint and nonempty. Transport
-    along $r_d$ takes a proposition to $\top$ if it contains $r_d$ and to $\bot$ otherwise. For
-    (2) let $k,k'$ be arrows $r_d$ with $(d(0),d(1))=(1,1)$ and $(1,0)$; for (3) let $l,l'$ be
-    such arrows with $(0,1)$ and $(0,0)$.
-  full-actual-extensions: >-
-    The extension at the identity is arbitrary; only those at the arrows $r_d$ need a pin.
+    Take $p=\{r_d:d(0)=d(1)=0\}$ and $q=\{r_d:d(0)=1,d(1)=0\}$, disjoint and nonempty. Transport along
+    $r_d$ takes a proposition to $\top$ if it contains $r_d$ and to $\bot$ otherwise. For (2) let $k,k'$
+    be arrows $r_d$ with $(d(0),d(1))=(1,1)$ and $(1,0)$; for (3) let $l,l'$ be such arrows with $(0,1)$
+    and $(0,0)$.
+  full-actual-extensions: The extension at the identity is arbitrary; only those at the arrows $r_d$ need
+    a pin.
   isolated-free-root: >-
-    No arrow undoes $r_d$, since $u\circ r_d=r_d$. The extension at the identity is arbitrary,
-    and empty extensions at all the $r_d$ need no pin.
-  nonidentity-arrow: >-
-    Each $r_d$ is one.
+    No arrow undoes $r_d$, since $u\circ r_d=r_d$. The extension at the identity is arbitrary, and empty
+    extensions at all the $r_d$ need no pin.
+  nonidentity-arrow: Each $r_d$ is one.
   family-without-join: >-
-    For each countable limit ordinal $\alpha$ let $p_\alpha$ be true at the arrows whose first
-    coordinate with value $1$ is number $\alpha$, and let $F$ contain them all. A proposition
-    $z$ entailed by them all has a countable pin, bounded by some countable $\alpha$, so it is
-    true at every arrow whose coordinates up to $\alpha$ are $0$; let $r$ be true at the arrows
-    whose first coordinate with value $1$ is number $\alpha+1$. The coordinates used for each of
-    these are countable in number. Any set of tuples may be the actual extension of an admitted
-    entity, so the property is in the domain.
+    For each countable limit ordinal $\alpha$ let $p_\alpha$ be true at the arrows whose first coordinate
+    with value $1$ is number $\alpha$, and let $F$ contain them all. A proposition $z$ entailed by them
+    all has a countable pin, bounded by some countable $\alpha$, so it is true at every arrow whose coordinates
+    up to $\alpha$ are $0$; let $r$ be true at the arrows whose first coordinate with value $1$ is number
+    $\alpha+1$. The coordinates used for each of these are countable in number. Any set of tuples may
+    be the actual extension of an admitted entity, so the property is in the domain.
   countable-joins-everywhere: >-
-    An entity is admitted when it has a countable pin, with no condition of symmetry, and a
-    countable union of countable pins is countable. So the arrow-by-arrow union of countably
-    many admitted entities is admitted, and actual extensions are arbitrary, so the numerals are
-    the extension of a property. Entailment is inclusion of extensions at every arrow.
+    An entity is admitted when it has a countable pin, with no condition of symmetry, and a countable
+    union of countable pins is countable. So the arrow-by-arrow union of countably many admitted entities
+    is admitted, and actual extensions are arbitrary, so the numerals are the extension of a property.
+    Entailment is inclusion of extensions at every arrow.
   finitely-many-propositional-atoms: >-
-    There is one, true at the identity alone. A proposition true at some $r_d$ depends on
-    countably many values of $d$, and the value at a further ordinal splits it.
+    There is one, true at the identity alone. A proposition true at some $r_d$ depends on countably many
+    values of $d$, and the value at a further ordinal splits it.
   untransported-proposition: >-
-    The property that holds at the identity of every proposition, and at each $r_d$ of $\top$
-    and $\bot$ only. After $r_d$ nothing changes, so every proposition is carried by $r_d$ to
-    $\top$ or to $\bot$; but the domain has other propositions. The property does not depend on
-    $d$, so no pin is needed.
+    The property that holds at the identity of every proposition, and at each $r_d$ of $\top$ and $\bot$
+    only. After $r_d$ nothing changes, so every proposition is carried by $r_d$ to $\top$ or to $\bot$;
+    but the domain has other propositions. The property does not depend on $d$, so no pin is needed.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-countable-boolean-completeness-r
+      - necessary-grz
+    fails:
+      - boolean-completeness-t
+    writeup: countable-pins-right-zeros
+    text: >-
+      Countable unions of supports give the required joins. Each move away from the identity makes all
+      propositions permanent. A family of cylinders with one extra coordinate per branch has no meet.

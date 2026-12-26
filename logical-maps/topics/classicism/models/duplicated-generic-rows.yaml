@@ -1,111 +1,125 @@
 id: duplicated-generic-rows
 name: Recurrent arithmetic with repeated Cohen reals
+group: recurrent-worlds-with-changing-arithmetic
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with duplicated generic rows,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with duplicated generic rows,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Based on [[recurrent-worlds-with-disagreeing-arithmetic]], with many negative worlds, whose
-  extensions come from a symmetric forcing extension of $B$. Every new property of numbers
-  there is shared by infinitely many indices, which prevents any type from supplying one label
-  for each real, so only the positive world has real number structures. Hence the necessity
-  principles for analysis hold, there being no second world to disagree, while Necessity of
-  Arithmetic fails; Gallin Extensional Comprehension also holds.
-group: recurrent-arithmetic-and-returns
-settings:
-  construction:
-    text: >-
-      Work in $B$ with two infinite index sets $I$ and $J$. Force with finite conditions
-      to add a function $f:I\to J$ and a real for each $j\in J$. There is one negative
-      world for each generic filter, and one positive world. An arrow from the positive
-      world to a negative one also carries a label, a set of natural numbers of $B$. All
-      negative worlds see each other and the positive world.
-
-
-      A negative relation is a function from tuples to the complete Boolean algebra of this forcing,
-      with a return part. The function must have finite support in $I$ and be invariant under finite
-      permutations of $J$, which act together on the values of $f$ and on the reals. At a given
-      negative world, a tuple is in the extension when its value is in the generic filter. A
-      positive relation has an arbitrary extension at the positive world and an extension at each
-      arrow to a negative world, which must be unaffected by finite permutations of $I$ and may
-      depend only on a bounded initial part of the label. So that generic filters exist, a countable
-      elementary substructure of the three universes and the maps between them is used. Evaluation
-      point: the positive world.
+  Based on [[recurrent-worlds-with-disagreeing-arithmetic]], with many negative worlds, whose extensions
+  come from a symmetric forcing extension of $B$. Every new property of numbers there is shared by infinitely
+  many indices, which prevents any type from supplying one label for each real, so only the positive world
+  has real number structures. Hence the necessity principles for analysis hold, there being no second
+  world to disagree, while Necessity of Arithmetic fails; Gallin Extensional Comprehension also holds.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - gallin-extensional-comprehension-r
-  - necessary-atoms-are-strong-atoms-r
-  - necessity-of-analysis
-  fails:
-  - necessity-of-arithmetic
-  writeup: duplicated-generic-rows
-  text: Gallin Extensional Comprehension is compatible simultaneously with necessary strongness of atoms
-    at every relational type and Necessity of Analysis, while arithmetic changes between accessible
-    worlds.
-- id: one-world-with-real-numbers
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessity-of-second-order-analysis]
-  text: >-
-    Only the positive world has real number structures. Any two real number structures at one world,
-    of the same type, are isomorphic by an admitted relation ([[real-structures-isomorphic]]), and
-    so satisfy the same second-order analytical sentences there. So given such a sentence $A$,
-    either every real number structure at the positive world satisfies it or every one satisfies
-    $\neg A$. As there are none at the negative worlds, and every arrow back to the positive world
-    leads to the same domains, that is so of every real number structure at every world.
-- id: successor-of-a-number
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-axiom-of-infinity-e]
-  text: >-
-    At every world the individuals are the numbers of a set universe, and the relation of a number
-    to its successor is admitted: it is one-one and total, but nothing has 0 as its successor. A
-    property of finite cardinality admits no such relation on its instances: by induction on its
-    cardinal number, every one-one function from it to itself is onto. So the universal property of
-    individuals has no finite cardinality at any world.
-- id: any-extension-at-the-positive-world
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [axiom-of-infinity-t, well-ordering-r]
-  text: >-
-    Every set of tuples in $A$ is an extension at the positive world. So there is a property that
-    holds there of just the properties of propositions with finite extension, and there are
-    infinitely many propositions, for instance those saying that a given number belongs to the label
-    of the arrow; this gives the Axiom of Infinity (type $t$). And a well-ordering in $A$ of the
-    domain of any type is the extension of a relation.
+definition: >-
+  Two kinds of world, positive and negative; each can see the other, and evaluation is at a positive one.
+  $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an arithmetical sentence
+  true in $A$ (in [[recurrent-discrete]] and [[recurrent-priorities]] it is also chosen to disagree with
+  $A$ about the Continuum Hypothesis); and $T$ is an elementary copy of $A$, a set structure in $B$ that
+  $B$ regards as countably saturated. The individuals are the natural numbers of $A$ at a positive world
+  and those of $B$ at a negative one, except where another domain is specified. A relation at a negative
+  world consists of an extension there, from $B$, and an entire relation of $T$, its *return part*. The
+  arrow back to a positive world identifies $T$ with $A$ and reads the return part. A relation at a positive
+  world consists of an extension there and enough information to compute its extension at the negative
+  worlds, coded by reals of $B$; its return part there is its own image in $T$. So going to a negative
+  world and back acts as an elementary map of $A$, and saturation makes the interpretation of every term
+  denote. Names are interpreted by zero and by relations true of everything at every world.
+
+
+  Work in $B$ with two infinite index sets $I$ and $J$. Force with finite conditions to add a function
+  $f:I\to J$ and a real for each $j\in J$. There is one negative world for each generic filter, and one
+  positive world. An arrow from the positive world to a negative one also carries a label, a set of natural
+  numbers of $B$. All negative worlds see each other and the positive world.
+
+
+  A negative relation is a function from tuples to the complete Boolean algebra of this forcing, with
+  a return part. The function must have finite support in $I$ and be invariant under finite permutations
+  of $J$, which act together on the values of $f$ and on the reals. At a given negative world, a tuple
+  is in the extension when its value is in the generic filter. A positive relation has an arbitrary extension
+  at the positive world and an extension at each arrow to a negative world, which must be unaffected by
+  finite permutations of $I$ and may depend only on a bounded initial part of the label. So that generic
+  filters exist, a countable elementary substructure of the three universes and the maps between them
+  is used. Evaluation point: the positive world.
 meets:
   actual-world-regained-at-a-loss: >-
-    At the positive world let $a$ be true there and false at every arrow to a negative one. At a
-    negative world let $v$ be the function with value $1$ and with empty return part. Only the
-    arrow back to the positive world makes $a$ true again, and it reads the return part, so
-    there $v$ has become empty.
+    At the positive world let $a$ be true there and false at every arrow to a negative one. At a negative
+    world let $v$ be the function with value $1$ and with empty return part. Only the arrow back to the
+    positive world makes $a$ true again, and it reads the return part, so there $v$ has become empty.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   dedekind-infinite-individuals-everywhere: >-
-    The individuals are the natural numbers of $A$ at the positive world and those of $B$ at a
-    negative one. Successor on them is an extension in $A$, and at a negative world is given by
-    the function with only the values $0$ and $1$, which needs no support and is invariant.
+    The individuals are the natural numbers of $A$ at the positive world and those of $B$ at a negative
+    one. Successor on them is an extension in $A$, and at a negative world is given by the function with
+    only the values $0$ and $1$, which needs no support and is invariant.
   nested-futures-everywhere: >-
-    From a positive world every world seen can return, and all see one another. From a negative
-    one, those reached without going through a positive world see one another and everything
-    else, and the others see one another. In each of these clusters whatever is necessary at one
-    world is necessary at all.
+    From a positive world every world seen can return, and all see one another. From a negative one, those
+    reached without going through a positive world see one another and everything else, and the others
+    see one another. In each of these clusters whatever is necessary at one world is necessary at all.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-atoms-are-strong-atoms-r
+      - necessity-of-analysis
+    fails:
+      - necessity-of-arithmetic
+    writeup: duplicated-generic-rows
+    text: >-
+      Gallin Extensional Comprehension is compatible simultaneously with necessary strongness of atoms
+      at every relational type and Necessity of Analysis, while arithmetic changes between accessible
+      worlds.
+  - id: one-world-with-real-numbers
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessity-of-second-order-analysis
+    text: >-
+      Only the positive world has real number structures. Any two real number structures at one world,
+      of the same type, are isomorphic by an admitted relation ([[real-structures-isomorphic]]), and so
+      satisfy the same second-order analytical sentences there. So given such a sentence $A$, either every
+      real number structure at the positive world satisfies it or every one satisfies $\neg A$. As there
+      are none at the negative worlds, and every arrow back to the positive world leads to the same domains,
+      that is so of every real number structure at every world.
+  - id: successor-of-a-number
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      At every world the individuals are the numbers of a set universe, and the relation of a number to
+      its successor is admitted: it is one-one and total, but nothing has 0 as its successor. A property
+      of finite cardinality admits no such relation on its instances: by induction on its cardinal number,
+      every one-one function from it to itself is onto. So the universal property of individuals has no
+      finite cardinality at any world.
+  - id: any-extension-at-the-positive-world
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - axiom-of-infinity-t
+      - well-ordering-r
+    text: >-
+      Every set of tuples in $A$ is an extension at the positive world. So there is a property that holds
+      there of just the properties of propositions with finite extension, and there are infinitely many
+      propositions, for instance those saying that a given number belongs to the label of the arrow; this
+      gives the Axiom of Infinity (type $t$). And a well-ordering in $A$ of the domain of any type is
+      the extension of a relation.

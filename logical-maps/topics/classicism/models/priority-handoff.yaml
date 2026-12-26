@@ -1,407 +1,492 @@
 id: priority-handoff
 name: Well-ordered priorities with exits to other models
+group: priority-models-with-an-exit
+settings:
+  target: stationary
+parameters:
+  target:
+    text: The model an exit leads to, or how the constants of Σ are interpreted.
+    generate: true
+    values:
+      stationary:
+        label: stationary entrance
+        text: >-
+          An exit leads to the base object of [[stationary-entrance-successor]]. Every relational constant
+          denotes the top element of its type, and an individual constant denotes one individual, sent
+          along the exit.
+      new-individual:
+        label: one new individual
+        text: >-
+          An exit leads to the base object of [[one-new-individual-upper-point]]. Every relational constant
+          denotes the top element of its type, and an individual constant denotes one individual, sent
+          along the exit.
+      range-gap:
+        label: range gap
+        text: >-
+          An exit leads to the base object of the one-individual version of [[symmetric-range-gap]]. Every
+          relational constant denotes the top element of its type, and an individual constant denotes
+          one individual, sent along the exit.
+      finite-image:
+        label: finite-image target
+        text: >-
+          An exit leads to the base object of the one-individual version of [[symmetric-finite-image-target]].
+          Every relational constant denotes the top element of its type, and an individual constant denotes
+          one individual, sent along the exit.
+      finite-pair:
+        label: two finite exits
+        text: >-
+          There are three exits and one individual everywhere. One leads to the well-ordered priorities
+          with the cofinite filter ([[ordinal-priority-cofinite-full]]), and an entity of the source may
+          take only constant tables as its value there. The other two lead to full models of the trivial
+          group (one object, one arrow), with any value allowed.
+      infinite-pair:
+        label: two integer exits
+        text: >-
+          There are three exits and one individual everywhere. One leads to the well-ordered priorities
+          with the cofinite filter ([[ordinal-priority-cofinite-full]]), and an entity of the source may
+          take only constant tables as its value there. The other two lead to full action models of the
+          group $\mathbb Z$, with any value allowed.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, The algebra visible before an exit, 25 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, The algebra visible before an exit, 25 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
-- Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Puts the priorities of [[ordinal-priority-cofinite-full]], with an ultrafilter, in front of
-  another model. The priorities make Finite Weak Inextensibility hold at the evaluation point,
-  and hence Rigid Power and Tame Rigidity, while one of these laws fails in the model behind the
-  exit; so neither that principle nor □.3 or □Grz makes these laws necessary. The variants with
-  several exits separate self-atoms from atoms, and Atomicity from □Atomicity.
-group: ordinal-priorities-and-target-projections
-settings:
-  construction: >-
-    The evaluation point is the identity at a new object. An arrow from this object to itself is
-    a finite sequence of letters $(i,n)$, with $i$ a countable ordinal, the *priority*, and $n$
-    a natural number, the *column*; it has the effect of its first letter of least priority. No
-    arrow moves the individuals. An entity of relational type is given by a table, which assigns
-    to each such sequence any set of tuples of entities; the set at the empty sequence is the
-    actual extension, and from some countable ordinal on the set at $(i,n)$ is the same. Two
-    tables count as the same when they agree at the empty sequence and, for each priority
-    separately, in almost all columns according to a fixed nonprincipal ultrafilter. So this is
-    not literally an [[action-model|action model]]. The new object also has exits
-    ([[roots-and-entrances|arrows to other models]]), and an entity has a component at each,
-    independent of its table and unchanged by the letters.
-  target: stationary
+  Puts the priorities of [[ordinal-priority-cofinite-full]], with an ultrafilter, in front of another
+  model. The priorities make Finite Weak Inextensibility hold at the evaluation point, and hence Rigid
+  Power and Tame Rigidity, while one of these laws fails in the model behind the exit; so neither that
+  principle nor □.3 or □Grz makes these laws necessary. The variants with several exits separate self-atoms
+  from atoms, and Atomicity from □Atomicity.
 sigma_scope: any Σ
-meets:
-  terminal-handoff: Every priority history admits each listed exit to its designated terminal site.
-  one-individual:
-    when: {target: [stationary, range-gap, finite-image, finite-pair, infinite-pair]}
-    text: >-
-      Every object, exits included, has one individual.
-  disjoint-persistent-propositions:
-    when: {target: [finite-pair, infinite-pair]}
-    text: >-
-      One true at the second exit only, at every arrow there, and one true at the third exit
-      only. Exits are single arrows, never omitted in testing necessity.
-  dead-end-arrow:
-    when: {target: finite-pair}
-    text: >-
-      The second exit leads to a full one-world model, which sees only itself. It is one
-      arrow, never omitted in testing necessity.
-  split-proposition:
-    when: {target: new-individual}
-    text: >-
-      The proposition, false at every letter, whose component at the exit is that the arrow
-      goes to $E$. The exit can always be taken, and from either object of the model to
-      which it leads there are arrows to both.
-  recurrent-proposition:
-    when: {target: [new-individual, infinite-pair]}
-    text: >-
-      Let $p$ be actually true and true at every letter. With one new individual, let its
-      component at the exit be that the arrow goes to $E$; both objects there can always be
-      reached. With two integer exits, let $p$ be true at the even integers at each of those
-      two exits and false at the first exit. Then after every arrow at which $p$ is true, it
-      can be lost, and then regained, within one of the models to which the exits lead.
-  boundedly-many-propositions-somewhere:
-    when: {target: new-individual}
-    text: >-
-      At the exit: both objects of [[one-new-individual-upper-point]] have at most eight
-      propositions.
-  finitely-many-propositions-somewhere:
-    when: {target: new-individual}
-    text: >-
-      At the exit: the first object of [[one-new-individual-upper-point]] has at most eight
-      propositions.
-  full-continuum-everywhere: >-
-    At the new object, checked for tables compared in almost all columns: every set of
-    tuples is an actual extension, and the propositions true just at the letters of finite
-    priority in a given set are continuum many. In the models to which the exits lead in the
-    versions `stationary`, `finite-pair` and `infinite-pair`, every set of tuples is an
-    actual extension, and either every type is finite, or there are infinitely many
-    propositions and so at least continuum many properties of propositions. In the other
-    three versions the exit leads to a symmetric model with finite pins. Let $\sigma$ be $e$
-    in the version `new-individual` and $t$ in the versions `range-gap` and `finite-image`:
-    there are infinitely many entities of type $\sigma$ at each object of that model. For a
-    set $S$ of natural numbers let $p_S$ hold, at every arrow, of those entities of type
-    $\sigma t$ that have exactly $n$ instances for some $n$ in $S$. Every finite set of
-    entities of type $\sigma$ is the extension of an admitted property, so at each object
-    the $p_S$ are continuum many. Each depends only on the target of the arrow and is fixed
-    by the symmetries, so the same is true of the relation that holds at every arrow of a
-    given set of $k$-tuples of them, and it is admitted.
-  truths-with-lasting-guards: >-
-    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be
-    true at the identity and at the moves of priority above $\beta$, and false at those of
-    priority up to $\beta$, and empty at every exit; the components are independent of the
-    table, and the empty one is allowed in every setting. It entails $p$. A composite has the
-    least priority met, so once $q$ is false no move makes it true again. Nothing returns from
-    an exit.
-  omission-after-fresh-moves:
-    when: {target: finite-pair}
-    text: >-
-      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
-      all the bounds involved; $X$ is top at the exits. One of the exits leads to a model of
-      the same kind and every type is finite at the other two.
-  omission-after-fresh-moves-here:
-    when: {target: [stationary, new-individual, range-gap, finite-image, infinite-pair]}
-    text: >-
-      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
-      all the bounds involved; $X$ is top at the exits.
-  pure-named-constant:
-    when: {target: [stationary, new-individual, range-gap, finite-image]}
-    text: >-
-      Every relational constant denotes the top element of its type.
-  isolated-incomparable-arrows:
-    when: {target: finite-pair}
-    text: >-
-      Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only
-      arrow is its identity, and an entity has an arbitrary component at each sink.
-  supported-extensions-in-agreeing-universes:
-    when: {target: [new-individual, range-gap, finite-image, finite-pair, infinite-pair]}
-    text: >-
-      Take the universe itself at each object. A table with the same entry everywhere is
-      admitted at the new object, so every set of tuples is an actual extension there. The
-      exits lead to models of these kinds: a full action model, or
-      [[ordinal-priority-cofinite-full]], where the same holds; or a symmetric ideally-full
-      model ([[one-new-individual-upper-point]], [[symmetric-range-gap]],
-      [[symmetric-finite-image-target]]), where at each object the group is the symmetry
-      group, with the subgroups fixing the members of a pin, and a set $X$ fixed by the
-      symmetries that fix each member of $N$ is the actual extension of the entity whose
-      extension is $gX$ at an arrow to the same object agreeing on $N$ with a symmetry $g$,
-      and is empty elsewhere.
-  truth-settles-on-paths-everywhere:
-    when: {target: finite-pair}
-    text: >-
-      At the main object, and at the exit with well-ordered priorities, what is true after a
-      word depends only on its first letter of least priority. Along a sequence of words each
-      continuing the one before, the least priority falls only finitely often, and after that
-      the deciding letter does not change. The one-world exits see only themselves.
-  pure-truth-lost-for-good:
-    when: {target: infinite-pair}
-    text: >-
-      That some truth is possibly impossible holds at the start, where a proposition may be
-      true at every word of the main object and false at the exits. In a full model of
-      $\mathbb Z$ every arrow is invertible, so there it is false for ever.
-  propositions-settle:
-    when: {target: infinite-pair}
-    text: >-
-      At the exit with well-ordered priorities a proposition of the main object is constant.
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - finite-weak-inextensibility-r
-  - axiom-of-infinity-t
-  - transversal-choice-r
-  fails:
-  - analytic-necessitism
-  - self-atomicity-t
-  - functional-choice-r
-  - countable-boolean-completeness-r
-  writeup: priority-handoff
-  text: The two-priority test uses a full extension at every exit. Current fullness supplies Transversal
-    Choice. Equal exit values rule out the required functional selection.
-- id: single-exit
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds:
-  - necessary-modal-dot-two
-  fails:
-  - necessary-finite-rigidity-r
-  - necessary-weakly-rigid-power-r
-  writeup: priority-handoff
-  text: The compulsory exit transfers the modal law and transmits the two failures of necessity.
-  when:
-    target:
-    - stationary
-    - new-individual
-    - range-gap
-    - finite-image
-- id: case-stationary
-  when:
-    target: stationary
-  choice: uses
-  writeup: priority-handoff
-  holds:
-  - necessary-modal-dot-three
-  - necessary-atomicity-r
-  - necessary-axiom-of-infinity-t
-  - modal-well-ordering-r
-  - forcing-possibilism
-  fails:
-  - necessary-rigid-power-r
-  - necessary-axiom-of-infinity-e
-  - countable-boolean-completeness-t
-- id: case-new-individual
-  when:
-    target: new-individual
-  choice: uses
-  writeup: priority-handoff
-  holds:
-  - necessary-modal-dot-three
-  - necessary-atomicity-r
-  - necessary-axiom-of-infinity-e
-  - countable-boolean-completeness-t
-  fails:
-  - necessary-tame-rigidity-r
-  - necessary-two-hat-implies-nd-necessity
-  - necessary-atoms-are-self-atoms-t
-  - necessary-relational-choice-r
-- id: case-range-gap
-  when:
-    target: range-gap
-  choice: uses
-  writeup: priority-handoff
-  holds:
-  - necessary-grz
-  - necessary-axiom-of-infinity-t
-  - forcing-possibilism
-  fails:
-  - necessary-rigid-power-r
-  - necessary-atomicity-t
-  - necessary-axiom-of-infinity-e
-  - countable-boolean-completeness-t
-- id: full-relations-on-the-two-sorts
-  when:
-    target: range-gap
-  by: OpenAI API researchers, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  holds:
-  - necessity-of-second-order-analysis
-  writeup: priority-handoff
-  text: At the exit a common finite pin of a real number structure fixes its standard numbers and then
-    its reals pointwise. Every invariant relation on these sorts has a spelling using its translates on
-    the permutation arrows and empty rows elsewhere. This gives the same full second-order theory as unrestricted
-    current extensions at the priority site.
-- id: case-finite-image
-  when:
-    target: finite-image
-  choice: uses
-  writeup: priority-handoff
-  holds:
-  - necessary-grz
-  - forcing-possibilism
-  fails:
-  - necessary-tame-rigidity-r
-  - necessary-axiom-of-infinity-e
-  - countable-boolean-completeness-t
-- id: pair
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds:
-  - atomicity-r
-  - modal-well-ordering-r
-  - forcing-possibilism
-  fails:
-  - necessary-atomicity-t
-  - self-atoms-are-atoms-t
-  - self-atoms-are-strong-atoms-t
-  writeup: priority-handoff
-  text: The constant tables visible at the first exit form a powerset, though the scalar algebra there
-    is atomless. A self-atom supported on the two other exits splits between them.
-  when:
-    target:
-    - finite-pair
-    - infinite-pair
-- id: finite-pair
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds:
-  - necessary-finite-weak-inextensibility-r
-  writeup: priority-handoff
-  text: At the cofinite exit the two-priority proof applies. Every type at either of the two remaining
-    exits is finite.
-  when:
-    target: finite-pair
-- id: infinite-pair
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds:
-  - necessary-axiom-of-infinity-t
-  writeup: priority-handoff
-  text: The group exits have a distinct proposition for each subset of the integers.
-  when:
-    target: infinite-pair
-- id: removable-priorities
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [boolean-completeness-t]
-  text: >-
-    Consider the property that holds of the propositions true at just one priority, a
-    successor ordinal, and false at every exit. Every set of propositions is an actual
-    extension, so there is such a property. An upper bound is true at every successor ordinal;
-    being constant from some priority on, it is true at all priorities from some countable
-    ordinal on, and at the identity. Make it false at one limit ordinal beyond that point. The
-    result is admitted, is still an upper bound, and is strictly below the first. So there is
-    no least upper bound.
-- id: joins-with-two-copies
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds: [countable-boolean-completeness-t]
-  fails: [necessary-countable-boolean-completeness-t]
-  when: {target: [finite-pair, infinite-pair]}
-  text: >-
-    A countable property of propositions has countably many instances, the finite
-    cardinalities being the standard ones. So some countable ordinal is a bound for all of
-    them, and the union of their truth values at each priority is constant from there on. At
-    the first exit a component is a single truth value, and at the other two it is an
-    arbitrary set of elements of the group. So the unions give a least upper bound. At the
-    first exit, in [[ordinal-priority-cofinite-full]], some instance of Countable Boolean
-    Completeness at type $t$ fails.
-- id: joins-with-a-new-individual
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds: [necessary-countable-boolean-completeness-t]
-  when: {target: new-individual}
-  text: >-
-    At the new object a countable property of propositions has countably many instances, so
-    some countable ordinal is a bound for all of them, and the union of their truth values at
-    each priority is constant from there on. The components at the exit take at most eight
-    values, and any set of them has a least upper bound. Together these give the least upper
-    bound. In [[one-new-individual-upper-point]] Boolean Completeness holds necessarily at
-    every type.
-- id: atomless-part-of-the-exit
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [atomicity-t]
-  when: {target: range-gap}
-  text: >-
-    At the exit some proposition $c\ne\bot$ has no atom below it, since Atomicity at type $t$
-    fails there. The proposition that is false at every letter and has component $c$ at the
-    exit is not $\bot$. Any proposition below it is given by its component, which may be any
-    proposition of the other model below $c$; so no atom is below it.
-- id: least-true-priority
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds: [necessary-grz]
-  when: {target: finite-pair}
-  text: >-
-    At the new object let $p$ be true. If it is true at some exit, take that exit: at the
-    first exit its truth value is the same at every arrow, and the other two are one-world
-    models, so it is never lost. If not, let $i$ be the least priority at which $p$ is true in
-    almost all columns; there is one, since the actual truth value is repeated at high
-    priorities. After such a letter $p$ is true, and at each priority below $i$ it is false in
-    almost all columns; after a letter of lower priority at which it is false, it is false for
-    good, being false at the exits. So Grz holds at the new object. At the first exit Grz
-    holds necessarily (see [[ordinal-priority-cofinite-full]]), and at a one-world model it
-    holds trivially.
-- id: settled-at-the-first-exit
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds: [mckinsey]
-  fails: [necessary-mckinsey]
-  when: {target: infinite-pair}
-  text: >-
-    At the first exit every proposition of the new object has the same truth value at every
-    arrow, so there it is settled for good, and McKinsey holds. At the second exit, the full
-    model of the group $\mathbb Z$, the proposition that the integer is even is never settled,
-    so McKinsey fails there.
 sees:
-- model: stationary-entrance-successor
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    Every entity has a component at the exit, compared exactly and unchanged by the letters, so
-    whatever is necessary is true at the exit. The exit leads to the evaluation point of
-    [[stationary-entrance-successor]].
-- model: one-new-individual-upper-point
-  when: {target: new-individual}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    Every entity has a component at the exit, compared exactly and unchanged by the letters, so
-    whatever is necessary is true at the exit. The exit leads to the evaluation point of
-    [[one-new-individual-upper-point]].
-- model: symmetric-range-gap-individuals-singleton
-  when: {target: range-gap}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    Every entity has a component at the exit, compared exactly and unchanged by the letters, so
-    whatever is necessary is true at the exit. The exit leads to the evaluation point of
-    [[symmetric-range-gap]] with one individual.
-- model: symmetric-finite-image-target-individuals-singleton
-  when: {target: finite-image}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    Every entity has a component at the exit, compared exactly and unchanged by the letters, so
-    whatever is necessary is true at the exit. The exit leads to the evaluation point of
-    [[symmetric-finite-image-target]] with one individual.
+  - model: stationary-entrance-successor
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      Every entity has a component at the exit, compared exactly and unchanged by the letters, so whatever
+      is necessary is true at the exit. The exit leads to the evaluation point of [[stationary-entrance-successor]].
+  - model: one-new-individual-upper-point
+    when:
+      target: new-individual
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      Every entity has a component at the exit, compared exactly and unchanged by the letters, so whatever
+      is necessary is true at the exit. The exit leads to the evaluation point of [[one-new-individual-upper-point]].
+  - model: symmetric-range-gap-individuals-singleton
+    when:
+      target: range-gap
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      Every entity has a component at the exit, compared exactly and unchanged by the letters, so whatever
+      is necessary is true at the exit. The exit leads to the evaluation point of [[symmetric-range-gap]]
+      with one individual.
+  - model: symmetric-finite-image-target-individuals-singleton
+    when:
+      target: finite-image
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      Every entity has a component at the exit, compared exactly and unchanged by the letters, so whatever
+      is necessary is true at the exit. The exit leads to the evaluation point of [[symmetric-finite-image-target]]
+      with one individual.
+definition: >-
+  The evaluation point is the identity at a new object. An arrow from this object to itself is a finite
+  sequence of letters $(i,n)$, with $i$ a countable ordinal, the *priority*, and $n$ a natural number,
+  the *column*; it has the effect of its first letter of least priority. No arrow moves the individuals.
+  An entity of relational type is given by a table, which assigns to each such sequence any set of tuples
+  of entities; the set at the empty sequence is the actual extension, and from some countable ordinal
+  on the set at $(i,n)$ is the same. Two tables count as the same when they agree at the empty sequence
+  and, for each priority separately, in almost all columns according to a fixed nonprincipal ultrafilter.
+  So this is not literally an [[action-model|action model]]. The new object also has exits ([[roots-and-entrances|arrows
+  to other models]]), and an entity has a component at each, independent of its table and unchanged by
+  the letters. {{target}}
+meets:
+  one-individual:
+    when:
+      target:
+        - stationary
+        - range-gap
+        - finite-image
+        - finite-pair
+        - infinite-pair
+    text: Every object, exits included, has one individual.
+  disjoint-persistent-propositions:
+    when:
+      target:
+        - finite-pair
+        - infinite-pair
+    text: >-
+      One true at the second exit only, at every arrow there, and one true at the third exit only. Exits
+      are single arrows, never omitted in testing necessity.
+  dead-end-arrow:
+    when:
+      target: finite-pair
+    text: >-
+      The second exit leads to a full one-world model, which sees only itself. It is one arrow, never
+      omitted in testing necessity.
+  split-proposition:
+    when:
+      target: new-individual
+    text: >-
+      The proposition, false at every letter, whose component at the exit is that the arrow goes to $E$.
+      The exit can always be taken, and from either object of the model to which it leads there are arrows
+      to both.
+  recurrent-proposition:
+    when:
+      target:
+        - new-individual
+        - infinite-pair
+    text: >-
+      Let $p$ be actually true and true at every letter. With one new individual, let its component at
+      the exit be that the arrow goes to $E$; both objects there can always be reached. With two integer
+      exits, let $p$ be true at the even integers at each of those two exits and false at the first exit.
+      Then after every arrow at which $p$ is true, it can be lost, and then regained, within one of the
+      models to which the exits lead.
+  boundedly-many-propositions-somewhere:
+    when:
+      target: new-individual
+    text: >-
+      At the exit: both objects of [[one-new-individual-upper-point]] have at most eight propositions.
+  finitely-many-propositions-somewhere:
+    when:
+      target: new-individual
+    text: >-
+      At the exit: the first object of [[one-new-individual-upper-point]] has at most eight propositions.
+  full-continuum-everywhere: >-
+    At the new object, checked for tables compared in almost all columns: every set of tuples is an actual
+    extension, and the propositions true just at the letters of finite priority in a given set are continuum
+    many. In the models to which the exits lead in the versions `stationary`, `finite-pair` and `infinite-pair`,
+    every set of tuples is an actual extension, and either every type is finite, or there are infinitely
+    many propositions and so at least continuum many properties of propositions. In the other three versions
+    the exit leads to a symmetric model with finite pins. Let $\sigma$ be $e$ in the version `new-individual`
+    and $t$ in the versions `range-gap` and `finite-image`: there are infinitely many entities of type
+    $\sigma$ at each object of that model. For a set $S$ of natural numbers let $p_S$ hold, at every arrow,
+    of those entities of type $\sigma t$ that have exactly $n$ instances for some $n$ in $S$. Every finite
+    set of entities of type $\sigma$ is the extension of an admitted property, so at each object the $p_S$
+    are continuum many. Each depends only on the target of the arrow and is fixed by the symmetries, so
+    the same is true of the relation that holds at every arrow of a given set of $k$-tuples of them, and
+    it is admitted.
+  truths-with-lasting-guards: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be true at
+    the identity and at the moves of priority above $\beta$, and false at those of priority up to $\beta$,
+    and empty at every exit; the components are independent of the table, and the empty one is allowed
+    in every setting. It entails $p$. A composite has the least priority met, so once $q$ is false no
+    move makes it true again. Nothing returns from an exit.
+  omission-after-fresh-moves:
+    when:
+      target: finite-pair
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved; $X$ is top at the exits. One of the exits leads to a model of the same kind and
+      every type is finite at the other two.
+  omission-after-fresh-moves-here:
+    when:
+      target:
+        - stationary
+        - new-individual
+        - range-gap
+        - finite-image
+        - infinite-pair
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved; $X$ is top at the exits.
+  pure-named-constant:
+    when:
+      target:
+        - stationary
+        - new-individual
+        - range-gap
+        - finite-image
+    text: Every relational constant denotes the top element of its type.
+  isolated-incomparable-arrows:
+    when:
+      target: finite-pair
+    text: >-
+      Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only arrow is its
+      identity, and an entity has an arbitrary component at each sink.
+  supported-extensions-in-agreeing-universes:
+    when:
+      target:
+        - new-individual
+        - range-gap
+        - finite-image
+        - finite-pair
+        - infinite-pair
+    text: >-
+      Take the universe itself at each object. A table with the same entry everywhere is admitted at the
+      new object, so every set of tuples is an actual extension there. The exits lead to models of these
+      kinds: a full action model, or [[ordinal-priority-cofinite-full]], where the same holds; or a symmetric
+      ideally-full model ([[one-new-individual-upper-point]], [[symmetric-range-gap]], [[symmetric-finite-image-target]]),
+      where at each object the group is the symmetry group, with the subgroups fixing the members of a
+      pin, and a set $X$ fixed by the symmetries that fix each member of $N$ is the actual extension of
+      the entity whose extension is $gX$ at an arrow to the same object agreeing on $N$ with a symmetry
+      $g$, and is empty elsewhere.
+  truth-settles-on-paths-everywhere:
+    when:
+      target: finite-pair
+    text: >-
+      At the main object, and at the exit with well-ordered priorities, what is true after a word depends
+      only on its first letter of least priority. Along a sequence of words each continuing the one before,
+      the least priority falls only finitely often, and after that the deciding letter does not change.
+      The one-world exits see only themselves.
+  pure-truth-lost-for-good:
+    when:
+      target: infinite-pair
+    text: >-
+      That some truth is possibly impossible holds at the start, where a proposition may be true at every
+      word of the main object and false at the exits. In a full model of $\mathbb Z$ every arrow is invertible,
+      so there it is false for ever.
+  propositions-settle:
+    when:
+      target: infinite-pair
+    text: At the exit with well-ordered priorities a proposition of the main object is constant.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+      - axiom-of-infinity-t
+      - transversal-choice-r
+    fails:
+      - analytic-necessitism
+      - self-atomicity-t
+      - functional-choice-r
+      - countable-boolean-completeness-r
+    writeup: priority-handoff
+    text: >-
+      The two-priority test uses a full extension at every exit. Current fullness supplies Transversal
+      Choice. Equal exit values rule out the required functional selection.
+  - id: single-exit
+    when:
+      target:
+        - stationary
+        - new-individual
+        - range-gap
+        - finite-image
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-modal-dot-two
+    fails:
+      - necessary-finite-rigidity-r
+      - necessary-weakly-rigid-power-r
+    writeup: priority-handoff
+    text: The compulsory exit transfers the modal law and transmits the two failures of necessity.
+  - id: case-stationary
+    when:
+      target: stationary
+    choice: uses
+    writeup: priority-handoff
+    holds:
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+      - necessary-axiom-of-infinity-t
+      - modal-well-ordering-r
+      - forcing-possibilism
+    fails:
+      - necessary-rigid-power-r
+      - necessary-axiom-of-infinity-e
+      - countable-boolean-completeness-t
+  - id: case-new-individual
+    when:
+      target: new-individual
+    choice: uses
+    writeup: priority-handoff
+    holds:
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+      - necessary-axiom-of-infinity-e
+      - countable-boolean-completeness-t
+    fails:
+      - necessary-tame-rigidity-r
+      - necessary-two-hat-implies-nd-necessity
+      - necessary-atoms-are-self-atoms-t
+      - necessary-relational-choice-r
+  - id: case-range-gap
+    when:
+      target: range-gap
+    choice: uses
+    writeup: priority-handoff
+    holds:
+      - necessary-grz
+      - necessary-axiom-of-infinity-t
+      - forcing-possibilism
+    fails:
+      - necessary-rigid-power-r
+      - necessary-atomicity-t
+      - necessary-axiom-of-infinity-e
+      - countable-boolean-completeness-t
+  - id: full-relations-on-the-two-sorts
+    when:
+      target: range-gap
+    by: OpenAI API researchers, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - necessity-of-second-order-analysis
+    writeup: priority-handoff
+    text: >-
+      At the exit a common finite pin of a real number structure fixes its standard numbers and then its
+      reals pointwise. Every invariant relation on these sorts has a spelling using its translates on
+      the permutation arrows and empty rows elsewhere. This gives the same full second-order theory as
+      unrestricted current extensions at the priority site.
+  - id: case-finite-image
+    when:
+      target: finite-image
+    choice: uses
+    writeup: priority-handoff
+    holds:
+      - necessary-grz
+      - forcing-possibilism
+    fails:
+      - necessary-tame-rigidity-r
+      - necessary-axiom-of-infinity-e
+      - countable-boolean-completeness-t
+  - id: pair
+    when:
+      target:
+        - finite-pair
+        - infinite-pair
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - atomicity-r
+      - modal-well-ordering-r
+      - forcing-possibilism
+    fails:
+      - necessary-atomicity-t
+      - self-atoms-are-atoms-t
+      - self-atoms-are-strong-atoms-t
+    writeup: priority-handoff
+    text: >-
+      The constant tables visible at the first exit form a powerset, though the scalar algebra there is
+      atomless. A self-atom supported on the two other exits splits between them.
+  - id: finite-pair
+    when:
+      target: finite-pair
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: priority-handoff
+    text: >-
+      At the cofinite exit the two-priority proof applies. Every type at either of the two remaining exits
+      is finite.
+  - id: infinite-pair
+    when:
+      target: infinite-pair
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-axiom-of-infinity-t
+    writeup: priority-handoff
+    text: The group exits have a distinct proposition for each subset of the integers.
+  - id: removable-priorities
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Consider the property that holds of the propositions true at just one priority, a successor ordinal,
+      and false at every exit. Every set of propositions is an actual extension, so there is such a property.
+      An upper bound is true at every successor ordinal; being constant from some priority on, it is true
+      at all priorities from some countable ordinal on, and at the identity. Make it false at one limit
+      ordinal beyond that point. The result is admitted, is still an upper bound, and is strictly below
+      the first. So there is no least upper bound.
+  - id: joins-with-two-copies
+    when:
+      target:
+        - finite-pair
+        - infinite-pair
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - countable-boolean-completeness-t
+    fails:
+      - necessary-countable-boolean-completeness-t
+    text: >-
+      A countable property of propositions has countably many instances, the finite cardinalities being
+      the standard ones. So some countable ordinal is a bound for all of them, and the union of their
+      truth values at each priority is constant from there on. At the first exit a component is a single
+      truth value, and at the other two it is an arbitrary set of elements of the group. So the unions
+      give a least upper bound. At the first exit, in [[ordinal-priority-cofinite-full]], some instance
+      of Countable Boolean Completeness at type $t$ fails.
+  - id: joins-with-a-new-individual
+    when:
+      target: new-individual
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-countable-boolean-completeness-t
+    text: >-
+      At the new object a countable property of propositions has countably many instances, so some countable
+      ordinal is a bound for all of them, and the union of their truth values at each priority is constant
+      from there on. The components at the exit take at most eight values, and any set of them has a least
+      upper bound. Together these give the least upper bound. In [[one-new-individual-upper-point]] Boolean
+      Completeness holds necessarily at every type.
+  - id: atomless-part-of-the-exit
+    when:
+      target: range-gap
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - atomicity-t
+    text: >-
+      At the exit some proposition $c\ne\bot$ has no atom below it, since Atomicity at type $t$ fails
+      there. The proposition that is false at every letter and has component $c$ at the exit is not $\bot$.
+      Any proposition below it is given by its component, which may be any proposition of the other model
+      below $c$; so no atom is below it.
+  - id: least-true-priority
+    when:
+      target: finite-pair
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-grz
+    text: >-
+      At the new object let $p$ be true. If it is true at some exit, take that exit: at the first exit
+      its truth value is the same at every arrow, and the other two are one-world models, so it is never
+      lost. If not, let $i$ be the least priority at which $p$ is true in almost all columns; there is
+      one, since the actual truth value is repeated at high priorities. After such a letter $p$ is true,
+      and at each priority below $i$ it is false in almost all columns; after a letter of lower priority
+      at which it is false, it is false for good, being false at the exits. So Grz holds at the new object.
+      At the first exit Grz holds necessarily (see [[ordinal-priority-cofinite-full]]), and at a one-world
+      model it holds trivially.
+  - id: settled-at-the-first-exit
+    when:
+      target: infinite-pair
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - mckinsey
+    fails:
+      - necessary-mckinsey
+    text: >-
+      At the first exit every proposition of the new object has the same truth value at every arrow, so
+      there it is settled for good, and McKinsey holds. At the second exit, the full model of the group
+      $\mathbb Z$, the proposition that the integer is even is never settled, so McKinsey fails there.

@@ -1,49 +1,140 @@
 id: stationary-floor-stack
 name: A stationary floor under reduced-power layers
+group: reduced-power-stacks
+settings:
+  extensions: supported
+parameters:
+  extensions:
+    text: Which extensions are admitted, and how Σ is interpreted.
+    generate: true
+    values:
+      supported:
+        label: supported
+        text: >-
+          An entity is admitted when it has a countable *support*: a countable set of individuals such
+          that every permutation of the individuals fixing each of its members fixes the entity ([[external-support]]).
+          Individual constants denote one fixed individual and relational constants denote top.
+      full:
+        label: full
+        text: >-
+          All such entities are admitted. Individual constants denote one fixed individual and relational
+          constants denote top.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Adds a bottom stage, the floor, to [[reduced-power-stack]]. Finite Inextensibility stays
-  necessary; but Weakly Rigid Comprehension holds at the floor, where every entrance looks the same,
-  so infinite rigid relations exist there. With all extensions admitted Modal Well-Ordering holds,
-  and with countable supports Relational Choice fails.
-group: a-stationary-floor-under-reduced-power-layers
-settings:
-  extensions: supported
-arguments:
-- id: cofinite-forecasts-can-be-divided
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - necessary-atomicity-t
-  text: >-
-    At depth 1 take the proposition that is false now, has a false predecessor, and has a
-    forecast true everywhere. Let $q$ be any possible proposition that entails it. Call a
-    sequence of entrances empty for $q$ when $q$ is false at almost all sequences beyond it, in
-    the sense of the trees by which forecasts are compared. If only finitely many first
-    entrances were such that $q$ is true at them or they are not empty for $q$, the forecast of
-    $q$ would be identified with the empty one. So there are infinitely many. Divide them into
-    two infinite sets and restrict $q$ to the sequences beginning in each. This gives two
-    possible propositions that exclude each other. So no atom entails the proposition chosen.
+  Adds a bottom stage, the floor, to [[reduced-power-stack]]. Finite Inextensibility stays necessary;
+  but Weakly Rigid Comprehension holds at the floor, where every entrance looks the same, so infinite
+  rigid relations exist there. With all extensions admitted Modal Well-Ordering holds, and with countable
+  supports Relational Choice fails.
+definition: >-
+  There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and one uncountable set of individuals,
+  the same at every stage and unaffected by all moves. A relational entity at depth 0 is a sequence $(E_0,E_1,\dots)$
+  in which $E_i$ is a set of tuples of entities of depth $i$; its actual extension is $E_0$. A relational
+  entity at depth $d>0$ has three parts: an actual extension; a *forecast*, which assigns to each nonempty
+  finite sequence $s$ of natural numbers a set of tuples of entities of depth $d+|s|$; and a predecessor,
+  an entity of depth $d-1$. Forecasts are identified when they agree at every nonempty member of some
+  tree of sequences in which each member has all but finitely many of its one-step continuations.
+
+
+  The [[loops-and-returns|return]] from depth $d>0$ takes an entity to its predecessor. The [[roots-and-entrances|entrance]]
+  at a number $n$ leads from depth $d$ to depth $d+1$ and makes the old entity the predecessor of the
+  new one. For $d>0$ the new extension is the forecast at $n$, and the new forecast is the part of the
+  old one beyond $n$. For $d=0$ the new extension is $E_1$ and the new forecast assigns $E_{1+|s|}$ to
+  $s$, whatever $n$ is. A proposition is necessary when it is true now and after any number of returns
+  followed by almost any sequence of entrances, "almost any" being understood as for forecasts. The model
+  is evaluated at depth 0. It is this structure evaluated as it stands, not an [[action-model|action model]].
+  {{extensions}}
 meets:
   finite-after-a-returned-move-everywhere: >-
-    From depth 0 the entrance to depth 1 is undone by the return. At positive depths take the
-    identity: inextensible relations are finite there, by the omission of one tuple at each
-    entrance of the forecast, as in [[forecast-floor-cofinite-full]].
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    From depth 0 the entrance to depth 1 is undone by the return. At positive depths take the identity:
+    inextensible relations are finite there, by the omission of one tuple at each entrance of the forecast,
+    as in [[forecast-floor-cofinite-full]].
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+  - id: cofinite-forecasts-can-be-divided
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - necessary-atomicity-t
+    text: >-
+      At depth 1 take the proposition that is false now, has a false predecessor, and has a forecast true
+      everywhere. Let $q$ be any possible proposition that entails it. Call a sequence of entrances empty
+      for $q$ when $q$ is false at almost all sequences beyond it, in the sense of the trees by which
+      forecasts are compared. If only finitely many first entrances were such that $q$ is true at them
+      or they are not empty for $q$, the forecast of $q$ would be identified with the empty one. So there
+      are infinitely many. Divide them into two infinite sets and restrict $q$ to the sequences beginning
+      in each. This gives two possible propositions that exclude each other. So no atom entails the proposition
+      chosen.
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: stationary-floor-stack
+    holds:
+      - necessary-finite-inextensibility-r
+      - necessary-axiom-of-infinity-t
+      - necessary-axiom-of-infinity-e
+      - weak-rigid-comprehension-r
+      - atomicity-r
+      - necessity-of-second-order-analysis
+      - necessity-of-arithmetic
+      - necessary-modal-dot-three
+      - modal-five
+      - necessary-strong-actuality
+      - necessary-intensional-choice-r
+      - necessary-truth-implies-two-hat-necessity
+    fails:
+      - necessary-countable-boolean-completeness-t
+      - finite-weak-rigidity-r
+      - mckinsey
+      - necessary-irrecoverability
+      - analytic-necessitism
+      - two-hat-implies-nd-necessity
+    text: >-
+      Entrances out of the floor give uniform lifts. Positive layers can test different omitted instances
+      at different numerical entrances, and exact returns identify the originals. This permits a weakly
+      rigid spelling at the floor while bounding inextensible extensions throughout.
+  - id: case-full
+    when:
+      extensions: full
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: stationary-floor-stack
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      Choose at each depth a well-ordering of the entities of the type in question at that depth. Since
+      all entities of the kind described are admitted, there is a relation at the floor whose extension
+      after any moves is the ordering chosen for the depth reached. It is therefore a well-ordering necessarily.
+  - id: case-supported
+    when:
+      extensions: supported
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: stationary-floor-stack
+    fails:
+      - relational-choice-r
+    text: >-
+      Consider the relation between a property $F$ of individuals and an individual $y$ that holds when
+      $y$ is an instance of $F$ or $F$ has no instances. It is serial, and it is fixed by all permutations.
+      A relation choosing one individual for each $F$ would have a countable support. Take two individuals
+      outside it, and let $F$ be the property that has these two as its only instances now and has none
+      after any move. A permutation that exchanges them and fixes the support fixes $F$ and the choosing
+      relation, but not the individual chosen.

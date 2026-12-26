@@ -1,96 +1,96 @@
 id: equivariant-pairs-with-cancellable-entrances
 name: Equivariant pairs with cancellable entrances
+group: forks-and-split-returns
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cancellable entrances over paired sites, 25 December
-  2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cancellable entrances over paired sites, 25 December
+    2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds to the paired sites of [[symmetric-paired-sites-at-w]] an object whose loops can be undone,
-  which forces every inextensible relation to have a finite extension. □Finite Inextensibility,
-  □Weakly Inextensible Comprehension and Boolean Completeness hold, while some 5-necessity is not
-  two-hat necessary.
-group: returns-from-paired-sites
-settings:
-  construction: >-
-    There are three sites. $A$ is a countable union of disjoint pairs, and $B$ is $A$ with one
-    further element, which forms a block by itself; the arrows between these two are all functions
-    that send each block into a block. The third site $D$ has an arrow $j:A\to D$, an arrow $r:D\to
-    A$, and loops $H_n$ ($n\in\mathbb N$) and $R$, with $r\circ j=1_A$, $H_n\circ j=R\circ j=j$ and
-    $R\circ H_n=1_D$. There is one individual. An entity of relational type assigns an extension to
-    every finite path of arrows. The assignment comes from a system of states in which each arrow
-    determines the next state. At $A$ and $B$ a state has a finite set of points such that two
-    arrows that agree on them lead to the same state, and the extensions must be
-    [[symmetry-constraint|invariant]] under the permutations that preserve blocks. At $D$ there is
-    no restriction. Two assignments give the same entity when they agree on some set of paths that
-    contains the empty path and, with each path, all its continuations by one arrow, except perhaps
-    for finitely many $n$ the continuation by $H_n$. So a single $H_n$ does not act on entities,
-    and this is not literally an [[action-model|action model]]. Evaluation is at $A$, at the empty
-    path. Relational constants denote the intension that is true everywhere.
+  Adds to the paired sites of [[symmetric-paired-sites-at-w]] an object whose loops can be undone, which
+  forces every inextensible relation to have a finite extension. □Finite Inextensibility, □Weakly Inextensible
+  Comprehension and Boolean Completeness hold, while some 5-necessity is not two-hat necessary.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - boolean-completeness-r
-  - necessary-finite-inextensibility-r
-  - necessary-weakly-inextensible-comprehension-r
-  fails:
-  - five-implies-two-hat-necessity
-  writeup: equivariant-pairs-with-cancellable-entrances
-  text: Finite supports give Boolean completeness and necessary weakly inextensible comprehension, while
-    cancellable entrances force necessary finite inextensibility without closing the two-hat gap.
-- id: common-later-functions
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [modal-dot-two]
-  text: >-
-    What is true after a path from $A$ depends only on its composite, computed by the equations of the
-    construction, so that a visit to $D$ from $A$ makes no difference. From every world seen one can go to a world
-    at $A$ by a constant function, taking the arrow $r$ first if one is at $D$, and the composite of the path is
-    then a constant function from $A$ to $A$. Any two of these differ by a permutation of $A$ that preserves
-    blocks, and a proposition is invariant under such permutations, so it has the same truth value at them all. If
-    $\Diamond\Box p$ and $\Diamond\Box\neg p$ were both true, $p$ would be true at such a world seen from the
-    first world and false at one seen from the second.
+definition: >-
+  There are three sites. $A$ is a countable union of disjoint pairs, and $B$ is $A$ with one further element,
+  which forms a block by itself; the arrows between these two are all functions that send each block into
+  a block. The third site $D$ has an arrow $j:A\to D$, an arrow $r:D\to A$, and loops $H_n$ ($n\in\mathbb
+  N$) and $R$, with $r\circ j=1_A$, $H_n\circ j=R\circ j=j$ and $R\circ H_n=1_D$. There is one individual.
+  An entity of relational type assigns an extension to every finite path of arrows. The assignment comes
+  from a system of states in which each arrow determines the next state. At $A$ and $B$ a state has a
+  finite set of points such that two arrows that agree on them lead to the same state, and the extensions
+  must be [[symmetry-constraint|invariant]] under the permutations that preserve blocks. At $D$ there
+  is no restriction. Two assignments give the same entity when they agree on some set of paths that contains
+  the empty path and, with each path, all its continuations by one arrow, except perhaps for finitely
+  many $n$ the continuation by $H_n$. So a single $H_n$ does not act on entities, and this is not literally
+  an [[action-model|action model]]. Evaluation is at $A$, at the empty path. Relational constants denote
+  the intension that is true everywhere.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   real-number-structure-with-finite-rigidity: >-
-    At $D$ no restriction is imposed. The type is $t$. For each set $B$ of natural numbers let
-    the proposition $p_B$ be true after a sequence of moves just when, once each return has
-    cancelled the entrance it undoes, the last entrance left is one with number in $B$, and
-    false after any path that leaves $D$ for another object. When $B$ and $C$ differ infinitely,
-    $p_B\ne p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and for each set
-    $A$ of natural numbers let $B_A$ be the set of numbers of the pairs
-    $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$ are
-    different, one for each set of natural numbers. Every set of tuples is an actual extension
-    at $D$. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved
-    separately for this model.
+    At $D$ no restriction is imposed. The type is $t$. For each set $B$ of natural numbers let the proposition
+    $p_B$ be true after a sequence of moves just when, once each return has cancelled the entrance it
+    undoes, the last entrance left is one with number in $B$, and false after any path that leaves $D$
+    for another object. When $B$ and $C$ differ infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$ with
+    $s\subseteq\{0,\dots,n-1\}$, and for each set $A$ of natural numbers let $B_A$ be the set of numbers
+    of the pairs $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$
+    are different, one for each set of natural numbers. Every set of tuples is an actual extension at
+    $D$. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved separately
+    for this model.
   pure-truths-recur: >-
-    From $D$ the arrow $r$ leads to $A$, and from $B$ there are functions to $A$, such as one
-    with a single block as its range.
+    From $D$ the arrow $r$ leads to $A$, and from $B$ there are functions to $A$, such as one with a single
+    block as its range.
   disjoint-persistent-propositions-somewhere: >-
-    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. At $D$, the
-    proposition true after any path that starts with $r$ and false after any that starts with
-    $R$ followed by $r$.
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. At $D$, the proposition
+    true after any path that starts with $r$ and false after any that starts with $R$ followed by $r$.
   split-proposition: >-
-    The proposition true at the paths ending at $A$ and false at the others: there are arrows
-    $j$ from $A$ to $D$, and $r$ from $D$ and functions from $B$ to $A$.
+    The proposition true at the paths ending at $A$ and false at the others: there are arrows $j$ from
+    $A$ to $D$, and $r$ from $D$ and functions from $B$ to $A$.
   crossing-persistent-propositions: >-
-    For two pairs, the propositions that the one and that the other has been collapsed: neither
-    collapse can be undone.
+    For two pairs, the propositions that the one and that the other has been collapsed: neither collapse
+    can be undone.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - boolean-completeness-r
+      - necessary-finite-inextensibility-r
+      - necessary-weakly-inextensible-comprehension-r
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: equivariant-pairs-with-cancellable-entrances
+    text: >-
+      Finite supports give Boolean completeness and necessary weakly inextensible comprehension, while
+      cancellable entrances force necessary finite inextensibility without closing the two-hat gap.
+  - id: common-later-functions
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - modal-dot-two
+    text: >-
+      What is true after a path from $A$ depends only on its composite, computed by the equations of the
+      construction, so that a visit to $D$ from $A$ makes no difference. From every world seen one can
+      go to a world at $A$ by a constant function, taking the arrow $r$ first if one is at $D$, and the
+      composite of the path is then a constant function from $A$ to $A$. Any two of these differ by a
+      permutation of $A$ that preserves blocks, and a proposition is invariant under such permutations,
+      so it has the same truth value at them all. If $\Diamond\Box p$ and $\Diamond\Box\neg p$ were both
+      true, $p$ would be true at such a world seen from the first world and false at one seen from the
+      second.

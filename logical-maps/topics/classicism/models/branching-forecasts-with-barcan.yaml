@@ -1,102 +1,114 @@
 id: branching-forecasts-with-barcan
 name: Recurrent arithmetic on branching trees, with Barcan
+group: recurrent-worlds-with-changing-arithmetic
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Branching forecasts with Barcan, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Branching forecasts with Barcan, 24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Based on [[recurrent-discrete]], with labelled trees in place of linear arrays and a single
-  individual. An unused argument place in the labels can supply a witness without affecting
-  the property being tested, and this gives necessary Barcan at every type, although worlds
-  that see each other disagree about arithmetic.
-group: recurrent-arithmetic-and-returns
-settings:
-  construction:
-    text: >-
-      There is one individual at every world. A negative relation has one extension and a
-      return part. A positive relation is a labelled tree. Each node carries an arbitrary
-      extension at the positive world, a natural number $k$, and a code for an extension
-      at the negative world that depends on $k$ natural-number parameters; the children of
-      the node are indexed by the $k$-tuples of natural numbers.
-
-
-      The loops at the positive world move to later nodes: a loop is given by sequences of
-      natural numbers, one for each step, and at a node of arity $k$ the first $k$ members
-      of the sequence choose the child. The same sequences are used for every relation. An
-      arrow to the negative world also carries such a sequence, whose first $k$ members
-      fill the parameters of the extension there. A relation that uses only the first $k$
-      members ignores the later ones, which can therefore be used to select a witness. The
-      return part is the image of the whole tree. Evaluation point: positive.
+  Based on [[recurrent-discrete]], with labelled trees in place of linear arrays and a single individual.
+  An unused argument place in the labels can supply a witness without affecting the property being tested,
+  and this gives necessary Barcan at every type, although worlds that see each other disagree about arithmetic.
 sigma_scope: any Σ
+definition: >-
+  Two kinds of world, positive and negative; each can see the other, and evaluation is at a positive one.
+  $A$ is a set universe; $B$ is another, a set structure in $A$, which denies an arithmetical sentence
+  true in $A$ (in [[recurrent-discrete]] and [[recurrent-priorities]] it is also chosen to disagree with
+  $A$ about the Continuum Hypothesis); and $T$ is an elementary copy of $A$, a set structure in $B$ that
+  $B$ regards as countably saturated. The individuals are the natural numbers of $A$ at a positive world
+  and those of $B$ at a negative one, except where another domain is specified. A relation at a negative
+  world consists of an extension there, from $B$, and an entire relation of $T$, its *return part*. The
+  arrow back to a positive world identifies $T$ with $A$ and reads the return part. A relation at a positive
+  world consists of an extension there and enough information to compute its extension at the negative
+  worlds, coded by reals of $B$; its return part there is its own image in $T$. So going to a negative
+  world and back acts as an elementary map of $A$, and saturation makes the interpretation of every term
+  denote. Names are interpreted by zero and by relations true of everything at every world.
+
+
+  There is one individual at every world. A negative relation has one extension and a return part. A positive
+  relation is a labelled tree. Each node carries an arbitrary extension at the positive world, a natural
+  number $k$, and a code for an extension at the negative world that depends on $k$ natural-number parameters;
+  the children of the node are indexed by the $k$-tuples of natural numbers.
+
+
+  The loops at the positive world move to later nodes: a loop is given by sequences of natural numbers,
+  one for each step, and at a node of arity $k$ the first $k$ members of the sequence choose the child.
+  The same sequences are used for every relation. An arrow to the negative world also carries such a sequence,
+  whose first $k$ members fill the parameters of the extension there. A relation that uses only the first
+  $k$ members ignores the later ones, which can therefore be used to select a witness. The return part
+  is the image of the whole tree. Evaluation point: positive.
 meets:
-  one-individual: >-
-    There is one individual at every world.
+  one-individual: There is one individual at every world.
   full-actual-extensions: >-
     The empty node of a positive relation carries an arbitrary extension at the positive world.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   truth-regained-after-losses: >-
-    Take $p$ to be true at the positive worlds and false at the negative ones. After a loop to a
-    later node the proposition true at the first node only becomes $\bot$, and so its truth is
-    lost for good; go on to a negative world, and back, and $p$ is true again.
+    Take $p$ to be true at the positive worlds and false at the negative ones. After a loop to a later
+    node the proposition true at the first node only becomes $\bot$, and so its truth is lost for good;
+    go on to a negative world, and back, and $p$ is true again.
   disjoint-persistent-propositions: >-
-    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The first
-    node has arity 1; the tree above its first child, with the codes there, has the value true
-    throughout, and the trees above the others the value false.
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The first node has
+    arity 1; the tree above its first child, with the codes there, has the value true throughout, and
+    the trees above the others the value false.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-barcan-r
-  - signature-b-r
-  fails:
-  - necessity-of-arithmetic
-  writeup: branching-forecasts-with-barcan
-  text: The construction verifies □BF, B for sentences of Σ. It refutes Necessity of Arithmetic.
-- id: numbers-as-propositions
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-axiom-of-infinity-t]
-  text: >-
-    At the positive world, for each number $n$ there is a proposition true just at depth $n$, with
-    false readings at the negative world; at the negative world there are the propositions false
-    there with these as their return parts. In each case the operation from numbers to propositions
-    is one-one and available in the world's own set universe, and every property admitted at the
-    world, restricted to its values, is a set of that universe, for which induction holds. So at
-    every world the numbers at type $t$ do not run out, and there is no finite number of
-    propositions.
-- id: real-numbers-as-properties-of-propositions
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [well-ordering-r]
-  fails: [necessity-of-analysis]
-  text: >-
-    At the positive world every set of tuples in $A$ is an extension, so a well-ordering of the
-    domain of any type is the extension of a relation. At each world let a set of numbers be
-    represented by the property of propositions that holds, at that world, of just the propositions
-    representing its members, as in the previous argument, and has empty readings elsewhere. These
-    representatives are distinct for distinct sets of numbers, and there is one for each set of
-    numbers in the world's own universe. Let the representative of $\{n\}$ also stand for the number
-    $n$. Any relation among the representatives that is a set in that universe is an extension
-    there. At the positive world every set is. At the negative world, whether an argument is the
-    representative of a given set is a question about its extension there and its return part; the
-    quantifier over arguments can be removed from the part about return parts, because $B$ regards
-    $T$ as countably saturated, and what is left is a set in $B$, as the extension of a negative
-    relation may be. Conversely, every relation admitted at the world restricts to a set of tuples
-    of representatives in its universe. So there is a real number structure of type $tt$ at the
-    positive world with the numbers and sets of numbers of $A$, and one at the negative world with
-    those of $B$. They disagree about an arithmetical sentence, which is a sentence of analysis.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-barcan-r
+      - signature-b-r
+    fails:
+      - necessity-of-arithmetic
+    writeup: branching-forecasts-with-barcan
+    text: The construction verifies □BF, B for sentences of Σ. It refutes Necessity of Arithmetic.
+  - id: numbers-as-propositions
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-axiom-of-infinity-t
+    text: >-
+      At the positive world, for each number $n$ there is a proposition true just at depth $n$, with false
+      readings at the negative world; at the negative world there are the propositions false there with
+      these as their return parts. In each case the operation from numbers to propositions is one-one
+      and available in the world's own set universe, and every property admitted at the world, restricted
+      to its values, is a set of that universe, for which induction holds. So at every world the numbers
+      at type $t$ do not run out, and there is no finite number of propositions.
+  - id: real-numbers-as-properties-of-propositions
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - well-ordering-r
+    fails:
+      - necessity-of-analysis
+    text: >-
+      At the positive world every set of tuples in $A$ is an extension, so a well-ordering of the domain
+      of any type is the extension of a relation. At each world let a set of numbers be represented by
+      the property of propositions that holds, at that world, of just the propositions representing its
+      members, as in the previous argument, and has empty readings elsewhere. These representatives are
+      distinct for distinct sets of numbers, and there is one for each set of numbers in the world's own
+      universe. Let the representative of $\{n\}$ also stand for the number $n$. Any relation among the
+      representatives that is a set in that universe is an extension there. At the positive world every
+      set is. At the negative world, whether an argument is the representative of a given set is a question
+      about its extension there and its return part; the quantifier over arguments can be removed from
+      the part about return parts, because $B$ regards $T$ as countably saturated, and what is left is
+      a set in $B$, as the extension of a negative relation may be. Conversely, every relation admitted
+      at the world restricts to a set of tuples of representatives in its universe. So there is a real
+      number structure of type $tt$ at the positive world with the numbers and sets of numbers of $A$,
+      and one at the negative world with those of $B$. They disagree about an arithmetical sentence, which
+      is a sentence of analysis.

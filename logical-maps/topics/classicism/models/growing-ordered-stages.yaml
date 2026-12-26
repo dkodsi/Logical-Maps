@@ -1,66 +1,197 @@
 id: growing-ordered-stages
 name: Growing stages with ordered loops
+group: growing-domains-along-elementary-extensions
+settings:
+  stages: generic
+  individuals: naturals
+parameters:
+  stages:
+    generate: true
+    text: The initial stage, the rule for enlarging it and the filter on sizes.
+    values:
+      generic:
+        label: generic start
+        requires:
+          - ultrafilter-chain
+        brief: a chain starting at the first generic size
+        text: >-
+          Fix a free ultrafilter $U$ on the positive integers in the universe $V_{\omega+\omega}$. Take
+          successive elementary extensions of the universe, the size at each new stage being an integer
+          that belongs to every $U$-large set of the preceding universe. Start at the first such extension,
+          whose size is already nonstandard.
+      one:
+        label: start at one
+        requires:
+          - ordered
+          - finite-start
+        brief: the same chain preceded by size one
+        text: >-
+          Start at size one in the universe $V_{\omega+\omega}$, with a free ultrafilter $U$ on the positive
+          integers. Take successive elementary extensions of the universe, the size at each new stage
+          being an integer that belongs to every $U$-large set of the preceding universe.
+  individuals:
+    generate: true
+    text: The domain of individuals.
+    values:
+      naturals:
+        text: The individuals at every size are the natural numbers of the universe.
+        requires:
+          - ordered
+      segment:
+        label: growing individual domains
+        text: The individuals at size $y$ are the integers from $0$ to $y-1$.
+        requires:
+          - variable-domain
+        meets:
+          finite-start: The segment at size one consists of zero alone.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Growing stages with ordered loops, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Unbounded finite individual domains, including returns, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Growing stages with ordered loops, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Unbounded finite individual domains, including returns, 24
+    December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  The version of [[increasing-hyperfinite-stages]] in which the cyclic loops are replaced by
-  integers composed by maximum, so that no loop can be undone. The single germ that lifts
-  rigid subrelations there is unchanged. Later stages have more propositions than any given
-  stage can count. If the individuals are the growing segments in place of all the natural
-  numbers, the same is true of them; starting the segments at size one also refutes both
-  Infinity Schemas, while starting at a nonstandard size makes the truth of sentences of the
-  signature constant.
-group: elementary-growth-stages
-settings: {stages: generic, individuals: naturals, loops: maximum}
+  The version of [[increasing-hyperfinite-stages]] in which the cyclic loops are replaced by integers
+  composed by maximum, so that no loop can be undone. The single germ that lifts rigid subrelations there
+  is unchanged. Later stages have more propositions than any given stage can count. If the individuals
+  are the growing segments in place of all the natural numbers, the same is true of them; starting the
+  segments at size one also refutes both Infinity Schemas, while starting at a nonstandard size makes
+  the truth of sentences of the signature constant.
 sigma_scope: any Σ
-arguments:
-- id: infinite-individuals
-  when: {individuals: naturals}
-  choice: uses
-  holds: [necessary-axiom-of-infinity-e]
-  writeup: growing-ordered-stages
-  text: >-
-    Every internal finite count on individuals has an instance in the internal
-    natural numbers. None counts the whole domain, at any stage.
+definition: >-
+  Each stage has a universe of sets and a size $k$, a positive integer of that universe. All sets mentioned
+  are sets of that universe. {{stages}} {{individuals}}
 
-- id: size-one
-  when: {stages: one, individuals: segment}
-  choice: uses
-  fails: [infinity-t, infinity-e]
-  writeup: growth-with-cyclic-and-priority-returns
-  text: >-
-    Before the first generic move the size is one. There is just one individual,
-    and the present loop and future germ give only four propositions.
+
+  The domains are defined by recursion on type, for every positive size $y$ at once. An extension at $y$
+  is any set of tuples from the argument domains at $y$. At size $k$ a relational entity consists of a
+  table, giving an extension at $k$ for each loop, and one or more [[reduced-returns|germs]] $[f]$, where
+  $f(y)$ is an extension at size $y$. Two functions have the same germ when they agree on a large set
+  of sizes. The loops at size $k$ are the integers from $0$ to $k-1$, composed by taking the maximum,
+  so that $0$ is the identity. A table assigns an arbitrary extension to each, and a loop $m$ replaces
+  the entry at $n$ by the entry at $\max(m,n)$. The single germ is left unchanged. Loops fix the individuals.
+  There is one arrow to each later stage, acting on individuals by inclusion; when parameters are evaluated
+  at a size too small to contain an individual, zero is used instead. Individual constants denote zero
+  and relational constants top.
+
+
+  The extension of an entity is the entry of its table at the identity, or at a designated position. An
+  arrow to a stage of larger size $l$ evaluates the germ at $l$: the image of the entity has the extension
+  $f(l)$ at every loop and keeps the same germ throughout. The size $l$ belongs to every earlier large
+  set, so the choice of $f$ does not matter. Conversely, if two germs differ, some next stage reveals
+  it. A term is evaluated at each loop on the shifted parameters, and its germ at size $y$ is found by
+  evaluating it on the images the parameters would have at size $y$.
 meets:
   new-number-after-a-move:
-    when: {individuals: segment}
+    when:
+      individuals: segment
     text: >-
-      Take individuals to be counted, and let their number at each size be that size. The size
-      $k$ of a stage counts all its individuals, every number of a stage counts a property at
-      the next one, and different numbers stay different at almost all sizes, so the condition
-      on zero and successor is necessary. Let $X$ have a full table at the present size and,
-      at each size $y$, omit the number $y$. A number present at $V$ is smaller than the size
-      of the next stage, so it is never omitted; but the size of the next stage is a number
-      there and is omitted.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      Take individuals to be counted, and let their number at each size be that size. The size $k$ of
+      a stage counts all its individuals, every number of a stage counts a property at the next one, and
+      different numbers stay different at almost all sizes, so the condition on zero and successor is
+      necessary. Let $X$ have a full table at the present size and, at each size $y$, omit the number
+      $y$. A number present at $V$ is smaller than the size of the next stage, so it is never omitted;
+      but the size of the next stage is a number there and is omitted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   supported-extensions-in-agreeing-universes: >-
-    At each stage $M_v$ is the universe of that stage, an elementary extension of
-    $V_{\omega+\omega}$. A table assigns an arbitrary extension to each loop, so every set of
-    tuples in $M_v$ is an actual extension, and the group is trivial. Elementary extensions
-    verify the same analytical sentences.
+    At each stage $M_v$ is the universe of that stage, an elementary extension of $V_{\omega+\omega}$.
+    A table assigns an arbitrary extension to each loop, so every set of tuples in $M_v$ is an actual
+    extension, and the group is trivial. Elementary extensions verify the same analytical sentences.
+  ultrafilter-chain: Maximum changes only the loop table and leaves the ultrafilter germ fixed.
+  ordered: Maximum acts trivially on individuals at every stage.
+  variable-domain: Strict arrows include the earlier segment in the later one.
+arguments:
+  - id: infinite-individuals
+    when:
+      individuals: naturals
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+    writeup: growing-ordered-stages
+    text: >-
+      Every internal finite count on individuals has an instance in the internal natural numbers. None
+      counts the whole domain, at any stage.
+  - id: size-one
+    when:
+      stages: one
+      individuals: segment
+    choice: uses
+    fails:
+      - infinity-t
+      - infinity-e
+    writeup: growth-with-cyclic-and-priority-returns
+    text: >-
+      Before the first generic move the size is one. There is just one individual, and the present loop
+      and future germ give only four propositions.
+  - id: unbounded-individual-counts
+    when:
+      individuals: segment
+    holds:
+      - necessary-potential-infinity-e
+    fails:
+      - possible-infinity-e
+    choice: uses
+    writeup: growth-with-cyclic-and-priority-returns
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    text: >-
+      Let the property of having $m$ instances have the same extension at every loop, and let its germ
+      be given by the same property at each size. Later stages then give the same count, even where the
+      loops identify individuals, since every individual of the stage is considered. The set of these
+      properties is the extension of an entity, and by induction in the universe of the stage it is included
+      in every property that contains zero and is closed under successor. Different counts differ at all
+      sufficiently large sizes, enough even for cofinite germs. The total is counted by $k$, and every
+      old number is realized on a child. For free words both pure verdicts pass to the compactness model.
+  - id: homogeneous-signature
+    when:
+      stages: generic
+    holds:
+      - no-contingency-signature-r
+    choice: free
+    writeup: increasing-hyperfinite-stages
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    text: >-
+      The interpretations of the constants are uniform and preserved by all arrows. Each fixed closed
+      sentence defines a truth set of sizes in the starting universe. The ultrafilter decides it once
+      for all generic stages.
+  - id: maximum-loops
+    holds:
+      - necessary-truths-are-nd-necessary
+      - necessary-modal-dot-three
+      - necessary-irrecoverability
+      - necessary-grz
+      - necessary-vanishing-actuality
+      - necessary-mckinsey
+      - necessary-self-atoms-are-strong-atoms-r
+    fails:
+      - atoms-are-self-atoms-t
+    choice: uses
+    writeup: growing-ordered-stages
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    text: >-
+      The true proposition supported only at loop zero vanishes under each proper move. Hence its possibility
+      entails every current truth, witnessing ND-necessity. Any two arrows from a stage compare by postcomposition,
+      giving .3. A truth with germ one becomes necessary on a strict move. With germ zero move to its
+      last occupied loop, which exists by internal finiteness. Any subsequent loss is permanent, giving
+      Grz and hence Irrecoverability throughout. Strict moves settle every proposition. An occupied germ
+      repeats its extension at every loop after a strict move, and an occupied positive loop repeats its
+      extension at zero and there after shifting to it. A self-atom must therefore consist of one tuple
+      at zero, which is strong. The scalar atom confined to the germ becomes top on a strict move.

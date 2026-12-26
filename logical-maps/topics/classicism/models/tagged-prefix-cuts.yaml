@@ -1,40 +1,236 @@
 id: tagged-prefix-cuts
 name: Filtered copies of paired prefix cuts
+group: cuts-with-a-fresh-point
+settings:
+  setting: paired
+parameters:
+  setting:
+    text: >-
+      The evaluation point, whether there is a one-way exit, and whether entities must have countable
+      supports.
+    generate: true
+    values:
+      paired:
+        label: paired
+        text: Require countable supports, include the one-way exit, and evaluate at $W$.
+      full:
+        label: no supports
+        text: Require no supports, include the one-way exit, and evaluate at $W$.
+      no-exit:
+        label: no exit
+        text: Require countable supports, omit the one-way exit, and evaluate at $W$.
+      singleton:
+        label: evaluated at V
+        text: >-
+          Require countable supports, include the one-way exit, and evaluate at $V$, the object with the
+          extra point $*$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Modifies [[paired-prefix-cuts]] by giving every cut tagged copies compared modulo an
-  ultrafilter, as in [[ordinal-priority-cofinite-full]], and by using infinitely many individuals.
-  It is designed to add [[necessary-finite-weak-inextensibility-r]] and both forms of necessary
-  Axiom of Infinity to [[necessary-modal-dot-three]], [[necessary-mckinsey]] and
-  [[necessary-truth-implies-five-necessity]], while [[five-implies-two-hat-necessity]] and
-  [[relational-choice-r]] fail. The variants drop the supports, drop the exit, or evaluate at $V$,
+  Modifies [[paired-prefix-cuts]] by giving every cut tagged copies compared modulo an ultrafilter, as
+  in [[ordinal-priority-cofinite-full]], and by using infinitely many individuals. It is designed to add
+  [[necessary-finite-weak-inextensibility-r]] and both forms of necessary Axiom of Infinity to [[necessary-modal-dot-three]],
+  [[necessary-mckinsey]] and [[necessary-truth-implies-five-necessity]], while [[five-implies-two-hat-necessity]]
+  and [[relational-choice-r]] fail. The variants drop the supports, drop the exit, or evaluate at $V$,
   where [[two-hat-implies-nd-necessity]] fails instead.
-group: filtered-copies-of-paired-prefix-cuts
-settings:
-  setting: paired
-arguments: []
+definition: >-
+  The objects $W$ and $V$ have [[words-and-coefficients|index points]] that are not individuals: at $W$
+  pairs $\{b_i,b'_i\}$ for $i<\omega_1$, and at $V$ the same pairs and one extra point $*$. The arrows
+  between them are the identities, the inclusion $W\to V$, and cuts. A *cut at $i$* fixes the pairs below
+  $i$ and sends every other point to a single point at or above $i$, or to $*$. Each cut occurs in a plain
+  copy and in copies tagged by the natural numbers. A composite has the lesser index, plain counting as
+  less than tagged at the same index, and the first tag met at that index.
+
+
+  The individuals are an uncountable set, the same at each object and fixed by all arrows. A table assigns
+  an extension to each outgoing arrow. At arrows into $W$ and $V$ it must have a finite [[pinning|pin]]
+  of index points and ignore the index and tag of cuts beyond some countable bound. This is not literally
+  an [[action-model]]: an entity of relational type is a class of tables that agree at every plain arrow
+  and, at each index, at almost all tags, in the sense of a fixed free ultrafilter. Relational constants
+  denote top, and individual constants a fixed individual.
+
+
+  {{setting}}
+
+
+  Here *countable supports* means that a table must be unchanged by all permutations of the individuals
+  fixing some countable set of them. The *one-way exit* is an object $T$, entered by one arrow from $W$
+  and one from $V$ and with no arrow back, whose loops are plain and tagged cuts without index points
+  and whose entities are those of [[ordinal-priority-cofinite-full|well-ordered priorities]] with the
+  ultrafilter.
 meets:
   omission-after-fresh-moves: >-
-    Lower priority, a cut at $i$ having priority $i$ and its tag as its column. Countably many
-    finitely pinned entities are unaffected by cuts above some countable $k$, provided that at
-    $V$ the cut sends $*$, with all the other points it moves, to $*$. The moves are the tagged
-    cuts of this kind at some $j>k$, and $X$ omits $b_n$ after the one tagged $n$; a plain cut
-    of this kind between $k$ and $j$ forgets the tag and leaves $b_n$ as it is. $X$ is top at
-    the exit, and there the argument is that of [[ordinal-priority-cofinite-full]].
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    Lower priority, a cut at $i$ having priority $i$ and its tag as its column. Countably many finitely
+    pinned entities are unaffected by cuts above some countable $k$, provided that at $V$ the cut sends
+    $*$, with all the other points it moves, to $*$. The moves are the tagged cuts of this kind at some
+    $j>k$, and $X$ omits $b_n$ after the one tagged $n$; a plain cut of this kind between $k$ and $j$
+    forgets the tag and leaves $b_n$ as it is. $X$ is top at the exit, and there the argument is that
+    of [[ordinal-priority-cofinite-full]].
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - necessity-of-second-order-analysis
+      - necessity-of-arithmetic
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+      - necessary-intensional-choice-r
+      - necessary-transversal-r
+      - necessary-truth-implies-five-necessity
+    fails:
+      - analytic-necessitism
+      - countable-boolean-completeness-t
+      - self-atomicity-t
+      - irrecoverability
+    text: >-
+      Finite pins distinguish the singleton at the inclusion. The filtered copies allow omissions at two
+      sufficiently high thresholds, preserving Finite Weak Inextensibility. The plain ranks and the tagged
+      ranks give the comparison of possible continuations.
+  - id: case-paired-full-singleton
+    when:
+      setting:
+        - paired
+        - full
+        - singleton
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    holds:
+      - necessary-mckinsey
+    fails:
+      - pure-b-r
+    text: >-
+      *□McKinsey.* An entity that comes from $W$ or $V$ has the same extension at every arrow out of $T$.
+      So after any arrow the exit to $T$ settles each proposition for good: either $\Box p$ or $\Box\neg
+      p$ is possible. At $T$ the propositions are those of the well-ordered priority model, where McKinsey
+      holds necessarily. *Pure B.* At $W$ and $V$ some instance of [[countable-boolean-completeness-t]]
+      fails, so its negation is a true closed pure sentence. At $T$ every such instance holds, and only
+      $T$ can be reached from $T$, so after the exit the sentence is impossible.
+  - id: case-full
+    when:
+      setting: full
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      No symmetry of entities is required. So at each target choose a well-order of the domain of the
+      given type, and let a relation have that well-order as its extension at every arrow with that target.
+      This depends only on the target, so the relation is admitted, and it is a well-order at every arrow.
+  - id: case-no-exit
+    when:
+      setting: no-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    holds:
+      - signature-b-r
+    fails:
+      - mckinsey
+    text: >-
+      *B for sentences of the signature.* The only objects are $W$ and $V$, and each can be reached from
+      both, by plain cuts, which no entity can ignore. The constants denote the same entities after every
+      arrow, so a closed sentence is true at an arrow just when it is true at its target. So a closed
+      sentence that is true at $W$ or at $V$ is possible after every arrow. *McKinsey.* The proposition
+      that the target is $W$ is admitted, since it depends only on the target. After every arrow a plain
+      cut to $W$ makes it true and a plain cut to $V$ makes it false. So neither it nor its negation is
+      ever possibly necessary.
+  - id: case-singleton
+    when:
+      setting: singleton
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    holds:
+      - truth-implies-two-hat-necessity
+    fails:
+      - necessary-five-implies-two-hat-necessity
+      - two-hat-implies-nd-necessity
+    text: >-
+      *Every truth at $V$ is two-hat necessary.* Let $p$ be true at the identity of $V$, let $N$ consist
+      of $*$ and finitely many pairs that include its pin and a pair at or above its bound, and let $q$
+      say that the arrow goes to $V$ and fixes $N$. Suppose $q$ is ND-possible after an arrow $a$: for
+      every proposition $r$ true there, some later arrow makes $q$ true and leaves $r$ possible. Then
+      $a$ goes to $W$ or $V$ and keeps the pairs in $N$ distinct, so it fixes them, and the index of $a$,
+      if it is a cut, is above them all. If $a$ sent $*$ to a member of a pair, let $r$ say that this
+      pair is fixed by an arrow back to the same object; a later arrow that brings $*$ back to $*$ collapses
+      the pair, and leaves $r$ impossible. So $a$ fixes $N$ and goes to $V$, and $p$ is true at $a$. *Some
+      two-hat necessary proposition is not ND-necessary.* Let $p$ be the true proposition that the arrow
+      goes to $V$, and let $q$ be any true proposition. A plain cut to $W$ at an index $i$ above the pin
+      and bound of $q$, with output $b_i$, makes $p$ false; following it by the plain cut at $i$ to $V$
+      with output $*$ gives an arrow that agrees with the identity on the pin, so $q$ is still possible
+      after the first cut. So $q$ does not witness that $p$ is ND-necessary. *Later failure.* Every arrow
+      out of $V$ can be followed by a plain cut to $W$, where by the argument for the settings evaluated
+      at $W$ some 5-necessary proposition is not two-hat necessary.
+  - id: case-paired-full-no-exit
+    when:
+      setting:
+        - paired
+        - full
+        - no-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    fails:
+      - five-implies-two-hat-necessity
+    text: >-
+      At $W$ let $Y$ be the property of propositions that holds of every proposition at $W$ and at the
+      exit, if there is one, and at $V$ holds of exactly the propositions that are determined without
+      reference to $*$. Not every proposition at $V$ has it: that $*$ goes to $*$ does not. So the proposition
+      $P$ that every proposition has $Y$ is false exactly at the arrows to $V$. *$P$ is 5-necessary.*
+      Let $z$ be a proposition at $W$, choose finitely many pairs that include its pin and a pair at or
+      above its bound, and let $q$ say that the arrow goes to $W$ or $V$ and fixes them. Then $q$ is true.
+      If $q$ is possible after an arrow, that arrow fixes those pairs, so the pin of the transported proposition
+      does not contain $*$, and it has $Y$. So $Yz$ is ND-necessary, and hence 5-necessary, for every
+      $z$; and the Barcan principle holds for 5-necessity. *$P$ is not two-hat necessary.* Let $q$ be
+      a true proposition at $W$, let $h:W\to V$ be the inclusion, and let $r$ be true at $V$. Choose $i$
+      above the pins and bounds of both. Follow $h$ by the plain cut at $i$ to $W$ with output $b_i$:
+      the composite agrees with the identity on the pin of $q$, so $q$ is true there. Following that by
+      the plain cut at $i$ to $V$ with output $*$ makes $r$ true again. So $q$ is ND-possible at $h$,
+      where $P$ is false.
+  - id: case-paired-no-exit-singleton
+    when:
+      setting:
+        - paired
+        - no-exit
+        - singleton
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: tagged-prefix-cuts
+    fails:
+      - relational-choice-r
+    text: >-
+      Countable supports are required. Consider the relation that each property having exactly two instances,
+      both of them individuals, bears to each of its instances. It is admitted, with empty support, and
+      is serial once other properties are related to everything. A functional subrelation with the same
+      domain would be unchanged by all permutations of the individuals that fix some countable set $C$.
+      Take two individuals outside $C$ and the property that they alone have at every arrow. Exchanging
+      them fixes the property, so the subrelation would relate it to both or to neither.

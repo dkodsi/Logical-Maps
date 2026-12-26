@@ -1,153 +1,141 @@
 id: iterated-returns-with-finite-partitions
 name: Iterated returns with finite partitions
+group: reduced-power-stacks
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Gallin comprehension and iterated returns, 24 December
-  2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Gallin comprehension and iterated returns, 24 December
+    2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[forecast-floor-cofinite-full]] by indexing the first entrance by pairs of numbers and
-  allowing an entity only finitely many different behaviours in the second coordinate. Gallin
-  Extensional Comprehension still holds, because the return recovers the original arguments.
-  Plenitude fails: representing a suitable function would require a property that behaves in
-  infinitely many different ways.
-group: partitions-in-return-systems
-settings:
-  construction: >-
-    There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and the model is evaluated at
-    depth 0. The individuals are the natural numbers, unaffected by all moves. The
-    [[roots-and-entrances|entrances]] from depth $l$ to $l+1$ are labelled by numbers $n$ if $l>0$,
-    and by pairs $(n,k)$ of numbers if $l=0$. A *tree* at depth $l$ assigns an extension (a set of
-    tuples of entities of the right depth) to every finite sequence of entrances starting there. A
-    tree at depth 0 must satisfy one restriction: there is a partition of the numbers into finitely
-    many cells such that, for every $n$, the part of the tree beyond $(n,k)$ is the same for all $k$
-    in a cell. Two trees are identified when they have the same extension at the empty sequence and,
-    for all but finitely many $n$, the parts beyond $n$ (or beyond $(n,k)$, for every $k$) are again
-    to be identified; more exactly, the relation is the greatest one with this property.
-
-
-    A relational entity at depth $l$ is a sequence of trees, one at each depth from 0 to $l$, taken
-    up to this identification. The last of them gives its actual extension. The
-    [[loops-and-returns|return]] drops the last tree; an entrance adds, as a new last tree, the part
-    of the last tree beyond that entrance. A proposition is necessary at depth 0 when its tree is
-    identified with the one that is true everywhere. Individual constants denote 0 and relational
-    constants top. The model is this structure evaluated as it stands, not an [[action-model|action
-    model]].
+  Varies [[forecast-floor-cofinite-full]] by indexing the first entrance by pairs of numbers and allowing
+  an entity only finitely many different behaviours in the second coordinate. Gallin Extensional Comprehension
+  still holds, because the return recovers the original arguments. Plenitude fails: representing a suitable
+  function would require a property that behaves in infinitely many different ways.
 sigma_scope: any Σ
+definition: >-
+  There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and the model is evaluated at depth
+  0. The individuals are the natural numbers, unaffected by all moves. The [[roots-and-entrances|entrances]]
+  from depth $l$ to $l+1$ are labelled by numbers $n$ if $l>0$, and by pairs $(n,k)$ of numbers if $l=0$.
+  A *tree* at depth $l$ assigns an extension (a set of tuples of entities of the right depth) to every
+  finite sequence of entrances starting there. A tree at depth 0 must satisfy one restriction: there is
+  a partition of the numbers into finitely many cells such that, for every $n$, the part of the tree beyond
+  $(n,k)$ is the same for all $k$ in a cell. Two trees are identified when they have the same extension
+  at the empty sequence and, for all but finitely many $n$, the parts beyond $n$ (or beyond $(n,k)$, for
+  every $k$) are again to be identified; more exactly, the relation is the greatest one with this property.
+
+
+  A relational entity at depth $l$ is a sequence of trees, one at each depth from 0 to $l$, taken up to
+  this identification. The last of them gives its actual extension. The [[loops-and-returns|return]] drops
+  the last tree; an entrance adds, as a new last tree, the part of the last tree beyond that entrance.
+  A proposition is necessary at depth 0 when its tree is identified with the one that is true everywhere.
+  Individual constants denote 0 and relational constants top. The model is this structure evaluated as
+  it stands, not an [[action-model|action model]].
 meets:
   finite-extension-properties-everywhere: >-
-    At every stage every set of tuples is the actual extension of some entity, and identity is
-    literal. The restriction on trees at depth 0 does not concern the entry at the empty
-    sequence.
-  infinitely-many-individuals-everywhere: >-
-    The individuals are the natural numbers at every stage.
+    At every stage every set of tuples is the actual extension of some entity, and identity is literal.
+    The restriction on trees at depth 0 does not concern the entry at the empty sequence.
+  infinitely-many-individuals-everywhere: The individuals are the natural numbers at every stage.
   infinitely-many-propositions-everywhere: >-
-    At depth 0 take, for each $k$, the tree true exactly at the sequences of $k$ entrances. It
-    is the same beyond $(n,k)$ for all $n$ and $k$, and no two of these are identified. The
-    corresponding trees serve at the other depths.
+    At depth 0 take, for each $k$, the tree true exactly at the sequences of $k$ entrances. It is the
+    same beyond $(n,k)$ for all $n$ and $k$, and no two of these are identified. The corresponding trees
+    serve at the other depths.
   actual-world-regained-at-a-loss-everywhere: >-
-    At depth $l$ let $a$ be the sequence of trees of which the last is true at the empty
-    sequence alone and the earlier ones are empty. It is true and entails every truth. It is
-    false at once after a return, and stays so. After an entrance let $v$ be the sequence whose
-    last tree is true everywhere and whose earlier trees are empty. The proposition $a$ can
-    become true again only when a return has dropped that last tree, and then $v$ has become
-    empty.
+    At depth $l$ let $a$ be the sequence of trees of which the last is true at the empty sequence alone
+    and the earlier ones are empty. It is true and entails every truth. It is false at once after a return,
+    and stays so. After an entrance let $v$ be the sequence whose last tree is true everywhere and whose
+    earlier trees are empty. The proposition $a$ can become true again only when a return has dropped
+    that last tree, and then $v$ has become empty.
   undivided-actual-world-everywhere: >-
-    At depth $l$ let $a$ be the sequence of trees of which the last is true at the empty
-    sequence alone and the earlier ones are empty. After any arrow, $a$ becomes true again only
-    when every tree added since has been dropped and nothing earlier has been. What is left of
-    any proposition is then the same sequence of trees, whichever moves were made in between; so
-    no proposition is true at one such arrow and false at another.
+    At depth $l$ let $a$ be the sequence of trees of which the last is true at the empty sequence alone
+    and the earlier ones are empty. After any arrow, $a$ becomes true again only when every tree added
+    since has been dropped and nothing earlier has been. What is left of any proposition is then the same
+    sequence of trees, whichever moves were made in between; so no proposition is true at one such arrow
+    and false at another.
   full-actual-extensions-everywhere: >-
-    At each depth the last tree of an entity is an arbitrary assignment of extensions, and gives
-    its actual extension.
+    At each depth the last tree of an entity is an arbitrary assignment of extensions, and gives its actual
+    extension.
   uniform-well-orders: >-
-    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
-    arrow's target.
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
   omission-with-returns: >-
-    At depth 0 use the entrances $(n,0)$, and let $X$ omit $b_n$ after $(n,k)$ for every $k$, so
-    that one cell serves for every $n$. At positive depths use the entrances $n$. The return
-    undoes an entrance.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At depth 0 use the entrances $(n,0)$, and let $X$ omit $b_n$ after $(n,k)$ for every $k$, so that
+    one cell serves for every $n$. At positive depths use the entrances $n$. The return undoes an entrance.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Divide the numbers into infinitely many infinite sets $D_0,D_1,\dots$, and let $p_j$ be true
-    exactly after the entrances $(n,k)$ with $n\in D_j$ and $k$ any number; this meets the
-    restriction with a partition into one cell. A proposition $z$ entailed by every $p_j$ is
-    true, for all but finitely many $n\in D_j$, after $(n,k)$ for every $k$. Let $d_j$ be the
-    least such $n$ in $D_j$, and let $r$ be true exactly after the $(d_j,k)$. It is compatible
-    with $z$ and incompatible with each $p_j$, with which it shares only one value of $n$. Any
-    set of tuples may be the actual extension of an admitted entity here, so the property and
-    the pairing with numerals are in the domain.
+    Divide the numbers into infinitely many infinite sets $D_0,D_1,\dots$, and let $p_j$ be true exactly
+    after the entrances $(n,k)$ with $n\in D_j$ and $k$ any number; this meets the restriction with a
+    partition into one cell. A proposition $z$ entailed by every $p_j$ is true, for all but finitely many
+    $n\in D_j$, after $(n,k)$ for every $k$. Let $d_j$ be the least such $n$ in $D_j$, and let $r$ be
+    true exactly after the $(d_j,k)$. It is compatible with $z$ and incompatible with each $p_j$, with
+    which it shares only one value of $n$. Any set of tuples may be the actual extension of an admitted
+    entity here, so the property and the pairing with numerals are in the domain.
   atomless-interval: >-
-    Let $p$ be true exactly after the single entrances $(n,k)$. A proposition that entails it
-    and is not the bottom one is true after $(n,k)$ for some $k$ depending on $n$, for
-    infinitely many $n$. It is divided by the proposition true just after those $(n,k)$ for
-    which it is true and $n$ belongs to one of two infinite halves of that set of $n$, which
-    obeys the restriction with the same partition.
+    Let $p$ be true exactly after the single entrances $(n,k)$. A proposition that entails it and is not
+    the bottom one is true after $(n,k)$ for some $k$ depending on $n$, for infinitely many $n$. It is
+    divided by the proposition true just after those $(n,k)$ for which it is true and $n$ belongs to one
+    of two infinite halves of that set of $n$, which obeys the restriction with the same partition.
   self-atoms-in-a-line: >-
-    The exact worlds at a stage are the stage itself and those got by successive returns, which
-    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
-    entrance is undone by a return.
+    The exact worlds at a stage are the stage itself and those got by successive returns, which are in
+    a line; everything else is reached by an entrance, compared modulo the filter, and an entrance is
+    undone by a return.
   supported-extensions-in-agreeing-universes: >-
-    A tree with the same extension at every sequence of each length is admitted at every depth,
-    whatever the set at the empty sequence, so every set of tuples is an actual extension. Take
-    the universe itself, and a trivial group, at each object.
+    A tree with the same extension at every sequence of each length is admitted at every depth, whatever
+    the set at the empty sequence, so every set of tuples is an actual extension. Take the universe itself,
+    and a trivial group, at each object.
   finite-extension-properties-at-evaluation: >-
-    Every set of tuples is an actual extension at the evaluation object, and identity is literal
-    there.
-  infinitely-many-individuals: >-
-    The individuals at the evaluation object include the natural numbers.
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-individuals: The individuals at the evaluation object include the natural numbers.
   infinitely-many-propositions: >-
-    A tree may have any truth values at the sequences $(n,k)$ that depend only on $n$, and trees
-    that differ there for infinitely many $n$ are different.
+    A tree may have any truth values at the sequences $(n,k)$ that depend only on $n$, and trees that
+    differ there for infinitely many $n$ are different.
   dedekind-infinite-individuals-everywhere: >-
-    The individuals are the natural numbers, and every set of tuples is an actual extension at
-    every depth, so successor is one.
+    The individuals are the natural numbers, and every set of tuples is an actual extension at every depth,
+    so successor is one.
   real-number-structure-with-finite-rigidity: >-
-    The type is $et$. The individuals are the natural numbers, and for each set $A$ of them
-    there is the property with the extension $A$ at every sequence. Every set of tuples is an
-    actual extension. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which
-    is proved separately for this model.
+    The type is $et$. The individuals are the natural numbers, and for each set $A$ of them there is the
+    property with the extension $A$ at every sequence. Every set of tuples is an actual extension. Finite
+    Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved separately for this
+    model.
   nested-futures-everywhere: >-
-    At depth $l$ the worlds seen belong to the trees $l,l-1,\dots,1$ and, after $l$ returns, to
-    depth 0 and what lies beyond it. A proposition necessary at a world in one of these trees is
-    true at almost all worlds in it and in all the later ones, and from anywhere beyond depth 0
-    one can return to it.
+    At depth $l$ the worlds seen belong to the trees $l,l-1,\dots,1$ and, after $l$ returns, to depth
+    0 and what lies beyond it. A proposition necessary at a world in one of these trees is true at almost
+    all worlds in it and in all the later ones, and from anywhere beyond depth 0 one can return to it.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - gallin-extensional-comprehension-r
-  - necessary-finite-weak-rigidity-r
-  - necessary-finite-inextensibility-r
-  fails:
-  - plenitude-r
-  writeup: iterated-returns-with-finite-partitions
-  text: >-
-    For any extension at depth 0 take the relation that holds of a tuple, wherever one is, when
-    its return to depth 0 is in that extension. Its tree satisfies the restriction. The original
-    entity is kept by every entrance and given back by the returns, so both this relation and
-    its negation are persistent, which gives Gallin Extensional Comprehension. For Plenitude,
-    let $p_h$, for each number $h$, be the proposition true just after an entrance $(n,k)$ with
-    $k=h$. Suppose a function $X$ took each individual $h$ to $p_h$. Its tree has a partition
-    into finitely many cells, so two different numbers $h$ and $k$ lie in one cell. After
-    $(n,h)$ and $(n,k)$ the tree of $X$ is the same, so it gives the individual $h$ the same
-    truth value, whereas $p_h$ is true after the first and false after the second. So no such
-    $X$ exists. Finally let $F$ have infinitely many instances, at any depth. One can leave out
-    a different instance after each entrance $n$, or $(n,0)$ at depth 0. Each instance
-    necessarily has the property obtained, but $F$ does not entail it, so $F$ is not weakly
-    rigid. If $F$ is inextensible, consider it after an entrance: every instance there returns
-    to an instance of $F$, or could be left out on returning. So the same omission shows that
-    $F$ is finite.
+  - id: construction
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-finite-weak-rigidity-r
+      - necessary-finite-inextensibility-r
+    fails:
+      - plenitude-r
+    writeup: iterated-returns-with-finite-partitions
+    text: >-
+      For any extension at depth 0 take the relation that holds of a tuple, wherever one is, when its
+      return to depth 0 is in that extension. Its tree satisfies the restriction. The original entity
+      is kept by every entrance and given back by the returns, so both this relation and its negation
+      are persistent, which gives Gallin Extensional Comprehension. For Plenitude, let $p_h$, for each
+      number $h$, be the proposition true just after an entrance $(n,k)$ with $k=h$. Suppose a function
+      $X$ took each individual $h$ to $p_h$. Its tree has a partition into finitely many cells, so two
+      different numbers $h$ and $k$ lie in one cell. After $(n,h)$ and $(n,k)$ the tree of $X$ is the
+      same, so it gives the individual $h$ the same truth value, whereas $p_h$ is true after the first
+      and false after the second. So no such $X$ exists. Finally let $F$ have infinitely many instances,
+      at any depth. One can leave out a different instance after each entrance $n$, or $(n,0)$ at depth
+      0. Each instance necessarily has the property obtained, but $F$ does not entail it, so $F$ is not
+      weakly rigid. If $F$ is inextensible, consider it after an entrance: every instance there returns
+      to an instance of $F$, or could be left out on returning. So the same omission shows that $F$ is
+      finite.

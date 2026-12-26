@@ -1,518 +1,717 @@
 id: homogeneous-priority-tables
 name: Least-priority tables with optional constant exits
+group: least-priority-wins
+settings:
+  construction:
+    text: >-
+      The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number, ordered
+      lexicographically. There is one individual, and there are no exits. The rest of the construction
+      is as follows.
+parameters:
+  construction:
+    text: The arrows, the individuals, the entities of relational type, and the interpretation of Σ.
+    generate: true
+    values:
+      strings:
+        label: finite binary strings
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number, ordered
+          lexicographically. The individuals are the finite sequences of 0s and 1s, and every individual
+          constant denotes the empty sequence. For each table there must be a finite set of positions
+          such that flipping the bits at any other positions, in all individuals at once, maps every set
+          in the table to itself. There are no exits. The rest of the construction is as follows.
+      mate-label-exit:
+        label: constant exit to paired and unpaired priorities
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number, ordered
+          lexicographically. There is one individual everywhere, and there are two exits ([[roots-and-entrances|arrows
+          to other models]]): one to the full one-world model on one individual, where an entity may have
+          any component, and one to the one-individual form of the construction behind [[priority-rows-on-mate-reflecting-maps]],
+          in which arrows move the paired and unpaired points and a letter can be undone by a return;
+          the points there are labels and not individuals. An entity's component there must have the same
+          extension at every arrow of that model, but may be any such entity. The rest of the construction
+          is as follows.
+      bare-priority-exit:
+        label: constant exit to priority profiles
+        text: >-
+          The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number, ordered
+          lexicographically. There is one individual everywhere, and there are two exits ([[roots-and-entrances|arrows
+          to other models]]): one to the full one-world model on one individual, where an entity may have
+          any component, and one to [[priority-profiles]]. An entity's component there must have the same
+          extension at every arrow of that model, but may be any such entity. The rest of the construction
+          is as follows.
+      protected-shift-exit:
+        label: constant exit to a protected shift
+        text: >-
+          The priorities are the countable ordinals, and the group of symmetries is trivial, so that any
+          set may occur in a table. There is one individual everywhere, and there are two exits ([[roots-and-entrances|arrows
+          to other models]]): one to the full one-world model on one individual, where an entity may have
+          any component, and one to [[protected-shift-letters]]. An entity's component there must have
+          the same extension at every arrow of that model, but may be any such entity. The rest of the
+          construction is as follows.
+      linked-exits:
+        label: a finite layer before infinitely many propositions
+        text: >-
+          The priorities are the countable ordinals, and the group of symmetries is trivial, so that any
+          set may occur in a table. There is one individual everywhere. There is one exit, to an object
+          $S$, and from $S$ there is one arrow to the full [[action-model|action model]] of the group
+          $\mathbb Z$. An entity at $S$ consists of an arbitrary extension there together with an entity
+          of the model of $\mathbb Z$ that has the same extension at every arrow. An entity at the main
+          object has an arbitrary entity at $S$ as its component. The rest of the construction is as follows.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the finite binary string variant, 25 December 2026
-  - OpenAI Codex, prompted by Daniel Kodsi, mathematical check of the leftmost-minimum proof, 24 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the finite binary string
+      variant, 25 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, mathematical check of the leftmost-minimum proof, 24 December
+      2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, homogeneous priorities with finite binary strings, 25 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Least-priority tables with homogeneous tails, 24 December 2026.
-- The construction uses the omission method of [[priority-profiles]].
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, failure of Relational Choice on the ordered singleton propositions, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, further choice, signature, modal and analysis arguments, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, an exit seen only through constant tables, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, homogeneous priorities with finite binary strings, 25 December
+    2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Least-priority tables with homogeneous tails, 24 December
+    2026.
+  - The construction uses the omission method of [[priority-profiles]].
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, failure of Relational Choice on the ordered singleton
+    propositions, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, further choice, signature, modal and analysis arguments, 24
+    December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, an exit seen only through constant tables, 25 December 2026.
 source_names:
-- Codex via Kodsi, 25 Dec
-- Codex via Kodsi, 24 Dec
-- Priority profiles
-- GPT-6.3 Astra via Kodsi, 24 Dec
-- Codex via Kodsi, 24 Dec
-- Codex via Kodsi, 25 Dec (constant entrances)
+  - Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 24 Dec
+  - Priority profiles
+  - GPT-6.3 Astra via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec (constant entrances)
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-group: ordered-priorities-with-extra-data
-settings:
-  construction:
-    text: >-
-      The priorities are the pairs $(\alpha,q)$ of a countable ordinal and a rational number,
-      ordered lexicographically. There is one individual, and there are no exits. The rest of
-      the construction is as follows.
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Uses the words of [[priority-profiles]] without returns, and priorities that a group of
-  symmetries cannot tell apart. Designed to combine □Boolean Completeness (type t), □Atomicity,
-  □Finite Weak Inextensibility and □Axiom of Infinity (type t). One variant makes Atomicity fail
-  already at type $et$, by a symmetry condition on individuals; the others add exits, which
-  leave the finiteness principles true at the evaluation point while some of them fail to be
-  necessary.
+  Uses the words of [[priority-profiles]] without returns, and priorities that a group of symmetries cannot
+  tell apart. Designed to combine □Boolean Completeness (type t), □Atomicity, □Finite Weak Inextensibility
+  and □Axiom of Infinity (type t). One variant makes Atomicity fail already at type $et$, by a symmetry
+  condition on individuals; the others add exits, which leave the finiteness principles true at the evaluation
+  point while some of them fail to be necessary.
+sigma_scope: any Σ
 definition: >-
-  An arrow of the main object to itself is a finite sequence of letters $(i,n)$, where $i$ is a
-  priority and $n$, its *column*, is a natural number. A nonempty sequence has the same effect
-  as its first letter of least priority; the empty sequence is the identity. No arrow moves the
-  individuals. An entity of relational type is given by a table, which assigns to each of these
-  arrows a set of tuples of entities. The set at the identity is the actual extension, and above
-  some priority the set at $(i,n)$ must be that same set. Transport along $(i,n)$ puts the set
-  at $(i,n)$ at the identity and at every priority from $i$ on, and leaves the lower priorities
-  alone.
+  {{construction}}
 
 
-  Two tables give the same entity when they agree at the identity and, for each priority $i$
-  separately, at $(i,n)$ for all $n$ in some member of a fixed nonprincipal ultrafilter. Where
-  there are exits, an entity also has a component at each, independent of the table and
-  unchanged by the letters. So, apart from exits, a proposition amounts to its truth value
-  together with one truth value for each priority, and it is necessary when all of these are
-  true. A single arrow acts on tables but not on entities, so this is not literally an
-  [[action-model|action model]].
+  An arrow of the main object to itself is a finite sequence of letters $(i,n)$, where $i$ is a priority
+  and $n$, its *column*, is a natural number. A nonempty sequence has the same effect as its first letter
+  of least priority; the empty sequence is the identity. No arrow moves the individuals. An entity of
+  relational type is given by a table, which assigns to each of these arrows a set of tuples of entities.
+  The set at the identity is the actual extension, and above some priority the set at $(i,n)$ must be
+  that same set. Transport along $(i,n)$ puts the set at $(i,n)$ at the identity and at every priority
+  from $i$ on, and leaves the lower priorities alone.
 
 
-  The order automorphisms of the priorities act on the whole model ([[external-support|an
-  external group]]). Each set in a table must be mapped to itself by every order automorphism
-  that fixes all priorities up to some bound. As a result the priorities above the bound cannot
-  be told apart, and the union of any admitted set of propositions is constant there, which is
-  what gives Boolean Completeness (type t).
+  Two tables give the same entity when they agree at the identity and, for each priority $i$ separately,
+  at $(i,n)$ for all $n$ in some member of a fixed nonprincipal ultrafilter. Where there are exits, an
+  entity also has a component at each, independent of the table and unchanged by the letters. So, apart
+  from exits, a proposition amounts to its truth value together with one truth value for each priority,
+  and it is necessary when all of these are true. A single arrow acts on tables but not on entities, so
+  this is not literally an [[action-model|action model]].
 
 
-  The evaluation point is the identity at the main object. Relational constants denote top, and
-  unless stated otherwise individual constants denote the single individual.
-sigma_scope: "any Σ"
+  The order automorphisms of the priorities act on the whole model ([[external-support|an external group]]).
+  Each set in a table must be mapped to itself by every order automorphism that fixes all priorities up
+  to some bound. As a result the priorities above the bound cannot be told apart, and the union of any
+  admitted set of propositions is constant there, which is what gives Boolean Completeness (type t).
+
+
+  The evaluation point is the identity at the main object. Relational constants denote top, and unless
+  stated otherwise individual constants denote the single individual.
 meets:
   one-individual:
-    when: {construction: [own, mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
+    when:
+      construction:
+        - own
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+        - linked-exits
     text: The individual domain is a singleton throughout and every shift fixes its member.
-  homogeneous-tails:
-    when: {construction: [own, strings, mate-label-exit, bare-priority-exit]}
-    text: The automorphisms fixing a bounded initial segment act transitively on its open tail.
-  constant-exits:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
-    text: >-
-      Both extra coordinates are fixed by the shifts. Every indicated one-site construction
-      admits a constant table for each extension, and all shifts fix such tables.
   finite-extension-properties-everywhere:
-    when: {construction: [own, strings]}
+    when:
+      construction:
+        - own
+        - strings
     text: >-
-      The set of properties with finite actual extension is fixed by all the symmetries, so
-      at every object it is an actual extension; singletons are actual extensions, so
-      identity is literal.
+      The set of properties with finite actual extension is fixed by all the symmetries, so at every object
+      it is an actual extension; singletons are actual extensions, so identity is literal.
   infinitely-many-individuals-everywhere:
-    when: {construction: strings}
-    text: >-
-      There is one object, whose individuals are the finite sequences of 0s and 1s.
+    when:
+      construction: strings
+    text: There is one object, whose individuals are the finite sequences of 0s and 1s.
   infinitely-many-propositions-everywhere:
-    when: {construction: [own, strings]}
+    when:
+      construction:
+        - own
+        - strings
     text: >-
-      Checked for tables compared in almost all columns: for each priority, the proposition
-      true at the letters of that priority only is not the same as any other of these.
+      Checked for tables compared in almost all columns: for each priority, the proposition true at the
+      letters of that priority only is not the same as any other of these.
   dead-end-arrow:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
     text: >-
-      One exit leads to a full one-world model, which sees only itself. It is one arrow,
-      never omitted in testing necessity.
+      One exit leads to a full one-world model, which sees only itself. It is one arrow, never omitted
+      in testing necessity.
   disjoint-persistent-propositions:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
     text: >-
-      One true at one exit only, at every arrow there, and one true at the other exit only.
-      Exits are single arrows, never omitted in testing necessity.
+      One true at one exit only, at every arrow there, and one true at the other exit only. Exits are
+      single arrows, never omitted in testing necessity.
   full-continuum-everywhere: >-
-    Checked for tables compared in almost all columns. Let $D$ consist of the propositions
-    true just at the priorities in a subset of a fixed countable set of priorities (and false
-    at any exit). One bound serves for all of them, and the symmetries that leave alone the
-    priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual
-    extension. In the models to which the exits lead, every set of tuples is an actual
-    extension; there every type is finite, or some type has continuum many entities.
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions true just at
+    the priorities in a subset of a fixed countable set of priorities (and false at any exit). One bound
+    serves for all of them, and the symmetries that leave alone the priorities up to it fix them all;
+    so every set of $k$-tuples from $D$ is an actual extension. In the models to which the exits lead,
+    every set of tuples is an actual extension; there every type is finite, or some type has continuum
+    many entities.
   finitely-many-propositions-somewhere:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
-    text: >-
-      One exit leads to a one-world model, with two propositions.
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+    text: One exit leads to a one-world model, with two propositions.
   boundedly-many-propositions-somewhere:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
-    text: >-
-      One exit leads to a one-world model, with two propositions.
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+    text: One exit leads to a one-world model, with two propositions.
   full-actual-extensions-everywhere:
-    when: {construction: linked-exits}
+    when:
+      construction: linked-exits
     text: >-
-      There are no symmetries to respect, so any set of tuples may occur in a table; the
-      extensions at $S$ are arbitrary, and the model of $\mathbb Z$ is full.
+      There are no symmetries to respect, so any set of tuples may occur in a table; the extensions at
+      $S$ are arbitrary, and the model of $\mathbb Z$ is full.
   uniform-well-orders:
-    when: {construction: linked-exits}
+    when:
+      construction: linked-exits
     text: >-
-      For each type, the constant table: at every arrow, one fixed well-order of the domain at
-      the arrow's target. It is the same at every priority, and at $S$ it has as component the
-      entity of the model of $\mathbb Z$ with one well-order at every arrow.
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target. It is the same at every priority, and at $S$ it has as component the entity of the model
+      of $\mathbb Z$ with one well-order at every arrow.
   movable-outputs:
-    when: {construction: [own, mate-label-exit, bare-priority-exit]}
+    when:
+      construction:
+        - own
+        - mate-label-exit
+        - bare-priority-exit
     text: >-
-      The extension of $S$ is fixed by the order automorphisms that fix all priorities up to
-      some bound $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and
-      at all letters except those of priority $i$ (and false at any exit). Let $U$ relate
-      $p_i$ to $p_k$ when $i<k$, and everything else to $\bot$: it is fixed by all order
-      automorphisms, so a constant table gives it. Let $x$ be $p_i$ for some $i\ge j$. For
-      each $k>i$ an order automorphism fixes everything up to $i$ and moves $k$.
+      The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some bound
+      $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all letters except
+      those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$ when $i<k$, and everything
+      else to $\bot$: it is fixed by all order automorphisms, so a constant table gives it. Let $x$ be
+      $p_i$ for some $i\ge j$. For each $k>i$ an order automorphism fixes everything up to $i$ and moves
+      $k$.
   omission-after-fresh-moves:
-    when: {construction: [own, strings, bare-priority-exit]}
+    when:
+      construction:
+        - own
+        - strings
+        - bare-priority-exit
     text: >-
-      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
-      all the bounds involved; $X$ is fixed by the automorphisms that fix everything up to
-      that priority and a little beyond. With strings as individuals, $X$ omits the finitely
-      many images of $b_n$ under the flips instead of $b_n$ alone, the $b_n$ being chosen from
-      different orbits, which is possible since the orbits are finite. In the version with
-      exits $X$ is top at them; every type is finite at one, and the other is
-      [[priority-profiles]], where the argument is by returns.
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved; $X$ is fixed by the automorphisms that fix everything up to that priority and a
+      little beyond. With strings as individuals, $X$ omits the finitely many images of $b_n$ under the
+      flips instead of $b_n$ alone, the $b_n$ being chosen from different orbits, which is possible since
+      the orbits are finite. In the version with exits $X$ is top at them; every type is finite at one,
+      and the other is [[priority-profiles]], where the argument is by returns.
   omission-after-fresh-moves-here:
-    when: {construction: [mate-label-exit, protected-shift-exit, linked-exits]}
+    when:
+      construction:
+        - mate-label-exit
+        - protected-shift-exit
+        - linked-exits
     text: >-
-      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above
-      all the bounds involved; $X$ is top at the exits.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved; $X$ is top at the exits.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   constant-tables-form-a-transversal:
-    when: {construction: [own, strings, mate-label-exit, bare-priority-exit]}
+    when:
+      construction:
+        - own
+        - strings
+        - mate-label-exit
+        - bare-priority-exit
     text: >-
-      A constant table satisfies every condition on tables, and the set of entities with
-      constant tables is mapped to itself by every symmetry. Components at the exits are
-      independent of the table and may be bottom.
+      A constant table satisfies every condition on tables, and the set of entities with constant tables
+      is mapped to itself by every symmetry. Components at the exits are independent of the table and
+      may be bottom.
   countable-family-without-join-somewhere:
-    when: {construction: protected-shift-exit}
+    when:
+      construction: protected-shift-exit
     text: >-
-      The exit is the model [[protected-shift-letters]] or its version without letters for
-      constants. There let $p_k$ be true exactly at the words consisting of an entrance $n$
-      followed by $k$ shifts $h$. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$
-      be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
-      wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$ be
-      false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true,
-      beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible
-      with $z$, being true after almost every entrance only where $z$ is, and incompatible
-      with each $p_k$, since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the
-      actual extension of an admitted entity there, so the property and the pairing with
-      numerals are in the domain.
+      The exit is the model [[protected-shift-letters]] or its version without letters for constants.
+      There let $p_k$ be true exactly at the words consisting of an entrance $n$ followed by $k$ shifts
+      $h$. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that,
+      beyond the entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares
+      tables (if there is none, let $r$ be false there); $k(n)$ exceeds any given number for almost all
+      $n$. Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is
+      compatible with $z$, being true after almost every entrance only where $z$ is, and incompatible
+      with each $p_k$, since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the actual extension
+      of an admitted entity there, so the property and the pairing with numerals are in the domain.
   supported-extensions-in-agreeing-universes:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+        - linked-exits
     text: >-
-      Take the universe itself at each object. In all these settings a table with the same
-      entry everywhere is admitted if its entry is, and components at exits are independent of
-      the table. With the order $\omega_1\times\mathbb Q$ the group at the main object is that
-      of the order automorphisms of the priorities, with the subgroups leaving alone the
-      priorities up to a bound, and a set fixed by such a subgroup is an actual extension;
-      with the countable ordinals as priorities any set is. The full one-world model, $S$ and
-      the model of $\mathbb Z$ have every set of tuples as an actual extension. So have
-      [[priority-profiles]] and [[protected-shift-letters]]. In the remaining exit, on paired
-      and unpaired points, tables are finitely pinned and otherwise unrestricted, or symmetric
-      under permutations of the points and order automorphisms, whose subgroups fixing
-      finitely many points and the priorities up to a bound serve in the same way.
+      Take the universe itself at each object. In all these settings a table with the same entry everywhere
+      is admitted if its entry is, and components at exits are independent of the table. With the order
+      $\omega_1\times\mathbb Q$ the group at the main object is that of the order automorphisms of the
+      priorities, with the subgroups leaving alone the priorities up to a bound, and a set fixed by such
+      a subgroup is an actual extension; with the countable ordinals as priorities any set is. The full
+      one-world model, $S$ and the model of $\mathbb Z$ have every set of tuples as an actual extension.
+      So have [[priority-profiles]] and [[protected-shift-letters]]. In the remaining exit, on paired
+      and unpaired points, tables are finitely pinned and otherwise unrestricted, or symmetric under permutations
+      of the points and order automorphisms, whose subgroups fixing finitely many points and the priorities
+      up to a bound serve in the same way.
   finite-types-somewhere:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
-    text: >-
-      One exit leads to the full one-world model on one individual, where every type is
-      finite.
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+    text: One exit leads to the full one-world model on one individual, where every type is finite.
   infinitely-many-propositional-atoms:
-    when: {construction: own}
+    when:
+      construction: own
     text: >-
-      For each priority there is the proposition true at the letters of that priority and
-      false at the rest and at the identity. A proposition has a single truth value at each
-      priority, so this is an atom.
+      For each priority there is the proposition true at the letters of that priority and false at the
+      rest and at the identity. A proposition has a single truth value at each priority, so this is an
+      atom.
   countable-parts-of-infinite-extensions:
-    when: {construction: own}
+    when:
+      construction: own
     text: >-
-      The actual extensions are the sets fixed by the order automorphisms that leave alone the
-      priorities up to some bound. From an infinite one choose countably many members and a
-      bound for each; these bounds have a common upper bound, the order being
-      $\omega_1\times\mathbb Q$, and every set of tuples of the chosen members is fixed by the
-      automorphisms that leave alone the priorities up to it.
+      The actual extensions are the sets fixed by the order automorphisms that leave alone the priorities
+      up to some bound. From an infinite one choose countably many members and a bound for each; these
+      bounds have a common upper bound, the order being $\omega_1\times\mathbb Q$, and every set of tuples
+      of the chosen members is fixed by the automorphisms that leave alone the priorities up to it.
   real-number-structure-with-finite-rigidity:
-    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+        - linked-exits
     text: >-
-      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
-      the identity and true at the letters of just the priorities in $A$, among the first
-      infinitely many; it is constant above a bound, as required. Where symmetries are
-      imposed, these propositions, for the priorities $(0,0),(0,1),(0,2),\dots$, are all fixed
-      by the order automorphisms that leave alone the priorities up to $(1,0)$. Every set of
-      tuples of these propositions is an actual extension at the evaluation object. Finite
-      Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately for
-      this model.
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at the identity
+      and true at the letters of just the priorities in $A$, among the first infinitely many; it is constant
+      above a bound, as required. Where symmetries are imposed, these propositions, for the priorities
+      $(0,0),(0,1),(0,2),\dots$, are all fixed by the order automorphisms that leave alone the priorities
+      up to $(1,0)$. Every set of tuples of these propositions is an actual extension at the evaluation
+      object. Finite Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately
+      for this model.
   pure-truth-lost-for-good:
-    when: {construction: [mate-label-exit, linked-exits]}
+    when:
+      construction:
+        - mate-label-exit
+        - linked-exits
     text: >-
-      In the version `mate-label-exit`: There are at least three propositions, since a
-      proposition may differ from its value at the exits; at the one-world exit there are two,
-      and it sees only itself. In the version `linked-exits`: That some truth is possibly
-      impossible holds at the start, where a proposition may be true at every word of the main
-      object and false at the exits. In the model of $\mathbb Z$ every arrow is invertible, so
-      there it is false for ever.
+      In the version `mate-label-exit`: There are at least three propositions, since a proposition may
+      differ from its value at the exits; at the one-world exit there are two, and it sees only itself.
+      In the version `linked-exits`: That some truth is possibly impossible holds at the start, where
+      a proposition may be true at every word of the main object and false at the exits. In the model
+      of $\mathbb Z$ every arrow is invertible, so there it is false for ever.
   truth-regained-after-losses:
-    when: {construction: [mate-label-exit, bare-priority-exit]}
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
     text: >-
-      Let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ false at the exits
-      and exactly at the priorities $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the
-      truth that the priority is still above $x_{2k+1}$ and no exit has been taken is lost for
-      good, and $p$ can be regained at $x_{2k+2}$.
+      Let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ false at the exits and exactly
+      at the priorities $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the truth that the priority
+      is still above $x_{2k+1}$ and no exit has been taken is lost for good, and $p$ can be regained at
+      $x_{2k+2}$.
   nested-futures-everywhere:
-    when: {construction: linked-exits}
+    when:
+      construction: linked-exits
     text: >-
-      At the main object a proposition has one value at each priority (in almost all columns),
-      one at $S$, and one at $\mathbb Z$, and a world at one of these places sees the lower
-      priorities and the later places: the places form a line. At $S$ there are only $S$ and
-      $\mathbb Z$, and at $\mathbb Z$ every world sees every other.
+      At the main object a proposition has one value at each priority (in almost all columns), one at
+      $S$, and one at $\mathbb Z$, and a world at one of these places sees the lower priorities and the
+      later places: the places form a line. At $S$ there are only $S$ and $\mathbb Z$, and at $\mathbb
+      Z$ every world sees every other.
   propositions-settle:
-    when: {construction: linked-exits}
+    when:
+      construction: linked-exits
     text: >-
-      A proposition has the same value at every arrow of the model of $\mathbb Z$, which every
-      world sees.
+      A proposition has the same value at every arrow of the model of $\mathbb Z$, which every world sees.
   truth-settles-on-paths:
-    when: {construction: linked-exits}
+    when:
+      construction: linked-exits
     text: >-
-      Along a sequence of worlds each seen from the one before, the priority falls only
-      finitely often, since the priorities are well ordered, and after an arrow to $S$ and one
-      to $\mathbb Z$ nothing changes.
+      Along a sequence of worlds each seen from the one before, the priority falls only finitely often,
+      since the priorities are well ordered, and after an arrow to $S$ and one to $\mathbb Z$ nothing
+      changes.
   split-proposition-somewhere:
-    when: {construction: linked-exits}
-    text: >-
-      At the object of $\mathbb Z$, the even numbers.
+    when:
+      construction: linked-exits
+    text: At the object of $\mathbb Z$, the even numbers.
 arguments:
-- id: full-scalar-joins
-  when: {construction: own}
-  choice: uses
-  holds: [necessary-boolean-completeness-t, necessary-atomicity-r, necessary-finite-weak-inextensibility-r, necessary-axiom-of-infinity-t]
-  writeup: homogeneous-priority-tables
-  text: >-
-    A supported family of propositions has a union of its priority bits
-    constant on a tail, hence has a join. A single row of singleton
-    extensions supplies a relational atom. To exclude an infinite
-    extension, omit distinct members along a fresh row. A lower fresh
-    priority distinguishes these members but forgets the entrance index,
-    so a fixed tuple can encounter at most one omission index.
-- id: later-priority
-  when: {construction: own}
-  choice: free
-  fails: [relational-choice-r]
-  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  date: '2026-12-24'
-  writeup: homogeneous-priority-tables
-  text: >-
-    A serial relation on propositions requires a strictly later singleton priority
-    for each singleton priority and bottom otherwise. Beyond a proposed selector's
-    support, a symmetry fixing the input moves its chosen output.
-- id: constant-profiles
-  when: {construction: own}
-  choice: free
-  holds: [transversal-r, no-contingency-signature-r]
-  fails: [independence-signature-r]
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  writeup: homogeneous-priority-tables
-  text: >-
-    The classes represented by constant profiles form an invariant transversal
-    for current coextension. All names have constant profiles, so each closed
-    sentence has a constant profile. A relational name denotes its pure top.
-- id: unique-instances
-  when: {construction: own}
-  choice: uses
-  holds: [intensional-choice-r]
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  writeup: homogeneous-priority-tables
-  text: >-
-    For a necessarily inhabited property choose a singleton in each occupied
-    entry through its cutoff, then repeat the current singleton. The resulting
-    subproperty has exactly one instance currently and almost everywhere on
-    each row.
-- id: scalar-initial-segments
-  when: {construction: own}
-  choice: free
-  holds: [modal-dot-three, truths-are-nd-necessary]
-  fails: [mckinsey]
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  writeup: homogeneous-priority-tables
-  text: >-
-    At priority $i$ a box on a scalar tests the initial segment through $i$.
-    These segments are nested. Every truth holds on a final segment whose
-    indicator is impossible below it. A scalar alternating at the negative
-    integers of the first rational block can never be settled.
-
-- id: finite-bit-support
-  when: {construction: strings}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [necessary-boolean-completeness-t, necessary-atomicity-t, necessary-finite-weak-inextensibility-r,
-    necessary-axiom-of-infinity-t, necessary-axiom-of-infinity-e]
-  fails: [atomicity-r, intensional-choice-r, relational-choice-r]
-  writeup: homogeneous-priorities-with-finite-binary-strings
-  text: >-
-    The omission tester excludes a finite orbit at each column. Scalar rows
-    are unchanged. At one priority use the property of all strings of length
-    $n$ in column $n$. Every proposed atom splits at a bit outside its finite
-    support. The same flip prevents a necessarily unique instance.
-- id: constant-tables-with-bit-support
-  when: {construction: strings}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [transversal-r, no-contingency-signature-r, modal-dot-three, truths-are-nd-necessary,
-    necessity-of-second-order-analysis]
-  fails: [independence-signature-r, mckinsey, analytic-necessitism]
-  writeup: homogeneous-priorities-with-finite-binary-strings
-  text: >-
-    Constant representatives form an invariant field. The scalar calculation
-    is the same as for one individual. Each number and each real is fixed by
-    the stabilizer of the structure, so all relations on them are available.
-
-- id: constant-entrances
-  when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit, linked-exits]}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [finite-weak-inextensibility-r, atomicity-r, forcing-possibilism]
-  writeup: constant-entrances-to-priority-models
-  text: >-
-    Use the fresh-row omission test with both exit coordinates full. Each extra coordinate
-    contributes a powerset factor to the root order. Uniform truth tables on the singleton individual bound the
-    ordinal benchmark, and the priority atoms realize every finite Boolean algebra.
-- id: finite-site
-  when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
-  choice: uses
-  holds: [arithmetic-necessitism]
-  writeup: constant-entrances-to-priority-models
-  text: At the separate extensional site every type is finite, defeating the boxed Peano antecedent.
-- id: finite-layer
-  when: {construction: linked-exits}
-  choice: uses
-  holds: [necessary-potential-infinity-t]
-  fails: [necessary-axiom-of-infinity-t]
-  writeup: constant-entrances-to-priority-models
-  text: The intermediate site has four propositions but every numeral can be realized at the integer action.
-- id: homogeneous-entrances
-  when: {construction: [mate-label-exit, bare-priority-exit]}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [boolean-completeness-t]
-  fails: [necessary-atomicity-t, necessary-boolean-completeness-t, necessary-countable-boolean-completeness-t]
-  writeup: constant-entrances-to-priority-models
-  text: >-
-    At the root supported scalar unions stabilize on the homogeneous tail. Inside the
-    priority exit every nonzero scalar splits and a countable family of stack tests
-    lacks a join.
-- id: mate-labels
-  when: {construction: mate-label-exit}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [necessary-finite-weak-rigidity-r]
-  fails: [necessary-finite-inextensibility-r]
-  writeup: constant-entrances-to-priority-models
-  text: >-
-    At the exit the mate test puts all members of a weakly rigid relation under one
-    finite pin, so the priority omission forces finiteness. The propositions tracking
-    unpaired labels nevertheless form an infinite inextensible property.
-- id: bare-priorities
-  when: {construction: bare-priority-exit}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [necessary-finite-weak-inextensibility-r]
-  writeup: constant-entrances-to-priority-models
-  text: Without the label action the exit itself satisfies Finite Weak Inextensibility.
-- id: protected-shift
-  when: {construction: protected-shift-exit}
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [grz, modal-well-ordering-r, necessary-finite-inextensibility-r, necessary-atomicity-r]
-  fails: [necessary-finite-weak-rigidity-r, necessary-tame-rigidity-r, necessary-weakly-rigid-power-r]
-  writeup: constant-entrances-to-priority-models
-  text: >-
-    The least true priority or a constant true exit bit witnesses Grz. Fixed well-orders
-    give modal well-orders. The protected shift is atomic and bounds inextensible
-    relations, yet it has an infinite weakly rigid property.
-- id: alternating-with-exits
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [irrecoverability]
-  when: {construction: [mate-label-exit, bare-priority-exit]}
-  text: >-
-    Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$ and at the exits,
-    and true at the identity and at all other priorities. Take any arrow at which $p$ is true,
-    and let $i$ be the least priority of its letters, if it has any (there is no exit after
-    which $p$ is true). Choose odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let
-    $q$ be true at the identity and at the priorities above $(0,-m)$ and false at the others,
-    and false at the exits; it is true now. A letter of priority $(0,-m)$ makes $p$ false, and
-    makes $q$ impossible, since only letters of lower priority can then change anything. A
-    further letter of priority $(0,-m^{\prime})$ makes $p$ true again, while $q$ is still
-    impossible. So there is no way for $p$ to be true of the kind that Irrecoverability
-    requires.
-- id: parity-at-the-exit
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [necessary-mckinsey]
-  when: {construction: [mate-label-exit, bare-priority-exit]}
-  text: >-
-    In the priority model to which the second exit leads, let $p$ say that the number of
-    letters $H_{0,n}$ and $R_0$ so far is even, whatever happens to labels. It is admitted:
-    letters of priority above $0$ do not affect it, and $R_0$ after $H_{0,n}$ undoes the
-    change. A further $R_0$ always reverses it, and returns are never omitted in testing
-    necessity. So at every arrow there both $p$ and its negation are possible, and McKinsey
-    fails at that exit.
-- id: instances-with-exits
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds: [intensional-choice-r]
-  when: {construction: [mate-label-exit, bare-priority-exit]}
-  text: >-
-    Let $F$ be necessarily instantiated, with bound $c$. Choose one actual instance $a$, and
-    let the new set at the identity and at every priority above $c$ be $\{a\}$. At each of the
-    countably many priorities up to $c$ choose, in each column where the set of $F$ is not
-    empty, one member, and let the new set contain it alone; let the others be empty. The
-    members chosen have a common bound, so this is admitted. At each exit the component of $F$
-    is instantiated. At the one-world model keep one of its instances. At the other exit the
-    component has the same extension at every arrow; take the entity that has at every arrow
-    just one of its members. The result entails $F$ and necessarily has exactly one instance.
-- id: removable-priorities
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [boolean-completeness-t]
-  when: {construction: [protected-shift-exit, linked-exits]}
-  text: >-
-    Consider the property that holds of the propositions true at just one priority, a
-    successor ordinal, and false at every exit. Every set of propositions is an actual
-    extension, so there is such a property. An upper bound is true at every successor ordinal;
-    being constant from some priority on, it is true at all priorities from some countable
-    ordinal on, and at the identity. Make it false at one limit ordinal beyond that point. The
-    result is admitted, is still an upper bound, and is strictly below the first. So there is
-    no least upper bound.
-- id: countable-joins
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds: [countable-boolean-completeness-t]
-  when: {construction: [protected-shift-exit, linked-exits]}
-  text: >-
-    A proposition is given by one truth value for each priority, constant from some priority
-    on and equal from there on to its actual truth value, and by its components at the exits.
-    A countable property of propositions has countably many instances, the finite
-    cardinalities being the standard ones, so some countable ordinal is a bound for all of
-    them. Take the union at each priority; it is constant from there on. At an exit the
-    components of propositions have constant truth value in each model reached, and any set of
-    them has a least upper bound, given by unions. Together these give the least upper bound.
-- id: through-the-layer
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds: [mckinsey, necessary-countable-boolean-completeness-t, necessary-atomicity-r]
-  fails: [necessary-mckinsey, necessary-finite-rigidity-r, arithmetic-necessitism]
-  when: {construction: linked-exits}
-  text: >-
-    *McKinsey.* The component of a proposition at the model of $\mathbb Z$ is the same at
-    every integer. So after the arrows to $S$ and on to that model each proposition is settled
-    for good. In that model itself, the proposition that the integer is even is never settled,
-    so □McKinsey fails. *□Countable Boolean Completeness.* At the main object this is the
-    argument countable-joins of this record; $S$ has four propositions; and at the model of
-    $\mathbb Z$ every set of integers is a proposition. *□Atomicity.* At the main object it is
-    recorded. At $S$ an entity is given by an arbitrary extension there and an arbitrary set
-    of tuples, the same at every integer; so those with one tuple in one of the two places are
-    atoms, and every entity other than $\bot$ has one below it. The model of $\mathbb Z$ is
-    full. *□Finite Rigidity.* At the model of $\mathbb Z$ every arrow is invertible, so the
-    universal property of propositions, which is infinite, is rigid. *Arithmetic Necessitism*,
-    for the type of properties of propositions. There are infinitely many of these at every
-    object, and every set of them is an actual extension, so everywhere the finite
-    cardinalities are the standard ones, zero is not a successor and successor is injective.
-    But they form an infinite property, and at the evaluation point no infinite property is
-    weakly inextensible, so none is rigid.
+  - id: full-scalar-joins
+    when:
+      construction: own
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessary-atomicity-r
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-t
+    writeup: homogeneous-priority-tables
+    text: >-
+      A supported family of propositions has a union of its priority bits constant on a tail, hence has
+      a join. A single row of singleton extensions supplies a relational atom. To exclude an infinite
+      extension, omit distinct members along a fresh row. A lower fresh priority distinguishes these members
+      but forgets the entrance index, so a fixed tuple can encounter at most one omission index.
+  - id: later-priority
+    when:
+      construction: own
+    choice: free
+    fails:
+      - relational-choice-r
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: homogeneous-priority-tables
+    text: >-
+      A serial relation on propositions requires a strictly later singleton priority for each singleton
+      priority and bottom otherwise. Beyond a proposed selector's support, a symmetry fixing the input
+      moves its chosen output.
+  - id: constant-profiles
+    when:
+      construction: own
+    choice: free
+    holds:
+      - transversal-r
+      - no-contingency-signature-r
+    fails:
+      - independence-signature-r
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: homogeneous-priority-tables
+    text: >-
+      The classes represented by constant profiles form an invariant transversal for current coextension.
+      All names have constant profiles, so each closed sentence has a constant profile. A relational name
+      denotes its pure top.
+  - id: unique-instances
+    when:
+      construction: own
+    choice: uses
+    holds:
+      - intensional-choice-r
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: homogeneous-priority-tables
+    text: >-
+      For a necessarily inhabited property choose a singleton in each occupied entry through its cutoff,
+      then repeat the current singleton. The resulting subproperty has exactly one instance currently
+      and almost everywhere on each row.
+  - id: scalar-initial-segments
+    when:
+      construction: own
+    choice: free
+    holds:
+      - modal-dot-three
+      - truths-are-nd-necessary
+    fails:
+      - mckinsey
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: homogeneous-priority-tables
+    text: >-
+      At priority $i$ a box on a scalar tests the initial segment through $i$. These segments are nested.
+      Every truth holds on a final segment whose indicator is impossible below it. A scalar alternating
+      at the negative integers of the first rational block can never be settled.
+  - id: finite-bit-support
+    when:
+      construction: strings
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessary-atomicity-t
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-t
+      - necessary-axiom-of-infinity-e
+    fails:
+      - atomicity-r
+      - intensional-choice-r
+      - relational-choice-r
+    writeup: homogeneous-priorities-with-finite-binary-strings
+    text: >-
+      The omission tester excludes a finite orbit at each column. Scalar rows are unchanged. At one priority
+      use the property of all strings of length $n$ in column $n$. Every proposed atom splits at a bit
+      outside its finite support. The same flip prevents a necessarily unique instance.
+  - id: constant-tables-with-bit-support
+    when:
+      construction: strings
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - transversal-r
+      - no-contingency-signature-r
+      - modal-dot-three
+      - truths-are-nd-necessary
+      - necessity-of-second-order-analysis
+    fails:
+      - independence-signature-r
+      - mckinsey
+      - analytic-necessitism
+    writeup: homogeneous-priorities-with-finite-binary-strings
+    text: >-
+      Constant representatives form an invariant field. The scalar calculation is the same as for one
+      individual. Each number and each real is fixed by the stabilizer of the structure, so all relations
+      on them are available.
+  - id: constant-entrances
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+        - linked-exits
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+      - atomicity-r
+      - forcing-possibilism
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      Use the fresh-row omission test with both exit coordinates full. Each extra coordinate contributes
+      a powerset factor to the root order. Uniform truth tables on the singleton individual bound the
+      ordinal benchmark, and the priority atoms realize every finite Boolean algebra.
+  - id: finite-site
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+        - protected-shift-exit
+    choice: uses
+    holds:
+      - arithmetic-necessitism
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      At the separate extensional site every type is finite, defeating the boxed Peano antecedent.
+  - id: finite-layer
+    when:
+      construction: linked-exits
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      The intermediate site has four propositions but every numeral can be realized at the integer action.
+  - id: homogeneous-entrances
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - boolean-completeness-t
+    fails:
+      - necessary-atomicity-t
+      - necessary-boolean-completeness-t
+      - necessary-countable-boolean-completeness-t
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      At the root supported scalar unions stabilize on the homogeneous tail. Inside the priority exit
+      every nonzero scalar splits and a countable family of stack tests lacks a join.
+  - id: mate-labels
+    when:
+      construction: mate-label-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - necessary-finite-inextensibility-r
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      At the exit the mate test puts all members of a weakly rigid relation under one finite pin, so the
+      priority omission forces finiteness. The propositions tracking unpaired labels nevertheless form
+      an infinite inextensible property.
+  - id: bare-priorities
+    when:
+      construction: bare-priority-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: constant-entrances-to-priority-models
+    text: Without the label action the exit itself satisfies Finite Weak Inextensibility.
+  - id: protected-shift
+    when:
+      construction: protected-shift-exit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - grz
+      - modal-well-ordering-r
+      - necessary-finite-inextensibility-r
+      - necessary-atomicity-r
+    fails:
+      - necessary-finite-weak-rigidity-r
+      - necessary-tame-rigidity-r
+      - necessary-weakly-rigid-power-r
+    writeup: constant-entrances-to-priority-models
+    text: >-
+      The least true priority or a constant true exit bit witnesses Grz. Fixed well-orders give modal
+      well-orders. The protected shift is atomic and bounds inextensible relations, yet it has an infinite
+      weakly rigid property.
+  - id: alternating-with-exits
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - irrecoverability
+    text: >-
+      Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$ and at the exits, and true
+      at the identity and at all other priorities. Take any arrow at which $p$ is true, and let $i$ be
+      the least priority of its letters, if it has any (there is no exit after which $p$ is true). Choose
+      odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let $q$ be true at the identity and at
+      the priorities above $(0,-m)$ and false at the others, and false at the exits; it is true now. A
+      letter of priority $(0,-m)$ makes $p$ false, and makes $q$ impossible, since only letters of lower
+      priority can then change anything. A further letter of priority $(0,-m^{\prime})$ makes $p$ true
+      again, while $q$ is still impossible. So there is no way for $p$ to be true of the kind that Irrecoverability
+      requires.
+  - id: parity-at-the-exit
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - necessary-mckinsey
+    text: >-
+      In the priority model to which the second exit leads, let $p$ say that the number of letters $H_{0,n}$
+      and $R_0$ so far is even, whatever happens to labels. It is admitted: letters of priority above
+      $0$ do not affect it, and $R_0$ after $H_{0,n}$ undoes the change. A further $R_0$ always reverses
+      it, and returns are never omitted in testing necessity. So at every arrow there both $p$ and its
+      negation are possible, and McKinsey fails at that exit.
+  - id: instances-with-exits
+    when:
+      construction:
+        - mate-label-exit
+        - bare-priority-exit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - intensional-choice-r
+    text: >-
+      Let $F$ be necessarily instantiated, with bound $c$. Choose one actual instance $a$, and let the
+      new set at the identity and at every priority above $c$ be $\{a\}$. At each of the countably many
+      priorities up to $c$ choose, in each column where the set of $F$ is not empty, one member, and let
+      the new set contain it alone; let the others be empty. The members chosen have a common bound, so
+      this is admitted. At each exit the component of $F$ is instantiated. At the one-world model keep
+      one of its instances. At the other exit the component has the same extension at every arrow; take
+      the entity that has at every arrow just one of its members. The result entails $F$ and necessarily
+      has exactly one instance.
+  - id: removable-priorities
+    when:
+      construction:
+        - protected-shift-exit
+        - linked-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Consider the property that holds of the propositions true at just one priority, a successor ordinal,
+      and false at every exit. Every set of propositions is an actual extension, so there is such a property.
+      An upper bound is true at every successor ordinal; being constant from some priority on, it is true
+      at all priorities from some countable ordinal on, and at the identity. Make it false at one limit
+      ordinal beyond that point. The result is admitted, is still an upper bound, and is strictly below
+      the first. So there is no least upper bound.
+  - id: countable-joins
+    when:
+      construction:
+        - protected-shift-exit
+        - linked-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - countable-boolean-completeness-t
+    text: >-
+      A proposition is given by one truth value for each priority, constant from some priority on and
+      equal from there on to its actual truth value, and by its components at the exits. A countable property
+      of propositions has countably many instances, the finite cardinalities being the standard ones,
+      so some countable ordinal is a bound for all of them. Take the union at each priority; it is constant
+      from there on. At an exit the components of propositions have constant truth value in each model
+      reached, and any set of them has a least upper bound, given by unions. Together these give the least
+      upper bound.
+  - id: through-the-layer
+    when:
+      construction: linked-exits
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - mckinsey
+      - necessary-countable-boolean-completeness-t
+      - necessary-atomicity-r
+    fails:
+      - necessary-mckinsey
+      - necessary-finite-rigidity-r
+      - arithmetic-necessitism
+    text: >-
+      *McKinsey.* The component of a proposition at the model of $\mathbb Z$ is the same at every integer.
+      So after the arrows to $S$ and on to that model each proposition is settled for good. In that model
+      itself, the proposition that the integer is even is never settled, so □McKinsey fails. *□Countable
+      Boolean Completeness.* At the main object this is the argument countable-joins of this record; $S$
+      has four propositions; and at the model of $\mathbb Z$ every set of integers is a proposition. *□Atomicity.*
+      At the main object it is recorded. At $S$ an entity is given by an arbitrary extension there and
+      an arbitrary set of tuples, the same at every integer; so those with one tuple in one of the two
+      places are atoms, and every entity other than $\bot$ has one below it. The model of $\mathbb Z$
+      is full. *□Finite Rigidity.* At the model of $\mathbb Z$ every arrow is invertible, so the universal
+      property of propositions, which is infinite, is rigid. *Arithmetic Necessitism*, for the type of
+      properties of propositions. There are infinitely many of these at every object, and every set of
+      them is an actual extension, so everywhere the finite cardinalities are the standard ones, zero
+      is not a successor and successor is injective. But they form an infinite property, and at the evaluation
+      point no infinite property is weakly inextensible, so none is rigid.

@@ -1,74 +1,294 @@
 id: shifted-pair-stack
 name: Shifted pairs
+group: letters-undone-by-returns
+settings:
+  entrance: lower
+parameters:
+  entrance:
+    text: The individuals, any additional object, and the interpretation of Σ.
+    generate: true
+    values:
+      lower:
+        label: infinitely many individuals
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at each integer
+          there are infinitely many disjoint pairs of points and, if the integer is positive, one more
+          point on its own; there are also infinitely many *control pairs*, which stand at no integer.
+          A *move* is a function on the points that, for some integer $s$, sends the points at $l$ to
+          points at $l+s$ and each pair, or point on its own, into a pair or a point on its own, and that
+          either exchanges or fixes the two members of each control pair. An arrow is a finite path made
+          up of moves and the letters $H_{i,n}$ and $R_i$ of [[priority-profiles]]. An entity of relational
+          type is given by a table, which assigns to each path a set of tuples of entities. After any
+          path, moves with the same $s$ have different effects on the table only if they differ on some
+          fixed finite set of points; letters of high enough priority change nothing; $R_i$ undoes an
+          immediately preceding $H_{i,n}$; and immediately after $H_{i,n}$ no letter of priority above
+          $i$ changes anything. Two tables give the same entity when they agree on a broad tree of paths,
+          one that keeps every continuation of its members except, for each $i$, finitely many $H_{i,n}$.
+          So this is not literally an [[action-model|action model]]. The individuals are the natural numbers,
+          which no arrow moves. The evaluation point is the empty path. Relational constants denote top,
+          and individual constants denote one individual.
+      glued:
+        label: one individual, glued constants
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at each integer
+          there are infinitely many disjoint pairs of points and, if the integer is positive, one more
+          point on its own; there are also infinitely many *control pairs*, which stand at no integer.
+          A *move* is a function on the points that, for some integer $s$, sends the points at $l$ to
+          points at $l+s$ and each pair, or point on its own, into a pair or a point on its own, and that
+          either exchanges or fixes the two members of each control pair. An arrow is a finite path made
+          up of moves and the letters $H_{i,n}$ and $R_i$ of [[priority-profiles]], together with one
+          letter for each sentence of the language with Σ. An entity of relational type is given by a
+          table, which assigns to each path a set of tuples of entities. After any path, moves with the
+          same $s$ have different effects on the table only if they differ on some fixed finite set of
+          points; letters of high enough priority change nothing; $R_i$ undoes an immediately preceding
+          $H_{i,n}$; and immediately after $H_{i,n}$ no letter of priority above $i$ changes anything.
+          Two tables give the same entity when they agree on a broad tree of paths, one that keeps every
+          continuation of its members except, for each $i$, finitely many $H_{i,n}$. So this is not literally
+          an [[action-model|action model]]. The sentence letters are under no condition. There is one
+          individual. The evaluation point is the empty path. After the first letter for a sentence, each
+          constant takes a value chosen, if possible, so that the sentence is true ([[gluing|glued constants]]).
+      ordinal:
+        label: an ordinal entrance
+        text: >-
+          There is one object. Its arrows act on a set of points that are not individuals: at each integer
+          there are infinitely many disjoint pairs of points and, if the integer is positive, one more
+          point on its own; there are also infinitely many *control pairs*, which stand at no integer.
+          A *move* is a function on the points that, for some integer $s$, sends the points at $l$ to
+          points at $l+s$ and each pair, or point on its own, into a pair or a point on its own, and that
+          either exchanges or fixes the two members of each control pair. An arrow is a finite path made
+          up of moves and the letters $H_{i,n}$ and $R_i$ of [[priority-profiles]]. An entity of relational
+          type is given by a table, which assigns to each path a set of tuples of entities. After any
+          path, moves with the same $s$ have different effects on the table only if they differ on some
+          fixed finite set of points; letters of high enough priority change nothing; $R_i$ undoes an
+          immediately preceding $H_{i,n}$; and immediately after $H_{i,n}$ no letter of priority above
+          $i$ changes anything. Two tables give the same entity when they agree on a broad tree of paths,
+          one that keeps every continuation of its members except, for each $i$, finitely many $H_{i,n}$.
+          So this is not literally an [[action-model|action model]]. The individuals are the natural numbers,
+          which no arrow moves.
+
+
+          In front of this object there is another, the evaluation point, which is like [[ordinal-priority-cofinite-full]]:
+          its arrows to itself are finite sequences of letters $(i,n)$, with $i$ a countable ordinal,
+          that have the effect of their first letter of least priority, and tables are compared at each
+          priority for all but finitely many $n$. It also has an exit to the object already described
+          for each point of the Cantor space. An entity's component there must have the same extension
+          at every path, and must be locally constant as a function of the point. Finally Σ is interpreted
+          by passing to a model with the same true pure sentences in which its constants are independent;
+          the model is so obtained by compactness and is not itself given by such tables.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A shifted priority model and an ordinal entrance, 24 December
-  2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A shifted priority model and an ordinal entrance, 24 December
+    2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Combines the words of [[priority-profiles]] with functions on paired points, as in
-  [[marked-paired-priority]], but now with an integer shift. Designed to combine □Finite Weak
-  Inextensibility with the failure of all three of truths are 5-necessary, 5-necessities are
-  two-hat necessary, and two-hat necessities are ND-necessary. One variant adds Logical
-  Necessity, by glued constants; the other puts well-ordered priorities in front, which gives
-  Grz at the evaluation point while the three principles still fail to be necessary.
-group: shifted-pairs
-settings:
-  entrance: lower
-arguments: []
+  Combines the words of [[priority-profiles]] with functions on paired points, as in [[marked-paired-priority]],
+  but now with an integer shift. Designed to combine □Finite Weak Inextensibility with the failure of
+  all three of truths are 5-necessary, 5-necessities are two-hat necessary, and two-hat necessities are
+  ND-necessary. One variant adds Logical Necessity, by glued constants; the other puts well-ordered priorities
+  in front, which gives Grz at the evaluation point while the three principles still fail to be necessary.
+definition: '{{entrance}}'
 meets:
   one-individual:
-    when: {entrance: glued}
-    text: >-
-      There is one object, with one individual.
+    when:
+      entrance: glued
+    text: There is one object, with one individual.
   disjoint-persistent-propositions:
-    when: {entrance: [lower, glued]}
+    when:
+      entrance:
+        - lower
+        - glued
     text: >-
-      Checked for tables compared on broad trees. Ignore moves and sentence letters, and
-      reduce the rest of the path by cancelling matched entrances and returns; of the
-      unmatched $R_0$ and $R_1$, the first to occur, if any, makes one of the two
-      propositions true for good. (After an unmatched entrance $H_{i,n}$, letters of
-      priority above $i$ are ignored until it is matched.) Returns are never omitted from a
-      broad tree, so each proposition is nonempty and persistent.
+      Checked for tables compared on broad trees. Ignore moves and sentence letters, and reduce the rest
+      of the path by cancelling matched entrances and returns; of the unmatched $R_0$ and $R_1$, the first
+      to occur, if any, makes one of the two propositions true for good. (After an unmatched entrance
+      $H_{i,n}$, letters of priority above $i$ are ignored until it is matched.) Returns are never omitted
+      from a broad tree, so each proposition is nonempty and persistent.
   omission-after-fresh-moves: >-
-    By the return $R_j$ at the object with the letters $H_{i,n}$ and $R_i$. $X$ starts with an
-    empty pin. After $H_{j,n}$ it records what the maps on points have since done, with their
-    total shift, to the finite set of points that entities can depend on there, and it omits
-    $b_n$ only while the shift is zero and those points are where they were; it is full after a
-    return that does not match and after a sentence letter. For a given tuple one discards the
-    finitely many entrances whose finite set does not include its pin. In the ordinal version
-    the evaluation object has the lower-priority form, with $X$ full at the exits. There the
-    constants are interpreted by passing to a model with the same true pure sentences, which
-    does not affect this principle.
+    By the return $R_j$ at the object with the letters $H_{i,n}$ and $R_i$. $X$ starts with an empty pin.
+    After $H_{j,n}$ it records what the maps on points have since done, with their total shift, to the
+    finite set of points that entities can depend on there, and it omits $b_n$ only while the shift is
+    zero and those points are where they were; it is full after a return that does not match and after
+    a sentence letter. For a given tuple one discards the finitely many entrances whose finite set does
+    not include its pin. In the ordinal version the evaluation object has the lower-priority form, with
+    $X$ full at the exits. There the constants are interpreted by passing to a model with the same true
+    pure sentences, which does not affect this principle.
   pure-named-constant:
-    when: {entrance: lower}
-    text: >-
-      Every relational constant denotes the top element of its type.
+    when:
+      entrance: lower
+    text: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Divide the numbers $n$ of the moves of the lowest priority into infinitely many infinite
-    sets $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of
-    $D_k$ and false elsewhere. More exactly, $p_k$ is true at a word just when a single letter
-    $H_{0,n}$ with $n\in D_k$ is left after deleting the moves, the letters of positive priority
-    and then, repeatedly, each $H_{0,n}$ with an $R_0$ just after it. This obeys the rules on
-    tables, and the propositions below are to be understood in the same way. They are false
-    after a letter for a sentence. In the version `ordinal` the letters are $(i,n)$, and $p_k$
-    is true just at the words with the effect of some $(0,n)$ with $n\in D_k$. A proposition $z$
-    entailed by every $p_k$ is true after all but finitely many of those in each $D_k$; choose
-    the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered
-    $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they
-    overlap at one number only and tables that agree at all but finitely many numbers are
-    identified. The function that an arrow carries makes no difference to them, and their
-    components at entrances and exits are false. Any set of tuples may be the actual extension
-    of an admitted entity here, so the property and the pairing with numerals are in the domain.
+    Divide the numbers $n$ of the moves of the lowest priority into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. More
+    exactly, $p_k$ is true at a word just when a single letter $H_{0,n}$ with $n\in D_k$ is left after
+    deleting the moves, the letters of positive priority and then, repeatedly, each $H_{0,n}$ with an
+    $R_0$ just after it. This obeys the rules on tables, and the propositions below are to be understood
+    in the same way. They are false after a letter for a sentence. In the version `ordinal` the letters
+    are $(i,n)$, and $p_k$ is true just at the words with the effect of some $(0,n)$ with $n\in D_k$.
+    A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$;
+    choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$.
+    Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number
+    only and tables that agree at all but finitely many numbers are identified. The function that an arrow
+    carries makes no difference to them, and their components at entrances and exits are false. Any set
+    of tuples may be the actual extension of an admitted entity here, so the property and the pairing
+    with numerals are in the domain.
+arguments:
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-atomlessness
+      - modal-well-ordering-r
+    text: >-
+      *□Finite Weak Inextensibility.* Let $F$ have infinitely many instances, and let $j$ be a priority
+      above the bound for $F$. One can choose instances $b_n$ such that each tuple becomes $b_n$ after
+      $H_{j,n}$ for only finitely many $n$: if $R_j$ takes the instances of $F$ to infinitely many tuples,
+      choose the $b_n$ so that these are distinct; if not, choose them among infinitely many taken to
+      one tuple $u$, with $b_n$ different from what $u$ becomes after $H_{j,n}$. Let $X$ hold of everything,
+      except that it does not hold of $b_n$ when, after cancelling matched entrances and returns, just
+      $H_{j,n}$ is left, the moves since then have total shift zero and fix the finitely many points that
+      may matter, and no return has gone unmatched and no sentence letter has occurred. Then everything
+      necessarily has $X$: remove from the tree of paths, wherever nothing is left after cancelling, the
+      finitely many $H_{j,n}$ after which the tuple is $b_n$ or the points provided for are too few. But
+      after $H_{j,n}$ with $n$ arbitrary, $F$ still holds of $b_n$. With the ordinal entrance the argument
+      at the evaluation point is that of [[ordinal-priority-cofinite-full]]. *□Atomlessness.* Take a control
+      pair on which a given entity $X\ne\bot$ does not depend, and the proposition that its members have
+      been exchanged an even number of times. The move that exchanges them leaves $X$ unchanged and reverses
+      this proposition, so if one of the two parts of $X$ were $\bot$, both would be. With the ordinal
+      entrance, at the evaluation point, split infinitely many columns, or an open set of exits, into
+      two. *Modal Well-Ordering.* Every set of tuples may be used at every path, so take a well-order
+      of each domain and use it throughout.
+  - id: case-lower-ordinal
+    when:
+      entrance:
+        - lower
+        - ordinal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    holds:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      The individuals are the natural numbers at every object, and no arrow moves them. Every set is an
+      actual extension, so the standard numerals are all the finite cardinalities, and none of them holds
+      of the universal property. For the ordinal entrance, the passage to a model in which the constants
+      are independent keeps the truth values of all pure sentences.
+  - id: case-lower
+    when:
+      entrance: lower
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    holds:
+      - no-contingency-signature-r
+    text: >-
+      There is one object, and the constants denote entities that no arrow changes. So a closed sentence
+      has the same truth value after every path, and if true it is necessary.
+  - id: case-glued
+    when:
+      entrance: glued
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    holds:
+      - logical-necessity-r
+    text: >-
+      Let $P$ be a pure formula, with distinct constants in place of its free variables. Suppose $P$ is
+      true of some entities. Then the resulting sentence is true under some interpretation of the constants,
+      so its letter gives the constants values that make it true. That letter is never omitted in testing
+      necessity, so the sentence is possible. Conversely, if the sentence is possible, the values of the
+      constants after some path make $P$ true, and since there is one object, $P$ is true of those entities
+      now.
+  - id: case-ordinal
+    when:
+      entrance: ordinal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    holds:
+      - grz
+      - independence-signature-r
+    fails:
+      - necessary-five-implies-two-hat-necessity
+      - necessary-truth-implies-five-necessity
+      - necessary-mckinsey
+    text: >-
+      *Grz* holds at the evaluation point. Let $p$ be true. If it is true at some exit, it has there the
+      same truth value after every path, so it is never lost. If not, take the least priority at which
+      it is true in infinitely many columns. After such a letter it is true, and at each lower priority
+      it is false in all but finitely many columns; after a letter at which it is false, it is false for
+      good. *What fails later.* After an exit one is at the object of the version with infinitely many
+      individuals, where some 5-necessary proposition is not two-hat necessary, some truth is not 5-necessary,
+      and McKinsey fails; these are failures of closed pure sentences, so the three are not necessary
+      at the evaluation point. *Independence (signature Σ).* Every relational type is infinite. So for
+      any finite set of inequations of the kind in question there are values of the constants that satisfy
+      them all, and by compactness there is a model with the same true pure sentences in which all of
+      them are true.
+  - id: standard-analysis-at-both-objects
+    when:
+      entrance: ordinal
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessity-of-second-order-analysis
+    text: >-
+      Passing to a model in which the constants of Σ are independent does not change the truth values
+      of pure sentences, and the instances of this principle are pure sentences. So consider the model
+      given by tables. At the evaluation point and at the object behind the exits, every set of tuples
+      of entities is an actual extension. So at both the least property containing zero and closed under
+      successor has the standard numbers as its extension, a real number structure has exactly one real
+      for each set of its numbers, and its second-order quantifiers range over all relations on its numbers
+      and reals. So in any real number structure at either object a second-order analytical sentence is
+      true just when it is true of the natural numbers with all their sets. No other object can be reached.
+  - id: case-lower-glued
+    when:
+      entrance:
+        - lower
+        - glued
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: shifted-pairs-and-ordinal-entrances
+    fails:
+      - five-implies-two-hat-necessity
+      - truth-implies-five-necessity
+      - mckinsey
+    text: >-
+      *A 5-necessary proposition that is not two-hat necessary.* Let $s$ be the total shift of the moves
+      so far, and let $Y$ be the property that holds of every proposition when $s\le0$, and when $s>0$
+      of exactly the propositions that can be given without reference to the single point at position
+      $s$, to which position $0$ has been moved. Some proposition always fails to be of this kind, so
+      the proposition $P$ that every proposition has $Y$ is true just when $s\le0$. *$P$ is 5-necessary.*
+      For a proposition $z$, take whole pairs and single points that include all those on which $z$ depends,
+      and let $q$ say that the total shift is zero, that these points are where they were, and that no
+      entrance is unmatched. It is true. Where it is ND-possible, no entrance is unmatched and none of
+      these points have been merged; so none from position $0$, where all points are in pairs, has gone
+      to a single point, and $z$ has $Y$. So $Yz$ is two-hat necessary, hence 5-necessary, for every $z$;
+      and the Barcan principle holds for 5-necessity. *$P$ is not two-hat necessary.* A move with shift
+      one that merges nothing makes $P$ false. For any truth $q$ before it and any truth $r$ after it,
+      some move with shift minus one makes $q$ true again and leaves $r$ possible: it sends the single
+      point at position $1$ into a pair on which $r$ does not depend. *A truth that is not 5-necessary,
+      and McKinsey.* Let $a$ be the move that exchanges the members of one control pair and changes nothing
+      else. That $p$ is true both now and after $a$ defines an S5 operator, since $a\circ a=1$. The truth
+      that the members of this pair have been exchanged an even number of times does not satisfy it. A
+      further move always reverses its truth value, so it is never settled.

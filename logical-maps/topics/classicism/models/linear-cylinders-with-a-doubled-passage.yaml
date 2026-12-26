@@ -1,103 +1,98 @@
 id: linear-cylinders-with-a-doubled-passage
 name: Linear cylinders with a doubled passage
+group: doubled-passages
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-atoms, invisible passages, and witnessed possibility,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-atoms, invisible passages, and witnessed possibility,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A new three-object model in which □Self-atoms are atoms (type t) fails, at the middle object,
-  while Atomlessness and .3 hold at the root and Second-Order Analytic Necessitism is true. Linear
-  symmetries among the arrows supply rigid relations coding sets of real numbers.
-group: doubled-passages
-settings:
-  construction:
-    text: >-
-      Let $G$ be the group of finitely supported binary sequences under addition modulo two.
-      There are three objects, $r$, $b$ and $l$. Each has a loop for every element of $G$.
-      There is one arrow for each element of $G$ from $r$ to $b$ and from $r$ to $l$, and two,
-      marked $0$ and $1$, from $b$ to $l$. Labels add under composition, and the mark is
-      forgotten when an arrow from $b$ to $l$ is preceded by one from $r$. There is one
-      individual.
+  A new three-object model in which □Self-atoms are atoms (type t) fails, at the middle object, while
+  Atomlessness and .3 hold at the root and Second-Order Analytic Necessitism is true. Linear symmetries
+  among the arrows supply rigid relations coding sets of real numbers.
+sigma_scope: >-
+  Every set-sized signature Σ, with arbitrary interpretations of its constants; all relational types and
+  all finite represented-power arities simultaneously.
+definition: >-
+  Let $G$ be the group of finitely supported binary sequences under addition modulo two. There are three
+  objects, $r$, $b$ and $l$. Each has a loop for every element of $G$. There is one arrow for each element
+  of $G$ from $r$ to $b$ and from $r$ to $l$, and two, marked $0$ and $1$, from $b$ to $l$. Labels add
+  under composition, and the mark is forgotten when an arrow from $b$ to $l$ is preceded by one from $r$.
+  There is one individual.
 
 
-      Two conditions restrict the relational entities. For each there is a finite set of
-      coordinates such that the invertible linear changes of finitely many other coordinates,
-      applied to all arrows at once, leave it unchanged ([[external-support]]). And the
-      extension of an entity at $r$ depends, among arrows to any one object, on only finitely
-      many coordinates of the label. The model is evaluated at $r$. The constants of Σ may
-      denote any admitted entities.
-sigma_scope: Every set-sized signature Σ, with arbitrary interpretations of its constants; all relational
-  types and all finite represented-power arities simultaneously.
+  Two conditions restrict the relational entities. For each there is a finite set of coordinates such
+  that the invertible linear changes of finitely many other coordinates, applied to all arrows at once,
+  leave it unchanged ([[external-support]]). And the extension of an entity at $r$ depends, among arrows
+  to any one object, on only finitely many coordinates of the label. The model is evaluated at $r$. The
+  constants of Σ may denote any admitted entities.
 meets:
-  one-individual: >-
-    There is one individual at every object.
+  one-individual: There is one individual at every object.
   finite-extension-properties-everywhere: >-
-    The linear changes carry entities with finite extension to entities with finite extension, and
-    so do the loops. So the entity that holds of just these at every arrow to the object in
-    question, and of nothing at arrows to other objects, is admitted with no coordinates fixed.
-  infinitely-many-propositions: >-
-    “Coordinate $n$ of the label is 0”, for each $n$.
-  infinitely-many-propositions-everywhere: >-
-    “Coordinate $n$ of the label is 0”, for each $n$.
-  split-proposition: >-
-    “Coordinate 0 of the label is 0”.
-  recurrent-proposition: >-
-    “Coordinate 0 of the label is 0”.
-  disjoint-persistent-propositions-somewhere: >-
-    At $b$: “at $l$ with mark 0” and “at $l$ with mark 1”.
+    The linear changes carry entities with finite extension to entities with finite extension, and so
+    do the loops. So the entity that holds of just these at every arrow to the object in question, and
+    of nothing at arrows to other objects, is admitted with no coordinates fixed.
+  infinitely-many-propositions: “Coordinate $n$ of the label is 0”, for each $n$.
+  infinitely-many-propositions-everywhere: “Coordinate $n$ of the label is 0”, for each $n$.
+  split-proposition: “Coordinate 0 of the label is 0”.
+  recurrent-proposition: “Coordinate 0 of the label is 0”.
+  disjoint-persistent-propositions-somewhere: 'At $b$: “at $l$ with mark 0” and “at $l$ with mark 1”.'
   isomorphism-changes-a-truth: >-
-    The loops at $r$ form the group $G$. The proposition true at the loops whose first
-    coordinate is $0$ is unchanged by the linear changes of the other coordinates, and depends
-    on one coordinate; it is false at a loop with first coordinate $1$. The operator has the
-    same extension at every arrow to a given object, so it is admitted. It is unchanged by every
-    linear change of coordinates.
+    The loops at $r$ form the group $G$. The proposition true at the loops whose first coordinate is $0$
+    is unchanged by the linear changes of the other coordinates, and depends on one coordinate; it is
+    false at a loop with first coordinate $1$. The operator has the same extension at every arrow to a
+    given object, so it is admitted. It is unchanged by every linear change of coordinates.
   retractions-in-a-truth-everywhere: >-
-    At each object take the proposition true at every loop of it and at no other arrow. It is
-    admitted, since it depends only on the target, and every loop is invertible.
+    At each object take the proposition true at every loop of it and at no other arrow. It is admitted,
+    since it depends only on the target, and every loop is invertible.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At each object the group is that of the invertible
-    linear changes of finitely many coordinates, acting on all labels at once and fixing the
-    identity arrow, with the subgroups that change no coordinate in a finite set $F$. A set $E$
-    fixed by such a subgroup is the actual extension of the entity whose extension is $E$ at the
-    loops whose label vanishes on $F$, and is empty at all other arrows; this depends on
-    finitely many coordinates of the label.
+    Take the universe itself at each object. At each object the group is that of the invertible linear
+    changes of finitely many coordinates, acting on all labels at once and fixing the identity arrow,
+    with the subgroups that change no coordinate in a finite set $F$. A set $E$ fixed by such a subgroup
+    is the actual extension of the entity whose extension is $E$ at the loops whose label vanishes on
+    $F$, and is empty at all other arrows; this depends on finitely many coordinates of the label.
   pure-truth-lost-for-good: >-
-    That some truth is possibly impossible holds at $r$, where a proposition may be true at the
-    loops only. At $l$ every arrow is invertible, so there it is false for ever.
+    That some truth is possibly impossible holds at $r$, where a proposition may be true at the loops
+    only. At $l$ every arrow is invertible, so there it is false for ever.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - atomlessness
-  - modal-dot-three
-  - second-order-analytic-necessitism
-  fails:
-  - necessary-self-atoms-are-atoms-r
-  writeup: possible-witnessing-and-strong-self-atoms
-  text: The root sees linearly comparable arrows and atomless cylinder propositions, while invariant
-    families of cylinders provide persistent rigid codes for analysis at every type capable of carrying
-    a real structure.
-- id: objects-in-order
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-irrecoverability, necessary-vicinity]
-  text: >-
-    The loops of each object are invertible, any arrow to an object from the same object is a loop,
-    and nothing returns from $b$ to $r$ or from $l$ to $b$. The proposition that the present object
-    has not been left is admitted, and wherever it is true every truth is still possible, since a
-    loop can be undone; so it is a vicinity. For Irrecoverability, given a true $p$ go to an
-    occurrence of $p$ in the last of $r,b,l$ where it occurs. If from there $p$ is lost and
-    regained, one is still at that object, and every truth is possible.
+  - id: construction
+    choice: uses
+    holds:
+      - atomlessness
+      - modal-dot-three
+      - second-order-analytic-necessitism
+    fails:
+      - necessary-self-atoms-are-atoms-r
+    writeup: possible-witnessing-and-strong-self-atoms
+    text: >-
+      The root sees linearly comparable arrows and atomless cylinder propositions, while invariant families
+      of cylinders provide persistent rigid codes for analysis at every type capable of carrying a real
+      structure.
+  - id: objects-in-order
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-irrecoverability
+      - necessary-vicinity
+    text: >-
+      The loops of each object are invertible, any arrow to an object from the same object is a loop,
+      and nothing returns from $b$ to $r$ or from $l$ to $b$. The proposition that the present object
+      has not been left is admitted, and wherever it is true every truth is still possible, since a loop
+      can be undone; so it is a vicinity. For Irrecoverability, given a true $p$ go to an occurrence of
+      $p$ in the last of $r,b,l$ where it occurs. If from there $p$ is lost and regained, one is still
+      at that object, and every truth is possible.

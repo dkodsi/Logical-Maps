@@ -1,173 +1,205 @@
 id: iterated-ultrafilter-fronts
 name: Iterated ultrafilters on well-founded fronts
+group: ultrafilters-on-well-founded-fronts
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026
   recorded_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026
   checked_by:
-  - OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, two independent reviews of the model and its local verdicts, 26 November 2026
+    - >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, two independent reviews of the model and
+      its local verdicts, 26 November 2026
   date: '2026-11-26'
   lean: stated
 sources:
-- OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, construction using iterated ultrafilters and variable-depth refinement, 26 November 2026.
-- The map's free-word gluing for the signature interpretation; the map's formulation of the canonical Frege numbers and their weak inextensibility.
+  - >-
+    OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, construction using iterated ultrafilters and
+    variable-depth refinement, 26 November 2026.
+  - >-
+    The map's free-word gluing for the signature interpretation; the map's formulation of the canonical
+    Frege numbers and their weak inextensibility.
 source_names:
-- Codex via Kodsi, 26 Nov
-- Free-word gluing and Frege cardinalities
+  - Codex via Kodsi, 26 Nov
+  - Free-word gluing and Frege cardinalities
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §§3.4–3.5, pp. 55–61
-- paper: barton-goodsell-continuum-contingency
-  role: background
-  locator: §5.8, eq. (29)
-- paper: bacon-2020
-  role: background
-  locator: Appendix A.3
-group: well-founded-ultrafilter-fronts
-settings:
-  paths: labelled
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §§3.4–3.5, pp. 55–61
+  - paper: barton-goodsell-continuum-contingency
+    role: background
+    locator: §5.8, eq. (29)
+  - paper: bacon-2020
+    role: background
+    locator: Appendix A.3
 purpose: >-
-  Built to show that Logical Necessity does not imply Arithmetic Necessitism: for each admissible
-  set-sized signature, $\Box I^*_e$ holds while the property of natural numbers is not weakly
-  inextensible at the designated point.
-sigma_scope: "any set-sized Σ"
-arguments:
-- id: logical-necessity
-  holds: [logical-necessity-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    Refinements allow a separate separating tree at each leaf, giving extensional identity,
-    admissible lambda profiles and Łoś for all formulas. Thus every object has the same
-    pure theory. Glue realizing assignments below different deterministic first letters,
-    whose individual actions realize the chosen assignments of individual names too.
-- id: arithmetic
-  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    At the root both counting domains are infinite. At $t$ the propositions
-    marking distinct deterministic letters are pairwise disjoint and nonzero.
-    At each sort the ordinary Frege numerals therefore count all finite
-    sizes distinctly. The front calculation transfers both infinity
-    assertions to every object.
-- id: relational-barcan
-  holds: [necessary-barcan-relational]
-  fails: [barcan-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    Lift any target relation by prefixing its independently specified representative below
-    each leaf of the source front refinement. At type $e$ the one-step ultrapower contains
-    a new individual; the tester excluding $a_i$ at immediate branching leaf $i$, for
-    distinct $a_i$, contains every old individual necessarily.
-- id: modal-well-ordering
-  holds: [modal-well-ordering-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    The constant raw extensions of a well-order of any base sort have the same well-order as every
-    section. Łoś gives its well-ordering property at every future tree.
-- id: strong-actuality
-  holds: [necessary-strong-actuality]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    The proposition true only at the empty string is a true atom. Its transport to every
-    proper front is bottom. Its strong actuality propagates as a closed pure formula.
-- id: strong-atomicity
-  holds: [necessary-strong-atomicity-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    Given a nonzero relation, choose a front where it is occupied and concentrate a subprofile
-    on one tuple at each occupied leaf. Any two fronts agree on the measure of subsets of
-    their common leaves. Their ultrafilters therefore decide every subrelation of this profile,
-    while each path section is bottom or an atom of the same form.
-- id: no-countable-propositional-join
-  fails: [countable-boolean-completeness-t, boolean-completeness-t]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    The atoms on the constant branching-depth fronts, indexed by the standard Frege
-    numerals, form an admissible countable propositional family. Given an upper bound
-    form a front with branching depths increasing modulo the ultrafilter, on which
-    that bound is true. The atom of this front is disjoint from each fixed-depth atom;
-    its complement is an upper bound which the proposed join does not entail.
-- id: truths-are-nd-necessary
-  holds: [necessary-truths-are-nd-necessary]
-  choice: free
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    Let $q$ be true only at the identity. At every proper arrow its transport is bottom,
-    so for every currently true $p$ the identity witnesses $q$ and every arrow
-    satisfies $\Diamond q\to p$. Thus $p$ is ND-necessary. The universally quantified
-    pure sentence holds throughout the model.
-- id: tame-rigidity
-  holds: [necessary-tame-rigidity-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    If a future tuple at a front is outside the transported actual extension, its singleton
-    profile on the leaves of that front gives, by complementation, a weak inextensibility
-    tester. Weakly rigid relations thus have exact transported images. Those images compose,
-    giving full rigidity.
-- id: rigid-power
-  fails: [rigid-power-r, weakly-rigid-power-r]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    In the cardinality sort the standard numerals have no weakly rigid coextension, by the
-    nonstandard diagonal at the one-step branching front. A countably infinite family of
-    propositions marking separate deterministic letters, embedded in the same sort, does
-    have a rigid coextension. Correlate the projections at two deterministic letters by a
-    permutation between these two sets. The resulting bound has full extension at every
-    proper front and is rigid, but its rigid subrelation at the first letter cannot lift,
-    as its image at the second letter would rigidify the standard numerals.
-- id: analytic-necessitism
-  fails: [analytic-necessitism, second-order-analytic-necessitism]
-  choice: uses
-  writeup: iterated-ultrafilter-fronts
-  text: >-
-    At every relational type a current real number structure exists by unrestricted current
-    extensions and the injection of the ordinary continuum into propositions. Its Peano number
-    domain is externally countably infinite by current induction. If its members were
-    necessarily distinct, the one-step ultrafilter would yield a number distinct from every
-    transported old member. The exact-image criterion therefore excludes the required rigidity.
-- id: small-atomless-algebra-at-the-root
-  fails: [forcing-possibilism]
-  choice: free
-  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
-  date: '2026-11-27'
-  writeup: countable-bases-and-mathematical-possibilism
-  text: >-
-    At the empty front the individual set is infinite and an arbitrary
-    actual extension has the representative with all proper-address extensions
-    empty. The ordinal thresholds therefore give a countable sequence
-    in the benchmark, and the regular-open algebra of Cantor space has
-    a small complete presentation. Strong Atomicity ensures that every
-    nonzero scalar interval contains an atom.
+  Built to show that Logical Necessity does not imply Arithmetic Necessitism: for each admissible set-sized
+  signature, $\Box I^*_e$ holds while the property of natural numbers is not weakly inextensible at the
+  designated point.
+sigma_scope: any set-sized Σ
 notes: >-
-  Each object agrees on all pure sentences with the designated point, while number carriers
-  can grow above the entire transported previous numerical domain. The arithmetic verdict
-  uses the entity-level principle Arithmetic Necessitism.
+  Each object agrees on all pure sentences with the designated point, while number carriers can grow above
+  the entire transported previous numerical domain. The arithmetic verdict uses the entity-level principle
+  Arithmetic Necessitism.
+definition: >-
+  Fix a free ultrafilter $U$ on the natural numbers. The objects are *fronts*: well-founded trees of finite
+  paths. A node that is not a leaf either *branches*, having one child for each natural number, or, in
+  some members, has a single child. Take an infinite set $A$ of individuals with $|A|\geq|\Sigma|$. A
+  node may also have a single child, reached by a step marked with a letter. Each letter has a map from
+  $A$ to $A$ attached to it, which moves the individuals, and each such map has at least $\max(\aleph_0,|\Sigma|)$
+  letters. Individual constants have distinct denotations at the trivial front. For each sentence of the
+  signature that holds at the trivial front under some interpretation of the constants, choose a letter
+  of its own and give the constants the values of such an interpretation below that letter, using the
+  letter's map to give the individual constants theirs. Each front carries an ultrafilter on its leaves:
+  at a branching node a set is large if it is large below $U$-almost every child, and at a node with a
+  single child, if it is large below that child. The arrows out of a front extend it by attaching a front
+  at each leaf. Evaluate at the trivial front, whose only path is the empty one.
+
+
+  At the trivial front a relational entity is given by a function assigning an extension to each finite
+  path. Two functions give the same entity when, for every front, they agree at almost all of its leaves.
+  At another front the domain of each type is the [[reduced-returns|ultrapower]] of the corresponding
+  domains by the ultrafilter on the leaves. An arrow attaching a front at a leaf replaces the function
+  there by the one giving the extensions along paths that continue that leaf; individuals are moved by
+  the maps attached to the steps. Moving to a child of a branching node leaves individuals unchanged.
 meets:
   new-number-after-a-move: >-
-    Take individuals to be counted. There are infinitely many, and every finite set of them is
-    an extension at the trivial front, so different numerals are different there, and Łoś's
-    theorem gives the condition on zero and successor at every front. $V$ is the trivial front,
-    where the numbers are the ordinary numerals. $X$ omits the $n$th numeral at the one-step
-    path $n$ and is full elsewhere. After the front that branches once, the class of the
-    sequence of numerals is a number and lacks $X$.
+    Take individuals to be counted. There are infinitely many, and every finite set of them is an extension
+    at the trivial front, so different numerals are different there, and Łoś's theorem gives the condition
+    on zero and successor at every front. $V$ is the trivial front, where the numbers are the ordinary
+    numerals. $X$ omits the $n$th numeral at the one-step path $n$ and is full elsewhere. After the front
+    that branches once, the class of the sequence of numerals is a number and lacks $X$.
   ultrafilter-forecasts: >-
-    Agreement at almost all leaves of every front is the same as agreement on a tree of the kind
-    described. The labels of nodes with a single child are tested individually, and the children
-    of a branching node through $U$. The objects beyond the evaluation point are ultrapowers.
+    Agreement at almost all leaves of every front is the same as agreement on a tree of the kind described.
+    The labels of nodes with a single child are tested individually, and the children of a branching node
+    through $U$. The objects beyond the evaluation point are ultrapowers.
   split-proposition: >-
-    The proposition true at the paths of even length: one more step after every leaf changes its
-    value.
+    The proposition true at the paths of even length: one more step after every leaf changes its value.
   truth-regained-after-losses: >-
-    Take $p$ to be true at the paths of even length. At any front some truth has a true
-    extension there only; after one more step it is lost for good and $p$ is false, and after
-    another $p$ is true again.
+    Take $p$ to be true at the paths of even length. At any front some truth has a true extension there
+    only; after one more step it is lost for good and $p$ is false, and after another $p$ is true again.
+arguments:
+  - id: logical-necessity
+    holds:
+      - logical-necessity-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      Refinements allow a separate separating tree at each leaf, giving extensional identity, admissible
+      lambda profiles and Łoś for all formulas. Thus every object has the same pure theory. Glue realizing
+      assignments below different deterministic first letters, whose individual actions realize the chosen
+      assignments of individual names too.
+  - id: arithmetic
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      At the root both counting domains are infinite. At $t$ the propositions marking distinct deterministic
+      letters are pairwise disjoint and nonzero. At each sort the ordinary Frege numerals therefore count
+      all finite sizes distinctly. The front calculation transfers both infinity assertions to every object.
+  - id: relational-barcan
+    holds:
+      - necessary-barcan-relational
+    fails:
+      - barcan-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      Lift any target relation by prefixing its independently specified representative below each leaf
+      of the source front refinement. At type $e$ the one-step ultrapower contains a new individual; the
+      tester excluding $a_i$ at immediate branching leaf $i$, for distinct $a_i$, contains every old individual
+      necessarily.
+  - id: modal-well-ordering
+    holds:
+      - modal-well-ordering-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      The constant raw extensions of a well-order of any base sort have the same well-order as every section.
+      Łoś gives its well-ordering property at every future tree.
+  - id: strong-actuality
+    holds:
+      - necessary-strong-actuality
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      The proposition true only at the empty string is a true atom. Its transport to every proper front
+      is bottom. Its strong actuality propagates as a closed pure formula.
+  - id: strong-atomicity
+    holds:
+      - necessary-strong-atomicity-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      Given a nonzero relation, choose a front where it is occupied and concentrate a subprofile on one
+      tuple at each occupied leaf. Any two fronts agree on the measure of subsets of their common leaves.
+      Their ultrafilters therefore decide every subrelation of this profile, while each path section is
+      bottom or an atom of the same form.
+  - id: no-countable-propositional-join
+    fails:
+      - countable-boolean-completeness-t
+      - boolean-completeness-t
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      The atoms on the constant branching-depth fronts, indexed by the standard Frege numerals, form an
+      admissible countable propositional family. Given an upper bound form a front with branching depths
+      increasing modulo the ultrafilter, on which that bound is true. The atom of this front is disjoint
+      from each fixed-depth atom; its complement is an upper bound which the proposed join does not entail.
+  - id: truths-are-nd-necessary
+    holds:
+      - necessary-truths-are-nd-necessary
+    choice: free
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      Let $q$ be true only at the identity. At every proper arrow its transport is bottom, so for every
+      currently true $p$ the identity witnesses $q$ and every arrow satisfies $\Diamond q\to p$. Thus
+      $p$ is ND-necessary. The universally quantified pure sentence holds throughout the model.
+  - id: tame-rigidity
+    holds:
+      - necessary-tame-rigidity-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      If a future tuple at a front is outside the transported actual extension, its singleton profile
+      on the leaves of that front gives, by complementation, a weak inextensibility tester. Weakly rigid
+      relations thus have exact transported images. Those images compose, giving full rigidity.
+  - id: rigid-power
+    fails:
+      - rigid-power-r
+      - weakly-rigid-power-r
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      In the cardinality sort the standard numerals have no weakly rigid coextension, by the nonstandard
+      diagonal at the one-step branching front. A countably infinite family of propositions marking separate
+      deterministic letters, embedded in the same sort, does have a rigid coextension. Correlate the projections
+      at two deterministic letters by a permutation between these two sets. The resulting bound has full
+      extension at every proper front and is rigid, but its rigid subrelation at the first letter cannot
+      lift, as its image at the second letter would rigidify the standard numerals.
+  - id: analytic-necessitism
+    fails:
+      - analytic-necessitism
+      - second-order-analytic-necessitism
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    text: >-
+      At every relational type a current real number structure exists by unrestricted current extensions
+      and the injection of the ordinary continuum into propositions. Its Peano number domain is externally
+      countably infinite by current induction. If its members were necessarily distinct, the one-step
+      ultrafilter would yield a number distinct from every transported old member. The exact-image criterion
+      therefore excludes the required rigidity.
+  - id: small-atomless-algebra-at-the-root
+    fails:
+      - forcing-possibilism
+    choice: free
+    by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
+    date: '2026-11-27'
+    writeup: countable-bases-and-mathematical-possibilism
+    text: >-
+      At the empty front the individual set is infinite and an arbitrary actual extension has the representative
+      with all proper-address extensions empty. The ordinal thresholds therefore give a countable sequence
+      in the benchmark, and the regular-open algebra of Cantor space has a small complete presentation.
+      Strong Atomicity ensures that every nonzero scalar interval contains an atom.

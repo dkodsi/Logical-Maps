@@ -1,119 +1,131 @@
 id: two-terminal-actions-with-a-common-entrance-limit
 name: Two terminal actions with a common entrance limit
+group: converging-entrances-and-shifts
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
-  narrower modalities, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
+    narrower modalities, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A new two-object construction with two loops $z_0,z_1$ at the second object, each leading to a
-  world that sees only itself. It combines □Self-atoms are atoms, .3 and Strong Atomicity at the
-  root with the failure of □.2. From the root the two loops cannot be told apart, since both take
-  every entrance to the limit entrance; at the second object nothing reconciles them.
-group: converging-words-and-entrances
-settings:
-  construction: >-
-    The second object $B$ has as loops the natural numbers under addition and two further loops
-    $z_0,z_1$, with $m\circ z_i=z_i$ for every loop $m$, and $z_i\circ n=z_i$ for every natural
-    number $n$. The entrances from the root $R$ to $B$ are $s_i$ for $i\in\mathbb
-    N\cup\{\infty\}$, with $n\circ s_i=s_{i+n}$ and $z_0\circ s_i=z_1\circ s_i=s_\infty$, where
-    $\infty+n=\infty$. Every profile is admitted at $B$. An entity at $R$ is admitted when its
-    whole value along $s_i$ equals its whole value along $s_\infty$ for all but finitely many
-    $i$.
+  A new two-object construction with two loops $z_0,z_1$ at the second object, each leading to a world
+  that sees only itself. It combines □Self-atoms are atoms, .3 and Strong Atomicity at the root with the
+  failure of □.2. From the root the two loops cannot be told apart, since both take every entrance to
+  the limit entrance; at the second object nothing reconciles them.
 sigma_scope: any Σ
+definition: >-
+  There are two objects, a root whose only loop is its identity and a second object; no arrow returns
+  to the root. Each has one individual. An entity of relational type is given by an extension at each
+  arrow out, a set of tuples from the domains at the arrow's target, and transport is precomposition.
+  Every actual extension is allowed at both objects; restrictions concern the other extensions, and always
+  compare whole extensions, not single tuples. Evaluate at the root. The second object $B$ has as loops
+  the natural numbers under addition and two further loops $z_0,z_1$, with $m\circ z_i=z_i$ for every
+  loop $m$, and $z_i\circ n=z_i$ for every natural number $n$. The entrances from the root $R$ to $B$
+  are $s_i$ for $i\in\mathbb N\cup\{\infty\}$, with $n\circ s_i=s_{i+n}$ and $z_0\circ s_i=z_1\circ s_i=s_\infty$,
+  where $\infty+n=\infty$. Every profile is admitted at $B$. An entity at $R$ is admitted when its whole
+  value along $s_i$ equals its whole value along $s_\infty$ for all but finitely many $i$.
 meets:
   infinitely-many-propositions: >-
-    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those
-    true just at one natural number.
+    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those true just
+    at one natural number.
   infinitely-many-propositions-everywhere: >-
-    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those
-    true just at one natural number.
-  comparable-arrows: >-
-    The identity comes before every arrow, $s_{i+n}=n\circ s_i$, and $s_\infty=z_0\circ s_i$.
+    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those true just
+    at one natural number.
+  comparable-arrows: The identity comes before every arrow, $s_{i+n}=n\circ s_i$, and $s_\infty=z_0\circ
+    s_i$.
   disjoint-persistent-propositions-somewhere: >-
-    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every
-    loop $m$.
+    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every loop $m$.
   crossing-persistent-propositions-somewhere: >-
-    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every
-    loop $m$.
-  dead-end-arrow: >-
-    At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
-  dead-end-arrows-everywhere: >-
-    At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
+    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every loop $m$.
+  dead-end-arrow: At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
+  dead-end-arrows-everywhere: At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
   finitely-many-propositions-after-an-arrow: >-
-    Only $s_\infty$ itself comes after $s_\infty$, so a proposition is sent along it to $\top$
-    or $\bot$.
+    Only $s_\infty$ itself comes after $s_\infty$, so a proposition is sent along it to $\top$ or $\bot$.
   real-number-structure-of-propositions-possible: >-
-    At $B$ every set of natural-number loops is a proposition, and every actual extension is
-    available.
+    At $B$ every set of natural-number loops is a proposition, and every actual extension is available.
   actual-world-isolated-everywhere: >-
-    At each object take the proposition true at the identity alone. At $B$ every profile is
-    admitted, and no positive number and neither $z_i$ can be continued to $0$. At $R$ all its
-    whole values along the $s_i$ are empty, so it is admitted, and nothing leads back.
+    At each object take the proposition true at the identity alone. At $B$ every profile is admitted,
+    and no positive number and neither $z_i$ can be continued to $0$. At $R$ all its whole values along
+    the $s_i$ are empty, so it is admitted, and nothing leads back.
   forced-limit-member: >-
-    $E$ consists of $\bot$ and the propositions $\{s_n\}$, for finite $n$. The transports of $E$
-    along $s_i$, $i$ finite, are $\bot$ and the propositions $\{m\}$ for $m$ a natural number
-    (as a loop at $B$): the same for every $i$. $F$ has these at every $s_i$ and at $s_\infty$,
-    so is admitted. The transport of $\{s_n\}$ along $s_\infty$ is $\bot$. (b) A relation
-    holding of $\{m\}$ at every finite $s_i$ holds of it at $s_\infty$. (c) Take $g=s_0$,
-    $k=z_0$, $\bar y=\{1_B\}$: every $\{m\}$ is transported along $z_0$ and $z_1$ to $\bot$, so
-    the relation at $B$ that holds just of $\bot$ at these and of everything at the other loops
-    is as required.
+    $E$ consists of $\bot$ and the propositions $\{s_n\}$, for finite $n$. The transports of $E$ along
+    $s_i$, $i$ finite, are $\bot$ and the propositions $\{m\}$ for $m$ a natural number (as a loop at
+    $B$): the same for every $i$. $F$ has these at every $s_i$ and at $s_\infty$, so is admitted. The
+    transport of $\{s_n\}$ along $s_\infty$ is $\bot$. (b) A relation holding of $\{m\}$ at every finite
+    $s_i$ holds of it at $s_\infty$. (c) Take $g=s_0$, $k=z_0$, $\bar y=\{1_B\}$: every $\{m\}$ is transported
+    along $z_0$ and $z_1$ to $\bot$, so the relation at $B$ that holds just of $\bot$ at these and of
+    everything at the other loops is as required.
   unattainable-images: >-
-    $E$ consists of $\bot$ and the propositions $\{s_{2n}\}$; $H$ is the set of $s_i$ with $i$
-    finite. The transports of $E$ along $s_i$ include $\{1_B\}$ just when $i$ is even, while an
-    admitted extension is the same at all but finitely many $s_i$. A single tuple can be left
-    out at a single $s_i$.
+    $E$ consists of $\bot$ and the propositions $\{s_{2n}\}$; $H$ is the set of $s_i$ with $i$ finite.
+    The transports of $E$ along $s_i$ include $\{1_B\}$ just when $i$ is even, while an admitted extension
+    is the same at all but finitely many $s_i$. A single tuple can be left out at a single $s_i$.
   rigid-subrelation-lifts-everywhere: >-
-    At $B$ every profile is admitted, so a rigid relation there has at each loop $m$ exactly the
-    transports along $m$ of its actual members, and a rigid $G$ that entails $m\cdot F$ is the
-    transport of the relation whose extensions are the transports of $\{\bar x\in E:m\cdot\bar
-    x\in D\}$, where $E$ and $D$ are the actual extensions of $F$ and $G$. At $R$ let $F$ be
-    rigid with actual extension $E$. Its extension at each arrow $k$ is $k\cdot E$: at $s_i$
-    with $i$ finite one tuple can be left out, and $s_0\cdot F$ is rigid at $B$. For large $i$
-    the extensions at $s_i$ and $s_\infty$ are the same; every transport along $s_\infty$ has
-    the same extension at every loop, so $s_i\cdot\bar x=s_\infty\cdot\bar x$ for every $\bar
-    x\in E$, from some $i$ on that serves for all of $E$. So for a rigid $G$ at $B$ that entails
-    $s_j\cdot F$, with extension $D$, the relation whose extensions are the transports of
-    $\{\bar x\in E:s_j\cdot\bar x\in D\}$ is admitted; it is rigid, entails $F$, and its
-    transport along $s_j$ is $G$.
+    At $B$ every profile is admitted, so a rigid relation there has at each loop $m$ exactly the transports
+    along $m$ of its actual members, and a rigid $G$ that entails $m\cdot F$ is the transport of the relation
+    whose extensions are the transports of $\{\bar x\in E:m\cdot\bar x\in D\}$, where $E$ and $D$ are
+    the actual extensions of $F$ and $G$. At $R$ let $F$ be rigid with actual extension $E$. Its extension
+    at each arrow $k$ is $k\cdot E$: at $s_i$ with $i$ finite one tuple can be left out, and $s_0\cdot
+    F$ is rigid at $B$. For large $i$ the extensions at $s_i$ and $s_\infty$ are the same; every transport
+    along $s_\infty$ has the same extension at every loop, so $s_i\cdot\bar x=s_\infty\cdot\bar x$ for
+    every $\bar x\in E$, from some $i$ on that serves for all of $E$. So for a rigid $G$ at $B$ that entails
+    $s_j\cdot F$, with extension $D$, the relation whose extensions are the transports of $\{\bar x\in
+    E:s_j\cdot\bar x\in D\}$ is admitted; it is rigid, entails $F$, and its transport along $s_j$ is $G$.
   countable-family-without-join: >-
-    Let $p_n$ be true at the entrance $s_i$ of number $2n$ only. An admitted entity has the same
-    extension at all but finitely many of these arrows. So a proposition $z$ entailed by every
-    $p_n$ is true at the entrance $s_i$ of number $2m+1$ for some $m$, and $r$ may be the
-    proposition true there only. Any set of tuples may be the actual extension of an admitted
-    entity here, so the property and the pairing with numerals are in the domain.
+    Let $p_n$ be true at the entrance $s_i$ of number $2n$ only. An admitted entity has the same extension
+    at all but finitely many of these arrows. So a proposition $z$ entailed by every $p_n$ is true at
+    the entrance $s_i$ of number $2m+1$ for some $m$, and $r$ may be the proposition true there only.
+    Any set of tuples may be the actual extension of an admitted entity here, so the property and the
+    pairing with numerals are in the domain.
   infinitely-many-propositional-atoms: >-
-    For each natural number $i$ there is the proposition true at $s_i$ alone: its whole value
-    along $s_j$ is empty when $j>i$, as it is along $s_\infty$.
-  countable-parts-of-infinite-extensions: >-
-    The record says that every actual extension is allowed.
+    For each natural number $i$ there is the proposition true at $s_i$ alone: its whole value along $s_j$
+    is empty when $j>i$, as it is along $s_\infty$.
+  countable-parts-of-infinite-extensions: The record says that every actual extension is allowed.
   truth-settles-on-paths: >-
-    Along later and later arrows the index of $s_i$ is eventually constant or tends to infinity,
-    and a proposition has the same value at $s_\infty$ as at almost all the $s_i$.
+    Along later and later arrows the index of $s_i$ is eventually constant or tends to infinity, and a
+    proposition has the same value at $s_\infty$ as at almost all the $s_i$.
   truth-regained-after-losses-somewhere: >-
-    At $B$, take the even numbers. Adding 1 makes the proposition false and makes the truth that
-    the number was no more than it was impossible; adding 1 again makes it true.
+    At $B$, take the even numbers. Adding 1 makes the proposition false and makes the truth that the number
+    was no more than it was impossible; adding 1 again makes it true.
+  extensionally-full: >-
+    At both objects every set of tuples is admitted as an actual extension: the restrictions concern only
+    extensions at arrows other than the identity, and an entity whose extensions there are all empty meets
+    them. Entities are compared exactly.
+  codomain-intensions: >-
+    All the arrows that a restriction compares have the second object as target. An entity whose extension
+    at an arrow depends only on the target has the same whole value along all of them, so it is admitted.
+  one-individual: There is one individual at each object.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object: its transport along any other
+    arrow is empty, since no composite of an arrow with a further arrow is the identity unless both are.
+  unique-retractions-everywhere: >-
+    Only an identity arrow has a left inverse: nothing returns to the root, and no product of loops of
+    the second object, one of them not the identity, is the identity.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-self-atoms-are-atoms-r
-  - strong-atomicity-r
-  - necessary-inextensible-comprehension-r
-  fails:
-  - necessary-modal-dot-two
-  writeup: bicyclic-stages-with-branching-entrances
-  text: The isolated entrances form a chain of strong atoms, whereas the two terminal actions are incomparable
-    and cannot support instantiated self-atoms.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-self-atoms-are-atoms-r
+      - strong-atomicity-r
+      - necessary-inextensible-comprehension-r
+    fails:
+      - necessary-modal-dot-two
+    writeup: bicyclic-stages-with-branching-entrances
+    text: >-
+      The isolated entrances form a chain of strong atoms, whereas the two terminal actions are incomparable
+      and cannot support instantiated self-atoms.

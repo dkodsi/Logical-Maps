@@ -1,100 +1,96 @@
 id: pair-return
 name: Return through a pair of extra individuals
+group: forks-and-split-returns
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, One extra pair after a folded return, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, One extra pair after a folded return, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[folded-return-atom]] by dropping the shifts of its last kind of world and adding two
-  interchangeable individuals there. Functional Choice, Finite Weak Rigidity, □Strong Actuality and
-  □Atoms are strong atoms (type t) hold, while □Atoms are strong atoms fails at a higher type and
-  Intensional Choice fails.
-group: returns-from-paired-sites
-settings:
-  construction: >-
-    There are three kinds of world, $R$, $S$ and $K$. The individuals at $R$ and $S$ are the
-    natural numbers; $K$ has two more, which can be interchanged. Call an extension at $K$
-    *symmetric* if interchanging them leaves it the same. An entity of relational type at $K$
-    consists of an extension there and an entity of $R$. An entity at $S$ consists of an extension
-    there, a symmetric extension at $K$, and an entity of $R$. An entity at $R$ consists of an
-    extension there and a sequence of pairs of an extension at $S$ and a symmetric extension at
-    $K$, where sequences that agree from some point on are identified. The $n$th entrance leads
-    from $R$ to $S$, and gives the $n$th pair together with the entity of $R$ itself. An exit leads
-    from $S$ to $K$ and gives the second extension. From $S$ and from $K$ there is a return to $R$;
-    it leaves the numbers as they are and sends the two extra individuals to $0$. A proposition is
-    necessary at $R$ iff it is true there and true at $S$ and at $K$ after all but finitely many of
-    the entrances. Since a single entrance does not act on entities, this is not literally an
-    [[action-model|action model]]. Evaluation is at $R$. Individual constants denote $0$ and
-    relational constants the intension that is true everywhere.
+  Varies [[folded-return-atom]] by dropping the shifts of its last kind of world and adding two interchangeable
+  individuals there. Functional Choice, Finite Weak Rigidity, □Strong Actuality and □Atoms are strong
+  atoms (type t) hold, while □Atoms are strong atoms fails at a higher type and Intensional Choice fails.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-strong-actuality
-  - necessary-atoms-are-strong-atoms-t
-  fails:
-  - necessary-atoms-are-strong-atoms-r
-  - intensional-choice-r
-  - necessary-finite-inextensibility-r
-  writeup: pair-return
-  text: Compare the persistent propositional observations with the additional pair in the higher-type
-    test. The two members of that pair can be distinguished separately.
-- id: return-tests
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: pair-return
-  text: The exit preserves the return and the swap fixes it. Use both upper rows to lift choice operations
-    and just the first row for diagonal omission.
-  holds:
-  - functional-choice-r
-  - finite-weak-rigidity-r
+definition: >-
+  There are three kinds of world, $R$, $S$ and $K$. The individuals at $R$ and $S$ are the natural numbers;
+  $K$ has two more, which can be interchanged. Call an extension at $K$ *symmetric* if interchanging them
+  leaves it the same. An entity of relational type at $K$ consists of an extension there and an entity
+  of $R$. An entity at $S$ consists of an extension there, a symmetric extension at $K$, and an entity
+  of $R$. An entity at $R$ consists of an extension there and a sequence of pairs of an extension at $S$
+  and a symmetric extension at $K$, where sequences that agree from some point on are identified. The
+  $n$th entrance leads from $R$ to $S$, and gives the $n$th pair together with the entity of $R$ itself.
+  An exit leads from $S$ to $K$ and gives the second extension. From $S$ and from $K$ there is a return
+  to $R$; it leaves the numbers as they are and sends the two extra individuals to $0$. A proposition
+  is necessary at $R$ iff it is true there and true at $S$ and at $K$ after all but finitely many of the
+  entrances. Since a single entrance does not act on entities, this is not literally an [[action-model|action
+  model]]. Evaluation is at $R$. Individual constants denote $0$ and relational constants the intension
+  that is true everywhere.
 meets:
   actual-world-regained-at-a-loss-everywhere: >-
-    At $R$ let $a$ be true there with the class of empty pairs. At $S$ or $K$ let $v$ be true at
-    $S$ and at $K$ and empty in the part that is an entity of $R$. The return is the only way in
-    which $a$ becomes true again, and there $v$ has become empty. At $S$ and at $K$ take the
-    proposition true there and empty in every other part; once false, it stays false. (An
-    extension at $K$ that is a truth value is symmetric.)
+    At $R$ let $a$ be true there with the class of empty pairs. At $S$ or $K$ let $v$ be true at $S$ and
+    at $K$ and empty in the part that is an entity of $R$. The return is the only way in which $a$ becomes
+    true again, and there $v$ has become empty. At $S$ and at $K$ take the proposition true there and
+    empty in every other part; once false, it stays false. (An extension at $K$ that is a truth value
+    is symmetric.)
   full-actual-extensions-everywhere: >-
-    The extension of an entity at its own object is arbitrary at $R$, at $S$ and at $K$; only
-    the extension at $K$ of an entity of $R$ or $S$ must be symmetric.
+    The extension of an entity at its own object is arbitrary at $R$, at $S$ and at $K$; only the extension
+    at $K$ of an entity of $R$ or $S$ must be symmetric.
   omission-with-returns-here: >-
-    The entrances to $S$ are compared modulo the finite sets, and the return reads the entity of
-    $R$. $X$ omits $b_n$ in the $S$-extension of the $n$th pair and is full at $K$.
+    The entrances to $S$ are compared modulo the finite sets, and the return reads the entity of $R$.
+    $X$ omits $b_n$ in the $S$-extension of the $n$th pair and is full at $K$.
   recovering-returns: >-
-    From $S$ and from $K$ the return reads the entity of $R$. Any extension is admitted at $S$
-    and any symmetric one at $K$, and exchanging the two extra individuals does not affect what
-    they return to.
+    From $S$ and from $K$ the return reads the entity of $R$. Any extension is admitted at $S$ and any
+    symmetric one at $K$, and exchanging the two extra individuals does not affect what they return to.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   supported-extensions-in-agreeing-universes: >-
-    At $R$, $S$ and $K$ the actual extension of an entity may be any set of tuples (only
-    extensions at $K$ that an entity of $R$ or $S$ has must be symmetric), so the group is
-    trivial. The entrances lead, by the free ultrafilters on the natural numbers, to ultrapowers
-    of the sites, where every set of tuples in the ultrapower of the universe is an actual
-    extension; these have the same analytical truths.
+    At $R$, $S$ and $K$ the actual extension of an entity may be any set of tuples (only extensions at
+    $K$ that an entity of $R$ or $S$ has must be symmetric), so the group is trivial. The entrances lead,
+    by the free ultrafilters on the natural numbers, to ultrapowers of the sites, where every set of tuples
+    in the ultrapower of the universe is an actual extension; these have the same analytical truths.
   finite-extension-properties-at-evaluation: >-
-    Every set of tuples is an actual extension at the evaluation object, and identity is literal
-    there.
-  infinitely-many-individuals: >-
-    The individuals at the evaluation object include the natural numbers.
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-individuals: The individuals at the evaluation object include the natural numbers.
   infinitely-many-propositions: >-
-    A proposition at $R$ includes a sequence of truth values, up to finitely many terms, and
-    there are infinitely many classes of these.
+    A proposition at $R$ includes a sequence of truth values, up to finitely many terms, and there are
+    infinitely many classes of these.
   dedekind-infinite-individuals-everywhere: >-
-    The individuals include the natural numbers, or those of an ultrapower. Successor on them is
-    an extension, any set of tuples being one (in the ultrapower, any internal set).
+    The individuals include the natural numbers, or those of an ultrapower. Successor on them is an extension,
+    any set of tuples being one (in the ultrapower, any internal set).
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-strong-actuality
+      - necessary-atoms-are-strong-atoms-t
+    fails:
+      - necessary-atoms-are-strong-atoms-r
+      - intensional-choice-r
+      - necessary-finite-inextensibility-r
+    writeup: pair-return
+    text: >-
+      Compare the persistent propositional observations with the additional pair in the higher-type test.
+      The two members of that pair can be distinguished separately.
+  - id: return-tests
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: pair-return
+    text: >-
+      The exit preserves the return and the swap fixes it. Use both upper rows to lift choice operations
+      and just the first row for diagonal omission.
+    holds:
+      - functional-choice-r
+      - finite-weak-rigidity-r

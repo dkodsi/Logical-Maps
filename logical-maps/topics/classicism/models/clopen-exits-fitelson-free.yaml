@@ -1,92 +1,116 @@
 id: clopen-exits-fitelson-free
 name: Clopen exits to Fitelson bases
+group: clopen-exits
+settings:
+  construction: free
+parameters:
+  construction:
+    text: >-
+      The objects at the bottom of the hierarchy, and the entities at the later levels; or, for the third
+      member, the interpretation of Σ.
+    generate: true
+    values:
+      free:
+        label: arbitrary actual extensions
+        text: >-
+          The bases are models of the kind of [[realizability-two-stack-bottoms]]: for each closed pure
+          sentence true in some such model, there is one in which it is true. At each later level an entity
+          has an arbitrary actual extension.
+      priorities:
+        label: cofinite priorities
+        text: >-
+          The bases are models of the kind of [[realizability-two-stack-bottoms]]: for each closed pure
+          sentence true in some such model, there is one in which it is true. At each later level, actual
+          extensions and those at the arrows within a level are as in [[ordinal-priority-cofinite-full]]:
+          an entity has a set of tuples for each pair of a countable ordinal and a natural number, constant
+          from some ordinal on, and changing the sets for finitely many numbers at each ordinal makes
+          no difference.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, A single extension for witnesses
-  to possibilities, 24 December 2026.
+  - >-
+    OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, A single extension for witnesses
+    to possibilities, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-- paper: fitelson-rc-without-tc
-  role: background
-  locator: Theorem 1
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+  - paper: fitelson-rc-without-tc
+    role: background
+    locator: Theorem 1
 purpose: >-
-  Puts the same hierarchy as [[clopen-exits-math-1]] over models of the kind of
-  [[realizability-two-stack-bottoms]]. □Modalized Relational Choice and the failure of Modal
-  Well-Ordering are inherited from them, and Possibly Witnessed Possibility is gained. With
-  arbitrary actual extensions at the later levels Vanishing Actuality holds as well; the version
-  with priorities is atomless instead.
-definition: >-
-  Above the bases there is a level for each positive integer. A level has an arrow to a copy of
-  each base and of each earlier level for every point of Cantor space. The transports of an entity
-  along such a family of arrows must be locally constant: the same throughout each of finitely
-  many clopen sets. An individual consists of nothing but these transports; a relational entity
-  has in addition an extension at the arrows within its own level, chosen independently of the
-  transports.
-
-
-  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level
-  under a suitable interpretation of Σ: the constants act as the required witnesses on disjoint
-  clopen sets of arrows. The model is obtained by compactness. It satisfies all these instances,
-  and every closed pure sentence true at all the levels. It is not itself an action model.
-group: naming-at-exits-and-in-pure-reducts
-settings:
-  construction: free
+  Puts the same hierarchy as [[clopen-exits-math-1]] over models of the kind of [[realizability-two-stack-bottoms]].
+  □Modalized Relational Choice and the failure of Modal Well-Ordering are inherited from them, and Possibly
+  Witnessed Possibility is gained. With arbitrary actual extensions at the later levels Vanishing Actuality
+  holds as well; the version with priorities is atomless instead.
 sigma_scope: any Σ
-arguments:
-- id: common
-  choice: uses
-  writeup: return-series-witnesses
-  text: The clopen prescriptions realize finite witness demands. Combine the choices on the ordinary
-    rows and on the whole exit components. The bases retain individual infinity and prevent a
-    modal well-order.
-  holds:
-  - possibly-witnessed-possibility-r
-  - necessary-modalized-relational-choice-r
-  - necessary-axiom-of-infinity-e
-  fails:
-  - modal-well-ordering-r
-- id: free
-  choice: uses
-  holds:
-  - necessary-axiom-of-infinity-t
-  - vanishing-actuality
-  - necessary-atoms-are-strong-atoms-r
-  writeup: return-series-witnesses
-  text: Clopen patches witness each finite list of possible existential demands. Modalized choices are
-    made on constant pieces and on the current extension. Current-only singletons are strong self-atoms.
-    The bases prevent necessary transversals and modal well-orders.
-  when:
-    construction: free
-- id: priorities
-  choice: uses
-  holds:
-  - well-ordering-r
-  - truths-are-nd-necessary
-  - finite-weak-inextensibility-r
-  - necessary-atomlessness
-  writeup: return-series-witnesses
-  text: Clopen patches realize finite witness demands. Rowwise and componentwise selection gives necessary
-    modalized choice. Splitting removes atoms, and high-priority omissions bound weakly inextensible
-    relations locally. Transversal obstructions persist at the bases.
-  when:
-    construction: priorities
+definition: >-
+  {{construction}}
+
+
+  Above the bases there is a level for each positive integer. A level has an arrow to a copy of each base
+  and of each earlier level for every point of Cantor space. The transports of an entity along such a
+  family of arrows must be locally constant: the same throughout each of finitely many clopen sets. An
+  individual consists of nothing but these transports; a relational entity has in addition an extension
+  at the arrows within its own level, chosen independently of the transports.
+
+
+  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level under a
+  suitable interpretation of Σ: the constants act as the required witnesses on disjoint clopen sets of
+  arrows. The model is obtained by compactness. It satisfies all these instances, and every closed pure
+  sentence true at all the levels. It is not itself an action model.
 meets:
-  free: Keep the two-stack bases fixed and vary the action at the positive levels.
   countable-family-without-join: >-
-    At each level above the bases take the family of arrows to the copies of one base, and let
-    $p_n$ become the top proposition along those whose point begins with exactly $2n$ zeros, and
-    be false elsewhere. Transports along the family are locally constant, so a proposition $z$
-    entailed by every $p_n$ becomes top along all those whose point begins with $m$ zeros, for
-    some $m$. Let $r$ become top along those whose point begins with exactly $2m+1$ zeros, and
-    be false elsewhere. Extensions within a level are independent of the transports, so the
-    property and the pairing with numerals are admitted.
+    At each level above the bases take the family of arrows to the copies of one base, and let $p_n$ become
+    the top proposition along those whose point begins with exactly $2n$ zeros, and be false elsewhere.
+    Transports along the family are locally constant, so a proposition $z$ entailed by every $p_n$ becomes
+    top along all those whose point begins with $m$ zeros, for some $m$. Let $r$ become top along those
+    whose point begins with exactly $2m+1$ zeros, and be false elsewhere. Extensions within a level are
+    independent of the transports, so the property and the pairing with numerals are admitted.
+arguments:
+  - id: common
+    choice: uses
+    writeup: return-series-witnesses
+    text: >-
+      The clopen prescriptions realize finite witness demands. Combine the choices on the ordinary rows
+      and on the whole exit components. The bases retain individual infinity and prevent a modal well-order.
+    holds:
+      - possibly-witnessed-possibility-r
+      - necessary-modalized-relational-choice-r
+      - necessary-axiom-of-infinity-e
+    fails:
+      - modal-well-ordering-r
+  - id: free
+    when:
+      construction: free
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-t
+      - vanishing-actuality
+      - necessary-atoms-are-strong-atoms-r
+    writeup: return-series-witnesses
+    text: >-
+      Clopen patches witness each finite list of possible existential demands. Modalized choices are made
+      on constant pieces and on the current extension. Current-only singletons are strong self-atoms.
+      The bases prevent necessary transversals and modal well-orders.
+  - id: priorities
+    when:
+      construction: priorities
+    choice: uses
+    holds:
+      - well-ordering-r
+      - truths-are-nd-necessary
+      - finite-weak-inextensibility-r
+      - necessary-atomlessness
+    writeup: return-series-witnesses
+    text: >-
+      Clopen patches realize finite witness demands. Rowwise and componentwise selection gives necessary
+      modalized choice. Splitting removes atoms, and high-priority omissions bound weakly inextensible
+      relations locally. Transversal obstructions persist at the bases.

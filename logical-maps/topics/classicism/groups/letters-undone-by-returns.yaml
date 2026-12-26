@@ -1,0 +1,149 @@
+id: letters-undone-by-returns
+name: Letters undone by returns
+about: >-
+  Each relation is unaffected by letters of high enough priority, so a property can use a fresh priority
+  to omit the members of an infinite extension one at a time; hence no infinite relation is weakly inextensible.
+  The members of the group all keep this argument. Some add letters after which the constants of Σ change
+  their extensions, and some add exits to other models, so that arithmetic, analysis or the continuum
+  hypothesis can differ from one world to another. In all but one of them a letter can be undone by a
+  matching return; the remaining one uses the words of [[recurrent-priorities]] instead, and needs its
+  own proof.
+
+
+  An arrow carries a priority, and in a sequence of arrows the one of least priority decides the result
+  (in two members of the group, a letter can instead be undone by a return). Comparing tables only for
+  almost all columns at each priority lets a property omit the members of an infinite extension one at
+  a time, so that at an object with such arrows no infinite relation is weakly inextensible. The members
+  of the group add something to this: symmetries among the priorities, labels or markers that defeat the
+  choice principles, further coordinates, or arrows to and from other objects.
+
+
+  Auxiliary points stand at the integers, in pairs everywhere and also singly at positive integers, and
+  an arrow may shift them all. A proposition can detect only finitely many points, so it cannot tell where
+  the single points begin. This separates 5-necessity from two-hat necessity, and it does so in a model
+  with no infinite weakly inextensible relation.
+
+
+  A modification of [[shifted-pair-stack|shifted pairs]] in which any two loops at the target can be compared.
+  The separation of [[five-implies-two-hat-necessity]] takes place there, below a root. The two variants
+  differ in what the root admits.
+
+
+  One-object versions of [[marked-paired-priority]], with a further requirement: from every point some
+  finite sequence of moves leads to one after which nothing about the entity changes any more. So every
+  proposition can be settled for good, and McKinsey is necessary.
+
+
+  Boolean-valued models in which no world has a real number structure, so that Analytic Necessitism and
+  Second-Order Analytic Necessitism hold vacuously. The two members secure this by different symmetry
+  conditions. In [[cohen-classes-on-priority-profiles]] the entities of a supposed real number structure
+  would all depend on the same countably many labels, and a real attached to some other label escapes
+  them. In [[symmetric-cohen-hierarchies-with-an-arithmetic-exit]] an entity that uniquely represents
+  a certain set of numbers would have to be both fixed and moved by one symmetry, which flips one generic
+  bit on condition that another has the value one. Varying the later worlds then changes which principles
+  about choice, numbers and rigidity hold.
+
+
+  A Mathematical Possibilism that does not require infinitely many individuals: propositions alone have,
+  below one proposition, every small complete Boolean algebra as the algebra of its strengthenings, while
+  weakly inextensible relations remain finite. The algebras come from exits, later objects to which nothing
+  returns, taken as a quotient of a large family of copies of one such object.
+parameters: {}
+order:
+  - priority-profiles
+  - priority-profiles-glued-constants
+  - priority-profiles-disagreeing-mathematics
+  - tagged-terminal
+  - marked-priority-profiles
+  - marked-paired-priority
+  - shifted-pair-stack
+  - shifted-ordinal-cuts
+  - return-settled-unpaired
+  - return-settled-priority
+  - reversible-markers
+  - cohen-classes-on-priority-profiles
+  - small-algebra-growth
+arguments:
+  - id: stack-omissions
+    members:
+      - priority-profiles
+      - priority-profiles-glued-constants
+      - priority-profiles-disagreeing-mathematics
+    by: >-
+      OpenAI Codex, prompted by Daniel Kodsi, extending GPT-6.3 Astra (OpenAI Codex), prompted by Daniel
+      Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-t
+    fails:
+      - finitude-r
+      - actuality
+    writeup: priority-profiles
+    text: >-
+      At a fresh priority omit one member of the infinite extension on each entrance. Equality after its
+      mandatory return makes it possible to miss each fixed tuple only finitely often. Give the tester
+      full coordinates and make an extra letter end all omissions. The proof applies also inside each
+      component. Stack tests distinguish infinitely many propositions, and a high entrance defeats any
+      proposed actual world.
+  - id: stack-splitting
+    members:
+      - priority-profiles
+      - priority-profiles-glued-constants
+      - priority-profiles-disagreeing-mathematics
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    holds:
+      - necessary-atomlessness
+      - atomlessness
+    fails:
+      - countable-boolean-completeness-t
+    writeup: priority-profiles
+    text: >-
+      Two returns above the cutoff preserve a profile and settle a new bit in opposite ways. A nonzero
+      extra coordinate splits internally. For a countable family with no join, partition one entrance
+      row into infinite blocks. Any upper bound can lose one column per block while preserving every separate
+      comparison, leaving all auxiliary coordinates unchanged.
+  - id: stack-choice
+    members:
+      - priority-profiles
+      - priority-profiles-glued-constants
+      - priority-profiles-disagreeing-mathematics
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+      - necessary-modalized-relational-choice-r
+    fails:
+      - functional-choice-r
+    writeup: priority-profiles
+    text: >-
+      Use constant well-orders of the current domains, independently at the root and in each component.
+      Choose the least output in each inhabited fibre at each word. Yet no operator can send each numeral
+      to the live bit of the corresponding stack, since a high return fixes the operator and numeral and
+      kills that bit.
+  - id: stack-returns
+    members:
+      - priority-profiles
+      - priority-profiles-glued-constants
+      - priority-profiles-disagreeing-mathematics
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    holds:
+      - necessary-truth-implies-two-hat-necessity
+      - truth-implies-two-hat-necessity
+    fails:
+      - two-hat-implies-nd-necessity
+      - vicinity
+      - mckinsey
+      - irrecoverability
+    writeup: priority-profiles
+    text: >-
+      For a truth use the live base of its cutoff stack. A fresh stack tracks the exposed frame until
+      removal. Give these tests bottom extra coordinates and kill them at any extra letter. A return above
+      the cutoff of a proposed vicinity kills its own live bit. Parity of the indexed zero letters, using
+      the same parity in every component, oscillates on each zero return.

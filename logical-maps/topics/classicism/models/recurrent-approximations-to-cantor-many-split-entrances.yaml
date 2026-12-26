@@ -1,145 +1,140 @@
 id: recurrent-approximations-to-cantor-many-split-entrances
 name: Recurrent approximations to Cantor-many split entrances
+group: continuations-that-agree-after-an-entrance
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Approximating split entrances and separating self-atoms,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Approximating split entrances and separating self-atoms,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[atomic-two-returns]] by replacing its one arrow with two retractions by a Cantor family
-  of them, and by adding a free arrow back to the evaluation object. The way back gives B for
-  sentences of Σ, and the approximating arrows give Self-Atomicity; □Atoms are self-atoms (type t)
-  and Second-Order Analytic Necessitism hold too, while □Strong Actuality fails.
-group: forks-and-split-returns
-settings:
-  construction:
-    text: >-
-      Let $A$ be Cantor space. The objects are $Z$, $r$ and $s$. The generating arrows are
-      $u_a:Z\to s$ and $h_a:r\to s$ for each $a\in A$, $d:Z\to r$, $j_0,j_1:s\to r$, $L:s\to s$ and
-      $v:r\to Z$, subject only to $j_b\circ h_a=1_r$, $L\circ h_a=h_a$, $j_b\circ L=j_b$ and
-      $j_b\circ u_a=d$. There is one individual. An intension $X$ is admitted when it satisfies two
-      conditions, in which $X_k$ is its extension at the arrow $k$. For every arrow $f$ into $r$,
-      $X_{h_a\circ f}$ is a locally constant function of $a$. For every arrow $g$ into $Z$ and
-      every $a$, $X_{L^n\circ u_a\circ g}=X_{h_a\circ d\circ g}$ for all sufficiently large $n$. So
-      the arrows $L^n\circ u_a$ approximate $h_a\circ d$: an intension whose extension at $h_a\circ
-      d\circ g$ is not empty also has a nonempty extension at some $L^n\circ u_a\circ g$. Actual
-      extensions are unrestricted. Evaluation is at $1_Z$. Relational constants denote the
-      intension that is true everywhere.
+  Varies [[atomic-two-returns]] by replacing its one arrow with two retractions by a Cantor family of
+  them, and by adding a free arrow back to the evaluation object. The way back gives B for sentences of
+  Σ, and the approximating arrows give Self-Atomicity; □Atoms are self-atoms (type t) and Second-Order
+  Analytic Necessitism hold too, while □Strong Actuality fails.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - signature-b-r
-  - self-atomicity-r
-  - atomicity-t
-  - necessary-atoms-are-self-atoms-t
-  - necessary-axiom-of-infinity-t
-  - second-order-analytic-necessitism
-  fails:
-  - necessary-strong-actuality
-  writeup: recurrent-approximations-to-cantor-many-split-entrances
-  text: Recurrence validates both closed B schemas, while discrete approximations give self-atomicity
-    at the evaluation point and Cantor variation prevents stabilized arrows from being atoms anywhere.
+definition: >-
+  Let $A$ be Cantor space. The objects are $Z$, $r$ and $s$. The generating arrows are $u_a:Z\to s$ and
+  $h_a:r\to s$ for each $a\in A$, $d:Z\to r$, $j_0,j_1:s\to r$, $L:s\to s$ and $v:r\to Z$, subject only
+  to $j_b\circ h_a=1_r$, $L\circ h_a=h_a$, $j_b\circ L=j_b$ and $j_b\circ u_a=d$. There is one individual.
+  An intension $X$ is admitted when it satisfies two conditions, in which $X_k$ is its extension at the
+  arrow $k$. For every arrow $f$ into $r$, $X_{h_a\circ f}$ is a locally constant function of $a$. For
+  every arrow $g$ into $Z$ and every $a$, $X_{L^n\circ u_a\circ g}=X_{h_a\circ d\circ g}$ for all sufficiently
+  large $n$. So the arrows $L^n\circ u_a$ approximate $h_a\circ d$: an intension whose extension at $h_a\circ
+  d\circ g$ is not empty also has a nonempty extension at some $L^n\circ u_a\circ g$. Actual extensions
+  are unrestricted. Evaluation is at $1_Z$. Relational constants denote the intension that is true everywhere.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
   codomain-intensions: >-
-    Both conditions compare the extensions of an intension only at arrows with the same target $s$,
-    so an intension whose extension at an arrow depends only on the arrow's target satisfies them.
+    Both conditions compare the extensions of an intension only at arrows with the same target $s$, so
+    an intension whose extension at an arrow depends only on the arrow's target satisfies them.
   finite-extension-properties-everywhere: >-
-    Both conditions compare the extensions of an intension only at arrows with the same target $s$,
-    so an intension whose extension at an arrow depends only on the arrow's target satisfies them.
+    Both conditions compare the extensions of an intension only at arrows with the same target $s$, so
+    an intension whose extension at an arrow depends only on the arrow's target satisfies them.
   extensionally-full: >-
-    No identity is among the arrows compared by the two conditions, so actual extensions are
-    unrestricted.
+    No identity is among the arrows compared by the two conditions, so actual extensions are unrestricted.
   identity-singletons: >-
-    No identity is among the arrows compared by the two conditions, so the proposition true at the
-    identity alone satisfies them.
+    No identity is among the arrows compared by the two conditions, so the proposition true at the identity
+    alone satisfies them.
   infinitely-many-propositions: >-
-    For each $n$, the proposition true at the arrows that contain exactly $n$ letters $v$. The
-    arrows compared by the two conditions contain equally many letters $v$, and from every object
-    there are arrows with any number of them.
+    For each $n$, the proposition true at the arrows that contain exactly $n$ letters $v$. The arrows
+    compared by the two conditions contain equally many letters $v$, and from every object there are arrows
+    with any number of them.
   infinitely-many-propositions-everywhere: >-
-    For each $n$, the proposition true at the arrows that contain exactly $n$ letters $v$. The
-    arrows compared by the two conditions contain equally many letters $v$, and from every object
-    there are arrows with any number of them.
+    For each $n$, the proposition true at the arrows that contain exactly $n$ letters $v$. The arrows
+    compared by the two conditions contain equally many letters $v$, and from every object there are arrows
+    with any number of them.
   recurrent-arrow-colouring: >-
-    Give an arrow that contains $\ell$ letters $v$ the colour $\nu_2(\ell+1)$, the exponent of $2$
-    in $\ell+1$. Every arrow is followed by arrows with every greater number of letters $v$, and so
-    by arrows of every colour. The entities carried by the colouring are admitted: their extension
-    at an arrow depends only on the arrow's target and on its number of letters $v$, and the arrows
-    compared by the two conditions agree in both.
+    Give an arrow that contains $\ell$ letters $v$ the colour $\nu_2(\ell+1)$, the exponent of $2$ in
+    $\ell+1$. Every arrow is followed by arrows with every greater number of letters $v$, and so by arrows
+    of every colour. The entities carried by the colouring are admitted: their extension at an arrow depends
+    only on the arrow's target and on its number of letters $v$, and the arrows compared by the two conditions
+    agree in both.
   individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
-  recurrent-proposition: >-
-    True at the arrows from $Z$ to $Z$: from $Z$ go along $d$ to $r$, and return by $v$.
-  split-proposition: >-
-    At $Z$, true at the arrows into $Z$: every object has arrows to $Z$ and arrows to $r$.
-  split-proposition-somewhere: >-
-    At $Z$, true at the arrows into $Z$: every object has arrows to $Z$ and arrows to $r$.
+  recurrent-proposition: 'True at the arrows from $Z$ to $Z$: from $Z$ go along $d$ to $r$, and return
+    by $v$.'
+  split-proposition: 'At $Z$, true at the arrows into $Z$: every object has arrows to $Z$ and arrows to
+    $r$.'
+  split-proposition-somewhere: 'At $Z$, true at the arrows into $Z$: every object has arrows to $Z$ and
+    arrows to $r$.'
   directed-arrows: >-
-    Every arrow from $Z$ to $r$ has the form $d\circ g$ with $g:Z\to Z$, and every arrow from $Z$ to
-    $Z$ other than the identity has the form $v\circ f$ with $f:Z\to r$. So the arrows from $Z$ to
-    $Z$ are the powers of $v\circ d$. Any arrow out of $Z$ can be continued to $Z$, and then to
-    every higher power.
+    Every arrow from $Z$ to $r$ has the form $d\circ g$ with $g:Z\to Z$, and every arrow from $Z$ to $Z$
+    other than the identity has the form $v\circ f$ with $f:Z\to r$. So the arrows from $Z$ to $Z$ are
+    the powers of $v\circ d$. Any arrow out of $Z$ can be continued to $Z$, and then to every higher power.
   disjoint-persistent-propositions-somewhere: >-
-    At $s$, the arrows of the form $m\circ j_0$ and those of the form $m\circ j_1$. No equation
-    removes the first $j_b$ applied, so no arrow has both forms. The conditions are satisfied, since
-    arrows that they compare have the same first letter $j_b$ or neither.
+    At $s$, the arrows of the form $m\circ j_0$ and those of the form $m\circ j_1$. No equation removes
+    the first $j_b$ applied, so no arrow has both forms. The conditions are satisfied, since arrows that
+    they compare have the same first letter $j_b$ or neither.
   crossing-persistent-propositions: >-
-    At $Z$, for $a\in A$ let $p_a$ be true at every arrow except $1_Z$ and $u_a$. It is persistent,
-    since $m\circ k$ is $u_a$ only if $k$ is $1_Z$ or $u_a$. It satisfies the conditions: it is true
-    at every arrow $h_b\circ f$, and false at just one of the arrows $L^n\circ u_a$, that with
-    $n=0$. For $a\ne b$, $p_a$ is true at $u_b$ and false at $u_a$, and $p_b$ the reverse.
+    At $Z$, for $a\in A$ let $p_a$ be true at every arrow except $1_Z$ and $u_a$. It is persistent, since
+    $m\circ k$ is $u_a$ only if $k$ is $1_Z$ or $u_a$. It satisfies the conditions: it is true at every
+    arrow $h_b\circ f$, and false at just one of the arrows $L^n\circ u_a$, that with $n=0$. For $a\ne
+    b$, $p_a$ is true at $u_b$ and false at $u_a$, and $p_b$ the reverse.
   crossing-persistent-propositions-somewhere: >-
-    At $Z$, for $a\in A$ let $p_a$ be true at every arrow except $1_Z$ and $u_a$. It is persistent,
-    since $m\circ k$ is $u_a$ only if $k$ is $1_Z$ or $u_a$. It satisfies the conditions: it is true
-    at every arrow $h_b\circ f$, and false at just one of the arrows $L^n\circ u_a$, that with
-    $n=0$. For $a\ne b$, $p_a$ is true at $u_b$ and false at $u_a$, and $p_b$ the reverse.
+    At $Z$, for $a\in A$ let $p_a$ be true at every arrow except $1_Z$ and $u_a$. It is persistent, since
+    $m\circ k$ is $u_a$ only if $k$ is $1_Z$ or $u_a$. It satisfies the conditions: it is true at every
+    arrow $h_b\circ f$, and false at just one of the arrows $L^n\circ u_a$, that with $n=0$. For $a\ne
+    b$, $p_a$ is true at $u_b$ and false at $u_a$, and $p_b$ the reverse.
   actual-world-isolated: >-
-    Take the proposition at $Z$ true at $1_Z$ alone. It is admitted, since both conditions on
-    entities compare extensions at arrows into $s$, all empty here. No relation reduces a
-    composite to $1_Z$: arrows do lead back to $Z$ through $v$, but $v\circ d$ and its
-    continuations differ from $1_Z$.
+    Take the proposition at $Z$ true at $1_Z$ alone. It is admitted, since both conditions on entities
+    compare extensions at arrows into $s$, all empty here. No relation reduces a composite to $1_Z$: arrows
+    do lead back to $Z$ through $v$, but $v\circ d$ and its continuations differ from $1_Z$.
   trivial-isomorphisms-everywhere: >-
-    No relation reduces a composite to $1_Z$ or $1_s$, and $j_b\circ h_a=1_r$ with $h_a\circ
-    j_b\neq1_s$. So only identities are invertible.
+    No relation reduces a composite to $1_Z$ or $1_s$, and $j_b\circ h_a=1_r$ with $h_a\circ j_b\neq1_s$.
+    So only identities are invertible.
   returning-arrow-outside-a-truth-somewhere: >-
-    At $r$, the arrow $h_a$ has a retraction, and the proposition true at $1_r$ alone is false
-    there; it is admitted, since the conditions on entities concern only extensions at
-    composites into $s$, where these are empty.
+    At $r$, the arrow $h_a$ has a retraction, and the proposition true at $1_r$ alone is false there;
+    it is admitted, since the conditions on entities concern only extensions at composites into $s$, where
+    these are empty.
   separated-retractions-somewhere: >-
-    At $r$, the arrow $h_a$ has the two retractions $j_0$ and $j_1$, and the proposition true at
-    the first alone is admitted, since the conditions on entities concern only extensions at
-    composites into $s$, where these are empty.
-  noninvertible-retracted-arrow-somewhere: >-
-    At $r$, the arrow $h_a$ has the retractions $j_0$ and $j_1$, but $h_a\circ j_b\neq1_s$.
+    At $r$, the arrow $h_a$ has the two retractions $j_0$ and $j_1$, and the proposition true at the first
+    alone is admitted, since the conditions on entities concern only extensions at composites into $s$,
+    where these are empty.
+  noninvertible-retracted-arrow-somewhere: At $r$, the arrow $h_a$ has the retractions $j_0$ and $j_1$,
+    but $h_a\circ j_b\neq1_s$.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   arrows-back-fixing-names: >-
-    $v$ leads from $r$ to $Z$, and $v\circ j_0$ from $s$ to $Z$. There is one individual,
-    relational constants denote top, and top is carried to top by every arrow.
+    $v$ leads from $r$ to $Z$, and $v\circ j_0$ from $s$ to $Z$. There is one individual, relational constants
+    denote top, and top is carried to top by every arrow.
   countable-family-without-join: >-
-    Fix a point $a$ and let $p_n$ be true only at $L^{2n}\circ u_a$. The extension of an
-    admitted entity at $L^i\circ u_a$ is its extension at $h_a\circ d$ for all sufficiently
-    large $i$, so a proposition entailed by every $p_n$ is true at $L^{2m+1}\circ u_a$ for some
-    $m$; let $r$ be true there only. These propositions are admitted, being false at every
-    $h_a\circ d$. Any set of tuples may be the actual extension of an admitted entity here, so
-    the property and the pairing with numerals are in the domain.
+    Fix a point $a$ and let $p_n$ be true only at $L^{2n}\circ u_a$. The extension of an admitted entity
+    at $L^i\circ u_a$ is its extension at $h_a\circ d$ for all sufficiently large $i$, so a proposition
+    entailed by every $p_n$ is true at $L^{2m+1}\circ u_a$ for some $m$; let $r$ be true there only. These
+    propositions are admitted, being false at every $h_a\circ d$. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in the domain.
   infinitely-many-propositional-atoms: >-
-    For each $a\in A$ and each $n$ there is the proposition true at $L^n\circ u_a$ alone: the
-    conditions compare it with $h_a\circ d$ only for all sufficiently large $n$.
-  countable-parts-of-infinite-extensions: >-
-    Every set of tuples is an actual extension at the evaluation object.
+    For each $a\in A$ and each $n$ there is the proposition true at $L^n\circ u_a$ alone: the conditions
+    compare it with $h_a\circ d$ only for all sufficiently large $n$.
+  countable-parts-of-infinite-extensions: Every set of tuples is an actual extension at the evaluation
+    object.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - signature-b-r
+      - self-atomicity-r
+      - atomicity-t
+      - necessary-atoms-are-self-atoms-t
+      - necessary-axiom-of-infinity-t
+      - second-order-analytic-necessitism
+    fails:
+      - necessary-strong-actuality
+    writeup: recurrent-approximations-to-cantor-many-split-entrances
+    text: >-
+      Recurrence validates both closed B schemas, while discrete approximations give self-atomicity at
+      the evaluation point and Cantor variation prevents stabilized arrows from being atoms anywhere.

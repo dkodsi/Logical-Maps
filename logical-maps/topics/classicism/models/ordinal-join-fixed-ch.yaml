@@ -1,141 +1,218 @@
 id: ordinal-join-fixed-ch
 name: Ultrafilter priorities with a second mathematical universe
+group: priority-models-with-an-exit
+settings:
+  construction: fixed-ch
+parameters:
+  construction:
+    text: The source, the inner model of set theory $M$, and the model at the exit.
+    generate: true
+    values:
+      fixed-ch:
+        label: fixed CH
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
+          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
+          extensions, one at the identity and one at each move, equal to the actual extension above some
+          countable priority; tables are identified when, at each priority, they agree for almost all
+          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
+          with the natural numbers as individuals. There is one exit, to the same construction carried
+          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
+          An entity at the source also has an arbitrary value at the exit, which no move changes. The
+          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
+          argument replaces them by independent ones for the claim about Independence. Evaluation is at
+          the source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is a countable model of a fragment of set theory that agrees with the real
+          universe about the continuum hypothesis but satisfies the false arithmetical statement that
+          the fragment is inconsistent.
+      different-ch:
+        label: different CH and arithmetic
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
+          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
+          extensions, one at the identity and one at each move, equal to the actual extension above some
+          countable priority; tables are identified when, at each priority, they agree for almost all
+          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
+          with the natural numbers as individuals. There is one exit, to the same construction carried
+          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
+          An entity at the source also has an arbitrary value at the exit, which no move changes. The
+          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
+          argument replaces them by independent ones for the claim about Independence. Evaluation is at
+          the source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is a countable model of a fragment of set theory that disagrees with the real
+          universe about the continuum hypothesis and satisfies the false arithmetical statement that
+          the fragment is inconsistent.
+      fixed-arithmetic:
+        label: fixed arithmetic
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
+          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
+          extensions, one at the identity and one at each move, equal to the actual extension above some
+          countable priority; tables are identified when, at each priority, they agree for almost all
+          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
+          with the natural numbers as individuals. There is one exit, to the same construction carried
+          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
+          An entity at the source also has an arbitrary value at the exit, which no move changes. The
+          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
+          argument replaces them by independent ones for the claim about Independence. Evaluation is at
+          the source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here the real universe is Gödel's $L$, and $M$ is a countable model with the same true
+          arithmetical sentences, in which the continuum hypothesis fails and some real is not constructible.
+      fixed-reals:
+        label: fixed reals
+        text: >-
+          The moves $(i,n)$ have a priority $i<\omega_1$ and a column $n\in\mathbb N$, and a word of moves
+          reduces to its first move of least priority. An entity of relational type is a table of arbitrary
+          extensions, one at the identity and one at each move, equal to the actual extension above some
+          countable priority; tables are identified when, at each priority, they agree for almost all
+          columns in the sense of a free ultrafilter. This is the ultrafilter version of [[ordinal-priority-cofinite-full]],
+          with the natural numbers as individuals. There is one exit, to the same construction carried
+          out inside a model $M$ of set theory, with $M$'s natural numbers, ordinals and ultrafilter.
+          An entity at the source also has an arbitrary value at the exit, which no move changes. The
+          exit sends every individual to $0$; $0$ and top interpret the constants, except that a compactness
+          argument replaces them by independent ones for the claim about Independence. Evaluation is at
+          the source. It is an interpretation of the terms and not literally an [[action-model|action
+          model]]. Here $M$ is the set of sets of rank below $\omega_1+\omega$ in a universe where the
+          continuum hypothesis fails, and the source is built in a forcing extension of that universe
+          which adds no reals but makes the continuum $\aleph_1$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, Ordinal priorities with a second
-  mathematical universe, 24 December 2026.
+  - >-
+    OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, Ordinal priorities with a second
+    mathematical universe, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds to the ultrafilter version of [[ordinal-priority-cofinite-full]] an exit to the same
-  construction inside another model of set theory. Non-contingency of CH holds although Necessity of
-  Arithmetic and Necessity of Analysis fail; the variants make both, or only CH and analysis, or
-  only CH contingent. □Grz, □.3, □Atomicity, □Finite Weak Inextensibility and Modal Well-Ordering
-  hold throughout.
-group: joining-an-ordinal-action-to-an-internal-model
-settings:
-  construction: fixed-ch
+  Adds to the ultrafilter version of [[ordinal-priority-cofinite-full]] an exit to the same construction
+  inside another model of set theory. Non-contingency of CH holds although Necessity of Arithmetic and
+  Necessity of Analysis fail; the variants make both, or only CH and analysis, or only CH contingent.
+  □Grz, □.3, □Atomicity, □Finite Weak Inextensibility and Modal Well-Ordering hold throughout.
 sigma_scope: any Σ
-arguments:
-- id: common
-  choice: uses
-  writeup: return-series-priorities
-  text: The ultrafilter reduces each scalar row to one bit. The first occupied row gives the Grz test
-    and individual rows support atoms. Initial segments give .3. An omission above all the chosen cutoffs
-    proves the finite bound. Full current graphs inside each universe supply the well-orders. Finite
-    avoidance interprets the signature.
-  holds:
-  - necessary-finite-weak-inextensibility-r
-  - necessary-grz
-  - necessary-axiom-of-infinity-e
-  - independence-signature-r
-  - modal-well-ordering-r
-  - necessary-modal-dot-three
-  - necessary-atomicity-r
-- id: fixed-ch
-  choice: uses
-  holds:
-  - non-contingency-of-ch
-  fails:
-  - necessity-of-arithmetic
-  writeup: return-series-priorities
-  text: All real structures compute the common CH verdict, whereas Con(T) separates both arithmetic
-    and analysis. The priority and omission arguments apply at both points, with independent well-orders
-    and finite assignment for Independence.
-  when:
-    construction: fixed-ch
-- id: different-ch
-  choice: uses
-  fails:
-  - necessity-of-arithmetic
-  - non-contingency-of-ch
-  writeup: return-series-priorities
-  text: Single occupied rows yield atoms and initial segments give .3. A least occupied row gives Grz.
-    A second high priority certifies the omission test. Full current graphs compute the mathematics
-    of the respective grounds. Apply finite assignment for Independence.
-  when:
-    construction: different-ch
-- id: fixed-arithmetic
-  choice: uses
-  holds:
-  - necessity-of-arithmetic
-  fails:
-  - necessity-of-analysis
-  - non-contingency-of-ch
-  writeup: return-series-priorities
-  text: A Cohen extension witnesses consistency of the inner theory. Full current structures give agreement
-    in arithmetic and disagreement in analysis and CH. Row order, singleton selections, omission and
-    finite assignment give the modal, finite and signature conclusions.
-  when:
-    construction: fixed-arithmetic
-- id: fixed-reals
-  choice: uses
-  holds:
-  - necessity-of-analysis
-  - necessary-countable-boolean-completeness-t
-  fails:
-  - non-contingency-of-ch
-  writeup: return-series-priorities
-  text: The collapse changes CH and preserves reals and countable projected families. Reduced scalar
-    bits have countable joins. The two grounds agree on arithmetic and analysis. The same priority,
-    omission, full current graph and finite assignment arguments apply.
-  when:
-    construction: fixed-reals
-- id: countable-inner-model
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  when:
-    construction: [fixed-ch, different-ch, fixed-arithmetic]
-  fails:
-  - countable-boolean-completeness-t
-  text: >-
-    Here the model $M$ of set theory is countable. In the model at the exit, for each successor
-    ordinal $i$ among $M$'s priorities, let $a_i$ be the proposition true at the priority $i$
-    and nowhere else. An upper bound of these, in the model at the exit, is true at every
-    successor priority and is constant from some priority on, and so true from some priority on.
-    Making it false at one large limit priority gives a strictly smaller upper bound. So the
-    $a_i$ have no least upper bound there.
-
-
-    Now consider at the source the propositions that are false at the identity and at every move
-    and have one of the $a_i$ as value at the exit. They are countably many, $M$ being
-    countable, and every set of tuples of entities at the source is the actual extension of a
-    relation; so the property of being one of them exists and is countable. The upper bounds of
-    this property are the propositions whose value at the exit is an upper bound of the $a_i$,
-    and one proposition entails another only if its value at the exit does so. So a least upper
-    bound would have as its value at the exit a least upper bound of the $a_i$. This verdict is
-    pure, so it is not affected by the reinterpretation of Σ used for Independence.
-- id: successor-priorities
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  when:
-    construction: fixed-reals
-  fails:
-  - boolean-completeness-t
-  text: >-
-    For each countable successor ordinal $i$ consider the proposition true at the priority $i$
-    only, with the bottom value at the exit. Every set of propositions at the source is the
-    actual extension of a property. An upper bound of these propositions is true at every
-    successor priority and constant from some priority on, and so true from some priority on.
-    Making it false at one large limit priority gives a strictly smaller upper bound, so there
-    is no least one. This verdict is pure, so it is not affected by the reinterpretation of Σ
-    used for Independence.
+definition: '{{construction}}'
 meets:
-  fixed-ch: The source carries a whole priority model as its second coordinate. Vary its mathematical
-    theory and the comparison of its reals with the outer reals.
   omission-after-fresh-moves: >-
-    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
-    the bounds involved; $X$ is top at the exit. The exit is the same construction inside a
-    model $M$ of set theory, and the argument is repeated in $M$.
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved; $X$ is top at the exit. The exit is the same construction inside a model $M$ of set theory,
+    and the argument is repeated in $M$.
+arguments:
+  - id: common
+    choice: uses
+    writeup: return-series-priorities
+    text: >-
+      The ultrafilter reduces each scalar row to one bit. The first occupied row gives the Grz test and
+      individual rows support atoms. Initial segments give .3. An omission above all the chosen cutoffs
+      proves the finite bound. Full current graphs inside each universe supply the well-orders. Finite
+      avoidance interprets the signature.
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-grz
+      - necessary-axiom-of-infinity-e
+      - independence-signature-r
+      - modal-well-ordering-r
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+  - id: fixed-ch
+    when:
+      construction: fixed-ch
+    choice: uses
+    holds:
+      - non-contingency-of-ch
+    fails:
+      - necessity-of-arithmetic
+    writeup: return-series-priorities
+    text: >-
+      All real structures compute the common CH verdict, whereas Con(T) separates both arithmetic and
+      analysis. The priority and omission arguments apply at both points, with independent well-orders
+      and finite assignment for Independence.
+  - id: different-ch
+    when:
+      construction: different-ch
+    choice: uses
+    fails:
+      - necessity-of-arithmetic
+      - non-contingency-of-ch
+    writeup: return-series-priorities
+    text: >-
+      Single occupied rows yield atoms and initial segments give .3. A least occupied row gives Grz. A
+      second high priority certifies the omission test. Full current graphs compute the mathematics of
+      the respective grounds. Apply finite assignment for Independence.
+  - id: fixed-arithmetic
+    when:
+      construction: fixed-arithmetic
+    choice: uses
+    holds:
+      - necessity-of-arithmetic
+    fails:
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    writeup: return-series-priorities
+    text: >-
+      A Cohen extension witnesses consistency of the inner theory. Full current structures give agreement
+      in arithmetic and disagreement in analysis and CH. Row order, singleton selections, omission and
+      finite assignment give the modal, finite and signature conclusions.
+  - id: fixed-reals
+    when:
+      construction: fixed-reals
+    choice: uses
+    holds:
+      - necessity-of-analysis
+      - necessary-countable-boolean-completeness-t
+    fails:
+      - non-contingency-of-ch
+    writeup: return-series-priorities
+    text: >-
+      The collapse changes CH and preserves reals and countable projected families. Reduced scalar bits
+      have countable joins. The two grounds agree on arithmetic and analysis. The same priority, omission,
+      full current graph and finite assignment arguments apply.
+  - id: countable-inner-model
+    when:
+      construction:
+        - fixed-ch
+        - different-ch
+        - fixed-arithmetic
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Here the model $M$ of set theory is countable. In the model at the exit, for each successor ordinal
+      $i$ among $M$'s priorities, let $a_i$ be the proposition true at the priority $i$ and nowhere else.
+      An upper bound of these, in the model at the exit, is true at every successor priority and is constant
+      from some priority on, and so true from some priority on. Making it false at one large limit priority
+      gives a strictly smaller upper bound. So the $a_i$ have no least upper bound there.
+
+
+      Now consider at the source the propositions that are false at the identity and at every move and
+      have one of the $a_i$ as value at the exit. They are countably many, $M$ being countable, and every
+      set of tuples of entities at the source is the actual extension of a relation; so the property of
+      being one of them exists and is countable. The upper bounds of this property are the propositions
+      whose value at the exit is an upper bound of the $a_i$, and one proposition entails another only
+      if its value at the exit does so. So a least upper bound would have as its value at the exit a least
+      upper bound of the $a_i$. This verdict is pure, so it is not affected by the reinterpretation of
+      Σ used for Independence.
+  - id: successor-priorities
+    when:
+      construction: fixed-reals
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-t
+    text: >-
+      For each countable successor ordinal $i$ consider the proposition true at the priority $i$ only,
+      with the bottom value at the exit. Every set of propositions at the source is the actual extension
+      of a property. An upper bound of these propositions is true at every successor priority and constant
+      from some priority on, and so true from some priority on. Making it false at one large limit priority
+      gives a strictly smaller upper bound, so there is no least one. This verdict is pure, so it is not
+      affected by the reinterpretation of Σ used for Independence.

@@ -1,52 +1,157 @@
 id: free-returns
 name: Freely branching returns
+group: reduced-power-stacks
+settings:
+  domain: symmetric
+parameters:
+  domain:
+    text: The individuals, and the symmetries under which entities have support.
+    generate: true
+    values:
+      symmetric:
+        label: symmetric
+        text: >-
+          Let $D$ be an uncountable set with a distinguished member $*$. An individual is a function from
+          words of letters to $D$; returns act on it as on tables, and an entrance gives it the new value
+          $*$ at the empty word. Individuals and relational entities are admitted when they have a countable
+          support under the permutations of $D$ that fix $*$ ([[external-support]]).
+      singleton:
+        label: singleton
+        text: There is one individual, and all such relational entities are admitted.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Varies [[reduced-power-stack]] by using an ultrafilter and replacing its one return by many
-  independent ones, which serve to realize every possible pattern among the constants. Logical
-  Necessity then holds together with necessary Finite Inextensibility and Finite Weak Rigidity. With
-  uncountably many symmetric individuals Relational Choice fails; with one individual Modal
-  Well-Ordering and Mathematical Possibilism hold.
-group: freely-branching-returns
-settings:
-  domain: symmetric
+  Varies [[reduced-power-stack]] by using an ultrafilter and replacing its one return by many independent
+  ones, which serve to realize every possible pattern among the constants. Logical Necessity then holds
+  together with necessary Finite Inextensibility and Finite Weak Rigidity. With uncountably many symmetric
+  individuals Relational Choice fails; with one individual Modal Well-Ordering and Mathematical Possibilism
+  hold.
+definition: >-
+  There is one [[core-and-stages|stage]]. Let $L$ be a set of at least two letters, one for each way of
+  substituting distinct constants of Σ for the variables of a formula without constants. A relational
+  entity assigns to each finite word $w$ of letters an extension, a set of tuples of entities, and a *forecast*.
+  A forecast assigns extensions to nonempty finite sequences of natural numbers; two are identified when
+  they agree at every nonempty member of some tree of sequences in which the one-step continuations of
+  each member form a set in a fixed free ultrafilter. The actual extension is the one at the empty word.
+
+
+  For each letter $l$ there is a [[loops-and-returns|return]], which gives the part of the table from
+  $l$ on. The [[roots-and-entrances|entrance]] at a number $n$ takes $x$ to an entity which every return
+  takes back to $x$; its extension is the forecast of $x$ at $n$ and the empty word, and its forecast
+  is the part of that forecast beyond $n$. A proposition is necessary when it is true after any number
+  of returns followed by almost any sequence of entrances. The constants are glued: for each formula that
+  is true of some entities, the constants substituted in it have, from the corresponding letter on, the
+  tables of such entities. The model is this structure evaluated as it stands, not an [[action-model|action
+  model]]. {{domain}}
 meets:
   one-individual:
-    when: {domain: singleton}
-    text: >-
-      In this version there is one individual, and only one stage.
+    when:
+      domain: singleton
+    text: In this version there is one individual, and only one stage.
   omission-with-returns: >-
-    The entrances are those of the forecast. After an entrance any letter may be used as the
-    return, since all letters then lead back to the same entity. $X$ omits $b_n$ in the forecast
-    at the one-term sequence $n$, and $T$ omits $x$ after the return.
+    The entrances are those of the forecast. After an entrance any letter may be used as the return, since
+    all letters then lead back to the same entity. $X$ omits $b_n$ in the forecast at the one-term sequence
+    $n$, and $T$ omits $x$ after the return.
   ultrafilter-forecasts: >-
-    The letters are tested individually and the entrances of the forecast through the
-    ultrafilter. In the version with symmetric domains, tables must be fixed by the members of a
-    group that fix a countable set.
+    The letters are tested individually and the entrances of the forecast through the ultrafilter. In
+    the version with symmetric domains, tables must be fixed by the members of a group that fix a countable
+    set.
 arguments:
-- id: truths-restored-by-every-return
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails:
-  - strong-actuality
-  text: >-
-    Let $w$ be any true proposition. After an entrance every return gives $w$ back as it was, so
-    $w$ is true after every single letter. The proposition that is true after one letter and
-    false after another is therefore one that $w$ does not entail after the entrance, nor does
-    it entail its negation. So no true proposition is a strong atom.
+  - id: truths-restored-by-every-return
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - strong-actuality
+    text: >-
+      Let $w$ be any true proposition. After an entrance every return gives $w$ back as it was, so $w$
+      is true after every single letter. The proposition that is true after one letter and false after
+      another is therefore one that $w$ does not entail after the entrance, nor does it entail its negation.
+      So no true proposition is a strong atom.
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: free-returns
+    holds:
+      - logical-necessity-r
+      - necessary-finite-inextensibility-r
+      - necessary-finite-weak-rigidity-r
+      - necessary-axiom-of-infinity-t
+      - necessity-of-second-order-analysis
+      - necessary-actuality
+      - necessary-truth-implies-two-hat-necessity
+      - necessary-intensional-choice-r
+      - necessary-atomicity-r
+    fails:
+      - analytic-necessitism
+      - countable-boolean-completeness-t
+      - mckinsey
+      - modal-dot-two
+      - irrecoverability
+      - two-hat-implies-nd-necessity
+      - self-atoms-are-strong-atoms-t
+      - self-atoms-are-atoms-t
+      - functional-choice-r
+      - atoms-are-self-atoms-t
+    text: >-
+      Returns from a new generic history agree, although arbitrary initial parameters can distinguish
+      their returns. Gluing therefore realizes the signature tests. The common return from a generic history
+      also allows a tester to omit varying instances of any infinite extension.
+  - id: case-symmetric
+    when:
+      domain: symmetric
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: free-returns
+    holds:
+      - necessary-axiom-of-infinity-e
+    fails:
+      - relational-choice-r
+    text: >-
+      The individuals that are constant functions on words, one for each member of $D$, are infinitely
+      many, and every countably supported set of tuples is an actual extension, among them the set of
+      the properties with finite extension. So the individuals are not finite in number. Consider the
+      relation that a property of individuals bears to its instances, or to every individual if it has
+      none. It is serial. A relation choosing one individual for each property would have a countable
+      support. Take two members of $D$ outside it, other than $*$, and the property that has the two constant
+      functions with these values as its only instances now and has none after any move. A permutation
+      exchanging them fixes the property and the choosing relation but not the instance chosen. This refutes
+      Relational Choice.
+  - id: case-singleton
+    when:
+      domain: singleton
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: free-returns
+    holds:
+      - forcing-possibilism
+      - modal-well-ordering-r
+    fails:
+      - possible-infinity-e
+    text: >-
+      There is one individual and all entities of the kind described are admitted. So for each type there
+      is a relation whose extension at every word, and at every place of every forecast, is one fixed
+      well-ordering of the domain, which gives Modal Well-Ordering. For Mathematical Possibilism, only
+      finite algebras are small in the sense required, since rigid properties are finite, and any infinite
+      domain includes a countably infinite set larger than the benchmark and closed under the powers of
+      its smaller, that is finite, subsets. A finite algebra with $n$ atoms is isomorphic to the algebra
+      of propositions entailing the union of $n$ different atoms, and every set of pairs is an actual
+      extension, so some relation gives the isomorphism. There cannot be infinitely many individuals,
+      since at every stage there is one.

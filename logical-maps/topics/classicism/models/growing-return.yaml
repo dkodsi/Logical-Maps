@@ -1,132 +1,122 @@
 id: growing-return
 name: Returns over growing stages
+group: returns-to-a-distinguished-site
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A return from growing stages, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, A return from growing stages, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  The version of [[trivial-returns]] with cyclic loops, but with all the natural numbers as
-  individuals at every site. The return recovers the original root entity, which gives
-  Functional Choice. The sites have finitely many propositions, but unboundedly many, so
-  Potential Infinity of propositions is necessary although no object has infinitely many
-  propositions.
-group: growth-with-returns
-settings:
-  construction:
-    text: >-
-      There are two kinds of object. At $W$ the only loop is the identity. For a size $k$, a
-      positive integer, the loops at $V(k)$ form the cyclic group of order $k$. From $W$ there
-      is an arrow to $V(k)$ for a new size $k$, and from $V(k)$ an arrow back to $W$. Each new
-      size lies in an elementary extension of the universe of sets, and belongs to every set
-      of positive integers of the earlier universe that is large in a fixed free ultrafilter
-      $U$. After a return one is at $W$ as constructed in the enlarged universe, and can go on
-      to a still larger size. The individuals at both kinds of object are the natural numbers
-      of the universe, and the arrows are inclusions on them.
-
-
-      At a relational type an entity of $W$ is an extension at $W$ and the
-      [[reduced-returns|germ]] modulo $U$ of a function giving an extension at $V(y)$ for each
-      size $y$. An entity of $V(k)$ is an arbitrary extension for each loop together with an
-      entity of $W$. The entrance to $V(k)$ gives every loop the value of the germ at $k$ and
-      keeps the original entity of $W$; the return reads that entity. Individual constants
-      denote zero and relational constants top. The model is evaluated at $W$ in the first
-      universe.
+  The version of [[trivial-returns]] with cyclic loops, but with all the natural numbers as individuals
+  at every site. The return recovers the original root entity, which gives Functional Choice. The sites
+  have finitely many propositions, but unboundedly many, so Potential Infinity of propositions is necessary
+  although no object has infinitely many propositions.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-potential-infinity-t
-  - necessary-axiom-of-infinity-e
-  - functional-choice-r
-  - necessary-boolean-completeness-t
-  - modal-well-ordering-r
-  - necessary-modal-dot-three
-  fails:
-  - infinity-t
-  - possible-infinity-t
-  writeup: growing-return
-  text: >-
-    For Functional Choice, choose for each entity $a$ of $W$ one entity $b$ to which the given
-    relation relates it. Let the operation give $a$ the extension of $b$, and at size $k$ give
-    any argument whose return is $a$ the extension that $b$ has at $k$. Since the return
-    recovers $a$, applying the operation to $a$ gives exactly $b$. For Modal Well-Ordering,
-    choose a well-order at $W$ and one at $V(k)$ for each $k$, and use the second family for the
-    germ. There are four propositions at $W$ and $4\cdot 2^k$ at $V(k)$. The property of being a
-    proposition is therefore always finite, in the sense of the universe of the object, and at
-    $W$ there are not five propositions. But each number of an earlier universe counts some
-    property of propositions at a later $V(k)$, so Potential Infinity is necessary. The finite
-    algebras of propositions have least upper bounds for all properties of propositions. The
-    individuals are always all the natural numbers. Of any two arrows from an object one is
-    followed by the other up to a further arrow, which gives .3.
+definition: >-
+  There are two kinds of object. At $W$ the only loop is the identity. For a size $k$, a positive integer,
+  the loops at $V(k)$ form the cyclic group of order $k$. From $W$ there is an arrow to $V(k)$ for a new
+  size $k$, and from $V(k)$ an arrow back to $W$. Each new size lies in an elementary extension of the
+  universe of sets, and belongs to every set of positive integers of the earlier universe that is large
+  in a fixed free ultrafilter $U$. After a return one is at $W$ as constructed in the enlarged universe,
+  and can go on to a still larger size. The individuals at both kinds of object are the natural numbers
+  of the universe, and the arrows are inclusions on them.
+
+
+  At a relational type an entity of $W$ is an extension at $W$ and the [[reduced-returns|germ]] modulo
+  $U$ of a function giving an extension at $V(y)$ for each size $y$. An entity of $V(k)$ is an arbitrary
+  extension for each loop together with an entity of $W$. The entrance to $V(k)$ gives every loop the
+  value of the germ at $k$ and keeps the original entity of $W$; the return reads that entity. Individual
+  constants denote zero and relational constants top. The model is evaluated at $W$ in the first universe.
 meets:
   actual-world-regained-at-a-loss: >-
-    At the root let $a$ be true there and empty at every site. At a site let $v$ be true in
-    every part that belongs to the site and empty in the part that is an entity of the root. The
-    return is the only way in which $a$ becomes true again, and there $v$ has become empty.
+    At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part
+    that belongs to the site and empty in the part that is an entity of the root. The return is the only
+    way in which $a$ becomes true again, and there $v$ has become empty.
   undivided-actual-world-everywhere: >-
-    At the root let $a$ be true there and empty at every site. After an entrance it is true
-    again only after a return, and every return gives back the same root entity, so no
-    proposition is true after one and false after another. At $V(k)$ take the proposition true
-    at the identity alone and empty in the part that is an entity of $W$. After a loop it is
-    true again only at the inverse loop, and after the return never.
+    At the root let $a$ be true there and empty at every site. After an entrance it is true again only
+    after a return, and every return gives back the same root entity, so no proposition is true after
+    one and false after another. At $V(k)$ take the proposition true at the identity alone and empty in
+    the part that is an entity of $W$. After a loop it is true again only at the inverse loop, and after
+    the return never.
   isomorphism-changes-a-truth-somewhere: >-
-    For $k\ge2$ the loops at $V(k)$ form a cyclic group, and an entity there assigns an
-    arbitrary extension to each. The operator holds, at every loop, of the propositions true at
-    every loop, and as an entity of $W$ it holds at every world of the true propositions.
+    For $k\ge2$ the loops at $V(k)$ form a cyclic group, and an entity there assigns an arbitrary extension
+    to each. The operator holds, at every loop, of the propositions true at every loop, and as an entity
+    of $W$ it holds at every world of the true propositions.
   every-move-undone: >-
-    From every site a return leads to the root and gives back the entity one started from, or
-    its diagonal image in an ultrapower.
+    From every site a return leads to the root and gives back the entity one started from, or its diagonal
+    image in an ultrapower.
   omission-with-returns-here: >-
-    The entrances lead to the stages $V(k)$ for the sizes $k$ allowed by $U$, and the return
-    reads the root entity. The omissions are given by a function of the size: at size $y$ omit,
-    at every loop, the images of $b_y$ under the loops. By Łoś's theorem the conclusion for
-    almost all sizes of the original universe carries over to the sizes that are used.
+    The entrances lead to the stages $V(k)$ for the sizes $k$ allowed by $U$, and the return reads the
+    root entity. The omissions are given by a function of the size: at size $y$ omit, at every loop, the
+    images of $b_y$ under the loops. By Łoś's theorem the conclusion for almost all sizes of the original
+    universe carries over to the sizes that are used.
   recovering-returns: >-
-    The extensions at the stages are given by any function of the size, and the return reads the
-    root entity, which the loops leave unchanged.
+    The extensions at the stages are given by any function of the size, and the return reads the root
+    entity, which the loops leave unchanged.
   loops-and-one-return: >-
-    *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples $\bar
-    x_1,\bar x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances, indexed by
-    the sizes. For each $k$, at almost every index $i$ the transports of $\bar x_1,\dots,\bar
-    x_k$ along $H_i$ are in the extension of $F$ and are taken back to $\bar x_1,\dots,\bar x_k$
-    by the return. Let $k(i)$ be the largest $k\le i$ of which this is so; it exceeds any given
-    number at almost every $i$. Let $X$ hold of everything, except that at the $i$th site (at
-    every loop) it lacks the transport of $\bar x_{k(i)}$. Any given $\bar x$ is taken back to
-    itself at almost every $i$, and is $\bar x_{k(i)}$ at almost none; so $X$ necessarily holds
-    of it. But $F$ does not entail $X$, since at almost every site it holds of the transport of
-    $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension at each loop with an arbitrary
-    root entity, which is what the return reads and which the loops leave alone. The return goes
-    to a root of the same kind in the enlarged universe, where the original individuals and
-    entities are included. At later roots and stages everything holds in the sense of their own
-    universe, by elementarity.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    *Finite extensions.* Let $F$ be weakly rigid at the root, and suppose distinct tuples $\bar x_1,\bar
+    x_2,\dots$ were in its actual extension. Write $H_i$ for the entrances, indexed by the sizes. For
+    each $k$, at almost every index $i$ the transports of $\bar x_1,\dots,\bar x_k$ along $H_i$ are in
+    the extension of $F$ and are taken back to $\bar x_1,\dots,\bar x_k$ by the return. Let $k(i)$ be
+    the largest $k\le i$ of which this is so; it exceeds any given number at almost every $i$. Let $X$
+    hold of everything, except that at the $i$th site (at every loop) it lacks the transport of $\bar
+    x_{k(i)}$. Any given $\bar x$ is taken back to itself at almost every $i$, and is $\bar x_{k(i)}$
+    at almost none; so $X$ necessarily holds of it. But $F$ does not entail $X$, since at almost every
+    site it holds of the transport of $\bar x_{k(i)}$. *Sites.* An entity is an arbitrary extension at
+    each loop with an arbitrary root entity, which is what the return reads and which the loops leave
+    alone. The return goes to a root of the same kind in the enlarged universe, where the original individuals
+    and entities are included. At later roots and stages everything holds in the sense of their own universe,
+    by elementarity.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   finite-propositions-boolean: >-
-    The propositions of a stage are finite in number in the universe of that stage, and
-    extensions there are sets of that universe; at the root they are finite in number.
+    The propositions of a stage are finite in number in the universe of that stage, and extensions there
+    are sets of that universe; at the root they are finite in number.
   powerset-coordinates-atomic-everywhere: >-
-    A relational entity at the root is an arbitrary extension with a germ, modulo an
-    ultrafilter, of extensions at the sites: a powerset times an ultraproduct of powersets. At a
-    stage it is an arbitrary extension in the universe of that stage, with a germ and an entity
-    of the root.
+    A relational entity at the root is an arbitrary extension with a germ, modulo an ultrafilter, of extensions
+    at the sites: a powerset times an ultraproduct of powersets. At a stage it is an arbitrary extension
+    in the universe of that stage, with a germ and an entity of the root.
   supported-extensions-in-agreeing-universes: >-
-    At $W$ and at each stage the actual extension of an entity may be any set of tuples, in the
-    universe at $W$ and in the stage's universe at $V(k)$. The group is trivial. These universes
-    are successive elementary extensions, and so have the same analytical truths.
+    At $W$ and at each stage the actual extension of an entity may be any set of tuples, in the universe
+    at $W$ and in the stage's universe at $V(k)$. The group is trivial. These universes are successive
+    elementary extensions, and so have the same analytical truths.
   infinite-rigid-relation-somewhere: >-
-    At a site fix an entity $x$ of the root of a type at which the site has infinitely many
-    extensions. The relation holds there, and after any loop, of the entities of the site with
-    root value $x$; at the root and beyond, of the images of $x$ alone. Extensions at the site
-    are arbitrary.
+    At a site fix an entity $x$ of the root of a type at which the site has infinitely many extensions.
+    The relation holds there, and after any loop, of the entities of the site with root value $x$; at
+    the root and beyond, of the images of $x$ alone. Extensions at the site are arbitrary.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+      - necessary-axiom-of-infinity-e
+      - functional-choice-r
+      - necessary-boolean-completeness-t
+      - modal-well-ordering-r
+      - necessary-modal-dot-three
+    fails:
+      - infinity-t
+      - possible-infinity-t
+    writeup: growing-return
+    text: >-
+      For Functional Choice, choose for each entity $a$ of $W$ one entity $b$ to which the given relation
+      relates it. Let the operation give $a$ the extension of $b$, and at size $k$ give any argument whose
+      return is $a$ the extension that $b$ has at $k$. Since the return recovers $a$, applying the operation
+      to $a$ gives exactly $b$. For Modal Well-Ordering, choose a well-order at $W$ and one at $V(k)$
+      for each $k$, and use the second family for the germ. There are four propositions at $W$ and $4\cdot
+      2^k$ at $V(k)$. The property of being a proposition is therefore always finite, in the sense of
+      the universe of the object, and at $W$ there are not five propositions. But each number of an earlier
+      universe counts some property of propositions at a later $V(k)$, so Potential Infinity is necessary.
+      The finite algebras of propositions have least upper bounds for all properties of propositions.
+      The individuals are always all the natural numbers. Of any two arrows from an object one is followed
+      by the other up to a further arrow, which gives .3.

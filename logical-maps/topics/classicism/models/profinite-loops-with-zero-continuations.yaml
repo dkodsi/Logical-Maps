@@ -1,107 +1,104 @@
 id: profinite-loops-with-zero-continuations
 name: Profinite loops with zero continuations
+group: locally-constant-families
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Selection and the loss of atomicity after transport,
-  24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Selection and the loss of atomicity after transport,
+    24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A category in which any two noninvertible steps lead to the same place. It is designed to combine .2 and B
-  for the signature with Atomlessness: the common continuation is an arrow in a Cantor family, so it does
-  not contribute an atom at $R$. At $D$ the zero loop is isolated and does give an atom, which divides after
-  that very loop, so it is not a self-atom.
-group: entrances-indexed-by-nonisolated-points
-settings:
-  construction: >-
-    There are two objects $R$ and $D$ and one individual. The loops at $R$ are the elements of the Cantor
-    group $G$ of infinite binary sequences, which are invertible, and further loops indexed by the points of
-    a Cantor space $K$. The arrows from $R$ to $D$ are also indexed by $K$. There is one arrow from $D$ to
-    $R$, and one loop $z$ at $D$ besides its identity. Let $0$ be a point of $K$; the loop and the arrow to
-    $D$ with index $0$, the arrow from $D$ to $R$, and $z$ are called zeros. Following or preceding another
-    arrow by an element of $G$ does not change it, and the composite of any two noninvertible arrows is the
-    zero with the appropriate source and target. An entity of relational type is any assignment of
-    extensions to the arrows out of its object that is locally constant on $G$ and on each copy of $K$.
-    Constants of Σ denote the individual and top relations. Evaluate at $R$.
+  A category in which any two noninvertible steps lead to the same place. It is designed to combine .2
+  and B for the signature with Atomlessness: the common continuation is an arrow in a Cantor family, so
+  it does not contribute an atom at $R$. At $D$ the zero loop is isolated and does give an atom, which
+  divides after that very loop, so it is not a self-atom.
 sigma_scope: any Σ
+definition: >-
+  There are two objects $R$ and $D$ and one individual. The loops at $R$ are the elements of the Cantor
+  group $G$ of infinite binary sequences, which are invertible, and further loops indexed by the points
+  of a Cantor space $K$. The arrows from $R$ to $D$ are also indexed by $K$. There is one arrow from $D$
+  to $R$, and one loop $z$ at $D$ besides its identity. Let $0$ be a point of $K$; the loop and the arrow
+  to $D$ with index $0$, the arrow from $D$ to $R$, and $z$ are called zeros. Following or preceding another
+  arrow by an element of $G$ does not change it, and the composite of any two noninvertible arrows is
+  the zero with the appropriate source and target. An entity of relational type is any assignment of extensions
+  to the arrows out of its object that is locally constant on $G$ and on each copy of $K$. Constants of
+  Σ denote the individual and top relations. Evaluate at $R$.
 meets:
-  one-individual: >-
-    There is one individual at every object.
+  one-individual: There is one individual at every object.
   sigma-top: >-
-    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
-    one individual, so a sentence it occurs in is equivalent at every world to its universal
-    generalization, and the arguments using this condition are unaffected.
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the one
+    individual, so a sentence it occurs in is equivalent at every world to its universal generalization,
+    and the arguments using this condition are unaffected.
   extensionally-full: >-
-    At every object the actual extension of an entity is unrestricted; only its extensions at other
-    arrows are constrained.
+    At every object the actual extension of an entity is unrestricted; only its extensions at other arrows
+    are constrained.
   codomain-intensions: >-
-    An assignment of extensions depending only on the target of the arrow is constant on every
-    indexed family, so it satisfies the condition on that family.
-  directed-arrows-everywhere: >-
-    Any two arrows followed by suitable noninvertible arrows to $R$ give the same zero.
-  recurrent-proposition: >-
-    Half of $G$, with everything else false.
+    An assignment of extensions depending only on the target of the arrow is constant on every indexed
+    family, so it satisfies the condition on that family.
+  directed-arrows-everywhere: Any two arrows followed by suitable noninvertible arrows to $R$ give the
+    same zero.
+  recurrent-proposition: Half of $G$, with everything else false.
   split-proposition: >-
-    A clopen neighbourhood of 0 among the noninvertible loops at $R$, and nothing among the arrows
-    to $D$.
+    A clopen neighbourhood of 0 among the noninvertible loops at $R$, and nothing among the arrows to
+    $D$.
   crossing-persistent-propositions: >-
-    Clopen neighbourhoods of two different points of $K$, each with neighbourhoods of the zeros
-    added.
-  finitely-many-propositions-somewhere: >-
-    Eight at $D$, which has three arrows out.
+    Clopen neighbourhoods of two different points of $K$, each with neighbourhoods of the zeros added.
+  finitely-many-propositions-somewhere: Eight at $D$, which has three arrows out.
   infinitely-many-propositions: >-
-    For each clopen subset of the group of invertible loops there is a proposition true just at the
-    loops in it.
-  infinitely-many-propositions-eventually-everywhere: >-
-    Every object has an arrow to $R$, where the clopen sets of loops give infinitely many.
+    For each clopen subset of the group of invertible loops there is a proposition true just at the loops
+    in it.
+  infinitely-many-propositions-eventually-everywhere: Every object has an arrow to $R$, where the clopen
+    sets of loops give infinitely many.
   finite-extension-properties-everywhere: >-
-    At every object an entity may have any actual extension, so in particular the property holding
-    just of the entities with a finite extension is available there.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At every object an entity may have any actual extension, so in particular the property holding just
+    of the entities with a finite extension is available there.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   arrows-back-fixing-names: >-
-    There is an arrow from $D$ back to $R$. There is one individual, relational constants denote
-    top, and top is carried to top by every arrow.
+    There is an arrow from $D$ back to $R$. There is one individual, relational constants denote top,
+    and top is carried to top by every arrow.
   countable-family-without-join: >-
-    Let $p_n$ be true at the arrows from $R$ to $D$ whose sequence begins with exactly $2n$
-    zeros, and false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely
-    many digits, say the first $m$, so it is true at all of these whose sequence begins with $m$
-    zeros. Let $r$ be true at those whose sequence begins with exactly $2m+1$ zeros. Identify
-    $K$ with the set of binary sequences. Any set of tuples may be the actual extension of an
-    admitted entity here, so the property and the pairing with numerals are in the domain.
+    Let $p_n$ be true at the arrows from $R$ to $D$ whose sequence begins with exactly $2n$ zeros, and
+    false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely many digits, say the
+    first $m$, so it is true at all of these whose sequence begins with $m$ zeros. Let $r$ be true at
+    those whose sequence begins with exactly $2m+1$ zeros. Identify $K$ with the set of binary sequences.
+    Any set of tuples may be the actual extension of an admitted entity here, so the property and the
+    pairing with numerals are in the domain.
   atom-divided-where-true-somewhere: >-
-    At $D$ take $k=z$, the loop other than the identity. It makes up a proposition by itself,
-    $z\circ z=z$, and another proposition is true at the identity and not at $z$.
+    At $D$ take $k=z$, the loop other than the identity. It makes up a proposition by itself, $z\circ
+    z=z$, and another proposition is true at the identity and not at $z$.
   truth-regained-after-losses: >-
-    Take $p$ to be true at the arrows to $R$ and false at those to $D$. From any $p$-world go to
-    $D$: $p$ is false there, the truth that holds only at the invertible loops from that world
-    is lost for good, and the arrow from $D$ to $R$ makes $p$ true again.
+    Take $p$ to be true at the arrows to $R$ and false at those to $D$. From any $p$-world go to $D$:
+    $p$ is false there, the truth that holds only at the invertible loops from that world is lost for
+    good, and the arrow from $D$ to $R$ makes $p$ true again.
   untransported-proposition: >-
-    At the loops indexed by $K$, the property of having the same truth value at all the
-    invertible loops. Since $gk=k$ for $g\in G$ and such a loop $k$, every transport has it,
-    while a proposition true at half of $G$ lacks it. The property holds of everything at the
-    other arrows.
+    At the loops indexed by $K$, the property of having the same truth value at all the invertible loops.
+    Since $gk=k$ for $g\in G$ and such a loop $k$, every transport has it, while a proposition true at
+    half of $G$ lacks it. The property holds of everything at the other arrows.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - atomlessness
-  - modal-dot-two
-  - necessary-vicinity
-  - signature-b-r
-  - intensional-choice-r
-  fails:
-  - necessary-atoms-are-self-atoms-t
-  writeup: profinite-loops-with-zero-continuations
-  text: The construction verifies Atomlessness, .2, □Vicinity, B for sentences of Σ, Intensional Choice.
-    It refutes □Atoms are self-atoms (type t).
+  - id: construction
+    choice: uses
+    holds:
+      - atomlessness
+      - modal-dot-two
+      - necessary-vicinity
+      - signature-b-r
+      - intensional-choice-r
+    fails:
+      - necessary-atoms-are-self-atoms-t
+    writeup: profinite-loops-with-zero-continuations
+    text: >-
+      The construction verifies Atomlessness, .2, □Vicinity, B for sentences of Σ, Intensional Choice.
+      It refutes □Atoms are self-atoms (type t).

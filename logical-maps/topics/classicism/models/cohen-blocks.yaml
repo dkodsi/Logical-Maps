@@ -5,150 +5,143 @@ certificate:
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Boolean completeness and a change of analysis without atoms,
-  24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Boolean completeness and a change of analysis without atoms,
+    24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A [[symmetry-constraint|symmetric ideally-full]] model on all maps of a countable set, to
-  which arrows into Cohen extensions of the ground universe are added. Finite pins and full
-  symmetry give □Boolean Completeness and □Atomlessness, and the new reals at the later objects
-  make Necessity of Analysis and Non-contingency of CH fail.
-group: entrances-through-forcing-extensions
-settings:
-  construction:
-    text: >-
-      Let $M$ be a countable transitive model of enough of ZFC together with $V=L$, and consider
-      the forcing that adds $\aleph_2$ Cohen reals to $M$. There is a base object $a$, whose
-      domains are built in $M$, and for each $M$-generic $G$ an object $b_G$, whose domains are
-      built in the same way in $M[G]$. Let $D$ be a countably infinite set, used only to index
-      arrows.
-
-
-      The arrows $a\to a$ are all maps $D\to D$ in $M$. The arrows $b_G\to b_G$, and also the
-      arrows $a\to b_G$, are all maps $D\to D$ in $M[G]$. Composition is composition of maps,
-      and nothing leads back from $b_G$ to $a$. The individuals are the natural numbers at every
-      object, and every arrow fixes them.
-
-
-      At $b_G$ a relational entity assigns to each map $h$ an extension at $h$, subject to two
-      conditions: it is [[pinning|finitely pinned]] (for some finite $S\subseteq D$, its
-      extension at $h$ depends only on the restriction of $h$ to $S$), and it is
-      [[symmetry-constraint|symmetric]] under the permutations of $D$. At $a$ a relational
-      entity has two parts. The first gives its extensions at the arrows $a\to a$, subject to
-      the same conditions. The second is a forcing name in $M$ which specifies, uniformly in
-      $G$, its extensions at the arrows $a\to b_G$; it must be symmetric, with a finite pin, and
-      unchanged when finitely many bits of the Cohen reals are flipped.
-
-
-      The model is evaluated at the identity of $a$. Constants of type $e$ denote zero, and
-      relational constants denote the top element of their type.
+  A [[symmetry-constraint|symmetric ideally-full]] model on all maps of a countable set, to which arrows
+  into Cohen extensions of the ground universe are added. Finite pins and full symmetry give □Boolean
+  Completeness and □Atomlessness, and the new reals at the later objects make Necessity of Analysis and
+  Non-contingency of CH fail.
 sigma_scope: any Σ
+definition: >-
+  Let $M$ be a countable transitive model of enough of ZFC together with $V=L$, and consider the forcing
+  that adds $\aleph_2$ Cohen reals to $M$. There is a base object $a$, whose domains are built in $M$,
+  and for each $M$-generic $G$ an object $b_G$, whose domains are built in the same way in $M[G]$. Let
+  $D$ be a countably infinite set, used only to index arrows.
+
+
+  The arrows $a\to a$ are all maps $D\to D$ in $M$. The arrows $b_G\to b_G$, and also the arrows $a\to
+  b_G$, are all maps $D\to D$ in $M[G]$. Composition is composition of maps, and nothing leads back from
+  $b_G$ to $a$. The individuals are the natural numbers at every object, and every arrow fixes them.
+
+
+  At $b_G$ a relational entity assigns to each map $h$ an extension at $h$, subject to two conditions:
+  it is [[pinning|finitely pinned]] (for some finite $S\subseteq D$, its extension at $h$ depends only
+  on the restriction of $h$ to $S$), and it is [[symmetry-constraint|symmetric]] under the permutations
+  of $D$. At $a$ a relational entity has two parts. The first gives its extensions at the arrows $a\to
+  a$, subject to the same conditions. The second is a forcing name in $M$ which specifies, uniformly in
+  $G$, its extensions at the arrows $a\to b_G$; it must be symmetric, with a finite pin, and unchanged
+  when finitely many bits of the Cohen reals are flipped.
+
+
+  The model is evaluated at the identity of $a$. Constants of type $e$ denote zero, and relational constants
+  denote the top element of their type.
 meets:
   finite-extension-properties-everywhere: >-
-    The property that holds at each arrow of just the entities with a finite extension there has
-    empty pin, and is unchanged by the permutations of $D$ and by flipping bits; and $M$ and $M[G]$
-    agree about which of their sets are finite.
-  infinitely-many-individuals-everywhere: >-
-    The individuals are the natural numbers at every object.
+    The property that holds at each arrow of just the entities with a finite extension there has empty
+    pin, and is unchanged by the permutations of $D$ and by flipping bits; and $M$ and $M[G]$ agree about
+    which of their sets are finite.
+  infinitely-many-individuals-everywhere: The individuals are the natural numbers at every object.
   infinitely-many-propositions-everywhere: >-
-    For any two members $x$ and $y$ of $D$ there is the proposition true at the maps $h$ with
-    $h(x)=h(y)$, and these are distinct.
+    For any two members $x$ and $y$ of $D$ there is the proposition true at the maps $h$ with $h(x)=h(y)$,
+    and these are distinct.
   bounded-rank-on-finite-sets-everywhere: >-
-    The points are the members of $D$. For a finite set $N$ of them, let the rank of a map $h$ be
-    $|N|-|h[N]|$, increased by $|N|+1$ if $h$ is an arrow from $a$ to some $b_G$. The rank never
-    falls. If $m\circ h$ has the same rank as $h$, then the two identify the same members of $N$ and
-    have the same target or both lie at $b_G$, so on $N$ they differ by a permutation of $D$.
+    The points are the members of $D$. For a finite set $N$ of them, let the rank of a map $h$ be $|N|-|h[N]|$,
+    increased by $|N|+1$ if $h$ is an arrow from $a$ to some $b_G$. The rank never falls. If $m\circ h$
+    has the same rank as $h$, then the two identify the same members of $N$ and have the same target or
+    both lie at $b_G$, so on $N$ they differ by a permutation of $D$.
   symmetric-dead-end-everywhere: >-
-    A constant map into some $b_G$. Any map following it gives again a constant map, which differs
-    from it by a permutation of $D$.
+    A constant map into some $b_G$. Any map following it gives again a constant map, which differs from
+    it by a permutation of $D$.
   crossing-persistent-propositions: >-
-    For four different members $1,2,3,4$ of $D$, the propositions true at the maps with $h(1)=h(2)$
-    and at the maps with $h(3)=h(4)$. Once two members have been identified they remain so.
+    For four different members $1,2,3,4$ of $D$, the propositions true at the maps with $h(1)=h(2)$ and
+    at the maps with $h(3)=h(4)$. Once two members have been identified they remain so.
   moved-instances: >-
-    $F$ holds, at every arrow, of the propositions that $x$ and $y$ have the same image, for
-    $x\ne y$ in $D$. Given $N$, let $h:a\to a$ send all of $N$ to one point. A permutation of
-    $D$ that fixes this point moves the pair $\{x,y\}$.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $F$ holds, at every arrow, of the propositions that $x$ and $y$ have the same image, for $x\ne y$
+    in $D$. Given $N$, let $h:a\to a$ send all of $N$ to one point. A permutation of $D$ that fixes this
+    point moves the pair $\{x,y\}$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   pin-amalgamation: >-
-    Pins are the finite subsets of $D$. At $a$ count the arrows $a\to b_G$ as ordinary arrows
-    labelled by $G$, and at $b_G$ all arrows are ordinary. If a property at $a$ has a finite pin
-    $S$, the union of the names of its instances over the arrows that agree on $S$ is a name in
-    $M$ with pin $S$, symmetric and unchanged when finitely many bits are flipped. Given $f$ and
-    $k$ that agree on $S$, and finite $T,U\supseteq S$, let $\pi$ be a permutation of $D$ that
-    fixes $S$ and moves $U\setminus S$ off $T$, and let $a$ agree with $f$ on $T$ and with
-    $k\pi^{-1}$ on $\pi[U]$; then $a\pi$ agrees with $k$ on $U$.
+    Pins are the finite subsets of $D$. At $a$ count the arrows $a\to b_G$ as ordinary arrows labelled
+    by $G$, and at $b_G$ all arrows are ordinary. If a property at $a$ has a finite pin $S$, the union
+    of the names of its instances over the arrows that agree on $S$ is a name in $M$ with pin $S$, symmetric
+    and unchanged when finitely many bits are flipped. Given $f$ and $k$ that agree on $S$, and finite
+    $T,U\supseteq S$, let $\pi$ be a permutation of $D$ that fixes $S$ and moves $U\setminus S$ off $T$,
+    and let $a$ agree with $f$ on $T$ and with $k\pi^{-1}$ on $\pi[U]$; then $a\pi$ agrees with $k$ on
+    $U$.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-boolean-completeness-r
-  - necessary-atomlessness
-  - necessary-axiom-of-infinity-e
-  - necessary-modal-dot-two
-  - necessary-grz
-  fails:
-  - non-contingency-of-ch
-  - necessity-of-analysis
-  - pure-b-r
-  writeup: cohen-blocks
-  text: Use symmetry outside a support for the scalar operations. At the exits the available subsets
-    of the natural numbers change, allowing different conclusions about real structures.
-- id: moving-a-pair-of-points
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - intensional-choice-r
-  text: >-
-    Intensional Choice fails. For different members $x,y$ of $D$ let $e_{xy}$ be the proposition
-    true at the maps that give $x$ and $y$ the same value. Let $F$ hold, at every arrow, of just the
-    propositions $e_{xy}$ with $x\ne y$, taken at the target of that arrow. It has empty pin and is
-    symmetric, and necessarily it has instances. Suppose that $G$ entails $F$ and necessarily has
-    exactly one instance, and let the finite set $N$ pin $G$. Let $h:D\to D$ be a map in $M$ that
-    sends all of $N$ to one point $d$ and is onto. After $h$ the entity $G$ is pinned by $\{d\}$, so
-    its extension there is unchanged by every permutation of $D$ that fixes $d$. Its one instance
-    there is some $e_{xy}$, and $x$ or $y$ differs from $d$. A permutation that fixes $d$ and moves
-    that point to a point other than $d$, $x$ and $y$ carries $e_{xy}$ to a different proposition,
-    which is then also an instance of $G$, a contradiction.
-- id: propositions-lift
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-barcan-t
-  text: >-
-    Barcan holds necessarily for propositions. Let $h$ be an arrow, $q$ a proposition at its target,
-    and $X$ a property at its source, pinned by the finite set $N$, that every proposition there
-    necessarily has. Some map $h'$ with the same source and target as $h$ agrees with $h$ on $N$ and
-    is onto; so $X$ becomes the same entity after $h'$ as after $h$. Let $s$ be a map with $h's=1$.
-    Let $p$ be the proposition at the source that is true at $k$ just when $q$ is true at $ks$. It
-    is symmetric and pinned by $s[S]$, where the finite set $S$ pins $q$, and it becomes $q$ after
-    $h'$. It is admitted even if $h$ is an arrow from $a$ to some $b_G$: since $q$ is symmetric, the
-    truth value of $p$ at $k$ depends only on which members of the finite set $s[S]$ are identified
-    by $k$, so $p$ is given by a finite list of partitions of $s[S]$, which belongs to $M$ and
-    involves no bit of the Cohen reals. Since $p$ necessarily has $X$, $q$ has $X$ after $h'$, and
-    hence after $h$.
-- id: new-reals
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - barcan-relational
-  text: >-
-    Let $T$ be the property of properties of numbers that holds, at each arrow, of just those whose
-    extension at that arrow is a set belonging to $M$. It has empty pin, is symmetric, and is
-    unchanged when bits are flipped. Every property $Y$ of numbers at $a$ necessarily has $T$. For
-    after an arrow into some $b_G$, whether $Y$ holds of a number is settled, for each of the
-    finitely many ways in which members of the pin of $Y$ can be identified, by a name that no flip
-    of finitely many bits changes; so its Boolean value is top or bottom, and the extension of $Y$
-    belongs to $M$. But at $b_G$ there is a property that holds, at every arrow, of just the numbers
-    in a set that is not in $M$, and it lacks $T$. So Barcan fails for properties of numbers.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-r
+      - necessary-atomlessness
+      - necessary-axiom-of-infinity-e
+      - necessary-modal-dot-two
+      - necessary-grz
+    fails:
+      - non-contingency-of-ch
+      - necessity-of-analysis
+      - pure-b-r
+    writeup: cohen-blocks
+    text: >-
+      Use symmetry outside a support for the scalar operations. At the exits the available subsets of
+      the natural numbers change, allowing different conclusions about real structures.
+  - id: moving-a-pair-of-points
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - intensional-choice-r
+    text: >-
+      Intensional Choice fails. For different members $x,y$ of $D$ let $e_{xy}$ be the proposition true
+      at the maps that give $x$ and $y$ the same value. Let $F$ hold, at every arrow, of just the propositions
+      $e_{xy}$ with $x\ne y$, taken at the target of that arrow. It has empty pin and is symmetric, and
+      necessarily it has instances. Suppose that $G$ entails $F$ and necessarily has exactly one instance,
+      and let the finite set $N$ pin $G$. Let $h:D\to D$ be a map in $M$ that sends all of $N$ to one
+      point $d$ and is onto. After $h$ the entity $G$ is pinned by $\{d\}$, so its extension there is
+      unchanged by every permutation of $D$ that fixes $d$. Its one instance there is some $e_{xy}$, and
+      $x$ or $y$ differs from $d$. A permutation that fixes $d$ and moves that point to a point other
+      than $d$, $x$ and $y$ carries $e_{xy}$ to a different proposition, which is then also an instance
+      of $G$, a contradiction.
+  - id: propositions-lift
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-barcan-t
+    text: >-
+      Barcan holds necessarily for propositions. Let $h$ be an arrow, $q$ a proposition at its target,
+      and $X$ a property at its source, pinned by the finite set $N$, that every proposition there necessarily
+      has. Some map $h'$ with the same source and target as $h$ agrees with $h$ on $N$ and is onto; so
+      $X$ becomes the same entity after $h'$ as after $h$. Let $s$ be a map with $h's=1$. Let $p$ be the
+      proposition at the source that is true at $k$ just when $q$ is true at $ks$. It is symmetric and
+      pinned by $s[S]$, where the finite set $S$ pins $q$, and it becomes $q$ after $h'$. It is admitted
+      even if $h$ is an arrow from $a$ to some $b_G$: since $q$ is symmetric, the truth value of $p$ at
+      $k$ depends only on which members of the finite set $s[S]$ are identified by $k$, so $p$ is given
+      by a finite list of partitions of $s[S]$, which belongs to $M$ and involves no bit of the Cohen
+      reals. Since $p$ necessarily has $X$, $q$ has $X$ after $h'$, and hence after $h$.
+  - id: new-reals
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - barcan-relational
+    text: >-
+      Let $T$ be the property of properties of numbers that holds, at each arrow, of just those whose
+      extension at that arrow is a set belonging to $M$. It has empty pin, is symmetric, and is unchanged
+      when bits are flipped. Every property $Y$ of numbers at $a$ necessarily has $T$. For after an arrow
+      into some $b_G$, whether $Y$ holds of a number is settled, for each of the finitely many ways in
+      which members of the pin of $Y$ can be identified, by a name that no flip of finitely many bits
+      changes; so its Boolean value is top or bottom, and the extension of $Y$ belongs to $M$. But at
+      $b_G$ there is a property that holds, at every arrow, of just the numbers in a set that is not in
+      $M$, and it lacks $T$. So Barcan fails for properties of numbers.

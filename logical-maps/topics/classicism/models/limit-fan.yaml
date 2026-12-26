@@ -1,326 +1,903 @@
 id: limit-fan
 name: Fan with an ultrafilter limit
-certificate:
-  source_id: misc
-  produced_by: OpenAI Codex, prompted by Daniel Kodsi, for the single and paired settings.
-    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, for the four extensions, finite support and the finite middle.
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
-  checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the single and paired cases, 24 December 2026
-  date: '2026-12-24'
-sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A fan with an extra terminal observation, 24 December 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Three rigidity separations, §§1, 3, 4 and 6, 25 December 2026.
-- OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, Three-object chain into a diagonal ultrapower and Stone terminals with infinite individuals, 26 November 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Supported entrance to a full fan, 25 December 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, A finite layer before an infinite terminal, 25 December 2026.
-source_names:
-- OpenAI via Kodsi, 24 Dec
-- New R-to-T via Kodsi, 25 Dec
-- Astra via Kodsi, 26 Nov
-- New R-to-T via Kodsi, 25 Dec
-- New R-to-T via Kodsi, 25 Dec
-references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-sigma_scope: any Σ
-purpose: >-
-  A restriction of the full model on a countable fan of sinks, compare
-  [[countable-terminal-fan-new-individual]], in which a value at a limit arrow is computed from
-  the others. It is designed to combine Modal Well-Ordering, □Weak Rigid Comprehension and □Strong
-  Atomicity with the failure of Tame Rigidity, Rigid Power and Weakly Rigid Power. The variants
-  change the sink so that Second-Order Analytic Necessitism or Mathematical Possibilism holds, or
-  add a root at which Rigid Comprehension or both power principles hold while □Tame Rigidity still
-  fails.
-meets:
-  ordinary-terminal: All exits in the fan use one terminal domain, even before taking an ultrapower of the whole fan.
-  extensionally-full:
-    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
-    text: >-
-      At every object every set of tuples, with finite support or without, is an actual
-      extension: the conditions concern only extensions at other arrows.
-  codomain-intensions:
-    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
-    text: >-
-      An entity whose extension at an arrow depends only on the target has the same whole
-      value along all the arrows to $T$, the limit arrow included, and that value is fixed
-      by any loops at $T$; so every condition holds. (Stone catalogue: the sinks of the
-      catalogue have the same domains and only identities as loops, so count them as one
-      object with an arrow for each point; this changes no domain at the other objects. The
-      entity then has a constant family of values there.)
-  one-individual:
-    when: {limit: [single, paired, integer, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      There is one individual at each object.
-  infinitely-many-propositions:
-    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      For each number, the proposition true just at the arrows to a sink with that index,
-      with any loops after them. (With homogeneous entrances: for each copy, the proposition
-      true just at the arrows to its sink. With an internal middle: the images of the
-      propositions of the fan under the diagonal embedding.)
-  infinitely-many-propositions-everywhere:
-    when: {limit: integer}
-    text: >-
-      At $W$ and $V$, for each number, the proposition true just at the arrows to $T$ with
-      that index; at $T$, every set of integers.
-  infinitely-many-individuals:
-    when: {limit: stone}
-    text: >-
-      The individuals are the natural numbers at every object.
-  infinitely-many-individuals-everywhere:
-    when: {limit: stone}
-    text: >-
-      The individuals are the natural numbers at every object.
-  finite-extension-properties-everywhere:
-    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
-    text: >-
-      By extensional fullness at every object: the property of having a finite extension
-      there is the actual extension of an entity, and the singleton of an entity is
-      available, so identity is literal.
-  finitely-many-propositions-somewhere:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      The sink (with an internal middle, its ultrapower) has only its identity as a loop, so
-      it has two propositions.
-  boundedly-many-propositions-somewhere:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      The sink (with an internal middle, its ultrapower) has two propositions and sees only
-      itself.
-  finite-reachable-object:
-    when: {limit: [single, paired, homogeneous, diagonal]}
-    text: >-
-      The sink has one individual, only its identity as a loop and the full hierarchy, so
-      every type is finite there; the ultrapower of a finite type is the type itself. At the
-      evaluation object every actual extension is available and there is a proposition for
-      each set of indices (of copies, with homogeneous entrances; the image under the
-      diagonal embedding, with an internal middle), so there is a real number structure of
-      propositions.
-  finitely-many-propositions-after-an-arrow:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      An arrow to a sink with two propositions; with a finite middle, the limit arrow, after
-      which only itself comes.
-  real-number-structure-of-propositions-possible:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      At an object where every actual extension is available there is a proposition for each
-      set of natural numbers. That object is $W$ or the new root $R$, with a proposition for
-      each set of indices or of copies; $T$ with a finite middle, where every set of
-      integers is a proposition; and $V$ with finite support or a Stone catalogue, where
-      every profile is admitted.
-  fewer-propositions-after:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      The sink sees only itself and has two propositions; the evaluation object has
-      infinitely many.
-  maximal-partial-order:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      There are no loops but identities and no arrow back to an earlier object, and at most
-      five arrows, each properly later than the one before, follow one another.
-  maximal-partial-order-everywhere:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      There are no loops but identities and no arrow back to an earlier object, and at most
-      five arrows, each properly later than the one before, follow one another.
-  dead-end-arrows-everywhere:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
-    text: >-
-      Every object has an arrow to a sink whose only loop is its identity.
-  dead-end-arrow:
-    when: {limit: [single, paired, stone, homogeneous, diagonal, support, collapsed]}
-    text: >-
-      An arrow to a sink whose only loop is its identity. With a finite middle, the limit
-      arrow: it absorbs the loops at $T$, so only itself comes after it.
-  disjoint-persistent-propositions:
-    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      The propositions true just at the arrows to a sink with index 1, with any loops after
-      them, and the same with index 2. (With homogeneous entrances: the propositions true
-      just at the arrows to a sink in the first copy, and in the second. With an internal
-      middle: the images of the two propositions under the diagonal embedding.) No other
-      arrow comes after these.
-  crossing-persistent-propositions:
-    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      The propositions true just at the arrows to a sink with index 1, with any loops after
-      them, and the same with index 2. (With homogeneous entrances: the propositions true
-      just at the arrows to a sink in the first copy, and in the second. With an internal
-      middle: the images of the two propositions under the diagonal embedding.) No other
-      arrow comes after these.
-  split-proposition:
-    when: {limit: integer}
-    text: >-
-      The proposition true just at the arrows to $T$ whose loop is an even integer, whatever
-      the index. Its whole value is the same along all of them. Every arrow has a later one
-      to $T$ with an even loop and one with an odd loop.
-  split-proposition-somewhere:
-    when: {limit: collapsed}
-    text: >-
-      At $T$, the proposition true just at the even integers.
-  recurrent-proposition:
-    when: {limit: [integer, collapsed]}
-    text: >-
-      The proposition true at the identity and at the numbered arrow of index 1 followed by
-      an even integer, and nowhere else. It is lost and regained by adding one, or by moving
-      to that arrow followed by 1 and adding one.
-  identity-singletons:
-    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      The proposition true just at the identity is admitted at each object: at all the
-      numbered arrows and at the limit it is false.
-  unique-retractions-everywhere:
-    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
-    text: >-
-      Nothing returns to an earlier object, and the loops at each object form a group or are
-      just the identity; so an arrow has a left inverse only if it is a loop, and then just
-      one.
-  actual-world-isolated:
-    when: {limit: [integer, collapsed]}
-    text: >-
-      At $W$ take the proposition true at the identity alone. The actual extension is
-      arbitrary, and the whole values at the numbered arrows and the limit are all empty. No
-      arrow returns to $W$.
-  isomorphism-changes-a-truth-somewhere:
-    when: {limit: [integer, collapsed]}
-    text: >-
-      At $T$ the loops are the integers under addition and every intension is admitted.
-  actual-world-isolated-everywhere:
-    when: {limit: [single, paired, stone, homogeneous, diagonal]}
-    text: >-
-      At every object the proposition true at the identity alone is admitted, since the actual
-      extension is unrestricted and independent of the others, and no arrow leads back to an
-      earlier object. In these settings $T$ has no loop but its identity.
-  forced-limit-member:
-    when: {limit: collapsed}
-    text: >-
-      $E$ consists of $\bot$ and, for each $n$, the proposition $p_n$ true just at the
-      numbered arrow $s_n:W\to T$ and at the arrows $z\circ s_n$ after it, for the loops $z$
-      at $T$. $F$ has $\top$ and $\bot$ at every $z\circ s_n$ and at the limit arrow
-      $t_\infty\circ h$, and $\bot$ alone at $h$. The transport of $p_n$ is $\top$ along
-      $z\circ s_n$, and $\bot$ along every other arrow but the identity. The values at the
-      numbered arrows are all the same and are fixed by the loops at $T$, so $F$ is admitted.
-      (b) A relation holding of $\top$ at every $z\circ s_n$ holds of it at the limit. (c)
-      Take $g=h$, $k=t_\infty$, $\bar y=\top$: the relation at $V$ holding of everything at
-      the identity and just of $\bot$ at $t_\infty$ is admitted.
-  unattainable-images:
-    when: {limit: [integer, stone, collapsed]}
-    text: >-
-      $E$ consists of $\bot$ and, for each even $n$, the proposition true just at the numbered
-      arrow from $W$ to $T$ of number $n$ and at its composites with the loops at $T$; $H$ is
-      the set of numbered arrows from $W$ to $T$. The transports of $E$ include $\top$ just at
-      the even ones, while an admitted extension is the same at all but finitely many. A
-      single tuple can be left out at a single numbered arrow; the value there then need not
-      be fixed by the loops.
-  independent-unit-extensions-everywhere:
-    when: {limit: [stone, collapsed, homogeneous]}
-    text: >-
-      At every object the only arrows with a left inverse are the invertible ones, the arrows
-      from an object to itself being its identity alone or, at $T$, a group. Actual extensions
-      are arbitrary at every object. A value that is empty everywhere, or full everywhere, at
-      the arrows to later objects meets every requirement: that of the limit, that of being
-      fixed by the loops at $T$, that of being locally constant at the Stone sinks, and that
-      of being the same at all the arrows to $T$ within a copy of the fan. At $T$ every
-      profile is admitted.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
-  countable-family-without-join:
-    when: {limit: [integer, stone, collapsed]}
-    text: >-
-      Let $p_n$ be true at the arrow to $T$, with any loop after it, of number $2n$ only. At
-      $W$ the value at the limit equals the value at all but finitely many numbered arrows. So
-      a proposition $z$ entailed by every $p_n$ is true at the arrow to $T$, with any loop
-      after it, of number $2m+1$ for some $m$, and $r$ may be the proposition true there only.
-      Any set of tuples may be the actual extension of an admitted entity here, so the
-      property and the pairing with numerals are in the domain.
-  isolated-incomparable-arrows:
-    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
-    text: >-
-      Take the arrows $t_1$ and $t_2$, composed with $h$ where they start at $V$; composing
-      either with a loop at $T$ other than the identity gives a different arrow. The condition
-      at $W$ allows a proposition true at one of them only. In the setting `homogeneous` take
-      instead the entrances to two of the copies of the fan, at which whole values are
-      arbitrary.
-  supported-extensions-in-agreeing-universes:
-    when: {limit: [diagonal, support]}
-    text: >-
-      At $V$ and $T$ every profile is admitted. In the setting with a support condition at
-      $W$, the group at $W$ is that of the permutations of the indices, with the subgroups
-      fixing finitely many of them, and a supported set of tuples is the actual extension of
-      the entity that is empty at the other arrows; $M_v$ is the universe. In the other,
-      actual extensions at $W$, $A$ and $R$ are unrestricted and the group is trivial; $M_v$
-      is the universe at $R$ and its ultrapower, which has the same analytical truths, at the
-      other objects.
-  finite-types-somewhere:
-    when: {limit: [single, paired, homogeneous, support, diagonal]}
-    text: >-
-      $T$ has only its identity and the full hierarchy over one individual, so every type is
-      finite there, or, after the ultrapower, at an object isomorphic to it.
-  infinitely-many-propositional-atoms:
-    when: {limit: [single, paired, integer, homogeneous, collapsed]}
-    text: >-
-      For each natural number $n$ (and each loop at $T$, where there are loops) there is the
-      proposition true at the numbered arrow $t_n$, followed by that loop, from $W$ alone; the
-      value at the limit is then empty, as the condition requires, $U$ being free. In the
-      setting with copies of the fan, there is for each copy the proposition true at just the
-      entrance to its object $W$.
-  countable-parts-of-infinite-extensions:
-    when: {limit: [single, paired, integer, homogeneous, collapsed]}
-    text: >-
-      The restrictions concern only extensions at other arrows, so every set of tuples is an
-      actual extension at the evaluation object.
-  well-founded-layers:
-    when: {limit: [integer, collapsed]}
-    text: >-
-      Give $W$, $V$ and $T$ the ranks 2, 1 and 0. The arrows from each to itself are
-      invertible.
-  pure-truth-lost-for-good:
-    when: {limit: integer}
-    text: >-
-      That some truth is possibly impossible holds at $W$, where a proposition may be true
-      there only. At $T$ every arrow is invertible, so there it is false for ever.
-  untransported-proposition:
-    when: {limit: homogeneous}
-    text: >-
-      At $W$ in the first copy, the property of having the same truth value at all the arrows
-      to $T$. Every transport from $R$ has it; a proposition true at one numbered arrow only
-      lacks it. The property holds of everything at the other arrows.
-group: fans-with-a-limiting-observation
+group: fans-with-a-limit-arrow
 settings:
   limit: single
+parameters:
+  limit:
+    text: >-
+      How the value at the limit is determined, with the sink, the individuals and any further entrance.
+    generate: true
+    values:
+      single:
+        label: ultrafilter limit
+        text: >-
+          The object $T$ has only its identity, with the full hierarchy over its one individual, so every
+          type is finite there. Fix a free ultrafilter $U$. At $W$ the whole value at the limit is the
+          value that occurs at $U$-almost all numbered arrows. Evaluate at $W$.
+      paired:
+        label: paired
+        text: >-
+          Take the fan with an ultrafilter limit, and add an object $Z$ with two arrows $\alpha,\beta:Z\to
+          T$ and every profile admitted. For each pair $n\ne m$ there is an arrow $v_{nm}:V\to Z$ with
+          $\alpha v_{nm}=t_n$ and $\beta v_{nm}=t_m$, and there is one more arrow $v_\infty$ with $\alpha
+          v_\infty=\beta v_\infty=t_\infty$. At $W$ the whole value at $v_\infty h$ is the value occurring
+          at almost all the arrows $v_{nm}h$, in the sense of the product ultrafilter $U\times U$. Evaluate
+          at $W$.
+      integer:
+        label: integer shifts
+        text: >-
+          The loops at $T$ are the integers under addition, and every profile is admitted there. At $W$
+          the whole value at the limit equals the whole value at all but finitely many numbered arrows.
+          Evaluate at $W$.
+      stone:
+        label: Stone catalogue
+        text: >-
+          The individuals are the natural numbers, fixed by every arrow, and $T$ has only its identity,
+          with the full hierarchy over them. At $W$ the whole value at the limit equals the value at all
+          but finitely many numbered arrows. In addition $W$ sees a [[terminals|Stone catalogue]]: one
+          sink with the same full hierarchy for each point of the Stone space of a product of complete
+          Boolean algebras, representing up to isomorphism every nontrivial one below a suitable size.
+          An entity at $W$ also has a locally constant family of values at these sinks, independent of
+          everything else. Evaluate at $W$.
+      homogeneous:
+        label: homogeneous entrances
+        text: >-
+          Evaluate at a new root $R$ with one entrance to $W$ in each of countably many copies of the
+          fan with an ultrafilter limit. At $R$ the actual extension is arbitrary, and so are the whole
+          values at the copies, except that within a copy the extensions at all the arrows to $T$, the
+          limit included, are the same.
+      diagonal:
+        label: internal middle
+        text: >-
+          Start with the fan with an ultrafilter limit, add an object $A$ with an arrow to $W$ at which
+          every actual extension is allowed, and take the [[reduced-returns|ultrapower]] of the resulting
+          structure by a free ultrafilter. Evaluate at a new root $R$ with one entrance to the ultrapower
+          of $A$. At $R$ the actual extension is arbitrary, and the whole value at the ultrapower of $A$
+          is any entity there whose transport to the ultrapower of $W$ is the image, under the diagonal
+          embedding, of an entity of $W$.
+      collapsed:
+        label: finite middle
+        text: >-
+          The numbered arrows start directly at $W$. The loops at $T$ are the integers under addition.
+          Composing the limit arrow with a loop gives the limit arrow again, so its values are the entities
+          of $T$ fixed by every integer, and $V$ has only four propositions. At $W$ the whole value at
+          the limit equals the whole value at all but finitely many numbered arrows. Evaluate at $W$.
+      support:
+        label: finite support
+        text: >-
+          The object $T$ has only its identity, with the full hierarchy over its one individual. No limit
+          is imposed. Instead let the permutations of the set of indices, $\infty$ included, act on entities
+          by permuting the arrows to $T$ and hence the tuples in extensions. At $W$ admit an entity when
+          it is fixed by all permutations that fix pointwise some finite set of indices; this restricts
+          actual extensions too. Evaluate at $W$.
+certificate:
+  source_id: misc
+  produced_by: >-
+    OpenAI Codex, prompted by Daniel Kodsi, for the single and paired settings. OpenAI Codex (New R-to-T),
+    prompted by Daniel Kodsi, for the four extensions, finite support and the finite middle.
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the single and paired
+      cases, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A fan with an extra terminal observation, 24 December 2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Three rigidity separations, §§1, 3, 4 and 6,
+    25 December 2026.
+  - >-
+    OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, Three-object chain into a diagonal ultrapower
+    and Stone terminals with infinite individuals, 26 November 2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Supported entrance to a full fan, 25 December
+    2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, A finite layer before an infinite terminal, 25
+    December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+  - New R-to-T via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Nov
+  - New R-to-T via Kodsi, 25 Dec
+  - New R-to-T via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  A restriction of the full model on a countable fan of sinks, compare [[countable-terminal-fan-new-individual]],
+  in which a value at a limit arrow is computed from the others. It is designed to combine Modal Well-Ordering,
+  □Weak Rigid Comprehension and □Strong Atomicity with the failure of Tame Rigidity, Rigid Power and Weakly
+  Rigid Power. The variants change the sink so that Second-Order Analytic Necessitism or Mathematical
+  Possibilism holds, or add a root at which Rigid Comprehension or both power principles hold while □Tame
+  Rigidity still fails.
+definition: >-
+  The objects are $W$, $V$ and $T$, with an arrow $h:W\to V$, *numbered* arrows $t_n:V\to T$ for $n\ge1$
+  and a *limit* arrow $t_\infty:V\to T$, together with their composites with $h$ and with any loops at
+  $T$. Different numbers and different loops give different composites, except that in some settings $t_\infty$
+  absorbs the loops. No arrow returns to an earlier object. (In the settings "quotient on individuals"
+  and "finite middle" the numbered arrows start directly at $W$, and only the limit arrow passes through
+  $V$.) An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+  At $T$ and at $V$ every profile is admitted, except that a value at an arrow absorbing the loops at
+  $T$ must be fixed by them. At $W$ the actual extension and the extension at $h$ are arbitrary; the whole
+  values at the numbered arrows and the limit are tied together as the setting says. Unless otherwise
+  stated there is one individual at each object. Relational constants denote top, and individual constants
+  one fixed individual (zero, where the individuals are numbers). {{limit}}
+meets:
+  extensionally-full:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - stone
+        - homogeneous
+        - collapsed
+    text: >-
+      At every object every set of tuples, with finite support or without, is an actual extension: the
+      conditions concern only extensions at other arrows.
+  codomain-intensions:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - stone
+        - homogeneous
+        - collapsed
+    text: >-
+      An entity whose extension at an arrow depends only on the target has the same whole value along
+      all the arrows to $T$, the limit arrow included, and that value is fixed by any loops at $T$; so
+      every condition holds. (Stone catalogue: the sinks of the catalogue have the same domains and only
+      identities as loops, so count them as one object with an arrow for each point; this changes no domain
+      at the other objects. The entity then has a constant family of values there.)
+  one-individual:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - homogeneous
+        - diagonal
+        - collapsed
+        - support
+    text: There is one individual at each object.
+  infinitely-many-propositions: >-
+    For each number, the proposition true just at the arrows to a sink with that index, with any loops
+    after them. (With homogeneous entrances: for each copy, the proposition true just at the arrows to
+    its sink. With an internal middle: the images of the propositions of the fan under the diagonal embedding.)
+  infinitely-many-propositions-everywhere:
+    when:
+      limit: integer
+    text: >-
+      At $W$ and $V$, for each number, the proposition true just at the arrows to $T$ with that index;
+      at $T$, every set of integers.
+  infinitely-many-individuals:
+    when:
+      limit: stone
+    text: The individuals are the natural numbers at every object.
+  infinitely-many-individuals-everywhere:
+    when:
+      limit: stone
+    text: The individuals are the natural numbers at every object.
+  finite-extension-properties-everywhere:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - stone
+        - homogeneous
+        - collapsed
+    text: >-
+      By extensional fullness at every object: the property of having a finite extension there is the
+      actual extension of an entity, and the singleton of an entity is available, so identity is literal.
+  finitely-many-propositions-somewhere:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      The sink (with an internal middle, its ultrapower) has only its identity as a loop, so it has two
+      propositions.
+  boundedly-many-propositions-somewhere:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      The sink (with an internal middle, its ultrapower) has two propositions and sees only itself.
+  finite-reachable-object:
+    when:
+      limit:
+        - single
+        - paired
+        - homogeneous
+        - diagonal
+    text: >-
+      The sink has one individual, only its identity as a loop and the full hierarchy, so every type is
+      finite there; the ultrapower of a finite type is the type itself. At the evaluation object every
+      actual extension is available and there is a proposition for each set of indices (of copies, with
+      homogeneous entrances; the image under the diagonal embedding, with an internal middle), so there
+      is a real number structure of propositions.
+  finitely-many-propositions-after-an-arrow:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - collapsed
+        - support
+    text: >-
+      An arrow to a sink with two propositions; with a finite middle, the limit arrow, after which only
+      itself comes.
+  real-number-structure-of-propositions-possible:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - collapsed
+        - support
+    text: >-
+      At an object where every actual extension is available there is a proposition for each set of natural
+      numbers. That object is $W$ or the new root $R$, with a proposition for each set of indices or of
+      copies; $T$ with a finite middle, where every set of integers is a proposition; and $V$ with finite
+      support or a Stone catalogue, where every profile is admitted.
+  fewer-propositions-after:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      The sink sees only itself and has two propositions; the evaluation object has infinitely many.
+  maximal-partial-order:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      There are no loops but identities and no arrow back to an earlier object, and at most five arrows,
+      each properly later than the one before, follow one another.
+  maximal-partial-order-everywhere:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      There are no loops but identities and no arrow back to an earlier object, and at most five arrows,
+      each properly later than the one before, follow one another.
+  dead-end-arrows-everywhere:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - support
+    text: Every object has an arrow to a sink whose only loop is its identity.
+  dead-end-arrow:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+        - collapsed
+        - support
+    text: >-
+      An arrow to a sink whose only loop is its identity. With a finite middle, the limit arrow: it absorbs
+      the loops at $T$, so only itself comes after it.
+  disjoint-persistent-propositions: >-
+    The propositions true just at the arrows to a sink with index 1, with any loops after them, and the
+    same with index 2. (With homogeneous entrances: the propositions true just at the arrows to a sink
+    in the first copy, and in the second. With an internal middle: the images of the two propositions
+    under the diagonal embedding.) No other arrow comes after these.
+  crossing-persistent-propositions: >-
+    The propositions true just at the arrows to a sink with index 1, with any loops after them, and the
+    same with index 2. (With homogeneous entrances: the propositions true just at the arrows to a sink
+    in the first copy, and in the second. With an internal middle: the images of the two propositions
+    under the diagonal embedding.) No other arrow comes after these.
+  split-proposition:
+    when:
+      limit: integer
+    text: >-
+      The proposition true just at the arrows to $T$ whose loop is an even integer, whatever the index.
+      Its whole value is the same along all of them. Every arrow has a later one to $T$ with an even loop
+      and one with an odd loop.
+  split-proposition-somewhere:
+    when:
+      limit: collapsed
+    text: At $T$, the proposition true just at the even integers.
+  recurrent-proposition:
+    when:
+      limit:
+        - integer
+        - collapsed
+    text: >-
+      The proposition true at the identity and at the numbered arrow of index 1 followed by an even integer,
+      and nowhere else. It is lost and regained by adding one, or by moving to that arrow followed by
+      1 and adding one.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object: at all the numbered arrows and
+    at the limit it is false.
+  unique-retractions-everywhere: >-
+    Nothing returns to an earlier object, and the loops at each object form a group or are just the identity;
+    so an arrow has a left inverse only if it is a loop, and then just one.
+  actual-world-isolated:
+    when:
+      limit:
+        - integer
+        - collapsed
+    text: >-
+      At $W$ take the proposition true at the identity alone. The actual extension is arbitrary, and the
+      whole values at the numbered arrows and the limit are all empty. No arrow returns to $W$.
+  isomorphism-changes-a-truth-somewhere:
+    when:
+      limit:
+        - integer
+        - collapsed
+    text: At $T$ the loops are the integers under addition and every intension is admitted.
+  actual-world-isolated-everywhere:
+    when:
+      limit:
+        - single
+        - paired
+        - stone
+        - homogeneous
+        - diagonal
+    text: >-
+      At every object the proposition true at the identity alone is admitted, since the actual extension
+      is unrestricted and independent of the others, and no arrow leads back to an earlier object. In
+      these settings $T$ has no loop but its identity.
+  forced-limit-member:
+    when:
+      limit: collapsed
+    text: >-
+      $E$ consists of $\bot$ and, for each $n$, the proposition $p_n$ true just at the numbered arrow
+      $s_n:W\to T$ and at the arrows $z\circ s_n$ after it, for the loops $z$ at $T$. $F$ has $\top$ and
+      $\bot$ at every $z\circ s_n$ and at the limit arrow $t_\infty\circ h$, and $\bot$ alone at $h$.
+      The transport of $p_n$ is $\top$ along $z\circ s_n$, and $\bot$ along every other arrow but the
+      identity. The values at the numbered arrows are all the same and are fixed by the loops at $T$,
+      so $F$ is admitted. (b) A relation holding of $\top$ at every $z\circ s_n$ holds of it at the limit.
+      (c) Take $g=h$, $k=t_\infty$, $\bar y=\top$: the relation at $V$ holding of everything at the identity
+      and just of $\bot$ at $t_\infty$ is admitted.
+  unattainable-images:
+    when:
+      limit:
+        - integer
+        - stone
+        - collapsed
+    text: >-
+      $E$ consists of $\bot$ and, for each even $n$, the proposition true just at the numbered arrow from
+      $W$ to $T$ of number $n$ and at its composites with the loops at $T$; $H$ is the set of numbered
+      arrows from $W$ to $T$. The transports of $E$ include $\top$ just at the even ones, while an admitted
+      extension is the same at all but finitely many. A single tuple can be left out at a single numbered
+      arrow; the value there then need not be fixed by the loops.
+  independent-unit-extensions-everywhere:
+    when:
+      limit:
+        - stone
+        - homogeneous
+        - collapsed
+    text: >-
+      At every object the only arrows with a left inverse are the invertible ones, the arrows from an
+      object to itself being its identity alone or, at $T$, a group. Actual extensions are arbitrary at
+      every object. A value that is empty everywhere, or full everywhere, at the arrows to later objects
+      meets every requirement: that of the limit, that of being fixed by the loops at $T$, that of being
+      locally constant at the Stone sinks, and that of being the same at all the arrows to $T$ within
+      a copy of the fan. At $T$ every profile is admitted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when:
+      limit:
+        - integer
+        - stone
+        - collapsed
+    text: >-
+      Let $p_n$ be true at the arrow to $T$, with any loop after it, of number $2n$ only. At $W$ the value
+      at the limit equals the value at all but finitely many numbered arrows. So a proposition $z$ entailed
+      by every $p_n$ is true at the arrow to $T$, with any loop after it, of number $2m+1$ for some $m$,
+      and $r$ may be the proposition true there only. Any set of tuples may be the actual extension of
+      an admitted entity here, so the property and the pairing with numerals are in the domain.
+  isolated-incomparable-arrows:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - stone
+        - homogeneous
+        - collapsed
+    text: >-
+      Take the arrows $t_1$ and $t_2$, composed with $h$ where they start at $V$; composing either with
+      a loop at $T$ other than the identity gives a different arrow. The condition at $W$ allows a proposition
+      true at one of them only. In the setting `homogeneous` take instead the entrances to two of the
+      copies of the fan, at which whole values are arbitrary.
+  supported-extensions-in-agreeing-universes:
+    when:
+      limit:
+        - diagonal
+        - support
+    text: >-
+      At $V$ and $T$ every profile is admitted. In the setting with a support condition at $W$, the group
+      at $W$ is that of the permutations of the indices, with the subgroups fixing finitely many of them,
+      and a supported set of tuples is the actual extension of the entity that is empty at the other arrows;
+      $M_v$ is the universe. In the other, actual extensions at $W$, $A$ and $R$ are unrestricted and
+      the group is trivial; $M_v$ is the universe at $R$ and its ultrapower, which has the same analytical
+      truths, at the other objects.
+  finite-types-somewhere:
+    when:
+      limit:
+        - single
+        - paired
+        - homogeneous
+        - diagonal
+        - support
+    text: >-
+      $T$ has only its identity and the full hierarchy over one individual, so every type is finite there,
+      or, after the ultrapower, at an object isomorphic to it.
+  infinitely-many-propositional-atoms:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - homogeneous
+        - collapsed
+    text: >-
+      For each natural number $n$ (and each loop at $T$, where there are loops) there is the proposition
+      true at the numbered arrow $t_n$, followed by that loop, from $W$ alone; the value at the limit
+      is then empty, as the condition requires, $U$ being free. In the setting with copies of the fan,
+      there is for each copy the proposition true at just the entrance to its object $W$.
+  countable-parts-of-infinite-extensions:
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - homogeneous
+        - collapsed
+    text: >-
+      The restrictions concern only extensions at other arrows, so every set of tuples is an actual extension
+      at the evaluation object.
+  well-founded-layers:
+    when:
+      limit:
+        - integer
+        - collapsed
+    text: Give $W$, $V$ and $T$ the ranks 2, 1 and 0. The arrows from each to itself are invertible.
+  pure-truth-lost-for-good:
+    when:
+      limit: integer
+    text: >-
+      That some truth is possibly impossible holds at $W$, where a proposition may be true there only.
+      At $T$ every arrow is invertible, so there it is false for ever.
+  untransported-proposition:
+    when:
+      limit: homogeneous
+    text: >-
+      At $W$ in the first copy, the property of having the same truth value at all the arrows to $T$.
+      Every transport from $R$ has it; a proposition true at one numbered arrow only lacks it. The property
+      holds of everything at the other arrows.
 arguments:
-- id: internal-middle-order
-  when: {limit: diagonal}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - modal-well-ordering-r
-  text: >-
-    At each type, choose a well-order of the domain at each of the objects $A$, $W$, $V$ and
-    $T$. Let $Y$ be the relation at $A$ whose extension at every arrow is the chosen order of
-    the domain at its target. It is admitted, the values at the numbered arrows and at the
-    limit being the same, and it is necessarily a well-order. Its class in the ultrapower, the
-    class of the constant sequence, is an entity at the ultrapower of $A$ whose transport to
-    the ultrapower of $W$ is the image under the diagonal embedding of the transport of $Y$ to
-    $W$. So the relation at $R$ that has a well-order of the domain at $R$ as its actual
-    extension and this class as its whole value is admitted. By Łoś's theorem, that the class
-    of $Y$ is necessarily a well-order holds at the ultrapower of $A$. So the relation is
-    necessarily a well-order at $R$.
-- id: internal-middle-infinity
-  when: {limit: diagonal}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - axiom-of-infinity-t
-  text: >-
-    At $R$ every actual extension is available, so some property holds there of exactly the
-    numerals $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$. It holds of $\mathbf 0_t$
-    and is closed under successor, so every finite cardinality at $R$ is a numeral, and holds
-    only of properties with finite extension. But $R$ has infinitely many propositions: the
-    images under the diagonal embedding of the propositions of the fan true at one numbered
-    arrow. So no finite cardinality holds of the universal property of propositions.
+  - id: internal-middle-order
+    when:
+      limit: diagonal
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      At each type, choose a well-order of the domain at each of the objects $A$, $W$, $V$ and $T$. Let
+      $Y$ be the relation at $A$ whose extension at every arrow is the chosen order of the domain at its
+      target. It is admitted, the values at the numbered arrows and at the limit being the same, and it
+      is necessarily a well-order. Its class in the ultrapower, the class of the constant sequence, is
+      an entity at the ultrapower of $A$ whose transport to the ultrapower of $W$ is the image under the
+      diagonal embedding of the transport of $Y$ to $W$. So the relation at $R$ that has a well-order
+      of the domain at $R$ as its actual extension and this class as its whole value is admitted. By Łoś's
+      theorem, that the class of $Y$ is necessarily a well-order holds at the ultrapower of $A$. So the
+      relation is necessarily a well-order at $R$.
+  - id: internal-middle-infinity
+    when:
+      limit: diagonal
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - axiom-of-infinity-t
+    text: >-
+      At $R$ every actual extension is available, so some property holds there of exactly the numerals
+      $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$. It holds of $\mathbf 0_t$ and is closed under
+      successor, so every finite cardinality at $R$ is a numeral, and holds only of properties with finite
+      extension. But $R$ has infinitely many propositions: the images under the diagonal embedding of
+      the propositions of the fan true at one numbered arrow. So no finite cardinality holds of the universal
+      property of propositions.
+  - id: shared-construction
+    when:
+      limit:
+        - single
+        - paired
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - modal-well-ordering-r
+      - necessary-grz
+      - necessary-weak-rigid-comprehension-r
+    text: >-
+      Modal Well-Ordering: choose a well-order of the domain at each object, and take the relation at
+      $W$ whose extension at every arrow is the chosen order at its target. It is admitted, since the
+      values to be compared at the limit are all the same. □Grz: there are no loops but identities and
+      no returns, so of the arrows at which a proposition is true some are latest, and at one of these
+      it cannot be lost and regained; the same holds at each object. □Weak Rigid Comprehension: at $V$
+      and later objects every profile is admitted, and the relation whose extension at each arrow consists
+      of the transports of the given tuples is rigid. At $W$ let $Y$ have the given actual extension,
+      exactly the transports of its members at $h$ and at the arrows whose values are unrestricted, and
+      at the limit arrows the values these determine. All types are finite at the targets of the arrows
+      compared at a limit, so each member's transport there is its transport at almost all the numbered
+      arrows; so $Y$ is weakly persistent. A relation that necessarily holds of the members includes $Y$
+      at the arrows whose values are unrestricted, hence at the limits as well; so $Y$ is weakly inextensible.
+  - id: singleton-domain
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - homogeneous
+        - diagonal
+        - collapsed
+        - support
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    fails:
+      - potential-infinity-e
+    text: >-
+      There is one individual at every object, so at every arrow out no property has exactly two individuals
+      in its extension: it is impossible for the number two to apply to a property of individuals.
+  - id: numbered-exits
+    when:
+      limit:
+        - single
+        - paired
+        - integer
+        - stone
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - axiom-of-infinity-t
+    fails:
+      - barcan-t
+      - modal-dot-two
+    text: >-
+      For each $n$ there is the proposition at $W$ true at the $n$th numbered arrow and everything after
+      it, and false elsewhere. So $W$ has infinitely many propositions; and every set of propositions
+      is an actual extension there, so the Axiom of Infinity holds. .2 fails: the first of these propositions
+      is necessary after the first numbered arrow and impossible after the second. BF fails at type $t$:
+      let $p$ be the proposition at $V$ true at the limit arrow and everything after it, and false elsewhere.
+      No proposition at $W$ becomes $p$ along $h$, since what is true at the limit is true at almost all
+      the numbered arrows. So every proposition at $W$ necessarily has the property that holds of everything
+      at every arrow except that at $h$ it does not hold of $p$; but at $h$ not every proposition has
+      it.
+  - id: case-single
+    when:
+      limit:
+        - single
+        - integer
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - necessary-strong-atomicity-r
+    text: >-
+      At $W$, a relation other than $\bot$ holds of some tuple at an arrow other than the limit arrows,
+      because what holds at the limit holds at almost all the numbered arrows. The relation that holds
+      of just that tuple at just that arrow is admitted, its value at the limit being empty. Different
+      arrows out of a later object remain different when composed with an arrow into it, so each transport
+      of this relation is $\bot$ or again holds of one tuple at one arrow. So it is a strong atom. At
+      the other objects every profile is admitted, or is so in the structure of which the object is an
+      ultrapower, and the same argument applies.
+  - id: case-paired
+    when:
+      limit: paired
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - strong-atomicity-r
+      - necessary-atomicity-r
+    fails:
+      - necessary-atoms-are-strong-atoms-t
+    text: >-
+      At $W$, a relation other than $\bot$ holds of some tuple at an arrow whose value is unrestricted,
+      that is, at one other than the limit arrows, because what holds at a limit holds at almost all the
+      arrows it is computed from. The relation that holds of just that tuple at just that arrow is admitted,
+      its value at the limits being empty. It is a strong atom: at most one arrow out of any later object
+      leads from there to the given arrow (for $v_{nm}$ because $n\ne m$), so each of its transports is
+      $\bot$ or again holds of one tuple at one arrow. At the other objects every profile is admitted,
+      so Atomicity holds there. But at $V$ the proposition true just at $t_\infty$ is an atom, and its
+      transport along $v_\infty$ is true at both $\alpha$ and $\beta$, since $\alpha v_\infty=\beta v_\infty=t_\infty$;
+      so it neither entails nor excludes the proposition true just at $\alpha$, and the atom is not strong.
+  - id: missing-lift
+    when:
+      limit:
+        - single
+        - integer
+        - stone
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    fails:
+      - tame-rigidity-r
+      - rigid-power-r
+      - weakly-rigid-power-r
+    text: >-
+      For each $n\ge1$ let $e_n$ be the proposition at $W$ true at the $n$th numbered arrow and everything
+      after it, and false elsewhere; its value at the limit is $\bot$. Let $A$ be the property that holds
+      at the identity of just the $e_n$, at $h$ and at the numbered arrows of just their transports, and
+      at the limit of what these values determine. After a numbered arrow the $e_n$ have become $\bot$
+      and $\top$, so at the limit $A$ holds of both. (In the Stone setting let $A$ hold of just $\bot$
+      at the other sinks.) $A$ is weakly rigid: the $e_n$ necessarily have it, and a property which they
+      all necessarily have holds of $\bot$ and $\top$ at every numbered arrow, hence at the limit too,
+      and so includes $A$. But at $h$ it is not weakly inextensible: at $V$ the $e_n$ are all false at
+      the limit arrow, and the property that holds of everything except $\top$ at the limit is admitted
+      there, holds necessarily of the members of $A$ and does not include it. So $A$ is not rigid, and
+      Tame Rigidity fails. For the two power principles let $F$ hold at each arrow of just the transports
+      of the $e_n$ and $\top$. It is admitted and rigid. At $V$ the property $G$ that holds at each arrow
+      of just the transports of the $e_n$ is rigid and included in $F$. A weakly rigid property at $W$
+      whose transport along $h$ is $G$ would have just the $e_n$ as actual members, since $h$ is one-to-one
+      on the $e_n$ and $\top$; but then it would hold of $\top$ at almost all numbered arrows, hence at
+      the limit, as $G$ does not. So the property of properties that holds of everything at every arrow,
+      except that at $h$ it does not hold of $G$, holds necessarily of every rigid, or weakly rigid, property
+      included in $F$, but at $h$ not of all of them. So neither the property of being a rigid property
+      included in $F$ nor the weak version is weakly inextensible.
+  - id: stable-labels
+    when:
+      limit: integer
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - second-order-analytic-necessitism
+    text: >-
+      At type $e$ there is one individual, so there is no real number structure. At a relational type,
+      choose at $T$ an entity for each natural number and each set of natural numbers, as for example
+      the relation that is full at the loops in a certain set of integers and empty at the others, with
+      distinct sets for distinct items. For each of these take the entity at $W$ with this same value
+      at all the arrows to $T$ and empty extensions at the identity and at $h$. Distinct ones remain distinct
+      at every arrow, since shifting by an integer is one-to-one. Let the properties of being one of the
+      numbers or one of the reals, the successor and membership relations, and every relation of finitely
+      many places among these entities have at each arrow the transports of their members as extension.
+      They are admitted, their value at $T$ being the same for every index, and are rigid. The structure
+      is therefore necessarily isomorphic to what it now is. The same holds of the property of being one
+      of the relations so chosen, so at every arrow every relation on the domain of the structure agrees
+      there with one of them. The write-up gives the details.
+  - id: restricted-entrance
+    when:
+      limit:
+        - homogeneous
+        - diagonal
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    fails:
+      - necessary-tame-rigidity-r
+      - necessary-rigid-power-r
+      - necessary-weakly-rigid-power-r
+    text: >-
+      With homogeneous entrances the original fan, with all its entities, is reached from the new root.
+      With an internal middle an ultrapower of it is reached, where by Łoś's theorem the same sentences
+      are true. By the argument under "ultrafilter limit", Tame Rigidity, Rigid Power and Weakly Rigid
+      Power are false at the object $W$ of the fan, so they are not necessary at the new root.
+  - id: homogeneous-images
+    when:
+      limit: homogeneous
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - rigid-comprehension-r
+    text: >-
+      Given a set of tuples at $R$, take the relation whose extension at each arrow consists of their
+      transports. Within a copy of the fan each member has the same transport at all the arrows to $T$,
+      the limit included, so the relation has the same extension at all of them. So it is admitted. It
+      is rigid, because at every later object it holds, at every further arrow, of just the transports
+      of its members.
+  - id: finite-diagonal
+    when:
+      limit: diagonal
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - necessary-strong-atomicity-r
+      - weakly-rigid-power-r
+      - rigid-power-r
+    text: >-
+      □Strong Atomicity: a relation at $R$ other than $\bot$ holds of something at the identity, or at
+      the entrance, or has a value other than $\bot$ at the ultrapower of $W$. Correspondingly there is
+      below it a relation holding of one tuple at just the identity, or one holding of one tuple at just
+      the entrance, or one whose value is the image of a strong atom of $W$; each is a strong atom. The
+      other objects are treated by Łoś's theorem. For the power principles let $F$ be weakly rigid at
+      $R$. Its extension at the entrance consists of just the transports of the actual members, since
+      a property that omits one tuple there is admitted. Let $L$ be the set of the transports of these
+      on to the ultrapower of $W$. It is an internal set (the class of a sequence of sets), as the extension
+      at the entrance is, and all its members are images under the diagonal embedding. Such a set is finite:
+      if it contained the images of distinct $b_1,b_2,\ldots$, take in the $i$th factor the $b_j$ with
+      the largest $j\le i$ that is in the $i$th set; the class of this sequence is in $L$ and is not in
+      the image of the embedding. So the property of being one of the members of $L$ is the image of an
+      entity of $W$, and there is a property at $R$ that holds of everything at $R$ and at the entrance
+      and has this value at the ultrapower of $W$. Every member of $F$ necessarily has it; so the value
+      of $F$ there is just the property of being one of these finitely many entities, and $F$ is rigid.
+      The same holds of every weakly rigid relation included in the transport of $F$ along the entrance,
+      whose value further on is that of being one of finitely many members of $L$, and which is therefore
+      the transport of a rigid relation included in $F$. It follows, by [[internally-finite-rigid-power]]
+      at the ultrapower of $W$, that the property of being a rigid relation included in $F$ is itself
+      rigid. See §5 of the write-up.
+  - id: ordinal-bound
+    when:
+      limit:
+        - stone
+        - homogeneous
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - forcing-possibilism
+    text: >-
+      The proof first bounds the ordinals that Mathematical Possibilism uses as a measure of size, and
+      then finds enough entities. With homogeneous entrances, consider the entities at the type of these
+      ordinals whose value at every arrow is given by one fixed Boolean function of the actual extensions
+      of the two arguments; as there is one individual, there are finitely many. Zero is among them, and
+      successors and the limits of rigid families of them are again among them, so there are finitely
+      many ordinals. Every infinite domain has a countably infinite part, whose smaller parts are finite
+      and have finitely many subsets; and every finite Boolean algebra is found below a join of finitely
+      many atoms. In the Stone setting consider in the same way the entities whose actual value depends
+      only on the actual extensions of the arguments, and whose value at the sinks of the catalogue is
+      constant. Their number is bounded independently of the catalogue, so the size below which the catalogue
+      represents all complete Boolean algebras can be chosen above this bound, and then each of them is
+      found below a proposition true just at part of the catalogue. See §6 of the write-up.
+  - id: infinite-individuals
+    when:
+      limit: stone
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      The individuals are the natural numbers at every object, and every set of tuples is an actual extension
+      there. So at every object the finite cardinalities are the standard ones, and none of them holds
+      of the universal property of individuals.
+  - id: supported-images
+    when:
+      limit: support
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - necessary-strong-atomicity-t
+      - necessary-rigid-comprehension-r
+      - necessary-grz
+      - necessary-boolean-completeness-r
+      - necessary-transversal-r
+      - axiom-of-infinity-t
+    fails:
+      - barcan-t
+      - modal-dot-two
+      - intensional-choice-r
+      - atomicity-r
+      - rigid-power-r
+      - relational-choice-r
+    text: >-
+      □Rigid Comprehension: the relation whose extension at each arrow consists of the transports of given
+      tuples has the same support as the given set. □Boolean Completeness: a support of a family is a
+      support of its union, taken at each arrow. □Strong Atomicity at type $t$: a proposition true at
+      one arrow only has a finite support, and its transports are true at one arrow or none. □Grz: there
+      are no loops but identities and no returns, so a true proposition is true at some latest arrow.
+      □Transversal: the relations whose extensions are empty at every arrow but the identity give one
+      representative for each extension. The Axiom of Infinity holds at type $t$, there being infinitely
+      many propositions, each true at one arrow, while the numerals are the only finite cardinalities.
+      .2 and BF at type $t$ fail as for the other fans; for BF use the property that at $h$ does not hold
+      of the propositions in $C$, defined next. Let $C$ be the set of propositions at $V$ that are true
+      at infinitely many of the arrows to $T$ and false at infinitely many. $C$ is fixed by all permutations,
+      but no member of $C$ has a finite support. Atomicity: the property that holds at $h$ of just the
+      members of $C$, and elsewhere of nothing, has no atom below it, since given any nonempty part of
+      it and a member $q$ of this part, exchanging two indices outside a support of the part, at one of
+      which $q$ is true and at the other false, gives another member; so the part is divided by whether
+      a proposition is true at the first of these. Intensional Choice: the property that holds at $h$
+      of just the members of $C$, and elsewhere of everything, necessarily holds of something, but nothing
+      with a finite support picks one member of $C$. Relational Choice: a relation choosing a proposition
+      from every nonempty property of propositions has a finite support; for two indices outside it, the
+      property that holds of just the two propositions at $W$ each true at one of these is fixed by exchanging
+      them, but neither of its members is. Rigid Power: let $E$ be the set of propositions at $W$ true
+      at one arrow to $T$ only, and $F$ the rigid property with these members. At $V$ there is a rigid
+      property included in $F$ that holds of just those with an even index. It has no finite support,
+      so it is not the transport of anything at $W$, and the property that holds at $h$ of just the entities
+      with a finite support, and elsewhere of everything, shows that the property of being a rigid property
+      included in $F$ is not weakly inextensible.
+  - id: free-numbered-entrances
+    when:
+      limit: collapsed
+    by: OpenAI Codex (New R-to-T) and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - strong-atomicity-r
+      - axiom-of-infinity-t
+    text: >-
+      Strong Atomicity: a relation at $W$ other than $\bot$ holds of some tuple at the identity, at $h$,
+      or at a numbered arrow followed perhaps by a loop, since what holds at the limit holds at almost
+      all the numbered arrows. The relation that holds of just that tuple at just that arrow is admitted,
+      its value at the limit being empty, and each of its transports is $\bot$ or again holds of one tuple
+      at one arrow; so it is a strong atom. The Axiom of Infinity holds at type $t$ because every actual
+      extension is available and there are infinitely many propositions: for each $n$, the proposition
+      true just at the $n$th numbered arrow and what comes after it.
+  - id: finite-middle
+    when:
+      limit: collapsed
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - necessary-potential-infinity-t
+    fails:
+      - necessary-axiom-of-infinity-t
+      - necessary-atoms-are-self-atoms-t
+    text: >-
+      At each object every actual extension is available, so the finite cardinalities are the standard
+      numerals. At $T$ there are infinitely many propositions, and $T$ can be reached from every object,
+      so each numeral possibly holds of something: Potential Infinity at type $t$ is necessary. But $V$
+      has only four propositions, since a proposition there is given by its truth value at the identity
+      and its value at the limit arrow, which is $\top$ or $\bot$. So the number four holds of the universal
+      property of propositions at $V$, and the Axiom of Infinity fails there. The proposition at $V$ true
+      just at the limit arrow is an atom; at that arrow it has become $\top$, which at $T$ is divided
+      by the proposition true at the even integers. So this atom is not a self-atom.

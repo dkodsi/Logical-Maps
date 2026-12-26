@@ -1,124 +1,142 @@
 id: a-free-word-entrance-with-finite-resolution-exits
 name: A free-word entrance with finite-resolution exits
+group: fans-with-a-limit-arrow
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two entrances separating rigidity from necessary
-  tame rigidity, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two entrances separating rigidity from necessary
+    tame rigidity, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A relative of [[free-loops-with-labelled-entrances]], with a limit arrow and an intermediate
-  object added to the fan. It combines Rigid Comprehension, Weakly Rigid Power, Self-Atomicity and
-  Possibly Witnessed Possibility at the root with the failure of □Tame Rigidity. Each entrance
-  fixes a finite partition of the arrows to the sink on whose cells values must be constant, so
-  images are admitted at the root; at $S$ there is no fixed partition, and a weakly rigid property
-  acquires a new member at the limit arrow.
-group: word-actions-with-terminal-fans
-settings:
-  construction: >-
-    Here the arrows from $S$ to $T$ are indexed by $L=\mathbb N\cup\{\infty\}$ and pass through
-    a further object $H$: there are arrows $h_z:S\to H$ for $z\in L$ and one arrow $H\to T$.
-    Every profile is admitted at $H$. At $S$ the extensions at the arrows $h_z$ are arbitrary,
-    and the extensions at the arrows to $T$ agree with that of index $\infty$ for all but
-    finitely many $z$. The loops at $R$ are the words of a free monoid on infinitely many
-    letters, at least as many as Σ has constants, and there is an entrance $j_k:R\to S$ for each
-    $k\in\mathbb N$; an arrow out of $R$ is a word, or a word followed by some $j_k$ and an
-    arrow out of $S$. An entity at $R$ has arbitrary extensions, except that after a word
-    followed by $j_k$ its extensions at the arrows to $T$ are the same for all indices $z\ge k$,
-    including $\infty$. The constants of Σ are [[gluing|glued]]: each pure formula and matching
-    list of distinct constants that can be witnessed at some object has a letter of its own, and
-    along that letter, or that letter followed by an entrance, the constants take the values of
-    a chosen witness.
+  A relative of [[free-loops-with-labelled-entrances]], with a limit arrow and an intermediate object
+  added to the fan. It combines Rigid Comprehension, Weakly Rigid Power, Self-Atomicity and Possibly Witnessed
+  Possibility at the root with the failure of □Tame Rigidity. Each entrance fixes a finite partition of
+  the arrows to the sink on whose cells values must be constant, so images are admitted at the root; at
+  $S$ there is no fixed partition, and a weakly rigid property acquires a new member at the limit arrow.
 sigma_scope: any Σ
+definition: >-
+  Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]] with the full
+  hierarchy over it; the object $S$ has a family of arrows to $T$; the root $R$ has entrances to $S$.
+  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+  At $S$ the actual extension is arbitrary, and the extensions at the arrows to $T$ are the same for all
+  but finitely many arrows. Evaluate at $R$. Here the arrows from $S$ to $T$ are indexed by $L=\mathbb
+  N\cup\{\infty\}$ and pass through a further object $H$: there are arrows $h_z:S\to H$ for $z\in L$ and
+  one arrow $H\to T$. Every profile is admitted at $H$. At $S$ the extensions at the arrows $h_z$ are
+  arbitrary, and the extensions at the arrows to $T$ agree with that of index $\infty$ for all but finitely
+  many $z$. The loops at $R$ are the words of a free monoid on infinitely many letters, at least as many
+  as Σ has constants, and there is an entrance $j_k:R\to S$ for each $k\in\mathbb N$; an arrow out of
+  $R$ is a word, or a word followed by some $j_k$ and an arrow out of $S$. An entity at $R$ has arbitrary
+  extensions, except that after a word followed by $j_k$ its extensions at the arrows to $T$ are the same
+  for all indices $z\ge k$, including $\infty$. The constants of Σ are [[gluing|glued]]: each pure formula
+  and matching list of distinct constants that can be witnessed at some object has a letter of its own,
+  and along that letter, or that letter followed by an entrance, the constants take the values of a chosen
+  witness.
 meets:
   extensionally-full: >-
-    At every object every set of tuples is an actual extension: the restrictions concern only
-    extensions at arrows to $T$ out of $S$ and $R$.
+    At every object every set of tuples is an actual extension: the restrictions concern only extensions
+    at arrows to $T$ out of $S$ and $R$.
   codomain-intensions: >-
-    The restrictions compare only extensions at arrows with the same target $T$, so an
-    extension that depends only on the target meets them.
-  infinitely-many-propositions: >-
-    The propositions true just at one word.
+    The restrictions compare only extensions at arrows with the same target $T$, so an extension that
+    depends only on the target meets them.
+  infinitely-many-propositions: The propositions true just at one word.
   finite-extension-properties-everywhere: >-
-    By extensional fullness at every object: the property of having a finite extension there
-    is the actual extension of an entity, and the singleton of an entity is available, so
-    identity is literal.
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
   disjoint-persistent-propositions: >-
-    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and
-    that it is $y$, whatever follows, entrances and arrows to $T$ included.
+    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and that it
+    is $y$, whatever follows, entrances and arrows to $T$ included.
   crossing-persistent-propositions: >-
-    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and
-    that it is $y$, whatever follows, entrances and arrows to $T$ included.
+    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and that it
+    is $y$, whatever follows, entrances and arrows to $T$ included.
   recurrent-proposition: >-
-    The arrow is a word of even length: true at the identity, false after one more letter,
-    true after another.
+    The arrow is a word of even length: true at the identity, false after one more letter, true after
+    another.
   finite-reachable-object: >-
-    $T$ has one individual, two propositions and the full hierarchy over them, so every type
-    is finite there. At $R$ every set of words is a proposition and every actual extension is
-    available, so there is a real number structure of propositions.
+    $T$ has one individual, two propositions and the full hierarchy over them, so every type is finite
+    there. At $R$ every set of words is a proposition and every actual extension is available, so there
+    is a real number structure of propositions.
   real-number-structure-of-propositions-possible: >-
-    At $R$ itself: every set of words is a proposition, and every actual extension is
-    available.
+    At $R$ itself: every set of words is a proposition, and every actual extension is available.
   actual-world-isolated-everywhere: >-
-    At each object take the proposition true at the identity alone. The conditions on entities
-    concern only extensions at the arrows to $T$, all empty here. A nonempty word cannot be
-    continued to the empty one, and no arrow leads from $S$, $H$ or $T$ back to an earlier
-    object.
+    At each object take the proposition true at the identity alone. The conditions on entities concern
+    only extensions at the arrows to $T$, all empty here. A nonempty word cannot be continued to the empty
+    one, and no arrow leads from $S$, $H$ or $T$ back to an earlier object.
   countable-family-without-join-somewhere: >-
-    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there
-    has the same extension at all but finitely many arrows to $T$, so a proposition entailed by
-    every $p_n$ is true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only.
-    At $S$ the actual extension is arbitrary.
-  isolated-incomparable-arrows: >-
-    Take two different letters of the free monoid; extensions at words are arbitrary.
+    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there has the
+    same extension at all but finitely many arrows to $T$, so a proposition entailed by every $p_n$ is
+    true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only. At $S$ the actual extension
+    is arbitrary.
+  isolated-incomparable-arrows: Take two different letters of the free monoid; extensions at words are
+    arbitrary.
   infinitely-many-propositional-atoms: >-
-    For each word there is the proposition true at that loop of $R$ alone; only extensions at
-    arrows to $T$ are restricted.
-  countable-parts-of-infinite-extensions: >-
-    Every set of tuples is an actual extension at the evaluation object.
+    For each word there is the proposition true at that loop of $R$ alone; only extensions at arrows to
+    $T$ are restricted.
+  countable-parts-of-infinite-extensions: Every set of tuples is an actual extension at the evaluation
+    object.
   truth-regained-after-losses: >-
-    Take the proposition true at the words of even length at $R$ and false everywhere else. One
-    more letter makes it false and makes the truth that there had been no more letters than
-    there were impossible; another makes it true again.
+    Take the proposition true at the words of even length at $R$ and false everywhere else. One more letter
+    makes it false and makes the truth that there had been no more letters than there were impossible;
+    another makes it true again.
+  one-individual: There is one individual at each object.
+  finitely-many-propositions-somewhere: The object $T$ has only its identity as a loop, so it has two
+    propositions.
+  boundedly-many-propositions-somewhere: The object $T$ has two propositions and sees only itself.
+  dead-end-arrow: Every object has an arrow to $T$, whose only loop is its identity.
+  dead-end-arrows-everywhere: Every object has an arrow to $T$, whose only loop is its identity.
+  finitely-many-propositions-after-an-arrow: 'Any arrow to $T$: $T$ has two propositions.'
+  fewer-propositions-after: $R$ has at least three propositions, and $T$, which sees only itself, has
+    two.
+  disjoint-persistent-propositions-somewhere: >-
+    At $S$, the propositions true just at one arrow to $T$, for two such arrows of finite index. Nothing
+    but the arrow itself comes after an arrow to $T$.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object: it is false at all the other
+    arrows, and permuting indices does not affect it.
+  unique-retractions-everywhere: >-
+    Only an identity arrow has a left inverse: nothing returns to an earlier object, and the only loops
+    besides identities are free words.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - rigid-comprehension-r
-  - weakly-rigid-power-r
-  - self-atomicity-r
-  - possibly-witnessed-possibility-r
-  fails:
-  - necessary-tame-rigidity-r
-  writeup: nested-terminal-supports-on-a-four-site-chain
-  text: Finite-resolution exits give rigid comprehension and relational self-atoms, while independent
-    subtrees realize all possible pure witness demands and the limit branch refutes necessary tame rigidity.
-- id: atoms-on-cells
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - necessary-atomicity-r
-  text: >-
-    At each object, a relation other than $\bot$ holds of some tuple $\bar x$ at some arrow,
-    and there is an atom below it. At $T$ and $H$, and at the arrows out of $S$ or $R$ that do
-    not lead to $T$, the relation that holds just of $\bar x$ at just that arrow is admitted,
-    and it is an atom. At $S$, suppose the arrow is the one to $T$ with index $z$. If $z$ is
-    finite the same is true. If $z=\infty$, the given relation has the same extension at all
-    but finitely many finite indices, so $z$ may be replaced by a finite index. At $R$,
-    suppose the arrow is a word $w$, then $j_k$, then the arrow to $T$ with index $z$. If
-    $z<k$ the relation that holds just of $\bar x$ at just that arrow is admitted. If $z\ge
-    k$, every admitted relation has the same extension at all indices from $k$ on, $\infty$
-    included, for this $w$ and $j_k$; so the relation that holds just of $\bar x$ at just
-    these arrows is admitted, is below the given one, and has nothing but $\bot$ properly
-    below it. So Atomicity holds at every object.
+  - id: construction
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+      - weakly-rigid-power-r
+      - self-atomicity-r
+      - possibly-witnessed-possibility-r
+    fails:
+      - necessary-tame-rigidity-r
+    writeup: nested-terminal-supports-on-a-four-site-chain
+    text: >-
+      Finite-resolution exits give rigid comprehension and relational self-atoms, while independent subtrees
+      realize all possible pure witness demands and the limit branch refutes necessary tame rigidity.
+  - id: atoms-on-cells
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-atomicity-r
+    text: >-
+      At each object, a relation other than $\bot$ holds of some tuple $\bar x$ at some arrow, and there
+      is an atom below it. At $T$ and $H$, and at the arrows out of $S$ or $R$ that do not lead to $T$,
+      the relation that holds just of $\bar x$ at just that arrow is admitted, and it is an atom. At $S$,
+      suppose the arrow is the one to $T$ with index $z$. If $z$ is finite the same is true. If $z=\infty$,
+      the given relation has the same extension at all but finitely many finite indices, so $z$ may be
+      replaced by a finite index. At $R$, suppose the arrow is a word $w$, then $j_k$, then the arrow
+      to $T$ with index $z$. If $z<k$ the relation that holds just of $\bar x$ at just that arrow is admitted.
+      If $z\ge k$, every admitted relation has the same extension at all indices from $k$ on, $\infty$
+      included, for this $w$ and $j_k$; so the relation that holds just of $\bar x$ at just these arrows
+      is admitted, is below the given one, and has nothing but $\bot$ properly below it. So Atomicity
+      holds at every object.

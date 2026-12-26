@@ -1,136 +1,135 @@
 id: initial-segment-arrows-with-endpoint
 name: Initial-segment arrows with an endpoint
+group: cuts-with-a-fresh-point
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Initial-segment arrows and Boolean Completeness,
-  24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Initial-segment arrows and Boolean Completeness,
+    24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Replaces the pairs of [[dense-paired-cuts]] by single points, so that an arrow loses the points
-  beyond a cut instead of collapsing them; the extra point at $V$ is now a greatest point. It is
-  designed to have [[necessary-boolean-completeness-r]], at every relational type, together with
-  [[necessary-modal-dot-three]], while [[five-implies-two-hat-necessity]] and
-  [[necessary-inextensible-comprehension-r]] fail. Countable pins can be merged by listing them in
-  order, which gives the joins.
-group: cuts-and-initial-segments
-settings:
-  construction: >-
-    There are two objects: $W$, whose order is the dense homogeneous order $I$ of
-    [[dense-paired-cuts]], and $V$, whose order is $I$ with a greatest point $m$ added. An arrow
-    is any strictly increasing partial map whose domain is an initial segment of the source
-    order, possibly empty or full. There are such arrows from either object to either.
-
-
-    An entity must have a countable [[pinning|pin]], where agreement on a pin includes agreement
-    about which points are lost, and it must obey the [[symmetry-constraint|symmetry
-    constraint]] for the order automorphisms of each target. Evaluate at $W$. Relational
-    constants denote top.
+  Replaces the pairs of [[dense-paired-cuts]] by single points, so that an arrow loses the points beyond
+  a cut instead of collapsing them; the extra point at $V$ is now a greatest point. It is designed to
+  have [[necessary-boolean-completeness-r]], at every relational type, together with [[necessary-modal-dot-three]],
+  while [[five-implies-two-hat-necessity]] and [[necessary-inextensible-comprehension-r]] fail. Countable
+  pins can be merged by listing them in order, which gives the joins.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-boolean-completeness-r
-  - necessary-modal-dot-three
-  fails:
-  - five-implies-two-hat-necessity
-  - necessary-inextensible-comprehension-r
-  writeup: initial-segment-arrows-with-endpoint
-  text: The construction verifies □Boolean Completeness, □.3. It refutes 5-necessities are two-hat necessary,
-    □Inextensible Comprehension.
-- id: bounded-pins-against-inextensibility
-  choice: free
-  fails: [inextensible-comprehension-r]
-  writeup: initial-segment-arrows-with-endpoint
-  text: >-
-    At $W$, suppose that some inextensible $Y$ holds of every proposition, and let $N$ be a
-    countable pin for it. Let $h:W\to V$ be the inclusion. At $V$ let $Z$ have as its
-    extension at an arrow $v$ the set of all transports of propositions at $V$ along arrows
-    with the same target that agree with $v$ on $m$; it is pinned by $m$ and symmetric. Every
-    proposition at $V$ necessarily has $Z$, so inextensibility gives $h\cdot Y\le Z$. Let
-    $f:V\to W$ fix $N$ and send $m$ to a point $d$ above $N$. Then $f\circ h$ agrees with the
-    identity on $N$, so the extension of $Y$ there contains every proposition at $W$. But
-    every member of the extension of $Z$ at $f$ has a pin all of whose points are at most $d$,
-    and the proposition that a given point above $d$ is in the domain has no such pin.
-- id: atoms-with-greatest-points
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [atomlessness, necessary-atoms-are-self-atoms-t, no-pure-contingency-r]
-  text: >-
-    *Atomlessness fails at $W$.* Fix a point $n$ and let $q_n$ say that the target is $V$ and
-    $n$ goes to the greatest point $m$. It is admitted and possible. If $f$ is an arrow in
-    $q_n$, its domain is the set of points up to $n$, since no point of $V$ is above $m$, and
-    on any countable set of points below $n$ it is order-preserving into the order of $W$. So
-    on any countable set of points, two arrows in $q_n$ agree up to an automorphism of the
-    order, that is, a symmetry of $V$. A proposition true at one of them is therefore true at
-    the other, and $q_n$ is an atom. *Atomicity (type $t$) fails at $W$.* Let $p$ be a
-    nonempty proposition entailing that the target is $W$, with countable pin $N$, true at
-    $f$. Choose a point $b\notin N$ above the points of $N$ in the domain of $f$ and below the
-    others. Since $W$ has no greatest point, some arrow agrees with $f$ on $N$ and is defined
-    at $b$, and another agrees with $f$ on $N$ and is not. So the proposition that $b$ is in
-    the domain splits $p$, and no atom entails that the target is $W$. *No Pure Contingency
-    fails.* The same argument shows that at $W$ no true proposition is an atom, the identity
-    being a possible $f$; so Actuality fails there. At $V$ the proposition that the target is
-    $V$ and $m$ goes to $m$ is true at the identity, and is an atom, as for $q_n$. So
-    Actuality holds at $V$, and its negation is a true closed pure sentence at $W$ that is not
-    necessary. *At $V$ some atom is not a self-atom.* At $V$ let $u$ say that the target is
-    $V$ and $m$ goes to a point below $m$. Every arrow in $u$ is defined everywhere, and is
-    order-preserving into the order of $W$; so, as before, $u$ is an atom. Let $h$ be an arrow
-    in $u$, with $h(m)=y$. The transport of $u$ along $h$ says that the target is $V$ and $y$
-    goes to a point below $m$. It is true at $h$, but it is not an atom there: a point $b$
-    with $y<b<m$ can be put in the domain or left out.
+definition: >-
+  Each object has a linearly ordered set of [[words-and-coefficients|index points]], which are not individuals.
+  Arrows are increasing partial maps between these orders, composed as partial maps, and there is one
+  individual at each object. An entity of relational type assigns to each outgoing arrow an extension
+  over the domains at its target.
+
+
+  There are two objects: $W$, whose order is the dense homogeneous order $I$ of [[dense-paired-cuts]],
+  and $V$, whose order is $I$ with a greatest point $m$ added. An arrow is any strictly increasing partial
+  map whose domain is an initial segment of the source order, possibly empty or full. There are such arrows
+  from either object to either.
+
+
+  An entity must have a countable [[pinning|pin]], where agreement on a pin includes agreement about which
+  points are lost, and it must obey the [[symmetry-constraint|symmetry constraint]] for the order automorphisms
+  of each target. Evaluate at $W$. Relational constants denote top.
 meets:
-  one-individual: >-
-    There is one individual at each object.
-  finitely-many-individuals-everywhere: >-
-    There is one individual at each object.
-  boundedly-many-individuals: >-
-    One individual at each object, so the bound is 1.
+  one-individual: There is one individual at each object.
+  finitely-many-individuals-everywhere: There is one individual at each object.
+  boundedly-many-individuals: One individual at each object, so the bound is 1.
   finite-extension-properties-everywhere: >-
-    Identity is literal. The property of properties that holds, at each arrow, of exactly the
-    ones with finite extension at the target depends only on the target, and symmetries
-    preserve finiteness, so it is admitted.
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the ones with
+    finite extension at the target depends only on the target, and symmetries preserve finiteness, so
+    it is admitted.
   invariant-codomain-intensions: >-
-    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
-    only on the target, with values closed under the symmetries there, is symmetric and has
-    the empty pin.
-  infinitely-many-propositions: >-
-    For each point $x$, the proposition that $x$ is in the domain of the arrow.
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends only on the
+    target, with values closed under the symmetries there, is symmetric and has the empty pin.
+  infinitely-many-propositions: For each point $x$, the proposition that $x$ is in the domain of the arrow.
   infinitely-many-propositions-everywhere: >-
-    For each point $x$ of the order of the object, the proposition that $x$ is in the domain
-    of the arrow.
+    For each point $x$ of the order of the object, the proposition that $x$ is in the domain of the arrow.
   pin-amalgamation: >-
-    Entailment is inclusion of extensions at every arrow, and a pin at $V$ is taken to contain
-    $m$. Given $f$ and $k$ that agree on $S$, merge the points of $T$ in the domain of $f$ and
-    those of $U$ in the domain of $k$ in the order of their images, identifying points with
-    the same image, and put all the other points after them. This respects both orders.
-    Realize it with $T$ fixed; an automorphism $\pi$ fixing $S$ puts $U$ in place, and one
-    arrow $a$ then agrees with $f$ on $T$ and has $a\circ\pi$ agreeing with $k$ on $U$.
-  split-proposition: >-
-    That the target of the arrow is $W$. Every object has arrows to both $W$ and $V$.
+    Entailment is inclusion of extensions at every arrow, and a pin at $V$ is taken to contain $m$. Given
+    $f$ and $k$ that agree on $S$, merge the points of $T$ in the domain of $f$ and those of $U$ in the
+    domain of $k$ in the order of their images, identifying points with the same image, and put all the
+    other points after them. This respects both orders. Realize it with $T$ fixed; an automorphism $\pi$
+    fixing $S$ puts $U$ in place, and one arrow $a$ then agrees with $f$ on $T$ and has $a\circ\pi$ agreeing
+    with $k$ on $U$.
+  split-proposition: That the target of the arrow is $W$. Every object has arrows to both $W$ and $V$.
   moved-instances: >-
-    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its
-    target. Given $N$, let $h:W\to W$ be the empty map. The order automorphisms of $I$ move
-    every point, and an initial segment can keep one of two points and lose the other.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its target.
+    Given $N$, let $h:W\to W$ be the empty map. The order automorphisms of $I$ move every point, and an
+    initial segment can keep one of two points and lose the other.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At each object the group is that of the order
-    automorphisms, which are arrows, with the subgroups fixing countably many points. A set $E$
-    fixed by the automorphisms that fix each member of a countable $N$ is the actual extension
-    of the entity whose extension is $gE$ at an arrow to the same object that is defined on $N$
-    and agrees there with an automorphism $g$, and is empty elsewhere.
-  pure-truths-recur: >-
-    There are arrows in both directions between $W$ and $V$.
+    Take the universe itself at each object. At each object the group is that of the order automorphisms,
+    which are arrows, with the subgroups fixing countably many points. A set $E$ fixed by the automorphisms
+    that fix each member of a countable $N$ is the actual extension of the entity whose extension is $gE$
+    at an arrow to the same object that is defined on $N$ and agrees there with an automorphism $g$, and
+    is empty elsewhere.
+  pure-truths-recur: There are arrows in both directions between $W$ and $V$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-r
+      - necessary-modal-dot-three
+    fails:
+      - five-implies-two-hat-necessity
+      - necessary-inextensible-comprehension-r
+    writeup: initial-segment-arrows-with-endpoint
+    text: >-
+      The construction verifies □Boolean Completeness, □.3. It refutes 5-necessities are two-hat necessary,
+      □Inextensible Comprehension.
+  - id: bounded-pins-against-inextensibility
+    choice: free
+    fails:
+      - inextensible-comprehension-r
+    writeup: initial-segment-arrows-with-endpoint
+    text: >-
+      At $W$, suppose that some inextensible $Y$ holds of every proposition, and let $N$ be a countable
+      pin for it. Let $h:W\to V$ be the inclusion. At $V$ let $Z$ have as its extension at an arrow $v$
+      the set of all transports of propositions at $V$ along arrows with the same target that agree with
+      $v$ on $m$; it is pinned by $m$ and symmetric. Every proposition at $V$ necessarily has $Z$, so
+      inextensibility gives $h\cdot Y\le Z$. Let $f:V\to W$ fix $N$ and send $m$ to a point $d$ above
+      $N$. Then $f\circ h$ agrees with the identity on $N$, so the extension of $Y$ there contains every
+      proposition at $W$. But every member of the extension of $Z$ at $f$ has a pin all of whose points
+      are at most $d$, and the proposition that a given point above $d$ is in the domain has no such pin.
+  - id: atoms-with-greatest-points
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - atomlessness
+      - necessary-atoms-are-self-atoms-t
+      - no-pure-contingency-r
+    text: >-
+      *Atomlessness fails at $W$.* Fix a point $n$ and let $q_n$ say that the target is $V$ and $n$ goes
+      to the greatest point $m$. It is admitted and possible. If $f$ is an arrow in $q_n$, its domain
+      is the set of points up to $n$, since no point of $V$ is above $m$, and on any countable set of
+      points below $n$ it is order-preserving into the order of $W$. So on any countable set of points,
+      two arrows in $q_n$ agree up to an automorphism of the order, that is, a symmetry of $V$. A proposition
+      true at one of them is therefore true at the other, and $q_n$ is an atom. *Atomicity (type $t$)
+      fails at $W$.* Let $p$ be a nonempty proposition entailing that the target is $W$, with countable
+      pin $N$, true at $f$. Choose a point $b\notin N$ above the points of $N$ in the domain of $f$ and
+      below the others. Since $W$ has no greatest point, some arrow agrees with $f$ on $N$ and is defined
+      at $b$, and another agrees with $f$ on $N$ and is not. So the proposition that $b$ is in the domain
+      splits $p$, and no atom entails that the target is $W$. *No Pure Contingency fails.* The same argument
+      shows that at $W$ no true proposition is an atom, the identity being a possible $f$; so Actuality
+      fails there. At $V$ the proposition that the target is $V$ and $m$ goes to $m$ is true at the identity,
+      and is an atom, as for $q_n$. So Actuality holds at $V$, and its negation is a true closed pure
+      sentence at $W$ that is not necessary. *At $V$ some atom is not a self-atom.* At $V$ let $u$ say
+      that the target is $V$ and $m$ goes to a point below $m$. Every arrow in $u$ is defined everywhere,
+      and is order-preserving into the order of $W$; so, as before, $u$ is an atom. Let $h$ be an arrow
+      in $u$, with $h(m)=y$. The transport of $u$ along $h$ says that the target is $V$ and $y$ goes to
+      a point below $m$. It is true at $h$, but it is not an atom there: a point $b$ with $y<b<m$ can
+      be put in the domain or left out.

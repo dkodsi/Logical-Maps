@@ -1,175 +1,213 @@
 id: one-name-visible-pair
 name: One proposition name and a visible pair
+group: doubled-passages
+settings:
+  construction: finite
+parameters:
+  construction:
+    text: >-
+      The objects and arrows, the individuals and the relational entities, and the interpretation of Σ.
+    generate: true
+    values:
+      finite:
+        label: finite intermediate site
+        text: >-
+          There are three objects: a root $r$, a middle object $b$ and a last object $l$. Both $b$ and
+          $l$ have two loops, the identity and one that is its own inverse. The four arrows from $b$ to
+          $l$ are two copies of a pair exchanged by the loop at $l$; the loop at $b$ makes no difference
+          to them. The arrows from $r$ to $b$ record which of the four arrows to $l$ below they lead to,
+          and one further bit.
+      free:
+        label: free intermediate paths
+        text: >-
+          There are three objects: a root $r$, a middle object $b$ and a last object $l$, which has two
+          loops, the identity and one that is its own inverse. From $b$ to $l$ there are four arrows:
+          two copies of a pair exchanged by the loop at $l$. The arrows within and between $r$ and $b$,
+          in both directions, are freely generated paths.
+      direct:
+        label: direct exits only
+        text: >-
+          There are two objects: a root $r$ and a last object $l$, which has two loops, the identity and
+          one that is its own inverse.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the original finite intermediate site, 25 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the original finite intermediate
+      site, 25 December 2026
   date: '2026-12-25'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, one-name modification of the doubled passage in
-  Self-atoms, invisible passages, and witnessed possibility, 25 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, direct exits and free paths realizing possible witnesses,
-  25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, one-name modification of the doubled passage in Self-atoms,
+    invisible passages, and witnessed possibility, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, direct exits and free paths realizing possible witnesses,
+    25 December 2026.
 source_names:
-- Codex via Kodsi, 25 Dec
-- Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Appendix D, action models
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, action models
 purpose: >-
-  A new construction in which a single constant, of type $t$, supplies all the witnesses required
-  by Witnessed Possibility. With the finite middle object Possibly Witnessed Possibility fails,
-  since the transports of the constant cannot distinguish the loops there. With free paths, or no
-  middle object, it holds. In the last case self-atoms are necessarily strong; in the others some
-  self-atom is not. In all three □Potential Infinity (type t) fails.
+  A new construction in which a single constant, of type $t$, supplies all the witnesses required by Witnessed
+  Possibility. With the finite middle object Possibly Witnessed Possibility fails, since the transports
+  of the constant cannot distinguish the loops there. With free paths, or no middle object, it holds.
+  In the last case self-atoms are necessarily strong; in the others some self-atom is not. In all three
+  □Potential Infinity (type t) fails.
+sigma_scope: A single nonlogical constant of type t.
 definition: >-
-  The arrows from $r$ to $l$ are four, $v_0,v_1,h_0,h_1$; the loop at $l$ exchanges $v_0$ and
-  $v_1$ and fixes $h_0$ and $h_1$. The loops of $r$ are words. Each letter acts on the arrows to
-  the later objects by a function that respects the loops there, and every such function is the
-  action of some letter. There are also uncountably many *dummy* letters, which act as the
-  identity.
+  {{construction}}
 
 
-  There is one individual. Every intension is admitted at $l$, and at a middle object with
-  finitely many arrows. Where the arrows include words, an entity must be unaffected by deleting
-  all dummy letters outside some countable set. The model is evaluated at $r$, at the empty word.
+  The arrows from $r$ to $l$ are four, $v_0,v_1,h_0,h_1$; the loop at $l$ exchanges $v_0$ and $v_1$ and
+  fixes $h_0$ and $h_1$. The loops of $r$ are words. Each letter acts on the arrows to the later objects
+  by a function that respects the loops there, and every such function is the action of some letter. There
+  are also uncountably many *dummy* letters, which act as the identity.
 
 
-  The constant is true at $v_1$ and $h_1$ and false at $v_0$ and $h_0$. Each pure description of a
-  proposition that is to be possible has a dummy letter to itself; on the words that begin with it
-  and then with a suitable further letter, the constant behaves as a chosen proposition of that
-  description.
-group: doubled-passages
-settings:
-  construction: finite
+  There is one individual. Every intension is admitted at $l$, and at a middle object with finitely many
+  arrows. Where the arrows include words, an entity must be unaffected by deleting all dummy letters outside
+  some countable set. The model is evaluated at $r$, at the empty word.
+
+
+  The constant is true at $v_1$ and $h_1$ and false at $v_0$ and $h_0$. Each pure description of a proposition
+  that is to be possible has a dummy letter to itself; on the words that begin with it and then with a
+  suitable further letter, the constant behaves as a chosen proposition of that description.
 meets:
-  visible-pair: >-
-    The two exchanged arrows carry different bits, and the two fixed arrows
-    also carry different bits. Reserve a separate word prefix for each request.
   bounded-terminal: >-
-    The terminal has full tables on its two-element loop group and no further
-    exits, so it has exactly four propositions throughout.
-  one-individual: >-
-    There is one individual at every object.
+    The terminal has full tables on its two-element loop group and no further exits, so it has exactly
+    four propositions throughout.
+  one-individual: There is one individual at every object.
   extensionally-full: >-
     An extension that is the same at all arrows to a given object is unaffected by deleting letters.
-  codomain-intensions: >-
-    Deleting letters does not change the target.
+  codomain-intensions: Deleting letters does not change the target.
   finite-extension-properties-everywhere: >-
-    The entity that holds, at every arrow to the object in question, of just the entities with
-    finite extension there, and of nothing at arrows to other objects, is unaffected by deleting
-    letters.
-  infinitely-many-propositions: >-
-    “The dummy letter $d$ has occurred”, for different $d$.
-  dead-end-arrow: >-
-    $h_0$, which both loops of $l$ fix.
-  split-proposition-somewhere: >-
-    At $l$: the proposition true just at the identity.
-  recurrent-proposition: >-
-    “The arrow is a word in which $d$ occurs an even number of times”.
-  truth-regained-after-losses:
-    when: {construction: [finite, direct, free]}
-    text: >-
-      In the version `finite`, `direct`: Fix a letter that may be used in the loops of $r$.
-      Take the proposition true at the words with an even number of occurrences of it and
-      false at the later objects. Another occurrence makes it false and makes the truth that
-      there had been no more than there were impossible; one more makes it true again. In the
-      version `free`: Take the proposition true at the paths ending at $r$ and false at the
-      others. A step to $b$ makes it false, and makes the truth that $b$ had not been entered
-      since then impossible, since paths are freely generated; a step back to $r$ makes it
-      true again. Neither proposition depends on the letters that count for nothing.
-sigma_scope: A single nonlogical constant of type t.
+    The entity that holds, at every arrow to the object in question, of just the entities with finite
+    extension there, and of nothing at arrows to other objects, is unaffected by deleting letters.
+  infinitely-many-propositions: “The dummy letter $d$ has occurred”, for different $d$.
+  dead-end-arrow: $h_0$, which both loops of $l$ fix.
+  split-proposition-somewhere: 'At $l$: the proposition true just at the identity.'
+  recurrent-proposition: “The arrow is a word in which $d$ occurs an even number of times”.
+  truth-regained-after-losses: >-
+    In the version `finite`, `direct`: Fix a letter that may be used in the loops of $r$. Take the proposition
+    true at the words with an even number of occurrences of it and false at the later objects. Another
+    occurrence makes it false and makes the truth that there had been no more than there were impossible;
+    one more makes it true again. In the version `free`: Take the proposition true at the paths ending
+    at $r$ and false at the others. A step to $b$ makes it false, and makes the truth that $b$ had not
+    been entered since then impossible, since paths are freely generated; a step back to $r$ makes it
+    true again. Neither proposition depends on the letters that count for nothing.
 arguments:
-- id: construction
-  when: {construction: [finite, free]}
-  choice: free
-  holds: [self-atoms-are-atoms-r]
-  fails: [self-atoms-are-strong-atoms-t]
-  writeup: one-name-visible-pair
-  text: >-
-    Only the two visible terminal singletons can be root propositional
-    self-atoms. Each is an atom, but its transport to the intermediate
-    site can split into two singletons. Their union there is a self-atom,
-    so necessary Self-atoms are atoms fails already at type $t$.
-- id: current-witnesses
-  when: {construction: finite}
-  choice: uses
-  holds: [witnessed-possibility-r]
-  writeup: one-name-visible-pair
-  text: >-
-    Reserve a word prefix for each pure existential request with a witness
-    at the root, and realize it by the single name.
-- id: inaccessible-loop-bits
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: free
-  when: {construction: finite}
-  fails: [possibly-witnessed-possibility-r]
-  writeup: one-name-visible-pair
-  text: >-
-    Only the middle site has exactly 64 propositions. Its identity singleton
-    changes truth at the other loop, but both loops leave every incoming
-    arrow fixed. No transport of the name realizes this possible pattern.
-- id: possible-witnesses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  when: {construction: [free, direct]}
-  holds: [possibly-witnessed-possibility-r]
-  writeup: one-name-visible-pair
-  text: >-
-    Reserve prefixes also for witnesses at any other site with free paths.
-    The four terminal arrows already give all four possible terminal values.
-- id: preservation-on-direct-exits
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: free
-  when: {construction: direct}
-  holds: [necessary-self-atoms-are-strong-atoms-r]
-  writeup: one-name-visible-pair
-  text: >-
-    Under an equivariant map the inverse image of a visible singleton is empty
-    or a visible singleton. The terminal loops permute their singletons.
-- id: dummy-letters
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-countable-boolean-completeness-r]
-  fails: [actuality, atomicity-t, atoms-are-self-atoms-t, boolean-completeness-t]
-  text: >-
-    A proposition at $r$ that is true at some word is entailed by a stronger one that is not $\bot$:
-    add that a dummy letter outside its countable set has not occurred. So no proposition true at a
-    word is an atom, and in particular no truth entails every truth. The proposition that the arrow
-    leads to $r$ is thus entailed by no atom. The proposition true at the arrow $h_0$ alone is an
-    atom; at $h_0$ it is carried to the proposition true at both loops of $l$, which is not one. So
-    it is not a self-atom, and as nothing below it is a self-atom either, Self-Atomicity fails with
-    Atoms are self-atoms. For Boolean Completeness, let $d_\xi$, for $\xi<\omega_1$, be distinct
-    dummy letters, and let $a_\xi$ be true at just the arrows to $r$ in whose word $d_\xi$ occurs
-    exactly once and no $d_\eta$ with $\eta<\xi$ occurs. The property of being one of the $a_\xi$ is
-    given by an actual extension. Suppose $u$ were a least upper bound, unaffected by deleting dummy
-    letters outside a countable set, which meets the $d_\xi$ only in some with $\xi<\alpha$. Then
-    $u$ is true at every word without any of the $d_\eta$ for $\eta<\alpha$, since deleting from it
-    every $d_\xi$ and then inserting $d_\alpha$ once does not affect $u$, and gives a word at which
-    $a_\alpha$ is true. In particular it is true at $d_\alpha d_\alpha$. But the proposition like
-    $u$ except that it is false at the words in which $d_\alpha$ occurs more than once and no
-    $d_\eta$ with $\eta<\alpha$ occurs is admitted, and it is still entailed by every $a_\xi$: those
-    with $\xi<\alpha$ require $d_\xi$, those with $\xi>\alpha$ exclude $d_\alpha$, and $a_\alpha$
-    requires it just once. So $u$ was not least. Countably many entities, on the other hand, are
-    together unaffected by deleting the dummy letters outside a countable set, and so is their
-    union, which is their least upper bound. Every set of tuples is an extension, so that the
-    numerals are standard wherever there are infinitely many entities, and a countable property has
-    countably many instances. Where every intension is admitted every property has a least upper
-    bound. So □Countable Boolean Completeness holds at every type.
-- id: merged-exits
-  when: {construction: direct}
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  fails: [atoms-are-strong-atoms-t]
-  text: >-
-    Some letter acts on the four arrows to $l$ by sending $h_0$ and $h_1$ both to $h_0$. The
-    proposition true at $h_0$ alone is an atom at the empty word. Carried along that letter it is
-    true at both $h_0$ and $h_1$, and so is no longer an atom, but it is not $\bot$.
+  - id: construction
+    when:
+      construction:
+        - finite
+        - free
+    choice: free
+    holds:
+      - self-atoms-are-atoms-r
+    fails:
+      - self-atoms-are-strong-atoms-t
+    writeup: one-name-visible-pair
+    text: >-
+      Only the two visible terminal singletons can be root propositional self-atoms. Each is an atom,
+      but its transport to the intermediate site can split into two singletons. Their union there is a
+      self-atom, so necessary Self-atoms are atoms fails already at type $t$.
+  - id: current-witnesses
+    when:
+      construction: finite
+    choice: uses
+    holds:
+      - witnessed-possibility-r
+    writeup: one-name-visible-pair
+    text: >-
+      Reserve a word prefix for each pure existential request with a witness at the root, and realize
+      it by the single name.
+  - id: inaccessible-loop-bits
+    when:
+      construction: finite
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    fails:
+      - possibly-witnessed-possibility-r
+    writeup: one-name-visible-pair
+    text: >-
+      Only the middle site has exactly 64 propositions. Its identity singleton changes truth at the other
+      loop, but both loops leave every incoming arrow fixed. No transport of the name realizes this possible
+      pattern.
+  - id: possible-witnesses
+    when:
+      construction:
+        - free
+        - direct
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - possibly-witnessed-possibility-r
+    writeup: one-name-visible-pair
+    text: >-
+      Reserve prefixes also for witnesses at any other site with free paths. The four terminal arrows
+      already give all four possible terminal values.
+  - id: preservation-on-direct-exits
+    when:
+      construction: direct
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    holds:
+      - necessary-self-atoms-are-strong-atoms-r
+    writeup: one-name-visible-pair
+    text: >-
+      Under an equivariant map the inverse image of a visible singleton is empty or a visible singleton.
+      The terminal loops permute their singletons.
+  - id: dummy-letters
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-countable-boolean-completeness-r
+    fails:
+      - actuality
+      - atomicity-t
+      - atoms-are-self-atoms-t
+      - boolean-completeness-t
+    text: >-
+      A proposition at $r$ that is true at some word is entailed by a stronger one that is not $\bot$:
+      add that a dummy letter outside its countable set has not occurred. So no proposition true at a
+      word is an atom, and in particular no truth entails every truth. The proposition that the arrow
+      leads to $r$ is thus entailed by no atom. The proposition true at the arrow $h_0$ alone is an atom;
+      at $h_0$ it is carried to the proposition true at both loops of $l$, which is not one. So it is
+      not a self-atom, and as nothing below it is a self-atom either, Self-Atomicity fails with Atoms
+      are self-atoms. For Boolean Completeness, let $d_\xi$, for $\xi<\omega_1$, be distinct dummy letters,
+      and let $a_\xi$ be true at just the arrows to $r$ in whose word $d_\xi$ occurs exactly once and
+      no $d_\eta$ with $\eta<\xi$ occurs. The property of being one of the $a_\xi$ is given by an actual
+      extension. Suppose $u$ were a least upper bound, unaffected by deleting dummy letters outside a
+      countable set, which meets the $d_\xi$ only in some with $\xi<\alpha$. Then $u$ is true at every
+      word without any of the $d_\eta$ for $\eta<\alpha$, since deleting from it every $d_\xi$ and then
+      inserting $d_\alpha$ once does not affect $u$, and gives a word at which $a_\alpha$ is true. In
+      particular it is true at $d_\alpha d_\alpha$. But the proposition like $u$ except that it is false
+      at the words in which $d_\alpha$ occurs more than once and no $d_\eta$ with $\eta<\alpha$ occurs
+      is admitted, and it is still entailed by every $a_\xi$: those with $\xi<\alpha$ require $d_\xi$,
+      those with $\xi>\alpha$ exclude $d_\alpha$, and $a_\alpha$ requires it just once. So $u$ was not
+      least. Countably many entities, on the other hand, are together unaffected by deleting the dummy
+      letters outside a countable set, and so is their union, which is their least upper bound. Every
+      set of tuples is an extension, so that the numerals are standard wherever there are infinitely many
+      entities, and a countable property has countably many instances. Where every intension is admitted
+      every property has a least upper bound. So □Countable Boolean Completeness holds at every type.
+  - id: merged-exits
+    when:
+      construction: direct
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - atoms-are-strong-atoms-t
+    text: >-
+      Some letter acts on the four arrows to $l$ by sending $h_0$ and $h_1$ both to $h_0$. The proposition
+      true at $h_0$ alone is an atom at the empty word. Carried along that letter it is true at both $h_0$
+      and $h_1$, and so is no longer an atom, but it is not $\bot$.

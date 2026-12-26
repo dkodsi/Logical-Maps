@@ -1,194 +1,211 @@
 id: finite-exits-with-arithmetic-disagreement
 name: Finite exits with arithmetic or analytical disagreement
+group: incoming-roots-over-internal-hierarchies
+settings:
+  construction:
+    text: >-
+      The objects are $P$, a successor $Q$ of $P$, and after $Q$ one [[terminals|extensionalist sink]]
+      $E_b$ for each natural number $b$ of a set universe $B$; there are no loops or returns, so this
+      is a [[modal-model|modal model]] whose worlds form a tree. There is one individual at every world.
+      $A$ and $B$ are models of Zermelo set theory with Choice: $A$ is transitive and satisfies CH, and
+      $B$ is a countable structure, itself an element of $A$, which satisfies $\neg$CH and denies an arithmetical
+      sentence true in $A$. At $E_b$ the domains are the finite full hierarchy over one individual. A
+      relation at $Q$ consists of an extension, which may be any set of tuples in $B$, and one relation
+      at each $E_b$, chosen by a function in $B$. A relation at $P$ consists of an extension, which may
+      be any set of tuples in $A$, and one relation at $Q$. Transport reads off the relation at the later
+      world. Evaluation point: $P$.
+parameters:
+  construction:
+    text: The objects, the arrows, the admitted relations and the evaluation point.
+    generate: true
+    values:
+      standard:
+        label: standard numbers at both main sites
+        text: >-
+          As in the main construction, with an object $P$, an object $Q$ after it and finite sinks after
+          $Q$, but with standard numbers at both. Start in $L$. At $Q$ use the set universe $V_{\omega+\omega}$
+          of $L$. Add $\aleph_2$ Cohen reals, and at $P$ use the set universe $V_{\omega\cdot3}$ of the
+          extension, of which the first is an element. So CH and the statement that every real is constructible
+          hold at $Q$ and fail at $P$. There is one sink for each natural number. Evaluation point: $P$.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite exits with arithmetic or higher-order disagreement,
-  24 December 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Reusing the analysis models, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite exits with arithmetic or higher-order disagreement,
+    24 December 2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Reusing the analysis models, 25 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
-- Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[coalesced-two-extensional-arithmetics-root]]: the world with the deviant arithmetic
-  is given finite sinks of its own, one for each of its numbers. Necessity of Arithmetic and
-  Non-contingency of the Continuum Hypothesis still fail, with necessary Strong Atomicity, but
-  Arithmetic Necessitism now holds, vacuously, because no type is necessarily infinite. The
-  variant with standard numbers at both objects keeps the failure for CH and for analysis
-  while restoring Necessity of Arithmetic.
-group: arithmetic-comparisons-through-exits
-meets:
-  finite-tags: The terminal tag at each number can be varied alone and the terminal domains are finite.
-  one-individual: >-
-    There is one individual at $P$, at $Q$ and at every sink.
-  dead-end-arrows-everywhere: >-
-    $P$ and $Q$ have an arrow to each sink $E_b$, which has only its identity arrow.
-  maximal-partial-order-everywhere: >-
-    The objects form a tree of height three, with one arrow from each object to each later one. So
-    the arrows out of an object are partially ordered, and every nonempty set of them has a maximal
-    member.
-  disjoint-persistent-propositions: >-
-    Being at the sink $E_0$, and being at the sink $E_1$. Each is given at $Q$ by a function that
-    belongs to $B$, so is admitted, and nothing leaves a sink.
-  actual-world-isolated: >-
-    The proposition true at $P$ only is admitted, since its value at $Q$ may be chosen to be $\bot$,
-    and nothing returns to $P$.
-  finite-reachable-object: >-
-    Every sink has finitely many entities of each type, and there is a real number structure at $P$,
-    where every set of tuples in $A$ is an extension.
-  fewer-propositions-after: >-
-    With $n=3$: there are two propositions at a sink, which leads nowhere else, and infinitely many
-    at $P$.
-  actual-world-isolated-everywhere: >-
-    The worlds form a tree without loops or returns, and at each world the extension there is
-    arbitrary and independent of the rest. So the proposition true at that world alone is
-    available.
-  full-actual-extensions-everywhere: >-
-    At $P$ the extensions are all sets of tuples in $A$, at $Q$ all those in $B$, and the sinks
-    are full; $A$ and $B$ satisfy Zermelo set theory with Choice.
-  uniform-well-orders: >-
-    At $P$ a well-order in $A$, at $Q$ one in $B$, and at every sink the same well-order of the
-    finite domain.
-  exact-image-tests-everywhere: >-
-    A single tuple can be left out at a single arrow: at $P$ any set in $A$ is an extension, at
-    $Q$ any set in $B$, and changing one extension at $Q$ or at one sink leaves the relation at
-    $Q$ in $B$. (In the setting with standard numbers read $V_{\omega\cdot3}$ of the extension
-    for $A$ and $V_{\omega+\omega}$ of $L$ for $B$.)
-  rigid-lifts: >-
-    For a tuple $\bar t$ of entities at $Q$ let $\bar t^*$ consist of the entities at $P$ that
-    have empty actual extension and transport $\bar t$ along the arrow to $Q$; there is one
-    individual. For a tuple $\bar t$ at a sink $E_b$ let $\bar t^*$ consist of the entities at
-    $P$ that have its extensions at $E_b$ and are empty elsewhere. In either case let $G$ be
-    rigid at $Q$ or $E_b$ with actual extension $D$. Its extensions are the transports of $D$,
-    since single tuples can be left out. Let $X$ at $P$ have as its extensions the transports of
-    the $\bar t^*$ with $\bar t\in D$. The part of $X$ at $Q$ is $G$ in the first case; in the
-    second it is defined in $B$ from the finite set $D$. So $X$ is admitted; it is rigid, and
-    its transport is $G$. (In the setting with standard numbers read $V_{\omega\cdot3}$ of the
-    extension for $A$ and $V_{\omega+\omega}$ of $L$ for $B$.)
-  rigid-subrelation-lifts-everywhere: >-
-    Let $F$ be rigid with actual extension $E$; its extensions are the transports of $E$, since
-    single tuples can be left out. Let $G$ be rigid at the target of $h$, entail $h\cdot F$ and
-    have extension $D$. Let $X$ have as its extensions the transports of $E':=\{\bar x\in
-    E:h\cdot\bar x\in D\}$. If $h$ goes from $P$ to $Q$, the part of $X$ at $Q$ is $G$. If $h$
-    goes from $P$ to $E_b$, the extension of $X$ at $Q$ consists of the members of the extension
-    of $F$ there whose transport to $E_b$ is in the finite set $D$, so it is in $B$, as are its
-    transports. If $h$ goes from $Q$ to $E_b$, all of this is done in $B$. So $X$ is admitted;
-    it is rigid, entails $F$, and its transport along $h$ is $G$. (In the setting with standard
-    numbers read $V_{\omega\cdot3}$ of the extension for $A$ and $V_{\omega+\omega}$ of $L$ for
-    $B$.)
-  countable-family-without-join: >-
-    In the first version, let $p_n$, for each standard $n$, be true only at $E_n$. A proposition
-    $z$ entailed by every $p_n$ gives, at $Q$, a set of numbers of $B$ that belongs to $B$ and
-    contains every standard number, so it contains a nonstandard $b$; let $r$ be true only at
-    $E_b$. In the version `standard`, the two universes have the same natural numbers, and $A$
-    contains an infinite set $c$ of them that is not in $B$, so that every set in $B$ that
-    includes $c$ has members outside $c$; let the $p_n$ be true only at $E_n$ for $n\in c$, and
-    $r$ at $E_n$ for some such $n\notin c$ at which $z$ is true. Any set of tuples in $A$ is an
-    actual extension at $P$, and $B$ is an element of $A$, so the property and the pairing are
-    admitted.
-  isolated-incomparable-arrows-somewhere: >-
-    At $Q$ take the arrows to $E_0$ and $E_1$; a relation has an arbitrary component at each of
-    finitely many sinks, any such choice being given by a function in $B$.
-  finite-types-somewhere: >-
-    At each $E_b$ the domains are the finite full hierarchy over one individual; what is
-    necessary at $P$ is true there.
-  finite-extension-properties-at-evaluation: >-
-    Every set of tuples is an actual extension at the evaluation object, and identity is literal
-    there.
-  infinitely-many-propositions: >-
-    A proposition at $P$ may be true at just $E_b$, for each standard $b$.
-settings:
-  construction:
-    text: >-
-      The objects are $P$, a successor $Q$ of $P$, and after $Q$ one
-      [[terminals|extensionalist sink]] $E_b$ for each natural number $b$ of a set
-      universe $B$; there are no loops or returns, so this is a [[modal-model|modal
-      model]] whose worlds form a tree. There is one individual at every world. $A$ and
-      $B$ are models of Zermelo set theory with Choice: $A$ is transitive and satisfies
-      CH, and $B$ is a countable structure, itself an element of $A$, which satisfies
-      $\neg$CH and denies an arithmetical sentence true in $A$. At $E_b$ the domains are
-      the finite full hierarchy over one individual. A relation at $Q$ consists of an
-      extension, which may be any set of tuples in $B$, and one relation at each $E_b$,
-      chosen by a function in $B$. A relation at $P$ consists of an extension, which may
-      be any set of tuples in $A$, and one relation at $Q$. Transport reads off the
-      relation at the later world. Evaluation point: $P$.
+  Varies [[coalesced-two-extensional-arithmetics-root]]: the world with the deviant arithmetic is given
+  finite sinks of its own, one for each of its numbers. Necessity of Arithmetic and Non-contingency of
+  the Continuum Hypothesis still fail, with necessary Strong Atomicity, but Arithmetic Necessitism now
+  holds, vacuously, because no type is necessarily infinite. The variant with standard numbers at both
+  objects keeps the failure for CH and for analysis while restoring Necessity of Arithmetic.
 sigma_scope: any Σ
+definition: '{{construction}}'
+meets:
+  one-individual: There is one individual at $P$, at $Q$ and at every sink.
+  dead-end-arrows-everywhere: $P$ and $Q$ have an arrow to each sink $E_b$, which has only its identity
+    arrow.
+  maximal-partial-order-everywhere: >-
+    The objects form a tree of height three, with one arrow from each object to each later one. So the
+    arrows out of an object are partially ordered, and every nonempty set of them has a maximal member.
+  disjoint-persistent-propositions: >-
+    Being at the sink $E_0$, and being at the sink $E_1$. Each is given at $Q$ by a function that belongs
+    to $B$, so is admitted, and nothing leaves a sink.
+  actual-world-isolated: >-
+    The proposition true at $P$ only is admitted, since its value at $Q$ may be chosen to be $\bot$, and
+    nothing returns to $P$.
+  finite-reachable-object: >-
+    Every sink has finitely many entities of each type, and there is a real number structure at $P$, where
+    every set of tuples in $A$ is an extension.
+  fewer-propositions-after: >-
+    With $n=3$: there are two propositions at a sink, which leads nowhere else, and infinitely many at
+    $P$.
+  actual-world-isolated-everywhere: >-
+    The worlds form a tree without loops or returns, and at each world the extension there is arbitrary
+    and independent of the rest. So the proposition true at that world alone is available.
+  full-actual-extensions-everywhere: >-
+    At $P$ the extensions are all sets of tuples in $A$, at $Q$ all those in $B$, and the sinks are full;
+    $A$ and $B$ satisfy Zermelo set theory with Choice.
+  uniform-well-orders: >-
+    At $P$ a well-order in $A$, at $Q$ one in $B$, and at every sink the same well-order of the finite
+    domain.
+  exact-image-tests-everywhere: >-
+    A single tuple can be left out at a single arrow: at $P$ any set in $A$ is an extension, at $Q$ any
+    set in $B$, and changing one extension at $Q$ or at one sink leaves the relation at $Q$ in $B$. (In
+    the setting with standard numbers read $V_{\omega\cdot3}$ of the extension for $A$ and $V_{\omega+\omega}$
+    of $L$ for $B$.)
+  rigid-lifts: >-
+    For a tuple $\bar t$ of entities at $Q$ let $\bar t^*$ consist of the entities at $P$ that have empty
+    actual extension and transport $\bar t$ along the arrow to $Q$; there is one individual. For a tuple
+    $\bar t$ at a sink $E_b$ let $\bar t^*$ consist of the entities at $P$ that have its extensions at
+    $E_b$ and are empty elsewhere. In either case let $G$ be rigid at $Q$ or $E_b$ with actual extension
+    $D$. Its extensions are the transports of $D$, since single tuples can be left out. Let $X$ at $P$
+    have as its extensions the transports of the $\bar t^*$ with $\bar t\in D$. The part of $X$ at $Q$
+    is $G$ in the first case; in the second it is defined in $B$ from the finite set $D$. So $X$ is admitted;
+    it is rigid, and its transport is $G$. (In the setting with standard numbers read $V_{\omega\cdot3}$
+    of the extension for $A$ and $V_{\omega+\omega}$ of $L$ for $B$.)
+  rigid-subrelation-lifts-everywhere: >-
+    Let $F$ be rigid with actual extension $E$; its extensions are the transports of $E$, since single
+    tuples can be left out. Let $G$ be rigid at the target of $h$, entail $h\cdot F$ and have extension
+    $D$. Let $X$ have as its extensions the transports of $E':=\{\bar x\in E:h\cdot\bar x\in D\}$. If
+    $h$ goes from $P$ to $Q$, the part of $X$ at $Q$ is $G$. If $h$ goes from $P$ to $E_b$, the extension
+    of $X$ at $Q$ consists of the members of the extension of $F$ there whose transport to $E_b$ is in
+    the finite set $D$, so it is in $B$, as are its transports. If $h$ goes from $Q$ to $E_b$, all of
+    this is done in $B$. So $X$ is admitted; it is rigid, entails $F$, and its transport along $h$ is
+    $G$. (In the setting with standard numbers read $V_{\omega\cdot3}$ of the extension for $A$ and $V_{\omega+\omega}$
+    of $L$ for $B$.)
+  countable-family-without-join: >-
+    In the first version, let $p_n$, for each standard $n$, be true only at $E_n$. A proposition $z$ entailed
+    by every $p_n$ gives, at $Q$, a set of numbers of $B$ that belongs to $B$ and contains every standard
+    number, so it contains a nonstandard $b$; let $r$ be true only at $E_b$. In the version `standard`,
+    the two universes have the same natural numbers, and $A$ contains an infinite set $c$ of them that
+    is not in $B$, so that every set in $B$ that includes $c$ has members outside $c$; let the $p_n$ be
+    true only at $E_n$ for $n\in c$, and $r$ at $E_n$ for some such $n\notin c$ at which $z$ is true.
+    Any set of tuples in $A$ is an actual extension at $P$, and $B$ is an element of $A$, so the property
+    and the pairing are admitted.
+  isolated-incomparable-arrows-somewhere: >-
+    At $Q$ take the arrows to $E_0$ and $E_1$; a relation has an arbitrary component at each of finitely
+    many sinks, any such choice being given by a function in $B$.
+  finite-types-somewhere: >-
+    At each $E_b$ the domains are the finite full hierarchy over one individual; what is necessary at
+    $P$ is true there.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
+  infinitely-many-propositions: A proposition at $P$ may be true at just $E_b$, for each standard $b$.
 arguments:
-- id: construction
-  choice: uses
-  holds: [arithmetic-necessitism, necessary-strong-atomicity-r]
-  fails: [non-contingency-of-ch]
-  writeup: finite-exits-with-arithmetic-disagreement
-  text: >-
-    A singleton at one terminal index remains a singleton or becomes
-    empty. Every main site sees a finite terminal, defeating the boxed
-    guard for Arithmetic Necessitism. The main sites disagree on CH.
-- id: nonstandard
-  when: {construction: own}
-  choice: uses
-  fails: [necessity-of-arithmetic]
-  writeup: finite-exits-with-arithmetic-disagreement
-  text: >-
-    A countable presentation at the successor denies a Gödel sentence
-    true at the root. Numerical tags give the local arithmetic guards.
-- id: standard
-  choice: uses
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-26'
-  writeup: finite-exits-with-arithmetic-disagreement
-  when: {construction: standard}
-  holds: [necessity-of-arithmetic]
-  fails: [necessity-of-analysis]
-  text: >-
-    Both transitive universes have only the standard numeral orbit
-    at every type. The ground and its Cohen extension disagree on
-    constructibility in the real structures at $tt$.
-- id: independent-extensions
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-barcan-r, necessary-rigid-rigidity-r, necessary-weakly-rigid-power-r, modal-well-ordering-r, necessary-well-ordering-r, necessary-intensional-choice-r, axiom-of-infinity-t]
-  fails: [countable-boolean-completeness-t]
-  text: >-
-    The extension of a relation at $P$ is any set of tuples in $A$; its extension at $Q$, any set in
-    $B$; and its values at the sinks are given by any function in $B$. All these are chosen
-    independently. So transport is onto at every type, which gives BF. By Choice in $A$ and in $B$,
-    a well-ordering of the domain of a type may be chosen at $P$, at $Q$ and, by a function in $B$,
-    at every sink, and so may one instance of a necessarily instantiated property; these choices
-    make up admitted relations, which gives Modal Well-Ordering and Intensional Choice. Now let $R$
-    be weakly rigid, with extension $E$. At each later object its extension includes the image of
-    $E$. It is no larger: if it had there a tuple $t$ outside the image, the relation that omits
-    only $t$, at that object only, is admitted, and would hold necessarily of every member of $E$
-    without being entailed by $R$. Conversely a relation whose extension at each later object is the
-    image of its present extension is persistent, and is entailed by whatever holds necessarily of
-    its present members; and it stays so along every arrow. So the weakly rigid relations are just
-    these, and they are rigid. Every rigid relation $S$ at a later object is the transport of a
-    rigid one: for each tuple in the extension of $S$ take the tuple of entities that has it as its
-    transport and has empty extensions at all objects not after that one. The set of these belongs
-    to the universe of the earlier object, and its images at the objects between belong to theirs;
-    at a sink off the path the image has at most one member. So whatever holds necessarily of every
-    rigid relation is true of every rigid relation at every later object, and the property of being
-    rigid is itself rigid. If $R$ is rigid at the earlier object and $S$ entails the transport of
-    $R$, take instead the members of $E$ whose transports are in the extension of $S$. At $Q$ their
-    images are the members of the extension of $R$ there whose transports are in that of $S$, a set
-    in $B$, and at the sinks the images are given by a function in $B$. So $S$ is the transport of a
-    rigid relation that entails $R$, and the property of being a rigid relation that entails $R$ is
-    rigid. The same holds with $Q$ in place of $P$. This is Weakly Rigid Power, at every object. Any
-    set of propositions in $A$ is an extension at $P$, in particular there is a property that holds
-    of just the properties with finite extension, and there are infinitely many propositions; this
-    gives the Axiom of Infinity (type $t$). Finally let $c$ be a set of numbers that belongs to $A$
-    but does not belong to $B$: the standard numbers in the main construction, where $B$ is
-    nonstandard, and a Cohen real when both sites have standard numbers. The propositions at $P$
-    true at one sink $E_n$ only, for $n\in c$, are countably many. An upper bound is true at the
-    sinks $E_n$ for a set of $n$ that belongs to $B$ and includes $c$, and so has some other member
-    as well; making the proposition false at that sink gives a smaller upper bound. So there is no
-    least upper bound.
+  - id: construction
+    choice: uses
+    holds:
+      - arithmetic-necessitism
+      - necessary-strong-atomicity-r
+    fails:
+      - non-contingency-of-ch
+    writeup: finite-exits-with-arithmetic-disagreement
+    text: >-
+      A singleton at one terminal index remains a singleton or becomes empty. Every main site sees a finite
+      terminal, defeating the boxed guard for Arithmetic Necessitism. The main sites disagree on CH.
+  - id: nonstandard
+    when:
+      construction: own
+    choice: uses
+    fails:
+      - necessity-of-arithmetic
+    writeup: finite-exits-with-arithmetic-disagreement
+    text: >-
+      A countable presentation at the successor denies a Gödel sentence true at the root. Numerical tags
+      give the local arithmetic guards.
+  - id: standard
+    when:
+      construction: standard
+    choice: uses
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    writeup: finite-exits-with-arithmetic-disagreement
+    holds:
+      - necessity-of-arithmetic
+    fails:
+      - necessity-of-analysis
+    text: >-
+      Both transitive universes have only the standard numeral orbit at every type. The ground and its
+      Cohen extension disagree on constructibility in the real structures at $tt$.
+  - id: independent-extensions
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-barcan-r
+      - necessary-rigid-rigidity-r
+      - necessary-weakly-rigid-power-r
+      - modal-well-ordering-r
+      - necessary-well-ordering-r
+      - necessary-intensional-choice-r
+      - axiom-of-infinity-t
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      The extension of a relation at $P$ is any set of tuples in $A$; its extension at $Q$, any set in
+      $B$; and its values at the sinks are given by any function in $B$. All these are chosen independently.
+      So transport is onto at every type, which gives BF. By Choice in $A$ and in $B$, a well-ordering
+      of the domain of a type may be chosen at $P$, at $Q$ and, by a function in $B$, at every sink, and
+      so may one instance of a necessarily instantiated property; these choices make up admitted relations,
+      which gives Modal Well-Ordering and Intensional Choice. Now let $R$ be weakly rigid, with extension
+      $E$. At each later object its extension includes the image of $E$. It is no larger: if it had there
+      a tuple $t$ outside the image, the relation that omits only $t$, at that object only, is admitted,
+      and would hold necessarily of every member of $E$ without being entailed by $R$. Conversely a relation
+      whose extension at each later object is the image of its present extension is persistent, and is
+      entailed by whatever holds necessarily of its present members; and it stays so along every arrow.
+      So the weakly rigid relations are just these, and they are rigid. Every rigid relation $S$ at a
+      later object is the transport of a rigid one: for each tuple in the extension of $S$ take the tuple
+      of entities that has it as its transport and has empty extensions at all objects not after that
+      one. The set of these belongs to the universe of the earlier object, and its images at the objects
+      between belong to theirs; at a sink off the path the image has at most one member. So whatever holds
+      necessarily of every rigid relation is true of every rigid relation at every later object, and the
+      property of being rigid is itself rigid. If $R$ is rigid at the earlier object and $S$ entails the
+      transport of $R$, take instead the members of $E$ whose transports are in the extension of $S$.
+      At $Q$ their images are the members of the extension of $R$ there whose transports are in that of
+      $S$, a set in $B$, and at the sinks the images are given by a function in $B$. So $S$ is the transport
+      of a rigid relation that entails $R$, and the property of being a rigid relation that entails $R$
+      is rigid. The same holds with $Q$ in place of $P$. This is Weakly Rigid Power, at every object.
+      Any set of propositions in $A$ is an extension at $P$, in particular there is a property that holds
+      of just the properties with finite extension, and there are infinitely many propositions; this gives
+      the Axiom of Infinity (type $t$). Finally let $c$ be a set of numbers that belongs to $A$ but does
+      not belong to $B$: the standard numbers in the main construction, where $B$ is nonstandard, and
+      a Cohen real when both sites have standard numbers. The propositions at $P$ true at one sink $E_n$
+      only, for $n\in c$, are countably many. An upper bound is true at the sinks $E_n$ for a set of $n$
+      that belongs to $B$ and includes $c$, and so has some other member as well; making the proposition
+      false at that sink gives a smaller upper bound. So there is no least upper bound.

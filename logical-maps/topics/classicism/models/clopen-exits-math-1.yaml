@@ -1,91 +1,117 @@
 id: clopen-exits-math-1
 name: Clopen exits into two mathematical universes
+group: clopen-exits
+settings:
+  construction: different
+parameters:
+  construction:
+    text: >-
+      The objects at the bottom of the hierarchy, and the entities at the later levels; or, for the third
+      member, the interpretation of Σ.
+    generate: true
+    values:
+      different:
+        label: different arithmetic
+        text: >-
+          There are two bases. Each is the model of [[ordinal-priority-cofinite-full]], one calculated
+          in the universe of sets and the other inside a model of set theory with a different arithmetic,
+          in which the Continuum Hypothesis has the opposite truth value. Actual extensions and those
+          at the arrows within a level are as in [[ordinal-priority-cofinite-full]]: an entity has a set
+          of tuples for each pair of a countable ordinal and a natural number, constant from some ordinal
+          on, and changing the sets for finitely many numbers at each ordinal makes no difference.
+      fixed:
+        label: fixed arithmetic
+        text: >-
+          There are two bases. Each is the model of [[ordinal-priority-cofinite-full]], one calculated
+          in the universe of sets and the other inside a model of set theory which agrees with it about
+          arithmetic but not about analysis or the Continuum Hypothesis. Actual extensions and those at
+          the arrows within a level are as in [[ordinal-priority-cofinite-full]]: an entity has a set
+          of tuples for each pair of a countable ordinal and a natural number, constant from some ordinal
+          on, and changing the sets for finitely many numbers at each ordinal makes no difference.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, A single extension for witnesses
-  to possibilities, 24 December 2026.
+  - >-
+    OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, A single extension for witnesses
+    to possibilities, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Puts a hierarchy of levels over two copies of [[ordinal-priority-cofinite-full]] calculated in
-  different universes of sets. □Grz, □Finite Weak Inextensibility, □Atomlessness and Modal
-  Well-Ordering are inherited from them, while Non-contingency of the Continuum Hypothesis fails
-  and Possibly Witnessed Possibility holds. The two universes may also disagree about arithmetic,
-  or only about analysis.
-definition: >-
-  Above the bases there is a level for each positive integer. A level has an arrow to a copy of
-  each base and of each earlier level for every point of Cantor space. The transports of an entity
-  along such a family of arrows must be locally constant: the same throughout each of finitely
-  many clopen sets. An individual consists of nothing but these transports; a relational entity
-  has in addition an extension at the arrows within its own level, chosen independently of the
-  transports.
-
-
-  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level
-  under a suitable interpretation of Σ: the constants act as the required witnesses on disjoint
-  clopen sets of arrows. The model is obtained by compactness. It satisfies all these instances,
-  and every closed pure sentence true at all the levels. It is not itself an action model.
-group: naming-at-exits-and-in-pure-reducts
-settings:
-  construction: different
+  Puts a hierarchy of levels over two copies of [[ordinal-priority-cofinite-full]] calculated in different
+  universes of sets. □Grz, □Finite Weak Inextensibility, □Atomlessness and Modal Well-Ordering are inherited
+  from them, while Non-contingency of the Continuum Hypothesis fails and Possibly Witnessed Possibility
+  holds. The two universes may also disagree about arithmetic, or only about analysis.
 sigma_scope: any Σ
-arguments:
-- id: common
-  choice: uses
-  writeup: return-series-witnesses
-  text: At positive levels disjoint clopen sets realize the finite witness requests. Least rows and
-    projections prove Grz. The omission and splitting arguments pass up the hierarchy. Constant core
-    well-orders have independent ordered sections at the exits, and the bases already disagree about
-    CH.
-  holds:
-  - possibly-witnessed-possibility-r
-  - necessary-axiom-of-infinity-e
-  - necessary-finite-weak-inextensibility-r
-  - necessary-grz
-  - necessary-atomlessness
-  - modal-well-ordering-r
-  fails:
-  - non-contingency-of-ch
-- id: different
-  choice: uses
-  fails:
-  - necessity-of-arithmetic
-  writeup: return-series-witnesses
-  text: Each finite group of demands is witnessed on disjoint clopen exits. Full extensions supply choices.
-    Splitting, a least occupied row and omission at two priorities give the necessary modal and finite
-    bounds. Direct projections witness all three disagreements.
-  when:
-    construction: different
-- id: fixed
-  choice: uses
-  holds:
-  - necessity-of-arithmetic
-  fails:
-  - necessity-of-analysis
-  writeup: return-series-witnesses
-  text: Clopen exits realize finite lists of demands. Splitting, least rows, omissions and full current
-    relations give the common pure signs. Arithmetic agrees throughout the hierarchy, while the bases
-    disagree about constructibility of reals and CH.
-  when:
-    construction: fixed
+definition: >-
+  {{construction}}
+
+
+  Above the bases there is a level for each positive integer. A level has an arrow to a copy of each base
+  and of each earlier level for every point of Cantor space. The transports of an entity along such a
+  family of arrows must be locally constant: the same throughout each of finitely many clopen sets. An
+  individual consists of nothing but these transports; a relational entity has in addition an extension
+  at the arrows within its own level, chosen independently of the transports.
+
+
+  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level under a
+  suitable interpretation of Σ: the constants act as the required witnesses on disjoint clopen sets of
+  arrows. The model is obtained by compactness. It satisfies all these instances, and every closed pure
+  sentence true at all the levels. It is not itself an action model.
 meets:
-  different: Use the cofinite priority hierarchy with the two mathematical bases of the clopen witness
-    construction.
   countable-family-without-join: >-
-    At each level above the bases take the family of arrows to the copies of one base, and let
-    $p_n$ become the top proposition along those whose point begins with exactly $2n$ zeros, and
-    be false elsewhere. Transports along the family are locally constant, so a proposition $z$
-    entailed by every $p_n$ becomes top along all those whose point begins with $m$ zeros, for
-    some $m$. Let $r$ become top along those whose point begins with exactly $2m+1$ zeros, and
-    be false elsewhere. Extensions within a level are independent of the transports, so the
-    property and the pairing with numerals are admitted.
+    At each level above the bases take the family of arrows to the copies of one base, and let $p_n$ become
+    the top proposition along those whose point begins with exactly $2n$ zeros, and be false elsewhere.
+    Transports along the family are locally constant, so a proposition $z$ entailed by every $p_n$ becomes
+    top along all those whose point begins with $m$ zeros, for some $m$. Let $r$ become top along those
+    whose point begins with exactly $2m+1$ zeros, and be false elsewhere. Extensions within a level are
+    independent of the transports, so the property and the pairing with numerals are admitted.
+arguments:
+  - id: common
+    choice: uses
+    writeup: return-series-witnesses
+    text: >-
+      At positive levels disjoint clopen sets realize the finite witness requests. Least rows and projections
+      prove Grz. The omission and splitting arguments pass up the hierarchy. Constant core well-orders
+      have independent ordered sections at the exits, and the bases already disagree about CH.
+    holds:
+      - possibly-witnessed-possibility-r
+      - necessary-axiom-of-infinity-e
+      - necessary-finite-weak-inextensibility-r
+      - necessary-grz
+      - necessary-atomlessness
+      - modal-well-ordering-r
+    fails:
+      - non-contingency-of-ch
+  - id: different
+    when:
+      construction: different
+    choice: uses
+    fails:
+      - necessity-of-arithmetic
+    writeup: return-series-witnesses
+    text: >-
+      Each finite group of demands is witnessed on disjoint clopen exits. Full extensions supply choices.
+      Splitting, a least occupied row and omission at two priorities give the necessary modal and finite
+      bounds. Direct projections witness all three disagreements.
+  - id: fixed
+    when:
+      construction: fixed
+    choice: uses
+    holds:
+      - necessity-of-arithmetic
+    fails:
+      - necessity-of-analysis
+    writeup: return-series-witnesses
+    text: >-
+      Clopen exits realize finite lists of demands. Splitting, least rows, omissions and full current
+      relations give the common pure signs. Arithmetic agrees throughout the hierarchy, while the bases
+      disagree about constructibility of reals and CH.

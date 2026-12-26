@@ -1,112 +1,109 @@
 id: reversible-markers
 name: Reversible markers and cancellable entrances
+group: letters-undone-by-returns
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Reversible markers and cancellable entrances, 25
-  December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Reversible markers and cancellable entrances, 25
+    December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Shows that Logical Necessity (for the whole signature), necessary Finite Weak Rigidity and
-  necessary Vicinity do not yield Transversal. Vicinity holds because permutations can be undone.
-  Transversal fails because entities must respect a group of permutations, as in
-  [[reserve-markers-plain]], and an entity that chooses one representative for each class would
-  have to break that symmetry.
+  Shows that Logical Necessity (for the whole signature), necessary Finite Weak Rigidity and necessary
+  Vicinity do not yield Transversal. Vicinity holds because permutations can be undone. Transversal fails
+  because entities must respect a group of permutations, as in [[reserve-markers-plain]], and an entity
+  that chooses one representative for each class would have to break that symmetry.
 definition: >-
-  Let $D=I\times K$, with $I$ an uncountable set and $K$ an uncountable abelian group, let $A$ be
-  the set of infinite sequences of members of $D$, and let $G$ be the group of permutations of $D$
-  that send $(b,k)$ to $(\pi b,k+z_b)$, acting on $A$ term by term. There is one object. The moves
-  are finite sequences of letters: every permutation of $A$; letters $H_n$ for each natural number
-  $n$, and $R$; and a letter $J_B$ for each closed sentence $B$ of the signature. Permutations
-  multiply as usual and commute with $H_n$ and $R$, and $H_n$ followed by $R$ is no move at all.
-  Each entity is given by a table that assigns to every sequence of moves an extension, or, for
-  individuals, a binary digit. After any sequence of moves the table must respect $G$, and must be
-  unaffected by the permutations of $A$ that fix the members of some countable set. Two tables
-  give the same entity, and a proposition is necessary, if they agree, or it is true, throughout
-  some tree of sequences of moves in which each member can be continued by every letter apart from
-  finitely many of the $H_n$. So this is not literally an [[action-model|action model]]. Evaluate
-  at the empty sequence. After a first $J_B$ the constants of Σ take values that make $B$ true, if
-  any do (see [[sigma-interpretations]]).
+  Let $D=I\times K$, with $I$ an uncountable set and $K$ an uncountable abelian group, let $A$ be the
+  set of infinite sequences of members of $D$, and let $G$ be the group of permutations of $D$ that send
+  $(b,k)$ to $(\pi b,k+z_b)$, acting on $A$ term by term. There is one object. The moves are finite sequences
+  of letters: every permutation of $A$; letters $H_n$ for each natural number $n$, and $R$; and a letter
+  $J_B$ for each closed sentence $B$ of the signature. Permutations multiply as usual and commute with
+  $H_n$ and $R$, and $H_n$ followed by $R$ is no move at all. Each entity is given by a table that assigns
+  to every sequence of moves an extension, or, for individuals, a binary digit. After any sequence of
+  moves the table must respect $G$, and must be unaffected by the permutations of $A$ that fix the members
+  of some countable set. Two tables give the same entity, and a proposition is necessary, if they agree,
+  or it is true, throughout some tree of sequences of moves in which each member can be continued by every
+  letter apart from finitely many of the $H_n$. So this is not literally an [[action-model|action model]].
+  Evaluate at the empty sequence. After a first $J_B$ the constants of Σ take values that make $B$ true,
+  if any do (see [[sigma-interpretations]]).
 sigma_scope: any Σ
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - logical-necessity-r
-  - necessary-finite-weak-rigidity-r
-  - necessary-vicinity
-  fails:
-  - necessary-transversal-r
-  writeup: reversible-markers
-  text: >-
-    *Logical Necessity.* Closed sentences have countably many patterns, since a sentence remains
-    the same in form when its constants are replaced by variables. For each pattern that can be
-    satisfied choose entities that satisfy it. After a first $J_B$ the constants in $B$ take the
-    values chosen for its pattern, so $B$ is possible if its pattern can be satisfied; and if
-    $B$ is true after some sequence of moves, the values of its constants there satisfy the
-    pattern, there being only one object. *Vicinity.* Let $p$ be true if no reset has occurred
-    and every $R$ so far has undone some $H_n$. Where $p$ is true, enough letters $R$ undo the
-    letters $H_n$ that remain, and then the inverse of the permutation reached restores the
-    starting point. All these moves are allowed in every tree that defines necessity, so every
-    truth is possible wherever $p$ is true. No constant occurs in this, so Vicinity is
-    necessary. *Finite Weak Rigidity.* Suppose $F$ is weakly rigid and has infinitely many
-    instances; let $b_0,b_1,\ldots$ be distinct ones. As $F$ necessarily holds of $b_i$, there
-    are different numbers $n_i$ such that after $H_{n_i}$ $F$ holds of what $b_i$ has become;
-    call this $c_i$. The letter $R$ takes $c_i$ back to $b_i$. Let $T$ hold of everything,
-    except that after $H_{n_i}$ and a permutation that agrees with a member $g$ of $G$ on a
-    countable set on which all the $c_i$ depend, it does not hold of $g\cdot c_i$. $T$ is
-    admitted. For a given $a$, if $T$ fails of it after $H_{n_i}$ and such a permutation, then
-    after $H_{n_i}$ alone $a$ has become $c_i$, and $R$ shows that $a$ is $b_i$. So $T$ fails of
-    $a$ for at most one $i$, and it necessarily holds of $a$, since a tree may leave out one
-    $H_n$. But $F$ does not entail $T$, which fails of $c_i$ after $H_{n_i}$ for every $i$. So
-    $F$ is not weakly inextensible, a contradiction. *Transversal fails.* For $a$ in $A$ let
-    $q_a$ be true if no reset has occurred and the permutation reached takes $a$ to a constant
-    sequence. For $b$ in $I$ let $U_b$ be the set of the $q_a$ for the constant sequences $a$
-    with value $(b,k)$, for some $k$ in $K$. It is the extension of an admitted property. A
-    transversal for the relation of having the same extension would be unchanged by the members
-    of $G$ that fix some countable subset of $D$; take $b$ not occurring in that set. The
-    property $Z$ that it selects with extension $U_b$ would be fixed by every translation of
-    $\{b\}\times K$. Now $Z$ depends on a countable subset $E$ of $A$. As $K$ is uncountable,
-    some such translation $g$ makes $E\cap gE$ contain no sequence in which $b$ occurs. $Z$
-    depends on $gE$ too, and so on $E\cap gE$, since the permutations of $A$ that fix $E\cap gE$
-    are generated by those that fix $E$ and those that fix $gE$. So an exchange of $b$ with some
-    $c$ that does not occur in $E$ or $gE$ either fixes $Z$; but it does not fix $U_b$.
+  - id: construction
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - necessary-finite-weak-rigidity-r
+      - necessary-vicinity
+    fails:
+      - necessary-transversal-r
+    writeup: reversible-markers
+    text: >-
+      *Logical Necessity.* Closed sentences have countably many patterns, since a sentence remains the
+      same in form when its constants are replaced by variables. For each pattern that can be satisfied
+      choose entities that satisfy it. After a first $J_B$ the constants in $B$ take the values chosen
+      for its pattern, so $B$ is possible if its pattern can be satisfied; and if $B$ is true after some
+      sequence of moves, the values of its constants there satisfy the pattern, there being only one object.
+      *Vicinity.* Let $p$ be true if no reset has occurred and every $R$ so far has undone some $H_n$.
+      Where $p$ is true, enough letters $R$ undo the letters $H_n$ that remain, and then the inverse of
+      the permutation reached restores the starting point. All these moves are allowed in every tree that
+      defines necessity, so every truth is possible wherever $p$ is true. No constant occurs in this,
+      so Vicinity is necessary. *Finite Weak Rigidity.* Suppose $F$ is weakly rigid and has infinitely
+      many instances; let $b_0,b_1,\ldots$ be distinct ones. As $F$ necessarily holds of $b_i$, there
+      are different numbers $n_i$ such that after $H_{n_i}$ $F$ holds of what $b_i$ has become; call this
+      $c_i$. The letter $R$ takes $c_i$ back to $b_i$. Let $T$ hold of everything, except that after $H_{n_i}$
+      and a permutation that agrees with a member $g$ of $G$ on a countable set on which all the $c_i$
+      depend, it does not hold of $g\cdot c_i$. $T$ is admitted. For a given $a$, if $T$ fails of it after
+      $H_{n_i}$ and such a permutation, then after $H_{n_i}$ alone $a$ has become $c_i$, and $R$ shows
+      that $a$ is $b_i$. So $T$ fails of $a$ for at most one $i$, and it necessarily holds of $a$, since
+      a tree may leave out one $H_n$. But $F$ does not entail $T$, which fails of $c_i$ after $H_{n_i}$
+      for every $i$. So $F$ is not weakly inextensible, a contradiction. *Transversal fails.* For $a$
+      in $A$ let $q_a$ be true if no reset has occurred and the permutation reached takes $a$ to a constant
+      sequence. For $b$ in $I$ let $U_b$ be the set of the $q_a$ for the constant sequences $a$ with value
+      $(b,k)$, for some $k$ in $K$. It is the extension of an admitted property. A transversal for the
+      relation of having the same extension would be unchanged by the members of $G$ that fix some countable
+      subset of $D$; take $b$ not occurring in that set. The property $Z$ that it selects with extension
+      $U_b$ would be fixed by every translation of $\{b\}\times K$. Now $Z$ depends on a countable subset
+      $E$ of $A$. As $K$ is uncountable, some such translation $g$ makes $E\cap gE$ contain no sequence
+      in which $b$ occurs. $Z$ depends on $gE$ too, and so on $E\cap gE$, since the permutations of $A$
+      that fix $E\cap gE$ are generated by those that fix $E$ and those that fix $gE$. So an exchange
+      of $b$ with some $c$ that does not occur in $E$ or $gE$ either fixes $Z$; but it does not fix $U_b$.
 meets:
   infinitely-many-individuals: >-
-    For each member $a$ of $A$ there is the individual whose digit after a sequence of moves is
-    $1$ if the product of the permutations in it takes $a$ to a constant sequence, and otherwise
-    $0$. They differ for different $a$, since some permutation takes one of two members of $A$
-    to a constant sequence and not the other.
-  infinitely-many-individuals-everywhere: >-
-    There is one object, and it has infinitely many individuals.
+    For each member $a$ of $A$ there is the individual whose digit after a sequence of moves is $1$ if
+    the product of the permutations in it takes $a$ to a constant sequence, and otherwise $0$. They differ
+    for different $a$, since some permutation takes one of two members of $A$ to a constant sequence and
+    not the other.
+  infinitely-many-individuals-everywhere: There is one object, and it has infinitely many individuals.
   finite-extension-properties-everywhere: >-
-    There is one object. The set of properties with finite extension is unchanged by $G$, so the
-    table that has it as its extension after every sequence of moves is admitted. Identity is
-    sameness of the entity given by the table.
+    There is one object. The set of properties with finite extension is unchanged by $G$, so the table
+    that has it as its extension after every sequence of moves is admitted. Identity is sameness of the
+    entity given by the table.
   split-proposition: >-
-    Let $a$ be a member of $A$, and let $p$ be true after a sequence of moves if the product of
-    the permutations in it takes $a$ to a constant sequence. The members of $G$ take constant
-    sequences, and only them, to constant sequences, so the table respects $G$; and after any
-    sequence of moves it depends only on what later permutations do to one member of $A$. Every
-    tree of the kind that defines necessity lets every permutation follow at every point, so
-    after any sequence of moves $p$ can be made true and can be made false.
+    Let $a$ be a member of $A$, and let $p$ be true after a sequence of moves if the product of the permutations
+    in it takes $a$ to a constant sequence. The members of $G$ take constant sequences, and only them,
+    to constant sequences, so the table respects $G$; and after any sequence of moves it depends only
+    on what later permutations do to one member of $A$. Every tree of the kind that defines necessity
+    lets every permutation follow at every point, so after any sequence of moves $p$ can be made true
+    and can be made false.
   real-number-structure-with-finite-rigidity: >-
-    The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true after
-    a sequence of moves just when, once each return has cancelled the entrance it undoes, the
-    last entrance left is one with number in $B$. When $B$ and $C$ differ infinitely, $p_B\ne
-    p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and for each set $A$ of
-    natural numbers let $B_A$ be the set of numbers of the pairs $(n,A\cap\{0,\dots,n-1\})$; for
-    different $A$ these differ infinitely, so the $p_{B_A}$ are different, one for each set of
-    natural numbers. It is unaffected by every permutation, so every set of tuples of these
-    propositions respects $G$ and is an actual extension. Finite Rigidity follows from
-    [[necessary-finite-weak-rigidity-r]], which is proved separately for this model.
+    The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true after a sequence
+    of moves just when, once each return has cancelled the entrance it undoes, the last entrance left
+    is one with number in $B$. When $B$ and $C$ differ infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$
+    with $s\subseteq\{0,\dots,n-1\}$, and for each set $A$ of natural numbers let $B_A$ be the set of
+    numbers of the pairs $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the
+    $p_{B_A}$ are different, one for each set of natural numbers. It is unaffected by every permutation,
+    so every set of tuples of these propositions respects $G$ and is an actual extension. Finite Rigidity
+    follows from [[necessary-finite-weak-rigidity-r]], which is proved separately for this model.

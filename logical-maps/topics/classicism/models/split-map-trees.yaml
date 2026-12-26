@@ -1,75 +1,72 @@
 id: split-map-trees
 name: Ultraproduct of finite trees of split maps
+group: finite-witness-trees
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, Finite trees of split maps, 24
-  December 2026.
+  - >-
+    OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, Finite trees of split maps, 24
+    December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Replaces each vertex of the trees of [[ultraproduct-finite-binary-trees]] by a small category
-  with retractions, the maps between a two-element and a three-element set, with a symmetry at the
-  larger. Finitude then holds together with the Infinity Schema (type e) and Possibly Witnessed
-  Possibility, although Intensional Choice, Strong Actuality, Irrecoverability and McKinsey fail:
-  the two new points of the three-element set are interchangeable, and no entity can choose
-  between them.
-group: trees-for-simultaneous-witnessing
-settings:
-  construction:
-    text: >-
-      Take a finite tree in which every vertex above the leaves has four children. At each
-      vertex put two objects, the sets $2=\{0,1\}$ and $3=\{0,1,2\}$, with all functions
-      between and within them as arrows. At a vertex above the leaves add four further arrows
-      out of its $2$, one to each child, two of them ending at the child's $2$ and two at its
-      $3$. The arrows are the paths these generate, subject to no equation but composition of
-      functions within a vertex. The exchange of $1$ and $2$ is the *symmetry* of each object
-      $3$.
-
-
-      A proposition at an object is a set of arrows out of it which, with an arrow ending at a
-      $3$, contains its composite with the symmetry there; the individuals are a second copy
-      of the propositions. At other relational types the [[symmetry-constraint|same
-      invariance]] is the only restriction. This is a finite [[action-model|action model]],
-      evaluated at the $2$ of the root.
-
-
-      Any finite list of instances of Possibly Witnessed Possibility holds in a tall enough
-      tree under a suitable interpretation of Σ, since the witnesses can be copied onto
-      disjoint subtrees. The model is a Henkin ultraproduct of these trees, as the list and
-      the height grow. It is not itself an action model.
+  Replaces each vertex of the trees of [[ultraproduct-finite-binary-trees]] by a small category with retractions,
+  the maps between a two-element and a three-element set, with a symmetry at the larger. Finitude then
+  holds together with the Infinity Schema (type e) and Possibly Witnessed Possibility, although Intensional
+  Choice, Strong Actuality, Irrecoverability and McKinsey fail: the two new points of the three-element
+  set are interchangeable, and no entity can choose between them.
 sigma_scope: any Σ
+definition: >-
+  Take a finite tree in which every vertex above the leaves has four children. At each vertex put two
+  objects, the sets $2=\{0,1\}$ and $3=\{0,1,2\}$, with all functions between and within them as arrows.
+  At a vertex above the leaves add four further arrows out of its $2$, one to each child, two of them
+  ending at the child's $2$ and two at its $3$. The arrows are the paths these generate, subject to no
+  equation but composition of functions within a vertex. The exchange of $1$ and $2$ is the *symmetry*
+  of each object $3$.
+
+
+  A proposition at an object is a set of arrows out of it which, with an arrow ending at a $3$, contains
+  its composite with the symmetry there; the individuals are a second copy of the propositions. At other
+  relational types the [[symmetry-constraint|same invariance]] is the only restriction. This is a finite
+  [[action-model|action model]], evaluated at the $2$ of the root.
+
+
+  Any finite list of instances of Possibly Witnessed Possibility holds in a tall enough tree under a suitable
+  interpretation of Σ, since the witnesses can be copied onto disjoint subtrees. The model is a Henkin
+  ultraproduct of these trees, as the list and the height grow. It is not itself an action model.
 meets:
   fewer-propositions-after: >-
-    Take a factor of height at least one, and $n=2^{22}+1$. At a leaf the arrows out of the $2$ fall
-    into 9 classes under the symmetry at their targets (4 to the $2$, 5 to the $3$) and those out of
-    the $3$ into 22 (8 and 14), so there are at most $2^{22}$ propositions there, and an arrow out
-    of a leaf ends at the same leaf. The arrows out of the $2$ of the root that pass through one of
-    the four further arrows already fall into more than 22 classes. As this is one sentence about a
-    fixed $n$, true in every such factor, it holds in the ultraproduct.
+    Take a factor of height at least one, and $n=2^{22}+1$. At a leaf the arrows out of the $2$ fall into
+    9 classes under the symmetry at their targets (4 to the $2$, 5 to the $3$) and those out of the $3$
+    into 22 (8 and 14), so there are at most $2^{22}$ propositions there, and an arrow out of a leaf ends
+    at the same leaf. The arrows out of the $2$ of the root that pass through one of the four further
+    arrows already fall into more than 22 classes. As this is one sentence about a fixed $n$, true in
+    every such factor, it holds in the ultraproduct.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - finitude-r
-  - infinity-e
-  - possibly-witnessed-possibility-r
-  fails:
-  - intensional-choice-r
-  - strong-actuality
-  - truth-implies-five-necessity
-  - mckinsey
-  - irrecoverability
-  writeup: return-series-trees
-  text: Each finite factor counts every current field. Free edges allow disjoint placements of finitely
-    many witness requirements. Increasing heights give both Infinity schemes. Constant maps, retractions
-    and a fixed tag with swapped arguments give the uniform modal, rigidity and selection failures.
+  - id: construction
+    choice: uses
+    holds:
+      - finitude-r
+      - infinity-e
+      - possibly-witnessed-possibility-r
+    fails:
+      - intensional-choice-r
+      - strong-actuality
+      - truth-implies-five-necessity
+      - mckinsey
+      - irrecoverability
+    writeup: return-series-trees
+    text: >-
+      Each finite factor counts every current field. Free edges allow disjoint placements of finitely
+      many witness requirements. Increasing heights give both Infinity schemes. Constant maps, retractions
+      and a fixed tag with swapped arguments give the uniform modal, rigidity and selection failures.

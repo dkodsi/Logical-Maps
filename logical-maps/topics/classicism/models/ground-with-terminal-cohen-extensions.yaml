@@ -1,143 +1,143 @@
 id: ground-with-terminal-cohen-extensions
 name: Ground with Cohen extensions as sinks
+group: incoming-homogeneous-forcing-with-free-words
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two-level action models for the contingency of analysis,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two-level action models for the contingency of analysis,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A model in which a ground universe satisfying $V=L$ sees itself and its extensions by a Cohen
-  real, and the extensions see only themselves. It is designed to satisfy Possibly Witnessed
-  Possibility and Rigid Comprehension while Necessity of Analysis fails: a separate arrow is
-  reserved for each demand for witnesses, and an extension contains a real that is not
-  constructible. Because an extension never returns to the ground, Pure B fails too.
-group: entrances-through-forcing-extensions
-settings:
-  construction: terminal
+  A model in which a ground universe satisfying $V=L$ sees itself and its extensions by a Cohen real,
+  and the extensions see only themselves. It is designed to satisfy Possibly Witnessed Possibility and
+  Rigid Comprehension while Necessity of Analysis fails: a separate arrow is reserved for each demand
+  for witnesses, and an extension contains a real that is not constructible. Because an extension never
+  returns to the ground, Pure B fails too.
+sigma_scope: any countable Σ
+definition: >-
+  Let $M$ be a countable transitive model of enough of ZFC together with $V=L$. There is a base object
+  $a$, whose domains are built in $M$, and for each extension $M[G]$ of $M$ by a Cohen real an object
+  $b_G$, whose domains are built in $M[G]$. For each natural number $i$ there is an edge $s_i$ from $a$
+  to itself and, for each $G$, an edge $u_{i,G}$ from $a$ to $b_G$. No edge leaves $b_G$, so it is an
+  [[terminals|extensionalist sink]].
+
+
+  The arrows are the finite paths along the edges listed above, and composition is concatenation of paths.
+  The individuals are the natural numbers at every object. Fix an enumeration $f_0,f_1,\dots$ of the maps
+  $\omega\to\omega$ that move only finitely many numbers, each occurring infinitely often; the edges $s_i$
+  and $u_{i,G}$ both act on individuals by $f_i$.
+
+
+  At $b_G$, which sees only itself, a relational entity is any set in $M[G]$ of tuples of arguments. At
+  $a$, a relational entity is given by three things: an extension at $a$, which may be any set in $M$;
+  for each $i$, the entity to which $s_i$ carries it; and for each $i$ a single forcing name, specifying
+  for all $G$ at once the entity to which $u_{i,G}$ carries it. The domain at $a$ is the largest collection
+  of such entities in $M$ that is closed under transport. So the results of transport along different
+  edges can be chosen independently.
+
+
+  The model is evaluated at the identity of $a$. The constants of type $e$ denote distinct numbers. For
+  each pure formula with constants in place of its variables, and each choice of the ground or an extension
+  as target, an index $i$ is reserved, and the constants are [[gluing|glued]] so that along the edges
+  of that index they denote witnesses for the formula whenever it has any.
 meets:
-  free-two-level: The ground has independent edges to each extension and to itself. There are no return
-    edges.
-  dead-end-arrow: >-
-    Any arrow into some $b_G$, which sees only itself.
-  dead-end-arrows-everywhere: >-
-    From $a$ there is an arrow into $b_G$, which sees only itself; at $b_G$ take the identity.
+  dead-end-arrow: Any arrow into some $b_G$, which sees only itself.
+  dead-end-arrows-everywhere: From $a$ there is an arrow into $b_G$, which sees only itself; at $b_G$
+    take the identity.
   recurrent-proposition: >-
     The paths of even length that end at $a$. From a path of even length ending at $a$, one more step
     along some $s_i$ makes it false, and another makes it true again.
-  fewer-propositions-after: >-
-    There are two propositions at $b_G$ and infinitely many at $a$.
+  fewer-propositions-after: There are two propositions at $b_G$ and infinitely many at $a$.
   disjoint-persistent-propositions: >-
-    The proposition true at the paths whose first edge is $s_0$, and the proposition true at the
-    paths whose first edge is $s_1$.
+    The proposition true at the paths whose first edge is $s_0$, and the proposition true at the paths
+    whose first edge is $s_1$.
   finite-extension-properties-everywhere: >-
-    At $a$ every set in $M$, and at $b_G$ every set in $M[G]$, of tuples of arguments is the actual
-    extension of some entity, and $M$ and $M[G]$ are right about which of their sets are finite.
-  infinitely-many-individuals-everywhere: >-
-    The individuals are the natural numbers at every object.
-  finitely-many-propositions-somewhere: >-
-    There are two at $b_G$.
-  boundedly-many-propositions-somewhere: >-
-    There are two at $b_G$, which sees only itself.
+    At $a$ every set in $M$, and at $b_G$ every set in $M[G]$, of tuples of arguments is the actual extension
+    of some entity, and $M$ and $M[G]$ are right about which of their sets are finite.
+  infinitely-many-individuals-everywhere: The individuals are the natural numbers at every object.
+  finitely-many-propositions-somewhere: There are two at $b_G$.
+  boundedly-many-propositions-somewhere: There are two at $b_G$, which sees only itself.
   identity-singletons: >-
-    Extensions along different edges can be chosen independently, so there is a proposition true now
-    and false after every edge.
-  unique-retractions-everywhere: >-
-    Arrows are paths, composed by concatenation, so only identities have retractions.
-  actual-world-isolated: >-
-    The proposition true at the identity of $a$ alone. No longer path returns to it.
+    Extensions along different edges can be chosen independently, so there is a proposition true now and
+    false after every edge.
+  unique-retractions-everywhere: Arrows are paths, composed by concatenation, so only identities have
+    retractions.
+  actual-world-isolated: The proposition true at the identity of $a$ alone. No longer path returns to
+    it.
   actual-world-isolated-everywhere: >-
-    At $a$ the extension at $a$ and the entities to which the edges carry an entity are chosen
-    independently, so there is a proposition true at the identity alone. The arrows are paths,
-    and a nonempty path cannot be continued to the empty one. Each $b_G$ is a sink.
+    At $a$ the extension at $a$ and the entities to which the edges carry an entity are chosen independently,
+    so there is a proposition true at the identity alone. The arrows are paths, and a nonempty path cannot
+    be continued to the empty one. Each $b_G$ is a sink.
   full-actual-extensions-everywhere: >-
-    The extensions at $a$ are all the sets of tuples in $M$, and those at $b_G$ all the sets of
-    tuples in $M[G]$.
+    The extensions at $a$ are all the sets of tuples in $M$, and those at $b_G$ all the sets of tuples
+    in $M[G]$.
   uniform-well-orders: >-
-    At $a$ a well-order in $M$ of the domain; at every arrow to an object $b_G$, one name for a
-    well-order of the domain there. The collection of entities is closed under transport and as
-    large as possible, so it contains this one.
+    At $a$ a well-order in $M$ of the domain; at every arrow to an object $b_G$, one name for a well-order
+    of the domain there. The collection of entities is closed under transport and as large as possible,
+    so it contains this one.
   truth-regained-after-losses: >-
-    Take $p$ to be true at the paths of even length that stay at $a$, and false elsewhere. After
-    one more edge the truth that the path had not been extended is lost for good, and after
-    another $p$ is true again.
-definition: >-
-  The arrows are the finite paths along the edges listed above, and composition is concatenation
-  of paths. The individuals are the natural numbers at every object. Fix an enumeration
-  $f_0,f_1,\dots$ of the maps $\omega\to\omega$ that move only finitely many numbers, each
-  occurring infinitely often; the edges $s_i$ and $u_{i,G}$ both act on individuals by $f_i$.
-
-
-  At $b_G$, which sees only itself, a relational entity is any set in $M[G]$ of tuples of
-  arguments. At $a$, a relational entity is given by three things: an extension at $a$, which
-  may be any set in $M$; for each $i$, the entity to which $s_i$ carries it; and for each $i$ a
-  single forcing name, specifying for all $G$ at once the entity to which $u_{i,G}$ carries it.
-  The domain at $a$ is the largest collection of such entities in $M$ that is closed under
-  transport. So the results of transport along different edges can be chosen independently.
-
-
-  The model is evaluated at the identity of $a$. The constants of type $e$ denote distinct
-  numbers. For each pure formula with constants in place of its variables, and each choice of
-  the ground or an extension as target, an index $i$ is reserved, and the constants are
-  [[gluing|glued]] so that along the edges of that index they denote witnesses for the formula
-  whenever it has any.
-sigma_scope: any countable Σ
+    Take $p$ to be true at the paths of even length that stay at $a$, and false elsewhere. After one more
+    edge the truth that the path had not been extended is lost for good, and after another $p$ is true
+    again.
 arguments:
-- id: common
-  choice: uses
-  holds:
-  - possibly-witnessed-possibility-r
-  fails:
-  - necessity-of-analysis
-  writeup: ground-with-terminal-cohen-extensions
-  text: A distinct first ground edge realizes each possible witness demand. The ground and an extension
-    disagree on the existence of a nonconstructible real.
-- id: terminal-images
-  when:
-    construction: terminal
-  choice: uses
-  holds:
-  - rigid-comprehension-r
-  - necessary-weak-rigid-comprehension-r
-  fails:
-  - pure-b-r
-  writeup: ground-with-terminal-cohen-extensions
-  text: Without returns every forward image stays in its own universe. An extension where the ground
-    verdict fails cannot regain it.
-- id: independent-edges
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-barcan-relational
-  fails:
-  - barcan-r
-  text: >-
-    The entities to which the edges out of $a$ carry a relational entity can be chosen independently
-    of one another. So every relational entity at the target of an edge is carried there from $a$,
-    and Barcan holds necessarily at relational types. It fails for individuals. Some edge $s_i$ acts
-    by a map $f_i$ whose values do not include a certain number $n$. Let $X$ be the property of
-    individuals that holds of everything at every path other than $s_i$, and of everything but $n$
-    at $s_i$. Every individual necessarily has $X$, but after $s_i$ not every individual has it.
-- id: direct-images
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-rigid-comprehension-r
-  text: >-
-    Given a set $E$ of tuples that is an actual extension at $a$, let $R$ hold at each path of just
-    the images of members of $E$ along that path. The images along paths ending at $a$ belong to
-    $M$, and those along paths ending at $b_G$ are given by names, so $R$ is admitted. It is rigid:
-    its members remain members, and at every path each member comes from a present one. At $b_G$,
-    which sees only itself, every relation is rigid. So Rigid Comprehension holds necessarily.
+  - id: common
+    choice: uses
+    holds:
+      - possibly-witnessed-possibility-r
+    fails:
+      - necessity-of-analysis
+    writeup: ground-with-terminal-cohen-extensions
+    text: >-
+      A distinct first ground edge realizes each possible witness demand. The ground and an extension
+      disagree on the existence of a nonconstructible real.
+  - id: terminal-images
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+      - necessary-weak-rigid-comprehension-r
+    fails:
+      - pure-b-r
+    writeup: ground-with-terminal-cohen-extensions
+    text: >-
+      Without returns every forward image stays in its own universe. An extension where the ground verdict
+      fails cannot regain it.
+  - id: independent-edges
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-barcan-relational
+    fails:
+      - barcan-r
+    text: >-
+      The entities to which the edges out of $a$ carry a relational entity can be chosen independently
+      of one another. So every relational entity at the target of an edge is carried there from $a$, and
+      Barcan holds necessarily at relational types. It fails for individuals. Some edge $s_i$ acts by
+      a map $f_i$ whose values do not include a certain number $n$. Let $X$ be the property of individuals
+      that holds of everything at every path other than $s_i$, and of everything but $n$ at $s_i$. Every
+      individual necessarily has $X$, but after $s_i$ not every individual has it.
+  - id: direct-images
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-rigid-comprehension-r
+    text: >-
+      Given a set $E$ of tuples that is an actual extension at $a$, let $R$ hold at each path of just
+      the images of members of $E$ along that path. The images along paths ending at $a$ belong to $M$,
+      and those along paths ending at $b_G$ are given by names, so $R$ is admitted. It is rigid: its members
+      remain members, and at every path each member comes from a present one. At $b_G$, which sees only
+      itself, every relation is rigid. So Rigid Comprehension holds necessarily.

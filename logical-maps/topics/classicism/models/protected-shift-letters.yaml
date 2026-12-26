@@ -1,139 +1,162 @@
 id: protected-shift-letters
 name: An exact shift before the generic returns
+group: reduced-power-stacks
+settings:
+  construction: letters
+parameters:
+  construction:
+    text: The moves, the entities, and the interpretation of Σ.
+    generate: true
+    values:
+      letters:
+        label: free letters
+        text: >-
+          Besides the moves described next there are free letters $p_l$, one for each way of substituting
+          distinct constants of Σ for the variables of a formula without constants; nothing cancels against
+          them. The constants are [[gluing|glued]]: for each such formula that is true of some entities,
+          the constants substituted in it denote such entities after the corresponding letter.
+      cantor:
+        label: Cantor group
+        text: >-
+          Besides the moves described next, every move carries an element of the group $\{0,1\}^{\mathbb
+          N}$, these being added when moves are composed, and for each element $g$ of the group there
+          is a move $z_g$ which no further move changes and which a move carrying $k$ turns, when made
+          first, into $z_{k+g}$. An entity is admitted when there is a finite set of coordinates such
+          that its extensions depend only on those coordinates of the group element. Relational constants
+          denote top.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-group: shifts-with-observations-at-later-stages
-settings:
-  construction: letters
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
-arguments:
-- id: common
-  choice: uses
-  writeup: protected-shift
-  text: The first return tests a projection of the original input. The shift makes every input available
-    to that projection, which allows the finite bound after shifting without imposing it on weak rigidity
-    at the source.
-  holds:
-  - necessary-finite-inextensibility-r
-  - necessary-axiom-of-infinity-t
-  - modal-well-ordering-r
-  - necessity-of-second-order-analysis
-  fails:
-  - tame-rigidity-r
-  - finite-weak-rigidity-r
-  - barcan-t
-  - possible-infinity-e
-  - analytic-necessitism
-  - functional-choice-r
-- id: letters
-  choice: uses
-  holds:
-  - logical-necessity-r
-  - necessary-atomicity-r
-  - forcing-possibilism
-  writeup: protected-shift
-  text: Independent subtrees realize the witness assignments. Basic isolated rows supply atoms.
-  when:
-    construction: letters
-- id: cantor
-  choice: uses
-  holds:
-  - no-contingency-signature-r
-  - necessary-mckinsey
-  - necessary-atomlessness
-  writeup: protected-shift
-  text: A further clopen split divides every occupied piece. The absorbing points test McKinsey.
-  when:
-    construction: cantor
-- id: two-letters-as-a-self-atom
-  when: {construction: letters}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails:
-  - self-atoms-are-atoms-t
-  text: >-
-    Let $p$ and $p^{\prime}$ be two of the free letters. The proposition true at the words $p$
-    and $p^{\prime}$ only is not an atom. Nothing cancels against a free letter, so after either
-    word it is true at the empty word only, and is then an atom. So it is a self-atom that is
-    not an atom.
-meets:
-  letters: The member uses this construction throughout its variants.
-  one-individual: >-
-    There is one individual, and only one stage.
-  split-proposition:
-    when: {construction: letters}
-    text: >-
-      Fix a free letter $p_l$. Nothing cancels against it, so the number of its occurrences in
-      a reduced word is well defined. The proposition true at the words in which that number
-      is even can always be made true and always be made false by a further use of $p_l$.
-  actual-world-regained-at-a-loss-everywhere:
-    when: {construction: letters}
-    text: >-
-      All tables are admitted. Let $a$ be the proposition true at the empty word alone. It
-      entails every truth. Suppose $a$ is false after a word $u$ and true again after further
-      moves $k$. Only $j$ cancels anything ($h$ followed by $j$ is the identity, and an
-      entrance followed by $j$ is $j$ followed by $h$), so $k$ reduces to a power $j^m$ with
-      $m\ge1$: for instance, $h$, an entrance and $j$ twice make the identity. After $u$ let
-      $v$ again be the proposition true at the empty word alone; it is impossible after $j^m$,
-      since no later move undoes $j$. There is one object.
-  undivided-actual-world-everywhere:
-    when: {construction: letters}
-    text: >-
-      All tables are admitted. Let $a$ be the proposition true at the empty word alone. If
-      further moves $k$ after a word $u$ lead back to the empty word, $k$ reduces to a power
-      of $j$, since only $j$ cancels anything, and only one power will do, since $j^r$ is not
-      the identity for $r\ge1$. So after any word $a$ is true at one reduced word at most, and
-      no proposition separates the arrows at which it is true. There is one object.
-  pure-named-constant:
-    when: {construction: cantor}
-    text: >-
-      Every relational constant denotes the top element of its type.
-  countable-family-without-join: >-
-    Let $p_k$ be true exactly at the words consisting of an entrance $n$ followed by $k$ shifts
-    $h$, whatever group element the move carries. Let $z$ be entailed by every $p_k$. For each
-    $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is
-    true wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let $r$
-    be false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond
-    the entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$,
-    being true after almost every entrance only where $z$ is, and incompatible with each $p_k$,
-    since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the actual extension of an
-    admitted entity here, so the property and the pairing with numerals are in the domain.
-  disjoint-persistent-propositions:
-    when: {construction: cantor}
-    text: >-
-      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The
-      proposition true at the moves $z_g$ for which the first coordinate of $g$ is 0, and
-      false elsewhere: nothing can change after a move $z_g$.
 purpose: >-
-  Varies [[free-returns]] and [[reduced-power-stack]] so that an entrance is not quite undone by the
-  return, and adds a shift which is. An infinite property can then be weakly rigid, refuting Tame
-  Rigidity, although Finite Inextensibility is necessary. The version with free letters is atomic
-  and satisfies Logical Necessity; the version with a group of infinite binary sequences satisfies
-  Atomlessness and McKinsey, both necessarily.
+  Varies [[free-returns]] and [[reduced-power-stack]] so that an entrance is not quite undone by the return,
+  and adds a shift which is. An infinite property can then be weakly rigid, refuting Tame Rigidity, although
+  Finite Inextensibility is necessary. The version with free letters is atomic and satisfies Logical Necessity;
+  the version with a group of infinite binary sequences satisfies Atomlessness and McKinsey, both necessarily.
 definition: >-
-  There is one individual. The moves are words in a [[loops-and-returns|return]] $j$, a *shift* $h$
-  and [[roots-and-entrances|entrances]] $0,1,2,\dots$, written in the order in which they are made,
-  with two cancellations: $h$ followed by $j$ is no move at all, and an entrance followed by $j$ is
-  the same as $j$ followed by $h$. So a return from an entrance does not lead back to the original
-  entity, but to what became of it after $j$ and then $h$; the shift can be undone exactly. A
-  relational entity assigns an extension, a set of tuples of entities, to every reduced word, and
-  its actual extension is the one at the empty word. Two tables are identified when they agree at
-  every word that does not begin with some returns followed by an entrance and, for each $a$, for
-  almost all $n$ (in the sense of a fixed free ultrafilter), at every word beginning with $a$
-  returns and the entrance $n$. A proposition is necessary when its table is identified with the one
-  that is true everywhere. The model is this structure evaluated as it stands, not an
-  [[action-model|action model]].
+  {{construction}}
+
+
+  There is one individual. The moves are words in a [[loops-and-returns|return]] $j$, a *shift* $h$ and
+  [[roots-and-entrances|entrances]] $0,1,2,\dots$, written in the order in which they are made, with two
+  cancellations: $h$ followed by $j$ is no move at all, and an entrance followed by $j$ is the same as
+  $j$ followed by $h$. So a return from an entrance does not lead back to the original entity, but to
+  what became of it after $j$ and then $h$; the shift can be undone exactly. A relational entity assigns
+  an extension, a set of tuples of entities, to every reduced word, and its actual extension is the one
+  at the empty word. Two tables are identified when they agree at every word that does not begin with
+  some returns followed by an entrance and, for each $a$, for almost all $n$ (in the sense of a fixed
+  free ultrafilter), at every word beginning with $a$ returns and the entrance $n$. A proposition is necessary
+  when its table is identified with the one that is true everywhere. The model is this structure evaluated
+  as it stands, not an [[action-model|action model]].
+meets:
+  one-individual: There is one individual, and only one stage.
+  split-proposition:
+    when:
+      construction: letters
+    text: >-
+      Fix a free letter $p_l$. Nothing cancels against it, so the number of its occurrences in a reduced
+      word is well defined. The proposition true at the words in which that number is even can always
+      be made true and always be made false by a further use of $p_l$.
+  actual-world-regained-at-a-loss-everywhere:
+    when:
+      construction: letters
+    text: >-
+      All tables are admitted. Let $a$ be the proposition true at the empty word alone. It entails every
+      truth. Suppose $a$ is false after a word $u$ and true again after further moves $k$. Only $j$ cancels
+      anything ($h$ followed by $j$ is the identity, and an entrance followed by $j$ is $j$ followed by
+      $h$), so $k$ reduces to a power $j^m$ with $m\ge1$: for instance, $h$, an entrance and $j$ twice
+      make the identity. After $u$ let $v$ again be the proposition true at the empty word alone; it is
+      impossible after $j^m$, since no later move undoes $j$. There is one object.
+  undivided-actual-world-everywhere:
+    when:
+      construction: letters
+    text: >-
+      All tables are admitted. Let $a$ be the proposition true at the empty word alone. If further moves
+      $k$ after a word $u$ lead back to the empty word, $k$ reduces to a power of $j$, since only $j$
+      cancels anything, and only one power will do, since $j^r$ is not the identity for $r\ge1$. So after
+      any word $a$ is true at one reduced word at most, and no proposition separates the arrows at which
+      it is true. There is one object.
+  pure-named-constant:
+    when:
+      construction: cantor
+    text: Every relational constant denotes the top element of its type.
+  countable-family-without-join: >-
+    Let $p_k$ be true exactly at the words consisting of an entrance $n$ followed by $k$ shifts $h$, whatever
+    group element the move carries. Let $z$ be entailed by every $p_k$. For each $n$ let $k(n)$ be the
+    greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true wherever $p_0,\dots,p_k$
+    are, as the model compares tables (if there is none, let $r$ be false there); $k(n)$ exceeds any given
+    number for almost all $n$. Let $r$ be true, beyond the entrance numbered $n$, exactly where $p_{k(n)}$
+    is. Then $r$ is compatible with $z$, being true after almost every entrance only where $z$ is, and
+    incompatible with each $p_k$, since $k(n)\ne k$ for almost all $n$. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in the domain.
+  disjoint-persistent-propositions:
+    when:
+      construction: cantor
+    text: >-
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
+      at the moves $z_g$ for which the first coordinate of $g$ is 0, and false elsewhere: nothing can
+      change after a move $z_g$.
+arguments:
+  - id: common
+    choice: uses
+    writeup: protected-shift
+    text: >-
+      The first return tests a projection of the original input. The shift makes every input available
+      to that projection, which allows the finite bound after shifting without imposing it on weak rigidity
+      at the source.
+    holds:
+      - necessary-finite-inextensibility-r
+      - necessary-axiom-of-infinity-t
+      - modal-well-ordering-r
+      - necessity-of-second-order-analysis
+    fails:
+      - tame-rigidity-r
+      - finite-weak-rigidity-r
+      - barcan-t
+      - possible-infinity-e
+      - analytic-necessitism
+      - functional-choice-r
+  - id: letters
+    when:
+      construction: letters
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - necessary-atomicity-r
+      - forcing-possibilism
+    writeup: protected-shift
+    text: Independent subtrees realize the witness assignments. Basic isolated rows supply atoms.
+  - id: cantor
+    when:
+      construction: cantor
+    choice: uses
+    holds:
+      - no-contingency-signature-r
+      - necessary-mckinsey
+      - necessary-atomlessness
+    writeup: protected-shift
+    text: A further clopen split divides every occupied piece. The absorbing points test McKinsey.
+  - id: two-letters-as-a-self-atom
+    when:
+      construction: letters
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - self-atoms-are-atoms-t
+    text: >-
+      Let $p$ and $p^{\prime}$ be two of the free letters. The proposition true at the words $p$ and $p^{\prime}$
+      only is not an atom. Nothing cancels against a free letter, so after either word it is true at the
+      empty word only, and is then an atom. So it is a self-atom that is not an atom.

@@ -1,192 +1,85 @@
 id: returns-to-a-distinguished-site
 name: Returns to a distinguished site
 about: >-
-  In each of these models a root has entrances into further sites, and every site has a
-  [[loops-and-returns|return]] that recovers the whole root entity one started from. The root
-  can therefore attach to an operation the outputs chosen for each input, and Functional
-  Choice holds there. If the entrances are compared modulo a free ultrafilter on the natural
-  numbers, or modulo finite sets, a different member of an infinite relation can be omitted at
-  each index. This prevents any relation with an infinite extension from being weakly rigid at
-  the root.
+  In each of these models a root has entrances into further sites, and every site has a [[loops-and-returns|return]]
+  that recovers the whole root entity one started from. The root can therefore attach to an operation
+  the outputs chosen for each input, and Functional Choice holds there. If the entrances are compared
+  modulo a free ultrafilter on the natural numbers, or modulo finite sets, a different member of an infinite
+  relation can be omitted at each index. This prevents any relation with an infinite extension from being
+  weakly rigid at the root.
 
 
-  The models of [[reduced-power-retractions]] have the same shape with a single kind of site
-  and the same individuals throughout. Here the sites, their loops and their individuals vary
-  with the index.
-definition: >-
-  There is a root with a single individual, and for each index one or more sites. At a
-  relational type an entity of the root is an extension at the root together with a sequence
-  giving, for each index, an extension at each of that index's sites. Two such sequences are
-  identified when they agree, as whole extensions, on a set of indices in a fixed filter. An
-  entity of a site consists of what the site itself requires, for instance an extension for
-  each of its loops, together with an entity of the root. The return reads that root entity,
-  and the loops and other arrows between sites leave it unchanged. The entrance at an index
-  sends a root entity to the entity of the site that has the extensions given at that index
-  and has the original root entity in its second part. Since those extensions depend on the
-  representative chosen, only what happens at almost all indices matters. Relational
-  constants denote top, and individual constants the root's one individual and its images.
-  Evaluate at the root. {{construction}}
-parameters:
-  construction:
-    text: The construction and its parameters at the designated point.
-    generate: true
-    values:
-      identity:
-        label: identity loops
-        text: >-
-          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on
-          the positive integers. The individuals at $V_n$ are the numbers less than
-          $n$, and the root's individual is sent to zero. The only loop at $V_n$ is
-          the identity, so an entity there is one extension and a root entity.
-        requires:
-        - identity
-      cyclic:
-        label: cyclic loops
-        text: >-
-          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on
-          the positive integers. The individuals at $V_n$ are the numbers less than
-          $n$, and the root's individual is sent to zero. The loops at $V_n$ form the
-          cyclic group of order $n$, fixing the individuals. An entity there assigns
-          an arbitrary extension to each loop, together with a root entity; an
-          entrance gives every loop the same extension.
-        requires:
-        - identity
-      priority:
-        label: ordinal priorities
-        text: >-
-          Use one site $V_n$ for each positive integer $n$ and a free ultrafilter on
-          the positive integers. The individuals at $V_n$ are the numbers less than
-          $n$, and the root's individual is sent to zero. Each loop at $V_n$ is
-          labelled by a countable ordinal, its priority, and a natural number, its
-          column; in a composite the lower priority wins, and the earlier loop wins
-          ties. An entity gives an extension for each loop; above some countable
-          priority all are the extension at the identity, and at each priority,
-          sequences of columns are compared modulo the ultrafilter. An entrance gives
-          every loop the same extension.
-        requires:
-        - identity
-      symmetric:
-        label: symmetric pairs
-        requires:
-        - paired-return
-        text: >-
-          There is one index, with two sites $W$ and $V$, each with one individual.
-          Auxiliary points are attached to the sites: countably many pairs at $W$, and
-          the same pairs with one more point at $V$. The arrows among $W$ and $V$ are
-          the maps of points that send each pair, or the extra point, into a pair or
-          the extra point. At a site an entity gives an extension for each such arrow.
-          These must depend on the arrow's values at only finitely many points, and be
-          [[symmetry-constraint|equivariant]] under permutations of pairs at the
-          target. The extensions in a root entity must be invariant under these
-          permutations.
-        sigma_scope: Any signature Σ, with all applicable types and relational arities including zero.
-      columns:
-        label: paired cuts
-        requires:
-        - paired-return
-        meets:
-          free-return: The extensions at $W$ and $V$ are compared together modulo a free ultrafilter
-            on the natural numbers.
-        text: >-
-          For each index there are two sites $W$ and $V$, each with one individual.
-          Take these sites and the arrows among them from
-          [[paired-cuts-with-hidden-real-coordinates]], omitting its exit, using two
-          truth values and no symmetries. In that construction an arrow, a *cut*,
-          fixes the pairs below some countable ordinal and sends all other points to
-          one place; certain families of cuts are indexed by natural numbers and
-          compared modulo a free ultrafilter. The same ultrafilter is used for the
-          indices of the entrances.
-        sigma_scope: Any signature Σ, with all applicable types and relational arities including zero.
-      cofinite:
-        label: cofinite comparison
-        requires:
-        - paired-return
-        meets:
-          free-return: The extensions at $W$ and $V$ are compared together, and identified when they
-            agree at all but finitely many indices.
-        sigma_scope: any Σ
-        text: >-
-          The sites, arrows and entities of the sites are those of the version with
-          symmetric pairs, but there is an index for each natural number, and
-          sequences of extensions are identified when they agree at all but finitely
-          many indices.
+  The models of [[reduced-power-retractions]] have the same shape with a single kind of site and the same
+  individuals throughout. Here the sites, their loops and their individuals vary with the index.
+
+
+  These models combine stages that grow, as in [[growing-domains-along-elementary-extensions]], with some further arrows:
+  a return to the first site, a root placed in front, or [[terminals|sinks]] placed at the end. The members
+  do not share one construction, and each value below describes its own. Most are close to a model in
+  another group, named in the model's own description.
+
+
+  Models of two sorts. In the first, later objects to which nothing returns supply all small complete
+  Boolean algebras as algebras of propositions, giving Mathematical Possibilism without infinite inextensible
+  relations. In the second, later objects are built within different set universes, so that arithmetic
+  and the continuum hypothesis are contingent.
+parameters: {}
 order:
-- trivial-returns
-- nested-returns
-- new-rigid-parts
-- paired-returns
-arguments:
-- id: returned-sections
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds:
-  - functional-choice-r
-  - gallin-extensional-comprehension-r
-  writeup: paired-returns
-  text: >-
-    For Functional Choice, choose for each entity $x$ of the root one entity to which the given
-    relation relates it. Let the operation have at $x$ the actual extension of the chosen
-    entity. At a site, on an argument whose return is $x$, let it have the extension that the
-    chosen entity has at that site and index. Returns are unaffected by loops and by the arrows
-    between sites, so this is an entity even where extensions must be invariant. Since an
-    entrance followed by the return leads back to $x$, applying the operation to $x$ gives
-    exactly the chosen entity. For Gallin's comprehension principle, take any set $E$ of tuples
-    of the root, and the relation that holds at a site of the tuples whose return is in $E$.
-    Every member of $E$ necessarily has it and every other tuple necessarily lacks it.
-- id: omissions-at-entrances
-  requires:
-  - free-return
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds:
-  - finite-weak-rigidity-r
-  writeup: paired-returns
-  text: >-
-    Let $F$ have an infinite extension $E$ at the root, and suppose every member of $E$ is
-    necessarily a member of $F$. Choose different members $x_0,x_1,\dots$ of $E$. After the
-    entrance at index $n$, look at those of the first $n$ whose images there are members of $F$,
-    and let $x_i$ be the last of them. Since each $x_i$ is still a member at almost all indices,
-    $i$ grows without limit as $n$ varies over a suitable large set. Consider the relation that
-    at index $n$ leaves out just the tuples whose return is this $x_i$, and that leaves out
-    nothing at the root. A given member of $E$ is left out only at negligibly many indices, so
-    it necessarily has this relation. But $F$ does not entail the relation. So $F$ is not weakly
-    inextensible, and every weakly rigid relation is finite.
-- id: omissions-at-stages
-  when:
-    construction:
-    - priority
-    - columns
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds:
-  - necessary-finite-inextensibility-r
-  - necessary-finite-weak-rigidity-r
-  writeup: paired-returns
-  text: >-
-    These two versions make the same argument available at the sites. At a site, for an
-    infinite weakly inextensible relation, there are loops or cuts indexed by the natural
-    numbers and compared modulo the ultrafilter, and a different member can be left out
-    after each. In the version with priorities the column of a loop is forgotten after a
-    loop of lower priority, and in the version with cuts after a lower cut. Taking the
-    omissions below such a second arrow, each given member is left out at one index at most,
-    and so necessarily has the resulting relation, although the infinite relation does not
-    entail it. So every weakly inextensible relation at a site is finite. At the root,
-    weakly rigid relations are finite by the preceding argument. An inextensible relation
-    there, with extension $E$, is weakly inextensible after almost every entrance, so has a
-    finite extension there; and $E$ is included in the set of returns of the members of that
-    extension, since each of these necessarily has the relation that holds of everything at
-    the site and, after the return, of just those returns. So $E$ is finite too, and both
-    finiteness principles are necessary.
+  - trivial-returns
+  - growing-return
+  - new-rigid-parts
+  - paired-returns
+  - nested-returns
+  - nested-small-algebras
 conditions:
-- id: identity
-  text: Use an ultrafilter on the positive integers to join a singleton root to stages with n individuals,
-    retaining the root value as the return coordinate.
-- id: free-return
-  text: The extensions at the entrances are compared on a numerical index set modulo a proper filter containing every
-    cofinite set.
-- id: paired-return
-  text: The two sites are $W$ and $V$, with pairs of auxiliary points and an extra singleton at
-    V.
+  - id: free-return
+    text: >-
+      The extensions at the entrances are compared on a numerical index set modulo a proper filter containing
+      every cofinite set.
+arguments:
+  - id: returned-sections
+    members:
+      - trivial-returns
+      - new-rigid-parts
+      - paired-returns
+      - nested-returns
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - functional-choice-r
+      - gallin-extensional-comprehension-r
+    writeup: paired-returns
+    text: >-
+      For Functional Choice, choose for each entity $x$ of the root one entity to which the given relation
+      relates it. Let the operation have at $x$ the actual extension of the chosen entity. At a site,
+      on an argument whose return is $x$, let it have the extension that the chosen entity has at that
+      site and index. Returns are unaffected by loops and by the arrows between sites, so this is an entity
+      even where extensions must be invariant. Since an entrance followed by the return leads back to
+      $x$, applying the operation to $x$ gives exactly the chosen entity. For Gallin's comprehension principle,
+      take any set $E$ of tuples of the root, and the relation that holds at a site of the tuples whose
+      return is in $E$. Every member of $E$ necessarily has it and every other tuple necessarily lacks
+      it.
+  - id: omissions-at-entrances
+    members:
+      - trivial-returns
+      - new-rigid-parts
+      - paired-returns
+      - nested-returns
+    requires:
+      - free-return
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - finite-weak-rigidity-r
+    writeup: paired-returns
+    text: >-
+      Let $F$ have an infinite extension $E$ at the root, and suppose every member of $E$ is necessarily
+      a member of $F$. Choose different members $x_0,x_1,\dots$ of $E$. After the entrance at index $n$,
+      look at those of the first $n$ whose images there are members of $F$, and let $x_i$ be the last
+      of them. Since each $x_i$ is still a member at almost all indices, $i$ grows without limit as $n$
+      varies over a suitable large set. Consider the relation that at index $n$ leaves out just the tuples
+      whose return is this $x_i$, and that leaves out nothing at the root. A given member of $E$ is left
+      out only at negligibly many indices, so it necessarily has this relation. But $F$ does not entail
+      the relation. So $F$ is not weakly inextensible, and every weakly rigid relation is finite.

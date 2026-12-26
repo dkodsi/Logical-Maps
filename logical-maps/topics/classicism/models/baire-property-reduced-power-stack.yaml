@@ -1,115 +1,126 @@
 id: baire-property-reduced-power-stack
 name: 'Reduced-power stack: ZF + DC + Baire property'
+group: reduced-power-stacks
+settings: {}
 certificate:
   source_id: misc
-  produced_by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026 (idea suggested
-    by Cian Dorr), from the reduced-power stack of Claude Fable 5.2 (Anthropic), prompted by Cian
-    Dorr, 11 December 2026
+  produced_by: >-
+    Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026 (idea suggested by Cian Dorr),
+    from the reduced-power stack of Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, 11 December 2026
   recorded_by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026
   checked_by: []
   date: '2026-12-12'
 sources:
-- Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026, on Cian Dorr's suggestion
-  that a model of the finiteness principles built without the axiom of choice should refute the choice
-  principles; see the write-up.
-- Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, the reduced-power stack, 11 December 2026.
-- Saharon Shelah, Can you take Solovay's inaccessible away?, Israel Journal of Mathematics 48 (1984),
-  1–47.
+  - >-
+    Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December 2026, on Cian Dorr's suggestion that
+    a model of the finiteness principles built without the axiom of choice should refute the choice principles;
+    see the write-up.
+  - >-
+    Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, the reduced-power stack, 11 December 2026.
+  - >-
+    Saharon Shelah, Can you take Solovay's inaccessible away?, Israel Journal of Mathematics 48 (1984),
+    1–47.
 source_names:
-- Opus 5.5, 12 Dec
-- Fable 5.2, 11 Dec
-- Shelah 1984
+  - Opus 5.5, 12 Dec
+  - Fable 5.2, 11 Dec
+  - Shelah 1984
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C; §2.3, pp. 31–33, choice
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C; §2.3, pp. 31–33, choice
 definition: >-
-  The structure of [[reduced-power-stack]], built in the same way but in a different metatheory: ZF
-  with the axiom of dependent choices and the hypothesis that every set of reals has the property of
-  Baire. Shelah (1984) showed this theory consistent if ZF is, so the verdicts of this record are
-  relative-consistency claims of the same standing as those of a record in ZFC. There is one
-  individual; an entity of relational type is an infinite sequence of layers, each a pair of an
-  arbitrary set of argument tuples and a forecast of such sets indexed by the nonempty finite
-  sequences of natural numbers, counted only up to agreement for almost all sequences; a return
-  removes the top layer, and an entrance at index $n$ puts on top the layer read from the old top
-  layer's forecast at $n$. Necessity is truth after any number of returns followed by almost any
-  sequence of entrances. Individual names denote the individual and relational names top. The model
-  is this structure, evaluated as it stands.
+  The structure of [[reduced-power-stack]], built in the same way but in a different metatheory: ZF with
+  the axiom of dependent choices and the hypothesis that every set of reals has the property of Baire.
+  Shelah (1984) showed this theory consistent if ZF is, so the verdicts of this record are relative-consistency
+  claims of the same standing as those of a record in ZFC. There is one individual; an entity of relational
+  type is an infinite sequence of layers, each a pair of an arbitrary set of argument tuples and a forecast
+  of such sets indexed by the nonempty finite sequences of natural numbers, counted only up to agreement
+  for almost all sequences; a return removes the top layer, and an entrance at index $n$ puts on top the
+  layer read from the old top layer's forecast at $n$. Necessity is truth after any number of returns
+  followed by almost any sequence of entrances. Individual names denote the individual and relational
+  names top. The model is this structure, evaluated as it stands.
 purpose: >-
-  Shows that Finite Weak Rigidity does not imply Relational Choice, and that necessary Finite
-  Inextensibility does not imply Transversal Choice: the reduced-power stack needs only dependent
-  choice, and without a Vitali set its full actual extensions refute Relational Choice.
-sigma_scope: "any Σ"
+  Shows that Finite Weak Rigidity does not imply Relational Choice, and that necessary Finite Inextensibility
+  does not imply Transversal Choice: the reduced-power stack needs only dependent choice, and without
+  a Vitali set its full actual extensions refute Relational Choice.
+sigma_scope: any Σ
 arguments:
-- id: stack-verdicts-under-dependent-choice
-  choice: uses
-  holds: [no-contingency-signature-r, necessary-axiom-of-infinity-t, finite-inextensibility-r,
-    finite-weak-rigidity-r, strong-actuality, modal-dot-two]
-  fails: [infinity-e, potential-infinity-e, arithmetic-necessitism, atomicity-t,
-    countable-boolean-completeness-t, mckinsey]
-  writeup: baire-property-reduced-power-stack
-  text: >-
-    The arguments of [[reduced-power-stack]] for these verdicts (its closed-sentences,
-    finite-inextensible-relations, finite-weakly-rigid-relations, atoms-and-bounds and
-    geach-not-mckinsey) go through in ZF + DC. The model of C is defined, and its necessity lemma
-    and finiteness lemma proved, without choice: a forecast is an equivalence class of functions,
-    and application and the entrances are defined on classes because any two representatives give
-    the same class. The only choices in the finiteness arguments are countable: a sequence of
-    distinct members of an infinite extension, and for each index a member of a nonempty set; DC
-    supplies both (write-up).
-- id: no-vitali-set
-  choice: free
-  fails: [relational-choice-r]
-  writeup: baire-property-reduced-power-stack
-  text: >-
-    Send each $a\in2^\omega$ to the proposition $c(a)$ whose layer $m$ has truth value $a(m)$ and
-    forecast constantly false; $c$ is injective. For an $E_0$-class $C$ (sequences agreeing from some
-    point on) let $A_C$ be the uniform property of propositions with every layer $(c[C],[s\mapsto
-    c[C]])$. Let $U$ be the binary relation between properties of propositions and propositions whose
-    layer-0 extension contains $(A,p)$ just when the layer-0 extension of $A$ is not of the form
-    $c[C]$, or it is and $p$ belongs to it. $U$ is serial. A functional subrelation $S$ would give,
-    for each class $C$, exactly one $p$ with $(A_C,p)$ in the layer-0 extension of $S$, and
-    $p=c(a)$ for some $a\in C$; so $\{a:(A_{[a]},c(a))\in E^S_0\}$ would be a transversal of $E_0$.
-    Under DC every set with the Baire property admits no such transversal (write-up). So Relational
-    Choice fails at the types $(tt)$ and $t$, and with it Transversal Choice.
-- id: propositional-self-atoms
-  choice: free
-  holds: [self-atoms-are-strong-atoms-t]
-  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  date: '2026-12-24'
-  writeup: baire-property-reduced-power-stack
-  text: >-
-    A true atom has only the layer-zero bit and zero forecasts. Any nonzero
-    forecast of a self-atom would yield such a true atom after entrances.
-    Undoing them would then give bottom. Thus just one extension bit remains,
-    and every image of this stack decides every proposition.
+  - id: stack-verdicts-under-dependent-choice
+    choice: uses
+    holds:
+      - no-contingency-signature-r
+      - necessary-axiom-of-infinity-t
+      - finite-inextensibility-r
+      - finite-weak-rigidity-r
+      - strong-actuality
+      - modal-dot-two
+    fails:
+      - infinity-e
+      - potential-infinity-e
+      - arithmetic-necessitism
+      - atomicity-t
+      - countable-boolean-completeness-t
+      - mckinsey
+    writeup: baire-property-reduced-power-stack
+    text: >-
+      The arguments of [[reduced-power-stack]] for these verdicts (its closed-sentences, finite-inextensible-relations,
+      finite-weakly-rigid-relations, atoms-and-bounds and geach-not-mckinsey) go through in ZF + DC. The
+      model of C is defined, and its necessity lemma and finiteness lemma proved, without choice: a forecast
+      is an equivalence class of functions, and application and the entrances are defined on classes because
+      any two representatives give the same class. The only choices in the finiteness arguments are countable:
+      a sequence of distinct members of an infinite extension, and for each index a member of a nonempty
+      set; DC supplies both (write-up).
+  - id: no-vitali-set
+    choice: free
+    fails:
+      - relational-choice-r
+    writeup: baire-property-reduced-power-stack
+    text: >-
+      Send each $a\in2^\omega$ to the proposition $c(a)$ whose layer $m$ has truth value $a(m)$ and forecast
+      constantly false; $c$ is injective. For an $E_0$-class $C$ (sequences agreeing from some point on)
+      let $A_C$ be the uniform property of propositions with every layer $(c[C],[s\mapsto c[C]])$. Let
+      $U$ be the binary relation between properties of propositions and propositions whose layer-0 extension
+      contains $(A,p)$ just when the layer-0 extension of $A$ is not of the form $c[C]$, or it is and
+      $p$ belongs to it. $U$ is serial. A functional subrelation $S$ would give, for each class $C$, exactly
+      one $p$ with $(A_C,p)$ in the layer-0 extension of $S$, and $p=c(a)$ for some $a\in C$; so $\{a:(A_{[a]},c(a))\in
+      E^S_0\}$ would be a transversal of $E_0$. Under DC every set with the Baire property admits no such
+      transversal (write-up). So Relational Choice fails at the types $(tt)$ and $t$, and with it Transversal
+      Choice.
+  - id: propositional-self-atoms
+    choice: free
+    holds:
+      - self-atoms-are-strong-atoms-t
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: baire-property-reduced-power-stack
+    text: >-
+      A true atom has only the layer-zero bit and zero forecasts. Any nonzero forecast of a self-atom
+      would yield such a true atom after entrances. Undoing them would then give bottom. Thus just one
+      extension bit remains, and every image of this stack decides every proposition.
 notes: >-
-  Intensional Choice, which [[reduced-power-stack]] verifies by choosing a member of each layer, is
-  not settled here.
+  Intensional Choice, which [[reduced-power-stack]] verifies by choosing a member of each layer, is not
+  settled here.
 meets:
   omission-with-returns: >-
-    The entrances are those with index $n$ after the present position, compared modulo the
-    filter; the return undoes each. $X$ is full except that right after the $n$th entrance it
-    omits $b_n$; $T$ is full except that right after the return it omits $x$. The argument makes
-    countably many choices one after another, for which Dependent Choice is enough.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    The entrances are those with index $n$ after the present position, compared modulo the filter; the
+    return undoes each. $X$ is full except that right after the $n$th entrance it omits $b_n$; $T$ is
+    full except that right after the return it omits $x$. The argument makes countably many choices one
+    after another, for which Dependent Choice is enough.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Divide the numbers $n$ of the entrances into infinitely many infinite sets $D_0,D_1,\dots$,
-    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false
-    elsewhere. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of
-    those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true
-    immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is
-    incompatible with $p_k$, since they overlap at one number only and tables that agree at all
-    but finitely many numbers are identified. They are false after longer sequences of
-    entrances. Any set of tuples may be the actual extension of an admitted entity here, so the
-    property and the pairing with numerals are in the domain.
+    Divide the numbers $n$ of the entrances into infinitely many infinite sets $D_0,D_1,\dots$, and let
+    $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. A proposition
+    $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$; choose the
+    least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$.
+    Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number
+    only and tables that agree at all but finitely many numbers are identified. They are false after longer
+    sequences of entrances. Any set of tuples may be the actual extension of an admitted entity here,
+    so the property and the pairing with numerals are in the domain.
   self-atoms-in-a-line: >-
-    The exact worlds at a stage are the stage itself and those got by successive returns, which
-    are in a line; everything else is reached by an entrance, compared modulo the filter, and an
-    entrance is undone by a return.
+    The exact worlds at a stage are the stage itself and those got by successive returns, which are in
+    a line; everything else is reached by an entrance, compared modulo the filter, and an entrance is
+    undone by a return.
   nested-futures-everywhere: >-
-    A world is reached by $m$ returns and then some entrances. A proposition necessary there has
-    all its layers from the $m$th on full, so it is true at almost all worlds reached by $m$ or
-    more returns and then entrances. So of two worlds, the one with fewer returns settles what
-    is true at the other.
+    A world is reached by $m$ returns and then some entrances. A proposition necessary there has all its
+    layers from the $m$th on full, so it is true at almost all worlds reached by $m$ or more returns and
+    then entrances. So of two worlds, the one with fewer returns settles what is true at the other.

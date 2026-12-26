@@ -14,17 +14,17 @@ available tables, or both. These examples mark the main changes of method.
 | To control | Start with | What varies |
 |---|---|---|
 | Which observations merge | [[full-action-models]] | Equations between arrows alone, with all tables available |
-| Which choices are possible | [[supported-tables-on-a-single-cluster]] | The stabilizer of a world, even with identity transport |
-| Independent witnesses | [[coalescing-continuations]] | Which coordinates of a name can be prescribed independently |
-| Simultaneous possibility | [[trees-for-simultaneous-witnessing]] | Assignments on disjoint branches of one tree |
+| Which choices are possible | [[externally-supported-action-models]] | The stabilizer of a world, even with identity transport |
+| Independent witnesses | [[continuations-that-agree-after-an-entrance]] | Which coordinates of a name can be prescribed independently |
+| Simultaneous possibility | [[finite-witness-trees]] | Assignments on disjoint branches of one tree |
 | Recovery on return | [[forks-and-split-returns]] | Whether a section has one inverse or several |
 | Newly available arguments | [[integer-stages]] | Which individuals appear as the stage changes |
-| Joins and atoms | [[cantor-entrances-and-symmetries]] | Whether observations split inside a clopen cell |
-| Persistence over time | [[entrances-to-shifted-ordinal-cuts]] | How a move truncates an ordered history |
-| Which move wins | [[well-ordered-priorities]] | The first move of least priority in a word |
-| Agreement without a uniform bound | [[ultrapower-entrances-and-limit-stages]] | The large set of correct indices can depend on the argument |
-| Change of arithmetic | [[arithmetic-comparisons-through-exits]] | Which arithmetic components can be compared at the same point |
-| New sets and their names | [[symmetric-cohen-diagrams]] | Support and interpretation of names after forcing |
+| Joins and atoms | [[entities-supported-by-clopen-partitions]] | Whether observations split inside a clopen cell |
+| Persistence over time | [[letters-undone-by-returns]] | How a move truncates an ordered history |
+| Which move wins | [[least-priority-wins]] | The first move of least priority in a word |
+| Agreement without a uniform bound | [[reduced-power-retractions]] | The large set of correct indices can depend on the argument |
+| Change of arithmetic | [[roots-over-internal-hierarchies]] | Which arithmetic components can be compared at the same point |
+| New sets and their names | [[versions-of-symmetric-cohen-hierarchies-with-an-arithmetic-exit]] | Support and interpretation of names after forcing |
 | Choice without transversals | [[realizability-two-stack-bottoms]] | A realizability interpretation in place of arrow tables |
 
 The same device can occur in several families. For example, a return may recover

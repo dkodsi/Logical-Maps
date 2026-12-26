@@ -1,0 +1,32 @@
+id: entities-supported-by-clopen-partitions
+name: Entities supported by clopen partitions
+about: >-
+  In each of these models a Cantor space indexes the arrows out of some object, or its worlds, and an
+  entity's extensions may vary over the space only in a restricted way. Two kinds of restriction are used:
+  the extension must be a locally constant function of the point, or it must be [[external-support|supported]],
+  that is, invariant under the symmetries of the space that preserve some finite partition. Either way
+  a set of points singled out by a proposition is clopen, and so divides further. The models differ in
+  their other objects and arrows, each given in full below.
+
+
+  A cluster of worlds indexed by Cantor space is placed in front of a Cantor family of copies of a small
+  finite diagram. Entities are [[external-support|supported]] by finite clopen partitions, so neither
+  the cluster nor the family contributes atoms. The choice of diagram decides which atoms fail to be strong
+  atoms or self-atoms later.
+
+
+  The evaluation object has a family of arrows, or reaches one after a step, indexed by a Cantor space,
+  on which entities must be locally constant or [[external-support|supported]] by finite clopen partitions.
+  A set of these arrows picked out by a proposition is clopen, so it divides further and contains no atom.
+  The models combine this with different later objects, chosen to separate principles about atoms at the
+  evaluation object from the same principles later on.
+parameters: {}
+order:
+  - cantor-cluster-with-a-hyperfinite-successor
+  - cantor-cluster-with-mergers
+  - recurrent-cantor-retraction
+  - dyadic-stabilizers-over-a-terminal-site
+  - normalizing-cantor-vicinity
+  - cantor-loops-with-a-full-terminal-action
+  - paired-entrances-to-a-cantor-family-of-exits
+arguments: []

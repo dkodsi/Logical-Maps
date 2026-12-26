@@ -1,118 +1,109 @@
 id: independent-truncated-shifts
 name: Independent truncated shifts
+group: incoming-finite-support-one-object
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Inextensibility, maximality and weak rigidity, 25
-  December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Inextensibility, maximality and weak rigidity, 25
+    December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A one-object relative of [[finite-support-truncated-shifts]], with a separate truncated shift in
-  each of infinitely many coordinates. It combines □Transversal Choice, □Grz and □Weakly rigid
-  implies necessarily weakly rigid with the failure of Inextensible Comprehension. A weakly rigid
-  relation can be lifted using shifts in coordinates it does not depend on; a shift in such a
-  coordinate also shows that no relation has exactly the images of all individuals.
-group: truncation-and-agreement-at-the-limit
-settings:
-  construction:
-    text: >-
-      There is one object. Its arrows are the functions $a:\mathbb N\to\mathbb N$ under
-      pointwise addition. The individuals are the pairs $(i,j)$ of natural numbers, and $a$
-      sends $(i,j)$ to $(i,\max(0,j-a(i)))$. A *cap* is a function $s:\mathbb N\to\mathbb N$
-      that is zero at all but finitely many arguments. A relation is admitted when for some
-      cap $s$ its extension at $a$ depends only on the pointwise minimum of $a$ and $s$. The
-      constants of Σ have arbitrary fixed values. Evaluate at the identity, the zero function.
+  A one-object relative of [[finite-support-truncated-shifts]], with a separate truncated shift in each
+  of infinitely many coordinates. It combines □Transversal Choice, □Grz and □Weakly rigid implies necessarily
+  weakly rigid with the failure of Inextensible Comprehension. A weakly rigid relation can be lifted using
+  shifts in coordinates it does not depend on; a shift in such a coordinate also shows that no relation
+  has exactly the images of all individuals.
 sigma_scope: any Σ
+definition: >-
+  There is one object. Its arrows are the functions $a:\mathbb N\to\mathbb N$ under pointwise addition.
+  The individuals are the pairs $(i,j)$ of natural numbers, and $a$ sends $(i,j)$ to $(i,\max(0,j-a(i)))$.
+  A *cap* is a function $s:\mathbb N\to\mathbb N$ that is zero at all but finitely many arguments. A relation
+  is admitted when for some cap $s$ its extension at $a$ depends only on the pointwise minimum of $a$
+  and $s$. The constants of Σ have arbitrary fixed values. Evaluate at the identity, the zero function.
 meets:
   one-object-action-model: >-
-    There is one object. An entity assigns an extension to each arrow, and entities are
-    compared exactly.
+    There is one object. An entity assigns an extension to each arrow, and entities are compared exactly.
   extensionally-full: >-
-    An entity with the same extension at every arrow is admitted, with the zero function as
-    cap; so every set of tuples is an actual extension.
+    An entity with the same extension at every arrow is admitted, with the zero function as cap; so every
+    set of tuples is an actual extension.
   codomain-intensions: >-
-    There is one object, so these are the entities with the same extension at every arrow.
-    They are admitted, with the zero function as cap.
+    There is one object, so these are the entities with the same extension at every arrow. They are admitted,
+    with the zero function as cap.
   infinitely-many-propositions: >-
-    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at
-    $0$ serves.
+    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at $0$ serves.
   infinitely-many-propositions-everywhere: >-
-    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at
-    $0$ serves.
-  infinitely-many-individuals: >-
-    The pairs of natural numbers.
-  infinitely-many-individuals-everywhere: >-
-    The pairs of natural numbers.
+    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at $0$ serves.
+  infinitely-many-individuals: The pairs of natural numbers.
+  infinitely-many-individuals-everywhere: The pairs of natural numbers.
   finite-extension-properties-everywhere: >-
-    By extensional fullness at every object: the property of having a finite extension there
-    is the actual extension of an entity, and the singleton of an entity is available, so
-    identity is literal.
-  directed-arrows: >-
-    There is one object, and addition commutes: $a+b=b+a$ comes after both $a$ and $b$.
-  directed-arrows-everywhere: >-
-    There is one object, and addition commutes: $a+b=b+a$ comes after both $a$ and $b$.
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
+  directed-arrows: 'There is one object, and addition commutes: $a+b=b+a$ comes after both $a$ and $b$.'
+  directed-arrows-everywhere: 'There is one object, and addition commutes: $a+b=b+a$ comes after both
+    $a$ and $b$.'
   crossing-persistent-propositions: >-
-    The propositions true at $a$ just when $a(0)\ge1$, and just when $a(1)\ge1$. Further
-    shifts keep them true, and neither includes the other.
+    The propositions true at $a$ just when $a(0)\ge1$, and just when $a(1)\ge1$. Further shifts keep them
+    true, and neither includes the other.
   bounded-rank-on-finite-sets: >-
-    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many
-    individuals $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to
-    $(i,s(i)-\min(a(i),s(i)))$. For a finite set $N$ of individuals let $s(i)$ be the greatest
-    $j$ with $(i,j)\in N$, or zero, and let the rank of $a$ be $\sum_i\min(a(i),s(i))$. It is
-    at most $\sum_is(i)$, a further shift cannot lower it, and if it stays the same then no
-    $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are no symmetries.
+    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many individuals
+    $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to $(i,s(i)-\min(a(i),s(i)))$. For a finite set
+    $N$ of individuals let $s(i)$ be the greatest $j$ with $(i,j)\in N$, or zero, and let the rank of
+    $a$ be $\sum_i\min(a(i),s(i))$. It is at most $\sum_is(i)$, a further shift cannot lower it, and if
+    it stays the same then no $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are
+    no symmetries.
   bounded-rank-on-finite-sets-everywhere: >-
-    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many
-    individuals $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to
-    $(i,s(i)-\min(a(i),s(i)))$. For a finite set $N$ of individuals let $s(i)$ be the greatest
-    $j$ with $(i,j)\in N$, or zero, and let the rank of $a$ be $\sum_i\min(a(i),s(i))$. It is
-    at most $\sum_is(i)$, a further shift cannot lower it, and if it stays the same then no
-    $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are no symmetries.
+    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many individuals
+    $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to $(i,s(i)-\min(a(i),s(i)))$. For a finite set
+    $N$ of individuals let $s(i)$ be the greatest $j$ with $(i,j)\in N$, or zero, and let the rank of
+    $a$ be $\sum_i\min(a(i),s(i))$. It is at most $\sum_is(i)$, a further shift cannot lower it, and if
+    it stays the same then no $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are
+    no symmetries.
   countably-many-propositions-everywhere: >-
-    A proposition is given by a cap and one of finitely many functions on the arrows below the
-    cap; both can be coded by natural numbers. There are infinitely many.
-  countably-many-individuals-everywhere: >-
-    The pairs of natural numbers.
+    A proposition is given by a cap and one of finitely many functions on the arrows below the cap; both
+    can be coded by natural numbers. There are infinitely many.
+  countably-many-individuals-everywhere: The pairs of natural numbers.
   no-atoms-anywhere: >-
-    Let $p$ be a proposition with cap $s$, true at $a$, and choose $i$ with $s(i)=0$. Then $p$
-    is true at the arrows that differ from $a$ only at $i$, so $p$ is divided into two
-    nonempty parts by whether $a(i)=0$.
+    Let $p$ be a proposition with cap $s$, true at $a$, and choose $i$ with $s(i)=0$. Then $p$ is true
+    at the arrows that differ from $a$ only at $i$, so $p$ is divided into two nonempty parts by whether
+    $a(i)=0$.
   countable-family-without-join: >-
-    Let $p_n$ be true at the functions $a$ with $a(0)=2n$; the cap that is $2n+1$ at zero and
-    zero elsewhere will do for it. Let $z$ be entailed by every $p_n$ and have cap $s$. If
-    $2m+1\ge s(0)$, any $a$ with $a(0)=2m+1$ has the same minimum with $s$ as a function whose
-    value at zero is a larger even number, so $z$ is true at it. Let $r$ be true at the $a$ with
-    $a(0)=2m+1$. The property and the pairing with numerals may be the same at every arrow, and
-    every such relation is admitted.
+    Let $p_n$ be true at the functions $a$ with $a(0)=2n$; the cap that is $2n+1$ at zero and zero elsewhere
+    will do for it. Let $z$ be entailed by every $p_n$ and have cap $s$. If $2m+1\ge s(0)$, any $a$ with
+    $a(0)=2m+1$ has the same minimum with $s$ as a function whose value at zero is a larger even number,
+    so $z$ is true at it. Let $r$ be true at the $a$ with $a(0)=2m+1$. The property and the pairing with
+    numerals may be the same at every arrow, and every such relation is admitted.
   supported-extensions-in-agreeing-universes: >-
-    With the cap that is zero everywhere, a relation with the same extension at every arrow is
-    admitted, so every set of tuples is an actual extension. Take the universe itself, and a
-    trivial group, at each object.
+    With the cap that is zero everywhere, a relation with the same extension at every arrow is admitted,
+    so every set of tuples is an actual extension. Take the universe itself, and a trivial group, at each
+    object.
   finite-extension-properties-at-evaluation: >-
-    Every set of tuples is an actual extension at the evaluation object, and identity is literal
-    there.
+    Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
   dedekind-infinite-individuals-everywhere: >-
-    The individuals are the pairs of natural numbers, and every set of tuples is an actual
-    extension, among them the function taking $(i,j)$ to $(i+1,j)$.
+    The individuals are the pairs of natural numbers, and every set of tuples is an actual extension,
+    among them the function taking $(i,j)$ to $(i+1,j)$.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-grz
-  - necessary-weakly-rigid-weak-rigidity-r
-  - necessary-transversal-choice-r
-  fails:
-  - inextensible-comprehension-r
-  writeup: maximalist-truncation-root
-  text: Disjoint-coordinate lifting makes weak rigidity itself necessarily weakly rigid, while fresh-coordinate
-    tests obstruct comprehension despite necessary transversal choice and necessary Grz.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-grz
+      - necessary-weakly-rigid-weak-rigidity-r
+      - necessary-transversal-choice-r
+    fails:
+      - inextensible-comprehension-r
+    writeup: maximalist-truncation-root
+    text: >-
+      Disjoint-coordinate lifting makes weak rigidity itself necessarily weakly rigid, while fresh-coordinate
+      tests obstruct comprehension despite necessary transversal choice and necessary Grz.

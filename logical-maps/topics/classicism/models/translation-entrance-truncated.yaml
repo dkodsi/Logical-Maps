@@ -1,63 +1,258 @@
 id: translation-entrance-truncated
 name: Stage translations at an entrance
+group: incoming-integer-stages
+settings:
+  stages: truncated
+parameters:
+  stages:
+    text: The model of the stages.
+    generate: true
+    values:
+      truncated:
+        label: truncated
+        text: The stages are those of [[truncated-paired-stages]], where no symmetry is required.
+      symmetric:
+        label: symmetric
+        text: >-
+          The stages are those of [[symmetric-integer-paired-stages]], where entities are countably pinned
+          and respect the permutations of the pairs at each stage.
+      many:
+        label: many
+        text: >-
+          There are countably many copies of the stages of [[symmetric-integer-paired-stages]], with no
+          arrows from one copy to another. An entity at $r$ has a separate extension at stage $0$ of each
+          copy.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Adds an initial object to [[truncated-paired-stages]] and to
-  [[symmetric-integer-paired-stages]]. At that object Grz, Strong Actuality, Boolean Completeness,
-  Transversal Choice and Rigid Comprehension hold, while at the stages 5-necessity, two-hat
-  necessity and ND-necessity remain three different operators. The choice of stages decides
-  whether Atomicity or Boolean Completeness is necessary.
-group: stage-translations-at-an-entrance
-settings:
-  stages: truncated
-arguments: []
+  Adds an initial object to [[truncated-paired-stages]] and to [[symmetric-integer-paired-stages]]. At
+  that object Grz, Strong Actuality, Boolean Completeness, Transversal Choice and Rigid Comprehension
+  hold, while at the stages 5-necessity, two-hat necessity and ND-necessity remain three different operators.
+  The choice of stages decides whether Atomicity or Boolean Completeness is necessary.
+definition: >-
+  Start from a model whose objects, the stages, are the integers, and in which translation by any integer
+  is an automorphism. Replace its individuals by a single one, keeping the points on which the arrows
+  act for use in [[pinning|pinning]] the relational entities. Add an object $r$ with one arrow $h_n$ to
+  each stage $n$, and no arrow back; every arrow $f$ from stage $n$ to stage $m$ gives $f\circ h_n=h_m$.
+  An entity of relational type at $r$ consists of an arbitrary actual extension and one extension at stage
+  $0$ that is unchanged by the symmetries of that stage; its extension at stage $m$ is the translate of
+  this by $m$. Evaluate at $r$. The individual constants of Σ denote the one individual and the relational
+  constants denote the top elements. {{stages}}
 meets:
-  one-individual: >-
-    There is a single individual at every object, by definition.
+  one-individual: There is a single individual at every object, by definition.
   actual-world-isolated: >-
-    The proposition true at the identity of $r$ alone is admitted, and no arrow leads back to
-    $r$.
+    The proposition true at the identity of $r$ alone is admitted, and no arrow leads back to $r$.
   symmetric-domains: >-
-    There is one arrow from $r$ to each stage of each copy, so the empty set pins down every
-    entity of $r$, and its extension at each arrow is by definition unchanged by the symmetries
-    of the target.
+    There is one arrow from $r$ to each stage of each copy, so the empty set pins down every entity of
+    $r$, and its extension at each arrow is by definition unchanged by the symmetries of the target.
   moved-instances:
-    when: {stages: [symmetric, many]}
+    when:
+      stages:
+        - symmetric
+        - many
     text: >-
-      Let $F$ hold, at the arrow to each stage, of the propositions that some symmetry of that
-      stage moves, and at $r$ of every proposition. This is respected by the symmetries and the
-      translations. At a stage the proposition that the members of a given pair are sent to one
-      point is moved, so $F$ is necessarily instantiated. The symmetries of a stage leave the
-      arrow from $r$ to it unchanged, and each member of $F$ there is moved by one of them.
-  full-actual-extensions: >-
-    An entity at $r$ is an arbitrary extension together with one extension at stage $0$.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      Let $F$ hold, at the arrow to each stage, of the propositions that some symmetry of that stage moves,
+      and at $r$ of every proposition. This is respected by the symmetries and the translations. At a
+      stage the proposition that the members of a given pair are sent to one point is moved, so $F$ is
+      necessarily instantiated. The symmetries of a stage leave the arrow from $r$ to it unchanged, and
+      each member of $F$ there is moved by one of them.
+  full-actual-extensions: An entity at $r$ is an arbitrary extension together with one extension at stage
+    $0$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. An entity at $r$ is
-    an arbitrary extension together with one extension at stage $0$, unchanged by the symmetries
-    of that stage, which may be empty.
-  nonidentity-arrow: >-
-    There is an arrow to another object.
+    There are no arrows back to the root, whose only loop is its identity. An entity at $r$ is an arbitrary
+    extension together with one extension at stage $0$, unchanged by the symmetries of that stage, which
+    may be empty.
+  nonidentity-arrow: There is an arrow to another object.
   haecceity-disjunctions-here: >-
-    One arrow leads from $r$ to each stage, unchanged by the symmetries of the stage, and
-    translation carries $h_0$ to $h_m$; so the extensions $h_m\cdot E$ are symmetric and are
-    translates of one another.
+    One arrow leads from $r$ to each stage, unchanged by the symmetries of the stage, and translation
+    carries $h_0$ to $h_m$; so the extensions $h_m\cdot E$ are symmetric and are translates of one another.
   union-closed-domains-here: >-
-    An entity at $r$ is any extension there with any symmetric extension at stage $0$, the
-    others being its translates; unions preserve this.
+    An entity at $r$ is any extension there with any symmetric extension at stage $0$, the others being
+    its translates; unions preserve this.
+arguments:
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: translation-entrance
+    holds:
+      - grz
+      - rigid-comprehension-r
+      - transversal-choice-r
+      - atomicity-r
+      - strong-actuality
+      - boolean-completeness-r
+      - necessity-of-second-order-analysis
+    fails:
+      - necessary-five-implies-two-hat-necessity
+      - necessary-grz
+      - necessary-two-hat-implies-nd-necessity
+      - necessary-strong-actuality
+      - necessary-mckinsey
+      - necessary-modal-dot-two
+      - barcan-t
+      - analytic-necessitism
+      - possible-infinity-e
+    text: >-
+      *At $r$.* A proposition of $r$ has one truth value at $r$ and, in each copy of the stages, the same
+      truth value at every stage. So once such a proposition has changed its truth value it never changes
+      again, and Grz holds. Every set of tuples is an actual extension, which gives Transversal Choice.
+      The entailment order at each relational type is that of pairs of sets, one of any tuples at $r$,
+      the other, for each copy, of tuples at stage $0$ closed under the symmetries. So any class of relations
+      has a union, and below any relation that is not empty there is one with a single tuple at $r$ or
+      a single orbit at stage $0$: Boolean Completeness and Atomicity hold. The proposition true at $r$
+      alone is a true atom which becomes impossible after every other arrow, so it is a strong atom. For
+      a set $E$ of tuples at $r$ consider the relation whose extension at each stage is the set of images
+      of members of $E$. The symmetries fix each of these images, so it is admitted, and it is rigid,
+      having at each later world exactly the images of its earlier instances. So Rigid Comprehension holds.
+      *Second-order analysis.* At every object the parts of a real number structure have a common countable
+      pin. The symmetries fixing it fix zero, so all its successors, and then each real, so every relation
+      on the numbers and reals is the extension of an admitted relation. So all real number structures
+      at all objects are standard. *Failures at $r$.* The property that holds at $r$ of all propositions
+      and at each stage of $\bot$ and $\top$ alone holds necessarily of every proposition of $r$, but
+      there are other propositions at the stages; so Barcan at $t$ fails. At a stage the propositions
+      true at the arrows to stages in a given set are fixed by the symmetries and give a real number structure
+      at type $t$, while the propositions of $r$ have only finitely many images in any one copy; since
+      distinct numbers of a necessary structure would stay distinct, Analytic Necessitism fails. There
+      is a single individual everywhere, so there cannot be infinitely many. *Failures at the stages.*
+      These are the ones proved for [[truncated-paired-stages]] and [[symmetric-integer-paired-stages]]:
+      5-necessity, two-hat necessity and ND-necessity are three different operators at stage $0$. The
+      first letter of a word decides for good between two propositions, so .2 fails; whether the length
+      of the word is even is never settled, so McKinsey fails; at a stage any true proposition can be
+      strengthened, by asking about a pair outside its pin or in the truncated case about a finer cutoff,
+      so Actuality fails, and with it Strong Actuality. Grz fails there since it implies that truths are
+      ND-necessary. Each stage is reachable from $r$.
+  - id: case-truncated
+    when:
+      stages: truncated
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: translation-entrance
+    holds:
+      - necessary-countable-boolean-completeness-r
+      - modal-well-ordering-r
+      - necessary-atomicity-r
+    fails:
+      - necessary-boolean-completeness-t
+      - necessary-weakly-inextensible-comprehension-r
+    text: >-
+      *At the stages.* These are facts about [[truncated-paired-stages]]. An arrow with a bounded cutoff
+      is told apart from all others by its word, its cutoff and what it does to countably many points,
+      one for each value of the cutoff; every relation that is not empty has a nonempty extension at some
+      such arrow, and the relation with a single tuple there and nothing elsewhere is an atom. So Atomicity
+      holds. The union of countably many relations is pinned down by the union of their pins and by the
+      least upper bound of their cutoffs, so it is admitted; so Countable Boolean Completeness holds.
+      Both hold at $r$ too, where Boolean Completeness holds. *Modal Well-Ordering at $r$.* No symmetry
+      is required, so any well-orderings of the entities of a type at $r$ and at stage $0$, the latter
+      translated to the other stages, are the extensions of an admitted relation, which necessarily well-orders
+      the type. *Boolean Completeness at $t$ fails at the stages.* For each ordinal $\alpha<\omega_1$
+      there is an arrow $t_\alpha$, with cutoff $\alpha$, and a proposition true at $t_\alpha$ alone.
+      The class of these propositions for limit $\alpha$ is the extension of an admitted property. A least
+      upper bound would be true at the $t_\alpha$ for limit $\alpha$ and at none of the others, but a
+      countable pin and a bound below $\omega_1$ make every proposition constant on the $t_\alpha$ from
+      some $\alpha$ on. *Weakly Inextensible Comprehension at type $tt$ fails at the stages.* Suppose
+      a weakly inextensible property holds of all propositions, and take $\alpha$ beyond its pin and its
+      bound, so that at $t_\alpha$ it still holds of all propositions. The property that holds at $t_\alpha$
+      of the images under $t_\alpha$ of the present propositions, and of everything at all other arrows,
+      is necessarily true of every present proposition. But it is not true at $t_\alpha$ of the proposition
+      that the cutoff is at least $\alpha+1$: two later arrows that differ in this give the same composite
+      with $t_\alpha$. So the given property does not entail it, a contradiction.
+  - id: case-truncated-symmetric
+    when:
+      stages:
+        - truncated
+        - symmetric
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: translation-entrance
+    holds:
+      - modal-dot-three
+    fails:
+      - axiom-of-infinity-t
+    text: >-
+      A proposition of $r$ is given by two truth values, one at $r$ and one at all the stages, so there
+      are four. A finite set of propositions is counted by a finite cardinality, so the Axiom of Infinity
+      at $t$ fails. For .3 suppose $\Diamond(\Box p\land\neg q)$ and $\Diamond(\Box q\land\neg p)$, witnessed
+      by two arrows. If both lead to stages, $p$ and $q$ have the same truth values at both; if one is
+      the identity of $r$ then $\Box p$, or $\Box q$, holds at $r$, and the other witness is impossible.
+      So .3 holds.
+  - id: case-symmetric-many
+    when:
+      stages:
+        - symmetric
+        - many
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: translation-entrance
+    holds:
+      - necessary-boolean-completeness-r
+      - necessary-inextensible-comprehension-r
+    fails:
+      - necessary-atomicity-t
+      - necessary-relational-choice-r
+    text: >-
+      These are facts about [[symmetric-integer-paired-stages]], together with those proved for $r$. *Boolean
+      Completeness.* Let a class of relations at a stage have the countable pin $N$, enlarged to contain
+      the partners of its members and all the points without partners. Let $J$ have as its extension at
+      an arrow $f$ the union of the extensions of members of the class at all arrows with the same word
+      and target that agree with $f$ on $N$. This is admitted and is an upper bound. It is the least:
+      given another upper bound $Z$, a symmetry fixing $N$ moves the rest of the pin of a member of the
+      class off the pin of $Z$, and then one arrow agrees with $f$ on the pin of $Z$ and with any arrow
+      in question on the pin of the member; so the extension of $J$ is included in that of $Z$. *Inextensible
+      Comprehension.* For a set $E$ of tuples at a stage that is closed under the symmetries fixing a
+      countable $N$, take the relation whose extension at an arrow $f$ with the empty word consists of
+      the images of members of $E$ under arrows that agree with $f$ on $N$ and are one-to-one, on points
+      and on blocks, on a pin of that member together with $N$; at other arrows let it be empty. It has
+      actual extension $E$, and by the same separation of pins it entails, at every later world, whatever
+      necessarily holds of the tuples it then has. At $r$ Rigid Comprehension gives what is needed. *Atomicity
+      at $t$ fails at the stages*, since any proposition other than $\bot$ is divided by the question
+      whether the members of a pair outside its pin are sent to one point. *Relational Choice fails at
+      stage $0$.* Relate a property of propositions to each proposition that it holds of, and a property
+      that holds of none to all. Suppose a functional relation entails this, with countable pin $N$. Take
+      two pairs in coordinate $0$ outside $N$ and a point in each, and let $p$ and $q$ be the propositions
+      that the one, and that the other, goes to the point of coordinate $0$ without a partner. A symmetry
+      fixing $N$ exchanges $p$ and $q$ and fixes the property of being $p$ or $q$, so the relation cannot
+      choose between them.
+  - id: case-many
+    when:
+      stages: many
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: translation-entrance
+    holds:
+      - forcing-possibilism
+      - necessary-axiom-of-infinity-t
+    fails:
+      - modal-dot-two
+    text: >-
+      *.2 fails at $r$.* The arrow to a stage in one copy settles for good that one is in that copy, and
+      an arrow to another copy settles the opposite; both propositions are admitted, as truth values may
+      be chosen separately for each copy. *The Axiom of Infinity at $t$.* There are infinitely many propositions
+      at $r$, such as those true in one copy only, and at each stage, such as those true at the arrows
+      to one stage only; and the property of having a finite extension is admitted at each object, being
+      unchanged by symmetries and translations. *Mathematical Possibilism.* There is a single individual.
+      The finitely many relations on it that are the same at every world bound the ordinals that can be
+      recognized as inexact, so by the argument for the isolated entrances in [[coalesced-sums]] every
+      complete Boolean algebra that is small in the relevant sense is finite: any infinite set of entities
+      at $r$ has a countably infinite subset, all of whose subsets are actual extensions, and this exceeds
+      that bound. A finite Boolean algebra with $n$ atoms is isomorphic to the propositions that entail
+      the disjunction of $n$ propositions each true in one copy only.

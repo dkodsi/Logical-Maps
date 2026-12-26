@@ -1,206 +1,187 @@
 id: the-anterior-site-of-the-shifting-markers
 name: The anterior site of the shifting markers
+group: incoming-symmetric-ideally-full
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Shifting markers, labelled entrances and split entrances,
-  25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Shifting markers, labelled entrances and split entrances,
+    25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Shows that Boolean Completeness and Actuality can be necessary, and Grz hold, while Inextensible
-  Comprehension is not necessary. As in [[a-predecessor-blind-to-marked-tail-shifts]], an object
-  with one individual comes before an object in which marked individuals can be shifted. Here
-  entities may depend on all the marked individuals at once, which is what makes Boolean
-  Completeness necessary.
-group: entrances-with-moving-markers
-settings:
-  construction:
-    text: >-
-      The objects are $R$, with the single individual $d$, and $S$. The individuals of $S$ are
-      ordinary ones, namely $d$ and countably many others, and marked ones $c_0,c_1,c_2,\ldots$.
-      For natural numbers $m$ and $n$, an arrow $S\to S$ of kind $(m,n)$ is an injection that
-      fixes $d$, sends ordinary individuals and $c_0,\ldots,c_{m-1}$ to ordinary individuals, and
-      sends $c_{m+j}$ to $c_{n+j}$ for each $j$. There is one arrow $R\to S$, sending $d$ to $d$,
-      and none from $S$ to $R$. A relational entity assigns extensions to arrows. The value may
-      depend on where an arrow sends all the marked individuals and finitely many ordinary ones
-      (see [[pinning]]), and must respect the permutations of $S$ that fix $d$ and every marked
-      individual. All such assignments are admitted, so the model is
-      [[symmetric-ideally-full|symmetric and ideally full]]. Evaluate at $R$. Individual constants
-      denote $d$, relational constants the top elements.
+  Shows that Boolean Completeness and Actuality can be necessary, and Grz hold, while Inextensible Comprehension
+  is not necessary. As in [[a-predecessor-blind-to-marked-tail-shifts]], an object with one individual
+  comes before an object in which marked individuals can be shifted. Here entities may depend on all the
+  marked individuals at once, which is what makes Boolean Completeness necessary.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-boolean-completeness-r
-  - grz
-  - necessary-actuality
-  fails:
-  - necessary-inextensible-comprehension-r
-  writeup: the-anterior-site-of-the-shifting-markers
-  text: >-
-    *Boolean Completeness.* At $S$ choose for each kind $(m,n)$ an arrow $b$ of that kind that
-    sends the ordinary individuals and $c_0,\ldots,c_{m-1}$ together one-to-one onto the
-    ordinary individuals. Every arrow of that kind agrees with $b$ on any pin up to a symmetry.
-    And if a symmetry $g$ fixes the images under $b$ of the members of a pin, then $g\circ
-    b=b\circ u$ for a symmetry $u$ that fixes the pin. Let $X$ be a property of relations with a
-    given pin. The union of the extensions at $b$ of the instances of $X$ is unchanged by such
-    $g$, since $u$ permutes the instances of $X$. So there is an admitted relation, with the
-    same pin, that has this union as its extension at $b$, for each kind. It is the least upper
-    bound of the instances of $X$. At $R$ there is one arrow to each object, and unions can be
-    taken directly. *Actuality.* At $S$ the proposition true at the arrows of kind $(0,0)$ alone
-    is true and entails every truth, as those arrows agree with symmetries on any pin. At $R$
-    the proposition true at the identity alone does so. *Grz.* The arrow from $R$ followed by
-    any arrow of $S$ is again the arrow from $R$. So a proposition of $R$ has one truth value
-    throughout $S$. If $p$ is false at $R$, then $p\to\Box p$ is true at $R$ and at every later
-    world; so $\Box(p\to\Box p)$ is true and $p$ false, as Grz requires. *Necessary Inextensible
-    Comprehension fails*, since Inextensible Comprehension fails at $S$. Suppose $Y$ is
-    inextensible and holds of every individual of $S$. The property that holds at every arrow of
-    the ordinary individuals and the marked ones that are images of marked ones necessarily
-    holds of each individual. So $Y$ entails it, and does not hold of $c_0$ at an arrow $h$ of
-    kind $(0,1)$. The property that holds, at each arrow $k$ out of the target of $h$, of
-    everything but $k(c_0)$ necessarily holds of each individual other than $c_0$, arrows being
-    one-to-one. So $Y$ entails it after $h$, and at $k\circ h$, with $k$ of kind $(1,0)$, $Y$
-    does not hold of $k(c_0)$. But $k\circ h$ has kind $(0,0)$, so it agrees with a symmetry on
-    a pin of $Y$, and there $Y$ holds of every individual.
-- id: upper-truths
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - necessary-strong-actuality
-  - necessary-truth-implies-two-hat-necessity
-  text: >-
-    Two arrows from $S$ of the same kind agree on any pin up to a symmetry, so a proposition of
-    $S$ is a truth value for each kind. Let $w$ be true at the arrows of kind $(0,0)$ alone. It
-    is true and entails every truth of $S$. After an arrow of kind $(m,n)$ with $m>0$ it is
-    impossible, since an unmarked individual is never sent to a marked one. After one of kind
-    $(0,n)$ it is true at the arrows of kind $(n,0)$ alone, so it is still an atom. So $w$ is a
-    true strong atom. At $R$ the proposition true at the identity alone is one too, being
-    impossible after the arrow to $S$. So Strong Actuality is necessary. Every truth is two-hat
-    necessary at $R$, where the proposition true at the identity alone cannot become true again.
-    At $S$ a truth $p$ is two-hat necessary if it is true wherever $w$ is ND-possible, that is,
-    wherever, for each $r$ then true, some later world has $w$ true and $r$ possible. At an
-    arrow $f$ of kind $(0,n)$ with $n>0$ let $r$ be the proposition true at the arrows of kind
-    $(0,0)$ out of the target of $f$. It is true at $f$, but an arrow of kind $(n,0)$, after
-    which alone $w$ is true, makes it impossible. So $w$ is ND-possible only at the arrows of
-    kind $(0,0)$, where $p$ is true.
+definition: >-
+  The objects are $R$, with the single individual $d$, and $S$. The individuals of $S$ are ordinary ones,
+  namely $d$ and countably many others, and marked ones $c_0,c_1,c_2,\ldots$. For natural numbers $m$
+  and $n$, an arrow $S\to S$ of kind $(m,n)$ is an injection that fixes $d$, sends ordinary individuals
+  and $c_0,\ldots,c_{m-1}$ to ordinary individuals, and sends $c_{m+j}$ to $c_{n+j}$ for each $j$. There
+  is one arrow $R\to S$, sending $d$ to $d$, and none from $S$ to $R$. A relational entity assigns extensions
+  to arrows. The value may depend on where an arrow sends all the marked individuals and finitely many
+  ordinary ones (see [[pinning]]), and must respect the permutations of $S$ that fix $d$ and every marked
+  individual. All such assignments are admitted, so the model is [[symmetric-ideally-full|symmetric and
+  ideally full]]. Evaluate at $R$. Individual constants denote $d$, relational constants the top elements.
 meets:
   symmetric-domains: >-
-    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by
-    the empty set, and its extension at each arrow is by definition unchanged by the symmetries
-    of the target.
+    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by the empty
+    set, and its extension at each arrow is by definition unchanged by the symmetries of the target.
   finitely-pinned-domains: >-
-    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity
-    down, and every assignment of extensions unchanged by the symmetries of the targets is
-    admitted at $R$.
+    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity down, and
+    every assignment of extensions unchanged by the symmetries of the targets is admitted at $R$.
   invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty
-    pin, and it is symmetric when its values are closed under the symmetries. Identity of
-    entities is literal.
+    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
+    it is symmetric when its values are closed under the symmetries. Identity of entities is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-    admitted at every object. Identity is literal.
-  comparable-arrows: >-
-    The only arrows out of $R$ are its identity and one arrow to $S$, which comes after it.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
+    Identity is literal.
+  comparable-arrows: The only arrows out of $R$ are its identity and one arrow to $S$, which comes after
+    it.
   actual-world-isolated: >-
-    The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to
-    $R$.
+    The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to $R$.
   split-proposition-somewhere: >-
-    At $S$: the proposition true at the arrows of a kind $(m,n)$ with $n$ even. An arrow of kind
-    $(0,1)$ turns the kind $(m,n)$ into $(m,n+1)$, so after any arrow there are later ones of
-    both sorts. The proposition is pinned down by the marked individuals, which all symmetries
-    fix.
+    At $S$: the proposition true at the arrows of a kind $(m,n)$ with $n$ even. An arrow of kind $(0,1)$
+    turns the kind $(m,n)$ into $(m,n+1)$, so after any arrow there are later ones of both sorts. The
+    proposition is pinned down by the marked individuals, which all symmetries fix.
   moved-instances: >-
-    Let $F$ hold, at the arrow to $S$, of the unmarked individuals other than $d$, and at the
-    identity of $d$. The symmetries of $S$ leave that arrow unchanged and fix $d$, and each
-    member of $F$ is moved by one of them.
-  finitely-many-individuals-somewhere: >-
-    $R$ has one individual.
-  finitely-many-propositions-somewhere: >-
-    $R$ has four propositions: a truth value for its identity and one for the arrow to $S$.
-  infinitely-many-individuals-eventually-everywhere: >-
-    Both objects see $S$, which has infinitely many individuals.
+    Let $F$ hold, at the arrow to $S$, of the unmarked individuals other than $d$, and at the identity
+    of $d$. The symmetries of $S$ leave that arrow unchanged and fix $d$, and each member of $F$ is moved
+    by one of them.
+  finitely-many-individuals-somewhere: $R$ has one individual.
+  finitely-many-propositions-somewhere: '$R$ has four propositions: a truth value for its identity and
+    one for the arrow to $S$.'
+  infinitely-many-individuals-eventually-everywhere: Both objects see $S$, which has infinitely many individuals.
   infinitely-many-propositions-eventually-everywhere: >-
-    Both objects see $S$, where the propositions about the kind $(m,n)$ of an arrow are
-    infinitely many.
-  no-real-number-structure-of-propositions: >-
-    $R$ has four propositions.
+    Both objects see $S$, where the propositions about the kind $(m,n)$ of an arrow are infinitely many.
+  no-real-number-structure-of-propositions: $R$ has four propositions.
   real-number-structure-of-propositions-possible: >-
-    At $S$ let $p_A$ be true at the arrows of a kind $(m,n)$ with $n$ in $A$, for each set $A$
-    of natural numbers. These are continuum many propositions and the symmetries fix each of
-    them, so every set of $k$-tuples of them is the extension of an admitted relation. With the
-    $p_{\{n\}}$ as numbers and all the $p_A$ as reals this is a real number structure.
+    At $S$ let $p_A$ be true at the arrows of a kind $(m,n)$ with $n$ in $A$, for each set $A$ of natural
+    numbers. These are continuum many propositions and the symmetries fix each of them, so every set of
+    $k$-tuples of them is the extension of an admitted relation. With the $p_{\{n\}}$ as numbers and all
+    the $p_A$ as reals this is a real number structure.
   full-continuum-everywhere: >-
-    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
-    holds, at every arrow to an object with infinitely many individuals, of those with exactly
-    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
-    individuals is the extension of an admitted property, so at both objects the $p_S$ are
-    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
-    of $k$-tuples of them is the extension of an admitted relation.
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that holds,
+    at every arrow to an object with infinitely many individuals, of those with exactly $n$ instances
+    for some $n$ in $S$, and at other arrows of nothing. Every finite set of individuals is the extension
+    of an admitted property, so at both objects the $p_S$ are continuum many. Each depends only on the
+    target and is fixed by the symmetries, so every set of $k$-tuples of them is the extension of an admitted
+    relation.
   full-actual-extensions: >-
-    The only arrow from $R$ to itself is the identity, and no symmetry acts there, so an entity
-    at $R$ has an arbitrary extension at the identity.
+    The only arrow from $R$ to itself is the identity, and no symmetry acts there, so an entity at $R$
+    has an arbitrary extension at the identity.
   movable-outputs-somewhere: >-
-    At $S$: exchange two ordinary individuals, different from $d$, outside the finite set on
-    which the relation depends.
+    At $S$: exchange two ordinary individuals, different from $d$, outside the finite set on which the
+    relation depends.
   missed-entity-somewhere: >-
-    $V=W=S$ and $b=c_0$; $i$ has kind $(0,1)$ and $m$ kind $(1,0)$, and they can be chosen so
-    that $m\circ i$ fixes every marked individual and finitely many given ordinary ones. The
-    first property omits $c_0$ after the arrows of kind $(m,n)$ with $n>m$, where $c_0$ is not
-    the image of anything. The second is that of not being the image of $c_0$, which at $m$
-    fails of an ordinary individual.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $V=W=S$ and $b=c_0$; $i$ has kind $(0,1)$ and $m$ kind $(1,0)$, and they can be chosen so that $m\circ
+    i$ fixes every marked individual and finitely many given ordinary ones. The first property omits $c_0$
+    after the arrows of kind $(m,n)$ with $n>m$, where $c_0$ is not the image of anything. The second
+    is that of not being the image of $c_0$, which at $m$ fails of an ordinary individual.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. The actual extension
-    at $R$ is arbitrary, since $R$ has only its identity as a loop, and the extension at the
-    arrow to $S$ may be empty.
-  nonidentity-arrow: >-
-    There is an arrow to another object.
+    There are no arrows back to the root, whose only loop is its identity. The actual extension at $R$
+    is arbitrary, since $R$ has only its identity as a loop, and the extension at the arrow to $S$ may
+    be empty.
+  nonidentity-arrow: There is an arrow to another object.
   haecceity-disjunctions-here: >-
-    $S$ is entered by one arrow, which its symmetries leave unchanged, so what it carries over
-    from $R$ is symmetric and $h\cdot E$ is admitted.
+    $S$ is entered by one arrow, which its symmetries leave unchanged, so what it carries over from $R$
+    is symmetric and $h\cdot E$ is admitted.
   union-closed-domains-here: >-
-    An entity at $R$ is any extension there with any symmetric extension at the one arrow to
-    $S$; unions of symmetric extensions are symmetric.
+    An entity at $R$ is any extension there with any symmetric extension at the one arrow to $S$; unions
+    of symmetric extensions are symmetric.
   homogeneous-refinements: >-
-    A pin consists of all the marked individuals and finitely many ordinary ones. Given $f:S\to
-    S$ of kind $(m,n)$, and $N$ and $Q$, choose $f'$ of the same kind, agreeing with $f$ on $N$,
-    that takes some ordinary individual to each ordinary member of $Q$ not already reached, and
-    let $N'$ consist of $N$ and these individuals. An arrow that agrees with $f'$ on $N'$ has
-    the same kind and sends nothing else into $Q$, so on any pin the two differ by a permutation
-    that fixes $Q$ and every marked individual. From $R$ there is one arrow to $S$.
+    A pin consists of all the marked individuals and finitely many ordinary ones. Given $f:S\to S$ of
+    kind $(m,n)$, and $N$ and $Q$, choose $f'$ of the same kind, agreeing with $f$ on $N$, that takes
+    some ordinary individual to each ordinary member of $Q$ not already reached, and let $N'$ consist
+    of $N$ and these individuals. An arrow that agrees with $f'$ on $N'$ has the same kind and sends nothing
+    else into $Q$, so on any pin the two differ by a permutation that fixes $Q$ and every marked individual.
+    From $R$ there is one arrow to $S$.
   supported-extensions-in-agreeing-universes: >-
-    At $R$ every set of tuples is an actual extension. Take the universe itself at each object.
-    At $S$ the group is that of the permutations fixing $d$ and every marked individual, with
-    the subgroups fixing finitely many ordinary individuals. A set $E$ fixed by those that fix
-    each member of $N$ is the actual extension of the entity whose extension is $gE$ at an arrow
-    that fixes every marked individual and agrees on $N$ with such a permutation $g$, and is
-    empty elsewhere.
-  finitely-many-actual-individuals: >-
-    $R$ has the single individual $d$.
+    At $R$ every set of tuples is an actual extension. Take the universe itself at each object. At $S$
+    the group is that of the permutations fixing $d$ and every marked individual, with the subgroups fixing
+    finitely many ordinary individuals. A set $E$ fixed by those that fix each member of $N$ is the actual
+    extension of the entity whose extension is $gE$ at an arrow that fixes every marked individual and
+    agrees on $N$ with such a permutation $g$, and is empty elsewhere.
+  finitely-many-actual-individuals: $R$ has the single individual $d$.
   finitely-many-actual-propositions: >-
     The arrows out of $R$ are its identity and one arrow to $S$, so there are four propositions.
   infinitely-many-individuals-somewhere: >-
-    $S$ has infinitely many individuals. The entity whose extension at every arrow is the set of
-    properties with finite actual extension at its target is symmetric and needs no pin.
+    $S$ has infinitely many individuals. The entity whose extension at every arrow is the set of properties
+    with finite actual extension at its target is symmetric and needs no pin.
   nested-futures-everywhere: >-
-    What a proposition of $S$ says after an arrow of kind $(m,n)$ depends only on $m$ and $n$,
-    up to a symmetry of $S$; and after such an arrow just the kinds $(m',n')$ with $m'\ge m$ can
-    still be reached. So of any two worlds one sees, up to a symmetry, all that the other sees.
-    A proposition of $R$ has one value at $R$ and one at $S$.
+    What a proposition of $S$ says after an arrow of kind $(m,n)$ depends only on $m$ and $n$, up to a
+    symmetry of $S$; and after such an arrow just the kinds $(m',n')$ with $m'\ge m$ can still be reached.
+    So of any two worlds one sees, up to a symmetry, all that the other sees. A proposition of $R$ has
+    one value at $R$ and one at $S$.
   compatible-futures-everywhere: >-
-    After arrows of kinds $(m,n)$ and $(m',n')$ one can still reach every kind whose first
-    number is at least $m$ and $m'$, and a proposition of $S$ depends only on the kind.
+    After arrows of kinds $(m,n)$ and $(m',n')$ one can still reach every kind whose first number is at
+    least $m$ and $m'$, and a proposition of $S$ depends only on the kind.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-r
+      - grz
+      - necessary-actuality
+    fails:
+      - necessary-inextensible-comprehension-r
+    writeup: the-anterior-site-of-the-shifting-markers
+    text: >-
+      *Boolean Completeness.* At $S$ choose for each kind $(m,n)$ an arrow $b$ of that kind that sends
+      the ordinary individuals and $c_0,\ldots,c_{m-1}$ together one-to-one onto the ordinary individuals.
+      Every arrow of that kind agrees with $b$ on any pin up to a symmetry. And if a symmetry $g$ fixes
+      the images under $b$ of the members of a pin, then $g\circ b=b\circ u$ for a symmetry $u$ that fixes
+      the pin. Let $X$ be a property of relations with a given pin. The union of the extensions at $b$
+      of the instances of $X$ is unchanged by such $g$, since $u$ permutes the instances of $X$. So there
+      is an admitted relation, with the same pin, that has this union as its extension at $b$, for each
+      kind. It is the least upper bound of the instances of $X$. At $R$ there is one arrow to each object,
+      and unions can be taken directly. *Actuality.* At $S$ the proposition true at the arrows of kind
+      $(0,0)$ alone is true and entails every truth, as those arrows agree with symmetries on any pin.
+      At $R$ the proposition true at the identity alone does so. *Grz.* The arrow from $R$ followed by
+      any arrow of $S$ is again the arrow from $R$. So a proposition of $R$ has one truth value throughout
+      $S$. If $p$ is false at $R$, then $p\to\Box p$ is true at $R$ and at every later world; so $\Box(p\to\Box
+      p)$ is true and $p$ false, as Grz requires. *Necessary Inextensible Comprehension fails*, since
+      Inextensible Comprehension fails at $S$. Suppose $Y$ is inextensible and holds of every individual
+      of $S$. The property that holds at every arrow of the ordinary individuals and the marked ones that
+      are images of marked ones necessarily holds of each individual. So $Y$ entails it, and does not
+      hold of $c_0$ at an arrow $h$ of kind $(0,1)$. The property that holds, at each arrow $k$ out of
+      the target of $h$, of everything but $k(c_0)$ necessarily holds of each individual other than $c_0$,
+      arrows being one-to-one. So $Y$ entails it after $h$, and at $k\circ h$, with $k$ of kind $(1,0)$,
+      $Y$ does not hold of $k(c_0)$. But $k\circ h$ has kind $(0,0)$, so it agrees with a symmetry on
+      a pin of $Y$, and there $Y$ holds of every individual.
+  - id: upper-truths
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-strong-actuality
+      - necessary-truth-implies-two-hat-necessity
+    text: >-
+      Two arrows from $S$ of the same kind agree on any pin up to a symmetry, so a proposition of $S$
+      is a truth value for each kind. Let $w$ be true at the arrows of kind $(0,0)$ alone. It is true
+      and entails every truth of $S$. After an arrow of kind $(m,n)$ with $m>0$ it is impossible, since
+      an unmarked individual is never sent to a marked one. After one of kind $(0,n)$ it is true at the
+      arrows of kind $(n,0)$ alone, so it is still an atom. So $w$ is a true strong atom. At $R$ the proposition
+      true at the identity alone is one too, being impossible after the arrow to $S$. So Strong Actuality
+      is necessary. Every truth is two-hat necessary at $R$, where the proposition true at the identity
+      alone cannot become true again. At $S$ a truth $p$ is two-hat necessary if it is true wherever $w$
+      is ND-possible, that is, wherever, for each $r$ then true, some later world has $w$ true and $r$
+      possible. At an arrow $f$ of kind $(0,n)$ with $n>0$ let $r$ be the proposition true at the arrows
+      of kind $(0,0)$ out of the target of $f$. It is true at $f$, but an arrow of kind $(n,0)$, after
+      which alone $w$ is true, makes it impossible. So $w$ is ND-possible only at the arrows of kind $(0,0)$,
+      where $p$ is true.

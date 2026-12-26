@@ -1,165 +1,156 @@
 id: decreasing-pair-labels
 name: Finite pins with decreasing pair labels
+group: incoming-symmetric-ideally-full
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Finite pins with decreasing pair labels, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite pins with decreasing pair labels, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[symmetric-infinite-classes]] by attaching a positive integer to each pair of
-  individuals, which arrows can only decrease. Its purpose is to have □Boolean Completeness,
-  □Inextensible Comprehension and □Grz without Transversal. Grz holds because the numbers on a
-  finite set can decrease only finitely often; Boolean Completeness survives because pairs from
-  two different finite sets can be given numbers as large as needed; and Transversal fails as in
-  the original model.
-group: pair-images-and-labels
-settings:
-  construction: >-
-    A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a
-    countable set in which each pair of distinct individuals $x,y$ has a positive integer
-    $d(x,y)=d(y,x)$ as its *label*. Having an even label (or being identical) is an equivalence
-    relation; apart from that the labels are unrestricted, and the structure is generic: every
-    way of adding one new individual to a finite set, consistent with the condition on even
-    labels, is realized. There is no triangle inequality, and the labels are not distances. The
-    arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$, so an arrow may merge individuals
-    and may change the equivalence relation. The symmetries are the permutations that preserve
-    all labels. A relational entity is admitted if and only if it is symmetric and
-    [[pinning|pinned down]] by finitely many individuals. Evaluation is at the identity.
-    Individual constants denote arbitrary individuals and relational constants the universal
-    relation.
+  Varies [[symmetric-infinite-classes]] by attaching a positive integer to each pair of individuals, which
+  arrows can only decrease. Its purpose is to have □Boolean Completeness, □Inextensible Comprehension
+  and □Grz without Transversal. Grz holds because the numbers on a finite set can decrease only finitely
+  often; Boolean Completeness survives because pairs from two different finite sets can be given numbers
+  as large as needed; and Transversal fails as in the original model.
 sigma_scope: any Σ
+definition: >-
+  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a countable
+  set in which each pair of distinct individuals $x,y$ has a positive integer $d(x,y)=d(y,x)$ as its *label*.
+  Having an even label (or being identical) is an equivalence relation; apart from that the labels are
+  unrestricted, and the structure is generic: every way of adding one new individual to a finite set,
+  consistent with the condition on even labels, is realized. There is no triangle inequality, and the
+  labels are not distances. The arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$, so an arrow
+  may merge individuals and may change the equivalence relation. The symmetries are the permutations that
+  preserve all labels. A relational entity is admitted if and only if it is symmetric and [[pinning|pinned
+  down]] by finitely many individuals. Evaluation is at the identity. Individual constants denote arbitrary
+  individuals and relational constants the universal relation.
 meets:
   pin-amalgamation: >-
-    Copy the second pin over the common part with cross labels large enough for both
-    prescriptions and of the required parity.
-  one-object-action-model: >-
-    There is one object, by definition.
-  infinitely-many-individuals: >-
-    By definition.
-  infinitely-many-individuals-everywhere: >-
-    There is one object, with infinitely many individuals.
-  bounded-rank-on-finite-sets-everywhere: >-
-    There is one object, and the condition holds at it.
+    Copy the second pin over the common part with cross labels large enough for both prescriptions and
+    of the required parity.
+  one-object-action-model: There is one object, by definition.
+  infinitely-many-individuals: By definition.
+  infinitely-many-individuals-everywhere: There is one object, with infinitely many individuals.
+  bounded-rank-on-finite-sets-everywhere: There is one object, and the condition holds at it.
   symmetric-domains: >-
-    By definition the admitted entities are symmetric and pinned down by finitely many
-    individuals, and the symmetries are themselves arrows.
+    By definition the admitted entities are symmetric and pinned down by finitely many individuals, and
+    the symmetries are themselves arrows.
   finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    individuals; arrows agreeing on such a set transport the entity alike, since they still
-    agree on it after any further arrow.
-  construction-individuals: >-
-    The individuals are the points on which the arrows act.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals;
+    arrows agreeing on such a set transport the entity alike, since they still agree on it after any further
+    arrow.
+  construction-individuals: The individuals are the points on which the arrows act.
   invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target is pinned down
-    by the empty set, and it is symmetric when its values are closed under the symmetries.
-    Identity of entities is literal.
+    An intension whose extension at an arrow depends only on the arrow's target is pinned down by the
+    empty set, and it is symmetric when its values are closed under the symmetries. Identity of entities
+    is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-    admitted. Identity is literal.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted. Identity is
+    literal.
   infinitely-many-propositions: >-
-    The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for
-    different pairs, any pair being merged by some arrow that keeps a given other pair apart.
+    The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for different
+    pairs, any pair being merged by some arrow that keeps a given other pair apart.
   infinitely-many-propositions-everywhere: >-
-    The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for
-    different pairs, any pair being merged by some arrow that keeps a given other pair apart.
+    The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for different
+    pairs, any pair being merged by some arrow that keeps a given other pair apart.
   bounded-rank-on-finite-sets: >-
-    Let $r_N(h)$ be the total amount by which $h$ lowers the labels of the pairs from $N$, a
-    merged pair having label $0$. It is at most the sum of these labels and never decreases. If
-    a further arrow does not raise it, the two arrows give all pairs from $N$ the same labels,
-    so they agree on $N$ up to a symmetry, a finite map that preserves labels extending to one.
+    Let $r_N(h)$ be the total amount by which $h$ lowers the labels of the pairs from $N$, a merged pair
+    having label $0$. It is at most the sum of these labels and never decreases. If a further arrow does
+    not raise it, the two arrows give all pairs from $N$ the same labels, so they agree on $N$ up to a
+    symmetry, a finite map that preserves labels extending to one.
   settling-arrows: >-
-    Some arrow sends all of $N$ to one individual, and so does every later arrow; and the
-    symmetries carry any individual to any other.
+    Some arrow sends all of $N$ to one individual, and so does every later arrow; and the symmetries carry
+    any individual to any other.
   common-final-types: >-
-    Let $R$ be the set of arrows constant on $N$. After any arrow some further arrow merges the
-    images of the members of $N$. If $h$ is any arrow and $r$ is in $R$, some later arrow is
-    constant on $N$, and so agrees on $N$ with $r$ followed by a symmetry, the symmetries
-    carrying any individual to any other.
+    Let $R$ be the set of arrows constant on $N$. After any arrow some further arrow merges the images
+    of the members of $N$. If $h$ is any arrow and $r$ is in $R$, some later arrow is constant on $N$,
+    and so agrees on $N$ with $r$ followed by a symmetry, the symmetries carrying any individual to any
+    other.
   retractable-means-actual-pattern: >-
-    Take $N^{\prime}=N$. If a further arrow restores $N$, no label of a pair from $N$ was
-    lowered, so the arrow preserves the labels on $N$, and some symmetry agrees with it there.
+    Take $N^{\prime}=N$. If a further arrow restores $N$, no label of a pair from $N$ was lowered, so
+    the arrow preserves the labels on $N$, and some symmetry agrees with it there.
   section-arrows: >-
-    Let $\sigma$ be a symmetry that carries $T$ to a set disjoint from $N$, in fresh classes,
-    with large odd labels between it and $N$. Let $k^{\prime}$ agree with $k$ on $N$ and send
-    $\sigma(t)$ to $t$ for $t$ in $T$. This raises no label if the labels between $\sigma[T]$
-    and $N$ are large enough, so it extends to an arrow.
+    Let $\sigma$ be a symmetry that carries $T$ to a set disjoint from $N$, in fresh classes, with large
+    odd labels between it and $N$. Let $k^{\prime}$ agree with $k$ on $N$ and send $\sigma(t)$ to $t$
+    for $t$ in $T$. This raises no label if the labels between $\sigma[T]$ and $N$ are large enough, so
+    it extends to an arrow.
   collapse-onto-point: >-
-    Let $F$ be the property of not being $a$. Some arrow $h$ sends all of $N\cup\{a\}$ to one
-    individual $p$, and $p$ is not in the extension of $F$ at $h$. Any $y\ne p$ is moved by a
-    symmetry fixing $p$, since there are other individuals with the same label to $p$.
+    Let $F$ be the property of not being $a$. Some arrow $h$ sends all of $N\cup\{a\}$ to one individual
+    $p$, and $p$ is not in the extension of $F$ at $h$. Any $y\ne p$ is moved by a symmetry fixing $p$,
+    since there are other individuals with the same label to $p$.
   no-atoms-anywhere: >-
-    Given an arrow in a proposition pinned down by $N$, take two individuals outside $N$ with
-    large labels to each other and to $N$. An arrow with the same values on $N$ may merge them
-    or not, so the proposition that they are merged divides the given one.
+    Given an arrow in a proposition pinned down by $N$, take two individuals outside $N$ with large labels
+    to each other and to $N$. An arrow with the same values on $N$ may merge them or not, so the proposition
+    that they are merged divides the given one.
   crossing-persistent-propositions: >-
-    That $x$ and $y$ are merged, and that $y$ and $z$ are merged, for three individuals. Merged
-    individuals stay merged, and either pair can be merged without the other.
+    That $x$ and $y$ are merged, and that $y$ and $z$ are merged, for three individuals. Merged individuals
+    stay merged, and either pair can be merged without the other.
   full-continuum-everywhere: >-
-    Fix an individual $a$, and for each set $A$ of natural numbers let $d_A$ be the property of
-    having a label in $A$ to $a$ (counting $0$ as the label of $a$ to itself). These are
-    continuum many and are fixed by the symmetries fixing $a$, so every set of $k$-tuples of
-    them is the extension of an admitted relation pinned down by $a$.
+    Fix an individual $a$, and for each set $A$ of natural numbers let $d_A$ be the property of having
+    a label in $A$ to $a$ (counting $0$ as the label of $a$ to itself). These are continuum many and are
+    fixed by the symmetries fixing $a$, so every set of $k$-tuples of them is the extension of an admitted
+    relation pinned down by $a$.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-grz
-  - necessary-rigid-rigidity-r
-  - necessary-modal-dot-two
-  - necessary-atomlessness
-  fails:
-  - transversal-r
-  - intensional-choice-r
-  - tame-rigidity-r
-  - rigid-power-r
-  writeup: decreasing-pair-labels
-  text: Decreasing labels control successive restrictions. Use a permutation off the finite pin to test
-    a proposed transversal.
-- id: labels-as-numbers
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - second-order-analytic-necessitism
-  text: >-
-    Type by type. *Types $e$ and $t$.* There is no real number structure at these types, so the
-    instances are vacuous. For let $F$ be a finite set of individuals. An individual outside $F$
-    is moved by a symmetry fixing $F$, as there are others with the same labels to $F$. A
-    proposition fixed by the symmetries fixing $F$ is pinned down by $F$: this follows from
-    amalgamation of pins (the condition pin-amalgamation, met here), as in Lemma 6 and the
-    remarks after it in the write-up analytic-necessitism-instance-by-instance. Up to symmetry
-    the restrictions of arrows to $F$ are finitely many, labels only decreasing. So only
-    finitely many individuals and propositions are fixed by the symmetries fixing $F$, and the
-    infinitely many iterated successors of zero in a real number structure, whose zero and
-    successor relation have a common finite pin $F$, would all have to be. *Types with $e$ among
-    their argument types.* Fix an individual $a$, and for a set $A$ of natural numbers let $d_A$
-    hold, at an arrow $h$, of the tuples whose entry at a chosen argument place of type $e$ has
-    a label to $h(a)$ that is in $A$, where $0$ counts as the label of $h(a)$ to itself. Every
-    natural number is the label of some individual to $h(a)$, so the transports of the $d_A$
-    along any arrow are pairwise distinct. A relation or property carried by the $d_A$ in the
-    sense of Lemma 1 of that write-up has, at $h$, an extension that depends only on $h(a)$, and
-    it is symmetric; so it is admitted, with pin $\{a\}$. By Lemma 1 the numbers and their sets,
-    copied onto the $d_A$, form a rigid structure that is necessarily a real number structure,
-    and there are represented powers of every arity. *The remaining types* have at least one
-    argument type, and each of these is $t$ or relational. Let $p_n$ be the proposition that two
-    given individuals with label $n$ to each other are merged, for $n\ge1$. No symmetry carries
-    $p_n$ to $p_m$ for $m\ne n$, since symmetries preserve labels. So the relations $\lambda\bar
-    x\,.\,p_n$ of the first argument type (or the $p_n$ themselves, if it is $t$) lie in
-    different orbits $O_n$ under the symmetries. Let $d_A$ have at every arrow the extension
-    that consists of the tuples with first entry in $O_n$ for some $n\in A$. The $d_A$, and the
-    relations and properties they carry, have the same extension at every arrow, closed under
-    the symmetries. So they are admitted, with empty pin, and Lemma 1 applies again.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-grz
+      - necessary-rigid-rigidity-r
+      - necessary-modal-dot-two
+      - necessary-atomlessness
+    fails:
+      - transversal-r
+      - intensional-choice-r
+      - tame-rigidity-r
+      - rigid-power-r
+    writeup: decreasing-pair-labels
+    text: >-
+      Decreasing labels control successive restrictions. Use a permutation off the finite pin to test
+      a proposed transversal.
+  - id: labels-as-numbers
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - second-order-analytic-necessitism
+    text: >-
+      Type by type. *Types $e$ and $t$.* There is no real number structure at these types, so the instances
+      are vacuous. For let $F$ be a finite set of individuals. An individual outside $F$ is moved by a
+      symmetry fixing $F$, as there are others with the same labels to $F$. A proposition fixed by the
+      symmetries fixing $F$ is pinned down by $F$: this follows from amalgamation of pins (the condition
+      pin-amalgamation, met here), as in Lemma 6 and the remarks after it in the write-up analytic-necessitism-instance-by-instance.
+      Up to symmetry the restrictions of arrows to $F$ are finitely many, labels only decreasing. So only
+      finitely many individuals and propositions are fixed by the symmetries fixing $F$, and the infinitely
+      many iterated successors of zero in a real number structure, whose zero and successor relation have
+      a common finite pin $F$, would all have to be. *Types with $e$ among their argument types.* Fix
+      an individual $a$, and for a set $A$ of natural numbers let $d_A$ hold, at an arrow $h$, of the
+      tuples whose entry at a chosen argument place of type $e$ has a label to $h(a)$ that is in $A$,
+      where $0$ counts as the label of $h(a)$ to itself. Every natural number is the label of some individual
+      to $h(a)$, so the transports of the $d_A$ along any arrow are pairwise distinct. A relation or property
+      carried by the $d_A$ in the sense of Lemma 1 of that write-up has, at $h$, an extension that depends
+      only on $h(a)$, and it is symmetric; so it is admitted, with pin $\{a\}$. By Lemma 1 the numbers
+      and their sets, copied onto the $d_A$, form a rigid structure that is necessarily a real number
+      structure, and there are represented powers of every arity. *The remaining types* have at least
+      one argument type, and each of these is $t$ or relational. Let $p_n$ be the proposition that two
+      given individuals with label $n$ to each other are merged, for $n\ge1$. No symmetry carries $p_n$
+      to $p_m$ for $m\ne n$, since symmetries preserve labels. So the relations $\lambda\bar x\,.\,p_n$
+      of the first argument type (or the $p_n$ themselves, if it is $t$) lie in different orbits $O_n$
+      under the symmetries. Let $d_A$ have at every arrow the extension that consists of the tuples with
+      first entry in $O_n$ for some $n\in A$. The $d_A$, and the relations and properties they carry,
+      have the same extension at every arrow, closed under the symmetries. So they are admitted, with
+      empty pin, and Lemma 1 applies again.

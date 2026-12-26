@@ -1,109 +1,113 @@
 id: coalesced-trees-over-a-countably-closed-collapse
 name: Coalesced trees over a countably closed collapse
+group: finite-witness-trees
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Coalesced trees over a countably closed collapse,
-  24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Coalesced trees over a countably closed collapse,
+    24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Iterates the coalesced sum of [[coalesced-two-extensional-ch-models-root]] along finite trees,
-  with two final universes that disagree about the Continuum Hypothesis but have the same reals.
-  Analytic Necessitism and □Countable Boolean Completeness thus survive the failure of
-  Non-contingency of the Continuum Hypothesis, while the many copies along a tree leave room for
-  the witnesses required by Witnessed Possibility.
-group: trees-for-simultaneous-witnessing
-settings:
-  construction:
-    text: >-
-      Start with two models of set theory: $M$, in which the Continuum Hypothesis fails, and
-      an extension $B$ of $M$ in which it holds, obtained by a countably closed forcing that
-      collapses $\omega_2$ to $\omega_1$ and so adds no reals. The leaves of the trees are
-      [[terminals|extensionalist sinks]], each the full type hierarchy over the reals as
-      calculated in $M$ or as calculated in $B$.
-
-
-      Working in $B$, build finite trees upwards from these leaves. A vertex above the leaves
-      has one arrow to each of its descendants. An individual there is a choice of one
-      individual at each child, and an entity of relational type is any extension at the
-      vertex together with any choice of an entity of that type at each child; transport picks
-      out the component. Each such tree is an [[action-model|action model]] evaluated at its
-      root.
-
-
-      Any finite list of instances of Witnessed Possibility holds in a tree with enough copies
-      of the subtrees where the witnesses are to be found, under a suitable interpretation of
-      Σ. The model is obtained from these trees by compactness, and is not itself an action
-      model.
+  Iterates the coalesced sum of [[coalesced-two-extensional-ch-models-root]] along finite trees, with
+  two final universes that disagree about the Continuum Hypothesis but have the same reals. Analytic Necessitism
+  and □Countable Boolean Completeness thus survive the failure of Non-contingency of the Continuum Hypothesis,
+  while the many copies along a tree leave room for the witnesses required by Witnessed Possibility.
 sigma_scope: any Σ
+definition: >-
+  Start with two models of set theory: $M$, in which the Continuum Hypothesis fails, and an extension
+  $B$ of $M$ in which it holds, obtained by a countably closed forcing that collapses $\omega_2$ to $\omega_1$
+  and so adds no reals. The leaves of the trees are [[terminals|extensionalist sinks]], each the full
+  type hierarchy over the reals as calculated in $M$ or as calculated in $B$.
+
+
+  Working in $B$, build finite trees upwards from these leaves. A vertex above the leaves has one arrow
+  to each of its descendants. An individual there is a choice of one individual at each child, and an
+  entity of relational type is any extension at the vertex together with any choice of an entity of that
+  type at each child; transport picks out the component. Each such tree is an [[action-model|action model]]
+  evaluated at its root.
+
+
+  Any finite list of instances of Witnessed Possibility holds in a tree with enough copies of the subtrees
+  where the witnesses are to be found, under a suitable interpretation of Σ. The model is obtained from
+  these trees by compactness, and is not itself an action model.
 meets:
   fewer-propositions-after: >-
-    With $n=3$: a leaf has two propositions and no arrow out of it but its identity, while a vertex
-    above the leaves has at least four. This is one sentence, true in every tree of height at least
-    one, and so in the model obtained by compactness.
+    With $n=3$: a leaf has two propositions and no arrow out of it but its identity, while a vertex above
+    the leaves has at least four. This is one sentence, true in every tree of height at least one, and
+    so in the model obtained by compactness.
   actual-world-isolated-everywhere: >-
-    In each tree the extension at a vertex is independent of the entities chosen at its
-    children, so the proposition true at the vertex alone is available, and no arrow leads back
-    to it. This is so at every vertex of every tree, and it is expressed by a sentence, so it is
-    inherited by the model obtained by compactness.
+    In each tree the extension at a vertex is independent of the entities chosen at its children, so the
+    proposition true at the vertex alone is available, and no arrow leads back to it. This is so at every
+    vertex of every tree, and it is expressed by a sentence, so it is inherited by the model obtained
+    by compactness.
   full-actual-extensions-everywhere: >-
-    In each factor the extension at a vertex is any set of tuples, and a leaf is the full
-    hierarchy as calculated in $M$ or in $B$, both of which satisfy Choice.
-  uniform-well-orders: >-
-    In each factor, one well-order of the domain at each vertex and leaf.
+    In each factor the extension at a vertex is any set of tuples, and a leaf is the full hierarchy as
+    calculated in $M$ or in $B$, both of which satisfy Choice.
+  uniform-well-orders: In each factor, one well-order of the domain at each vertex and leaf.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-countable-boolean-completeness-r
-  - necessary-strong-atomicity-r
-  - analytic-necessitism
-  - witnessed-possibility-r
-  - necessary-boolean-completeness-t
-  fails:
-  - non-contingency-of-ch
-  writeup: coalesced-trees-over-a-countably-closed-collapse
-  text: The construction verifies □Countable Boolean Completeness, □Strong Atomicity, Analytic Necessitism,
-    Witnessed Possibility, □Boolean Completeness (type t). It refutes Non-contingency of the Continuum
-    Hypothesis.
-- id: onto-transports
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-barcan-r]
-  text: >-
-    An entity at a vertex, of type $e$ or relational, includes one chosen entity of that type at
-    each child, and any choice is allowed. So transport to a child, which picks out the component,
-    is onto at every type, and so is transport to any descendant. If everything at a vertex
-    necessarily has a property, then, everything at a later vertex being the transport of something,
-    everything there has it; and the same from any later vertex. Each instance holds in every tree,
-    and so in the model.
-- id: finite-trees
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-vanishing-actuality, necessary-grz, necessary-mckinsey, modal-well-ordering-r, necessary-axiom-of-infinity-e]
-  fails: [possible-infinity-t, potential-infinity-t]
-  text: >-
-    Extensions at a vertex above the leaves are arbitrary. The proposition true at a vertex and at
-    nothing after it is thus admitted; it entails every truth there and is never possible again. The
-    arrows out of a vertex form a finite partial order, so a proposition true at a vertex is true at
-    some arrow after which it is never lost and regained, which gives Grz; and every arrow is
-    followed by one to a leaf, where nothing changes any more, which gives McKinsey. Choose a
-    well-ordering of the domain of each type at each vertex above the leaves, and at each leaf one
-    belonging to its own type hierarchy, and let the ordering relation have it as extension there.
-    This gives Modal Well-Ordering. There are infinitely many individuals at every vertex and all
-    finite sets of them are extensions, as is the set of those, so the Axiom of Infinity (type $e$)
-    is necessary. But each vertex has finitely many descendants and so finitely many propositions,
-    with a bound for the whole tree, so in no tree is it possible that there be infinitely many
-    propositions, and in none is every finite number a possible number of propositions.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-countable-boolean-completeness-r
+      - necessary-strong-atomicity-r
+      - analytic-necessitism
+      - witnessed-possibility-r
+      - necessary-boolean-completeness-t
+    fails:
+      - non-contingency-of-ch
+    writeup: coalesced-trees-over-a-countably-closed-collapse
+    text: >-
+      The construction verifies □Countable Boolean Completeness, □Strong Atomicity, Analytic Necessitism,
+      Witnessed Possibility, □Boolean Completeness (type t). It refutes Non-contingency of the Continuum
+      Hypothesis.
+  - id: onto-transports
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-barcan-r
+    text: >-
+      An entity at a vertex, of type $e$ or relational, includes one chosen entity of that type at each
+      child, and any choice is allowed. So transport to a child, which picks out the component, is onto
+      at every type, and so is transport to any descendant. If everything at a vertex necessarily has
+      a property, then, everything at a later vertex being the transport of something, everything there
+      has it; and the same from any later vertex. Each instance holds in every tree, and so in the model.
+  - id: finite-trees
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-vanishing-actuality
+      - necessary-grz
+      - necessary-mckinsey
+      - modal-well-ordering-r
+      - necessary-axiom-of-infinity-e
+    fails:
+      - possible-infinity-t
+      - potential-infinity-t
+    text: >-
+      Extensions at a vertex above the leaves are arbitrary. The proposition true at a vertex and at nothing
+      after it is thus admitted; it entails every truth there and is never possible again. The arrows
+      out of a vertex form a finite partial order, so a proposition true at a vertex is true at some arrow
+      after which it is never lost and regained, which gives Grz; and every arrow is followed by one to
+      a leaf, where nothing changes any more, which gives McKinsey. Choose a well-ordering of the domain
+      of each type at each vertex above the leaves, and at each leaf one belonging to its own type hierarchy,
+      and let the ordering relation have it as extension there. This gives Modal Well-Ordering. There
+      are infinitely many individuals at every vertex and all finite sets of them are extensions, as is
+      the set of those, so the Axiom of Infinity (type $e$) is necessary. But each vertex has finitely
+      many descendants and so finitely many propositions, with a bound for the whole tree, so in no tree
+      is it possible that there be infinitely many propositions, and in none is every finite number a
+      possible number of propositions.

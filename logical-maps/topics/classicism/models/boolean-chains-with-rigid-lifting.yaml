@@ -1,136 +1,158 @@
 id: boolean-chains-with-rigid-lifting
 name: Boolean chains with rigid lifting
+group: incoming-coalesced-sums
+settings:
+  construction:
+    text: >-
+      Work in the constructible universe, and let $B$ be the complete Boolean algebra for adding $\aleph_2$
+      Cohen reals. Beyond a root $r$ there are two chains of levels $0,1,2,\ldots$, each accessible from
+      the earlier ones, with nothing leading from one chain to the other or back to $r$. The first chain
+      is ordinary; the second is Boolean-valued, a world being a level with a nonzero condition of $B$,
+      and a world sees the later levels with the same or stronger conditions. There is one individual.
+      An entity of relational type at a level is any sequence of extensions for that level and the later
+      ones, in the sense of the universe with truth values in $B$ on the second chain. An entity at $r$
+      has an arbitrary actual extension and, independently on each chain, a name for an entity at level
+      $0$. Constants of Σ denote fixed entities. Evaluate at $r$. This is a Boolean-valued construction,
+      not literally an action model.
+parameters:
+  construction:
+    text: The Boolean components, the domains and the evaluation point.
+    generate: true
+    values:
+      common-endpoint:
+        label: common finite sink
+        text: >-
+          A [[roots-and-entrances|root]] leads into a single infinite chain of worlds, which in turn leads
+          to one sink. There is one individual. The sink is the full type hierarchy over that individual
+          and sees only itself. Let $B$ be the complete Boolean algebra of the forcing that adds one Cohen
+          real. An entity on the chain has at each level an arbitrary extension with Boolean values in
+          $B$, together with the entity to which it is carried at the sink. An entity at the root has
+          an arbitrary extension at the root and a name for an entity on the chain, where the entity to
+          which that name is carried at the sink must not depend on the generic filter. Relational constants
+          denote the top element of their type.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean chains with rigid lifting, 24 December 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, A common endpoint for Boolean chains with rigid lifting, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean chains with rigid lifting, 24 December 2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, A common endpoint for Boolean chains with rigid
+    lifting, 25 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
-- Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
   Relates to [[boolean-valued-cohen-with-fixed-analysis]] by using names for a forcing that adds Cohen
   reals, here along two infinite chains of worlds beyond an isolated root, one of them ordinary. It is
   designed to show that necessary Rigid Comprehension and necessary Rigidity of Rigidity do not give either
   power principle: a Cohen real selects a new rigid subrelation of a fixed one. The two chains also disagree
-  about analysis and the continuum hypothesis; the version with a common endpoint gives necessary .2
-  instead.
-group: boolean-valued-extension-tables
-settings:
-  construction:
-    text: >-
-      Work in the constructible universe, and let $B$ be the complete Boolean algebra for adding $\aleph_2$
-      Cohen reals. Beyond a root $r$ there are two chains of levels $0,1,2,\ldots$, each accessible from the
-      earlier ones, with nothing leading from one chain to the other or back to $r$. The first chain is
-      ordinary; the second is Boolean-valued, a world being a level with a nonzero condition of $B$, and a
-      world sees the later levels with the same or stronger conditions. There is one individual. An entity
-      of relational type at a level is any sequence of extensions for that level and the later ones, in the
-      sense of the universe with truth values in $B$ on the second chain. An entity at $r$ has an arbitrary
-      actual extension and, independently on each chain, a name for an entity at level $0$. Constants of Σ
-      denote fixed entities. Evaluate at $r$. This is a Boolean-valued construction, not literally an action
-      model.
+  about analysis and the continuum hypothesis; the version with a common endpoint gives necessary .2 instead.
 sigma_scope: any Σ
+definition: '{{construction}}'
 meets:
-  chain-tables: The Cohen branch has an independent extension at each finite level.
   actual-world-isolated-everywhere: >-
-    At the root the actual extension is arbitrary and independent of the rest, and nothing leads
-    back. At a level of a chain take the proposition with value $1$ at that level and $0$ at the
-    later ones and at any sink. It is true, it entails every truth in the Boolean sense, and it
-    has value $0$ at every later level; passing to a stronger condition does not leave its
-    level.
+    At the root the actual extension is arbitrary and independent of the rest, and nothing leads back.
+    At a level of a chain take the proposition with value $1$ at that level and $0$ at the later ones
+    and at any sink. It is true, it entails every truth in the Boolean sense, and it has value $0$ at
+    every later level; passing to a stronger condition does not leave its level.
   full-actual-extensions-everywhere: >-
-    At $r$ and on the ordinary chain the extensions are arbitrary sets of tuples; on the second
-    chain they are all sets of tuples in the sense of the universe with truth values in $B$. (In
-    the version with a common endpoint: on its single chain, as on the second chain here; and
-    the sink is full, with one well-order, the same for every generic filter.)
+    At $r$ and on the ordinary chain the extensions are arbitrary sets of tuples; on the second chain
+    they are all sets of tuples in the sense of the universe with truth values in $B$. (In the version
+    with a common endpoint: on its single chain, as on the second chain here; and the sink is full, with
+    one well-order, the same for every generic filter.)
   uniform-well-orders: >-
-    At $r$ and at each level of the first chain, one well-order of the domain; on the second
-    chain, for each level, a name for a well-order of the domain. (In the version with a common
-    endpoint: on its single chain, as on the second chain here; and the sink is full, with one
-    well-order, the same for every generic filter.)
+    At $r$ and at each level of the first chain, one well-order of the domain; on the second chain, for
+    each level, a name for a well-order of the domain. (In the version with a common endpoint: on its
+    single chain, as on the second chain here; and the sink is full, with one well-order, the same for
+    every generic filter.)
   pure-named-constant:
-    when: {construction: common-endpoint}
-    text: >-
-      Every relational constant denotes the top element of its type.
+    when:
+      construction: common-endpoint
+    text: Every relational constant denotes the top element of its type.
   disjoint-persistent-propositions:
-    when: {construction: own}
+    when:
+      construction: own
     text: >-
-      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The
-      proposition true throughout the first chain and false throughout the second.
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
+      throughout the first chain and false throughout the second.
   split-proposition:
-    when: {construction: own}
-    text: >-
-      The proposition true at the levels with an even number, in both chains.
-  truth-regained-after-losses:
-    when: {construction: [own, common-endpoint]}
-    text: >-
-      In the version `own`: Take the proposition true at the root and at the levels with an
-      even number. Moving to a later level with an odd number makes it false and makes the
-      truth that one had come no further than one had impossible; the level after that makes
-      it true again. In the version `common-endpoint`: Take the proposition true at the root
-      and at the levels with an even number, and false at the sink. Moving to a later level
-      with an odd number makes it false and makes the truth that one had come no further than
-      one had impossible; the level after that makes it true again.
+    when:
+      construction: own
+    text: The proposition true at the levels with an even number, in both chains.
+  truth-regained-after-losses: >-
+    In the version `own`: Take the proposition true at the root and at the levels with an even number.
+    Moving to a later level with an odd number makes it false and makes the truth that one had come no
+    further than one had impossible; the level after that makes it true again. In the version `common-endpoint`:
+    Take the proposition true at the root and at the levels with an even number, and false at the sink.
+    Moving to a later level with an odd number makes it false and makes the truth that one had come no
+    further than one had impossible; the level after that makes it true again.
   pure-truth-lost-for-good:
-    when: {construction: common-endpoint}
-    text: >-
-      There are infinitely many propositions; at the sink there are two.
+    when:
+      construction: common-endpoint
+    text: There are infinitely many propositions; at the sink there are two.
   propositions-settle-everywhere:
-    when: {construction: common-endpoint}
-    text: >-
-      Every world sees the sink, where nothing can change.
+    when:
+      construction: common-endpoint
+    text: Every world sees the sink, where nothing can change.
 arguments:
-- id: lifting
-  choice: uses
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds: [necessary-rigid-comprehension-r, necessary-rigid-rigidity-r]
-  writeup: boolean-chains-with-rigid-lifting
-  text: >-
-    Direct images give rigid representatives. To lift a rigid relation from a chain,
-    decide its finite set of terminal projections before mixing names. With no
-    terminal coordinate one need only decide whether the field is empty.
-- id: new-subset
-  choice: uses
-  by: OpenAI Codex (New R-to-T) and OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  fails: [rigid-power-r, weakly-rigid-power-r]
-  writeup: boolean-chains-with-rigid-lifting
-  text: >-
-    Use the propositions singling out the finite levels of the Cohen chain.
-    The generic real selects a rigid subrelation that no ground subrelation
-    of this same bound can yield. Weak rigidity agrees with rigidity throughout.
-- id: common-endpoint
-  when: {construction: common-endpoint}
-  choice: uses
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  holds: [necessary-modal-dot-two]
-  writeup: boolean-chains-with-rigid-lifting
-  text: >-
-    A possibly necessary proposition must hold at the common terminal site,
-    which can be reached from every observation.
-- id: construction
-  when: {construction: own}
-  choice: uses
-  holds:
-  - necessary-potential-infinity-t
-  - forcing-possibilism
-  fails:
-  - necessity-of-analysis
-  - non-contingency-of-ch
-  writeup: boolean-chains-with-rigid-lifting
-  text: >-
-    The ordinary chain supplies each finite Boolean interval and both chains
-    have infinitely many propositions throughout. Adding the constructible
-    second uncountable cardinal's worth of Cohen reals changes both CH and
-    the assertion that every real is constructible.
+  - id: lifting
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-rigid-comprehension-r
+      - necessary-rigid-rigidity-r
+    writeup: boolean-chains-with-rigid-lifting
+    text: >-
+      Direct images give rigid representatives. To lift a rigid relation from a chain, decide its finite
+      set of terminal projections before mixing names. With no terminal coordinate one need only decide
+      whether the field is empty.
+  - id: new-subset
+    choice: uses
+    by: OpenAI Codex (New R-to-T) and OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    fails:
+      - rigid-power-r
+      - weakly-rigid-power-r
+    writeup: boolean-chains-with-rigid-lifting
+    text: >-
+      Use the propositions singling out the finite levels of the Cohen chain. The generic real selects
+      a rigid subrelation that no ground subrelation of this same bound can yield. Weak rigidity agrees
+      with rigidity throughout.
+  - id: common-endpoint
+    when:
+      construction: common-endpoint
+    choice: uses
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-modal-dot-two
+    writeup: boolean-chains-with-rigid-lifting
+    text: >-
+      A possibly necessary proposition must hold at the common terminal site, which can be reached from
+      every observation.
+  - id: construction
+    when:
+      construction: own
+    choice: uses
+    holds:
+      - necessary-potential-infinity-t
+      - forcing-possibilism
+    fails:
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    writeup: boolean-chains-with-rigid-lifting
+    text: >-
+      The ordinary chain supplies each finite Boolean interval and both chains have infinitely many propositions
+      throughout. Adding the constructible second uncountable cardinal's worth of Cohen reals changes
+      both CH and the assertion that every real is constructible.

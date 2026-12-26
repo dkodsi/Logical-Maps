@@ -1,165 +1,33 @@
 id: paired-observations-at-a-limit
 name: Paired observations at a limit
 about: >-
-  These models have a sequence of exits converging to a limit, and the value of an entity at
-  the limit is fixed by its values along the sequence. Some exits lead to objects with two
-  further arrows, to the *left* and *right*, and among them are some whose two arrows reach
-  the same place. Suppose a weakly rigid relation has the same extension at an exit of the
-  first kind as at one of the second kind. Then for every member the left and right values
-  agree. This applies to all members at once, so any subrelation also settles to its limiting
-  value, and so exists as an entity. This gives Weakly Rigid Power.
+  These models have a sequence of exits converging to a limit, and the value of an entity at the limit
+  is fixed by its values along the sequence. Some exits lead to objects with two further arrows, to the
+  *left* and *right*, and among them are some whose two arrows reach the same place. Suppose a weakly
+  rigid relation has the same extension at an exit of the first kind as at one of the second kind. Then
+  for every member the left and right values agree. This applies to all members at once, so any subrelation
+  also settles to its limiting value, and so exists as an entity. This gives Weakly Rigid Power.
 
 
-  At the same time, a proposition true at exactly one of the left and right objects cannot be
-  lifted through an exit where these coincide, which refutes the Barcan Formula at type $t$.
-definition: >-
-  First define objects $H_0,H_1,\dots$. The object $H_{j+1}$ has two arrows, left and right,
-  to $H_j$. At a relational type an entity of $H_{j+1}$ is any extension together with any two
-  entities of $H_j$. So the arrows out of $H_j$ form a finite binary tree, followed by the
-  arrows of $H_0$.
-
-
-  Next take an object $S$ with a family of exits to $H_j$ for each $j$, indexed by a compact
-  space. The left and right arrows after an exit to $H_{j+1}$ are again exits, to $H_j$, with
-  specified indices. An entity of $S$ is an extension together with a value at each exit that
-  agrees with these identifications and is a continuous function of the index, where the set
-  of values is given the discrete topology. In each case there are isolated indices whose left
-  and right indices differ, and others for which they are the same.
-  Relational constants denote top. {{construction}}
-conditions:
-- id: ordinary
-  text: The binary trees have no shared return and use arbitrary sets.
-- id: common-return
-  text: The extensions at the objects of the trees are sets of an ultrapower, and all objects of a tree
-    share one return.
-parameters:
-  construction:
-    text: Exit spaces, observations and designated point.
-    generate: true
-    values:
-      sequence:
-        label: convergent sequences
-        requires: [ordinary]
-        text: >-
-          There is one individual and $H_0$ is an extensionalist [[terminals|sink]].
-          The exits from $S$ at each level are indexed by the natural numbers and
-          $\infty$, so continuity means that the value at $n$ equals the value at
-          $\infty$ for all large $n$. The left and right indices of $2n$ are $n$ and
-          $\infty$; those of $2n+1$ and of $\infty$ are both $\infty$. Evaluate at
-          $S$.
-      predecessor:
-        label: preceding site
-        requires: [ordinary]
-        text: >-
-          Start with the version having convergent sequences, and add a root $R$ with
-          an arrow to $S$. For each exit from $S$ to $H_j$ add a sequence of new exits
-          from $R$ to $H_j$, independent of one another and of their left and right
-          continuations. An entity of $R$ is an extension at $R$, an entity of $S$,
-          and a value at each new exit, where each sequence of values is eventually
-          equal to the value at the exit from $S$ to which it belongs. Evaluate at
-          $R$.
-      cantor:
-        label: Cantor base
-        requires: [ordinary]
-        text: >-
-          There is one individual. The object $H_0$ has the shifts of sequences as its
-          loops: an entity there is a sequence of extensions, and a loop drops an
-          initial segment. The exits from $S$ to $H_0$ are indexed by Cantor space
-          with one more isolated point, and values there must be constant sequences.
-          At each later level add isolated indices, some with left and right indices
-          taken from nearby pieces of ever finer partitions of the preceding space,
-          and others with the two the same. The root $R$ has an arrow to $S$ and
-          further isolated exits: copies dense around the exits of $S$, at which the values over $H_0$
-          may be any sequences, and exits
-          comparing each added index with the index of $S$ near which it lies.
-          Evaluate at $R$.
-      internal:
-        label: ultrapower with returns
-        requires: [common-return]
-        text: >-
-          The natural numbers are the individuals at every object. Let $r$ be the root of
-          [[ultrafilter-retraction]] and $s$ its other object, which has a return to $r$.
-          Use the levels, the indices and the left and right arrows of the version with
-          convergent sequences, but let $H_0$ be the ultrapower of $s$ by the free
-          ultrafilter of that model, and let the extensions at the higher $H_j$ also be
-          sets of the ultrapower. All objects of a tree have the same return, to the
-          ultrapower of $r$. For any two exits add a further one, leading to an object
-          with an extension of its own from which the objects of both can be reached, and
-          repeat this through all finite stages. A new root $R$ has arrows to $r$ and to
-          all these exits. An entity of $R$ is any extension there, an entity of $r$, and
-          values at the exits, whose returns are all the diagonal image of that entity of
-          $r$. The value at the limit exit of level zero is the image of that entity under
-          the entrance of the retraction. At each level the values at $n$ equal the value
-          at the limit for all large $n$; the added exits are under no such condition.
-          Individual constants denote zero. Evaluate at $R$.
+  At the same time, a proposition true at exactly one of the left and right objects cannot be lifted through
+  an exit where these coincide, which refutes the Barcan Formula at type $t$.
+parameters: {}
 order:
-- tower-of-paired-observations
-- paired-ultra
+  - tower-of-paired-observations
+  - paired-ultra
 arguments:
-- id: comparisons
-  when: {construction: [sequence, cantor, internal]}
-  choice: uses
-  holds: [necessary-weakly-rigid-power-r]
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  writeup: tower-of-paired-observations
-  text: >-
-    Let $F$ be weakly rigid at the starting point, with extension $E$. At an isolated exit the
-    extension of $F$ consists just of the images of the members of $E$: otherwise the relation
-    leaving out one other tuple there, and nothing elsewhere, would necessarily hold of each
-    member of $E$ without being entailed by $F$. Compare an isolated exit whose left and right
-    indices differ with a nearby one where they coincide. By continuity $F$ has the same
-    extension at both, so every member of $E$ has the same value at the left index as at the
-    right. So at each level all members of $E$ together take their limiting values, away from
-    finitely many isolated indices. Hence any subset of $E$ also determines a continuous
-    relation, and this is a weakly rigid subrelation of $F$. A weakly rigid subrelation at a
-    later object is the image of the one determined by the members of $E$ sent into it. So the
-    property of being a weakly rigid subrelation of $F$ is itself weakly rigid. In the version
-    with returns, the added exits from which two others can be reached are used to show that
-    these subsets have images in the ultrapower.
-- id: ordinary-lifts
-  when: {construction: [sequence, predecessor, cantor]}
-  choice: uses
-  holds: [necessary-inextensible-comprehension-r, necessary-vanishing-actuality, modal-well-ordering-r]
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  writeup: tower-of-paired-observations
-  text: >-
-    For Inextensible Comprehension, given a relation take the one with the same actual extension
-    and with nothing in its extension after any arrow except the identity. All the continuity
-    conditions and identifications hold for it. Whatever its present members necessarily have,
-    it entails, both now and later, so it is inextensible. In the same way there is a
-    proposition true only at the present object. It is true, and false after every arrow other
-    than the identity, which gives Vanishing Actuality. For Modal Well-Ordering choose one
-    well-order of each domain and use it whenever that object is reached. The values at
-    different exits to the same object are then equal, so the continuity conditions and
-    identifications hold.
-- id: isolated-atoms
-  choice: uses
-  holds: [strong-atomicity-r]
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  writeup: tower-of-paired-observations
-  text: >-
-    Isolated exits are dense, so a relation with an instance anywhere has one at the
-    starting point, at $S$ (or at $r$ in the version with returns), or at an isolated exit.
-    Take that single tuple there and nothing elsewhere. An object is reached at most once in
-    this way from a given exit, since of the left and right indices of an isolated exit at
-    most one is isolated. So after any arrow the relation is still a single tuple or is
-    empty, and it is a strong atom. In the version with returns, an object shared by several
-    others is counted once, and a tuple in the actual extension at $r$ is still a single
-    tuple after the entrance followed by the return.
-- id: repeated-child
-  when: {construction: [sequence, cantor]}
-  choice: uses
-  fails: [barcan-t]
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  writeup: tower-of-paired-observations
-  text: >-
-    Take an exit to $H_1$ whose left and right indices are the same. Every proposition of the
-    starting point has the same truth value at both objects reached from there. But $H_1$ has a
-    proposition true at the left one and false at the right. Consider the property of
-    propositions that leaves out just that proposition after this exit and leaves out nothing
-    elsewhere. Every proposition of the starting point necessarily has it, but it is not
-    necessary that every proposition has it.
+  - id: isolated-atoms
+    choice: uses
+    holds:
+      - strong-atomicity-r
+    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    writeup: tower-of-paired-observations
+    text: >-
+      Isolated exits are dense, so a relation with an instance anywhere has one at the starting point,
+      at $S$ (or at $r$ in the version with returns), or at an isolated exit. Take that single tuple there
+      and nothing elsewhere. An object is reached at most once in this way from a given exit, since of
+      the left and right indices of an isolated exit at most one is isolated. So after any arrow the relation
+      is still a single tuple or is empty, and it is a strong atom. In the version with returns, an object
+      shared by several others is counted once, and a tuple in the actual extension at $r$ is still a
+      single tuple after the entrance followed by the return.

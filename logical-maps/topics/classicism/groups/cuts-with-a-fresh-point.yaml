@@ -1,0 +1,36 @@
+id: cuts-with-a-fresh-point
+name: Cuts with a fresh point
+about: >-
+  These models modify [[paired-individuals-two-object]]. There an arrow may collapse any pairs whatever.
+  Here the pairs are linearly ordered, and an arrow keeps the pairs in an initial segment distinct while
+  collapsing all the later ones. Any two arrows out of an object can then be compared, which gives [[necessary-modal-dot-three]].
+  The extra point of the second object still defeats [[five-implies-two-hat-necessity]] at the first,
+  while [[two-hat-implies-nd-necessity]] holds there: a cut placed beyond a pin restores everything the
+  pin records.
+
+
+  The members differ in the ordering of the pairs, in what lies beyond the two main objects, and in which
+  relational entities are admitted.
+
+
+  A modification of [[paired-prefix-cuts]]: the pairs are indexed by the countable ordinals, each cut
+  has infinitely many tagged copies, and a difference between two entities counts only if it occurs at
+  almost all tags. A universal test can then be made to fail at one tuple in each copy without failing
+  at any fixed tuple at almost all copies. This keeps weakly inextensible extensions finite, giving [[necessary-finite-weak-inextensibility-r]]
+  although there are infinitely many individuals.
+
+
+  Three models whose arrows are increasing maps between parts of linear orders, defined on a final segment
+  (two models) or an initial segment (one). Points outside the domain are lost for good. Since the domains
+  of any two arrows out of an object are nested, one arrow continues the other on everything a pin can
+  record, which gives [[modal-dot-three]]. Compare [[erasures]], where the arrows
+  are onto the whole order.
+parameters: {}
+order:
+  - paired-prefix-cuts
+  - countable-pin-cuts
+  - dense-paired-cuts
+  - paired-cuts-with-hidden-real-coordinates
+  - tagged-prefix-cuts
+  - initial-segment-arrows-with-endpoint
+arguments: []

@@ -1,147 +1,203 @@
 id: folded-parallel-terminal-trees
 name: Binary trees with identifications below the leaves
+group: finite-witness-trees
+settings:
+  construction: singleton
+parameters:
+  construction:
+    text: The objects and arrows, the individuals and the relational entities.
+    generate: true
+    values:
+      collision:
+        label: one last arrow, merging individuals
+        text: >-
+          Start with finite perfect binary trees. A vertex has one arrow to each of its descendants, itself
+          included. Below each leaf add two objects of its own, $Y$ and $Z$, with one arrow from the leaf
+          to $Y$ and one from $Y$ to $Z$. Any vertex above has a single arrow to $Z$ through that leaf.
+          At the vertices of the tree the only individual is $a$. At $Y$ there are two more, $b$ and $c$,
+          which the arrow to $Z$ sends to a single new individual, and $a$ is fixed by every arrow. Every
+          individual constant denotes $a$.
+        sigma_scope: Σ includes an individual constant and a relational constant.
+      singleton:
+        label: one individual
+        text: >-
+          Start with finite perfect binary trees. A vertex has one arrow to each of its descendants, itself
+          included. Below each leaf add two objects of its own, $Y$ and $Z$, with one arrow from the leaf
+          to $Y$ and two parallel arrows from $Y$ to $Z$. Any vertex above has a single arrow to $Z$ through
+          that leaf, since the two arrows from $Y$ agree after the arrow from the leaf. There is one individual
+          throughout.
+      naturals:
+        label: natural numbers
+        text: >-
+          Start with finite perfect binary trees. A vertex has one arrow to each of its descendants, itself
+          included. Below each leaf add two objects of its own, $Y$ and $Z$, with one arrow from the leaf
+          to $Y$ and two parallel arrows from $Y$ to $Z$. Any vertex above has a single arrow to $Z$ through
+          that leaf, since the two arrows from $Y$ agree after the arrow from the leaf. The individuals
+          at every object are the natural numbers. The arrows from a vertex to its two children are the
+          two projections of a bijection of the natural numbers with their pairs, and the arrows below
+          the leaves are identity maps.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Three variants of witnessing in trees, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Sharp signature boundary of the Barcan argument, 24 December
-  2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Three variants of witnessing in trees, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Sharp signature boundary of the Barcan argument, 24 December
+    2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds a small diagram below each leaf of the trees of [[ultraproduct-finite-binary-trees]] in
-  which something visible at a late object cannot be seen from the root. Witnessed Possibility
-  then holds without Possibly Witnessed Possibility, together with □Grz, □Vanishing Actuality and
-  Finitude: witnesses present at the root can be copied onto separate branches, but some of those
-  present only at $Y$ are not the transport of anything at the root.
-group: trees-for-simultaneous-witnessing
-settings:
-  construction: singleton
+  Adds a small diagram below each leaf of the trees of [[ultraproduct-finite-binary-trees]] in which something
+  visible at a late object cannot be seen from the root. Witnessed Possibility then holds without Possibly
+  Witnessed Possibility, together with □Grz, □Vanishing Actuality and Finitude: witnesses present at the
+  root can be copied onto separate branches, but some of those present only at $Y$ are not the transport
+  of anything at the root.
 sigma_scope: any Σ
-arguments:
-- id: leaf-tests
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: A last occurrence gives Grz and an identity singleton gives Vanishing Actuality. Copy current
-    witnesses onto disjoint branches. A terminal identification hides a possible witness, using a relational
-    name for parallel exits and an individual name for the single exit.
-  writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
-  holds:
-  - necessary-vanishing-actuality
-  - necessary-grz
-  - witnessed-possibility-r
-  fails:
-  - possibly-witnessed-possibility-r
-- id: folded
-  choice: uses
-  writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
-  text: Witnesses can be installed on disjoint subtrees. The two terminal arrows are indistinguishable
-    from above, so possible witnesses can be hidden. A singleton at the common composite acquires two
-    occurrences under transport.
-  holds:
-  - necessary-atoms-are-self-atoms-r
-  fails:
-  - atoms-are-strong-atoms-t
-  when:
-    construction:
-    - singleton
-    - naturals
-- id: singleton
-  choice: uses
-  holds:
-  - finitude-r
-  writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
-  text: With finite individual domains all types are finite in each factor. The finiteness sentences
-    pass to the limit.
-  when:
-    construction:
-    - singleton
-    - collision
-- id: naturals
-  choice: uses
-  holds:
-  - necessary-axiom-of-infinity-e
-  writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
-  text: The two projections let individual names realize all branch assignments simultaneously. All individual
-    domains are infinite.
-  when:
-    construction: naturals
-- id: collision
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: Restriction to a descendant can be reversed by filling unused rows. No two descendant rows are
-    identified with one another, even though the individual map merges two values.
-  writeup: finite-branch-individual-collision
-  holds:
-  - necessary-strong-atomicity-r
-  - necessary-barcan-relational
-  when:
-    construction: collision
-- id: one-individual-above-the-leaves
-  when: {construction: collision}
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  fails: [infinity-e]
-  text: >-
-    At the root of every tree the only individual is $a$, so the sentence that there are at least
-    two individuals is false there, and so in the ultraproduct.
-- id: full-factors
-  when: {construction: naturals}
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-atomicity-r, necessary-self-atomicity-r, necessary-rigid-power-r, necessary-tame-rigidity-r, necessary-boolean-completeness-r, modal-well-ordering-r, necessary-well-ordering-r, necessary-intensional-choice-r, arithmetic-necessitism, necessity-of-arithmetic, necessity-of-second-order-analysis]
-  fails: [possible-infinity-t, potential-infinity-t, self-atoms-are-atoms-t]
-  text: >-
-    Each tree is a full action model, in which every intension is admitted, and what holds in all of
-    them at a closed instance holds in the ultraproduct. In a full model any set of entities has a
-    least upper bound, given by the union of the intensions, and Rigid Power and Tame Rigidity hold
-    because the disjunction of the haecceities of any set of tuples is admitted
-    ([[full-rigid-comprehension]]). A choice, or a well-ordering, may be put at each arrow
-    separately, since every intension is admitted. The arrows form a partial order and no arrow but
-    an identity fixes another when followed after it, so the singleton of a tuple at an arrow is a
-    self-atom ([[full-self-atomicity-trivial-stabilisers]]). There are natural numbers at every
-    object and every set of tuples is an extension, so arithmetic and second-order analysis are
-    standard throughout ([[necessity-of-arithmetic-extensionally-full]],
-    [[second-order-analysis-extensionally-full]]). On the other side, finitely many arrows lead out
-    of each object of a tree, so there are finitely many propositions at every object, with a bound
-    for the whole tree, and just two at the objects $Z$; so neither the necessity nor the truth of
-    Potential Infinity (type $t$) holds in any tree, nor is it possible that there be infinitely
-    many propositions. The proposition true at the arrows to two different objects $Z$ is a
-    self-atom, since at each it is carried to the proposition true at the identity, but it is not an
-    atom.
-meets:
-  leaf-diagram: The leaf maps to Y, with one common composite to Z for all arrows from Y.
-  one-individual:
-    when: {construction: singleton}
-    text: >-
-      Every factor has one individual at every object, so the ultraproduct has too.
-  supported-extensions-in-agreeing-universes:
-    when: {construction: naturals}
-    text: >-
-      The model is an ultraproduct of full action models. For $M_v$ take, at every object, the
-      ultrapower of the universe: every set of tuples in it is an actual extension, and the
-      group is trivial.
-  finitely-many-actual-individuals:
-    when: {construction: collision}
-    text: >-
-      At the vertices of the tree, and so at the root, the only individual is $a$.
 definition: >-
-  Every intension is admitted at every object, so each tree is a [[full-action-models|full action
-  model]], evaluated at its root. Any finite list of instances of Witnessed Possibility holds in a
-  tall enough tree under a suitable interpretation of Σ, copying the witnesses onto disjoint
-  subtrees. The model is a Henkin ultraproduct of these trees, as the list and the height grow,
-  and is not itself an action model.
+  {{construction}}
+
+
+  Every intension is admitted at every object, so each tree is a [[full-action-models|full action model]],
+  evaluated at its root. Any finite list of instances of Witnessed Possibility holds in a tall enough
+  tree under a suitable interpretation of Σ, copying the witnesses onto disjoint subtrees. The model is
+  a Henkin ultraproduct of these trees, as the list and the height grow, and is not itself an action model.
+meets:
+  one-individual:
+    when:
+      construction: singleton
+    text: Every factor has one individual at every object, so the ultraproduct has too.
+  supported-extensions-in-agreeing-universes:
+    when:
+      construction: naturals
+    text: >-
+      The model is an ultraproduct of full action models. For $M_v$ take, at every object, the ultrapower
+      of the universe: every set of tuples in it is an actual extension, and the group is trivial.
+  finitely-many-actual-individuals:
+    when:
+      construction: collision
+    text: At the vertices of the tree, and so at the root, the only individual is $a$.
+arguments:
+  - id: leaf-tests
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      A last occurrence gives Grz and an identity singleton gives Vanishing Actuality. Copy current witnesses
+      onto disjoint branches. A terminal identification hides a possible witness, using a relational name
+      for parallel exits and an individual name for the single exit.
+    writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
+    holds:
+      - necessary-vanishing-actuality
+      - necessary-grz
+      - witnessed-possibility-r
+    fails:
+      - possibly-witnessed-possibility-r
+  - id: folded
+    when:
+      construction:
+        - singleton
+        - naturals
+    choice: uses
+    writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
+    text: >-
+      Witnesses can be installed on disjoint subtrees. The two terminal arrows are indistinguishable from
+      above, so possible witnesses can be hidden. A singleton at the common composite acquires two occurrences
+      under transport.
+    holds:
+      - necessary-atoms-are-self-atoms-r
+    fails:
+      - atoms-are-strong-atoms-t
+  - id: singleton
+    when:
+      construction:
+        - singleton
+        - collision
+    choice: uses
+    holds:
+      - finitude-r
+    writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
+    text: >-
+      With finite individual domains all types are finite in each factor. The finiteness sentences pass
+      to the limit.
+  - id: naturals
+    when:
+      construction: naturals
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+    writeup: barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r
+    text: >-
+      The two projections let individual names realize all branch assignments simultaneously. All individual
+      domains are infinite.
+  - id: collision
+    when:
+      construction: collision
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Restriction to a descendant can be reversed by filling unused rows. No two descendant rows are identified
+      with one another, even though the individual map merges two values.
+    writeup: finite-branch-individual-collision
+    holds:
+      - necessary-strong-atomicity-r
+      - necessary-barcan-relational
+  - id: one-individual-above-the-leaves
+    when:
+      construction: collision
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - infinity-e
+    text: >-
+      At the root of every tree the only individual is $a$, so the sentence that there are at least two
+      individuals is false there, and so in the ultraproduct.
+  - id: full-factors
+    when:
+      construction: naturals
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-atomicity-r
+      - necessary-self-atomicity-r
+      - necessary-rigid-power-r
+      - necessary-tame-rigidity-r
+      - necessary-boolean-completeness-r
+      - modal-well-ordering-r
+      - necessary-well-ordering-r
+      - necessary-intensional-choice-r
+      - arithmetic-necessitism
+      - necessity-of-arithmetic
+      - necessity-of-second-order-analysis
+    fails:
+      - possible-infinity-t
+      - potential-infinity-t
+      - self-atoms-are-atoms-t
+    text: >-
+      Each tree is a full action model, in which every intension is admitted, and what holds in all of
+      them at a closed instance holds in the ultraproduct. In a full model any set of entities has a least
+      upper bound, given by the union of the intensions, and Rigid Power and Tame Rigidity hold because
+      the disjunction of the haecceities of any set of tuples is admitted ([[full-rigid-comprehension]]).
+      A choice, or a well-ordering, may be put at each arrow separately, since every intension is admitted.
+      The arrows form a partial order and no arrow but an identity fixes another when followed after it,
+      so the singleton of a tuple at an arrow is a self-atom ([[full-self-atomicity-trivial-stabilisers]]).
+      There are natural numbers at every object and every set of tuples is an extension, so arithmetic
+      and second-order analysis are standard throughout ([[necessity-of-arithmetic-extensionally-full]],
+      [[second-order-analysis-extensionally-full]]). On the other side, finitely many arrows lead out
+      of each object of a tree, so there are finitely many propositions at every object, with a bound
+      for the whole tree, and just two at the objects $Z$; so neither the necessity nor the truth of Potential
+      Infinity (type $t$) holds in any tree, nor is it possible that there be infinitely many propositions.
+      The proposition true at the arrows to two different objects $Z$ is a self-atom, since at each it
+      is carried to the proposition true at the identity, but it is not an atom.

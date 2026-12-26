@@ -1,0 +1,96 @@
+id: incoming-symmetric-ideally-full
+name: 'Incoming: Symmetric ideally-full models'
+about: >-
+  In these models the arrows are restricted by what they do to pairs of points: a pair may carry a number
+  that can only decrease, a distance that is rescaled uniformly, or a numbering of its members that must
+  be preserved. The first and last members are [[symmetric-ideally-full|symmetric ideally-full models]]
+  obtained by varying [[symmetric-infinite-classes]]; the middle one is a model with no symmetry condition,
+  and shares no argument with them.
+
+
+  These models modify [[decreasing-pair-labels]] by giving each individual a finite set of colours, which
+  arrows can only shrink. The two members differ only in the interpretation of the constants.
+
+
+  In these models an arrow must respect some structure, a partition into blocks or an order, except on
+  finitely many points, which may be lost or sent elsewhere. The members were built separately: in [[permuted-blocks-with-finite-losses]]
+  the exceptional points are lost, and in [[ordered-defect-many]] and [[ordered-cuts-with-paired-special-classes]],
+  which are closely related to each other, they are the points that survive a cut above its level.
+
+
+  In these models the arrows are functions between sets of points divided into blocks, and send each block
+  into a block. They differ in the sizes of the blocks, in whether different blocks may go into the same
+  one, and in what is required of the image. These choices settle which finite or countable parts of an
+  arrow can be undone, or combined with parts of another, and hence which principles hold. The members
+  were built for different purposes and share few arguments; most are [[symmetry-constraint|symmetric]]
+  as well as [[pinning|pinned]], but the dense surjections, the split return and the finite approximations
+  impose no symmetry.
+
+
+  Models in which some object has one or more new, marked individuals. An arrow into that object misses
+  the marked individual, but a later arrow may send it to an ordinary individual, and entities at the
+  earlier object cannot tell the difference. This is the obstruction to comprehension of [[one-new-individual-upper-point]];
+  the models differ in what lies before and after the marked individual.
+
+
+  Two evaluation points in one model. It adds to [[one-new-individual-upper-point]] a sink with one individual,
+  and an initial object with one individual from which there is one arrow to each object.
+
+
+  Two models built on one object $W$, whose individuals are arranged in slots numbered by the integers.
+  A marked individual is added to each slot from $0$ on. An arrow moves every slot $k$ places and may
+  send finitely many of the marked individuals to unmarked ones, so shifting up and then back loses marks
+  for good.
+
+
+  Two models that place an object with one individual in front of objects whose individuals come in pairs.
+  Between any two objects there is also an arrow that sends every individual to the fixed one, and nothing
+  that comes before or after such an arrow makes a difference to it.
+
+
+  [[symmetry-constraint|Symmetric ideally-full]] models with two objects, one with a finite set of points
+  and one with a countably infinite set, the arrows being all maps between them or all that preserve a
+  distinguished point. They are variations on [[symmetric-two-object-all-maps]]. Points outside a finite
+  pin can always be sent anywhere, so what a proposition at the infinite object requires never settles
+  the behaviour of the remaining points.
+
+
+  [[symmetry-constraint|Symmetric ideally-full]] models in which one object has a distinguished point
+  that no arrow from a certain earlier object reaches. They develop [[one-new-individual-upper-point]]:
+  the missing point refutes Inextensible Comprehension at the earlier object, while enough freedom in
+  choosing embeddings secures Weak Rigid Comprehension everywhere. One member adds an isolated root to
+  that model. The others replace the bare set of individuals by the countable random graph, whose embeddings
+  can copy the edges between any two finite sets of points.
+
+
+  A one-object [[symmetry-constraint|symmetric ideally-full]] model whose arrows combine a function on
+  a set divided into classes with a level and an integer, and the same model with an isolated [[roots-and-entrances|root]]
+  added in front of it. Transversal fails at the shared object, because a set of points that pins down
+  one representative of a class cannot single out that class from others.
+parameters: {}
+order:
+  - decreasing-pair-labels
+  - coloured-pair-labels-with-uniform-names
+  - dense-colours-and-linearly-ordered-ultrametric-collapses
+  - surjective-column-actions-with-spare-isomorphic-preimages
+  - permuted-blocks-with-finite-losses
+  - uniform-infinite-blocks-with-finite-bottlenecks
+  - countably-supported-block-surjections
+  - overlapping-block-maps
+  - symmetric-entrances
+  - invariant-old-new-r
+  - the-anterior-site-of-the-shifting-markers
+  - a-predecessor-blind-to-marked-tail-shifts
+  - split-entrances-and-an-intermediate-marker
+  - moving-marker
+  - a-zero-object-entrance-to-paired-sites
+  - witnessed-entrances-with-a-terminal-detector
+  - marked-tail-shifts-with-universal-exits
+  - two-and-four-dense-colours
+  - a-pointed-singleton-with-an-infinite-retracting-extension
+  - counted-random-graph-returns
+  - isolated-singleton-entrance
+  - transformation-tables-with-constant-level
+  - isolated-transformation-entrance
+  - renewable-pins
+arguments: []

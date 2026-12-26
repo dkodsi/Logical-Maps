@@ -1,127 +1,123 @@
 id: two-and-four-dense-colours
 name: Two rational orders with two and four dense colours
+group: incoming-symmetric-ideally-full
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Supported action models and modal regularization
-  in Classicism, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Supported action models and modal regularization
+    in Classicism, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A new two-object construction, in the family of [[symmetric-ideally-full]] models, whose
-  objects are copies of the rational order that differ only in how many dense colours the
-  symmetries respect. □ND, □Atomlessness and □Boolean Completeness (type $t$) hold, but a pure
-  sentence about four dense classes is true only at the object with four colours, so Converse
-  Witnessed Possibility fails.
+  A new two-object construction, in the family of [[symmetric-ideally-full]] models, whose objects are
+  copies of the rational order that differ only in how many dense colours the symmetries respect. □ND,
+  □Atomlessness and □Boolean Completeness (type $t$) hold, but a pure sentence about four dense classes
+  is true only at the object with four colours, so Converse Witnessed Possibility fails.
 definition: >-
-  There are two objects, $A$ and $B$. The individuals at each are the rational numbers. The
-  arrows, between any two objects and from each to itself, are all the strictly increasing maps,
-  composed as maps. The rationals at $A$ are divided into two colours and those at $B$ into
-  four, each colour having members between any two rationals. Arrows need not respect the
-  colours.
+  There are two objects, $A$ and $B$. The individuals at each are the rational numbers. The arrows, between
+  any two objects and from each to itself, are all the strictly increasing maps, composed as maps. The
+  rationals at $A$ are divided into two colours and those at $B$ into four, each colour having members
+  between any two rationals. Arrows need not respect the colours.
 
 
-  The model is [[symmetry-constraint|symmetric ideally-full]] with finite pinning sets. The
-  symmetries of an object are the increasing bijections of its rationals onto themselves that
-  preserve every colour. So an entity's extension at an arrow $k$ depends on the values of $k$
-  at finitely many rationals, and following $k$ by a symmetry moves the extension by that
-  symmetry. In particular a proposition records, for each target object, only which colours are
-  given to finitely many rationals.
+  The model is [[symmetry-constraint|symmetric ideally-full]] with finite pinning sets. The symmetries
+  of an object are the increasing bijections of its rationals onto themselves that preserve every colour.
+  So an entity's extension at an arrow $k$ depends on the values of $k$ at finitely many rationals, and
+  following $k$ by a symmetry moves the extension by that symmetry. In particular a proposition records,
+  for each target object, only which colours are given to finitely many rationals.
 
 
-  The evaluation point is the identity arrow of $A$. Every relational constant of Σ denotes the
-  empty intension of its type, and every individual constant denotes one fixed rational.
+  The evaluation point is the identity arrow of $A$. Every relational constant of Σ denotes the empty
+  intension of its type, and every individual constant denotes one fixed rational.
 sigma_scope: any Σ
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-boolean-completeness-t
-  - necessary-distinctness-necessary-r
-  - necessary-atomlessness
-  fails:
-  - converse-witnessed-possibility-r
-  writeup: settled-representatives-by-modal-regularization
-  text: Finite partial inverses give necessary distinctness, while colour symmetry supplies bounds for
-    every admitted family of propositions and distinguishes the two pure theories.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessary-distinctness-necessary-r
+      - necessary-atomlessness
+    fails:
+      - converse-witnessed-possibility-r
+    writeup: settled-representatives-by-modal-regularization
+    text: >-
+      Finite partial inverses give necessary distinctness, while colour symmetry supplies bounds for every
+      admitted family of propositions and distinguishes the two pure theories.
 meets:
   finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension
-    at its target depends only on the target and is closed under the symmetries, so it is in the
-    domain; and the haecceity of each entity is in the domain, so identity is literal at the
-    identity arrow.
-  infinitely-many-individuals: >-
-    The rational numbers, at both objects.
-  infinitely-many-individuals-everywhere: >-
-    The rational numbers, at both objects.
+    The property of properties that holds, at each arrow, of exactly those with finite extension at its
+    target depends only on the target and is closed under the symmetries, so it is in the domain; and
+    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
+  infinitely-many-individuals: The rational numbers, at both objects.
+  infinitely-many-individuals-everywhere: The rational numbers, at both objects.
   infinitely-many-propositions: >-
-    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the
-    first colour of the target.
+    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the first
+    colour of the target.
   infinitely-many-propositions-everywhere: >-
-    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the
-    first colour of the target.
+    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the first
+    colour of the target.
   invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under
-    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
-    is in the domain, so identity is literal.
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
+    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
+    identity is literal.
   symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    rationals, which are the individuals.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of rationals,
+    which are the individuals.
   finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    rationals, which are the individuals.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of rationals,
+    which are the individuals.
   no-atoms-anywhere: >-
-    If a proposition pinned by the finite set $N$ contains $k$, and $x\notin N$, some increasing
-    maps to the same target agree with $k$ on $N$ and send $x$ to members of different colours,
-    each colour being dense. So the colour given to $x$ divides the proposition.
+    If a proposition pinned by the finite set $N$ contains $k$, and $x\notin N$, some increasing maps
+    to the same target agree with $k$ on $N$ and send $x$ to members of different colours, each colour
+    being dense. So the colour given to $x$ divides the proposition.
   moved-instances: >-
-    Let $F$ hold at each arrow of the individuals of the first colour of the target. Given a
-    finite $N$, some increasing $h$ from $A$ to itself sends every member of $N$ to the other
-    colour. Each individual $y$ of the first colour is then outside $h(N)$, and some increasing
-    bijection preserving the colours fixes $h(N)$ and moves $y$.
+    Let $F$ hold at each arrow of the individuals of the first colour of the target. Given a finite $N$,
+    some increasing $h$ from $A$ to itself sends every member of $N$ to the other colour. Each individual
+    $y$ of the first colour is then outside $h(N)$, and some increasing bijection preserving the colours
+    fixes $h(N)$ and moves $y$.
   split-proposition: >-
-    The proposition that $0$ is sent to a member of the first colour of the target, or its
-    negation, whichever is true at the identity arrow. After any arrow, a later one can give the
-    image of $0$ any colour.
+    The proposition that $0$ is sent to a member of the first colour of the target, or its negation, whichever
+    is true at the identity arrow. After any arrow, a later one can give the image of $0$ any colour.
   recurrent-proposition: >-
-    The proposition that $0$ is sent to a member of the first colour of the target, or its
-    negation, whichever is true at the identity arrow. After any arrow, a later one can give the
-    image of $0$ any colour.
+    The proposition that $0$ is sent to a member of the first colour of the target, or its negation, whichever
+    is true at the identity arrow. After any arrow, a later one can give the image of $0$ any colour.
   comparable-on-finite-sets: >-
-    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to
-    $h'(x)$ for $x\in N$ is increasing, so it extends to an increasing map $m$ from the target
-    of $h$ to that of $h'$, and $m\circ h$ agrees with $h'$ on $N$.
+    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to $h'(x)$ for
+    $x\in N$ is increasing, so it extends to an increasing map $m$ from the target of $h$ to that of $h'$,
+    and $m\circ h$ agrees with $h'$ on $N$.
   comparable-on-finite-sets-everywhere: >-
-    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to
-    $h'(x)$ for $x\in N$ is increasing, so it extends to an increasing map $m$ from the target
-    of $h$ to that of $h'$, and $m\circ h$ agrees with $h'$ on $N$.
+    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to $h'(x)$ for
+    $x\in N$ is increasing, so it extends to an increasing map $m$ from the target of $h$ to that of $h'$,
+    and $m\circ h$ agrees with $h'$ on $N$.
   no-real-number-structures-at-small-types: >-
-    The entities are symmetric and finitely pinned. An entity fixed by all the symmetries that
-    fix a finite set $F$ pointwise is pinned by $F$, since a pin can be moved off itself outside
-    $F$; and the symmetries of an object that fix finitely many rationals have finitely many
-    orbits on $m$-tuples. So only finitely many entities of each of these types are fixed
-    (write-up analytic-necessitism-instance-by-instance, Lemma 6).
+    The entities are symmetric and finitely pinned. An entity fixed by all the symmetries that fix a finite
+    set $F$ pointwise is pinned by $F$, since a pin can be moved off itself outside $F$; and the symmetries
+    of an object that fix finitely many rationals have finitely many orbits on $m$-tuples. So only finitely
+    many entities of each of these types are fixed (write-up analytic-necessitism-instance-by-instance,
+    Lemma 6).
   orbit-sequences-of-propositions-within-reach: >-
-    At each object let $p_n$ be the proposition that $n$ given rationals are all sent to members
-    of the first colour of the target. Its least pin has $n$ members, so symmetries carry no two
-    of these to one another.
+    At each object let $p_n$ be the proposition that $n$ given rationals are all sent to members of the
+    first colour of the target. Its least pin has $n$ members, so symmetries carry no two of these to
+    one another.
   pure-named-constant: >-
-    Every relational constant denotes the bottom element of its type, true of nothing at any
-    world.
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
   arrows-back-fixing-names: >-
-    All strictly increasing maps between the two copies of the rationals are arrows, so after
-    any arrow another takes the rational denoted by the individual constants back to itself.
-    Relational constants are empty at every arrow.
+    All strictly increasing maps between the two copies of the rationals are arrows, so after any arrow
+    another takes the rational denoted by the individual constants back to itself. Relational constants
+    are empty at every arrow.
   finitely-many-propositional-atoms: >-
-    There is none. A proposition records, for each target, which colours finitely many rationals
-    are given; at a target every colour is dense and there are at least two, so the colour given
-    to a further rational splits it.
+    There is none. A proposition records, for each target, which colours finitely many rationals are given;
+    at a target every colour is dense and there are at least two, so the colour given to a further rational
+    splits it.

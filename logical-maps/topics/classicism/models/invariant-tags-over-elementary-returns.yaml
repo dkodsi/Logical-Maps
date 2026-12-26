@@ -1,90 +1,94 @@
 id: invariant-tags-over-elementary-returns
 name: Invariant tags over elementary returns
+group: a-ground-and-its-forcing-extension
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Weak rigid comprehension with disagreement on analysis,
-  24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Weak rigid comprehension with disagreement on analysis,
+    24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[cohen-only-retraction]], where a forcing extension sees its ground again, so that
-  the return acts by an elementary map which adds new reals. Gallin Extensional Comprehension
-  and necessary Weak Rigid Comprehension then hold together with failures of the necessity of
-  analysis and Non-contingency of CH. The entities that a later world supplies for the return
-  are given by names invariant under the symmetries of the model.
+  Varies [[cohen-only-retraction]], where a forcing extension sees its ground again, so that the return
+  acts by an elementary map which adds new reals. Gallin Extensional Comprehension and necessary Weak
+  Rigid Comprehension then hold together with failures of the necessity of analysis and Non-contingency
+  of CH. The entities that a later world supplies for the return are given by names invariant under the
+  symmetries of the model.
 definition: >-
-  Work over $L$, or a countable elementary part of it. Take a dense linear order $I$ without
-  endpoints; force a Cohen real $c_i$ for each $i\in I$ and an enumeration of the predecessors
-  of $i$, and let $M$ be the symmetric extension of sets whose names are fixed by the order
-  automorphisms fixing some finite subset of $I$. Let $W$ be the ordered set of the reals
-  $c_i$ with their enumerations. Forcing over $M$ to enumerate $W$ and add a Cohen real gives
-  an extension $N$. Forcing over $N$ to continue the order past $I$ gives a symmetric model
-  $M'$ of the same kind, and there is an elementary map $k:M\to M'$ which fixes every real of
-  $M$.
+  Work over $L$, or a countable elementary part of it. Take a dense linear order $I$ without endpoints;
+  force a Cohen real $c_i$ for each $i\in I$ and an enumeration of the predecessors of $i$, and let $M$
+  be the symmetric extension of sets whose names are fixed by the order automorphisms fixing some finite
+  subset of $I$. Let $W$ be the ordered set of the reals $c_i$ with their enumerations. Forcing over $M$
+  to enumerate $W$ and add a Cohen real gives an extension $N$. Forcing over $N$ to continue the order
+  past $I$ gives a symmetric model $M'$ of the same kind, and there is an elementary map $k:M\to M'$ which
+  fixes every real of $M$.
 
 
-  The worlds are of the two kinds, $M$ and $N$, and each sees the other. Individuals are the
-  reals of the world, unchanged by the arrows. A relation at an $M$-world is any extension in
-  $M$, with a name for a relation at the following $N$-world. A relation at an $N$-world is
-  any extension in $N$, with a name for a relation at the next $M$-world that is invariant
-  under the automorphisms of the added part of the order. Going from $M$ to $N$ evaluates the
-  name, and supplies as second member the name for the image under $k$; so going to $N$ and
-  back acts as $k$. Evaluation point: $M$. $\Sigma$ is interpreted by the empty real and by
-  relations true of everything at every world.
+  The worlds are of the two kinds, $M$ and $N$, and each sees the other. Individuals are the reals of
+  the world, unchanged by the arrows. A relation at an $M$-world is any extension in $M$, with a name
+  for a relation at the following $N$-world. A relation at an $N$-world is any extension in $N$, with
+  a name for a relation at the next $M$-world that is invariant under the automorphisms of the added part
+  of the order. Going from $M$ to $N$ evaluates the name, and supplies as second member the name for the
+  image under $k$; so going to $N$ and back acts as $k$. Evaluation point: $M$. $\Sigma$ is interpreted
+  by the empty real and by relations true of everything at every world.
 sigma_scope: any Σ
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - gallin-extensional-comprehension-r
-  - necessary-weak-rigid-comprehension-r
-  fails:
-  - necessity-of-analysis
-  - non-contingency-of-ch
-  writeup: invariant-tags-over-elementary-returns
-  text: The construction verifies Gallin Extensional Comprehension, □Weak Rigid Comprehension. It refutes
-    Necessity of Analysis, Non-contingency of the Continuum Hypothesis.
-- id: any-extension-at-every-world
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
-  text: >-
-    At every world every set of tuples belonging to the set universe of that world is an extension.
-    So there is always a property that holds there of just the properties of individuals, or of
-    propositions, with finite extension. There are infinitely many individuals at every world, the
-    reals; and infinitely many propositions, since at each kind of world the second member of a
-    proposition, the name for a proposition at the next world, can be chosen in infinitely many
-    ways.
-- id: generics-outside-a-real
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  fails: [relational-choice-r]
-  text: >-
-    At $M$ let $R$ relate a real $x$ to each of the $c_j$ that is not constructible from $x$. Every
-    real of $M$ belongs to the part of the construction below some member of $I$, so $R$ is serial.
-    Suppose a function $f$ included in $R$ were an extension at $M$. It would belong to $M$, and so
-    have a name fixed by the automorphisms that fix some finite $S\subseteq I$. Choose $i$ above
-    every member of $S$, and let $x$ be a real that codes $c_i$ and the sequence of the $c_k$ for
-    $k<i$ in the order of the enumeration of the predecessors of $i$. Then $f(x)=c_j$ for some
-    $j>i$, since the others are constructible from $x$. Take a condition that forces this, and an
-    automorphism that fixes everything up to $i$ and moves the other indices the condition mentions,
-    $j$ among them, to new places. It fixes $f$ and $x$, and it takes the condition to one
-    compatible with it, which forces that $f(x)$ is a different one of the generic reals. That is a
-    contradiction.
+  - id: construction
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-weak-rigid-comprehension-r
+    fails:
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    writeup: invariant-tags-over-elementary-returns
+    text: >-
+      The construction verifies Gallin Extensional Comprehension, □Weak Rigid Comprehension. It refutes
+      Necessity of Analysis, Non-contingency of the Continuum Hypothesis.
+  - id: any-extension-at-every-world
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    text: >-
+      At every world every set of tuples belonging to the set universe of that world is an extension.
+      So there is always a property that holds there of just the properties of individuals, or of propositions,
+      with finite extension. There are infinitely many individuals at every world, the reals; and infinitely
+      many propositions, since at each kind of world the second member of a proposition, the name for
+      a proposition at the next world, can be chosen in infinitely many ways.
+  - id: generics-outside-a-real
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - relational-choice-r
+    text: >-
+      At $M$ let $R$ relate a real $x$ to each of the $c_j$ that is not constructible from $x$. Every
+      real of $M$ belongs to the part of the construction below some member of $I$, so $R$ is serial.
+      Suppose a function $f$ included in $R$ were an extension at $M$. It would belong to $M$, and so
+      have a name fixed by the automorphisms that fix some finite $S\subseteq I$. Choose $i$ above every
+      member of $S$, and let $x$ be a real that codes $c_i$ and the sequence of the $c_k$ for $k<i$ in
+      the order of the enumeration of the predecessors of $i$. Then $f(x)=c_j$ for some $j>i$, since the
+      others are constructible from $x$. Take a condition that forces this, and an automorphism that fixes
+      everything up to $i$ and moves the other indices the condition mentions, $j$ among them, to new
+      places. It fixes $f$ and $x$, and it takes the condition to one compatible with it, which forces
+      that $f(x)$ is a different one of the generic reals. That is a contradiction.
 meets:
   dedekind-infinite-individuals-everywhere: >-
-    The individuals are the reals of the world, sets of natural numbers. The function taking a
-    real $x$ to $\{0\}\cup\{n+1:n\in x\}$ is one-to-one and omits the empty real; it is a set in
-    $M$ and in $N$, and any extension in these is admitted.
+    The individuals are the reals of the world, sets of natural numbers. The function taking a real $x$
+    to $\{0\}\cup\{n+1:n\in x\}$ is one-to-one and omits the empty real; it is a set in $M$ and in $N$,
+    and any extension in these is admitted.

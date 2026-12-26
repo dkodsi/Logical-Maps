@@ -1,143 +1,134 @@
 id: marker-reserves
 name: Moving markers with unrestricted reserves
+group: incoming-finite-support-one-object
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Moving a marker with unrestricted reserves, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Moving a marker with unrestricted reserves, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Shows that the Barcan formula can be necessary at every type, with Modal Well-Ordering and
-  necessary Atomlessness, while Tame Rigidity fails. Each of the two main objects has a reserve of
-  individuals that arrows may send anywhere, so that whatever is possibly a witness is already the
-  image of something present. A marked individual, which later arrows may send to an ordinary one,
-  still separates weakly rigid from rigid relations, as in [[moving-marker]].
-group: entrances-with-moving-markers
-settings:
-  construction:
-    text: >-
-      The main objects are $W$ and $V$. Each has countably many ordinary individuals and a
-      countable reserve of others, one of which is called $b_0$; $V$ has in addition a marked
-      individual $*$. The arrows among $W$ and $V$, in all four directions, are the functions that
-      send ordinary individuals to ordinary ones, send $*$ to an ordinary individual or to $*$,
-      are injective on these individuals taken together, and fix $b_0$; the rest of the reserve
-      may go anywhere. A third object $o$ has a single individual. Its arrows to itself correspond
-      to the infinite sequences of binary digits, which are added place by place without carrying;
-      there is one arrow from $W$ and one from $V$ to $o$ for each sequence, and preceding it by
-      an arrow among $W$ and $V$ changes nothing. A relational entity may be any assignment of
-      extensions to arrows that is [[pinning|finitely pinned]] on the arrows among $W$ and $V$ and
-      depends on finitely many digits on the arrows to $o$. No symmetry is required. Evaluate at
-      $W$. Individual constants denote $b_0$, relational constants the top elements.
+  Shows that the Barcan formula can be necessary at every type, with Modal Well-Ordering and necessary
+  Atomlessness, while Tame Rigidity fails. Each of the two main objects has a reserve of individuals that
+  arrows may send anywhere, so that whatever is possibly a witness is already the image of something present.
+  A marked individual, which later arrows may send to an ordinary one, still separates weakly rigid from
+  rigid relations, as in [[moving-marker]].
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-barcan-r
-  - necessary-modal-dot-two
-  - modal-well-ordering-r
-  - necessary-atomlessness
-  fails:
-  - tame-rigidity-r
-  writeup: marker-reserves
-  text: >-
-    *Barcan.* Suppose $P$ holds of some $y$ at an arrow $h$ from $W$ to $W$ or $V$, or from $V$
-    to one of them. Take a finite pin of $P$ and one of $y$, and for each member of the pin of
-    $y$ a different individual of the reserve, other than $b_0$ and outside the pin of $P$. Let
-    $j$ agree with $h$ except that it sends these to the corresponding members of the pin of
-    $y$. Then $P$ becomes the same after $j$ as after $h$. There is an $x$ that becomes $y$
-    after $j$: if $y$ is an individual it is the reserve individual chosen for it, and if $y$ is
-    a relation let $x$ have after $k\circ j$ the extension that $y$ has after $k$. This is well
-    defined, since where $k\circ j$ and $k'\circ j$ agree on the chosen individuals $k$ and $k'$
-    agree on the pin of $y$. Let $x$ be empty at the other arrows among $W$ and $V$, and like
-    $y$ at the arrows to $o$. At an arrow to $o$, and from $o$ to itself, every relation is what
-    some present one becomes, since adding a sequence of digits can be undone. So if possibly
-    something is $P$, something is possibly $P$. *.2.* Any two arrows can be followed by arrows
-    to $o$ that make the results the same. *Modal Well-Ordering.* Choose a well-ordering of the
-    entities of the type in question at each object, and take the relation that has it as its
-    extension at every arrow to that object. *Atomlessness.* If a proposition is true at some
-    arrow to $o$, or at $o$, a digit on which it does not depend divides it. If it is true at an
-    arrow to $W$ or $V$, a reserve individual outside its pin can be sent to $b_0$ or elsewhere,
-    and that divides it. *Tame Rigidity fails.* At $W$ let $F$ hold of the ordinary individuals
-    at every arrow to $W$ or $V$, and of the one individual at the arrows to $o$. Its instances
-    necessarily have it. If a property necessarily holds of every instance of $F$, take an arrow
-    and an ordinary individual $a$ of its target that is not the image of an ordinary
-    individual. An arrow that differs from it only in sending an ordinary individual outside the
-    property's pin to $a$ shows that the property holds of $a$ there. So $F$ is weakly rigid.
-    But consider $F$ after an arrow to $V$, and the property that holds at the arrows from $V$
-    to $W$ and $V$ of everything but the image of $*$, and at the arrows to $o$ of everything.
-    It necessarily holds of every instance of $F$, since arrows are one-to-one on the ordinary
-    individuals and $*$ together. $F$ does not entail it, as arrows to $W$ send $*$ to an
-    ordinary individual. So $F$ is not rigid.
+definition: >-
+  The main objects are $W$ and $V$. Each has countably many ordinary individuals and a countable reserve
+  of others, one of which is called $b_0$; $V$ has in addition a marked individual $*$. The arrows among
+  $W$ and $V$, in all four directions, are the functions that send ordinary individuals to ordinary ones,
+  send $*$ to an ordinary individual or to $*$, are injective on these individuals taken together, and
+  fix $b_0$; the rest of the reserve may go anywhere. A third object $o$ has a single individual. Its
+  arrows to itself correspond to the infinite sequences of binary digits, which are added place by place
+  without carrying; there is one arrow from $W$ and one from $V$ to $o$ for each sequence, and preceding
+  it by an arrow among $W$ and $V$ changes nothing. A relational entity may be any assignment of extensions
+  to arrows that is [[pinning|finitely pinned]] on the arrows among $W$ and $V$ and depends on finitely
+  many digits on the arrows to $o$. No symmetry is required. Evaluate at $W$. Individual constants denote
+  $b_0$, relational constants the top elements.
 meets:
   extensionally-full: >-
-    Every set of tuples is the extension at the identity of an entity whose extension at an
-    arrow depends only on the arrow's target; such entities have an empty pin and depend on no
-    digit, and no symmetry is required.
+    Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
+    only on the arrow's target; such entities have an empty pin and depend on no digit, and no symmetry
+    is required.
   codomain-intensions: >-
-    An assignment that depends only on the target of the arrow has an empty pin and depends on
-    no digit, and no symmetry is required.
+    An assignment that depends only on the target of the arrow has an empty pin and depends on no digit,
+    and no symmetry is required.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target. Identity is literal.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target. Identity is literal.
   split-proposition: >-
-    The proposition that the target is $o$ and the first digit is $1$. From every object there
-    are arrows to $o$, and an arrow from $o$ to itself can change the first digit.
+    The proposition that the target is $o$ and the first digit is $1$. From every object there are arrows
+    to $o$, and an arrow from $o$ to itself can change the first digit.
   recurrent-proposition: >-
-    The proposition that the target is $W$. It is true at the identity, and from $W$ an arrow
-    leads to $V$, and another back.
-  infinitely-many-individuals: >-
-    By definition of $W$.
-  infinitely-many-propositions: >-
-    The propositions that the target is $o$ and the $n$th digit is $1$, for the different $n$.
-  infinitely-many-propositions-everywhere: >-
-    The propositions that the target is $o$ and the $n$th digit is $1$, for the different $n$.
-  finitely-many-individuals-somewhere: >-
-    $o$ has one individual.
-  boundedly-many-individuals-somewhere: >-
-    $o$ has one individual and sees only itself.
+    The proposition that the target is $W$. It is true at the identity, and from $W$ an arrow leads to
+    $V$, and another back.
+  infinitely-many-individuals: By definition of $W$.
+  infinitely-many-propositions: The propositions that the target is $o$ and the $n$th digit is $1$, for
+    the different $n$.
+  infinitely-many-propositions-everywhere: The propositions that the target is $o$ and the $n$th digit
+    is $1$, for the different $n$.
+  finitely-many-individuals-somewhere: $o$ has one individual.
+  boundedly-many-individuals-somewhere: $o$ has one individual and sees only itself.
   isomorphism-changes-a-truth: >-
-    Some permutation of the individuals at $W$ moves an ordinary individual $x$ and fixes the
-    reserve; it is an invertible arrow. The proposition true at the arrows to $W$ that fix $x$
-    is pinned by $x$, and is false there. No symmetry is required. The operator has the same
-    extension at every arrow to a given object, so it is admitted.
+    Some permutation of the individuals at $W$ moves an ordinary individual $x$ and fixes the reserve;
+    it is an invertible arrow. The proposition true at the arrows to $W$ that fix $x$ is pinned by $x$,
+    and is false there. No symmetry is required. The operator has the same extension at every arrow to
+    a given object, so it is admitted.
   some-truth-lost-within-every-truth: >-
-    Pins are finite. For any finite set $N$ of individuals at $W$ some arrow agrees with the
-    identity on $N$ and on the ordinary individuals and merges two members of the reserve
-    outside $N$. That these are sent to different individuals at $W$ (so that it is false at the
-    arrows to $o$) is a truth with a finite pin, impossible afterwards.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    Pins are finite. For any finite set $N$ of individuals at $W$ some arrow agrees with the identity
+    on $N$ and on the ordinary individuals and merges two members of the reserve outside $N$. That these
+    are sent to different individuals at $W$ (so that it is false at the arrows to $o$) is a truth with
+    a finite pin, impossible afterwards.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Let $p_n$ be true at the arrows to $o$ whose sequence begins with exactly $2n$ zeros, and
-    false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely many digits,
-    say the first $m$, so it is true at all of these whose sequence begins with $m$ zeros. Let
-    $r$ be true at those whose sequence begins with exactly $2m+1$ zeros. Any set of tuples may
-    be the actual extension of an admitted entity here, so the property and the pairing with
-    numerals are in the domain.
+    Let $p_n$ be true at the arrows to $o$ whose sequence begins with exactly $2n$ zeros, and false elsewhere.
+    A proposition $z$ entailed by every $p_n$ depends on finitely many digits, say the first $m$, so it
+    is true at all of these whose sequence begins with $m$ zeros. Let $r$ be true at those whose sequence
+    begins with exactly $2m+1$ zeros. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
   supported-extensions-in-agreeing-universes: >-
-    No symmetry is required, so the entity with a given set of tuples as its extension at every
-    arrow to its own object, and the empty extension elsewhere, is admitted at $W$, at $V$ and
-    at $o$. Take the universe itself, and a trivial group, at each object.
+    No symmetry is required, so the entity with a given set of tuples as its extension at every arrow
+    to its own object, and the empty extension elsewhere, is admitted at $W$, at $V$ and at $o$. Take
+    the universe itself, and a trivial group, at each object.
   real-number-structures-come-and-go: >-
-    The type is $et$. At $W$ the individuals are countably infinitely many, and for each set $A$
-    of them there is the property with the extension $A$ at every arrow to $W$; every set of
-    tuples of such properties is an actual extension, so in some enumeration of the individuals
-    they make up a real number structure, the sets with one member being the numbers. At $o$
-    there is one individual, and a property is given by a set of digit sequences that depends on
-    finitely many digits, so there are only countably many properties. But every set of
-    properties is an actual extension at $o$, so a real number structure at type $et$ there
-    would have a different real for each set of its numbers, continuum many.
+    The type is $et$. At $W$ the individuals are countably infinitely many, and for each set $A$ of them
+    there is the property with the extension $A$ at every arrow to $W$; every set of tuples of such properties
+    is an actual extension, so in some enumeration of the individuals they make up a real number structure,
+    the sets with one member being the numbers. At $o$ there is one individual, and a property is given
+    by a set of digit sequences that depends on finitely many digits, so there are only countably many
+    properties. But every set of properties is an actual extension at $o$, so a real number structure
+    at type $et$ there would have a different real for each set of its numbers, continuum many.
   truth-regained-after-losses: >-
-    Take $p$ to say that one is at $W$. From $W$ go to $V$ by an arrow that identifies two
-    members of the reserve: the truth that they are distinct is lost for good, and by going back
-    to $W$ one makes $p$ true again.
+    Take $p$ to say that one is at $W$. From $W$ go to $V$ by an arrow that identifies two members of
+    the reserve: the truth that they are distinct is lost for good, and by going back to $W$ one makes
+    $p$ true again.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-barcan-r
+      - necessary-modal-dot-two
+      - modal-well-ordering-r
+      - necessary-atomlessness
+    fails:
+      - tame-rigidity-r
+    writeup: marker-reserves
+    text: >-
+      *Barcan.* Suppose $P$ holds of some $y$ at an arrow $h$ from $W$ to $W$ or $V$, or from $V$ to one
+      of them. Take a finite pin of $P$ and one of $y$, and for each member of the pin of $y$ a different
+      individual of the reserve, other than $b_0$ and outside the pin of $P$. Let $j$ agree with $h$ except
+      that it sends these to the corresponding members of the pin of $y$. Then $P$ becomes the same after
+      $j$ as after $h$. There is an $x$ that becomes $y$ after $j$: if $y$ is an individual it is the
+      reserve individual chosen for it, and if $y$ is a relation let $x$ have after $k\circ j$ the extension
+      that $y$ has after $k$. This is well defined, since where $k\circ j$ and $k'\circ j$ agree on the
+      chosen individuals $k$ and $k'$ agree on the pin of $y$. Let $x$ be empty at the other arrows among
+      $W$ and $V$, and like $y$ at the arrows to $o$. At an arrow to $o$, and from $o$ to itself, every
+      relation is what some present one becomes, since adding a sequence of digits can be undone. So if
+      possibly something is $P$, something is possibly $P$. *.2.* Any two arrows can be followed by arrows
+      to $o$ that make the results the same. *Modal Well-Ordering.* Choose a well-ordering of the entities
+      of the type in question at each object, and take the relation that has it as its extension at every
+      arrow to that object. *Atomlessness.* If a proposition is true at some arrow to $o$, or at $o$,
+      a digit on which it does not depend divides it. If it is true at an arrow to $W$ or $V$, a reserve
+      individual outside its pin can be sent to $b_0$ or elsewhere, and that divides it. *Tame Rigidity
+      fails.* At $W$ let $F$ hold of the ordinary individuals at every arrow to $W$ or $V$, and of the
+      one individual at the arrows to $o$. Its instances necessarily have it. If a property necessarily
+      holds of every instance of $F$, take an arrow and an ordinary individual $a$ of its target that
+      is not the image of an ordinary individual. An arrow that differs from it only in sending an ordinary
+      individual outside the property's pin to $a$ shows that the property holds of $a$ there. So $F$
+      is weakly rigid. But consider $F$ after an arrow to $V$, and the property that holds at the arrows
+      from $V$ to $W$ and $V$ of everything but the image of $*$, and at the arrows to $o$ of everything.
+      It necessarily holds of every instance of $F$, since arrows are one-to-one on the ordinary individuals
+      and $*$ together. $F$ does not entail it, as arrows to $W$ send $*$ to an ordinary individual. So
+      $F$ is not rigid.

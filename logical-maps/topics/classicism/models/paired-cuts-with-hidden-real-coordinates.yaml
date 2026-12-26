@@ -1,94 +1,103 @@
 id: paired-cuts-with-hidden-real-coordinates
 name: Paired cuts with hidden real coordinates
+group: cuts-with-a-fresh-point
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired cuts with hidden real coordinates, 25 December
-  2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired cuts with hidden real coordinates, 25 December
+    2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
-- Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A version of [[tagged-prefix-cuts]] in which extensions take values in a complete Boolean
-  algebra. It keeps the failure of [[five-implies-two-hat-necessity]] and adds
-  [[second-order-analytic-necessitism]] and [[mckinsey]]. Symmetry in the Boolean algebra leaves
-  no structure of real numbers at any object, so [[second-order-analytic-necessitism]] holds
-  vacuously, and the one-way exit gives [[mckinsey]].
-group: cuts-on-indexed-pairs
-settings:
-  construction: >-
-    The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. A cut at
-    $i$ fixes the pairs below $i$ and sends every other point to a single point at or above $i$,
-    or to $*$. As in [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies
-    tagged by natural numbers. A composite has the lesser index, plain counting as less than
-    tagged at the same index, and the first tag met at that index. One arrow leads from $W$ and
-    one from $V$ to a third object $T$, whose loops are plain and tagged cuts without any index
-    points, under the same rule. No arrow leads back from $T$.
-
-
-    There is one individual at each object. This is not literally an [[action-model]]. An entity
-    assigns to each arrow an extension with values in a complete Boolean algebra $B$, and
-    entities are identified when they agree at every plain arrow and, at each index, at almost
-    all tags in the sense of a fixed free ultrafilter. A sentence with Boolean value one or zero
-    has the corresponding verdict, and passing to an ordinary two-valued model preserves these
-    verdicts.
-
-
-    $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a
-    Cohen real $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be
-    invariant under all permutations of $J$, and have a countable [[external-support|support]]
-    in $A$. So the bits of $c_{\pi(i)}$ are available Boolean values, but which $j$ is $\pi(i)$
-    is not. At arrows into $W$ and $V$ its extensions must also have a finite [[pinning|pin]]
-    and ignore cuts beyond some countable bound. At the arrows into $T$ they must be invariant
-    under permutations of $A$ too, and at $T$ they are constant from some index on. Relational
-    constants denote top.
+  A version of [[tagged-prefix-cuts]] in which extensions take values in a complete Boolean algebra. It
+  keeps the failure of [[five-implies-two-hat-necessity]] and adds [[second-order-analytic-necessitism]]
+  and [[mckinsey]]. Symmetry in the Boolean algebra leaves no structure of real numbers at any object,
+  so [[second-order-analytic-necessitism]] holds vacuously, and the one-way exit gives [[mckinsey]].
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - second-order-analytic-necessitism
-  - mckinsey
-  fails:
-  - five-implies-two-hat-necessity
-  writeup: paired-cuts-with-hidden-real-coordinates
-  text: Symmetry prevents real structures at every site, while tagged cuts exclude infinite weakly inextensible
-    relations and the compulsory exit gives McKinsey without eliminating the two-hat obstruction.
-- id: omissions-at-every-site
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  holds: [necessary-finite-weak-inextensibility-r]
-  writeup: paired-cuts-with-hidden-real-coordinates
-  text: >-
-    The two cuts above all the tuple bounds give the stronger finiteness
-    test on the full local domains at W, V and the exit. At V both cuts
-    must send the tail to the singleton to preserve a pin containing it.
-- id: undecided-value-at-the-exit
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails: [necessary-mckinsey]
-  text: >-
-    At $T$, fix a label $i\in A$ and let $p$ be the proposition whose extension at every arrow
-    is the Boolean value that the first bit of $c_{\pi(i)}$ is $1$. It is supported by $i$ and
-    invariant under the permutations of $J$, so it is admitted, and its value is neither zero
-    nor one. A proposition is necessary with value one if it is $\top$, and with value zero
-    otherwise. Every arrow out of $T$ sends $p$ to itself, so $\Box p$ and $\Box\neg p$ have
-    value zero at every arrow; hence $\Box\Diamond p$ has value one and $\Diamond\Box p$ value
-    zero, and McKinsey fails at $T$. So □McKinsey fails at $W$.
+definition: >-
+  There are two main objects, $W$ and $V$. Each has a set of [[words-and-coefficients|index points]],
+  which are not individuals. At $W$ they come in pairs $\{b_i,b'_i\}$, for $i$ in a linearly ordered set.
+  $V$ has the same pairs and one or more extra unpaired points. Arrows are functions on index points,
+  composed as functions. A *cut* keeps the pairs in some initial segment of the order distinct and collapses
+  each of the others. There are cuts from either object to either, and an inclusion $W\to V$. Evaluate
+  at $W$.
+
+
+  The pairs are indexed by the countable ordinals, and $V$ has one extra point $*$. A cut at $i$ fixes
+  the pairs below $i$ and sends every other point to a single point at or above $i$, or to $*$. As in
+  [[tagged-prefix-cuts]], each cut occurs in a plain copy and in copies tagged by natural numbers. A composite
+  has the lesser index, plain counting as less than tagged at the same index, and the first tag met at
+  that index. One arrow leads from $W$ and one from $V$ to a third object $T$, whose loops are plain and
+  tagged cuts without any index points, under the same rule. No arrow leads back from $T$.
+
+
+  There is one individual at each object. This is not literally an [[action-model]]. An entity assigns
+  to each arrow an extension with values in a complete Boolean algebra $B$, and entities are identified
+  when they agree at every plain arrow and, at each index, at almost all tags in the sense of a fixed
+  free ultrafilter. A sentence with Boolean value one or zero has the corresponding verdict, and passing
+  to an ordinary two-valued model preserves these verdicts.
+
+
+  $B$ is the forcing algebra adding a map $\pi$ from a set $A$ of labels to a set $J$, and a Cohen real
+  $c_j$ for each $j\in J$, with $A$ and $J$ of size $\aleph_1$. An entity must be invariant under all
+  permutations of $J$, and have a countable [[external-support|support]] in $A$. So the bits of $c_{\pi(i)}$
+  are available Boolean values, but which $j$ is $\pi(i)$ is not. At arrows into $W$ and $V$ its extensions
+  must also have a finite [[pinning|pin]] and ignore cuts beyond some countable bound. At the arrows into
+  $T$ they must be invariant under permutations of $A$ too, and at $T$ they are constant from some index
+  on. Relational constants denote top.
 meets:
-  one-individual: >-
-    There is one individual at each object, and identity is literal, with values zero and one.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+  one-individual: There is one individual at each object, and identity is literal, with values zero and
+    one.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - mckinsey
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: paired-cuts-with-hidden-real-coordinates
+    text: >-
+      Symmetry prevents real structures at every site, while tagged cuts exclude infinite weakly inextensible
+      relations and the compulsory exit gives McKinsey without eliminating the two-hat obstruction.
+  - id: omissions-at-every-site
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+    writeup: paired-cuts-with-hidden-real-coordinates
+    text: >-
+      The two cuts above all the tuple bounds give the stronger finiteness test on the full local domains
+      at W, V and the exit. At V both cuts must send the tail to the singleton to preserve a pin containing
+      it.
+  - id: undecided-value-at-the-exit
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - necessary-mckinsey
+    text: >-
+      At $T$, fix a label $i\in A$ and let $p$ be the proposition whose extension at every arrow is the
+      Boolean value that the first bit of $c_{\pi(i)}$ is $1$. It is supported by $i$ and invariant under
+      the permutations of $J$, so it is admitted, and its value is neither zero nor one. A proposition
+      is necessary with value one if it is $\top$, and with value zero otherwise. Every arrow out of $T$
+      sends $p$ to itself, so $\Box p$ and $\Box\neg p$ have value zero at every arrow; hence $\Box\Diamond
+      p$ has value one and $\Diamond\Box p$ value zero, and McKinsey fails at $T$. So □McKinsey fails
+      at $W$.

@@ -1,116 +1,149 @@
 id: one-way-entrance-to-paired-blocks
 name: Injections between paired blocks
+group: incoming-externally-supported-action-models
+settings:
+  arrows: one-way
+parameters:
+  arrows:
+    text: The evaluation point.
+    generate: true
+    values:
+      one-way:
+        label: entrance
+        text: Evaluation is at $O$.
+      returning:
+        label: injection site
+        text: Evaluation is at $D$.
+        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite reversals, S5 obstruction, and the promotion
-  of ND truth, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite reversals, S5 obstruction, and the promotion
+    of ND truth, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  An [[externally-supported-action-models|externally supported]] one-object model of injections
-  with a collapsing arrow, and an entrance in front of it. At the inner object some 5-necessity is
-  not two-hat necessary: any injection can be undone on a finite set, but not always by arrows
-  that every S5 operator counts as possible. From the entrance that failure is only possible, so
-  there every truth entails its own ND-necessity and Irrecoverability holds, although it is not
-  necessary that 5-necessities are two-hat necessary.
-group: injections-between-paired-blocks
-settings:
-  arrows: one-way
-arguments:
-- id: case-one-way
-  choice: uses
-  holds:
-  - everything-entails-its-nd-necessity
-  - necessary-mckinsey
-  - irrecoverability
-  - second-order-analytic-necessitism
-  fails:
-  - necessary-five-implies-two-hat-necessity
-  writeup: witnessing-the-nd-truth-condition
-  text: The entrance sees only settled images at the injection site, although that site has a three-step
-    obstruction to S5 accessibility invisible to two hats.
-  when:
-    arrows: one-way
-- id: case-returning
-  choice: uses
-  holds:
-  - necessary-mckinsey
-  - second-order-analytic-necessitism
-  fails:
-  - five-implies-two-hat-necessity
-  writeup: witnessing-the-nd-truth-condition
-  text: A zero settles propositions, while finite permutation support prevents the small types from admitting
-    a real number structure and supplies rigid analysis at the larger types.
-  when:
-    arrows: returning
+  An [[externally-supported-action-models|externally supported]] one-object model of injections with a
+  collapsing arrow, and an entrance in front of it. At the inner object some 5-necessity is not two-hat
+  necessary: any injection can be undone on a finite set, but not always by arrows that every S5 operator
+  counts as possible. From the entrance that failure is only possible, so there every truth entails its
+  own ND-necessity and Irrecoverability holds, although it is not necessary that 5-necessities are two-hat
+  necessary.
+definition: >-
+  Take one block $A$ made up of countably many doublets (pairs of points), and countably many further
+  blocks, each made up of countably many doublets and one single point. There are two objects, $O$ and
+  $D$. The arrows from $D$ to itself are, first, the pairs of a one-to-one map of the blocks and a one-to-one
+  map of the points that sends the points of a block into its image and never makes a doublet out of two
+  points that were not one (a doublet may be separated, and $A$ need not go to $A$); and second an arrow
+  $0$, which composed with any arrow gives $0$. There is one arrow from $O$ to $D$, unaffected by the
+  arrows after it; the only arrow from $O$ to itself is the identity, and none leads from $D$ to $O$.
+  There is a single individual.
+
+
+  An entity assigns an extension to each arrow. Two conditions are imposed, as in [[externally-supported-action-models]].
+  At $D$ the extension at an injection depends only on where it sends some finite set of blocks and points
+  ([[pinning]]). And the entity must be invariant under all permutations that preserve the blocks and
+  doublets and fix some finite set of blocks and points, where a permutation acts on an injection by conjugation,
+  and on the tuples in the extensions as well ([[external-support|support]]). {{arrows}} Individual constants
+  denote the one individual and relational constants the empty relations.
 meets:
-  one-individual: >-
-    There is a single individual at each object, by definition.
+  one-individual: There is a single individual at each object, by definition.
   dead-end-arrows-everywhere: >-
-    From $D$ the arrow $0$, which any further arrow leaves unchanged; from $O$ its one arrow to
-    $D$, which is likewise unaffected by the arrows after it.
+    From $D$ the arrow $0$, which any further arrow leaves unchanged; from $O$ its one arrow to $D$, which
+    is likewise unaffected by the arrows after it.
   directed-arrows-everywhere: >-
-    Any two arrows out of $D$ become equal after $0$. From $O$ there are only its identity and
-    the one arrow to $D$, which is later than both.
+    Any two arrows out of $D$ become equal after $0$. From $O$ there are only its identity and the one
+    arrow to $D$, which is later than both.
   comparable-arrows:
-    when: {arrows: one-way}
-    text: >-
-      The arrows out of $O$ are its identity and one arrow to $D$, which comes after it.
+    when:
+      arrows: one-way
+    text: The arrows out of $O$ are its identity and one arrow to $D$, which comes after it.
   crossing-persistent-propositions:
-    when: {arrows: returning}
+    when:
+      arrows: returning
     text: >-
-      For two doublets, the propositions that the one, and that the other, is not sent to a
-      doublet (it is separated or the arrow is $0$). Arrows never make a doublet out of two
-      points that are not one, so each proposition stays true once true; and an injection can
-      separate either doublet and preserve the other. Each depends on finitely many points and
-      is fixed by the permutations fixing them.
+      For two doublets, the propositions that the one, and that the other, is not sent to a doublet (it
+      is separated or the arrow is $0$). Arrows never make a doublet out of two points that are not one,
+      so each proposition stays true once true; and an injection can separate either doublet and preserve
+      the other. Each depends on finitely many points and is fixed by the permutations fixing them.
   crossing-persistent-propositions-somewhere: >-
-    At $D$: for two doublets, the propositions that the one, and that the other, is not sent to
-    a doublet (it is separated or the arrow is $0$). Arrows never make a doublet out of two
-    points that are not one, so each proposition stays true once true; and an injection can
-    separate either doublet and preserve the other.
+    At $D$: for two doublets, the propositions that the one, and that the other, is not sent to a doublet
+    (it is separated or the arrow is $0$). Arrows never make a doublet out of two points that are not
+    one, so each proposition stays true once true; and an injection can separate either doublet and preserve
+    the other.
   recurrent-proposition:
-    when: {arrows: returning}
+    when:
+      arrows: returning
     text: >-
-      That the arrow is an injection sending the block $A$ to $A$. After any such arrow a
-      further injection can send $A$ into another block, doublets to doublets, and a later one
-      can send that block into $A$, with its single point going to a point of a doublet that is
-      otherwise unused.
+      That the arrow is an injection sending the block $A$ to $A$. After any such arrow a further injection
+      can send $A$ into another block, doublets to doublets, and a later one can send that block into
+      $A$, with its single point going to a point of a doublet that is otherwise unused.
   actual-world-isolated:
-    when: {arrows: one-way}
+    when:
+      arrows: one-way
     text: >-
-      At $O$ take the proposition true at the identity alone; it is empty at the arrow to $D$,
-      so the pin and support conditions are met. Nothing leads back to $O$.
+      At $O$ take the proposition true at the identity alone; it is empty at the arrow to $D$, so the
+      pin and support conditions are met. Nothing leads back to $O$.
   isomorphism-changes-a-truth-somewhere:
-    when: {arrows: one-way}
+    when:
+      arrows: one-way
     text: >-
-      At $D$ the permutation that exchanges the two points of one doublet and fixes all else
-      is an arrow that is its own inverse. The proposition true at the arrows that are
-      injections fixing one of them is determined and supported by that point, and is false
-      there. The operator is constant on the arrows out of $D$, and is unchanged when a
-      permutation acts by conjugation, which takes invertible arrows to invertible arrows.
+      At $D$ the permutation that exchanges the two points of one doublet and fixes all else is an arrow
+      that is its own inverse. The proposition true at the arrows that are injections fixing one of them
+      is determined and supported by that point, and is false there. The operator is constant on the arrows
+      out of $D$, and is unchanged when a permutation acts by conjugation, which takes invertible arrows
+      to invertible arrows.
   pure-named-constant: >-
-    Every relational constant denotes the bottom element of its type, true of nothing at any
-    world.
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At both objects the group is that of the
-    permutations preserving the blocks and doublets, which act on injections by conjugation and
-    so fix the identity; the subgroups are those fixing a finite set $N$ of blocks and points.
-    If $E$ is fixed by such a subgroup, then at $D$ the entity whose extension is $E$ at the
-    injections that fix each member of $N$, and is empty elsewhere, is admitted; at $O$ take the
-    entity with actual extension $E$ that is empty at all arrows to $D$.
+    Take the universe itself at each object. At both objects the group is that of the permutations preserving
+    the blocks and doublets, which act on injections by conjugation and so fix the identity; the subgroups
+    are those fixing a finite set $N$ of blocks and points. If $E$ is fixed by such a subgroup, then at
+    $D$ the entity whose extension is $E$ at the injections that fix each member of $N$, and is empty
+    elsewhere, is admitted; at $O$ take the entity with actual extension $E$ that is empty at all arrows
+    to $D$.
   pure-truths-recur:
-    when: {arrows: returning}
+    when:
+      arrows: returning
+    text: From $D$ only $D$ is seen.
+arguments:
+  - id: case-one-way
+    when:
+      arrows: one-way
+    choice: uses
+    holds:
+      - everything-entails-its-nd-necessity
+      - necessary-mckinsey
+      - irrecoverability
+      - second-order-analytic-necessitism
+    fails:
+      - necessary-five-implies-two-hat-necessity
+    writeup: witnessing-the-nd-truth-condition
     text: >-
-      From $D$ only $D$ is seen.
+      The entrance sees only settled images at the injection site, although that site has a three-step
+      obstruction to S5 accessibility invisible to two hats.
+  - id: case-returning
+    when:
+      arrows: returning
+    choice: uses
+    holds:
+      - necessary-mckinsey
+      - second-order-analytic-necessitism
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: witnessing-the-nd-truth-condition
+    text: >-
+      A zero settles propositions, while finite permutation support prevents the small types from admitting
+      a real number structure and supplies rigid analysis at the larger types.

@@ -1,179 +1,155 @@
 id: shrinking-analysis
 name: Shrinking domains with real structures
+group: incoming-full-action-models
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Finite bounds by compactness and a shrink after infinity,
-  24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite bounds by compactness and a shrink after infinity,
+    24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[full-two-object-chain-free-loop]]: the loops at the second object form the group $\mathbb
-  Z$ and are not absorbed by the entrance, and infinitely many individuals shrink to one.
-  Second-Order Analytic Necessitism holds, although □Potential Infinity (type e) fails: the numbers
-  and reals can be taken among the propositions, which stay infinite in number.
-group: shrinking-exits
-settings:
-  construction: >-
-    The full [[action-model|action model]] on two objects $W$ and $V$. $W$ has no loop but its
-    identity, the loops of $V$ are the group $\mathbb Z$, and there is an entrance $h:W\to V$ whose
-    composites $g\circ h$ with the loops $g$ are all distinct; nothing returns from $V$ to $W$. The
-    individuals are the natural numbers at $W$ and a single one at $V$. Evaluation is at $W$. The
-    interpretation of Σ does not matter.
+  Varies [[full-two-object-chain-free-loop]]: the loops at the second object form the group $\mathbb Z$
+  and are not absorbed by the entrance, and infinitely many individuals shrink to one. Second-Order Analytic
+  Necessitism holds, although □Potential Infinity (type e) fails: the numbers and reals can be taken among
+  the propositions, which stay infinite in number.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - second-order-analytic-necessitism
-  - axiom-of-infinity-e
-  fails:
-  - necessary-potential-infinity-e
-  writeup: finite-and-shrinking-limits
-  text: Calculate counts by deleting one current tuple at a time. In the limits impose every standard
-    finite lower bound along with the finite-factor laws. In the shrinking versions use the independent
-    exit to test persistence of the counts.
-- id: group-at-the-second-object
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - necessary-irrecoverability
-  fails:
-  - necessary-truths-are-nd-necessary
-  text: >-
-    At $V$ the arrows form a group, so every truth stays possible. Hence if $q$ is true at $V$
-    and $\Box(\Diamond q\to p)$, then $\Box p$: only necessary propositions are ND-necessary
-    there. The proposition $\{0\}$ is true at the identity of $V$ and not necessary, so at $V$
-    not every truth is ND-necessary.
-
-
-    For Irrecoverability, at $V$ every truth is still possible wherever one goes, so the
-    consequent holds of any truth. At $W$ let $p$ be true. If $p$ is true at some $n\circ h$,
-    then at that world every truth stays possible, as just said. Otherwise $p$ is false at every
-    world but $1_W$, and once given up it is never regained.
+definition: >-
+  The full [[action-model|action model]] on two objects $W$ and $V$. $W$ has no loop but its identity,
+  the loops of $V$ are the group $\mathbb Z$, and there is an entrance $h:W\to V$ whose composites $g\circ
+  h$ with the loops $g$ are all distinct; nothing returns from $V$ to $W$. The individuals are the natural
+  numbers at $W$ and a single one at $V$. Evaluation is at $W$. The interpretation of Σ does not matter.
 meets:
   full-action-model: >-
-    The domain of each relational type at each object contains every table of extensions on the
-    arrows out of it.
+    The domain of each relational type at each object contains every table of extensions on the arrows
+    out of it.
   full-model: >-
-    The domain of each relational type at each object contains every table of extensions on the
-    arrows out of it.
-  extensionally-full: >-
-    The model is a full action model.
-  codomain-intensions: >-
-    The model is a full action model.
-  finite-extension-properties-everywhere: >-
-    The model is a full action model.
-  identity-singletons: >-
-    The model is a full action model.
+    The domain of each relational type at each object contains every table of extensions on the arrows
+    out of it.
+  extensionally-full: The model is a full action model.
+  codomain-intensions: The model is a full action model.
+  finite-extension-properties-everywhere: The model is a full action model.
+  identity-singletons: The model is a full action model.
   rigid-haecceity-disjunctions: >-
-    The model is full, so every disjunction of the haecceities of some tuples is in the domain,
-    and in a full action model these are the rigid relations.
-  nonidentity-arrow: >-
-    The entrance $h$: no arrow leads from $V$ back to $W$.
-  unretracted-arrow: >-
-    The entrance $h$: no arrow leads from $V$ back to $W$.
+    The model is full, so every disjunction of the haecceities of some tuples is in the domain, and in
+    a full action model these are the rigid relations.
+  nonidentity-arrow: 'The entrance $h$: no arrow leads from $V$ back to $W$.'
+  unretracted-arrow: 'The entrance $h$: no arrow leads from $V$ back to $W$.'
   epic-arrows: >-
-    Out of $W$ there are the identity and the arrows $h_n=n\circ h$, for $n$ in $\mathbb Z$. If
-    $m\circ h_n=m'\circ h_n$ then $m+n=m'+n$, the composites with $h$ being distinct, so $m=m'$.
-    The arrows out of $V$ are invertible. And each arrow is onto on individuals, $V$ having only
-    one.
+    Out of $W$ there are the identity and the arrows $h_n=n\circ h$, for $n$ in $\mathbb Z$. If $m\circ
+    h_n=m'\circ h_n$ then $m+n=m'+n$, the composites with $h$ being distinct, so $m=m'$. The arrows out
+    of $V$ are invertible. And each arrow is onto on individuals, $V$ having only one.
   relationally-epic-arrows: >-
-    Out of $W$ there are the identity and the arrows $h_n=n\circ h$, for $n$ in $\mathbb Z$. If
-    $m\circ h_n=m'\circ h_n$ then $m+n=m'+n$, the composites with $h$ being distinct, so $m=m'$.
-    The arrows out of $V$ are invertible. And each arrow is onto on individuals, $V$ having only
-    one.
-  infinitely-many-individuals: >-
-    The individuals at $W$ are the natural numbers.
-  finitely-many-individuals-somewhere: >-
-    $V$ has one individual, and only $V$ can be reached from $V$.
-  boundedly-many-individuals-somewhere: >-
-    $V$ has one individual, and only $V$ can be reached from $V$.
+    Out of $W$ there are the identity and the arrows $h_n=n\circ h$, for $n$ in $\mathbb Z$. If $m\circ
+    h_n=m'\circ h_n$ then $m+n=m'+n$, the composites with $h$ being distinct, so $m=m'$. The arrows out
+    of $V$ are invertible. And each arrow is onto on individuals, $V$ having only one.
+  infinitely-many-individuals: The individuals at $W$ are the natural numbers.
+  finitely-many-individuals-somewhere: $V$ has one individual, and only $V$ can be reached from $V$.
+  boundedly-many-individuals-somewhere: $V$ has one individual, and only $V$ can be reached from $V$.
   infinitely-many-propositions: >-
-    The propositions at each object are all the sets of arrows out of it, and there are
-    infinitely many arrows out of $W$ and out of $V$.
+    The propositions at each object are all the sets of arrows out of it, and there are infinitely many
+    arrows out of $W$ and out of $V$.
   infinitely-many-propositions-everywhere: >-
-    The propositions at each object are all the sets of arrows out of it, and there are
-    infinitely many arrows out of $W$ and out of $V$.
+    The propositions at each object are all the sets of arrows out of it, and there are infinitely many
+    arrows out of $W$ and out of $V$.
   actual-world-isolated: >-
-    The actual-world proposition is $\{1_W\}$. The other worlds are at $V$, from which no arrow
-    returns to $W$.
+    The actual-world proposition is $\{1_W\}$. The other worlds are at $V$, from which no arrow returns
+    to $W$.
   actuality-contingent: >-
-    The actual-world proposition is $\{1_W\}$, which the entrance $h$ takes to the empty
-    proposition at $V$.
+    The actual-world proposition is $\{1_W\}$, which the entrance $h$ takes to the empty proposition at
+    $V$.
   irreversible-arrow: >-
-    The actual-world proposition is $\{1_W\}$, which the entrance $h$ takes to the empty
-    proposition at $V$.
+    The actual-world proposition is $\{1_W\}$, which the entrance $h$ takes to the empty proposition at
+    $V$.
   comparable-arrows: >-
-    With $h_n=n\circ h$, we have $h_m=(m-n)\circ h_n$, and every arrow out of $W$ is a multiple
-    of the identity. The arrows out of $V$ form a group.
+    With $h_n=n\circ h$, we have $h_m=(m-n)\circ h_n$, and every arrow out of $W$ is a multiple of the
+    identity. The arrows out of $V$ form a group.
   comparable-arrows-everywhere: >-
-    With $h_n=n\circ h$, we have $h_m=(m-n)\circ h_n$, and every arrow out of $W$ is a multiple
-    of the identity. The arrows out of $V$ form a group.
-  directed-arrows: >-
-    Any two arrows out of $W$, or out of $V$, are comparable.
-  directed-arrows-everywhere: >-
-    Any two arrows out of $W$, or out of $V$, are comparable.
+    With $h_n=n\circ h$, we have $h_m=(m-n)\circ h_n$, and every arrow out of $W$ is a multiple of the
+    identity. The arrows out of $V$ form a group.
+  directed-arrows: Any two arrows out of $W$, or out of $V$, are comparable.
+  directed-arrows-everywhere: Any two arrows out of $W$, or out of $V$, are comparable.
   split-proposition: >-
-    $\{n\circ h:n\text{ even}\}$: after any arrow come, at $V$, both later arrows in it and
-    later arrows outside it.
+    $\{n\circ h:n\text{ even}\}$: after any arrow come, at $V$, both later arrows in it and later arrows
+    outside it.
   recurrent-proposition: >-
-    $\{1_W\}\cup\{n\circ h:n\text{ even}\}$: once at $V$ one can pass from even to odd and back,
-    and from $1_W$ to $1\circ h$ and then to $2\circ h$.
+    $\{1_W\}\cup\{n\circ h:n\text{ even}\}$: once at $V$ one can pass from even to odd and back, and from
+    $1_W$ to $1\circ h$ and then to $2\circ h$.
   trivial-left-stabilisers-everywhere: >-
-    $m\circ(n\circ h)=n\circ h$ only if $m=0$, the composites with $h$ being distinct; and the
-    arrows out of $V$ form a group.
-  comparable-free-arrows: >-
-    Any two arrows out of $W$, or out of $V$, are comparable.
-  comparable-free-arrows-everywhere: >-
-    Any two arrows out of $W$, or out of $V$, are comparable.
-  uniquely-factored-free-arrows: >-
-    Every arrow out of $W$ or $V$ is an epimorphism.
-  uniquely-factored-free-arrows-everywhere: >-
-    Every arrow out of $W$ or $V$ is an epimorphism.
+    $m\circ(n\circ h)=n\circ h$ only if $m=0$, the composites with $h$ being distinct; and the arrows
+    out of $V$ form a group.
+  comparable-free-arrows: Any two arrows out of $W$, or out of $V$, are comparable.
+  comparable-free-arrows-everywhere: Any two arrows out of $W$, or out of $V$, are comparable.
+  uniquely-factored-free-arrows: Every arrow out of $W$ or $V$ is an epimorphism.
+  uniquely-factored-free-arrows-everywhere: Every arrow out of $W$ or $V$ is an epimorphism.
   retracted-arrows-invertible-everywhere: >-
-    Out of $W$ only the identity has a retraction, there being no arrow from $V$ to $W$. The
-    arrows out of $V$ form a group.
+    Out of $W$ only the identity has a retraction, there being no arrow from $V$ to $W$. The arrows out
+    of $V$ form a group.
   unique-retractions-everywhere: >-
-    Out of $W$ only the identity has a retraction, there being no arrow from $V$ to $W$. The
-    arrows out of $V$ form a group.
+    Out of $W$ only the identity has a retraction, there being no arrow from $V$ to $W$. The arrows out
+    of $V$ form a group.
   recurrent-arrow-colouring: >-
-    Give $1_W$ colour $0$, and colour the arrows $n\circ h$ so that every natural number is
-    used. Every arrow out of $W$ is followed by all the arrows $n\circ h$. The model is full.
-  individuals-settled-for-analysis: >-
-    The model is full and its individuals are countable at both objects.
+    Give $1_W$ colour $0$, and colour the arrows $n\circ h$ so that every natural number is used. Every
+    arrow out of $W$ is followed by all the arrows $n\circ h$. The model is full.
+  individuals-settled-for-analysis: The model is full and its individuals are countable at both objects.
   independent-pair: >-
-    Take $p=\{h_n:n\equiv0\bmod 4\}$ and $q=\{h_n:n\equiv1\bmod 6\}$, with $h_n=n\circ h$. They
-    are disjoint, by parity. $h_0$ and $h_4$ agree on $p$ but not on $q$, and $h_0$ and $h_6$
-    agree on $q$ but not on $p$.
-  isomorphism-changes-a-truth-somewhere: >-
-    At $V$ the loops are the integers under addition and every intension is admitted.
-  full-actual-extensions: >-
-    Every intension is admitted.
+    Take $p=\{h_n:n\equiv0\bmod 4\}$ and $q=\{h_n:n\equiv1\bmod 6\}$, with $h_n=n\circ h$. They are disjoint,
+    by parity. $h_0$ and $h_4$ agree on $p$ but not on $q$, and $h_0$ and $h_6$ agree on $q$ but not on
+    $p$.
+  isomorphism-changes-a-truth-somewhere: At $V$ the loops are the integers under addition and every intension
+    is admitted.
+  full-actual-extensions: Every intension is admitted.
   isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. Every intension is
-    admitted.
+    There are no arrows back to the root, whose only loop is its identity. Every intension is admitted.
   supported-extensions-in-agreeing-universes: >-
-    The model is a full action model. Take the universe itself, and a trivial group, at each
-    object.
-  compatible-futures-everywhere: >-
-    At $V$ every world sees every other, and every world at $W$ sees all of $V$.
-  nested-futures-everywhere: >-
-    The arrow $1_W$ sees everything, and the others see one another.
+    The model is a full action model. Take the universe itself, and a trivial group, at each object.
+  compatible-futures-everywhere: At $V$ every world sees every other, and every world at $W$ sees all
+    of $V$.
+  nested-futures-everywhere: The arrow $1_W$ sees everything, and the others see one another.
   well-founded-layers: >-
-    Give $W$ rank 1 and $V$ rank 0. The arrows from $W$ to itself and from $V$ to itself are
-    invertible.
+    Give $W$ rank 1 and $V$ rank 0. The arrows from $W$ to itself and from $V$ to itself are invertible.
   onto-transports-everywhere: >-
-    The model is full and the composites $g\circ h$ are all distinct, so extensions at them can
-    be prescribed at will; the individuals go onto the single one at $V$; and the loops of $V$
-    are invertible.
+    The model is full and the composites $g\circ h$ are all distinct, so extensions at them can be prescribed
+    at will; the individuals go onto the single one at $V$; and the loops of $V$ are invertible.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - second-order-analytic-necessitism
+      - axiom-of-infinity-e
+    fails:
+      - necessary-potential-infinity-e
+    writeup: finite-and-shrinking-limits
+    text: >-
+      Calculate counts by deleting one current tuple at a time. In the limits impose every standard finite
+      lower bound along with the finite-factor laws. In the shrinking versions use the independent exit
+      to test persistence of the counts.
+  - id: group-at-the-second-object
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-irrecoverability
+    fails:
+      - necessary-truths-are-nd-necessary
+    text: >-
+      At $V$ the arrows form a group, so every truth stays possible. Hence if $q$ is true at $V$ and $\Box(\Diamond
+      q\to p)$, then $\Box p$: only necessary propositions are ND-necessary there. The proposition $\{0\}$
+      is true at the identity of $V$ and not necessary, so at $V$ not every truth is ND-necessary.
+
+
+      For Irrecoverability, at $V$ every truth is still possible wherever one goes, so the consequent
+      holds of any truth. At $W$ let $p$ be true. If $p$ is true at some $n\circ h$, then at that world
+      every truth stays possible, as just said. Otherwise $p$ is false at every world but $1_W$, and once
+      given up it is never regained.

@@ -1,136 +1,263 @@
 id: supported-predecessor-of-finite-defect-stages
 name: Supported predecessors and returning trees
-certificate:
-  source_id: misc
-  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi for movable supports. OpenAI Codex (New
-    R-to-T), prompted by Daniel Kodsi, for fixed pins and branching excursions.
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
-  checked_by:
-  - Original variants. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review,
-    24 December 2026
-  date: '2026-12-24'
-sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A supported predecessor of finite-defect stages,
-  24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Fixed pins for simultaneous witnesses and branching excursions
-  over paired stages, 25 December 2026.
-source_names:
-- Astra via Kodsi, 24 Dec
-- OpenAI via Kodsi, 25 Dec
-references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-purpose: >-
-  Takes the three stages of [[paired-terminal]], without their common end, and varies what is
-  attached to them. A root placed before the stages has Rigid Comprehension and □Inextensible
-  Comprehension; with countable supports it also has □Weakly Rigid Weak Rigidity, and with words
-  as arrows it has Possibly Witnessed Possibility and □Weakly Rigid Power without BF (type $t$).
-  Attaching a returning tree to each stage instead gives □Finite Weak Rigidity. In every version
-  some 5-necessity of the middle stage is not two-hat necessary there.
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-weakly-rigid-weak-rigidity-r
-  - vanishing-actuality
-  writeup: supported-predecessor-of-finite-defect-stages
-  text: The isolated root gives Vanishing Actuality. Split epimorphisms lift each target weakly rigid
-    relation after enlarging the support of the tester.
-  when:
-    extension: supported
-group: extensions-of-finite-defect-stages
+group: paired-points-at-three-stages
 settings:
   extension: supported
+parameters:
+  extension:
+    text: What is attached to the stages, the individuals, and the evaluation point.
+    generate: true
+    values:
+      supported:
+        label: root with countable supports
+        text: >-
+          Before the stages comes a [[roots-and-entrances|root]] $R$. Its only arrow to itself is the
+          identity, and its arrows to the stages correspond to the arrows from stage $0$. An entity at
+          $R$ has an extension at $R$ and one for each arrow from it to a stage. For some countable set
+          $N$ of blocks of stage $0$, the extension at $R$ must be invariant under the symmetries of stage
+          $0$ that fix $N$ pointwise, and the others must be [[pinning|pinned down]] by $N$ and symmetric
+          under the symmetries of the stage they are at. So each entity at $R$ may use its own countable
+          set. The individuals at every object are the natural numbers, unaffected by arrows and symmetries.
+          Evaluation is at $R$. Individual constants denote $0$ and relational constants the universal
+          relation.
+        sigma_scope: any Σ
+      words:
+        label: root with words
+        text: >-
+          Before the stages comes a [[roots-and-entrances|root]] $R$. Its arrows to itself are the finite
+          words in an infinite alphabet with at least as many letters as Σ has constants. Each word may
+          be followed by an arrow to stage $0$, different for different words, and then by any arrow from
+          there. An entity at $R$ has an arbitrary extension at each word and, independently, for each
+          word an entity of stage $0$ to which the arrow after that word sends it. All these entities
+          must be [[pinning|pinned down]] by one and the same countable set $B$ of blocks, fixed in advance,
+          which contains infinitely many doublets from each part and the one-point block. There is a single
+          individual. Evaluation is at the empty word. The constants of Σ are [[gluing|glued]]: each formula
+          of the kind that Possibly Witnessed Possibility concerns has a letter of its own, after which
+          the constants witness it.
+        sigma_scope: any Σ
+      trees:
+        label: returning trees
+        text: >-
+          Above each stage there is an infinite tree: at every node, and at the stage itself, there are
+          arrows $n=0,1,2,\ldots$ up to its children, and from every child there is a [[loops-and-returns|return]]
+          to its parent. An entity has an extension at each node reached in this way, after any arrow
+          between stages. Its extensions above a stage must again be determined by countably many blocks.
+          Two entities are identified if their extensions agree at the arrows between stages and, above
+          each, on a tree that contains with each of its nodes all but finitely many of the node's children;
+          what is true throughout such trees is necessary. So this is not literally an [[action-model|action
+          model]]; compare [[return-forest]]. There is a single individual. Evaluation is at stage $0$.
+          Individual constants denote the one individual and relational constants the universal relation.
+        sigma_scope: any Σ
+certificate:
+  source_id: misc
+  produced_by: >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi for movable supports. OpenAI Codex (New R-to-T),
+    prompted by Daniel Kodsi, for fixed pins and branching excursions.
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      Original variants. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review,
+      24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A supported predecessor of finite-defect stages,
+    24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Fixed pins for simultaneous witnesses and branching excursions
+    over paired stages, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Takes the three stages of [[paired-terminal]], without their common end, and varies what is attached
+  to them. A root placed before the stages has Rigid Comprehension and □Inextensible Comprehension; with
+  countable supports it also has □Weakly Rigid Weak Rigidity, and with words as arrows it has Possibly
+  Witnessed Possibility and □Weakly Rigid Power without BF (type $t$). Attaching a returning tree to each
+  stage instead gives □Finite Weak Rigidity. In every version some 5-necessity of the middle stage is
+  not two-hat necessary there.
+definition: >-
+  There are three *stages*, $-1$, $0$ and $1$. Each is a set of points in two parts, part $0$ and part
+  $1$, and each part contains $\aleph_1$ doublets (blocks with two points). Part $0$ also has a one-point
+  block at stages $0$ and $1$, and part $1$ has one at stage $1$ only. The arrows, from each stage to
+  itself and to both the others, are the functions that keep each point in its part, send each block into
+  a block, and, with finitely many exceptions, send doublets one-to-one onto doublets, different ones
+  to different ones. An entity at a stage assigns extensions to these arrows. They must be [[pinning|pinned
+  down]] by countably many points, and [[symmetry-constraint|symmetric]] under the permutations of a stage
+  that preserve its blocks and parts.
+
+
+  {{extension}}
 meets:
   fixed-infinite-individuals:
-    when: {extension: supported}
-    text: >-
-      The individuals at every object are the natural numbers, and every arrow fixes them.
+    when:
+      extension: supported
+    text: The individuals at every object are the natural numbers, and every arrow fixes them.
   infinitely-many-individuals-everywhere:
-    when: {extension: supported}
-    text: >-
-      The individuals at every object are the natural numbers.
+    when:
+      extension: supported
+    text: The individuals at every object are the natural numbers.
   one-individual:
-    when: {extension: [words, trees]}
-    text: >-
-      There is a single individual at every object, by definition.
+    when:
+      extension:
+        - words
+        - trees
+    text: There is a single individual at every object, by definition.
   finite-extension-properties-everywhere:
-    when: {extension: supported}
+    when:
+      extension: supported
     text: >-
-      The property that holds, at every arrow, of the properties with finite extension there
-      depends only on the target of the arrow and is invariant under all the symmetries, at $R$
-      as at the stages. Identity is literal.
+      The property that holds, at every arrow, of the properties with finite extension there depends only
+      on the target of the arrow and is invariant under all the symmetries, at $R$ as at the stages. Identity
+      is literal.
   full-continuum-everywhere:
-    when: {extension: supported}
+    when:
+      extension: supported
     text: >-
-      For each set $A$ of natural numbers take the property of individuals with extension $A$ at
-      every arrow. The symmetries fix all individuals, so they fix all these properties, and
-      every set of $k$-tuples of them is the extension of an admitted relation, with an empty
-      pin.
+      For each set $A$ of natural numbers take the property of individuals with extension $A$ at every
+      arrow. The symmetries fix all individuals, so they fix all these properties, and every set of $k$-tuples
+      of them is the extension of an admitted relation, with an empty pin.
   actual-world-isolated:
-    when: {extension: words}
+    when:
+      extension: words
     text: >-
-      Take the proposition at $R$ true at the empty word alone and empty at every stage. A
-      nonempty word cannot be continued to the empty one, and nothing leads back from the
-      stages.
+      Take the proposition at $R$ true at the empty word alone and empty at every stage. A nonempty word
+      cannot be continued to the empty one, and nothing leads back from the stages.
   pure-named-constant:
-    when: {extension: [supported, trees]}
+    when:
+      extension:
+        - supported
+        - trees
     text: >-
-      Every relational constant denotes the universal relation of its type, which is the top
-      element.
+      Every relational constant denotes the universal relation of its type, which is the top element.
   supported-extensions-in-agreeing-universes:
-    when: {extension: [supported, words]}
+    when:
+      extension:
+        - supported
+        - words
     text: >-
-      Take the universe itself at each object. At a stage the group is that of the
-      permutations preserving parts and blocks, which are arrows, with the subgroups fixing
-      countably many points; a set $E$ fixed by those that fix each member of a countable $N$
-      is the actual extension of the entity whose extension is $gE$ at an arrow to the same
-      stage agreeing on $N$ with such a permutation $g$, and is empty elsewhere. At $R$ it is
-      the group of stage $0$, with the subgroups fixing countably many blocks pointwise, in
-      the first setting, and is trivial in the setting with words, where extensions at words
-      are arbitrary; an entity with empty extensions at the stages may have any supported
-      actual extension.
+      Take the universe itself at each object. At a stage the group is that of the permutations preserving
+      parts and blocks, which are arrows, with the subgroups fixing countably many points; a set $E$ fixed
+      by those that fix each member of a countable $N$ is the actual extension of the entity whose extension
+      is $gE$ at an arrow to the same stage agreeing on $N$ with such a permutation $g$, and is empty
+      elsewhere. At $R$ it is the group of stage $0$, with the subgroups fixing countably many blocks
+      pointwise, in the first setting, and is trivial in the setting with words, where extensions at words
+      are arbitrary; an entity with empty extensions at the stages may have any supported actual extension.
   finite-extension-properties-at-evaluation: >-
-    Identity is literal, and the actual extensions at the evaluation object are the sets of
-    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
-    of properties with finite actual extension is one of them.
+    Identity is literal, and the actual extensions at the evaluation object are the sets of tuples with
+    a support of the kind described; the symmetries preserve finiteness, so the set of properties with
+    finite actual extension is one of them.
   infinitely-many-propositions: >-
-    For each doublet of the stage, or of stage $0$ in the case of the root (one in the fixed set
-    $B$, where there is one), there is the proposition true at the arrows that send its two
-    points to one.
+    For each doublet of the stage, or of stage $0$ in the case of the root (one in the fixed set $B$,
+    where there is one), there is the proposition true at the arrows that send its two points to one.
   real-number-structure-with-finite-rigidity:
-    when: {extension: trees}
+    when:
+      extension: trees
     text: >-
-      The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true
-      after a sequence of moves just when, once each return has cancelled the entrance it
-      undoes, the last entrance left is one with number in $B$. When $B$ and $C$ differ
-      infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$ with $s\subseteq\{0,\dots,n-1\}$, and
-      for each set $A$ of natural numbers let $B_A$ be the set of numbers of the pairs
-      $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the $p_{B_A}$
-      are different, one for each set of natural numbers. This makes no reference to blocks,
-      so it is fixed by every symmetry, and every set of tuples of these propositions is an
-      actual extension. Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]],
-      which is proved separately for this model.
-  split-proposition:
-    when: {extension: [supported, words, trees]}
-    text: >-
-      In the version `supported`: The proposition true at the arrows to stage 0 and false at
-      $R$ and at the arrows to the other stages. Each stage has arrows to the others. In the
-      version `words`: The proposition true at stage 0 and false at the words and at the other
-      stages. Every world sees a stage, and each stage has arrows to the others. In the
-      version `trees`: The proposition true at stage 0 and false at the other stages and at
-      every node above a stage. From every node one can return to the stage, and each stage
-      has arrows to the others.
+      The type is $t$. For each set $B$ of natural numbers let the proposition $p_B$ be true after a sequence
+      of moves just when, once each return has cancelled the entrance it undoes, the last entrance left
+      is one with number in $B$. When $B$ and $C$ differ infinitely, $p_B\ne p_C$. Number the pairs $(n,s)$
+      with $s\subseteq\{0,\dots,n-1\}$, and for each set $A$ of natural numbers let $B_A$ be the set of
+      numbers of the pairs $(n,A\cap\{0,\dots,n-1\})$; for different $A$ these differ infinitely, so the
+      $p_{B_A}$ are different, one for each set of natural numbers. This makes no reference to blocks,
+      so it is fixed by every symmetry, and every set of tuples of these propositions is an actual extension.
+      Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]], which is proved separately for
+      this model.
+  split-proposition: >-
+    In the version `supported`: The proposition true at the arrows to stage 0 and false at $R$ and at
+    the arrows to the other stages. Each stage has arrows to the others. In the version `words`: The proposition
+    true at stage 0 and false at the words and at the other stages. Every world sees a stage, and each
+    stage has arrows to the others. In the version `trees`: The proposition true at stage 0 and false
+    at the other stages and at every node above a stage. From every node one can return to the stage,
+    and each stage has arrows to the others.
   crossing-persistent-propositions:
-    when: {extension: [supported, trees]}
+    when:
+      extension:
+        - supported
+        - trees
     text: >-
-      In the version `supported`: For two doublets of stage 0, the propositions that the one
-      and that the other has been collapsed. In the version `trees`: For two doublets of stage
-      0, the propositions that the one and that the other has been collapsed, at the stages
-      and at the nodes above them.
+      In the version `supported`: For two doublets of stage 0, the propositions that the one and that
+      the other has been collapsed. In the version `trees`: For two doublets of stage 0, the propositions
+      that the one and that the other has been collapsed, at the stages and at the nodes above them.
   pure-truths-recur:
-    when: {extension: trees}
+    when:
+      extension: trees
     text: >-
-      From every node above a stage one can return to the stage, and each stage has arrows to
-      stage 0.
+      From every node above a stage one can return to the stage, and each stage has arrows to stage 0.
+arguments:
+  - id: construction
+    when:
+      extension: supported
+    choice: uses
+    holds:
+      - necessary-weakly-rigid-weak-rigidity-r
+      - vanishing-actuality
+    writeup: supported-predecessor-of-finite-defect-stages
+    text: >-
+      The isolated root gives Vanishing Actuality. Split epimorphisms lift each target weakly rigid relation
+      after enlarging the support of the tester.
+  - id: ordinary-test
+    when:
+      extension:
+        - supported
+        - words
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: supported-predecessor-of-finite-defect-stages
+    text: >-
+      Recover each old guard at the inclusion, and collapse an unmentioned pair to refute Vicinity. Only
+      ordinary arrows are needed.
+    fails:
+      - necessary-five-implies-two-hat-necessity
+      - necessary-vicinity
+  - id: rigid-fields
+    when:
+      extension:
+        - supported
+        - words
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: supported-predecessor-of-finite-defect-stages
+    text: >-
+      At the predecessor use all images compatible with the support. When the support is fixed in advance
+      for every argument, direct images alone suffice.
+    holds:
+      - rigid-comprehension-r
+      - necessary-inextensible-comprehension-r
+  - id: witnesses
+    when:
+      extension: words
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: supported-predecessor-of-finite-defect-stages
+    text: >-
+      Move a finite tuple of landing objects into the common pin. Independent initial letters then support
+      all required assignments. Exact images of subfields give the power calculation.
+    holds:
+      - possibly-witnessed-possibility-r
+      - necessary-weakly-rigid-power-r
+    fails:
+      - barcan-t
+  - id: excursions
+    when:
+      extension: trees
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: supported-predecessor-of-finite-defect-stages
+    text: >-
+      An empty forecast preserves the ordinary comprehension test. A varying omission at the first children
+      excludes infinite weakly rigid fields. The ordinary modal comparison survives on the very same stages.
+    holds:
+      - necessary-weakly-inextensible-comprehension-r
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - five-implies-two-hat-necessity
+      - vicinity

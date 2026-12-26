@@ -1,57 +1,453 @@
 id: finite-fork-over-unique-return
 name: A base under a fork or two loops
+group: incoming-full-action-models
+settings:
+  construction: fork
+parameters:
+  construction:
+    text: The category, the intensions admitted, the evaluation point and the interpretation of Σ.
+    generate: true
+    values:
+      fork:
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one individual,
+          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
+          subject only to $j_0\circ i=j_1\circ i=1_W$. The other object is a base $R$. From $R$ there
+          is one arrow to each other object, unchanged by composition with the arrows among those objects.
+          From each other object there is one arrow back to $R$, also unchanged by composition with those
+          arrows; going from $R$ to an object and back is $1_R$. So going through $R$ from one object
+          to another is a single arrow. Evaluation is at $1_R$. Individual constants denote the individual
+          and relational constants the intension that is true everywhere.
+        label: two retractions
+        sigma_scope: any Σ
+        meets:
+          finitely-many-arrows-everywhere: >-
+            The objects are finitely many, and the equations leave finitely many arrows between any two
+            of them.
+          coherent-retractions: >-
+            The one arrow from each object back to $R$ undoes the arrow from $R$ to it, and is unchanged
+            when it is preceded by an arrow among the other objects.
+          retractions: The arrow from $R$ to any other object is undone by the one arrow back.
+          nonidentity-arrow: The arrow from $R$ to any other object.
+          returning-arrow: The arrow $h:R\to X$ to another object is undone by the arrow $r:X\to R$.
+          noninvertible-retracted-arrow: >-
+            The arrow $h:R\to X$ to another object has the left inverse $r:X\to R$, but $h\circ r\ne1_X$.
+          directed-arrows: >-
+            Each object has exactly one arrow to $R$ from any given object, so any two arrows out of $R$
+            lead back to the same arrow.
+          directed-arrows-everywhere: >-
+            From any object there is exactly one arrow into $R$, and every object has an arrow to $R$;
+            so any two arrows out of one object, followed by the arrows from their targets to $R$, give
+            the same arrow.
+          comparable-arrows: >-
+            There is one arrow from $R$ to each object, and each is reached from every other by going
+            through $R$.
+          fixed-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=h$
+            and $h\circ r\ne1_X$.
+          nonepic-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=1_X\circ
+            h$ and $h\circ r\ne1_X$.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          uniquely-factored-free-arrows: >-
+            The only arrow out of $R$ fixed by nothing but an identity is $1_R$, and for each arrow $h:R\to
+            X$ the only arrow $m$ with $m\circ h=1_R$ is the one arrow from $X$ to $R$.
+          recurrent-proposition: '$\{1_R\}$: from $1_R$ one can go to another object and back, and that
+            is $1_R$ again.'
+          split-proposition: >-
+            $\{1_R\}$: after every arrow one can return to $1_R$, and after that go on to another object.
+          split-proposition-somewhere: $\{1_R\}$ at $R$.
+          finitely-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          finitely-many-propositions-everywhere: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          boundedly-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          trivial-isomorphisms-everywhere: >-
+            Two arrows that compose to an identity in both orders are identities: a composite through
+            $R$ is an identity only at $R$, and an arrow with two left inverses, or a left inverse of
+            one, is not invertible.
+          incomparable-arrows-somewhere: >-
+            At $V$, the arrows $j_0$ and $j_1$: what follows $j_0$ is $j_0$ itself, $i\circ j_0$ or an
+            arrow through $R$, and likewise for $j_1$.
+      infinite:
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one individual,
+          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
+          subject only to $j_0\circ i=j_1\circ i=1_W$. There are also countably infinitely many objects
+          with no arrows except their identities and those now to be described. The other object is a
+          base $R$. From $R$ there is one arrow to each other object, unchanged by composition with the
+          arrows among those objects. From each other object there is one arrow back to $R$, also unchanged
+          by composition with those arrows; going from $R$ to an object and back is $1_R$. So going through
+          $R$ from one object to another is a single arrow. Evaluation is at $1_R$. Individual constants
+          denote the individual and relational constants the intension that is true everywhere.
+        label: infinitely many additional objects
+        sigma_scope: any Σ
+        meets:
+          coherent-retractions: >-
+            The one arrow from each object back to $R$ undoes the arrow from $R$ to it, and is unchanged
+            when it is preceded by an arrow among the other objects.
+          retractions: The arrow from $R$ to any other object is undone by the one arrow back.
+          nonidentity-arrow: The arrow from $R$ to any other object.
+          returning-arrow: The arrow $h:R\to X$ to another object is undone by the arrow $r:X\to R$.
+          noninvertible-retracted-arrow: >-
+            The arrow $h:R\to X$ to another object has the left inverse $r:X\to R$, but $h\circ r\ne1_X$.
+          directed-arrows: >-
+            Each object has exactly one arrow to $R$ from any given object, so any two arrows out of $R$
+            lead back to the same arrow.
+          directed-arrows-everywhere: >-
+            From any object there is exactly one arrow into $R$, and every object has an arrow to $R$;
+            so any two arrows out of one object, followed by the arrows from their targets to $R$, give
+            the same arrow.
+          comparable-arrows: >-
+            There is one arrow from $R$ to each object, and each is reached from every other by going
+            through $R$.
+          fixed-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=h$
+            and $h\circ r\ne1_X$.
+          nonepic-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=1_X\circ
+            h$ and $h\circ r\ne1_X$.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          uniquely-factored-free-arrows: >-
+            The only arrow out of $R$ fixed by nothing but an identity is $1_R$, and for each arrow $h:R\to
+            X$ the only arrow $m$ with $m\circ h=1_R$ is the one arrow from $X$ to $R$.
+          recurrent-proposition: '$\{1_R\}$: from $1_R$ one can go to another object and back, and that
+            is $1_R$ again.'
+          split-proposition: >-
+            $\{1_R\}$: after every arrow one can return to $1_R$, and after that go on to another object.
+          split-proposition-somewhere: $\{1_R\}$ at $R$.
+          trivial-isomorphisms-everywhere: >-
+            Two arrows that compose to an identity in both orders are identities: a composite through
+            $R$ is an identity only at $R$, and an arrow with two left inverses, or a left inverse of
+            one, is not invertible.
+          incomparable-arrows-somewhere: >-
+            At $V$, the arrows $j_0$ and $j_1$: what follows $j_0$ is $j_0$ itself, $i\circ j_0$ or an
+            arrow through $R$, and likewise for $j_1$.
+          infinitely-many-propositions: >-
+            There is an arrow from $R$ to each of the infinitely many additional objects, and every set
+            of arrows is a proposition.
+          infinitely-many-propositions-everywhere: >-
+            From every object there is an arrow, through $R$, to each of the infinitely many additional
+            objects, and every set of arrows is a proposition.
+          countably-many-arrows: There is one arrow from $R$ to each object, and the objects are countably
+            infinitely many.
+          recurrent-arrow-colouring: >-
+            Number the additional objects $1,2,\ldots$ and give an arrow the colour $n$ if it ends at
+            the $n$th of them, and $0$ if it ends elsewhere. Every object has an arrow to every other.
+            The model is full, so the entities carried by the colouring are in the domains.
+          individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
+      loops:
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one individual,
+          on the following category. One object $X$ has as its arrows to itself the words in two letters,
+          composed by concatenation. The other object is a base $R$. From $R$ there is one arrow to each
+          other object, unchanged by composition with the arrows among those objects. From each other
+          object there is one arrow back to $R$, also unchanged by composition with those arrows; going
+          from $R$ to an object and back is $1_R$. So going through $R$ from one object to another is
+          a single arrow. Evaluation is at $1_R$. Individual constants denote the individual and relational
+          constants the intension that is true everywhere.
+        label: two independent loops
+        sigma_scope: any Σ
+        meets:
+          unique-retractions-everywhere: >-
+            The arrow from $R$ to $X$ is undone only by the one arrow back. A word other than the empty
+            one has no left inverse, and neither has an arrow into $R$ or through $R$ from $X$.
+          coherent-retractions: >-
+            The one arrow from each object back to $R$ undoes the arrow from $R$ to it, and is unchanged
+            when it is preceded by an arrow among the other objects.
+          retractions: The arrow from $R$ to any other object is undone by the one arrow back.
+          nonidentity-arrow: The arrow from $R$ to any other object.
+          returning-arrow: The arrow $h:R\to X$ to another object is undone by the arrow $r:X\to R$.
+          noninvertible-retracted-arrow: >-
+            The arrow $h:R\to X$ to another object has the left inverse $r:X\to R$, but $h\circ r\ne1_X$.
+          directed-arrows: >-
+            Each object has exactly one arrow to $R$ from any given object, so any two arrows out of $R$
+            lead back to the same arrow.
+          directed-arrows-everywhere: >-
+            From any object there is exactly one arrow into $R$, and every object has an arrow to $R$;
+            so any two arrows out of one object, followed by the arrows from their targets to $R$, give
+            the same arrow.
+          comparable-arrows: >-
+            There is one arrow from $R$ to each object, and each is reached from every other by going
+            through $R$.
+          fixed-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=h$
+            and $h\circ r\ne1_X$.
+          nonepic-arrow: >-
+            For the arrow $h:R\to X$ to another object and its left inverse $r$, $(h\circ r)\circ h=1_X\circ
+            h$ and $h\circ r\ne1_X$.
+          comparable-free-arrows: Any two arrows out of $R$ are comparable.
+          uniquely-factored-free-arrows: >-
+            The only arrow out of $R$ fixed by nothing but an identity is $1_R$, and for each arrow $h:R\to
+            X$ the only arrow $m$ with $m\circ h=1_R$ is the one arrow from $X$ to $R$.
+          recurrent-proposition: '$\{1_R\}$: from $1_R$ one can go to another object and back, and that
+            is $1_R$ again.'
+          split-proposition: >-
+            $\{1_R\}$: after every arrow one can return to $1_R$, and after that go on to another object.
+          split-proposition-somewhere: $\{1_R\}$ at $R$.
+          trivial-isomorphisms-everywhere: >-
+            No word other than the empty one has an inverse, and a composite through $R$ is an identity
+            only at $R$.
+          incomparable-arrows-somewhere: >-
+            At $X$, the two one-letter words: a word obtained by composing something after one of them
+            still has that letter as the first applied, and the other arrows that follow go through $R$.
+          finitely-many-propositions: $R$ has two arrows out of it, and so four propositions.
+          finitely-many-propositions-somewhere: $R$ has two arrows out of it, and so four propositions.
+          no-real-number-structure-of-propositions: There are only four propositions at $R$.
+          infinitely-many-propositions-eventually-everywhere: >-
+            $X$ can be reached from both objects, and has infinitely many arrows out of it, any set of
+            which is a proposition.
+          real-number-structure-of-propositions-possible: >-
+            $X$ has infinitely many arrows out of it, any set of which is a proposition, so the sets of
+            natural numbers inject into the propositions there; and the model is full.
+          finitely-many-propositions-after-an-arrow: 'The identity $1_R$: there are only four propositions
+            at $R$.'
+      terminal:
+        text: >-
+          The [[action-model|action model]] with every intension in its domains, and with one individual,
+          on the following category. Objects $W$ and $V$ have arrows $i:W\to V$ and $j_0,j_1:V\to W$,
+          subject only to $j_0\circ i=j_1\circ i=1_W$. A base $R$ has one arrow $k$ to $W$, and so also
+          $i\circ k$ to $V$, and there is one arrow $l:W\to R$, with $l\circ k=1_R$. The arrows $l\circ
+          j_0$ and $l\circ j_1$ from $V$ to $R$ are distinct, although both undo $i\circ k$. There is
+          also a [[terminals|sink]], with exactly one arrow to it from each object. Evaluation is at $1_W$.
+          Individual constants denote the individual and relational constants the intension that is true
+          everywhere.
+        label: two retractions and a sink, evaluated above the base
+        sigma_scope: any Σ
+        meets:
+          finitely-many-arrows-everywhere: >-
+            The objects are finitely many, and the equations leave finitely many arrows between any two
+            of them.
+          separated-retractions: $j_0$ and $j_1$ are left inverses of $i$, and $\{j_0\}$ is a proposition
+            at $V$.
+          comparable-arrows: >-
+            From $W$ there are $1_W$ and $i$, each leading to the other; then $l$, $k\circ l$ and $i\circ
+            k\circ l$, each leading to the others; and last the arrow to the sink.
+          finitely-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          finitely-many-propositions-everywhere: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          boundedly-many-propositions: >-
+            There are finitely many arrows in all, and a proposition at an object is a set of arrows out
+            of it.
+          nonidentity-arrow: $i$.
+          returning-arrow: $i$, since $j_0\circ i=1_W$.
+          noninvertible-retracted-arrow: $i$, since $j_0\circ i=1_W$ but $i\circ j_0\ne1_V$.
+          unretracted-arrow: The arrow to the sink, from which nothing leads back.
+          dead-end-arrow: The arrow to the sink, whose only arrow is its identity.
+          fewer-propositions-after: The sink has two propositions, and $W$, with six arrows out of it,
+            has $2^6$.
+          directed-arrows: Every arrow can be followed by the arrow to the sink.
+          fixed-arrow: $(i\circ j_0)\circ i=i$, and $i\circ j_0\ne1_V$.
+          nonepic-arrow: $(i\circ j_0)\circ i=1_V\circ i$, and $i\circ j_0\ne1_V$.
+          free-nonepic-composite: $j_0\circ i=j_1\circ i=1_W$ with $j_0\ne j_1$, and $m\circ1_W=1_W$ only
+            for $m=1_W$.
+          comparable-free-arrows: Any two arrows out of $W$ are comparable.
+          trivial-isomorphisms-everywhere: >-
+            The equations make $j_b\circ i$ and $l\circ k$ identities, but not $i\circ j_b$ or $k\circ
+            l$, so no arrow other than an identity has an inverse.
+          incomparable-arrows-somewhere: >-
+            At $V$, $j_0$ and $j_1$: every arrow other than the one to the sink that follows $j_0$ has
+            $j_0$ as its first step, and so with $j_1$.
+          recurrent-proposition: '$\{1_W\}$: go along $i$ and return by $j_0$.'
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - Original construction (Finite retractions over a unique return). OpenAI Codex, prompted by Daniel
-    Kodsi, independent mathematical review, 24 December 2026
-  - Original construction (Retractions with infinitely many extra objects). OpenAI Codex, prompted by
-    Daniel Kodsi, independent mathematical review, 24 December 2026
-  - Original construction (One return and two independent ordinary loops). GPT-6.3 Astra (OpenAI), prompted
-    by Daniel Kodsi, independent mathematical review, 25 December 2026
-  - Original construction (Finite retractions with a terminal). OpenAI Codex, prompted by Daniel Kodsi,
-    independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Finite retractions over a unique return). OpenAI Codex, prompted by Daniel
+      Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Retractions with infinitely many extra objects). OpenAI Codex, prompted by
+      Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (One return and two independent ordinary loops). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      Original construction (Finite retractions with a terminal). OpenAI Codex, prompted by Daniel Kodsi,
+      independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A pair of retractions above a unique return to the root, 24
-  December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Variants of finite action models, 24 December 2026.
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Approximating split entrances and separating self-atoms,
-  25 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
-  24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A pair of retractions above a unique return to the root, 24
+    December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Variants of finite action models, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Approximating split entrances and separating self-atoms,
+    25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
+    24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
-- Astra via Kodsi, 25 Dec
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds to a category containing an arrow with two retractions, as in
-  [[full-two-object-double-retraction]], a base object with one arrow to and one arrow back from
-  each object. The returns give Functional Choice and Gallin Extensional Comprehension at the base,
-  while □Strong Actuality fails. One variant adds objects to give infinitely many propositions
-  everywhere; one has two free loops instead of the two retractions, so that □Strong Actuality
-  holds while □Self-atoms are atoms still fails; and one adds a sink and is evaluated above the
-  base.
-group: forks-and-split-returns
-settings:
-  construction: fork
+  Adds to a category containing an arrow with two retractions, as in [[full-two-object-double-retraction]],
+  a base object with one arrow to and one arrow back from each object. The returns give Functional Choice
+  and Gallin Extensional Comprehension at the base, while □Strong Actuality fails. One variant adds objects
+  to give infinitely many propositions everywhere; one has two free loops instead of the two retractions,
+  so that □Strong Actuality holds while □Self-atoms are atoms still fails; and one adds a sink and is
+  evaluated above the base.
 sigma_scope: any Σ
-arguments: []
+definition: '{{construction}}'
 meets:
-  fork-or-loops: Use the ordinary fork, with or without extra isolated objects, or replace it by a free
-    pair of loops.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
+    Every relational constant denotes the universal relation of its type, which is the top element.
   arrows-back-fixing-names:
-    when: {construction: fork}
+    when:
+      construction: fork
     text: >-
-      From every other object there is an arrow back to $R$, and going from $R$ to an object
-      and back is $1_R$.
+      From every other object there is an arrow back to $R$, and going from $R$ to an object and back
+      is $1_R$.
+  directed-arrows-everywhere:
+    text: Two arrows out of one object, followed by the arrows to the sink, give the same arrow.
+    when:
+      construction:
+        - terminal
+  full-model: Every intension is admitted.
+  full-action-model: Every intension is admitted.
+  identity-singletons: Every intension is admitted.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  extensionally-full: Every intension is admitted.
+  codomain-intensions: Every intension is admitted.
+  finite-extension-properties-everywhere: Every intension is admitted.
+  rigid-haecceity-disjunctions: >-
+    Every intension is admitted, so for any set $E$ of tuples the intension whose extension at $k$ is
+    $k\cdot E$ is in the domain, and it is rigid. It is the only rigid relation with actual extension
+    $E$: by persistence a rigid relation $X$ with that extension includes it, and since the members of
+    $E$ necessarily fall under it, inextensibility makes it include $X$.
+  one-individual: By construction.
+  actuality-contingent: >-
+    $\{1\}$ is a proposition, and some arrow out of the evaluation object is not its identity; $\{1\}$
+    is false there, and it is necessary nowhere.
+  dead-end-arrows-everywhere:
+    text: Every object has an arrow to the sink, which sees only itself.
+    when:
+      construction:
+        - terminal
+arguments:
+  - id: full-tables
+    by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-fork-over-unique-return
+    text: >-
+      Every intension is admitted. Choose for each object $X$ a well-ordering of the domain of the type
+      at $X$. The relation whose extension at every arrow into $X$ is that well-ordering is admitted,
+      and at every world it well-orders the type; so Modal Well-Ordering holds. A proposition at an object
+      is a set of arrows out of it, any set of arrows is one, and entailment is inclusion; so the union
+      of the instances of a property of propositions is its least upper bound, at every object, and □Boolean
+      Completeness (type t) holds.
+    holds:
+      - modal-well-ordering-r
+      - necessary-boolean-completeness-t
+  - id: lift-operations
+    when:
+      construction:
+        - fork
+        - infinite
+        - loops
+    by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-fork-over-unique-return
+    text: >-
+      Each object $X$ has exactly one arrow $h_X:R\to X$ and exactly one arrow $r_X:X\to R$, with $h_R=r_R=1_R$
+      and $r_X\circ h_X=1_R$. At $R$ let $F$ relate every input to some output, and choose for each input
+      $u$ an output $Y_u$ to which $F$ relates it. Let $Z$ be the relation whose extension at $h_X$ is
+      the set of tuples $(b,\bar c)$ such that $\bar c$ is in the extension of $Y_{r_X\cdot b}$ at $h_X$.
+      It is admitted, since every intension is. The extension of $Zu$ at $h_X$ is the set of $\bar c$
+      with $(h_X\cdot u,\bar c)$ in that extension, and $r_X\cdot(h_X\cdot u)=u$; so it is the extension
+      of $Y_u$ at $h_X$. The $h_X$ are all the arrows out of $R$, so $Zu=Y_u$. So $Z$ is an operation
+      that gives each input an output to which $F$ relates it, as Functional Choice requires.
+    holds:
+      - functional-choice-r
+  - id: parallel-arrows
+    when:
+      construction:
+        - fork
+        - infinite
+        - loops
+    by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-fork-over-unique-return
+    text: >-
+      Consider the proposition $P$ at $V$ true at just $j_0$ and $j_1$ or, where there are two loops instead,
+      the proposition $P$ at $X$ true at just the two one-letter words. If $k$ is one of its two arrows,
+      then $m\circ k\in P$ only when $m$ is an identity: any other $m$ gives a longer word or an arrow
+      through $R$. So wherever $P$ is true it is true at the identity alone and is an atom. Hence $P$
+      is a self-atom. But it is not an atom, since the proposition true at just one of the two arrows
+      is stronger. $P$ is a proposition at an object reached from $R$, so □Self-atoms are atoms fails.
+    fails:
+      - necessary-self-atoms-are-atoms-r
+  - id: fork-at-the-base
+    when:
+      construction:
+        - fork
+        - infinite
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-fork-over-unique-return
+    text: >-
+      Let $I$ be a self-atom of a relational type at $R$, and suppose that the extension of $I$ at the
+      arrow $h:R\to X$ to another object contains a tuple $\bar a$. Let $m$ be the arrow from $X$ through
+      $R$ back to $X$. Then $m\circ h=h$, so the transport of $I$ along $h$ has $\bar a$ in its extension
+      both at $1_X$ and at $m\ne1_X$. It is therefore instantiated and not an atom, contrary to the choice
+      of $I$. So $I$ consists of a single tuple at $1_R$. Its transport along $h$ consists of that tuple
+      at the one arrow from $X$ to $R$, so it entails every relation or its negation. So $I$ is a strong
+      atom. For the failure, take the object $W$, which is reached from $R$. Every true proposition there
+      is true at $1_W$, so after $i$ it is true at both left inverses $j_0$ and $j_1$ of $i$. The proposition
+      at $V$ true at just $j_0$ separates them. So no truth at $W$ is a strong atom, and □Strong Actuality
+      fails at $R$.
+    holds:
+      - self-atoms-are-strong-atoms-r
+    fails:
+      - necessary-strong-actuality
+  - id: infinite
+    when:
+      construction: infinite
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: folded-finite-actions
+    text: >-
+      From every object there is an arrow, through $R$, to each of the infinitely many additional objects,
+      so there are infinitely many propositions at every object. Every intension is admitted, so at each
+      object some property holds of exactly those properties of propositions that have finite extension.
+      The empty property is among them, and so is any property obtained from one of them by adding one
+      instance; so every finite cardinality holds only of properties with finite extension, and none holds
+      of the universal property of propositions. So the Axiom of Infinity (type t) holds at every object.
+    holds:
+      - necessary-axiom-of-infinity-t
+  - id: loss-at-the-middle
+    when:
+      construction: terminal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: finite-actions-with-retractions
+    text: >-
+      Let $p$ be true at just $1_W$ and $k\circ l$, and suppose that $p$ is true at some arrow $a$ out
+      of $W$, so that $a$ is one of these two. At $W$, reached by $a$, the proposition $\{1_W\}$ is true.
+      Continue by $l$ to $R$: there $p$ is false, since $l\circ a=l$. Continue by $k$ back to $W$: there
+      $p$ is true, since $k\circ l\circ a=k\circ l$. But $\{1_W\}$ is then impossible, since $m\circ k\circ
+      l=1_W$ for no $m$. So wherever $p$ is true it can be given up and regained at a world where something
+      that had been true is no longer possible, and Irrecoverability fails.
+    fails:
+      - irrecoverability

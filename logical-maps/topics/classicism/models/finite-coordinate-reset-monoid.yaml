@@ -5,130 +5,118 @@ certificate:
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating Boolean completeness across sites and
-  types, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating Boolean completeness across sites and
+    types, 24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A new one-object construction in which every set of arrows is a proposition, so that □Boolean
-  Completeness (type $t$) holds, but properties of propositions are restricted. A countable
-  family of properties, the $n$th of them reading the $n$th coordinate of the latest reset, has
-  no join, so □Countable Boolean Completeness fails. Free words give Logical Necessity.
-group: actions-on-coordinates-with-pins
-settings:
-  construction: >-
-    There is one object. Let $\kappa=2^{\aleph_0}$ and let $Z$ be the set of infinite
-    sequences of subsets of $\kappa$. Each arrow is a finite [[words-and-coefficients|word]]
-    of free letters, which may have been followed by one *reset* $z\in Z$. Arrows compose by
-    performing one after the other, except that any later arrow other than the identity wipes
-    out a reset: so of the resets performed only one that came last of all is remembered.
-    Write $w$ for a word and $z\circ w$ for that word followed by the reset $z$.
-
-
-    An entity of relational type has an arbitrary extension at each word. For each fixed word
-    $w$, its extension at $z\circ w$ may depend on $z$ only through finitely many terms of the
-    sequence $z$ together with one function from $Z$ into $\kappa$, which may be chosen freely
-    for the entity and the word. Every set of arrows is therefore a proposition, two values
-    being few enough for the free function to record.
-
-
-    The individuals include $\kappa$ that every arrow fixes. The others serve as denotations
-    for the individual constants, and are moved by the letters but not by the resets. There is
-    a letter for each combination of a pure formula, a list of distinct constants to put in it
-    and an assignment of individuals to the individual constants among them; the constants are
-    [[gluing|glued]] along these letters so as to witness every pure existential truth. The
-    evaluation point is the identity arrow.
+  A new one-object construction in which every set of arrows is a proposition, so that □Boolean Completeness
+  (type $t$) holds, but properties of propositions are restricted. A countable family of properties, the
+  $n$th of them reading the $n$th coordinate of the latest reset, has no join, so □Countable Boolean Completeness
+  fails. Free words give Logical Necessity.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - logical-necessity-r
-  - analytic-necessitism
-  - necessary-boolean-completeness-t
-  fails:
-  - necessary-countable-boolean-completeness-r
-  writeup: ordered-erasures-over-a-fan
-  text: The construction verifies Logical Necessity, Analytic Necessitism, □Boolean Completeness (type
-    t). It refutes □Countable Boolean Completeness.
+definition: >-
+  There is one object. Let $\kappa=2^{\aleph_0}$ and let $Z$ be the set of infinite sequences of subsets
+  of $\kappa$. Each arrow is a finite [[words-and-coefficients|word]] of free letters, which may have
+  been followed by one *reset* $z\in Z$. Arrows compose by performing one after the other, except that
+  any later arrow other than the identity wipes out a reset: so of the resets performed only one that
+  came last of all is remembered. Write $w$ for a word and $z\circ w$ for that word followed by the reset
+  $z$.
+
+
+  An entity of relational type has an arbitrary extension at each word. For each fixed word $w$, its extension
+  at $z\circ w$ may depend on $z$ only through finitely many terms of the sequence $z$ together with one
+  function from $Z$ into $\kappa$, which may be chosen freely for the entity and the word. Every set of
+  arrows is therefore a proposition, two values being few enough for the free function to record.
+
+
+  The individuals include $\kappa$ that every arrow fixes. The others serve as denotations for the individual
+  constants, and are moved by the letters but not by the resets. There is a letter for each combination
+  of a pure formula, a list of distinct constants to put in it and an assignment of individuals to the
+  individual constants among them; the constants are [[gluing|glued]] along these letters so as to witness
+  every pure existential truth. The evaluation point is the identity arrow.
 meets:
-  one-object-action-model: >-
-    There is one object, and entities differ whenever their extensions differ at some arrow.
+  one-object-action-model: There is one object, and entities differ whenever their extensions differ at
+    some arrow.
   extensionally-full: >-
     The extension at each word, and so at the identity arrow (the empty word), is unrestricted.
   codomain-intensions: >-
-    With one object such an intension has the same value at every arrow, and so does not depend
-    on the reset at all.
+    With one object such an intension has the same value at every arrow, and so does not depend on the
+    reset at all.
   finite-extension-properties-everywhere: >-
-    Every set of entities is the extension, at the identity arrow of any object, of some
-    property in the domain there.
-  infinitely-many-individuals: >-
-    There are at least $\kappa=2^{\aleph_0}$ individuals at the one object.
-  infinitely-many-individuals-everywhere: >-
-    There are at least $\kappa=2^{\aleph_0}$ individuals at the one object.
+    Every set of entities is the extension, at the identity arrow of any object, of some property in the
+    domain there.
+  infinitely-many-individuals: There are at least $\kappa=2^{\aleph_0}$ individuals at the one object.
+  infinitely-many-individuals-everywhere: There are at least $\kappa=2^{\aleph_0}$ individuals at the
+    one object.
   infinitely-many-propositions: >-
-    Every set of arrows is a proposition, and there are infinitely many arrows, at the one
-    object.
+    Every set of arrows is a proposition, and there are infinitely many arrows, at the one object.
   infinitely-many-propositions-everywhere: >-
-    Every set of arrows is a proposition, and there are infinitely many arrows, at the one
-    object.
+    Every set of arrows is a proposition, and there are infinitely many arrows, at the one object.
   disjoint-persistent-propositions: >-
-    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and
-    that it is $b$. Later arrows add letters only at the end and remove only resets, so neither
-    can be lost.
+    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and that it
+    is $b$. Later arrows add letters only at the end and remove only resets, so neither can be lost.
   disjoint-persistent-propositions-somewhere: >-
-    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and
-    that it is $b$. Later arrows add letters only at the end and remove only resets, so neither
-    can be lost.
+    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and that it
+    is $b$. Later arrows add letters only at the end and remove only resets, so neither can be lost.
   crossing-persistent-propositions: >-
-    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and
-    that it is $b$. Later arrows add letters only at the end and remove only resets, so neither
-    can be lost.
+    For distinct letters $a,b$ take the propositions that the first letter performed is $a$ and that it
+    is $b$. Later arrows add letters only at the end and remove only resets, so neither can be lost.
   split-proposition: >-
-    The proposition that the number of letters performed is even: performing one more letter
-    always changes it.
+    The proposition that the number of letters performed is even: performing one more letter always changes
+    it.
   recurrent-proposition: >-
-    The proposition that the number of letters performed is even: it is true at the identity
-    arrow, and each further letter changes it.
-  identity-singletons: >-
-    Every set of arrows is a proposition.
+    The proposition that the number of letters performed is even: it is true at the identity arrow, and
+    each further letter changes it.
+  identity-singletons: Every set of arrows is a proposition.
   unique-retractions-everywhere: >-
-    No arrow but $1$ can be followed by one that makes the composite $1$: letters are never
-    removed, and what follows a bare reset leaves either a reset or a letter.
-  actual-world-isolated: >-
-    $\{1\}$ is a proposition, and by the previous reason no other arrow sees $1$.
+    No arrow but $1$ can be followed by one that makes the composite $1$: letters are never removed, and
+    what follows a bare reset leaves either a reset or a letter.
+  actual-world-isolated: $\{1\}$ is a proposition, and by the previous reason no other arrow sees $1$.
   recurrent-arrow-colouring: >-
-    Number countably many of the letters, and colour an arrow by the number of the last letter
-    performed, or by $0$ if it has no number or there is none. Every arrow can be followed by
-    any letter. The colour of $j\circ z\circ w$ does not depend on the reset $z$, for any arrow
-    $j$, so the transport of $d_A$ along $z\circ w$ does not depend on $z$; nor then do the
-    extensions of the relations among the $d_A$, or of the properties of those relations. So all
-    of these are in the domains.
+    Number countably many of the letters, and colour an arrow by the number of the last letter performed,
+    or by $0$ if it has no number or there is none. Every arrow can be followed by any letter. The colour
+    of $j\circ z\circ w$ does not depend on the reset $z$, for any arrow $j$, so the transport of $d_A$
+    along $z\circ w$ does not depend on $z$; nor then do the extensions of the relations among the $d_A$,
+    or of the properties of those relations. So all of these are in the domains.
   individuals-settled-for-analysis: >-
-    Clause (b): $2^{\aleph_0}$ individuals are fixed by every arrow, and the relations named,
-    and the properties of them, have the same extension at every arrow.
-  full-actual-extensions: >-
-    The extension at the identity is arbitrary.
+    Clause (b): $2^{\aleph_0}$ individuals are fixed by every arrow, and the relations named, and the
+    properties of them, have the same extension at every arrow.
+  full-actual-extensions: The extension at the identity is arbitrary.
   isolated-free-root: >-
-    No letter is ever undone, and an arrow other than the identity that follows a reset wipes it
-    out but remains itself, so the composite is not the identity. The extension at the identity
-    is arbitrary, and empty extensions elsewhere are admitted.
-  nonidentity-arrow: >-
-    The letters are arrows other than the identity.
+    No letter is ever undone, and an arrow other than the identity that follows a reset wipes it out but
+    remains itself, so the composite is not the identity. The extension at the identity is arbitrary,
+    and empty extensions elsewhere are admitted.
+  nonidentity-arrow: The letters are arrows other than the identity.
   least-entities-everywhere: >-
-    The entity with one tuple at one arrow $w$ or $z\circ w$ and nothing elsewhere is admitted:
-    at $z\circ w$, a function from $Z$ to $\kappa$ that is $1$ at $z$ and $0$ elsewhere tells
-    $z$ apart from the other resets.
+    The entity with one tuple at one arrow $w$ or $z\circ w$ and nothing elsewhere is admitted: at $z\circ
+    w$, a function from $Z$ to $\kappa$ that is $1$ at $z$ and $0$ elsewhere tells $z$ apart from the
+    other resets.
   untransported-proposition: >-
-    The property that holds after a word of every proposition, and after a reset of those that
-    have at some reset the truth value they have at the identity. If $q$ is what the reset $z$
-    makes of a proposition, then $q$ has the same truth value at the identity and at $z$, since
-    $z$ followed by $z$ is $z$. The proposition true at the resets, and only there, lacks the
-    property. The property does not depend on which reset it was.
+    The property that holds after a word of every proposition, and after a reset of those that have at
+    some reset the truth value they have at the identity. If $q$ is what the reset $z$ makes of a proposition,
+    then $q$ has the same truth value at the identity and at $z$, since $z$ followed by $z$ is $z$. The
+    proposition true at the resets, and only there, lacks the property. The property does not depend on
+    which reset it was.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - analytic-necessitism
+      - necessary-boolean-completeness-t
+    fails:
+      - necessary-countable-boolean-completeness-r
+    writeup: ordered-erasures-over-a-fan
+    text: >-
+      The construction verifies Logical Necessity, Analytic Necessitism, □Boolean Completeness (type t).
+      It refutes □Countable Boolean Completeness.

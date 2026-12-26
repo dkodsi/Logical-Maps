@@ -1,306 +1,430 @@
 id: symmetric-permutation-entrance-without-return
 name: An isolated root before permutations of infinitely many classes
+group: later-objects-seen-only-up-to-symmetry
+settings:
+  construction: permutations
+parameters:
+  construction:
+    text: >-
+      The objects, arrows, domains, evaluation point and interpretation of Σ. The values listed are for
+      [[symmetric-permutation-entrance-without-return]].
+    generate: true
+    values:
+      permutations:
+        label: permutations, finite pins
+        text: >-
+          There are two objects, a root $R$ and an object $V$. The only arrow from $R$ to itself is the
+          identity, there is a single arrow $j:R\to V$, and nothing leads back; every arrow $h$ from $V$
+          to itself satisfies $h\circ j=j$. The individuals at $V$ are $0$ and the members of infinitely
+          many countably infinite classes. The arrows from $V$ to itself are all permutations of these
+          that fix $0$; they need not respect the classes.
+
+
+          The domains at $V$ are [[symmetry-constraint|symmetric ideally-full]]: the symmetries are the
+          permutations that fix $0$ and carry classes to classes, and the pinning sets are the finite
+          sets of individuals. An entity of relational type at $R$ consists of an arbitrary extension
+          at the identity and an arbitrary extension along $j$ that is unchanged by those symmetries.
+
+
+          There is one individual at $R$, sent to $0$. The evaluation point is the identity arrow of $R$.
+          Individual constants denote the individual at $R$ and relational constants the top elements
+          of their types.
+        sigma_scope: any Σ
+      functions:
+        label: all functions, finite pins
+        text: >-
+          There are two objects, a root $R$ and an object $V$. The only arrow from $R$ to itself is the
+          identity, there is a single arrow $j:R\to V$, and nothing leads back; every arrow $h$ from $V$
+          to itself satisfies $h\circ j=j$. The individuals at $V$ are $0$ and the members of infinitely
+          many countably infinite classes. The arrows from $V$ to itself are all functions on these that
+          fix $0$, including those that identify individuals.
+
+
+          The domains at $V$ are [[symmetry-constraint|symmetric ideally-full]]: the symmetries are the
+          permutations that fix $0$ and carry classes to classes, and the pinning sets are the finite
+          sets of individuals. An entity of relational type at $R$ consists of an arbitrary extension
+          at the identity and an arbitrary extension along $j$ that is unchanged by those symmetries.
+
+
+          There is one individual at $R$, sent to $0$. The evaluation point is the identity arrow of $R$.
+          Individual constants denote the individual at $R$ and relational constants the top elements
+          of their types.
+        sigma_scope: any Σ
+      pins:
+        label: permutations, countable pins
+        text: >-
+          There are two objects, a root $R$ and an object $V$. The only arrow from $R$ to itself is the
+          identity, there is a single arrow $j:R\to V$, and nothing leads back; every arrow $h$ from $V$
+          to itself satisfies $h\circ j=j$. The arrows from $V$ to itself are all permutations of an auxiliary
+          set divided into $\aleph_1$ classes of size $\aleph_1$; they need not respect the classes.
+
+
+          The domains at $V$ are [[symmetry-constraint|symmetric ideally-full]]: the symmetries are the
+          permutations that carry classes to classes, and the pinning sets are the countable subsets of
+          the auxiliary set. An entity of relational type at $R$ consists of an arbitrary extension at
+          the identity and an arbitrary extension along $j$ that is unchanged by those symmetries.
+
+
+          There is a single individual at each object. The evaluation point is the identity arrow of $R$.
+          Individual constants denote the individual and relational constants the bottom elements of their
+          types.
+        sigma_scope: any Σ
+      repeated:
+        label: repeated along the natural numbers
+        text: >-
+          Repeat the two objects of the value *permutations, finite pins* along the natural numbers, giving
+          $R_0,V_0,R_1,V_1,\dots$. Each $R_n$ has one individual and only its identity as an arrow to
+          itself; each $V_n$ has $0$ and infinitely many countably infinite classes as individuals, and
+          the permutations fixing $0$ as its arrows to itself. Between an object and a later one there
+          is exactly one arrow, which sends every individual to $0$ (or to the single individual) and
+          is unchanged by performing a permutation before or after it.
+
+
+          An entity of relational type at an object consists of an entity as before for that object alone
+          (an arbitrary extension at $R_n$; at $V_n$ a [[symmetry-constraint|symmetric]], finitely pinned
+          family of extensions, one for each permutation) together with, independently for each later
+          object, one extension unchanged by that object's symmetries.
+
+
+          The evaluation point is the identity arrow of $R_0$. Individual constants denote its individual
+          and relational constants the top elements of their types.
+        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
-  - Original construction (Full current extensions over a pinned successor). GPT-6.3 Astra (OpenAI),
-    prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Full current extensions over a pinned successor). GPT-6.3 Astra (OpenAI),
+      prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Transversal under ordered erasure and invariant
-  entrances, 24 December 2026.
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Pinned permutation models and a full root, 25 December
-  2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Invariant and alternating entrances to class
-  sites, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Transversal under ordered erasure and invariant
+    entrances, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Pinned permutation models and a full root, 25 December
+    2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Invariant and alternating entrances to class
+    sites, 25 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
-- Astra via Kodsi, 25 Dec
-- Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Removes the return from [[symmetric-class-return]], leaving an isolated root in front of an
-  object where Transversal fails, and varies the target. Relational Choice, Atomicity and the
-  principle that everything entails its ND-necessity hold at the root, while □Transversal and
-  Functional Choice fail. Permutations at the target give □Vicinity; all functions fixing $0$
-  give □Inextensible Comprehension and □Boolean Completeness instead; and repeating the
-  construction along the natural numbers gives B (signature Σ).
-group: entrance-profiles-and-stabilizers
-settings:
-  construction: permutations
-arguments:
-- id: entrance
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: At the root the current and invariant extensions admit separate orbit atoms and every current
-    selector graph. Root-only truth vanishes on entry. No selecting operation can give incompatible
-    outputs to inputs with the same entrance image.
-  holds:
-  - relational-choice-r
-  - atomicity-r
-  - vanishing-actuality
-  - everything-entails-its-nd-necessity
-  fails:
-  - functional-choice-r
-- id: finite-pins
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: Moving the noncommon parts of two pins forces the chosen spelling at the successor to forget
-    a fresh class.
-  when:
-    construction:
-    - functions
-    - permutations
-    - repeated
-  fails:
-  - necessary-transversal-r
-- id: countable-pins
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: pinned-permutation-root
-  text: Even a countable pin can be moved off one prescribed class without disturbing the common part.
-  when:
-    construction: pins
-  fails:
-  - necessary-transversal-r
-- id: invertible
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: Each site can test its own loops, where every current truth can be recovered by inversion.
-  when:
-    construction:
-    - permutations
-    - pins
-    - repeated
-  holds:
-  - necessary-vicinity
-- id: functions
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: Zero-fixing functions amalgamate disjoint pin prescriptions, giving joins and inextensible spellings
-    at the successor. At the root use exact images.
-  when:
-    construction: functions
-  holds:
-  - necessary-boolean-completeness-r
-  - necessary-inextensible-comprehension-r
-- id: single-step
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: Every true scalar at the isolated root has one constant bit on its entire future. Either it
-    remains true, or after entry it cannot return.
-  when:
-    construction:
-    - permutations
-    - pins
-    - functions
-  holds:
-  - grz
-- id: repeated
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: dense-pivot-cuts-with-class-labels
-  text: Every later point sees another copy of the entire initial interpretation, with the same names.
-  when:
-    construction: repeated
-  holds:
-  - signature-b-r
+  Removes the return from [[symmetric-class-return]], leaving an isolated root in front of an object where
+  Transversal fails, and varies the target. Relational Choice, Atomicity and the principle that everything
+  entails its ND-necessity hold at the root, while □Transversal and Functional Choice fail. Permutations
+  at the target give □Vicinity; all functions fixing $0$ give □Inextensible Comprehension and □Boolean
+  Completeness instead; and repeating the construction along the natural numbers gives B (signature Σ).
+definition: '{{construction}}'
 meets:
-  permutations: Every entrance is fixed by all target loops. At the isolated root each later site has
-    its own independently prescribed invariant extension.
   finite-extension-properties-everywhere: >-
-    At $R$ any extension is allowed at the identity arrow. At $V$, the property that holds at
-    each arrow of exactly the properties with finite extension has the same value at every arrow
-    and is closed under the symmetries, so it is in the domain, as is the haecceity of each
-    entity.
+    At $R$ any extension is allowed at the identity arrow. At $V$, the property that holds at each arrow
+    of exactly the properties with finite extension has the same value at every arrow and is closed under
+    the symmetries, so it is in the domain, as is the haecceity of each entity.
   actual-world-isolated: >-
-    The proposition true only at the identity arrow of the first object is in the domain, and no
-    arrow leads back to the first object.
+    The proposition true only at the identity arrow of the first object is in the domain, and no arrow
+    leads back to the first object.
   invariant-codomain-intensions: >-
-    At $V$ such an intension is symmetric and pinned by the empty set. At $R$ it has an
-    arbitrary extension at the identity and an extension closed under the symmetries along $j$,
-    and all such entities are admitted. Haecceities are in the domains, so identity is literal.
-    (At the value *repeated*, the same at each $V_n$ and $R_n$, with one such extension at each
-    later object.)
+    At $V$ such an intension is symmetric and pinned by the empty set. At $R$ it has an arbitrary extension
+    at the identity and an extension closed under the symmetries along $j$, and all such entities are
+    admitted. Haecceities are in the domains, so identity is literal. (At the value *repeated*, the same
+    at each $V_n$ and $R_n$, with one such extension at each later object.)
   comparable-arrows: >-
-    Out of the first object there is exactly one arrow to each object, and the objects are
-    linearly ordered.
-  finitely-many-individuals-somewhere: >-
-    The first object has one individual.
+    Out of the first object there is exactly one arrow to each object, and the objects are linearly ordered.
+  finitely-many-individuals-somewhere: The first object has one individual.
   infinitely-many-propositions-eventually-everywhere: >-
-    An object $V$ can be reached from every object, and there the propositions that $a$ and $b$
-    are sent to members of one class, for different pairs $a,b$ of points, are infinitely many.
+    An object $V$ can be reached from every object, and there the propositions that $a$ and $b$ are sent
+    to members of one class, for different pairs $a,b$ of points, are infinitely many.
   dead-end-arrow:
-    when: {construction: [permutations, functions, pins]}
-    text: >-
-      $h\circ j=j$ for every arrow $h$ from $V$ to itself.
+    when:
+      construction:
+        - permutations
+        - functions
+        - pins
+    text: $h\circ j=j$ for every arrow $h$ from $V$ to itself.
   maximal-partial-order:
-    when: {construction: [permutations, functions, pins]}
-    text: >-
-      The arrows out of $R$ are its identity and $j$, and $j$ is followed only by itself.
+    when:
+      construction:
+        - permutations
+        - functions
+        - pins
+    text: The arrows out of $R$ are its identity and $j$, and $j$ is followed only by itself.
   comparable-arrows-everywhere:
-    when: {construction: [permutations, pins, repeated]}
+    when:
+      construction:
+        - permutations
+        - pins
+        - repeated
     text: >-
-      The objects are linearly ordered, any two arrows from an object to a later one are
-      equal, and the arrows from an object to itself form a group.
+      The objects are linearly ordered, any two arrows from an object to a later one are equal, and the
+      arrows from an object to itself form a group.
   infinitely-many-individuals-eventually-everywhere:
-    when: {construction: [permutations, functions, repeated]}
-    text: >-
-      An object $V$, with infinitely many individuals, can be reached from every object.
+    when:
+      construction:
+        - permutations
+        - functions
+        - repeated
+    text: An object $V$, with infinitely many individuals, can be reached from every object.
   no-real-number-structures-at-small-types:
-    when: {construction: [permutations, functions]}
+    when:
+      construction:
+        - permutations
+        - functions
     text: >-
-      At $R$ there are one individual, four propositions, and finitely many entities of each
-      type $e^mt$, the symmetries at $V$ having finitely many orbits on $m$-tuples of
-      individuals. At $V$ the entities are symmetric and finitely pinned; an entity fixed by
-      all the symmetries that fix a finite set $F$ pointwise is pinned by $F$, since a pin can
-      be moved off itself outside $F$, and these symmetries have finitely many orbits on
-      $m$-tuples, so only finitely many entities of each of these types are fixed (write-up
-      analytic-necessitism-instance-by-instance, Lemma 6).
+      At $R$ there are one individual, four propositions, and finitely many entities of each type $e^mt$,
+      the symmetries at $V$ having finitely many orbits on $m$-tuples of individuals. At $V$ the entities
+      are symmetric and finitely pinned; an entity fixed by all the symmetries that fix a finite set $F$
+      pointwise is pinned by $F$, since a pin can be moved off itself outside $F$, and these symmetries
+      have finitely many orbits on $m$-tuples, so only finitely many entities of each of these types are
+      fixed (write-up analytic-necessitism-instance-by-instance, Lemma 6).
   orbit-sequences-of-propositions-within-reach:
-    when: {construction: [permutations, functions]}
+    when:
+      construction:
+        - permutations
+        - functions
     text: >-
-      At $V$, which can be reached from both objects, let $p_n$, for $n\ge2$, be the
-      proposition that $n$ given individuals of different classes are sent to members of one
-      class. Its least pin has $n$ members, so symmetries carry no two of these to one
-      another.
+      At $V$, which can be reached from both objects, let $p_n$, for $n\ge2$, be the proposition that
+      $n$ given individuals of different classes are sent to members of one class. Its least pin has $n$
+      members, so symmetries carry no two of these to one another.
   split-proposition-somewhere:
-    when: {construction: [permutations, pins]}
+    when:
+      construction:
+        - permutations
+        - pins
     text: >-
-      At $V$, the proposition that two given points are sent to members of one class: any
-      permutation can be followed by one that brings the two points into one class and by one
-      that puts them in different classes.
+      At $V$, the proposition that two given points are sent to members of one class: any permutation
+      can be followed by one that brings the two points into one class and by one that puts them in different
+      classes.
   dead-end-arrows-everywhere:
-    when: {construction: functions}
+    when:
+      construction: functions
     text: >-
-      From $R$ the arrow $j$. From $V$ the function with constant value $0$, which every arrow
-      of $V$ leaves unchanged since $0$ is fixed.
+      From $R$ the arrow $j$. From $V$ the function with constant value $0$, which every arrow of $V$
+      leaves unchanged since $0$ is fixed.
   directed-arrows:
-    when: {construction: functions}
+    when:
+      construction: functions
     text: >-
-      Any two arrows out of $V$ have the same composite with the function with constant value
-      $0$, and the two arrows out of $R$ can both be followed to $j$.
+      Any two arrows out of $V$ have the same composite with the function with constant value $0$, and
+      the two arrows out of $R$ can both be followed to $j$.
   directed-arrows-everywhere:
-    when: {construction: functions}
+    when:
+      construction: functions
     text: >-
-      Any two arrows out of $V$ have the same composite with the function with constant value
-      $0$, and the two arrows out of $R$ can both be followed to $j$.
+      Any two arrows out of $V$ have the same composite with the function with constant value $0$, and
+      the two arrows out of $R$ can both be followed to $j$.
   crossing-persistent-propositions-somewhere:
-    when: {construction: functions}
+    when:
+      construction: functions
     text: >-
-      At $V$, for four distinct individuals $a,b,c,d$ other than $0$, the propositions that
-      $f(a)=f(b)$ and that $f(c)=f(d)$: points once identified stay so.
+      At $V$, for four distinct individuals $a,b,c,d$ other than $0$, the propositions that $f(a)=f(b)$
+      and that $f(c)=f(d)$: points once identified stay so.
   one-individual:
-    when: {construction: pins}
-    text: >-
-      There is a single individual at each object.
+    when:
+      construction: pins
+    text: There is a single individual at each object.
   real-number-structure-of-propositions-possible:
-    when: {construction: pins}
+    when:
+      construction: pins
     text: >-
-      At $V$ fix a countable set of points. Continuum many propositions are pinned by it, for
-      instance those saying which of countably many pairs are sent to members of one class.
-      For any set of tuples of these propositions, the relation whose extension at each $h$ is
-      the set of their transports along $h$ is symmetric and pinned by the same set. So the
-      numbers with all their sets can be copied onto these propositions.
+      At $V$ fix a countable set of points. Continuum many propositions are pinned by it, for instance
+      those saying which of countably many pairs are sent to members of one class. For any set of tuples
+      of these propositions, the relation whose extension at each $h$ is the set of their transports along
+      $h$ is symmetric and pinned by the same set. So the numbers with all their sets can be copied onto
+      these propositions.
   no-real-number-structure-of-propositions:
-    when: {construction: pins}
-    text: >-
-      $R$ has four propositions.
+    when:
+      construction: pins
+    text: $R$ has four propositions.
   infinitely-many-propositions:
-    when: {construction: repeated}
-    text: >-
-      At every object, for each $n$, the proposition that one is at the $n$th later object.
+    when:
+      construction: repeated
+    text: At every object, for each $n$, the proposition that one is at the $n$th later object.
   infinitely-many-propositions-everywhere:
-    when: {construction: repeated}
-    text: >-
-      At every object, for each $n$, the proposition that one is at the $n$th later object.
+    when:
+      construction: repeated
+    text: At every object, for each $n$, the proposition that one is at the $n$th later object.
   recurrent-arrow-colouring:
-    when: {construction: repeated}
+    when:
+      construction: repeated
     text: >-
-      Number the objects $R_0,V_0,R_1,V_1,\dots$ in order, and colour an arrow by $\sigma$ of
-      the number of its target, where $\sigma$ is a function from $\mathbb N$ to $\mathbb N$
-      that takes every value infinitely often. The extensions of the entities carried by the
-      colouring depend only on the arrow's target and are sets of entities fixed by the
-      symmetries.
+      Number the objects $R_0,V_0,R_1,V_1,\dots$ in order, and colour an arrow by $\sigma$ of the number
+      of its target, where $\sigma$ is a function from $\mathbb N$ to $\mathbb N$ that takes every value
+      infinitely often. The extensions of the entities carried by the colouring depend only on the arrow's
+      target and are sets of entities fixed by the symmetries.
   individuals-settled-for-analysis:
-    when: {construction: repeated}
+    when:
+      construction: repeated
     text: >-
-      Clause (a): each $R_n$ has one individual. At $V_n$ some finite set pins the zero and
-      successor of a supposed real number structure of individuals, and the symmetries fixing
-      that set would fix its zero and all further numbers; but they fix only finitely many
-      individuals.
+      Clause (a): each $R_n$ has one individual. At $V_n$ some finite set pins the zero and successor
+      of a supposed real number structure of individuals, and the symmetries fixing that set would fix
+      its zero and all further numbers; but they fix only finitely many individuals.
   split-proposition:
-    when: {construction: repeated}
+    when:
+      construction: repeated
     text: >-
-      The proposition that the number of the arrow's target is even, the objects being
-      numbered in order from $0$. It is true at the identity arrow, and every object sees
-      later ones of both kinds.
+      The proposition that the number of the arrow's target is even, the objects being numbered in order
+      from $0$. It is true at the identity arrow, and every object sees later ones of both kinds.
   recurrent-proposition:
-    when: {construction: repeated}
+    when:
+      construction: repeated
     text: >-
-      The proposition that the number of the arrow's target is even, the objects being
-      numbered in order from $0$. It is true at the identity arrow, and every object sees
-      later ones of both kinds.
-  full-actual-extensions: >-
-    The actual extension is arbitrary and independent of the later ones.
+      The proposition that the number of the arrow's target is even, the objects being numbered in order
+      from $0$. It is true at the identity arrow, and every object sees later ones of both kinds.
+  full-actual-extensions: The actual extension is arbitrary and independent of the later ones.
   pure-named-constant: >-
-    Every relational constant denotes the top element of its type or, at the value *pins*, the
-    bottom element.
+    Every relational constant denotes the top element of its type or, at the value *pins*, the bottom
+    element.
   isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. The actual extension
-    is arbitrary and independent of the later ones, which may be empty, the empty extension
-    being symmetric.
-  nonidentity-arrow: >-
-    There is an arrow to another object.
+    There are no arrows back to the root, whose only loop is its identity. The actual extension is arbitrary
+    and independent of the later ones, which may be empty, the empty extension being symmetric.
+  nonidentity-arrow: There is an arrow to another object.
   haecceity-disjunctions-here: >-
-    Each later object is entered by one arrow, which its symmetries leave unchanged, so $h\cdot
-    E$ is unchanged by them.
+    Each later object is entered by one arrow, which its symmetries leave unchanged, so $h\cdot E$ is
+    unchanged by them.
   union-closed-domains-here: >-
-    The extensions are independent, arbitrary at $R$ and unchanged by the symmetries at later
-    objects; unions preserve this.
+    The extensions are independent, arbitrary at $R$ and unchanged by the symmetries at later objects;
+    unions preserve this.
   finitely-many-actual-individuals: >-
-    There is one individual at the root (at $R_0$, in the setting where the objects are
-    repeated).
+    There is one individual at the root (at $R_0$, in the setting where the objects are repeated).
   finitely-many-actual-propositions:
-    when: {construction: [permutations, functions, pins]}
-    text: >-
-      The arrows out of $R$ are its identity and $j$, so there are four propositions.
+    when:
+      construction:
+        - permutations
+        - functions
+        - pins
+    text: The arrows out of $R$ are its identity and $j$, so there are four propositions.
   infinitely-many-individuals-somewhere:
-    when: {construction: [permutations, functions, repeated]}
+    when:
+      construction:
+        - permutations
+        - functions
+        - repeated
     text: >-
-      $V$ (or $V_0$) has infinitely many individuals. The entity whose extension at every
-      arrow is the set of properties with finite actual extension at its target is symmetric
-      and needs no pin.
+      $V$ (or $V_0$) has infinitely many individuals. The entity whose extension at every arrow is the
+      set of properties with finite actual extension at its target is symmetric and needs no pin.
   finitely-many-propositional-atoms:
-    when: {construction: [permutations, functions, pins]}
-    text: >-
-      There are two arrows out of $R$, its identity and $j$, and so two atoms.
+    when:
+      construction:
+        - permutations
+        - functions
+        - pins
+    text: There are two arrows out of $R$, its identity and $j$, and so two atoms.
   well-founded-layers:
-    when: {construction: [permutations, pins]}
-    text: >-
-      Give $R$ rank 1 and $V$ rank 0. The arrows from $V$ to itself are permutations.
+    when:
+      construction:
+        - permutations
+        - pins
+    text: Give $R$ rank 1 and $V$ rank 0. The arrows from $V$ to itself are permutations.
   truth-regained-after-losses-somewhere:
-    when: {construction: functions}
+    when:
+      construction: functions
     text: >-
-      At $V$, take $p$ to say that two given individuals go to distinct members of one class.
-      From a $p$-world a function sends them to different classes and identifies two others
-      that are distinct: the truth that these are distinct is lost for good, and a further
-      function brings the first two into one class again, still distinct.
+      At $V$, take $p$ to say that two given individuals go to distinct members of one class. From a $p$-world
+      a function sends them to different classes and identifies two others that are distinct: the truth
+      that these are distinct is lost for good, and a further function brings the first two into one class
+      again, still distinct.
+arguments:
+  - id: entrance
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: >-
+      At the root the current and invariant extensions admit separate orbit atoms and every current selector
+      graph. Root-only truth vanishes on entry. No selecting operation can give incompatible outputs to
+      inputs with the same entrance image.
+    holds:
+      - relational-choice-r
+      - atomicity-r
+      - vanishing-actuality
+      - everything-entails-its-nd-necessity
+    fails:
+      - functional-choice-r
+  - id: finite-pins
+    when:
+      construction:
+        - permutations
+        - functions
+        - repeated
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: >-
+      Moving the noncommon parts of two pins forces the chosen spelling at the successor to forget a fresh
+      class.
+    fails:
+      - necessary-transversal-r
+  - id: countable-pins
+    when:
+      construction: pins
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: pinned-permutation-root
+    text: >-
+      Even a countable pin can be moved off one prescribed class without disturbing the common part.
+    fails:
+      - necessary-transversal-r
+  - id: invertible
+    when:
+      construction:
+        - permutations
+        - pins
+        - repeated
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: Each site can test its own loops, where every current truth can be recovered by inversion.
+    holds:
+      - necessary-vicinity
+  - id: functions
+    when:
+      construction: functions
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: >-
+      Zero-fixing functions amalgamate disjoint pin prescriptions, giving joins and inextensible spellings
+      at the successor. At the root use exact images.
+    holds:
+      - necessary-boolean-completeness-r
+      - necessary-inextensible-comprehension-r
+  - id: single-step
+    when:
+      construction:
+        - permutations
+        - functions
+        - pins
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: >-
+      Every true scalar at the isolated root has one constant bit on its entire future. Either it remains
+      true, or after entry it cannot return.
+    holds:
+      - grz
+  - id: repeated
+    when:
+      construction: repeated
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: dense-pivot-cuts-with-class-labels
+    text: >-
+      Every later point sees another copy of the entire initial interpretation, with the same names.
+    holds:
+      - signature-b-r

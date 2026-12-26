@@ -5,11 +5,11 @@
  "description": "What a family of models written as arguments would otherwise copy: a definition with {{parameter}} slots that each member fills, named conditions stated in prose, and shared arguments, arguments that apply to every member whose settings match `when` and that meets every condition in `requires`. Kept in topics/<topic>/groups/<id>.yaml. Members stay in their own files and name the group. Nothing is inherited by default, and the engine never sees a group: the build expands each member's shared arguments into its arguments before flattening.",
  "type": "object",
  "additionalProperties": false,
- "required": ["id", "name", "definition", "parameters", "arguments"],
+ "required": ["id", "name", "parameters", "arguments"],
  "properties": {
   "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Equals the file stem."},
   "name": {"type": "string", "minLength": 1},
-  "definition": {"type": "string", "minLength": 1, "description": "The construction the members share. {{name}} marks where a parameter's setting goes; a member may add text of its own after it."},
+  "definition": {"type": "string", "minLength": 1, "description": "The construction the members share; left out when they share a method but each says in full what it is. {{name}} marks where a parameter's setting goes; a member may add text of its own after it."},
   "parameters": {
    "type": "object",
    "description": "The ways members differ. A parameter with named values is set to one of them, or to {text: ...} for prose of the member's own, which no `when` matches; a parameter without is a prose slot.",

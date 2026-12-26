@@ -1,136 +1,134 @@
 id: surjective-column-actions-with-spare-isomorphic-preimages
 name: Surjective column actions with spare isomorphic preimages
+group: incoming-symmetric-ideally-full
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Surjective column actions with spare isomorphic
-  preimages, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Surjective column actions with spare isomorphic
+    preimages, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A one-object [[symmetric-ideally-full|symmetric ideally-full model]] on individuals arranged in
-  columns, some of which consist of pairs. Its purpose is to have □BF, □Weakly Rigid Weak Rigidity
-  and □Weakly Inextensible Comprehension without Inextensible Comprehension. An arrow can put a
-  single column inside a column of pairs in a way that no finite set determines, and a later arrow
-  that merges each pair recovers the original column, which defeats Inextensible Comprehension.
+  A one-object [[symmetric-ideally-full|symmetric ideally-full model]] on individuals arranged in columns,
+  some of which consist of pairs. Its purpose is to have □BF, □Weakly Rigid Weak Rigidity and □Weakly
+  Inextensible Comprehension without Inextensible Comprehension. An arrow can put a single column inside
+  a column of pairs in a way that no finite set determines, and a later arrow that merges each pair recovers
+  the original column, which defeats Inextensible Comprehension.
 definition: >-
-  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals are
-  arranged in countably many *single* columns, each a copy of $\mathbb N$, and countably many
-  *double* columns, each a copy of $\mathbb N\times\{0,1\}$, so that a double column has a pair at
-  each number. An arrow sends each column into a column, possibly several into the same one. A
-  single column goes bijectively onto a single column, or into a double column by selecting one
-  member of each pair. A double column goes bijectively onto a double column with pairs going to
-  pairs, or has each pair collapsed, its image being a single column or a selection of one member
-  from each pair of a double column. In every case the numbers may be permuted. In addition, every
-  column must be the image of at least one column of its own kind under a bijection. So arrows are
-  surjective, but the restriction of an arrow to one column need not be.
+  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals are arranged in
+  countably many *single* columns, each a copy of $\mathbb N$, and countably many *double* columns, each
+  a copy of $\mathbb N\times\{0,1\}$, so that a double column has a pair at each number. An arrow sends
+  each column into a column, possibly several into the same one. A single column goes bijectively onto
+  a single column, or into a double column by selecting one member of each pair. A double column goes
+  bijectively onto a double column with pairs going to pairs, or has each pair collapsed, its image being
+  a single column or a selection of one member from each pair of a double column. In every case the numbers
+  may be permuted. In addition, every column must be the image of at least one column of its own kind
+  under a bijection. So arrows are surjective, but the restriction of an arrow to one column need not
+  be.
 
 
-  The symmetries are the permutations of the individuals that permute the columns and respect
-  pairs. A relational entity is admitted if and only if it is symmetric and [[pinning|pinned
-  down]] by finitely many individuals. Evaluation is at the identity. There are no individual
-  constants, and relational constants denote the universal relation.
-sigma_scope: The empty signature or any purely relational signature Σ, with every nonlogical relation
-  constant interpreted by top at its type.
+  The symmetries are the permutations of the individuals that permute the columns and respect pairs. A
+  relational entity is admitted if and only if it is symmetric and [[pinning|pinned down]] by finitely
+  many individuals. Evaluation is at the identity. There are no individual constants, and relational constants
+  denote the universal relation.
+sigma_scope: >-
+  The empty signature or any purely relational signature Σ, with every nonlogical relation constant interpreted
+  by top at its type.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-weakly-inextensible-comprehension-r
-  - weakly-rigid-weak-rigidity-r
-  fails:
-  - inextensible-comprehension-r
-  writeup: surjective-column-actions-with-spare-isomorphic-preimages
-  text: Necessary Barcan at every type, necessary Weakly Inextensible Comprehension and necessary weak
-    rigidity of weak rigidity hold simultaneously, while Inextensible Comprehension fails for a single
-    column of individuals.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-weakly-inextensible-comprehension-r
+      - weakly-rigid-weak-rigidity-r
+    fails:
+      - inextensible-comprehension-r
+    writeup: surjective-column-actions-with-spare-isomorphic-preimages
+    text: >-
+      Necessary Barcan at every type, necessary Weakly Inextensible Comprehension and necessary weak rigidity
+      of weak rigidity hold simultaneously, while Inextensible Comprehension fails for a single column
+      of individuals.
 meets:
-  one-object-action-model: >-
-    There is one object, by definition.
-  infinitely-many-individuals: >-
-    By definition.
-  infinitely-many-individuals-everywhere: >-
-    There is one object, with infinitely many individuals.
+  one-object-action-model: There is one object, by definition.
+  infinitely-many-individuals: By definition.
+  infinitely-many-individuals-everywhere: There is one object, with infinitely many individuals.
   symmetric-domains: >-
-    By definition the admitted entities are symmetric and pinned down by finitely many
-    individuals, and the symmetries are themselves arrows.
+    By definition the admitted entities are symmetric and pinned down by finitely many individuals, and
+    the symmetries are themselves arrows.
   finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    individuals; arrows agreeing on such a set transport the entity alike, since they still
-    agree on it after any further arrow.
-  construction-individuals: >-
-    The individuals are the points on which the arrows act.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals;
+    arrows agreeing on such a set transport the entity alike, since they still agree on it after any further
+    arrow.
+  construction-individuals: The individuals are the points on which the arrows act.
   invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target is pinned down
-    by the empty set, and it is symmetric when its values are closed under the symmetries.
-    Identity of entities is literal.
+    An intension whose extension at an arrow depends only on the arrow's target is pinned down by the
+    empty set, and it is symmetric when its values are closed under the symmetries. Identity of entities
+    is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-    admitted. Identity is literal.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted. Identity is
+    literal.
   infinitely-many-propositions: >-
-    For an individual $x$ of a column, the propositions "$x$ and $y$ are sent to one column" for
-    individuals $y$ of different other columns.
+    For an individual $x$ of a column, the propositions "$x$ and $y$ are sent to one column" for individuals
+    $y$ of different other columns.
   infinitely-many-propositions-everywhere: >-
-    For an individual $x$ of a column, the propositions "$x$ and $y$ are sent to one column" for
-    individuals $y$ of different other columns.
+    For an individual $x$ of a column, the propositions "$x$ and $y$ are sent to one column" for individuals
+    $y$ of different other columns.
   split-proposition: >-
-    That a given individual $a$ is sent into a single column. After every arrow, whether the
-    image of $a$ is in a single column or in a double one, a further arrow can send it into a
-    single column, and a further arrow can send it into a double one.
+    That a given individual $a$ is sent into a single column. After every arrow, whether the image of
+    $a$ is in a single column or in a double one, a further arrow can send it into a single column, and
+    a further arrow can send it into a double one.
   disjoint-persistent-propositions: >-
-    For individuals $x,y$ of different single columns, that they are sent to one individual, and
-    that they are sent to individuals of one column with different numbers. An arrow acts on the
-    numbers of a column by a bijection, so each proposition stays true once true.
+    For individuals $x,y$ of different single columns, that they are sent to one individual, and that
+    they are sent to individuals of one column with different numbers. An arrow acts on the numbers of
+    a column by a bijection, so each proposition stays true once true.
   moved-instances: >-
-    Fix an individual $a$ and let $F$ be the property of lying outside the column of $a$. Given
-    $N$, some arrow $h$ sends the column of $a$ and all columns that meet $N$ into one column
-    $K$. The extension of $F$ at $h$ is the set of individuals outside $K$, and each of these is
-    moved by a symmetry that fixes every member of $K$, and so all of $h[N]$.
+    Fix an individual $a$ and let $F$ be the property of lying outside the column of $a$. Given $N$, some
+    arrow $h$ sends the column of $a$ and all columns that meet $N$ into one column $K$. The extension
+    of $F$ at $h$ is the set of individuals outside $K$, and each of these is moved by a symmetry that
+    fixes every member of $K$, and so all of $h[N]$.
   no-atoms-anywhere: >-
-    Given an arrow in a proposition pinned down by $N$, take two single columns that do not meet
-    $N$. An arrow with the same values on $N$ may send them into one column or into two, so the
-    proposition that they are sent into one column divides the given one.
+    Given an arrow in a proposition pinned down by $N$, take two single columns that do not meet $N$.
+    An arrow with the same values on $N$ may send them into one column or into two, so the proposition
+    that they are sent into one column divides the given one.
   section-arrows: >-
-    Take $k^{\prime}=k$. For each column that meets $T$ choose a column that $k$ maps
-    bijectively onto it, and let $\sigma$ map the former onto the latter by the inverse
-    bijection. This is allowed on these finitely many columns, and extends to an arrow.
+    Take $k^{\prime}=k$. For each column that meets $T$ choose a column that $k$ maps bijectively onto
+    it, and let $\sigma$ map the former onto the latter by the inverse bijection. This is allowed on these
+    finitely many columns, and extends to an arrow.
   few-fixed-entities: >-
-    Take $F_0=\varnothing$. An individual fixed by the symmetries fixing $F$ is a member of $F$
-    or the partner of one in a double column. We may suppose that $F$ contains the partners of
-    its members. Let $Y$ be a proposition, or an entity of type $e^mt$, fixed by those
-    symmetries, with pin $N\supseteq F$, which we may suppose closed under partners. *$F$ is a
-    pin of $Y$.* Suppose first that $h$ and $k$ agree on $F$ and that, in each column that meets
-    $F$, no number occurring among the images under $h$ of the members of $N\setminus F$ in that
-    column occurs among their images under $k$. (On such a column $h$ and $k$ have the same
-    target column and act in the same way, bijectively, by selecting a member of each pair, or
-    by collapsing pairs, since that can be read off from the images of a member of $F$ and its
-    partner.) Then there is a symmetry $\pi$ fixing $F$ that moves $N\setminus F$ off $N$,
-    within the columns that meet $F$ and by moving the other columns to fresh ones, and an arrow
-    $a$ that agrees with $h$ on $N$ and with $k\circ\pi^{-1}$ on $\pi[N]$: on a column that
-    meets $F$ the two prescriptions involve different numbers in the source and in the target,
-    except on $F$, where they agree. Since $\pi\cdot Y=Y$, $Y$ has the same extension at
-    $a\circ\pi$ as at $a$, and so the same at $k$ as at $h$. Now if $h$ and $k$ are any arrows
-    that agree on $F$, some third arrow agrees with both on $F$ and stands in this relation to
-    each of them, since only finitely many numbers have to be avoided. So $Y$ has the same
-    extension at $h$ and $k$. *Finiteness.* Up to symmetry the restriction of an arrow to $F$ is
-    given by which members of $F$ go to one individual, to one pair, to one number or to one
-    column, and by the kinds of the columns: finitely many cases. In each, the extension of $Y$
-    is closed under the symmetries that fix the image of $F$, which have finitely many orbits on
-    $m$-tuples of individuals.
+    Take $F_0=\varnothing$. An individual fixed by the symmetries fixing $F$ is a member of $F$ or the
+    partner of one in a double column. We may suppose that $F$ contains the partners of its members. Let
+    $Y$ be a proposition, or an entity of type $e^mt$, fixed by those symmetries, with pin $N\supseteq
+    F$, which we may suppose closed under partners. *$F$ is a pin of $Y$.* Suppose first that $h$ and
+    $k$ agree on $F$ and that, in each column that meets $F$, no number occurring among the images under
+    $h$ of the members of $N\setminus F$ in that column occurs among their images under $k$. (On such
+    a column $h$ and $k$ have the same target column and act in the same way, bijectively, by selecting
+    a member of each pair, or by collapsing pairs, since that can be read off from the images of a member
+    of $F$ and its partner.) Then there is a symmetry $\pi$ fixing $F$ that moves $N\setminus F$ off $N$,
+    within the columns that meet $F$ and by moving the other columns to fresh ones, and an arrow $a$ that
+    agrees with $h$ on $N$ and with $k\circ\pi^{-1}$ on $\pi[N]$: on a column that meets $F$ the two prescriptions
+    involve different numbers in the source and in the target, except on $F$, where they agree. Since
+    $\pi\cdot Y=Y$, $Y$ has the same extension at $a\circ\pi$ as at $a$, and so the same at $k$ as at
+    $h$. Now if $h$ and $k$ are any arrows that agree on $F$, some third arrow agrees with both on $F$
+    and stands in this relation to each of them, since only finitely many numbers have to be avoided.
+    So $Y$ has the same extension at $h$ and $k$. *Finiteness.* Up to symmetry the restriction of an arrow
+    to $F$ is given by which members of $F$ go to one individual, to one pair, to one number or to one
+    column, and by the kinds of the columns: finitely many cases. In each, the extension of $Y$ is closed
+    under the symmetries that fix the image of $F$, which have finitely many orbits on $m$-tuples of individuals.
   orbit-sequence-of-propositions: >-
-    Let $p_n$ be the proposition that $n$ given individuals of different single columns are all
-    sent to one column, for $n\ge2$. A symmetry carries it to the like proposition about another
-    $n$ individuals.
+    Let $p_n$ be the proposition that $n$ given individuals of different single columns are all sent to
+    one column, for $n\ge2$. A symmetry carries it to the like proposition about another $n$ individuals.
   sigma-top: >-
-    There are no individual constants, and every relational constant denotes the universal
-    relation of its type.
+    There are no individual constants, and every relational constant denotes the universal relation of
+    its type.

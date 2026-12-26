@@ -1,123 +1,117 @@
 id: cofinally-invariant-subtrees
 name: Word trees with eventually invariant subtrees
+group: invariance-conditions-on-words
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice without Modal Well-Ordering on
-  a tree of words, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice without Modal Well-Ordering on
+    a tree of words, 24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A restriction of a full model on a free monoid, compare [[full-free-monoid-glued-constants]], by
-  an involution of the individuals. It combines Logical Necessity, Relational Choice and Strong
-  Atomicity with the failure of Intensional Choice. Every actual extension is available, so
-  choices at one world can always be made. But after almost all designated letters an entity is
-  fixed by the involution, so nothing can necessarily select one member of an unordered pair.
-group: invariance-conditions-on-words
-settings:
-  construction: >-
-    There is one object. The individuals form an infinite set $D$, large enough to give distinct
-    names to the individual constants, and $h$ is the involution of $D$ exchanging two elements
-    $1$ and $2$. The letters are the *designated* letters $b_0,b_1,\dots$, which send every
-    individual to a fixed element $0\neq1,2$, and a letter $(f,j)$ for each function $f:D\to D$
-    and each $j$ in a large index set, which acts on individuals as $f$. Extend $h$ to every
-    relational type: $hX$ has as actual extension the image under $h$ of that of $X$, has the
-    same transport as $X$ along each $b_n$, and along $(f,j)$ has the transport of $X$ along
-    $(f\circ h,j)$. An entity $X$ is admitted when, for every word $w$, its transport along $w$
-    and then $b_n$ is fixed by $h$ for all but finitely many $n$. The constants of Σ are
-    [[gluing|glued]]: individual constants denote distinct individuals, and each pure formula
-    and matching list of constants with a falsifying tuple has a letter $(f,j)$ of its own,
-    along which the constants take those values. Evaluate at the identity.
+  A restriction of a full model on a free monoid, compare [[full-free-monoid-glued-constants]], by an
+  involution of the individuals. It combines Logical Necessity, Relational Choice and Strong Atomicity
+  with the failure of Intensional Choice. Every actual extension is available, so choices at one world
+  can always be made. But after almost all designated letters an entity is fixed by the involution, so
+  nothing can necessarily select one member of an unordered pair.
 sigma_scope: any Σ
+definition: >-
+  An entity of relational type is given by an extension at each arrow out, and transport is precomposition;
+  the arrows are words in a free monoid, letters being read from the first traversed to the last. Every
+  set of tuples is an actual extension. There is one object. The individuals form an infinite set $D$,
+  large enough to give distinct names to the individual constants, and $h$ is the involution of $D$ exchanging
+  two elements $1$ and $2$. The letters are the *designated* letters $b_0,b_1,\dots$, which send every
+  individual to a fixed element $0\neq1,2$, and a letter $(f,j)$ for each function $f:D\to D$ and each
+  $j$ in a large index set, which acts on individuals as $f$. Extend $h$ to every relational type: $hX$
+  has as actual extension the image under $h$ of that of $X$, has the same transport as $X$ along each
+  $b_n$, and along $(f,j)$ has the transport of $X$ along $(f\circ h,j)$. An entity $X$ is admitted when,
+  for every word $w$, its transport along $w$ and then $b_n$ is fixed by $h$ for all but finitely many
+  $n$. The constants of Σ are [[gluing|glued]]: individual constants denote distinct individuals, and
+  each pure formula and matching list of constants with a falsifying tuple has a letter $(f,j)$ of its
+  own, along which the constants take those values. Evaluate at the identity.
 meets:
   one-object-action-model: >-
-    There is one object. An entity assigns an extension to each word, and entities are
-    compared exactly.
+    There is one object. An entity assigns an extension to each word, and entities are compared exactly.
   extensionally-full: >-
-    An entity with any actual extension and empty extensions at all other words is admitted,
-    since its transport along any letter is empty and so fixed by $h$.
+    An entity with any actual extension and empty extensions at all other words is admitted, since its
+    transport along any letter is empty and so fixed by $h$.
   infinitely-many-propositions: >-
-    For each word, the proposition true at that word only. Its transports along almost all the
-    letters $b_n$, after any word, are empty.
+    For each word, the proposition true at that word only. Its transports along almost all the letters
+    $b_n$, after any word, are empty.
   infinitely-many-propositions-everywhere: >-
-    For each word, the proposition true at that word only. Its transports along almost all the
-    letters $b_n$, after any word, are empty.
-  infinitely-many-individuals: >-
-    The infinite set $D$.
-  infinitely-many-individuals-everywhere: >-
-    The infinite set $D$.
+    For each word, the proposition true at that word only. Its transports along almost all the letters
+    $b_n$, after any word, are empty.
+  infinitely-many-individuals: The infinite set $D$.
+  infinitely-many-individuals-everywhere: The infinite set $D$.
   finite-extension-properties-everywhere: >-
-    By extensional fullness at every object: the property of having a finite extension there
-    is the actual extension of an entity, and the singleton of an entity is available, so
-    identity is literal.
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
   split-proposition: >-
-    The arrow is a word of even length. It is admitted, since $h$ only replaces letters
-    $(f,j)$ by others and so preserves length; and one more letter changes its truth value.
+    The arrow is a word of even length. It is admitted, since $h$ only replaces letters $(f,j)$ by others
+    and so preserves length; and one more letter changes its truth value.
   recurrent-proposition: >-
-    The arrow is a word of even length. It is admitted, since $h$ only replaces letters
-    $(f,j)$ by others and so preserves length. It is true at the identity, false after one
-    more letter and true after another.
+    The arrow is a word of even length. It is admitted, since $h$ only replaces letters $(f,j)$ by others
+    and so preserves length. It is true at the identity, false after one more letter and true after another.
   identity-singletons: >-
-    The proposition true at the empty word only is admitted, its transport along any letter
-    being empty.
-  unique-retractions-everywhere: >-
-    The arrows form a free monoid, so only the identity has a left inverse.
+    The proposition true at the empty word only is admitted, its transport along any letter being empty.
+  unique-retractions-everywhere: The arrows form a free monoid, so only the identity has a left inverse.
   actual-world-isolated-everywhere: >-
-    Take the proposition true at the empty word alone. Its transport along any nonempty word is
-    empty, hence fixed by $h$, so it is admitted; and no nonempty word can be continued to the
-    empty one. There is one object.
+    Take the proposition true at the empty word alone. Its transport along any nonempty word is empty,
+    hence fixed by $h$, so it is admitted; and no nonempty word can be continued to the empty one. There
+    is one object.
   exact-image-tests-everywhere: >-
-    The relation that holds of everything, except that it lacks $\bar y$ at one word $v$, is
-    admitted. After a word $w$ and then $b_n$ its transport still differs from the universal
-    relation only if $v$ begins with $w$ and then $b_n$, which for a given $w$ happens for at
-    most one $n$; and the universal relation is fixed by $h$. There is one object.
+    The relation that holds of everything, except that it lacks $\bar y$ at one word $v$, is admitted.
+    After a word $w$ and then $b_n$ its transport still differs from the universal relation only if $v$
+    begins with $w$ and then $b_n$, which for a given $w$ happens for at most one $n$; and the universal
+    relation is fixed by $h$. There is one object.
   countable-family-without-join: >-
-    Let $f$ be a function for which $f\circ h\neq f$, and $j$ an index. Let $p_n$ be true only
-    at the word $b_n$ followed by $(f,j)$. The transport of an admitted entity along $b_n$ is
-    fixed by $h$ for all but finitely many $n$, so a proposition $z$ entailed by every $p_n$ is
-    true, for some $m$, at $b_m$ followed by $(f\circ h,j)$. Let $r$ be true only there. Both
-    kinds of proposition are admitted, since only one of the $b_n$ is concerned. Any set of
-    tuples may be the actual extension of an admitted entity here, so the property and the
-    pairing with numerals are in the domain.
+    Let $f$ be a function for which $f\circ h\neq f$, and $j$ an index. Let $p_n$ be true only at the
+    word $b_n$ followed by $(f,j)$. The transport of an admitted entity along $b_n$ is fixed by $h$ for
+    all but finitely many $n$, so a proposition $z$ entailed by every $p_n$ is true, for some $m$, at
+    $b_m$ followed by $(f\circ h,j)$. Let $r$ be true only there. Both kinds of proposition are admitted,
+    since only one of the $b_n$ is concerned. Any set of tuples may be the actual extension of an admitted
+    entity here, so the property and the pairing with numerals are in the domain.
   isolated-incomparable-arrows: >-
-    Take two one-letter words $b_0$ and $b_1$. A proposition true at one of them alone is
-    admitted, since its transport along $w$ followed by $b_n$ is fixed by $h$ in every case: it
-    is either bottom or true at the identity alone.
+    Take two one-letter words $b_0$ and $b_1$. A proposition true at one of them alone is admitted, since
+    its transport along $w$ followed by $b_n$ is fixed by $h$ in every case: it is either bottom or true
+    at the identity alone.
   onto-relational-transports-everywhere: >-
-    It is enough to consider one letter. Given a relation $Y$, let $X$ have $Y$ as its transport
-    along that letter and empty extensions elsewhere; if the letter is some $b_n$ it is the one
-    exception allowed.
+    It is enough to consider one letter. Given a relation $Y$, let $X$ have $Y$ as its transport along
+    that letter and empty extensions elsewhere; if the letter is some $b_n$ it is the one exception allowed.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - logical-necessity-r
-  - relational-choice-r
-  - strong-atomicity-r
-  fails:
-  - intensional-choice-r
-  writeup: cofinally-invariant-subtrees
-  text: The construction verifies Logical Necessity, Relational Choice, Strong Atomicity. It refutes
-    Intensional Choice.
-- id: collapsing-letter
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails:
-  - barcan-r
-  text: >-
-    BF fails at type $e$. Let $X$ be the property that holds of every individual at every
-    word, except that at the one-letter word $b_0$ it holds of $0$ only. It is admitted: its
-    transport along $b_0$ is exceptional, but that is one letter, and its transports along any
-    word and then $b_n$, except along $b_0$ itself, hold of everything at every word and are
-    fixed by $h$. Every individual necessarily has $X$, since $b_0$ sends it to $0$. But at
-    $b_0$ not every individual has it.
+  - id: construction
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - relational-choice-r
+      - strong-atomicity-r
+    fails:
+      - intensional-choice-r
+    writeup: cofinally-invariant-subtrees
+    text: >-
+      The construction verifies Logical Necessity, Relational Choice, Strong Atomicity. It refutes Intensional
+      Choice.
+  - id: collapsing-letter
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - barcan-r
+    text: >-
+      BF fails at type $e$. Let $X$ be the property that holds of every individual at every word, except
+      that at the one-letter word $b_0$ it holds of $0$ only. It is admitted: its transport along $b_0$
+      is exceptional, but that is one letter, and its transports along any word and then $b_n$, except
+      along $b_0$ itself, hold of everything at every word and are fixed by $h$. Every individual necessarily
+      has $X$, since $b_0$ sends it to $0$. But at $b_0$ not every individual has it.

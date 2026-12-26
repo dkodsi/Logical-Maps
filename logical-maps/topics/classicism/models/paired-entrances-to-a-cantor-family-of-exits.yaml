@@ -1,110 +1,101 @@
 id: paired-entrances-to-a-cantor-family-of-exits
 name: Paired entrances to a Cantor family of exits
+group: entities-supported-by-clopen-partitions
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - Original paired entrance construction, independent mathematical review by OpenAI Codex, prompted
-    by Daniel Kodsi, 25 December 2026
+    - >-
+      Original paired entrance construction, independent mathematical review by OpenAI Codex, prompted
+      by Daniel Kodsi, 25 December 2026
   date: '2026-12-25'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Paired entrances to a Cantor family of exits, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Paired entrances to a Cantor family of exits, 25 December
+    2026.
 source_names:
-- Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Appendix D, action models
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, action models
 purpose: >-
-  An object $v$ whose propositions are, apart from its own truth value, clopen sets of arrows, with a paired
-  family of entrances added in front. It is designed to give Strong Atomicity at $r$ and necessary Barcan
-  although Atomicity for propositions fails at $v$: the unmatched arrow of each pair supplies atoms at $r$,
-  and the symmetries at $v$ leave a clopen set with no atom below it.
-group: entrances-indexed-by-nonisolated-points
-settings:
-  construction: >-
-    There is one individual, and $o$ is an [[terminals|extensionalist sink]] with unrestricted
-    domains. An object $v$ has an arrow $h_x$ to $o$ for each point $x$ of Cantor space $K$, and an
-    object $w$ has one arrow $b$ to $o$. The evaluation object $r$ has one arrow $a$ to $v$ and, for
-    each $x$, two arrows $s_x$ and $u_x$ to $w$; following $u_x$ by $b$ is the same as following $a$
-    by $h_x$, and there are no other identifications. Entities at $w$ are unrestricted. An entity of
-    relational type at $v$ must be [[external-support|supported]] by a partition of $K$ into
-    finitely many clopen sets: it is invariant under every homeomorphism of $K$ preserving each
-    cell, acting on the points and the arguments together. An entity at $r$ has an arbitrary actual
-    extension and arbitrary compatible transports to $v$ and $w$, except that its transports along
-    $s_x$ and $u_x$ must be equal for all but finitely many $x$. Relational constants of Σ denote
-    top, and individual constants the one individual.
+  An object $v$ whose propositions are, apart from its own truth value, clopen sets of arrows, with a
+  paired family of entrances added in front. It is designed to give Strong Atomicity at $r$ and necessary
+  Barcan although Atomicity for propositions fails at $v$: the unmatched arrow of each pair supplies atoms
+  at $r$, and the symmetries at $v$ leave a clopen set with no atom below it.
 sigma_scope: any Σ
+definition: >-
+  There is one individual, and $o$ is an [[terminals|extensionalist sink]] with unrestricted domains.
+  An object $v$ has an arrow $h_x$ to $o$ for each point $x$ of Cantor space $K$, and an object $w$ has
+  one arrow $b$ to $o$. The evaluation object $r$ has one arrow $a$ to $v$ and, for each $x$, two arrows
+  $s_x$ and $u_x$ to $w$; following $u_x$ by $b$ is the same as following $a$ by $h_x$, and there are
+  no other identifications. Entities at $w$ are unrestricted. An entity of relational type at $v$ must
+  be [[external-support|supported]] by a partition of $K$ into finitely many clopen sets: it is invariant
+  under every homeomorphism of $K$ preserving each cell, acting on the points and the arguments together.
+  An entity at $r$ has an arbitrary actual extension and arbitrary compatible transports to $v$ and $w$,
+  except that its transports along $s_x$ and $u_x$ must be equal for all but finitely many $x$. Relational
+  constants of Σ denote top, and individual constants the one individual.
 meets:
-  one-individual: >-
-    There is one individual at every object.
+  one-individual: There is one individual at every object.
   sigma-top: >-
-    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
-    one individual, so a sentence it occurs in is equivalent at every world to its universal
-    generalization, and the arguments using this condition are unaffected.
-  dead-end-arrows-everywhere: >-
-    Every object reaches the sink $o$.
-  maximal-partial-order-everywhere: >-
-    There are no loops but identities and no returns.
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the one
+    individual, so a sentence it occurs in is equivalent at every world to its universal generalization,
+    and the arguments using this condition are unaffected.
+  dead-end-arrows-everywhere: Every object reaches the sink $o$.
+  maximal-partial-order-everywhere: There are no loops but identities and no returns.
   identity-singletons: >-
     The proposition true at the identity alone is false on every indexed family, so it is admitted.
-  unique-retractions-everywhere: >-
-    Only identities have retractions.
-  disjoint-persistent-propositions: >-
-    $\{bs_x\}$ and $\{bs_y\}$ for $x\ne y$.
-  actual-world-isolated: >-
-    $\{1_r\}$.
-  boundedly-many-propositions-somewhere: >-
-    There are just two propositions at $o$.
-  infinitely-many-propositions: >-
-    $\{bs_x\}$ for each $x$.
+  unique-retractions-everywhere: Only identities have retractions.
+  disjoint-persistent-propositions: $\{bs_x\}$ and $\{bs_y\}$ for $x\ne y$.
+  actual-world-isolated: $\{1_r\}$.
+  boundedly-many-propositions-somewhere: There are just two propositions at $o$.
+  infinitely-many-propositions: $\{bs_x\}$ for each $x$.
   actual-world-isolated-everywhere: >-
-    At each object take the proposition true at the identity alone. It is admitted, its
-    transports being empty and its truth value unaffected by homeomorphisms. No arrow but an
-    identity leads back to an object already left.
-  full-actual-extensions: >-
-    An entity at $r$ has an arbitrary actual extension.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At each object take the proposition true at the identity alone. It is admitted, its transports being
+    empty and its truth value unaffected by homeomorphisms. No arrow but an identity leads back to an
+    object already left.
+  full-actual-extensions: An entity at $r$ has an arbitrary actual extension.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Take distinct points $x_0,x_1,\dots$ of the index space and let $p_i$ be true only at the
-    entrance $s_{x_i}$ (one member of a pair). Outside finitely many points an admitted entity
-    does not distinguish the two members of a pair, so a proposition entailed by every $p_i$ is
-    true at $u_{x_i}$ for some $i$; let $r$ be true there only. Any set of tuples may be the
-    actual extension of an admitted entity here, so the property and the pairing with numerals
-    are in the domain.
+    Take distinct points $x_0,x_1,\dots$ of the index space and let $p_i$ be true only at the entrance
+    $s_{x_i}$ (one member of a pair). Outside finitely many points an admitted entity does not distinguish
+    the two members of a pair, so a proposition entailed by every $p_i$ is true at $u_{x_i}$ for some
+    $i$; let $r$ be true there only. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At $r$, $w$ and $o$ every set of tuples is an
-    actual extension. At $v$ the group is that of the homeomorphisms of $K$, which fix $v$ and
-    its identity arrow, with the subgroups preserving each cell of a finite clopen partition; a
-    set of tuples with such a support is the actual extension of the entity that is empty at
-    every $h_x$.
+    Take the universe itself at each object. At $r$, $w$ and $o$ every set of tuples is an actual extension.
+    At $v$ the group is that of the homeomorphisms of $K$, which fix $v$ and its identity arrow, with
+    the subgroups preserving each cell of a finite clopen partition; a set of tuples with such a support
+    is the actual extension of the entity that is empty at every $h_x$.
   finite-types-somewhere: >-
-    $o$ is an extensionalist sink with one individual and full domains, so every type is finite
-    there.
+    $o$ is an extensionalist sink with one individual and full domains, so every type is finite there.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - strong-atomicity-r
-  - necessary-weakly-rigid-weak-rigidity-r
-  - necessary-barcan-r
-  fails:
-  - necessary-atomicity-t
-  writeup: paired-entrances-to-a-cantor-family-of-exits
-  text: At each site weakly rigid relations lift along every incoming arrow to weakly rigid relations
-    and are preserved under transport. A successor has a nonzero proposition with no atom below it.
-- id: terminal-rows
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: Each site isolates its identity. On a clopen patch with a fixed terminal tuple, each instantiation
-    of the restricted relation is an atom. Taking countably many exceptional copies would violate the
-    finite-exception condition on a least upper bound.
-  writeup: paired-entrances-to-a-cantor-family-of-exits
-  holds:
-  - necessary-strong-actuality
-  - necessary-self-atomicity-r
-  fails:
-  - countable-boolean-completeness-t
+  - id: construction
+    choice: uses
+    holds:
+      - strong-atomicity-r
+      - necessary-weakly-rigid-weak-rigidity-r
+      - necessary-barcan-r
+    fails:
+      - necessary-atomicity-t
+    writeup: paired-entrances-to-a-cantor-family-of-exits
+    text: >-
+      At each site weakly rigid relations lift along every incoming arrow to weakly rigid relations and
+      are preserved under transport. A successor has a nonzero proposition with no atom below it.
+  - id: terminal-rows
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Each site isolates its identity. On a clopen patch with a fixed terminal tuple, each instantiation
+      of the restricted relation is an atom. Taking countably many exceptional copies would violate the
+      finite-exception condition on a least upper bound.
+    writeup: paired-entrances-to-a-cantor-family-of-exits
+    holds:
+      - necessary-strong-actuality
+      - necessary-self-atomicity-r
+    fails:
+      - countable-boolean-completeness-t

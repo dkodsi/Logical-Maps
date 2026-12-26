@@ -1,319 +1,336 @@
 id: realizability-two-stack-bottoms
 name: 'Realizability: two stack bottoms'
+group: two-stack-realizability
+settings: {}
 certificate:
   source_id: misc
-  produced_by: Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), construction,
-    proofs and Isabelle/HOL verification, 23 December 2026
+  produced_by: >-
+    Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), construction, proofs
+    and Isabelle/HOL verification, 23 December 2026
   recorded_by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson, 23 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, Lean verification in ordinary action semantics, 24 December 2026
-  - Isabelle/HOL verification by Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI),
-    of the verdicts on the choice principles
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the eight additional arguments, 24 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, Lean verification in ordinary action semantics, 24 December
+      2026
+    - >-
+      Isabelle/HOL verification by Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra
+      (OpenAI), of the verdicts on the choice principles
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the eight additional
+      arguments, 24 December 2026
   date: '2026-12-23'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Lean action model and verification of individual verdicts, 24 December 2026.
-- Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice without
-  Transversal Choice in C, and Modalized Relational Choice without Transversal Choice in C, two notes of
-  23 December 2026.
-- Isabelle/HOL verification at github.com/fitelson/hom-isabelle, commit ae95a56, Applications/relational-choice.
-- Jean-Louis Krivine, Realizability algebras III, §4, the construction with two stack bottoms that this one
-  adapts.
-- Christopher Sun, observation communicated by Zachary Goodsell on 25 September 2026, the question that this
-  model answers.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Lean action model and verification of individual verdicts,
+    24 December 2026.
+  - >-
+    Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), Relational Choice without
+    Transversal Choice in C, and Modalized Relational Choice without Transversal Choice in C, two notes
+    of 23 December 2026.
+  - >-
+    Isabelle/HOL verification at github.com/fitelson/hom-isabelle, commit ae95a56, Applications/relational-choice.
+  - >-
+    Jean-Louis Krivine, Realizability algebras III, §4, the construction with two stack bottoms that this
+    one adapts.
+  - >-
+    Christopher Sun, observation communicated by Zachary Goodsell on 25 September 2026, the question that
+    this model answers.
 source_names:
-- Codex via Kodsi, 24 Dec
-- Fitelson 23 Dec
-- Isabelle 23 Dec
-- Krivine 2018
-- Sun via Goodsell 25 Sep
+  - Codex via Kodsi, 24 Dec
+  - Fitelson 23 Dec
+  - Isabelle 23 Dec
+  - Krivine 2018
+  - Sun via Goodsell 25 Sep
 references:
-- paper: fitelson-rc-without-tc
-  role: proof
-  locator: Theorem 1
-  note: □Relational Choice holds and Transversal Choice fails, at every type.
-- paper: fitelson-mrc-without-tc
-  role: proof
-  locator: Theorem 2
-  note: □Modalized Relational Choice holds and Transversal fails, at every type.
-- paper: fitelson-relational-choice-isabelle
-  role: proof
-  locator: theory Choice_Results_R
-  note: Verifies the theorems of both notes, for every signature. The Axiom of Infinity is not formalized there.
-- paper: krivine-realizability-algebras-iii
-  role: background
-  locator: §4
-  note: The model of the write-up's sections 1–3 adapts this construction.
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §3.1, Definition 3.1
-  note: The definition of a BBK-model.
+  - paper: fitelson-rc-without-tc
+    role: proof
+    locator: Theorem 1
+    note: □Relational Choice holds and Transversal Choice fails, at every type.
+  - paper: fitelson-mrc-without-tc
+    role: proof
+    locator: Theorem 2
+    note: □Modalized Relational Choice holds and Transversal fails, at every type.
+  - paper: fitelson-relational-choice-isabelle
+    role: proof
+    locator: theory Choice_Results_R
+    note: >-
+      Verifies the theorems of both notes, for every signature. The Axiom of Infinity is not formalized
+      there.
+  - paper: krivine-realizability-algebras-iii
+    role: background
+    locator: §4
+    note: The model of the write-up's sections 1–3 adapts this construction.
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §3.1, Definition 3.1
+    note: The definition of a BBK-model.
 definition: >-
-  A BBK-model, built in ZFC from a realizability model in the style of Krivine.
-  Programs are closed $\lambda$-terms with constants for control and for search along
-  $W=\omega_1+1$, and countably many of them are called standard. They run on stacks that end in one of two
-  bottoms $b_0,b_1$. Every process in which both bottoms occur succeeds, and a constant $h_l$ succeeds on
-  every stack in which $b_l$ occurs. A formula over the ground sets, with names for all ground functions
-  and a predicate $\mathbf T$ on sets of stacks, is called valid if one standard program realizes it at all
-  arguments. Let $M$ be any first-order model of the valid sentences. In $M$, $\Box A$ says that some
-  standard program realizes $A$. The ground sets are the functions from ordinals below $\omega_2$ to
-  sets of stacks at type $e$, the sets of stacks at type $t$, and all functions at the other types. Let
-  $\approx$ be necessary identity at $e$ and necessary equivalence under $\mathbf T$ at $t$, and let
-  $f\approx g$ at $\sigma\tau$ say that necessarily $f$ and $g$ take related arguments to related
-  values. The domain of type $\sigma$ consists of the elements $x$ of $M$ of that type with $x\approx x$,
-  modulo $\approx$. Truth is given by $\mathbf T$ in $M$. Each constant of Σ of relational type denotes
-  the top element of its type, and those of type $e$ denote one fixed individual. The write-up gives the
-  details in sections 1–7 and 10.
+  A BBK-model, built in ZFC from a realizability model in the style of Krivine. Programs are closed $\lambda$-terms
+  with constants for control and for search along $W=\omega_1+1$, and countably many of them are called
+  standard. They run on stacks that end in one of two bottoms $b_0,b_1$. Every process in which both bottoms
+  occur succeeds, and a constant $h_l$ succeeds on every stack in which $b_l$ occurs. A formula over the
+  ground sets, with names for all ground functions and a predicate $\mathbf T$ on sets of stacks, is called
+  valid if one standard program realizes it at all arguments. Let $M$ be any first-order model of the
+  valid sentences. In $M$, $\Box A$ says that some standard program realizes $A$. The ground sets are
+  the functions from ordinals below $\omega_2$ to sets of stacks at type $e$, the sets of stacks at type
+  $t$, and all functions at the other types. Let $\approx$ be necessary identity at $e$ and necessary
+  equivalence under $\mathbf T$ at $t$, and let $f\approx g$ at $\sigma\tau$ say that necessarily $f$
+  and $g$ take related arguments to related values. The domain of type $\sigma$ consists of the elements
+  $x$ of $M$ of that type with $x\approx x$, modulo $\approx$. Truth is given by $\mathbf T$ in $M$. Each
+  constant of Σ of relational type denotes the top element of its type, and those of type $e$ denote one
+  fixed individual. The write-up gives the details in sections 1–7 and 10.
 purpose: >-
-  Refutes [[relational-choice-r-implies-transversal-choice-r]]. Even
-  [[necessary-modalized-relational-choice-r]] is compatible with the failure of
-  [[transversal-choice-r]] at every type.
-sigma_scope: "any Σ"
+  Refutes [[relational-choice-r-implies-transversal-choice-r]]. Even [[necessary-modalized-relational-choice-r]]
+  is compatible with the failure of [[transversal-choice-r]] at every type.
+sigma_scope: any Σ
 arguments:
-- id: choice
-  choice: uses
-  holds: [necessary-modalized-relational-choice-r]
-  writeup: realizability-two-stack-bottoms
-  text: >-
-    That two elements belong to one class of $\approx$ is witnessed by one of countably many standard
-    programs. For each program consider the first member of the class, in a fixed well-order, that it
-    witnesses. Every member of the class is at or above one of these members. They can be ranked by
-    elements of $M$'s version of $W$, every nonempty definable subset of which has a definable least
-    element. So each class has a definable least member, which represents it. For a relation $U$ there is a
-    list of possible values at the representative. It is indexed by $M$'s version of $W$ and given by a
-    ground function of $U$ and the representative. If $U$ relates the representative to anything, then $U$
-    relates it to some entry of this list. Choosing the first such entry turns $U$ into a relation $s_U$,
-    which is given by a ground function of $U$. The statement that $s_U$ is functional and included in $U$
-    if $U$ is serial is true for every $U$ in every $M$, hence valid, and it can be boxed (write-up,
-    sections 4–9).
-- id: transversals
-  choice: uses
-  fails: [transversal-choice-r]
-  writeup: realizability-two-stack-bottoms
-  text: >-
-    At every type. Relate two individuals if they code the same bounded subset of $M$'s version of
-    $\omega_2$. A transversal would give each of these sets a strict upper bound that depends on the set
-    alone. Iterating it would give a definable chain without a strict upper bound, but every definable
-    chain has one. The individuals embed definably into every type, so the argument applies at each type
-    (write-up, sections 10 and 11).
-- id: infinity
-  by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson
-  date: '2026-12-23'
-  choice: uses
-  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
-  writeup: realizability-two-stack-bottoms
-  text: >-
-    A one-to-one ground function on the individuals that omits an individual remains one in every $M$.
-    With the embeddings it gives a relation in the model that maps the whole domain one-to-one into
-    itself and omits an element. By induction, no finite cardinality holds of a property with such a
-    relation. This is so for every $M$, and therefore necessary (write-up, sections 7 and 12). The argument
-    is not part of the Isabelle verification.
-- id: closed-b
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  holds: [signature-b-r]
-  writeup: realizability-two-stack-actions
-  text: >-
-    For a closed sentence $P$, translate $\neg P$ to the closed auxiliary formula $A$ of section 7,
-    using the specified ground denotations of the signature constants. If $P$ holds here, no
-    standard program realizes $A$, since otherwise $A$ is valid. Thus $[\theta_n\Vdash A]=0$
-    for every ground $n$. This ground identity holds in every auxiliary model by section 2,
-    even for nonstandard indices. Equation (1) in section 6 therefore gives $\neg\Box A$ in
-    every auxiliary model. By validity and necessitation, $\Box\Diamond P$ holds here.
-    The argument concerns closed sentences with the stated interpretation of the constants.
-- id: arithmetic
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  holds: [necessity-of-arithmetic]
-  text: >-
-    In each auxiliary model take the $i$-coordinate of $D(\omega)$, normalizing the other
-    coordinate to zero by pasting. A ground injection into the individual codes embeds this
-    copy in the individuals. Its structure is nameable by section 7. Every nonempty definable
-    subset has a least member by the ground inclusion into $D(W)$ and section 4, since the
-    other coordinate is fixed. Hence induction holds for all admitted predicates with parameters.
-    The copy has the ordinary first-order theory of arithmetic. Evaluate the ground Boolean
-    characteristic functions of formulas at $i$. Equations transfer atomic formulas and
-    connectives. For the existential step choose a ground witness function $f$ with default
-    zero. The ground identities $[\psi(u,z)]\le [\exists n\,\psi(u,n)]=[\psi(u,f(u))]$
-    transfer at $i$, and normalizing the witness leaves that coordinate unchanged.
-    At any counting type $\sigma$, under $I_\sigma$ the Frege system satisfies $I^*_\sigma$
-    and induction. The least relation containing the pair of zeros and closed under paired
-    successor is an isomorphism. Indeed it equals the seed together with the paired successors
-    of its members by minimality, so induction gives existence and uniqueness in both directions.
-    The defining recursions identify Sum and Prod as well. Hence the same implication
-    $I_\sigma\to A$ or $I_\sigma\to\neg A$ holds in every auxiliary model, according to
-    ordinary arithmetic. Section 7 gives its necessitation. This proof uses first-order
-    arithmetic only and is outside the Isabelle verification.
-- id: incompatible-settlements
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [modal-dot-two]
-  text: >-
-    Choose an atom $i$ of the auxiliary $D(2)$. For $b=0,1$, the auxiliary equality $i=b$
-    is possible. Indeed $[\theta_n\Vdash (x\ne b)]\le [x\ne b]$ in the ground, by
-    consistency when $x=b$. The same bound holds for the negation of equality.
-    At $x=i$ the right hand side is strictly below $1$ in both cases, so (1) of section 6
-    excludes necessity of the negation. Equality entails its own necessity. The propositions
-    with tests for $i=0$ and $i=1$ therefore are both possibly necessary and necessarily
-    incompatible, contradicting .2. Here and below a proposition with given tests uses
-    section 2 and the identification of the two boxes in section 7.
-- id: unsettled-token
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [mckinsey]
-  text: >-
-    Use the ground proposition $p=\{[t_\alpha]\pi:\pi\in\Pi\}$ for one fixed token index
-    $\alpha$. No standard program realizes $\mathbf T(p)$, since it would succeed on
-    $[t_\alpha]b_l$ for both bottoms, contradicting section 1. Nor does a standard program
-    realize its negation. For $\beta\ne\alpha$ the tester $e_\beta$ realizes $\mathbf T(p)$,
-    and the supposed program would succeed on $[e_\beta]b_l$ for both bottoms. Again there
-    is only one index in these processes. Thus both ground characteristic functions of
-    realizability by $\theta_n$ vanish identically. Equation (1) of section 6 gives
-    $\neg\Box p\land\neg\Box\neg p$ in every $M$. This holds necessarily by validity
-    for the fixed ground parameter, so $\Box\Diamond p$ and $\neg\Diamond\Box p$.
-- id: fresh-bit
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [barcan-t]
-  text: >-
-    Inject the ground $2$ into the codes and then into propositions by the tokens of section 11,
-    writing $d$ for the composite. In the ground, given $p$ there is at most one $x$ for
-    which a standard program realizes $\mathbf T(p)\leftrightarrow\mathbf T(d(x))$.
-    Two such programs would compose to identify distinct token codes. Let $g(p)$ return this
-    $x$ when it exists, zero otherwise. The corresponding ground characteristic inequality
-    transfers by sections 2–3, so by (1) of section 6, $p\approx_t d(x)$ implies $x=g(p)$
-    in every $M$. This implication holds necessarily. For $i$ an atom of $D(2)$, name
-    the property $X_i(p)$ saying that whenever $p\approx_t d(x)$, $x$ equals one of
-    $0,1,i,\bar i$. This is invariant in $p$ in every $M$, so section 7 supplies an
-    admissible name uniformly in $i$, with the defining clause valid and hence necessary.
-    For each current $p$, $g(p)$ equals one of those four values, and this particular
-    equality is necessary. Thus $\Box X_i(p)$ for each present $p$. Yet necessarily if
-    $i=0$ then some $p$ fails the test, by taking $d(x)$ for an atom of $D(2)$ and using
-    section 3. The equality $i=0$ is possible by the incompatible settlements argument.
-    Hence $\neg\Box\forall p\,X_i(p)$. The auxiliary four elements are distinct from the
-    proposition domain being quantified over.
-- id: no-self-atoms
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  holds: [necessary-self-atoms-are-atoms-r]
-  text: >-
-    At every auxiliary model Vicinity fails by [[vicinity-and-relational-choice-imply-transversal-choice]].
-    An instantiated atom would give a true atom at $t$ by existential closure, since masking the
-    relation by any proposition splits it into two parts. A true atom entails every truth,
-    giving Vicinity. Thus absence of instantiated atoms holds in every model and so necessarily
-    by section 7. No self-atom can exist, since it could be an instantiated atom. This applies
-    in every model, giving the displayed necessary implication.
-- id: no-recovery-point
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [irrecoverability]
-  text: >-
-    Use the unsettled token above. Choose its true sign $A$, either the token
-    proposition or its negation. Both $\Box\Diamond A$ and
-    $\Box\Diamond\neg A$ hold. Irrecoverability would give a possible point
-    with $A$ at which every truth $q$ there satisfies
-    $\Box(\neg A\to\Box(A\to\Diamond q))$. For each such $q$ this gives
-    $\Box((\neg A\land\Diamond A)\to\Diamond q)$ by transitivity.
-    Since $\Box\Diamond A$ still holds there, we get
-    $\Box(\neg A\to\Diamond q)$, and since $\Box\Diamond\neg A$
-    still holds there too, $\Box\Diamond q$. Thus top would witness
-    Vicinity there. But Vicinity fails in every auxiliary model by
-    [[vicinity-and-relational-choice-imply-transversal-choice]], so its
-    negation is necessary by section 7. This argument uses only modal
-    reasoning with the quantifier over $q$ inside the possible point.
-- id: fixed-pure-name
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: free
-  fails: [independence-signature-r]
-  text: >-
-    The signature contains a relational name. Its assigned entity is the
-    value of the closed pure top of that type, contrary to Independence
-    with no auxiliary names.
-- id: token-swap
-  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [necessary-truths-are-nd-necessary]
-  text: >-
-    Write $U$ for $\forall p\,.\,p\to\Box_{\ne}p$. Let $A_j=\mathbf T(P_j)$ for the ground token
-    propositions $P_j=\{[t_j]\pi:\pi\in\Pi\}$, $j=0,1$. Swap indices $0,1$ on tokens and testers
-    throughout programs and stacks, including saved stacks. This preserves success by section 1 and
-    fixes every standard program. For each fixed ground proposition $Q$, the tests of
-    $\Box\neg\mathbf T(Q)$ are therefore invariant. Indeed in section 6 they are determined by a set
-    of standard programs, each fixed individually. Thus the tests of
-    $D(Q)=\neg\Box\neg\mathbf T(Q)$ are invariant too. The swap exchanges the tests of
-    $D(Q)\to A_0$ and $D(Q)\to A_1$, so the two implications have the same standard realizers.
-    Their boxes have identical tests. Section 2 gives their valid equivalence uniformly in $Q$,
-    covering every witness in every auxiliary model. Hence if $U$ and $A_0$ hold, an ND witness
-    for $P_0$ also works for $P_1$, giving $A_1$ by reflexivity. But no standard program realizes
-    $A_0\to A_1$. The tester $e_1$ realizes $A_0$, and success on both $[e_1,t_1]b_l$ contradicts
-    change of bottoms. By completeness for validity the auxiliary clause for $U$ therefore has no
-    standard realizer. Its realizability characteristic function is identically zero, also at
-    nonstandard indices by section 2. Equation (1) of section 6 gives $\neg\Box U$ in every model.
-- id: frege-test
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  fails: [arithmetic-necessitism]
-  writeup: two-stack-frege-numbers
-  text: >-
-    At each counting type the Frege numbers fail weak inextensibility despite necessary Infinity.
-    Pair them by a persistent definable correspondence with an inductive field of indices in
-    $D(\omega)$. A binary sequence missed by the standard programs gives a single test that
-    necessarily accepts each current number but fails necessary inclusion. This is compatible
-    with [[necessity-of-arithmetic]], which concerns the truth of sentences.
-- id: ordinal-splitting
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-24'
-  choice: uses
-  holds: [necessary-atomlessness]
-  writeup: two-stack-atomlessness
-  text: >-
-    For each nonzero proposition the countably many standard programs leave a final
-    segment in which no bounded interval can be forced to contain an accessible
-    ordinal. If the proposition were an atom, two subset tests on the coordinates
-    of the least accessible ordinal in this segment would force just such a bound.
-    The program comparisons transfer to every auxiliary model, including witnesses
-    with nonstandard indices. Section 7 therefore gives necessity.
+  - id: choice
+    choice: uses
+    holds:
+      - necessary-modalized-relational-choice-r
+    writeup: realizability-two-stack-bottoms
+    text: >-
+      That two elements belong to one class of $\approx$ is witnessed by one of countably many standard
+      programs. For each program consider the first member of the class, in a fixed well-order, that it
+      witnesses. Every member of the class is at or above one of these members. They can be ranked by
+      elements of $M$'s version of $W$, every nonempty definable subset of which has a definable least
+      element. So each class has a definable least member, which represents it. For a relation $U$ there
+      is a list of possible values at the representative. It is indexed by $M$'s version of $W$ and given
+      by a ground function of $U$ and the representative. If $U$ relates the representative to anything,
+      then $U$ relates it to some entry of this list. Choosing the first such entry turns $U$ into a relation
+      $s_U$, which is given by a ground function of $U$. The statement that $s_U$ is functional and included
+      in $U$ if $U$ is serial is true for every $U$ in every $M$, hence valid, and it can be boxed (write-up,
+      sections 4–9).
+  - id: transversals
+    choice: uses
+    fails:
+      - transversal-choice-r
+    writeup: realizability-two-stack-bottoms
+    text: >-
+      At every type. Relate two individuals if they code the same bounded subset of $M$'s version of $\omega_2$.
+      A transversal would give each of these sets a strict upper bound that depends on the set alone.
+      Iterating it would give a definable chain without a strict upper bound, but every definable chain
+      has one. The individuals embed definably into every type, so the argument applies at each type (write-up,
+      sections 10 and 11).
+  - id: infinity
+    by: Claude Opus 5.6 (Anthropic), prompted by Branden Fitelson
+    date: '2026-12-23'
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    writeup: realizability-two-stack-bottoms
+    text: >-
+      A one-to-one ground function on the individuals that omits an individual remains one in every $M$.
+      With the embeddings it gives a relation in the model that maps the whole domain one-to-one into
+      itself and omits an element. By induction, no finite cardinality holds of a property with such a
+      relation. This is so for every $M$, and therefore necessary (write-up, sections 7 and 12). The argument
+      is not part of the Isabelle verification.
+  - id: closed-b
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - signature-b-r
+    writeup: realizability-two-stack-actions
+    text: >-
+      For a closed sentence $P$, translate $\neg P$ to the closed auxiliary formula $A$ of section 7,
+      using the specified ground denotations of the signature constants. If $P$ holds here, no standard
+      program realizes $A$, since otherwise $A$ is valid. Thus $[\theta_n\Vdash A]=0$ for every ground
+      $n$. This ground identity holds in every auxiliary model by section 2, even for nonstandard indices.
+      Equation (1) in section 6 therefore gives $\neg\Box A$ in every auxiliary model. By validity and
+      necessitation, $\Box\Diamond P$ holds here. The argument concerns closed sentences with the stated
+      interpretation of the constants.
+  - id: arithmetic
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - necessity-of-arithmetic
+    text: >-
+      In each auxiliary model take the $i$-coordinate of $D(\omega)$, normalizing the other coordinate
+      to zero by pasting. A ground injection into the individual codes embeds this copy in the individuals.
+      Its structure is nameable by section 7. Every nonempty definable subset has a least member by the
+      ground inclusion into $D(W)$ and section 4, since the other coordinate is fixed. Hence induction
+      holds for all admitted predicates with parameters. The copy has the ordinary first-order theory
+      of arithmetic. Evaluate the ground Boolean characteristic functions of formulas at $i$. Equations
+      transfer atomic formulas and connectives. For the existential step choose a ground witness function
+      $f$ with default zero. The ground identities $[\psi(u,z)]\le [\exists n\,\psi(u,n)]=[\psi(u,f(u))]$
+      transfer at $i$, and normalizing the witness leaves that coordinate unchanged. At any counting type
+      $\sigma$, under $I_\sigma$ the Frege system satisfies $I^*_\sigma$ and induction. The least relation
+      containing the pair of zeros and closed under paired successor is an isomorphism. Indeed it equals
+      the seed together with the paired successors of its members by minimality, so induction gives existence
+      and uniqueness in both directions. The defining recursions identify Sum and Prod as well. Hence
+      the same implication $I_\sigma\to A$ or $I_\sigma\to\neg A$ holds in every auxiliary model, according
+      to ordinary arithmetic. Section 7 gives its necessitation. This proof uses first-order arithmetic
+      only and is outside the Isabelle verification.
+  - id: incompatible-settlements
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - modal-dot-two
+    text: >-
+      Choose an atom $i$ of the auxiliary $D(2)$. For $b=0,1$, the auxiliary equality $i=b$ is possible.
+      Indeed $[\theta_n\Vdash (x\ne b)]\le [x\ne b]$ in the ground, by consistency when $x=b$. The same
+      bound holds for the negation of equality. At $x=i$ the right hand side is strictly below $1$ in
+      both cases, so (1) of section 6 excludes necessity of the negation. Equality entails its own necessity.
+      The propositions with tests for $i=0$ and $i=1$ therefore are both possibly necessary and necessarily
+      incompatible, contradicting .2. Here and below a proposition with given tests uses section 2 and
+      the identification of the two boxes in section 7.
+  - id: unsettled-token
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - mckinsey
+    text: >-
+      Use the ground proposition $p=\{[t_\alpha]\pi:\pi\in\Pi\}$ for one fixed token index $\alpha$. No
+      standard program realizes $\mathbf T(p)$, since it would succeed on $[t_\alpha]b_l$ for both bottoms,
+      contradicting section 1. Nor does a standard program realize its negation. For $\beta\ne\alpha$
+      the tester $e_\beta$ realizes $\mathbf T(p)$, and the supposed program would succeed on $[e_\beta]b_l$
+      for both bottoms. Again there is only one index in these processes. Thus both ground characteristic
+      functions of realizability by $\theta_n$ vanish identically. Equation (1) of section 6 gives $\neg\Box
+      p\land\neg\Box\neg p$ in every $M$. This holds necessarily by validity for the fixed ground parameter,
+      so $\Box\Diamond p$ and $\neg\Diamond\Box p$.
+  - id: fresh-bit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - barcan-t
+    text: >-
+      Inject the ground $2$ into the codes and then into propositions by the tokens of section 11, writing
+      $d$ for the composite. In the ground, given $p$ there is at most one $x$ for which a standard program
+      realizes $\mathbf T(p)\leftrightarrow\mathbf T(d(x))$. Two such programs would compose to identify
+      distinct token codes. Let $g(p)$ return this $x$ when it exists, zero otherwise. The corresponding
+      ground characteristic inequality transfers by sections 2–3, so by (1) of section 6, $p\approx_t
+      d(x)$ implies $x=g(p)$ in every $M$. This implication holds necessarily. For $i$ an atom of $D(2)$,
+      name the property $X_i(p)$ saying that whenever $p\approx_t d(x)$, $x$ equals one of $0,1,i,\bar
+      i$. This is invariant in $p$ in every $M$, so section 7 supplies an admissible name uniformly in
+      $i$, with the defining clause valid and hence necessary. For each current $p$, $g(p)$ equals one
+      of those four values, and this particular equality is necessary. Thus $\Box X_i(p)$ for each present
+      $p$. Yet necessarily if $i=0$ then some $p$ fails the test, by taking $d(x)$ for an atom of $D(2)$
+      and using section 3. The equality $i=0$ is possible by the incompatible settlements argument. Hence
+      $\neg\Box\forall p\,X_i(p)$. The auxiliary four elements are distinct from the proposition domain
+      being quantified over.
+  - id: no-self-atoms
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - necessary-self-atoms-are-atoms-r
+    text: >-
+      At every auxiliary model Vicinity fails by [[vicinity-and-relational-choice-imply-transversal-choice]].
+      An instantiated atom would give a true atom at $t$ by existential closure, since masking the relation
+      by any proposition splits it into two parts. A true atom entails every truth, giving Vicinity. Thus
+      absence of instantiated atoms holds in every model and so necessarily by section 7. No self-atom
+      can exist, since it could be an instantiated atom. This applies in every model, giving the displayed
+      necessary implication.
+  - id: no-recovery-point
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - irrecoverability
+    text: >-
+      Use the unsettled token above. Choose its true sign $A$, either the token proposition or its negation.
+      Both $\Box\Diamond A$ and $\Box\Diamond\neg A$ hold. Irrecoverability would give a possible point
+      with $A$ at which every truth $q$ there satisfies $\Box(\neg A\to\Box(A\to\Diamond q))$. For each
+      such $q$ this gives $\Box((\neg A\land\Diamond A)\to\Diamond q)$ by transitivity. Since $\Box\Diamond
+      A$ still holds there, we get $\Box(\neg A\to\Diamond q)$, and since $\Box\Diamond\neg A$ still holds
+      there too, $\Box\Diamond q$. Thus top would witness Vicinity there. But Vicinity fails in every
+      auxiliary model by [[vicinity-and-relational-choice-imply-transversal-choice]], so its negation
+      is necessary by section 7. This argument uses only modal reasoning with the quantifier over $q$
+      inside the possible point.
+  - id: fixed-pure-name
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: free
+    fails:
+      - independence-signature-r
+    text: >-
+      The signature contains a relational name. Its assigned entity is the value of the closed pure top
+      of that type, contrary to Independence with no auxiliary names.
+  - id: token-swap
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - necessary-truths-are-nd-necessary
+    text: >-
+      Write $U$ for $\forall p\,.\,p\to\Box_{\ne}p$. Let $A_j=\mathbf T(P_j)$ for the ground token propositions
+      $P_j=\{[t_j]\pi:\pi\in\Pi\}$, $j=0,1$. Swap indices $0,1$ on tokens and testers throughout programs
+      and stacks, including saved stacks. This preserves success by section 1 and fixes every standard
+      program. For each fixed ground proposition $Q$, the tests of $\Box\neg\mathbf T(Q)$ are therefore
+      invariant. Indeed in section 6 they are determined by a set of standard programs, each fixed individually.
+      Thus the tests of $D(Q)=\neg\Box\neg\mathbf T(Q)$ are invariant too. The swap exchanges the tests
+      of $D(Q)\to A_0$ and $D(Q)\to A_1$, so the two implications have the same standard realizers. Their
+      boxes have identical tests. Section 2 gives their valid equivalence uniformly in $Q$, covering every
+      witness in every auxiliary model. Hence if $U$ and $A_0$ hold, an ND witness for $P_0$ also works
+      for $P_1$, giving $A_1$ by reflexivity. But no standard program realizes $A_0\to A_1$. The tester
+      $e_1$ realizes $A_0$, and success on both $[e_1,t_1]b_l$ contradicts change of bottoms. By completeness
+      for validity the auxiliary clause for $U$ therefore has no standard realizer. Its realizability
+      characteristic function is identically zero, also at nonstandard indices by section 2. Equation
+      (1) of section 6 gives $\neg\Box U$ in every model.
+  - id: frege-test
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    fails:
+      - arithmetic-necessitism
+    writeup: two-stack-frege-numbers
+    text: >-
+      At each counting type the Frege numbers fail weak inextensibility despite necessary Infinity. Pair
+      them by a persistent definable correspondence with an inductive field of indices in $D(\omega)$.
+      A binary sequence missed by the standard programs gives a single test that necessarily accepts each
+      current number but fails necessary inclusion. This is compatible with [[necessity-of-arithmetic]],
+      which concerns the truth of sentences.
+  - id: ordinal-splitting
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - necessary-atomlessness
+    writeup: two-stack-atomlessness
+    text: >-
+      For each nonzero proposition the countably many standard programs leave a final segment in which
+      no bounded interval can be forced to contain an accessible ordinal. If the proposition were an atom,
+      two subset tests on the coordinates of the least accessible ordinal in this segment would force
+      just such a bound. The program comparisons transfer to every auxiliary model, including witnesses
+      with nonstandard indices. Section 7 therefore gives necessity.
 notes: >-
   The [Isabelle/HOL development](https://github.com/fitelson/hom-isabelle/tree/ae95a56/Applications/relational-choice)
-  verifies the four choice claims with a variant of the ground sets.
-  The Lean proof in action semantics (linked under the signature B argument) uses the displayed ordinals,
-  proves necessary failure of both transversal principles at every type and includes section 12
-  on necessary Infinity. Individual verified verdicts below use a single root and signature.
-  The statement combining every map verdict has additional obligations.
+  verifies the four choice claims with a variant of the ground sets. The Lean proof in action semantics
+  (linked under the signature B argument) uses the displayed ordinals, proves necessary failure of both
+  transversal principles at every type and includes section 12 on necessary Infinity. Individual verified
+  verdicts below use a single root and signature. The statement combining every map verdict has additional
+  obligations.
 lean:
   model: Classicism.TwoStack.witness
   verdicts:
-  - holds: necessary-modalized-relational-choice-r
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.necessary_modalized_relational_choice_r
-    status: verified
-  - holds: necessary-axiom-of-infinity-e
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_e
-    status: verified
-  - holds: necessary-axiom-of-infinity-t
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_t
-    status: verified
-  - holds: signature-b-r
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.signature_b_r
-    status: verified
-  - fails: transversal-choice-r
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.transversal_choice_r
-    status: verified
-  - fails: modal-dot-two
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.modal_dot_two
-    status: verified
-  - fails: mckinsey
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.mckinsey
-    status: verified
-  - fails: independence-signature-r
-    ref: Classicism.Map.Models.realizability_two_stack_bottoms.independence_signature_r
-    status: verified
+    - holds: necessary-modalized-relational-choice-r
+      ref: >-
+        Classicism.Map.Models.realizability_two_stack_bottoms.necessary_modalized_relational_choice_r
+      status: verified
+    - holds: necessary-axiom-of-infinity-e
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_e
+      status: verified
+    - holds: necessary-axiom-of-infinity-t
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.necessary_axiom_of_infinity_t
+      status: verified
+    - holds: signature-b-r
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.signature_b_r
+      status: verified
+    - fails: transversal-choice-r
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.transversal_choice_r
+      status: verified
+    - fails: modal-dot-two
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.modal_dot_two
+      status: verified
+    - fails: mckinsey
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.mckinsey
+      status: verified
+    - fails: independence-signature-r
+      ref: Classicism.Map.Models.realizability_two_stack_bottoms.independence_signature_r
+      status: verified

@@ -1,0 +1,72 @@
+id: recurrent-worlds-with-changing-arithmetic
+name: Recurrent worlds with changing arithmetic
+about: >-
+  A positive world sees a negative world that disagrees with it on an arithmetic sentence, then returns
+  by an elementary map. Changing one axiom in the theory used for the negative world makes CH change with
+  the arithmetic verdict. The point of evaluation matters for choice and modal principles.
+
+
+  Two kinds of world, *positive* and *negative*, each of which can see the other, and which disagree about
+  an arithmetical sentence. The members keep the three set universes of [[recurrent-worlds-with-disagreeing-arithmetic]]
+  and change what a relation at one kind of world is allowed to be, and which arrows each kind has to
+  itself. That decides the remaining questions: whether truths are strong atoms, which forms of choice
+  are necessary, and whether there are real number structures for the two kinds of world to disagree about.
+parameters: {}
+order:
+  - recurrent-worlds-with-disagreeing-arithmetic
+  - recurrent-discrete
+  - recurrent-priorities
+  - duplicated-generic-rows
+  - finite-column-recurrence
+  - branching-forecasts-with-barcan
+conditions:
+  - id: opposite-continua
+    text: The two set universes give opposite answers to the continuum hypothesis.
+  - id: mixed-return
+    text: >-
+      The opposite-CH excursion has numerical individuals, unrestricted positive current extensions and
+      the two sets of parameters of the mixed witness lemma. Constant local numerical tables with empty
+      forecast or tail are available at both kinds of site.
+arguments:
+  - id: comparison-on-local-codes
+    members:
+      - recurrent-discrete
+      - recurrent-priorities
+    requires:
+      - mixed-return
+    choice: uses
+    writeup: array-shift
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - signature-b-r
+      - necessary-axiom-of-infinity-e
+      - well-ordering-r
+    fails:
+      - necessity-of-arithmetic
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    text: >-
+      Constant local numerical extensions with empty future readings code the reals. All local sets of
+      tuples of these codes occur by positive fullness or by the mixed test of a local numerical extension
+      and empty return. Conversely restriction to canonical codes gives local sets. Thus arithmetic and
+      continuum disagreement survive. Repeated visits with the same names give Signature B. Arbitrary
+      positive current extensions give well-orders on the quotient.
+  - id: singleton-forecasts
+    members:
+      - recurrent-discrete
+      - recurrent-priorities
+    requires:
+      - mixed-return
+    choice: uses
+    writeup: array-shift
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - intensional-choice-r
+    text: >-
+      In each inhabited forecast use the mixed witness lemma to isolate a single quotient tuple. Choose
+      the codes jointly for the entries of one given property. Choose once per period in the periodic
+      case and repeat the current choice beyond a cutoff in the priority case. The tests for necessity
+      at the positive point inspect exactly these local and forecast readings, including their specified
+      repetitions.

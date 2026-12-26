@@ -1,5 +1,23 @@
 id: periodic-entrances-and-individual-growth
 name: Growth at a periodic exit
+group: incoming-periodic-integer-entrances
+settings:
+  diagram: free
+parameters:
+  diagram:
+    text: The other objects, the entrances, and what is admitted at the root.
+    generate: true
+    values:
+      free:
+        label: free entrances
+        text: >-
+          Every entrance from the root is free, and the whole value of an entity at the periodic object
+          is the same along every entrance $e_f$ described below.
+      collapsed:
+        label: collapsed entrances
+        text: >-
+          Every entrance from the root is collapsed, and the whole value of an entity along the entrance
+          $e_f$ described below depends only on the restriction of $f$ to its pin.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -7,174 +25,198 @@ certificate:
   checked_by: []
   date: '2026-12-25'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Growth at a periodic exit, 25 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, Growth at a periodic exit, 25 December 2026.
 source_names:
-- Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Appendix D, action models
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, action models
 sigma_scope: any Σ
 purpose: >-
-  Combines the periodic object of [[witness-tree-with-collapsed-periodic-leaves]] with a root
-  whose loops are all functions on an infinite set, as in [[symmetric-infinite-classes]]. It is
-  designed to have □Atomlessness and □BF (relational types) with exactly one individual at the
-  root and infinitely many possible, while □Weakly Inextensible Comprehension fails. In the
-  variant with collapsed entrances Boolean Completeness and Inextensible Comprehension hold at the
-  root.
-group: entrances-into-periodic-actions
-settings:
-  diagram: free
-arguments:
-- id: split
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: Split a row by the equality of two unused images or by doubling the period. The integer site
-    supplies every finite size of individual field.
-  writeup: periodic-entrances-and-individual-growth
-  holds:
-  - necessary-atomlessness
-  - possible-infinity-e
-  fails:
-  - infinity-e
-- id: free
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: On a finite pin any map can be replaced by a surjection with a section. The periodic projection
-    is unrestricted.
-  writeup: periodic-entrances-and-individual-growth
-  holds:
-  - necessary-barcan-relational
-  when:
-    diagram: free
-- id: collapsed
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: Amalgamate finite pins to form joins. To copy a current extension, include its images under maps
-    injective on a pin of the argument and use empty entrance rows.
-  writeup: periodic-entrances-and-individual-growth
-  holds:
-  - boolean-completeness-r
-  - inextensible-comprehension-r
-  when:
-    diagram: collapsed
-- id: one-periodic-value
-  when: {diagram: free}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - necessary-modal-dot-two
-  text: >-
-    At the periodic object the loops form a group, so whatever is possible is necessarily
-    possible, and .2 holds. At the root, suppose a proposition $p$ is possibly necessary. If
-    it is necessary after a loop $g$, it is true at every arrow to the periodic object that
-    comes after $g$; if it is necessary after an entrance followed by an integer, it is true
-    at that entrance followed by any integer. Since the whole value of $p$ along every
-    entrance is the same, in either case it is $\top$. From every arrow the periodic object
-    can be reached, or has been, so $p$ is possible after every arrow. So .2 holds at both
-    objects.
-- id: individuals-multiply
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails:
-  - pure-b-r
-  text: >-
-    The pure sentence saying that there is exactly one individual is true at the root. After
-    an entrance there are infinitely many individuals, at the periodic object and at
-    everything later, so the sentence is impossible there. So it is true but not necessarily
-    possible.
+  Combines the periodic object of [[witness-tree-with-collapsed-periodic-leaves]] with a root whose loops
+  are all functions on an infinite set, as in [[symmetric-infinite-classes]]. It is designed to have □Atomlessness
+  and □BF (relational types) with exactly one individual at the root and infinitely many possible, while
+  □Weakly Inextensible Comprehension fails. In the variant with collapsed entrances Boolean Completeness
+  and Inextensible Comprehension hold at the root.
 definition: >-
-  Let $I$ be a countably infinite set, which is not the set of individuals. The root has the
-  functions $f:I\to I$ as loops, and one individual. There is one [[terminals|sink]], a periodic
-  object whose individuals are the natural numbers. The root has an entrance $e_f$ to it for each
-  $f$, with $e_f\circ g=e_{fg}$, sending the root's individual to zero. An entity at the root is
-  admitted when it has a finite *pin* $P\subset I$, such that its extension at a loop $f$, and its
-  whole value along $e_f$, depend only on the restriction of $f$ to $P$, and when its extension at
-  $\pi f$ is the image under $\pi$ of its extension at $f$, for each permutation $\pi$ of $I$.
-  Relational constants of Σ denote top, and individual constants the root's individual. Evaluate
-  at the root.
+  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+  At a *periodic* object the loops are the integers under addition, which fix the individuals, and an
+  entity is admitted when some positive integer $k$ is a period of the whole sequence of its extensions
+  at the loops, and likewise of its extensions at the arrows to any later periodic object, where those
+  are indexed by integers. An entrance to a periodic object is *free* when its composites with the loops
+  are all distinct, and *collapsed* when they are all equal to it; an entity's whole value at a collapsed
+  entrance must be fixed by every loop. {{diagram}}
+
+
+  Let $I$ be a countably infinite set, which is not the set of individuals. The root has the functions
+  $f:I\to I$ as loops, and one individual. There is one [[terminals|sink]], a periodic object whose individuals
+  are the natural numbers. The root has an entrance $e_f$ to it for each $f$, with $e_f\circ g=e_{fg}$,
+  sending the root's individual to zero. An entity at the root is admitted when it has a finite *pin*
+  $P\subset I$, such that its extension at a loop $f$, and its whole value along $e_f$, depend only on
+  the restriction of $f$ to $P$, and when its extension at $\pi f$ is the image under $\pi$ of its extension
+  at $f$, for each permutation $\pi$ of $I$. Relational constants of Σ denote top, and individual constants
+  the root's individual. Evaluate at the root.
 meets:
-  growing: The root has the full transformation monoid and the exit has natural-number individuals.
   split-proposition:
-    when: {diagram: free}
+    when:
+      diagram: free
     text: >-
-      The proposition false at every loop of the root, and true at an arrow to the periodic
-      object when its integer is even. Its whole value is the same along every entrance,
-      with period 2, and it does not depend on $f$. Every arrow has a later one to the
-      periodic object with an even integer and one with an odd integer.
+      The proposition false at every loop of the root, and true at an arrow to the periodic object when
+      its integer is even. Its whole value is the same along every entrance, with period 2, and it does
+      not depend on $f$. Every arrow has a later one to the periodic object with an even integer and one
+      with an odd integer.
   recurrent-proposition:
-    when: {diagram: free}
+    when:
+      diagram: free
     text: >-
-      The proposition true at every loop of the root, and at an arrow to the periodic object
-      when its integer is even. From any loop one can enter the periodic object at an odd
-      integer, where it is false, and adding one makes it true again.
+      The proposition true at every loop of the root, and at an arrow to the periodic object when its
+      integer is even. From any loop one can enter the periodic object at an odd integer, where it is
+      false, and adding one makes it true again.
   crossing-persistent-propositions: >-
-    For distinct $i,j,l\in I$: the proposition true at the loops $f$ with $f(i)=f(j)$ and at
-    every arrow to the periodic object, and the same with $l$ in place of $j$. They are
-    admitted, with pins $\{i,j\}$ and $\{i,l\}$: they are unaffected by permutations, and
-    constant along the entrances. Both persist, since a further function keeps $f(i)$ and
-    $f(j)$ equal, and neither includes the other.
+    For distinct $i,j,l\in I$: the proposition true at the loops $f$ with $f(i)=f(j)$ and at every arrow
+    to the periodic object, and the same with $l$ in place of $j$. They are admitted, with pins $\{i,j\}$
+    and $\{i,l\}$: they are unaffected by permutations, and constant along the entrances. Both persist,
+    since a further function keeps $f(i)$ and $f(j)$ equal, and neither includes the other.
   dead-end-arrow:
-    when: {diagram: collapsed}
-    text: >-
-      Any entrance $e_f$: the loops of the periodic object fix it.
+    when:
+      diagram: collapsed
+    text: 'Any entrance $e_f$: the loops of the periodic object fix it.'
   split-proposition-somewhere:
-    when: {diagram: collapsed}
+    when:
+      diagram: collapsed
     text: >-
-      At the periodic object, the proposition true just at the even integers, which has
-      period 2.
+      At the periodic object, the proposition true just at the even integers, which has period 2.
   disjoint-persistent-propositions:
-    when: {diagram: collapsed}
+    when:
+      diagram: collapsed
     text: >-
-      For distinct $i,j\in I$: the proposition true just at the entrances $e_f$ with
-      $f(i)=f(j)$, and that true just at those with $f(i)\ne f(j)$. Each has pin $\{i,j\}$,
-      and only $e_f$ itself comes after $e_f$.
+      For distinct $i,j\in I$: the proposition true just at the entrances $e_f$ with $f(i)=f(j)$, and
+      that true just at those with $f(i)\ne f(j)$. Each has pin $\{i,j\}$, and only $e_f$ itself comes
+      after $e_f$.
   bounded-rank-on-finite-sets:
-    when: {diagram: collapsed}
+    when:
+      diagram: collapsed
     text: >-
-      The points are the elements of $I$, an entrance $e_f$ acting on them as $f$ does; the
-      symmetries are the permutations of $I$ at the root, and the identity alone at the
-      periodic object. Propositions are pinned down by finite sets, a loop and an entrance
-      being told apart by their targets, and symmetric. For a finite set $N$ with $k$
-      elements let the rank of a loop $f$ be $k$ minus the number of elements of $f(N)$, and
-      the rank of every entrance $k+1$. A further loop $g$ cannot lower the rank. If the
-      rank stays the same, $g$ is one-to-one on $f(N)$, so it agrees there with a
-      permutation $\pi$, and $gf$ agrees with $\pi f$ on $N$. An entrance has a higher rank
-      than any loop, and only itself comes after it.
+      The points are the elements of $I$, an entrance $e_f$ acting on them as $f$ does; the symmetries
+      are the permutations of $I$ at the root, and the identity alone at the periodic object. Propositions
+      are pinned down by finite sets, a loop and an entrance being told apart by their targets, and symmetric.
+      For a finite set $N$ with $k$ elements let the rank of a loop $f$ be $k$ minus the number of elements
+      of $f(N)$, and the rank of every entrance $k+1$. A further loop $g$ cannot lower the rank. If the
+      rank stays the same, $g$ is one-to-one on $f(N)$, so it agrees there with a permutation $\pi$, and
+      $gf$ agrees with $\pi f$ on $N$. An entrance has a higher rank than any loop, and only itself comes
+      after it.
   isomorphism-changes-a-truth-somewhere: >-
-    At the periodic object the loops are the integers. The proposition true at the even loops
-    has period $2$, and is false at the loop $1$. The operator is constant there, so it has
-    period $1$.
+    At the periodic object the loops are the integers. The proposition true at the even loops has period
+    $2$, and is false at the loop $1$. The operator is constant there, so it has period $1$.
   some-truth-lost-within-every-truth:
-    when: {diagram: free}
+    when:
+      diagram: free
     text: >-
-      Entities at the root have finite pins. For any finite $P\subset I$ some function $f:I\to
-      I$ is the identity on $P$ and merges two members of $I$ outside $P$. That these are sent
-      to different members of $I$ (and so not into the periodic object) is a truth that has a
-      finite pin and respects permutations; it is impossible afterwards.
+      Entities at the root have finite pins. For any finite $P\subset I$ some function $f:I\to I$ is the
+      identity on $P$ and merges two members of $I$ outside $P$. That these are sent to different members
+      of $I$ (and so not into the periodic object) is a truth that has a finite pin and respects permutations;
+      it is impossible afterwards.
   movable-outputs:
-    when: {diagram: free}
+    when:
+      diagram: free
     text: >-
-      Let the finite set $P\subset I$ pin $S$ down, take $a,b,c$ in $I$ outside it and
-      exchange $a$ and $b$. This moves the proposition true at the loops $f$ with $f(c)=f(a)$,
-      and false after every entrance, to the one for $b$.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      Let the finite set $P\subset I$ pin $S$ down, take $a,b,c$ in $I$ outside it and exchange $a$ and
+      $b$. This moves the proposition true at the loops $f$ with $f(c)=f(a)$, and false after every entrance,
+      to the one for $b$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   supported-extensions-in-agreeing-universes: >-
-    Take the universe itself at each object. At the periodic object the sequence with the same
-    extension at every loop has period $1$, so every set of tuples is an actual extension and
-    the group is trivial. At the root the group is that of the permutations of $I$, which are
-    loops, with the subgroups fixing finitely many members of $I$. A set $E$ fixed by those that
-    fix each member of $P$ is the actual extension of the entity whose extension is $\pi E$ at a
-    loop agreeing on $P$ with a permutation $\pi$, and is empty at every other loop and at the
-    periodic object.
-  finitely-many-actual-individuals: >-
-    The root has one individual.
+    Take the universe itself at each object. At the periodic object the sequence with the same extension
+    at every loop has period $1$, so every set of tuples is an actual extension and the group is trivial.
+    At the root the group is that of the permutations of $I$, which are loops, with the subgroups fixing
+    finitely many members of $I$. A set $E$ fixed by those that fix each member of $P$ is the actual extension
+    of the entity whose extension is $\pi E$ at a loop agreeing on $P$ with a permutation $\pi$, and is
+    empty at every other loop and at the periodic object.
+  finitely-many-actual-individuals: The root has one individual.
   infinitely-many-individuals-somewhere: >-
-    The periodic object has the natural numbers as individuals, and every set of tuples is an
-    actual extension there, of an entity of period $1$.
+    The periodic object has the natural numbers as individuals, and every set of tuples is an actual extension
+    there, of an entity of period $1$.
+arguments:
+  - id: split
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Split a row by the equality of two unused images or by doubling the period. The integer site supplies
+      every finite size of individual field.
+    writeup: periodic-entrances-and-individual-growth
+    holds:
+      - necessary-atomlessness
+      - possible-infinity-e
+    fails:
+      - infinity-e
+  - id: free
+    when:
+      diagram: free
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      On a finite pin any map can be replaced by a surjection with a section. The periodic projection
+      is unrestricted.
+    writeup: periodic-entrances-and-individual-growth
+    holds:
+      - necessary-barcan-relational
+  - id: collapsed
+    when:
+      diagram: collapsed
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Amalgamate finite pins to form joins. To copy a current extension, include its images under maps
+      injective on a pin of the argument and use empty entrance rows.
+    writeup: periodic-entrances-and-individual-growth
+    holds:
+      - boolean-completeness-r
+      - inextensible-comprehension-r
+  - id: one-periodic-value
+    when:
+      diagram: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-modal-dot-two
+    text: >-
+      At the periodic object the loops form a group, so whatever is possible is necessarily possible,
+      and .2 holds. At the root, suppose a proposition $p$ is possibly necessary. If it is necessary after
+      a loop $g$, it is true at every arrow to the periodic object that comes after $g$; if it is necessary
+      after an entrance followed by an integer, it is true at that entrance followed by any integer. Since
+      the whole value of $p$ along every entrance is the same, in either case it is $\top$. From every
+      arrow the periodic object can be reached, or has been, so $p$ is possible after every arrow. So
+      .2 holds at both objects.
+  - id: individuals-multiply
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - pure-b-r
+    text: >-
+      The pure sentence saying that there is exactly one individual is true at the root. After an entrance
+      there are infinitely many individuals, at the periodic object and at everything later, so the sentence
+      is impossible there. So it is true but not necessarily possible.
+  - id: periodic-test
+    choice: free
+    fails:
+      - necessary-weakly-inextensible-comprehension-r
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    writeup: witness-tree-with-collapsed-periodic-leaves
+    text: >-
+      At a periodic object take the property whose extension at every loop is the set of propositions
+      true at the identity. Suppose $Y$ is weakly inextensible with the same extension at the identity,
+      and let $k>0$ be a period of $Y$. For any proposition $q$ and any loop $n$ consider the property
+      that holds of everything at every loop, except that at the loops $n+jm$, for $j$ an integer, it
+      does not hold of $q$, where $m$ is a multiple of $k$ and of a period of $q$. It has period $m$.
+      If $q$ is not the transport along any loop $n+jm$ of a proposition now true, every proposition now
+      true necessarily has this property, so $Y$ does not hold of $q$ at $n$. So whenever $Y$ holds of
+      $q$ at $n$, $q$ is such a transport, and since $m$ is a period of $q$, this means that $q$ is true
+      at the loop $-n$. Take $n=k$: there $Y$ has the extension it has at the identity, namely all the
+      propositions now true. So every proposition true at $0$ is true at $-k$. But the proposition true
+      just at the multiples of $k+1$ is true at $0$ and not at $-k$.

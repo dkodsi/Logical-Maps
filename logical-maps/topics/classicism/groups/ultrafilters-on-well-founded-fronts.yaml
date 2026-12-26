@@ -1,0 +1,62 @@
+id: ultrafilters-on-well-founded-fronts
+name: Ultrafilters on well-founded fronts
+about: >-
+  In these models one passes from the starting object by taking ultrapowers repeatedly, and the number
+  of repetitions may differ from one index to another. The pattern of repetitions is a well-founded tree,
+  called a *front*. Because each branch may stop at its own depth, a relation can be tested separately
+  below every leaf, and any family of relations given at the leaves is itself given by a relation. Already
+  the simplest front with infinitely many leaves contains a number that is not the image of any number
+  at the start, so Arithmetic Necessitism fails.
+
+
+  The members differ in whether a tree may also have steps without branching. Such steps, marked by letters,
+  give the constants independent interpretations; without them, and with a single individual, every map
+  on individuals is onto. Compare [[witnessed-diagonal-ultrapowers]], where a single ultrapower is taken.
+
+
+  Most of these models have a root that looks ahead through an [[reduced-returns|ultrapower]]. In some,
+  an entity of the root carries a sequence of extensions at later sites, compared modulo an ultrafilter;
+  in others, a site returns to an ultrapower of the root. In both cases the large set of indices on which
+  two things agree may depend on which entities are being considered, so a statement can hold of each
+  entity separately while failing for infinitely many of them together.
+
+
+  The members do not share one construction, and each value below describes its own. Related groups with
+  a common definition are [[reduced-power-retractions]], [[principal-entrances]], [[witnessed-diagonal-ultrapowers]]
+  and [[ultrafilters-on-well-founded-fronts]].
+
+
+  In these models an entity has extensions at infinitely many *columns*, or entrances, and only what it
+  does at almost all of them, in the sense of an ultrafilter, is recorded ([[reduced-returns]]). In [[ultrafilter-retraction]]
+  and its variants every entrance is undone by a return. In [[reset-columns-with-independent-marker-entrances]]
+  nothing is undone: a further move can only replace the column by another.
+parameters: {}
+order:
+  - iterated-ultrafilter-fronts
+  - ultrapower-fronts-with-unrestricted-residual-trees
+  - ultrapower-branches-with-signature-gluing
+  - reset-columns-with-independent-marker-entrances
+arguments:
+  - id: numerical-diagonal
+    members:
+      - iterated-ultrafilter-fronts
+      - ultrapower-fronts-with-unrestricted-residual-trees
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026, with the branching-only
+      application by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+    date: '2026-11-26'
+    choice: uses
+    writeup: iterated-ultrafilter-fronts
+    fails:
+      - arithmetic-necessitism
+    text: >-
+      With labelled steps use the individuals, and with branching alone the propositions: those true exactly
+      at the paths of a given length are infinitely many different ones. In either case every finite number
+      counts some property at the trivial front, and the set of these numerals is the extension of an
+      entity, so the numbers there are exactly the standard ones $\mathbf 0,\mathbf 1,\dots$. By the theorem
+      of Łoś, the element of the first branching front given by the function sending each $i$ to $\mathbf
+      i$ is a number there. Consider the property that holds of everything, except that after the step
+      to child $i$ of the first branching node it does not hold of $\mathbf i$. Each numeral necessarily
+      has it, since a single child is negligible. The new number at the first branching front does not
+      have it. So it is not necessary that every number has a property which every number necessarily
+      has.

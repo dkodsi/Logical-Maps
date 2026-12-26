@@ -1,136 +1,252 @@
 id: ordinal-portal-3
 name: Ordinal descent with one mandatory exit
+group: descending-ordinals
+settings:
+  exit: permutation
+parameters:
+  exit:
+    text: The model the exit leads to.
+    generate: true
+    values:
+      permutation:
+        label: permutation
+        text: The exit leads to the one-individual version of [[finite-support-permutations]].
+      collapse:
+        label: collapse
+        text: The exit leads to [[finite-support-pair-injections-or-collapses]].
+      limit:
+        label: limit
+        text: >-
+          The exit leads to the version of [[hidden-limit-discrete]] whose moves also carry a rational
+          number.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A descending ordinal source with one freely chosen exit, 24
-  December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A descending ordinal source with one freely chosen exit, 24
+    December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: One propositional constant.
 purpose: >-
-  Puts in front of a given model the simplest source with Finite Weak Inextensibility:
-  [[ordinal-resets]] without its markers. Finite Rigidity, Tame Rigidity and Rigid Power hold at the
-  source, but by choice of the exit any of them can fail to be necessary: □Finite Rigidity with the
-  permutation model, □Rigid Power with pair injections or collapses, and □Tame Rigidity, even with
-  □Grz, with the hidden limit.
-group: exits-in-ordinal-descent
-settings:
-  exit: permutation
-arguments:
-- id: carried-up-from-the-exit
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  when:
-    exit: [permutation, collapse]
-  fails:
-  - mckinsey
-  - grz
-  text: >-
-    The model at the exit refutes both principles ([[finite-support-permutations]] with one
-    individual, and [[finite-support-pair-injections-or-collapses]]). If $r$ is a proposition of
-    that model, let $p$ be true at every world of the source and have the value $r$ at the exit.
+  Puts in front of a given model the simplest source with Finite Weak Inextensibility: [[ordinal-resets]]
+  without its markers. Finite Rigidity, Tame Rigidity and Rigid Power hold at the source, but by choice
+  of the exit any of them can fail to be necessary: □Finite Rigidity with the permutation model, □Rigid
+  Power with pair injections or collapses, and □Tame Rigidity, even with □Grz, with the hidden limit.
+sees:
+  - model: finite-support-permutations-individuals-singleton
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      What is necessary is necessary at the exit from the empty word, since every tree used in comparing
+      entities contains that word. The exit leads to [[finite-support-permutations]] with one individual.
+  - model: finite-support-pair-injections-or-collapses
+    when:
+      exit: collapse
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      What is necessary is necessary at the exit from the empty word, since every tree used in comparing
+      entities contains that word. The exit leads to [[finite-support-pair-injections-or-collapses]].
+definition: >-
+  At the source, worlds are finite words in the moves $H_{i,n}$ and the resets $J_{i,B}$, where the index
+  $i$ is a countable ordinal, $n\in\mathbb N$ and $B$ is a closed sentence. The individuals are the natural
+  numbers, fixed by every move. This is [[ordinal-resets]] without markers or symmetries. An entity of
+  relational type is given by a system of states. Each state has an arbitrary extension, an arbitrary
+  entity of the exit model (the value at the exit) and a countable ordinal *height*. Moves of index at
+  least the height change nothing, and the others lead to a state whose height is at most their index;
+  after $H_{i,n}$ and then $H_{k,m}$ with $k<i$, the state does not depend on $n$. Two systems give the
+  same entity if they agree at every word of a tree that at each of its words keeps every reset and, for
+  each $i$, all but finitely many $H_{i,n}$. What is true throughout such a tree, and necessary at the
+  exit from each of its words, is necessary. The exit sends every individual to one fixed individual.
+  Evaluation is at the source, at the empty word. Σ has one constant, of type $t$, [[gluing|glued]] so
+  that each possible pure condition on it is realized after some reset. The source is an interpretation
+  of the terms and not literally an [[action-model|action model]].
 
 
-    Let $r$ be necessarily possible at the exit and not possibly necessary there. Then $p$ is
-    possible at every world of the source, and necessarily possible at the exit, so it is
-    necessarily possible. But at a world of the source it is necessary only if $r$ is necessary
-    at the exit, and so it is not possibly necessary. So the McKinsey axiom fails at the source.
-
-
-    Let $r$ be true at the exit, and let there be no world there at which $r$ is true and
-    necessarily impossible if false. In particular it is not necessarily impossible if false
-    when one arrives at the exit. So $p$, which is true at the source, is never true and
-    necessarily impossible if false, at any world of the source or beyond the exit. So the
-    Grzegorczyk axiom fails at the source.
-- id: descent-to-a-final-loss
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  when:
-    exit: permutation
-  holds:
-  - necessary-irrecoverability
-  text: >-
-    The model at the exit, [[finite-support-permutations]] with one individual, satisfies
-    □Irrecoverability. Let $p$ be true at a world of the source. If its value at the exit is not
-    bottom, then it is true at some world beyond the exit, and Irrecoverability there gives a
-    further world at which $p$ is true and has the required property.
-
-
-    For the general case use induction on the height of $p$. If the value of $p$ at the exit is
-    bottom, suppose that $p$ could not be true and have the property. Then there is a tree of
-    the kind used for necessity at no word of which $p$ is true and has it, and none of whose
-    words has an exit beyond which that is possible. By the case just considered, applied at
-    the words of the tree, $p$ is impossible at the exit from each of them. Now $p$ is not
-    necessarily impossible if false, since otherwise it could never be regained once given up,
-    and so would have the property already. So within the tree $p$ becomes false, and is then
-    true again at a later word. Its state has then changed, so its height has gone down, and by
-    the induction hypothesis it could, from that later word, be true and have the property,
-    against the choice of the tree.
-
-
-    The truth of a closed sentence depends only on whether one is at the source or at the exit,
-    so the principle is necessary.
+  {{exit}}
 meets:
   boundedly-many-individuals-somewhere:
-    when: {exit: [permutation, limit]}
-    text: >-
-      The model at the exit has one object, with a single individual.
+    when:
+      exit:
+        - permutation
+        - limit
+    text: The model at the exit has one object, with a single individual.
   no-atoms-anywhere: >-
-    At the source let $p$ be a proposition that is not bottom, and take two resets whose index
-    is at least the height of $p$. They leave $p$ unchanged. Some proposition is made necessary
-    by one of them and impossible by the other, so its conjunction with $p$ is neither $p$ nor
-    bottom. The model at the exit satisfies □Atomlessness.
+    At the source let $p$ be a proposition that is not bottom, and take two resets whose index is at least
+    the height of $p$. They leave $p$ unchanged. Some proposition is made necessary by one of them and
+    impossible by the other, so its conjunction with $p$ is neither $p$ nor bottom. The model at the exit
+    satisfies □Atomlessness.
   truths-with-lasting-guards:
-    when: {exit: [permutation, collapse]}
+    when:
+      exit:
+        - permutation
+        - collapse
     text: >-
-      Let $p$ be true, given by a system of states whose first state has height $\eta$. Let
-      $q$ be given by two states, a true one of height $\eta$ and a contradictory one of
-      height $0$ with empty value beyond, the first passing to the second at every move of
-      index below $\eta$ and at the exit. This meets the conditions on systems. The moves of
-      index at least $\eta$ do not change the state of $p$, so $q$ entails $p$; and the second
-      state is never left.
+      Let $p$ be true, given by a system of states whose first state has height $\eta$. Let $q$ be given
+      by two states, a true one of height $\eta$ and a contradictory one of height $0$ with empty value
+      beyond, the first passing to the second at every move of index below $\eta$ and at the exit. This
+      meets the conditions on systems. The moves of index at least $\eta$ do not change the state of $p$,
+      so $q$ entails $p$; and the second state is never left.
   omission-after-fresh-moves-here: >-
-    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all
-    the bounds involved, the heights of countably many states having a countable bound; $X$ is
-    full after a reset and top at the exit.
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved, the heights of countably many states having a countable bound; $X$ is full after a reset
+    and top at the exit.
   countable-family-without-join: >-
-    Divide the numbers $n$ of the moves $H_{0,n}$ into infinitely many infinite sets
-    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
-    and false elsewhere. In terms of states: the initial state of $p_k$ is false and has height
-    $1$, so that moves of positive index change nothing; $H_{0,n}$ leads to a state of height
-    $0$ that is true just when $n\in D_k$, and a reset of index $0$ to a false one. A
-    proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each
-    $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those
-    numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$,
-    since they overlap at one number only and tables that agree at all but finitely many numbers
-    are identified. All these propositions are false at the exit. Any set of tuples may be the
-    actual extension of an admitted entity here, so the property and the pairing with numerals
-    are in the domain.
-sees:
-- model: finite-support-permutations-individuals-singleton
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    What is necessary is necessary at the exit from the empty word, since every tree used in
-    comparing entities contains that word. The exit leads to [[finite-support-permutations]]
-    with one individual.
-- model: finite-support-pair-injections-or-collapses
-  when: {exit: collapse}
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  text: >-
-    What is necessary is necessary at the exit from the empty word, since every tree used in
-    comparing entities contains that word. The exit leads to
-    [[finite-support-pair-injections-or-collapses]].
+    Divide the numbers $n$ of the moves $H_{0,n}$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. In
+    terms of states: the initial state of $p_k$ is false and has height $1$, so that moves of positive
+    index change nothing; $H_{0,n}$ leads to a state of height $0$ that is true just when $n\in D_k$,
+    and a reset of index $0$ to a false one. A proposition $z$ entailed by every $p_k$ is true after all
+    but finitely many of those in each $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be
+    true immediately after those numbered $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible
+    with $p_k$, since they overlap at one number only and tables that agree at all but finitely many numbers
+    are identified. All these propositions are false at the exit. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in the domain.
+arguments:
+  - id: carried-up-from-the-exit
+    when:
+      exit:
+        - permutation
+        - collapse
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - mckinsey
+      - grz
+    text: >-
+      The model at the exit refutes both principles ([[finite-support-permutations]] with one individual,
+      and [[finite-support-pair-injections-or-collapses]]). If $r$ is a proposition of that model, let
+      $p$ be true at every world of the source and have the value $r$ at the exit.
+
+
+      Let $r$ be necessarily possible at the exit and not possibly necessary there. Then $p$ is possible
+      at every world of the source, and necessarily possible at the exit, so it is necessarily possible.
+      But at a world of the source it is necessary only if $r$ is necessary at the exit, and so it is
+      not possibly necessary. So the McKinsey axiom fails at the source.
+
+
+      Let $r$ be true at the exit, and let there be no world there at which $r$ is true and necessarily
+      impossible if false. In particular it is not necessarily impossible if false when one arrives at
+      the exit. So $p$, which is true at the source, is never true and necessarily impossible if false,
+      at any world of the source or beyond the exit. So the Grzegorczyk axiom fails at the source.
+  - id: descent-to-a-final-loss
+    when:
+      exit: permutation
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-irrecoverability
+    text: >-
+      The model at the exit, [[finite-support-permutations]] with one individual, satisfies □Irrecoverability.
+      Let $p$ be true at a world of the source. If its value at the exit is not bottom, then it is true
+      at some world beyond the exit, and Irrecoverability there gives a further world at which $p$ is
+      true and has the required property.
+
+
+      For the general case use induction on the height of $p$. If the value of $p$ at the exit is bottom,
+      suppose that $p$ could not be true and have the property. Then there is a tree of the kind used
+      for necessity at no word of which $p$ is true and has it, and none of whose words has an exit beyond
+      which that is possible. By the case just considered, applied at the words of the tree, $p$ is impossible
+      at the exit from each of them. Now $p$ is not necessarily impossible if false, since otherwise it
+      could never be regained once given up, and so would have the property already. So within the tree
+      $p$ becomes false, and is then true again at a later word. Its state has then changed, so its height
+      has gone down, and by the induction hypothesis it could, from that later word, be true and have
+      the property, against the choice of the tree.
+
+
+      The truth of a closed sentence depends only on whether one is at the source or at the exit, so the
+      principle is necessary.
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-descent-over-exits
+    holds:
+      - finite-weak-inextensibility-r
+      - modal-well-ordering-r
+      - necessary-atomlessness
+      - necessity-of-second-order-analysis
+      - possibly-witnessed-possibility-r
+    text: >-
+      Use ordinal descent for the common laws. The chosen exit preserves the indicated obstruction when
+      the assignment is transported there.
+  - id: case-permutation-limit
+    when:
+      exit:
+        - permutation
+        - limit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-descent-over-exits
+    holds:
+      - axiom-of-infinity-e
+    fails:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      The individuals of the source are the natural numbers, and every set of tuples of entities is an
+      actual extension there, so the Axiom of Infinity (type $e$) holds. At the exit there is one individual,
+      so it is not necessary.
+  - id: case-permutation
+    when:
+      exit: permutation
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-descent-over-exits
+    holds:
+      - necessary-weakly-rigid-power-r
+    fails:
+      - necessary-finite-rigidity-r
+    text: >-
+      At the source Weakly Rigid Power follows from Finite Weak Inextensibility. The model at the exit
+      satisfies it, and refutes Finite Rigidity. A closed pure sentence is necessary here just when it
+      is true at the source and necessary at the exit.
+  - id: case-collapse
+    when:
+      exit: collapse
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-descent-over-exits
+    holds:
+      - necessary-tame-rigidity-r
+      - necessary-axiom-of-infinity-e
+    fails:
+      - necessary-rigid-power-r
+    text: >-
+      At the source Tame Rigidity and Rigid Power follow from Finite Weak Inextensibility. The model at
+      the exit satisfies □Tame Rigidity and refutes Rigid Power. Both have infinitely many individuals,
+      and every set of tuples of entities as an actual extension at the source and at the exit, so the
+      Axiom of Infinity (type $e$) is necessary.
+  - id: case-limit
+    when:
+      exit: limit
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-descent-over-exits
+    holds:
+      - necessary-grz
+    fails:
+      - necessary-tame-rigidity-r
+    text: >-
+      The model at the exit satisfies □Grz and refutes Tame Rigidity. For Grz at the source write $T(p)$
+      for $p\land\Box(\neg p\to\Box\neg p)$, and show by induction on the height of its state that a true
+      $p$ has $T(p)$ possible. Suppose not. Then $T(p)$ is false throughout some tree of the kind used
+      for necessity, and impossible at the exit from each of its words. By □Grz at the exit $p$ is impossible
+      there too. As $T(p)$ is false at the start though $p$ is true, $p$ can be lost and then regained
+      within the tree. Its state has then changed, so its height has gone down, and by the induction hypothesis
+      $T(p)$ is possible at the later word, against the choice of the tree.

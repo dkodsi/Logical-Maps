@@ -1,73 +1,106 @@
 id: increasing-hyperfinite-stages
 name: Increasing hyperfinite stages
+group: growing-domains-along-elementary-extensions
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026
   recorded_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026
   checked_by:
-  - Three other OpenAI Codex (GPT-6) researchers independently checked the term closure, elementary transitions and internal Frege-number calculation, 27 November 2026.
+    - >-
+      Three other OpenAI Codex (GPT-6) researchers independently checked the term closure, elementary
+      transitions and internal Frege-number calculation, 27 November 2026.
   date: '2026-11-27'
   lean: stated
 sources:
-- OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, increasing hyperfinite stages with ultrafilter germs.
-- The four-proposition entrance into a hyperfinite group gives the earlier unboxed separation.
+  - >-
+    OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, increasing hyperfinite stages with ultrafilter
+    germs.
+  - >-
+    The four-proposition entrance into a hyperfinite group gives the earlier unboxed separation.
 source_names:
-- Kodsi and Codex, 27 Nov
-- Four-proposition hyperfinite entrance
+  - Kodsi and Codex, 27 Nov
+  - Four-proposition hyperfinite entrance
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Appendix D, Definitions D.1–D.3 and Proposition D.4, pp. 73–74
-- paper: goodsell-arithmetic-necessary
-  role: background
-  locator: §4, Definitions 3–5 and 8
-# Joined ultraproducts-and-hyperfinite-models on 2 December 2026 (Claude Opus 5.5, prompted by Cian
-# Dorr). Its definition, formerly its own, now fills the group's slots; the text before the move was:
-#   At successive elementary extensions of a set structure with a nonprincipal ultrafilter on
-#   the positive integers, each new stage parameter belongs to every earlier ultrafilter-large
-#   set. At a stage with parameter k, the loops form the internal cyclic group of size k.
-#   Each later stage has a unique absorbing entrance. A relation has arbitrary internal loop
-#   extensions and a germ of future extensions modulo the internal ultrafilter. On a strict entrance its
-#   actual extension is evaluated at the new stage parameter and its germ is retained.
-#   Individuals are singletons and relational names are top. The stages replace the terminal
-#   hyperfinite group of [[absorbing-entrance-hyperfinite-group]].
-group: elementary-growth-stages
-settings: {stages: generic, individuals: singleton, loops: cyclic}
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, Definitions D.1–D.3 and Proposition D.4, pp. 73–74
+  - paper: goodsell-arithmetic-necessary
+    role: background
+    locator: §4, Definitions 3–5 and 8
 purpose: >-
-  Settles the necessary form of the question left by [[absorbing-entrance-hyperfinite-group]]:
-  necessary Potential Infinity at type $t$ without Possible Infinity at type $t$.
-sigma_scope: "any Σ"
-arguments:
-- id: strong-actuality
-  holds: [necessary-strong-actuality]
-  fails: [atoms-are-self-atoms-t]
-  choice: uses
-  writeup: increasing-hyperfinite-stages
-  text: >-
-    The singleton identity with zero germ entails every current truth. All its
-    transports are loop singletons or bottom, so it is a strong atom. The atom with
-    empty loop table and germ one becomes top at each subsequent stage, where it
-    is true and splits.
-- id: loop-necessity
-  holds: [necessary-five-implies-two-hat-necessity, necessary-two-hat-implies-nd-necessity]
-  fails: [truth-implies-five-necessity]
-  choice: free
-  by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
-  date: '2026-11-27'
-  writeup: hyperfinite-stage-rigid-powers
-  text: >-
-    Every loop has a return, while the guard true on current loops with
-    empty germ disappears above. Hence distinctness-preserving necessity
-    tests precisely all current loops. This operator satisfies N, K and B
-    at every stage by the group laws, so it agrees with 5-necessity and
-    two-hat necessity. The identity-only truth fails the test.
+  Settles the necessary form of the question left by [[absorbing-entrance-hyperfinite-group]]: necessary
+  Potential Infinity at type $t$ without Possible Infinity at type $t$.
+sigma_scope: any Σ
+definition: >-
+  Each stage has a universe of sets and a size $k$, a positive integer of that universe. All sets mentioned
+  are sets of that universe. Fix a free ultrafilter $U$ on the positive integers in the universe $V_{\omega+\omega}$.
+  Take successive elementary extensions of the universe, the size at each new stage being an integer that
+  belongs to every $U$-large set of the preceding universe. Start at the first such extension, whose size
+  is already nonstandard. There is just one individual.
+
+
+  The domains are defined by recursion on type, for every positive size $y$ at once. An extension at $y$
+  is any set of tuples from the argument domains at $y$. At size $k$ a relational entity consists of a
+  table, giving an extension at $k$ for each loop, and one or more [[reduced-returns|germs]] $[f]$, where
+  $f(y)$ is an extension at size $y$. Two functions have the same germ when they agree on a large set
+  of sizes. The loops at size $k$ are the elements of the cyclic group of order $k$. A table assigns an
+  arbitrary extension to each, a loop shifts the table by translation, and the single germ is left unchanged.
+  There is one arrow to each later stage. The individual is fixed. Relational constants denote top.
+
+
+  The extension of an entity is the entry of its table at the identity, or at a designated position. An
+  arrow to a stage of larger size $l$ evaluates the germ at $l$: the image of the entity has the extension
+  $f(l)$ at every loop and keeps the same germ throughout. The size $l$ belongs to every earlier large
+  set, so the choice of $f$ does not matter. Conversely, if two germs differ, some next stage reveals
+  it. A term is evaluated at each loop on the shifted parameters, and its germ at size $y$ is found by
+  evaluating it on the images the parameters would have at size $y$.
 meets:
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   nested-futures-everywhere: >-
-    The loops at the present stage can each be undone. At every later stage, whatever the loop,
-    a proposition has one and the same truth value, that of its germ. So the present stage and
-    the later ones form a line.
+    The loops at the present stage can each be undone. At every later stage, whatever the loop, a proposition
+    has one and the same truth value, that of its germ. So the present stage and the later ones form a
+    line.
   propositions-settle-everywhere: >-
-    At every later stage, whatever the loop, a proposition has one and the same truth value,
-    that of its germ.
+    At every later stage, whatever the loop, a proposition has one and the same truth value, that of its
+    germ.
+arguments:
+  - id: strong-actuality
+    holds:
+      - necessary-strong-actuality
+    fails:
+      - atoms-are-self-atoms-t
+    choice: uses
+    writeup: increasing-hyperfinite-stages
+    text: >-
+      The singleton identity with zero germ entails every current truth. All its transports are loop singletons
+      or bottom, so it is a strong atom. The atom with empty loop table and germ one becomes top at each
+      subsequent stage, where it is true and splits.
+  - id: loop-necessity
+    holds:
+      - necessary-five-implies-two-hat-necessity
+      - necessary-two-hat-implies-nd-necessity
+    fails:
+      - truth-implies-five-necessity
+    choice: free
+    by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
+    date: '2026-11-27'
+    writeup: hyperfinite-stage-rigid-powers
+    text: >-
+      Every loop has a return, while the guard true on current loops with empty germ disappears above.
+      Hence distinctness-preserving necessity tests precisely all current loops. This operator satisfies
+      N, K and B at every stage by the group laws, so it agrees with 5-necessity and two-hat necessity.
+      The identity-only truth fails the test.
+  - id: homogeneous-signature
+    holds:
+      - no-contingency-signature-r
+    choice: free
+    writeup: increasing-hyperfinite-stages
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    text: >-
+      The interpretations of the constants are uniform and preserved by all arrows. Each fixed closed
+      sentence defines a truth set of sizes in the starting universe. The ultrafilter decides it once
+      for all generic stages.

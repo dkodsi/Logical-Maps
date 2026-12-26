@@ -1,102 +1,91 @@
 id: atomic-two-returns
 name: Atomic entrance with two returns
+group: continuations-that-agree-after-an-entrance
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Two returns with a common image on all parameters from the
-  entrance, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Two returns with a common image on all parameters from the
+    entrance, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Puts an entrance in front of a two-object model with two retractions, of the kind of
-  [[full-two-object-double-retraction]], and admits only entities that the two retractions treat
-  alike. At the entrance .3 and Self-Atomicity then hold, together with Modal Well-Ordering, but
-  □Strong Actuality fails, since at a later object the two retractions can be told apart.
-group: coalescing-continuations
-settings:
-  construction: >-
-    There are two objects $r$ and $s$, with an arrow $h$ from $r$ to $s$, a loop $L$ at $s$ and
-    two arrows $j_0,j_1$ from $s$ to $r$, subject to $j_b\circ h=1_r$, $L\circ h=h$ and
-    $j_b\circ L=j_b$. So the arrows out of $r$ are $1_r$ and $h$, and those out of $s$ are the
-    powers $L^n$, the $j_b$ and the $h\circ j_b$. There is one individual, and at $r$ and $s$
-    every intension is admitted. A further object $Z$, where the model is evaluated, has one
-    entrance to $s$, with its composites, and no arrow back.
-
-
-    A relational entity at $Z$ has an arbitrary extension at the identity and, as its transport
-    along the entrance, an entity $a$ of $s$ such that $j_0$ and $j_1$ carry $a$ to the same
-    entity $x$ of $r$, and the extension of $a$ at $L^n$ is the actual extension of the
-    transport of $x$ along $h$, for all sufficiently large $n$. The constants of Σ denote the
-    top element of their types.
+  Puts an entrance in front of a two-object model with two retractions, of the kind of [[full-two-object-double-retraction]],
+  and admits only entities that the two retractions treat alike. At the entrance .3 and Self-Atomicity
+  then hold, together with Modal Well-Ordering, but □Strong Actuality fails, since at a later object the
+  two retractions can be told apart.
 sigma_scope: any Σ
+definition: >-
+  There are two objects $r$ and $s$, with an arrow $h$ from $r$ to $s$, a loop $L$ at $s$ and two arrows
+  $j_0,j_1$ from $s$ to $r$, subject to $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$. So the arrows
+  out of $r$ are $1_r$ and $h$, and those out of $s$ are the powers $L^n$, the $j_b$ and the $h\circ j_b$.
+  There is one individual, and at $r$ and $s$ every intension is admitted. A further object $Z$, where
+  the model is evaluated, has one entrance to $s$, with its composites, and no arrow back.
+
+
+  A relational entity at $Z$ has an arbitrary extension at the identity and, as its transport along the
+  entrance, an entity $a$ of $s$ such that $j_0$ and $j_1$ carry $a$ to the same entity $x$ of $r$, and
+  the extension of $a$ at $L^n$ is the actual extension of the transport of $x$ along $h$, for all sufficiently
+  large $n$. The constants of Σ denote the top element of their types.
 meets:
-  extensionally-full: >-
-    The domains are full at $r$ and $s$, and at $Z$ the actual extension is arbitrary.
-  codomain-intensions: >-
-    An extension depending only on the target is the same at $j_0,j_1$ and at all $L^n$.
-  one-individual: >-
-    There is one individual at every object.
-  infinitely-many-propositions: >-
-    The proposition true just at $L^n$ after the entrance, for each $n$.
-  split-proposition: >-
-    “The arrow leads to $r$”: after any arrow there is a later arrow to $r$ and one to $s$.
-  actual-world-isolated: >-
-    The proposition true at $Z$ alone is admitted, and no arrow returns to $Z$.
+  extensionally-full: The domains are full at $r$ and $s$, and at $Z$ the actual extension is arbitrary.
+  codomain-intensions: An extension depending only on the target is the same at $j_0,j_1$ and at all $L^n$.
+  one-individual: There is one individual at every object.
+  infinitely-many-propositions: The proposition true just at $L^n$ after the entrance, for each $n$.
+  split-proposition: '“The arrow leads to $r$”: after any arrow there is a later arrow to $r$ and one
+    to $s$.'
+  actual-world-isolated: The proposition true at $Z$ alone is admitted, and no arrow returns to $Z$.
   finite-extension-properties-everywhere: >-
-    At $r$ and $s$ every intension is admitted. At $Z$ any actual extension is admitted, with $\bot$
-    as the transport along the entrance.
+    At $r$ and $s$ every intension is admitted. At $Z$ any actual extension is admitted, with $\bot$ as
+    the transport along the entrance.
   infinitely-many-propositions-eventually-everywhere: >-
-    There are infinitely many at $s$, one for each set of the loops $L^n$, and every object leads to
-    $s$.
-  finitely-many-propositions-somewhere: >-
-    There are four at $r$, whose only arrows are its identity and $h$.
+    There are infinitely many at $s$, one for each set of the loops $L^n$, and every object leads to $s$.
+  finitely-many-propositions-somewhere: There are four at $r$, whose only arrows are its identity and
+    $h$.
   disjoint-persistent-propositions-somewhere: >-
-    At $s$: the proposition true at $j_0$ and $h\circ j_0$ and the one true at $j_1$ and $h\circ
-    j_1$. Each is persistent, since $j_b\circ h\circ j_0=j_0$ and $L\circ h\circ j_0=h\circ j_0$,
-    and likewise for $j_1$.
+    At $s$: the proposition true at $j_0$ and $h\circ j_0$ and the one true at $j_1$ and $h\circ j_1$.
+    Each is persistent, since $j_b\circ h\circ j_0=j_0$ and $L\circ h\circ j_0=h\circ j_0$, and likewise
+    for $j_1$.
   identity-singletons: >-
-    At $Z$ and at $s$ and $r$ take the proposition true at the identity alone. At $r$ and $s$
-    every intension is admitted; at $Z$ its transport along the entrance is empty, as the
-    conditions allow.
+    At $Z$ and at $s$ and $r$ take the proposition true at the identity alone. At $r$ and $s$ every intension
+    is admitted; at $Z$ its transport along the entrance is empty, as the conditions allow.
   trivial-isomorphisms-everywhere: >-
-    The relations are $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$. No composite is $1_s$
-    or $1_Z$ except trivially, so only identities are invertible.
+    The relations are $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$. No composite is $1_s$ or $1_Z$
+    except trivially, so only identities are invertible.
   returning-arrow-outside-a-truth-somewhere: >-
-    At $r$, the arrow $h$ has a retraction, and the proposition true at $1_r$ alone is false
-    there; it is admitted, since every intension is admitted at $r$ and $s$.
+    At $r$, the arrow $h$ has a retraction, and the proposition true at $1_r$ alone is false there; it
+    is admitted, since every intension is admitted at $r$ and $s$.
   separated-retractions-somewhere: >-
-    At $r$, the arrow $h$ has the two retractions $j_0$ and $j_1$, and the proposition true at
-    the first alone is admitted, since every intension is admitted at $r$ and $s$.
-  noninvertible-retracted-arrow-somewhere: >-
-    At $r$, the arrow $h$ has the retractions $j_0$ and $j_1$, but $h\circ j_b\neq1_s$.
-  full-actual-extensions: >-
-    An entity at $Z$ has an arbitrary actual extension; only its transport is restricted.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At $r$, the arrow $h$ has the two retractions $j_0$ and $j_1$, and the proposition true at the first
+    alone is admitted, since every intension is admitted at $r$ and $s$.
+  noninvertible-retracted-arrow-somewhere: At $r$, the arrow $h$ has the retractions $j_0$ and $j_1$,
+    but $h\circ j_b\neq1_s$.
+  full-actual-extensions: An entity at $Z$ has an arbitrary actual extension; only its transport is restricted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   isolated-free-root: >-
-    No arrow leads back to $Z$, whose only loop is its identity. An entity at $Z$ has an
-    arbitrary extension, and the bottom element at $s$ satisfies both conditions on its
-    transport.
-  nonidentity-arrow: >-
-    There is an arrow to another object.
+    No arrow leads back to $Z$, whose only loop is its identity. An entity at $Z$ has an arbitrary extension,
+    and the bottom element at $s$ satisfies both conditions on its transport.
+  nonidentity-arrow: There is an arrow to another object.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - modal-well-ordering-r
-  - self-atomicity-r
-  - modal-dot-three
-  fails:
-  - necessary-strong-actuality
-  writeup: atomic-two-returns
-  text: Trace the two paths on the entire entrance domain. Eventual agreement of the rows restricts
-    where an atom can occur.
+  - id: construction
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+      - self-atomicity-r
+      - modal-dot-three
+    fails:
+      - necessary-strong-actuality
+    writeup: atomic-two-returns
+    text: >-
+      Trace the two paths on the entire entrance domain. Eventual agreement of the rows restricts where
+      an atom can occur.

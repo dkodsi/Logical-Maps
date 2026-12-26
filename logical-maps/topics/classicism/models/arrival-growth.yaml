@@ -1,105 +1,133 @@
 id: arrival-growth
 name: Free arrival at growing domains
+group: growing-domains-along-elementary-extensions
+settings:
+  construction: propositions
+parameters:
+  construction:
+    text: The particular action and its interpretation.
+    generate: true
+    values:
+      propositions:
+        label: one proposition
+        text: >-
+          The root has one individual. Its loops are the words of a free monoid. After each word there
+          is an entrance into the growing model [[growing-ordered-stages]], in the version whose individuals
+          are the segments $0,\dots,k-1$ and whose first size is nonstandard. An entity of the root gives,
+          independently for each word, an extension and an entity of that model; a loop shifts these by
+          prefixing a word. The one propositional constant is given suitable values after different first
+          letters, at the root and at the growing model. Evaluate at the root.
+        sigma_scope: One nonlogical constant of type t.
+      arbitrary:
+        label: arbitrary signature
+        text: >-
+          The root has one individual. Its loops are the words of a free monoid. After each word there
+          is an entrance into the growing model [[growing-ordered-stages]], in the version whose individuals
+          are the segments $0,\dots,k-1$ and whose first size is nonstandard. An entity of the root gives,
+          independently for each word, an extension and an entity of that model; a loop shifts these by
+          prefixing a word. For any finitely many conditions to be shown possible at the root, the constants
+          are given witnessing values after different first letters. The model for all conditions at once
+          is obtained by compactness, and so is not itself a structure of this explicit form. Evaluate
+          at the root.
+        sigma_scope: Any Σ.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A free arrival at growing domains, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A free arrival at growing domains, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Places a root with free loops and one individual before [[growing-ordered-stages]]. What
-  happens after different first letters is independent, so the constants can be given values
-  witnessing each required possibility, and Witnessed Possibility holds for arbitrary
-  signatures, while Potential Infinity of individuals is necessary. With a single
-  propositional constant, the stronger principle of Possibly Witnessed Possibility holds as
-  well, still without Possible Infinity at type $e$.
-group: growth-with-returns
-meets:
-  free-arrival: At the root each first letter has a separate copy of the entire tree of words.
-  actual-world-isolated-everywhere: >-
-    At the root an entity gives an extension and an entity of the growing model independently
-    for each word. So there is a proposition true at the empty word alone, with every part in
-    the growing model empty; a nonempty word cannot be continued to the empty one, and nothing
-    returns from the growing model. In that model, whose loops compose by maximum, the
-    proposition true at loop $0$ alone with empty germ is false for good after any move.
-  full-actual-extensions-everywhere: >-
-    The root gives an arbitrary extension at each word, and the growing model has all sets of
-    tuples of its universe as extensions.
-  uniform-well-orders: >-
-    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
-    arrow's target. The entity of the growing model is the one with a well-order of the domain
-    at every size.
-  new-number-after-a-move: >-
-    $V$ is the first stage of the growing model that the root enters. Take individuals to be
-    counted. The size $k$ of a stage counts all its individuals, every number of a stage counts
-    a property at the next one, and different numbers stay different at almost all sizes, so the
-    condition on zero and successor is necessary. Let $X$ have a full table at the present size
-    and, at each size $y$, omit the number $y$. A number present at $V$ is smaller than the size
-    of the next stage, so it is never omitted; but the size of the next stage is a number there
-    and is omitted. At the root, and after its loops, every set is an extension, so the numbers
-    are the ordinary numerals. They are different there because they are different at the
-    stages, so the condition on zero and successor holds at the root too. The version for an
-    arbitrary signature is obtained by compactness, which preserves closed formulas without
-    constants.
-  powerset-coordinates-atomic-everywhere: >-
-    At the root a relational entity gives to each word, independently, an arbitrary extension
-    and an entity of the growing model. An entity there is an arbitrary extension, in the
-    universe of its stage, for each loop, with a germ of such extensions.
-  supported-extensions-in-agreeing-universes:
-    when: {construction: propositions}
-    text: >-
-      At the root every set of tuples is an actual extension, and $M_v$ is the universe. At a
-      stage of the growing model $M_v$ is that stage's own universe, an elementary extension
-      of the standard $V_{\omega+\omega}$, and every set of tuples in it is an actual
-      extension. The group is trivial everywhere. Elementary extensions verify the same
-      analytical sentences.
-  finitely-many-actual-individuals: >-
-    The root has one individual.
-  pure-truth-lost-for-good: >-
-    There is exactly one individual; in the growing model there are always more.
-  propositions-settle-everywhere: >-
-    From every world one can enter the growing model and move to a later stage there. After that
-    a proposition has the same truth value, that of its germ, whatever the loop and the stage.
-  truth-regained-after-losses: >-
-    Take the proposition true at the words of even length at the root and false in the growing
-    model. One more letter makes it false and makes the truth that there had been no more
-    letters than there were impossible; another makes it true again.
-  untransported-proposition: >-
-    After entering the growing model at the empty word and moving to a later stage, the property
-    of having the same truth value at every loop. The transport of a proposition always has it;
-    a proposition with different values at two loops lacks it.
-settings:
-  construction: propositions
+  Places a root with free loops and one individual before [[growing-ordered-stages]]. What happens after
+  different first letters is independent, so the constants can be given values witnessing each required
+  possibility, and Witnessed Possibility holds for arbitrary signatures, while Potential Infinity of individuals
+  is necessary. With a single propositional constant, the stronger principle of Possibly Witnessed Possibility
+  holds as well, still without Possible Infinity at type $e$.
 sigma_scope: One nonlogical constant of type t.
+definition: '{{construction}}'
+meets:
+  actual-world-isolated-everywhere: >-
+    At the root an entity gives an extension and an entity of the growing model independently for each
+    word. So there is a proposition true at the empty word alone, with every part in the growing model
+    empty; a nonempty word cannot be continued to the empty one, and nothing returns from the growing
+    model. In that model, whose loops compose by maximum, the proposition true at loop $0$ alone with
+    empty germ is false for good after any move.
+  full-actual-extensions-everywhere: >-
+    The root gives an arbitrary extension at each word, and the growing model has all sets of tuples of
+    its universe as extensions.
+  uniform-well-orders: >-
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target. The entity of the growing model is the one with a well-order of the domain at every size.
+  new-number-after-a-move: >-
+    $V$ is the first stage of the growing model that the root enters. Take individuals to be counted.
+    The size $k$ of a stage counts all its individuals, every number of a stage counts a property at the
+    next one, and different numbers stay different at almost all sizes, so the condition on zero and successor
+    is necessary. Let $X$ have a full table at the present size and, at each size $y$, omit the number
+    $y$. A number present at $V$ is smaller than the size of the next stage, so it is never omitted; but
+    the size of the next stage is a number there and is omitted. At the root, and after its loops, every
+    set is an extension, so the numbers are the ordinary numerals. They are different there because they
+    are different at the stages, so the condition on zero and successor holds at the root too. The version
+    for an arbitrary signature is obtained by compactness, which preserves closed formulas without constants.
+  powerset-coordinates-atomic-everywhere: >-
+    At the root a relational entity gives to each word, independently, an arbitrary extension and an entity
+    of the growing model. An entity there is an arbitrary extension, in the universe of its stage, for
+    each loop, with a germ of such extensions.
+  supported-extensions-in-agreeing-universes:
+    when:
+      construction: propositions
+    text: >-
+      At the root every set of tuples is an actual extension, and $M_v$ is the universe. At a stage of
+      the growing model $M_v$ is that stage's own universe, an elementary extension of the standard $V_{\omega+\omega}$,
+      and every set of tuples in it is an actual extension. The group is trivial everywhere. Elementary
+      extensions verify the same analytical sentences.
+  finitely-many-actual-individuals: The root has one individual.
+  pure-truth-lost-for-good: There is exactly one individual; in the growing model there are always more.
+  propositions-settle-everywhere: >-
+    From every world one can enter the growing model and move to a later stage there. After that a proposition
+    has the same truth value, that of its germ, whatever the loop and the stage.
+  truth-regained-after-losses: >-
+    Take the proposition true at the words of even length at the root and false in the growing model.
+    One more letter makes it false and makes the truth that there had been no more letters than there
+    were impossible; another makes it true again.
+  untransported-proposition: >-
+    After entering the growing model at the empty word and moving to a later stage, the property of having
+    the same truth value at every loop. The transport of a proposition always has it; a proposition with
+    different values at two loops lacks it.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - possibly-witnessed-possibility-r
-  - necessary-potential-infinity-e
-  fails:
-  - possible-infinity-e
-  - infinity-e
-  writeup: arrival-growth
-  when: {construction: propositions}
-  text: Distinct first letters allow the finitely many requested assignments to be installed independently.
-    The root has one individual, while larger finite sizes occur later.
-
-- id: root-witnesses
-  choice: uses
-  when: {construction: arbitrary}
-  holds: [witnessed-possibility-r, necessary-potential-infinity-e]
-  fails: [infinity-e]
-  writeup: arrival-growth
-  text: For each finite list of demands, use distinct first letters for the root assignments,
-    assigning all relational names in each tuple on the corresponding branch. The singleton
-    at the root handles all individual names. Apply compactness.
+  - id: construction
+    when:
+      construction: propositions
+    choice: uses
+    holds:
+      - possibly-witnessed-possibility-r
+      - necessary-potential-infinity-e
+    fails:
+      - possible-infinity-e
+      - infinity-e
+    writeup: arrival-growth
+    text: >-
+      Distinct first letters allow the finitely many requested assignments to be installed independently.
+      The root has one individual, while larger finite sizes occur later.
+  - id: root-witnesses
+    when:
+      construction: arbitrary
+    choice: uses
+    holds:
+      - witnessed-possibility-r
+      - necessary-potential-infinity-e
+    fails:
+      - infinity-e
+    writeup: arrival-growth
+    text: >-
+      For each finite list of demands, use distinct first letters for the root assignments, assigning
+      all relational names in each tuple on the corresponding branch. The singleton at the root handles
+      all individual names. Apply compactness.

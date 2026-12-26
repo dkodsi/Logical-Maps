@@ -1,134 +1,122 @@
 id: binary-shifts-with-a-new-individual
 name: Binary shifts with a new individual
+group: incoming-finite-support-one-object
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Barcan across converging entrances and converse
-  witnessing under Grz, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Barcan across converging entrances and converse
+    witnessing under Grz, 24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Shows that the Barcan formula can be necessary at every relational type, together with necessary
-  Atomlessness, while it fails for individuals. It has the simplest frame for a failure at type
-  $e$, two objects with a new individual at the second; the digits carried by the arrows let a
-  witness of relational type at the second object be copied back to the first.
-group: shifts-with-changing-individuals
-settings:
-  construction: >-
-    An [[action-model|action model]] with two objects: $R$, with the single individual $0$, and
-    $S$, with the individuals $0$ and $1$. For each infinite sequence $a$ of binary digits there
-    is one arrow with label $a$ from $R$ to $R$, one from $R$ to $S$, and one from $S$ to $S$.
-    Labels are added digit by digit, without carrying, under composition. Arrows leave the
-    individuals $0$ and $1$ fixed. An entity of relational type assigns to each arrow out of its
-    object a set of tuples of the entities at the arrow's target. All assignments are admitted
-    whose value depends only on the target and on finitely many digits of the label. No symmetry
-    is required, so every set of tuples is an actual extension. Evaluate at $R$. The constants of
-    Σ denote $0$ and the top elements of their types.
+  Shows that the Barcan formula can be necessary at every relational type, together with necessary Atomlessness,
+  while it fails for individuals. It has the simplest frame for a failure at type $e$, two objects with
+  a new individual at the second; the digits carried by the arrows let a witness of relational type at
+  the second object be copied back to the first.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-atomlessness
-  - necessary-barcan-relational
-  fails:
-  - barcan-r
-  writeup: binary-shifts-with-a-new-individual
-  text: >-
-    *Atomlessness.* A proposition at either object is given, for each target, by a set of
-    sequences that depends on finitely many digits. If it is not $\bot$, take a digit on which
-    it does not depend. That this digit is $1$ is true at some of its arrows and false at
-    others, so it is not an atom. *Barcan at relational types.* Let $y$ be an entity of
-    relational type at an object $V$, and $f$ an arrow to $V$ with label $a$. Let $x$ have at an
-    arrow with label $b$ to an object seen from $V$ the extension that $y$ has at the arrow with
-    label $a+b$ to the same object, and let $x$ be empty at arrows to other objects. This
-    depends on finitely many digits, as $y$ does, and as $a+a=0$ the image of $x$ under $f$ is
-    $y$. So every entity of a later object is the image of a present one, and whatever is
-    necessarily true of every present entity is necessarily true of every entity; this holds at
-    both objects. *Barcan for individuals fails.* The property of individuals that holds at
-    arrows to $R$ and at arrows to $S$ of $0$ alone depends only on the target. At $R$ every
-    individual, that is $0$, necessarily has it, but at $S$ the individual $1$ does not.
+definition: >-
+  An [[action-model|action model]] with two objects: $R$, with the single individual $0$, and $S$, with
+  the individuals $0$ and $1$. For each infinite sequence $a$ of binary digits there is one arrow with
+  label $a$ from $R$ to $R$, one from $R$ to $S$, and one from $S$ to $S$. Labels are added digit by digit,
+  without carrying, under composition. Arrows leave the individuals $0$ and $1$ fixed. An entity of relational
+  type assigns to each arrow out of its object a set of tuples of the entities at the arrow's target.
+  All assignments are admitted whose value depends only on the target and on finitely many digits of the
+  label. No symmetry is required, so every set of tuples is an actual extension. Evaluate at $R$. The
+  constants of Σ denote $0$ and the top elements of their types.
 meets:
   extensionally-full: >-
-    Every set of tuples is the extension at the identity of an entity whose extension at an
-    arrow depends only on the arrow's target, and every such entity is admitted.
-  codomain-intensions: >-
-    By definition every assignment that depends only on the target of the arrow is admitted.
+    Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
+    only on the arrow's target, and every such entity is admitted.
+  codomain-intensions: By definition every assignment that depends only on the target of the arrow is
+    admitted.
   invariant-codomain-intensions: >-
-    There are no symmetries, and by definition every assignment that depends only on the target
-    of the arrow is admitted. Identity is literal.
+    There are no symmetries, and by definition every assignment that depends only on the target of the
+    arrow is admitted. Identity is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target. Identity is literal.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target. Identity is literal.
   comparable-arrows-everywhere: >-
-    Let $h$ and $h'$ have the labels $a$ and $b$, the target of $h$ not later than that of $h'$.
-    The arrow with label $a+b$ between their targets follows $h$ and gives $h'$, since $a+a=0$.
+    Let $h$ and $h'$ have the labels $a$ and $b$, the target of $h$ not later than that of $h'$. The arrow
+    with label $a+b$ between their targets follows $h$ and gives $h'$, since $a+a=0$.
   comparable-arrows: >-
-    As at every object: follow the arrow with the earlier target by the arrow whose label is the
-    sum of the two labels.
-  boundedly-many-individuals: >-
-    $R$ has one individual and $S$ two.
-  finitely-many-individuals-somewhere: >-
-    $R$ has one individual and $S$ two.
-  boundedly-many-individuals-somewhere: >-
-    $S$ has two individuals and sees only itself.
+    As at every object: follow the arrow with the earlier target by the arrow whose label is the sum of
+    the two labels.
+  boundedly-many-individuals: $R$ has one individual and $S$ two.
+  finitely-many-individuals-somewhere: $R$ has one individual and $S$ two.
+  boundedly-many-individuals-somewhere: $S$ has two individuals and sees only itself.
   split-proposition: >-
-    The proposition that the first digit is $1$. After any arrow there are arrows that change
-    the first digit and arrows that do not.
+    The proposition that the first digit is $1$. After any arrow there are arrows that change the first
+    digit and arrows that do not.
   recurrent-proposition: >-
-    The proposition that the first digit is $0$. It is true at the identity, and an arrow with
-    first digit $1$, followed by itself, makes it false and then true again.
-  infinitely-many-propositions: >-
-    The propositions that the $n$th digit is $1$, for the different $n$.
-  infinitely-many-propositions-everywhere: >-
-    The propositions that the $n$th digit is $1$, for the different $n$.
+    The proposition that the first digit is $0$. It is true at the identity, and an arrow with first digit
+    $1$, followed by itself, makes it false and then true again.
+  infinitely-many-propositions: The propositions that the $n$th digit is $1$, for the different $n$.
+  infinitely-many-propositions-everywhere: The propositions that the $n$th digit is $1$, for the different
+    $n$.
   no-real-number-structures-at-small-types: >-
-    At each object there are finitely many individuals, and countably many propositions and
-    entities of each type $e^mt$, since such an entity is given by finitely many places and, for
-    each target and each choice of digits there, one of finitely many extensions. Every set of
-    tuples is an extension, so a real number structure needs continuum many reals.
+    At each object there are finitely many individuals, and countably many propositions and entities of
+    each type $e^mt$, since such an entity is given by finitely many places and, for each target and each
+    choice of digits there, one of finitely many extensions. Every set of tuples is an extension, so a
+    real number structure needs continuum many reals.
   orbit-sequences-of-propositions-within-reach: >-
-    There are no symmetries, and at each object the propositions that the $n$th digit is $1$ are
-    distinct.
+    There are no symmetries, and at each object the propositions that the $n$th digit is $1$ are distinct.
   isomorphism-changes-a-truth: >-
-    The loops at $R$ form a group under addition of labels. The proposition true at the loops
-    whose first digit is $0$ is admitted, and it is false at the loop with first digit $1$ and
-    all others $0$. The operator has the same extension at every arrow to a given object, so it
-    is admitted.
+    The loops at $R$ form a group under addition of labels. The proposition true at the loops whose first
+    digit is $0$ is admitted, and it is false at the loop with first digit $1$ and all others $0$. The
+    operator has the same extension at every arrow to a given object, so it is admitted.
   retractions-in-a-truth-everywhere: >-
-    At each object take the proposition true at every loop of it and at no other arrow. It is
-    admitted, since it depends only on the target, and every loop is invertible.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At each object take the proposition true at every loop of it and at no other arrow. It is admitted,
+    since it depends only on the target, and every loop is invertible.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join: >-
-    Let $p_n$ be true at the arrows to $S$ whose sequence begins with exactly $2n$ zeros, and
-    false elsewhere. A proposition $z$ entailed by every $p_n$ depends on finitely many digits,
-    say the first $m$, so it is true at all of these whose sequence begins with $m$ zeros. Let
-    $r$ be true at those whose sequence begins with exactly $2m+1$ zeros. Any set of tuples may
-    be the actual extension of an admitted entity here, so the property and the pairing with
-    numerals are in the domain.
+    Let $p_n$ be true at the arrows to $S$ whose sequence begins with exactly $2n$ zeros, and false elsewhere.
+    A proposition $z$ entailed by every $p_n$ depends on finitely many digits, say the first $m$, so it
+    is true at all of these whose sequence begins with $m$ zeros. Let $r$ be true at those whose sequence
+    begins with exactly $2m+1$ zeros. Any set of tuples may be the actual extension of an admitted entity
+    here, so the property and the pairing with numerals are in the domain.
   atomless-interval: >-
-    Let $p$ be true exactly at the arrows from $R$ to $S$. The propositions that entail it
-    correspond to the clopen subsets of the space of binary sequences.
+    Let $p$ be true exactly at the arrows from $R$ to $S$. The propositions that entail it correspond
+    to the clopen subsets of the space of binary sequences.
   supported-extensions-in-agreeing-universes: >-
-    The record says that every set of tuples is an actual extension, at both objects: the entity
-    with that extension at every arrow to the object itself, and the empty one at arrows to the
-    other object, depends only on the target. Take the universe itself, and a trivial group, at
-    each object.
-  finitely-many-actual-individuals: >-
-    $R$ has the single individual $0$.
-  well-founded-layers: >-
-    Give $R$ rank 1 and $S$ rank 0. The loops at each form a group.
-  nested-futures-everywhere: >-
-    The loops at each object form a group, and those at $R$ see everything at $S$.
-  pure-truth-lost-for-good: >-
-    There is exactly one individual; at $S$ there are always two.
+    The record says that every set of tuples is an actual extension, at both objects: the entity with
+    that extension at every arrow to the object itself, and the empty one at arrows to the other object,
+    depends only on the target. Take the universe itself, and a trivial group, at each object.
+  finitely-many-actual-individuals: $R$ has the single individual $0$.
+  well-founded-layers: Give $R$ rank 1 and $S$ rank 0. The loops at each form a group.
+  nested-futures-everywhere: The loops at each object form a group, and those at $R$ see everything at
+    $S$.
+  pure-truth-lost-for-good: There is exactly one individual; at $S$ there are always two.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-atomlessness
+      - necessary-barcan-relational
+    fails:
+      - barcan-r
+    writeup: binary-shifts-with-a-new-individual
+    text: >-
+      *Atomlessness.* A proposition at either object is given, for each target, by a set of sequences
+      that depends on finitely many digits. If it is not $\bot$, take a digit on which it does not depend.
+      That this digit is $1$ is true at some of its arrows and false at others, so it is not an atom.
+      *Barcan at relational types.* Let $y$ be an entity of relational type at an object $V$, and $f$
+      an arrow to $V$ with label $a$. Let $x$ have at an arrow with label $b$ to an object seen from $V$
+      the extension that $y$ has at the arrow with label $a+b$ to the same object, and let $x$ be empty
+      at arrows to other objects. This depends on finitely many digits, as $y$ does, and as $a+a=0$ the
+      image of $x$ under $f$ is $y$. So every entity of a later object is the image of a present one,
+      and whatever is necessarily true of every present entity is necessarily true of every entity; this
+      holds at both objects. *Barcan for individuals fails.* The property of individuals that holds at
+      arrows to $R$ and at arrows to $S$ of $0$ alone depends only on the target. At $R$ every individual,
+      that is $0$, necessarily has it, but at $S$ the individual $1$ does not.

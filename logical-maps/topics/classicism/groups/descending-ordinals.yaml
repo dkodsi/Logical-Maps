@@ -1,0 +1,30 @@
+id: descending-ordinals
+name: Descending ordinals
+about: >-
+  Every model here adds something to the well-ordered priorities of [[ordinal-priority-cofinite-full]]:
+  a move carries a countable ordinal, its priority, and in a run of moves only the first one of least
+  priority matters. The additions are of two kinds. An *exit* is one more arrow, available after every
+  run of moves, into another model; a relation then carries an entity of that model as an independent
+  coordinate. A *reset* is a move that cannot be overridden, after which a new run of priorities begins.
+
+
+  The model [[ordinal-resets]], with an infinite sequence of exits into other models at every world. Since
+  tables are compared only at almost all the exits, the source stays atomless and keeps Grz, while necessity
+  now also answers to what happens at the exits.
+
+
+  A source in which every move that changes anything lowers an ordinal, with one exit into another model.
+  At the source Finite Weak Inextensibility holds, and so Tame Rigidity and Rigid Power; the choice of
+  exit decides which of these are necessary.
+
+
+  Several objects, each with its own moves, joined by *switches* that lead from any one to any other and
+  send all individuals to a single one. Since one can always switch back, B holds for closed sentences;
+  but no large rigid property survives the trip.
+parameters: {}
+order:
+  - ordinal-resets
+  - ordinal-exits-finite
+  - ordinal-portal-3
+  - recurrent-ordinal-double
+arguments: []

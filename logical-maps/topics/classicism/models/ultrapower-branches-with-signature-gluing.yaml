@@ -1,108 +1,102 @@
 id: ultrapower-branches-with-signature-gluing
 name: Ultrapower branches with signature gluing
+group: ultrafilters-on-well-founded-fronts
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-similar ultrapower hierarchies, 25 December
-  2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-similar ultrapower hierarchies, 25 December
+    2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  The version of [[ultrapower-fronts-with-unrestricted-residual-trees]] with many independent
-  branches in place of one. Taking an ultrapower along one branch leaves the others free, so
-  each constant can be given the values that a [[gluing|witness]] to a possibility needs on a
-  branch reserved for it, and Logical Necessity holds. As there, the ultrapowers introduce new
-  numbers, so Arithmetic Necessitism fails.
-group: ultrapower-entrances-and-limit-stages
-settings:
-  construction:
-    text: >-
-      There is one individual. Fix a free ultrafilter on the natural numbers and a set $L$
-      of letters, with one letter for each finite condition on the constants that has to
-      be witnessed and one spare letter. From any object there is, for each letter, an
-      entrance into the [[reduced-returns|ultrapower]] of the whole construction. At a
-      relational type an entity is therefore an extension together with, for each letter,
-      the germ of a sequence of entities of the same type; unfolding this without end
-      gives a tree of extensions. Following the entrance with a given letter reads the
-      corresponding germ, as an entity of the ultrapower. Nothing relates the values along
-      different letters.
-
-
-      The constants are interpreted all at once: below the letter assigned to a condition,
-      they take the values of an interpretation that satisfies it. Evaluate at the initial
-      object.
+  The version of [[ultrapower-fronts-with-unrestricted-residual-trees]] with many independent branches
+  in place of one. Taking an ultrapower along one branch leaves the others free, so each constant can
+  be given the values that a [[gluing|witness]] to a possibility needs on a branch reserved for it, and
+  Logical Necessity holds. As there, the ultrapowers introduce new numbers, so Arithmetic Necessitism
+  fails.
 sigma_scope: any Σ
+definition: >-
+  There is one individual. Fix a free ultrafilter on the natural numbers and a set $L$ of letters, with
+  one letter for each finite condition on the constants that has to be witnessed and one spare letter.
+  From any object there is, for each letter, an entrance into the [[reduced-returns|ultrapower]] of the
+  whole construction. At a relational type an entity is therefore an extension together with, for each
+  letter, the germ of a sequence of entities of the same type; unfolding this without end gives a tree
+  of extensions. Following the entrance with a given letter reads the corresponding germ, as an entity
+  of the ultrapower. Nothing relates the values along different letters.
+
+
+  The constants are interpreted all at once: below the letter assigned to a condition, they take the values
+  of an interpretation that satisfies it. Evaluate at the initial object.
 meets:
-  one-individual: >-
-    There is one individual at every object.
+  one-individual: There is one individual at every object.
   split-proposition: >-
-    Take the proposition that is true at the initial object and, along every letter, has the
-    germ of the constant sequence whose terms are the proposition false there and true one step
-    later, and so on alternately. At every object the image of this proposition is the class of
-    a sequence of copies of it or of its negation, and so, by the ultrafilter, is one or the
-    other. One further step changes its truth value.
+    Take the proposition that is true at the initial object and, along every letter, has the germ of the
+    constant sequence whose terms are the proposition false there and true one step later, and so on alternately.
+    At every object the image of this proposition is the class of a sequence of copies of it or of its
+    negation, and so, by the ultrafilter, is one or the other. One further step changes its truth value.
   actual-world-isolated-everywhere: >-
-    An entity is an extension together with a germ for each letter, chosen independently. Take
-    the proposition with extension true and all germs empty: after any entrance it is empty. The
-    same holds in each ultrapower.
+    An entity is an extension together with a germ for each letter, chosen independently. Take the proposition
+    with extension true and all germs empty: after any entrance it is empty. The same holds in each ultrapower.
   full-actual-extensions-everywhere: >-
-    Every node of the tree of extensions carries an arbitrary set of tuples, in the sense of the
-    universe reached.
+    Every node of the tree of extensions carries an arbitrary set of tuples, in the sense of the universe
+    reached.
   uniform-well-orders: >-
-    For each type, the constant table: at every arrow, one fixed well-order of the domain at the
-    arrow's target.
+    For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+    target.
   truth-regained-after-losses: >-
-    Take $p$ to be true after an even number of steps. At any world some truth has a true
-    extension there only; after one more step it is lost for good and $p$ is false, and after
-    another $p$ is true again.
+    Take $p$ to be true after an even number of steps. At any world some truth has a true extension there
+    only; after one more step it is lost for good and $p$ is false, and after another $p$ is true again.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - logical-necessity-r
-  - necessary-weakly-rigid-weak-rigidity-r
-  fails:
-  - arithmetic-necessitism
-  writeup: ultrapower-branches-with-signature-gluing
-  text: Every immediate branch is an ultrapower of the entire hierarchy, while independent branch coordinates
-    permit both signature gluing and exact lifting of rigid relations.
-- id: independent-letters-and-rigid-subrelations
-  choice: uses
-  fails:
-  - rigid-power-r
-  - weakly-rigid-power-r
-  - modal-dot-two
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  text: >-
-    There are at least two letters, $a$ and $c$, and after them an entity has independent values.
-    At type $t$ take an infinite rigid $A$ after $a$ and an infinite rigid $C$ after $c$, each an
-    ultraproduct of finite sets of unbounded size, and so of the size of the continuum. Let
-    $G'\subset A$ be an ultraproduct of halves of those finite sets; it is rigid, and it and its
-    complement in $A$ have the size of the continuum. The extensions of relations after $c$ that
-    are included in $C$ are ultraproducts of subsets of the finite sets, so there are at most
-    continuum many, while $C$ has more subsets than that which, like their complements in $C$,
-    have the size of the continuum. So there is a bijection $\varphi$ from $A$ to $C$ such that
-    $\varphi[G']$ is not the extension of any relation after $c$.
+  - id: construction
+    choice: uses
+    holds:
+      - logical-necessity-r
+      - necessary-weakly-rigid-weak-rigidity-r
+    fails:
+      - arithmetic-necessitism
+    writeup: ultrapower-branches-with-signature-gluing
+    text: >-
+      Every immediate branch is an ultrapower of the entire hierarchy, while independent branch coordinates
+      permit both signature gluing and exact lifting of rigid relations.
+  - id: independent-letters-and-rigid-subrelations
+    choice: uses
+    fails:
+      - rigid-power-r
+      - weakly-rigid-power-r
+      - modal-dot-two
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    text: >-
+      There are at least two letters, $a$ and $c$, and after them an entity has independent values. At
+      type $t$ take an infinite rigid $A$ after $a$ and an infinite rigid $C$ after $c$, each an ultraproduct
+      of finite sets of unbounded size, and so of the size of the continuum. Let $G'\subset A$ be an ultraproduct
+      of halves of those finite sets; it is rigid, and it and its complement in $A$ have the size of the
+      continuum. The extensions of relations after $c$ that are included in $C$ are ultraproducts of subsets
+      of the finite sets, so there are at most continuum many, while $C$ has more subsets than that which,
+      like their complements in $C$, have the size of the continuum. So there is a bijection $\varphi$
+      from $A$ to $C$ such that $\varphi[G']$ is not the extension of any relation after $c$.
 
 
-    Let $F$ hold at the start of the propositions $x_\alpha$, for $\alpha$ in $A$, that are false
-    at the start, have the value $\alpha$ after $a$ and $\varphi(\alpha)$ after $c$, and are
-    bottom after the other letters; and let its image after each letter hold of exactly the
-    images of the $x_\alpha$. After $a$ and $c$ these are $A$ and $C$, so $F$ is rigid. A weakly
-    rigid subrelation of $F$ whose image after $a$ is $G'$ would have the extension $\varphi[G']$
-    after $c$, which is impossible. So the property of being a rigid subrelation of $F$ is not
-    rigid, and likewise for weakly rigid subrelations: Rigid Power and Weakly Rigid Power fail.
+      Let $F$ hold at the start of the propositions $x_\alpha$, for $\alpha$ in $A$, that are false at
+      the start, have the value $\alpha$ after $a$ and $\varphi(\alpha)$ after $c$, and are bottom after
+      the other letters; and let its image after each letter hold of exactly the images of the $x_\alpha$.
+      After $a$ and $c$ these are $A$ and $C$, so $F$ is rigid. A weakly rigid subrelation of $F$ whose
+      image after $a$ is $G'$ would have the extension $\varphi[G']$ after $c$, which is impossible. So
+      the property of being a rigid subrelation of $F$ is not rigid, and likewise for weakly rigid subrelations:
+      Rigid Power and Weakly Rigid Power fail.
 
 
-    For .2, the propositions that the first step had the letter $a$, and that it had the letter
-    $c$, are each possibly necessary, and they are incompatible.
+      For .2, the propositions that the first step had the letter $a$, and that it had the letter $c$,
+      are each possibly necessary, and they are incompatible.

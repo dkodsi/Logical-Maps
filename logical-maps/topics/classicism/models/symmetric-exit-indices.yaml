@@ -1,144 +1,160 @@
 id: symmetric-exit-indices
 name: A fan with symmetric exit indices
+group: fans-with-a-limit-arrow
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating Boolean completeness across sites and
-  types, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating Boolean completeness across sites and
+    types, 24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  The fan of [[free-loops-with-labelled-entrances]] with a single entrance and no loops. It
-  combines Rigid Comprehension with □Strong Atomicity (type t) and the failure of □Countable
-  Boolean Completeness (type t). Entities at the root are finitely supported under permutations of
-  the arrows to the sink, which makes the images of any admitted actual extension eventually
-  constant.
-group: word-actions-with-terminal-fans
-settings:
-  construction: >-
-    The arrows $S\to T$ are $t_n$, $n\in\mathbb N$, there is one entrance $i:R\to S$, and the
-    only loops are identities. An entity at $R$ is an actual extension together with a whole
-    value at $S$. Permutations of $\mathbb N$ act on it by permuting the arrows $t_n$, and hence
-    the tuples in its extensions. It is admitted when it is fixed by every permutation that
-    fixes pointwise some finite set, its [[pins-and-supports|support]]. So, unlike at $S$, not
-    every actual extension is available at $R$. Relational constants of Σ denote top, individual
-    constants the one individual.
+  The fan of [[free-loops-with-labelled-entrances]] with a single entrance and no loops. It combines Rigid
+  Comprehension with □Strong Atomicity (type t) and the failure of □Countable Boolean Completeness (type
+  t). Entities at the root are finitely supported under permutations of the arrows to the sink, which
+  makes the images of any admitted actual extension eventually constant.
 sigma_scope: any Σ
+definition: >-
+  Each object has one individual. The object $T$ is an [[terminals|extensionalist sink]] with the full
+  hierarchy over it; the object $S$ has a family of arrows to $T$; the root $R$ has entrances to $S$.
+  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+  At $S$ the actual extension is arbitrary, and the extensions at the arrows to $T$ are the same for all
+  but finitely many arrows. Evaluate at $R$. The arrows $S\to T$ are $t_n$, $n\in\mathbb N$, there is
+  one entrance $i:R\to S$, and the only loops are identities. An entity at $R$ is an actual extension
+  together with a whole value at $S$. Permutations of $\mathbb N$ act on it by permuting the arrows $t_n$,
+  and hence the tuples in its extensions. It is admitted when it is fixed by every permutation that fixes
+  pointwise some finite set, its [[pins-and-supports|support]]. So, unlike at $S$, not every actual extension
+  is available at $R$. Relational constants of Σ denote top, individual constants the one individual.
 meets:
-  infinitely-many-propositions: >-
-    The propositions true just at one arrow $t_n\circ i$; $\{n\}$ is a support.
+  infinitely-many-propositions: The propositions true just at one arrow $t_n\circ i$; $\{n\}$ is a support.
   finite-extension-properties-everywhere: >-
-    $S$ and $T$ are extensionally full. At $R$, permuting indices permutes the domains and
-    preserves the size of extensions, so the entity that holds, at the identity only, of the
-    relations with finite extension there is fixed by all permutations and admitted. The
-    singleton of an entity has the support of that entity, so identity is literal.
+    $S$ and $T$ are extensionally full. At $R$, permuting indices permutes the domains and preserves the
+    size of extensions, so the entity that holds, at the identity only, of the relations with finite extension
+    there is fixed by all permutations and admitted. The singleton of an entity has the support of that
+    entity, so identity is literal.
   disjoint-persistent-propositions: >-
-    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow
-    itself comes after either.
+    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow itself
+    comes after either.
   crossing-persistent-propositions: >-
-    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow
-    itself comes after either.
+    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow itself
+    comes after either.
   maximal-partial-order: >-
-    There are no loops but identities and no arrow back to an earlier object, and at most
-    three arrows, each properly later than the one before, follow one another.
+    There are no loops but identities and no arrow back to an earlier object, and at most three arrows,
+    each properly later than the one before, follow one another.
   maximal-partial-order-everywhere: >-
-    There are no loops but identities and no arrow back to an earlier object, and at most
-    three arrows, each properly later than the one before, follow one another.
+    There are no loops but identities and no arrow back to an earlier object, and at most three arrows,
+    each properly later than the one before, follow one another.
   actual-world-isolated-everywhere: >-
-    At each object take the proposition true at the identity alone. At $R$ it is fixed by every
-    permutation of the indices. The only loops are identities, and nothing leads back.
+    At each object take the proposition true at the identity alone. At $R$ it is fixed by every permutation
+    of the indices. The only loops are identities, and nothing leads back.
   movable-outputs: >-
-    Let the finite set of indices support $S$ and exchange two indices $m,n$ outside it: this
-    moves the proposition true only at $t_m\circ i$ to the one true only at $t_n\circ i$.
+    Let the finite set of indices support $S$ and exchange two indices $m,n$ outside it: this moves the
+    proposition true only at $t_m\circ i$ to the one true only at $t_n\circ i$.
   exact-image-tests-everywhere: >-
-    At $R$ let $A$ be a finite support of $F$, and so of $E$. At the identity or at $i$, leave
-    out the images of $\bar y$ under all permutations that fix $A$ pointwise: none of them is in
-    the transport of $E$, which these permutations preserve, and what is left has support $A$.
-    At $t_j\circ i$ leave out just $\bar y$; this has support $\{j\}$. At $S$ a single tuple can
-    be left out at a single arrow, only finitely many of the $t_n$ being affected. At $T$ the
-    only arrow is the identity and every extension is allowed.
+    At $R$ let $A$ be a finite support of $F$, and so of $E$. At the identity or at $i$, leave out the
+    images of $\bar y$ under all permutations that fix $A$ pointwise: none of them is in the transport
+    of $E$, which these permutations preserve, and what is left has support $A$. At $t_j\circ i$ leave
+    out just $\bar y$; this has support $\{j\}$. At $S$ a single tuple can be left out at a single arrow,
+    only finitely many of the $t_n$ being affected. At $T$ the only arrow is the identity and every extension
+    is allowed.
   direct-images: >-
-    Let the actual extension $E$ of a relation at $R$ have support $A$. The intension whose
-    extensions are the transports of $E$ has support $A$ too. Its part at $S$ is admitted there:
-    any two indices $m,n\notin A$ are exchanged by a permutation that fixes $A$ pointwise and so
-    preserves $E$, and this carries the transports of $E$ along $t_m\circ i$ to those along
-    $t_n\circ i$. Since entities at $T$ are not moved by permutations, the two sets are the
-    same.
+    Let the actual extension $E$ of a relation at $R$ have support $A$. The intension whose extensions
+    are the transports of $E$ has support $A$ too. Its part at $S$ is admitted there: any two indices
+    $m,n\notin A$ are exchanged by a permutation that fixes $A$ pointwise and so preserves $E$, and this
+    carries the transports of $E$ along $t_m\circ i$ to those along $t_n\circ i$. Since entities at $T$
+    are not moved by permutations, the two sets are the same.
   unlifted-rigid-subrelation: >-
-    For a set $B$ of at most two numbers let $q_B$ be the proposition at $R$ true just at the
-    arrows $t_n\circ i$ with $n\in B$. The set of the $q_B$ is fixed by every permutation, so it
-    is an actual extension; let $F$ have as its extensions the transports of the $q_B$, which is
-    admitted by [[direct-images]] and rigid. Take $h=i$. Let the extensions of $G$, at $S$, be
-    the transports of $\bot$ and of the propositions $i\cdot q_B$ with $B=\{2n,2n+1\}$. At every
-    $t_m$ they are $\{\top,\bot\}$, so $G$ is admitted; it is rigid and entails $i\cdot F$.
-    Suppose $X$ at $R$ were rigid, entailed $F$ and had $i\cdot X=G$. By the reasoning of
-    [[exact-image-tests-everywhere]] the extension of $X$ at $i$ consists of the transports of
-    its actual members. These are among the $q_B$, on which transport along $i$ is one-to-one.
-    So they are $q_\varnothing$ and the $q_B$ with $B=\{2n,2n+1\}$; but no finite set supports
-    the set of these. The same holds of the images of $G$ under permutations, which come from
-    the other ways of dividing the numbers into pairs. So $Z$ can be the property at $R$ that
-    holds of everything at every arrow, except that at $i$ it does not hold of $G$ or of its
-    images under permutations.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    For a set $B$ of at most two numbers let $q_B$ be the proposition at $R$ true just at the arrows $t_n\circ
+    i$ with $n\in B$. The set of the $q_B$ is fixed by every permutation, so it is an actual extension;
+    let $F$ have as its extensions the transports of the $q_B$, which is admitted by [[direct-images]]
+    and rigid. Take $h=i$. Let the extensions of $G$, at $S$, be the transports of $\bot$ and of the propositions
+    $i\cdot q_B$ with $B=\{2n,2n+1\}$. At every $t_m$ they are $\{\top,\bot\}$, so $G$ is admitted; it
+    is rigid and entails $i\cdot F$. Suppose $X$ at $R$ were rigid, entailed $F$ and had $i\cdot X=G$.
+    By the reasoning of [[exact-image-tests-everywhere]] the extension of $X$ at $i$ consists of the transports
+    of its actual members. These are among the $q_B$, on which transport along $i$ is one-to-one. So they
+    are $q_\varnothing$ and the $q_B$ with $B=\{2n,2n+1\}$; but no finite set supports the set of these.
+    The same holds of the images of $G$ under permutations, which come from the other ways of dividing
+    the numbers into pairs. So $Z$ can be the property at $R$ that holds of everything at every arrow,
+    except that at $i$ it does not hold of $G$ or of its images under permutations.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join-somewhere: >-
-    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there
-    has the same extension at all but finitely many arrows to $T$, so a proposition entailed by
-    every $p_n$ is true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only.
-    At $S$ the actual extension is arbitrary.
+    At $S$ let $p_n$ be true only at the arrow to $T$ numbered $2n$. An admitted entity there has the
+    same extension at all but finitely many arrows to $T$, so a proposition entailed by every $p_n$ is
+    true at the arrow numbered $2m+1$ for some $m$; let $r$ be true there only. At $S$ the actual extension
+    is arbitrary.
   isolated-incomparable-arrows: >-
-    Take the arrows $t_0\circ i$ and $t_1\circ i$ to the sink $T$; a proposition true at one of
-    them only is supported by one or two indices.
+    Take the arrows $t_0\circ i$ and $t_1\circ i$ to the sink $T$; a proposition true at one of them only
+    is supported by one or two indices.
   onto-propositional-transports-everywhere: >-
-    At $S$ a proposition has an arbitrary truth value there and the same value at all but
-    finitely many $t_n$, so together with any truth value at $R$ it has a finite support. At $T$
-    the two propositions are values of such propositions.
+    At $S$ a proposition has an arbitrary truth value there and the same value at all but finitely many
+    $t_n$, so together with any truth value at $R$ it has a finite support. At $T$ the two propositions
+    are values of such propositions.
+  one-individual: There is one individual at each object.
+  finitely-many-propositions-somewhere: The object $T$ has only its identity as a loop, so it has two
+    propositions.
+  boundedly-many-propositions-somewhere: The object $T$ has two propositions and sees only itself.
+  dead-end-arrow: Every object has an arrow to $T$, whose only loop is its identity.
+  dead-end-arrows-everywhere: Every object has an arrow to $T$, whose only loop is its identity.
+  finitely-many-propositions-after-an-arrow: 'Any arrow to $T$: $T$ has two propositions.'
+  fewer-propositions-after: $R$ has at least three propositions, and $T$, which sees only itself, has
+    two.
+  disjoint-persistent-propositions-somewhere: >-
+    At $S$, the propositions true just at one arrow to $T$, for two such arrows of finite index. Nothing
+    but the arrow itself comes after an arrow to $T$.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object: it is false at all the other
+    arrows, and permuting indices does not affect it.
+  unique-retractions-everywhere: >-
+    Only an identity arrow has a left inverse: nothing returns to an earlier object, and the only loops
+    besides identities are free words.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-strong-atomicity-t
-  - rigid-comprehension-r
-  fails:
-  - necessary-countable-boolean-completeness-t
-  writeup: ordered-erasures-over-a-fan
-  text: The construction verifies □Strong Atomicity (type t), Rigid Comprehension. It refutes □Countable
-    Boolean Completeness (type t).
-- id: standard-numerals
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - axiom-of-infinity-t
-  text: >-
-    Work at $R$. The numerals $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$ are denoted
-    by closed pure terms, so every permutation of the indices fixes them. So there is an
-    entity in the domain that holds, at the identity, of exactly these numerals, and of
-    nothing at other arrows. It holds of $\mathbf 0_t$ and is closed under successor, so every
-    finite cardinality at $R$ is one of them. By induction the $n$th holds only of properties
-    with exactly $n$ instances. But there are infinitely many propositions at $R$, one true
-    just at $t_n\circ i$ for each $n$. So no finite cardinality holds of the universal
-    property of propositions.
-- id: finite-sink-analysis
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  fails:
-  - analytic-necessitism
-  text: >-
-    The instance at type $tt$ fails. At $S$ there are infinitely many propositions, and every
-    set of them is the actual extension of a property of propositions, so the sets of natural
-    numbers inject into the entities of type $tt$ there. Every actual extension is available
-    at $S$, so there is a real number structure at type $tt$ at $S$. It is therefore possible
-    at $R$ that there is one. But at $T$ the type $tt$ has finitely many entities, while a
-    real number structure has infinitely many numbers. So nothing at $R$ is necessarily a real
-    number structure at this type.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-strong-atomicity-t
+      - rigid-comprehension-r
+    fails:
+      - necessary-countable-boolean-completeness-t
+    writeup: ordered-erasures-over-a-fan
+    text: >-
+      The construction verifies □Strong Atomicity (type t), Rigid Comprehension. It refutes □Countable
+      Boolean Completeness (type t).
+  - id: standard-numerals
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - axiom-of-infinity-t
+    text: >-
+      Work at $R$. The numerals $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$ are denoted by closed
+      pure terms, so every permutation of the indices fixes them. So there is an entity in the domain
+      that holds, at the identity, of exactly these numerals, and of nothing at other arrows. It holds
+      of $\mathbf 0_t$ and is closed under successor, so every finite cardinality at $R$ is one of them.
+      By induction the $n$th holds only of properties with exactly $n$ instances. But there are infinitely
+      many propositions at $R$, one true just at $t_n\circ i$ for each $n$. So no finite cardinality holds
+      of the universal property of propositions.
+  - id: finite-sink-analysis
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - analytic-necessitism
+    text: >-
+      The instance at type $tt$ fails. At $S$ there are infinitely many propositions, and every set of
+      them is the actual extension of a property of propositions, so the sets of natural numbers inject
+      into the entities of type $tt$ there. Every actual extension is available at $S$, so there is a
+      real number structure at type $tt$ at $S$. It is therefore possible at $R$ that there is one. But
+      at $T$ the type $tt$ has finitely many entities, while a real number structure has infinitely many
+      numbers. So nothing at $R$ is necessarily a real number structure at this type.

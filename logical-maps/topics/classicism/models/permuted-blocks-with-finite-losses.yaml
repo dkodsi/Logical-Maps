@@ -1,351 +1,397 @@
 id: permuted-blocks-with-finite-losses
 name: Permuted infinite blocks with finite losses
+group: incoming-symmetric-ideally-full
+settings:
+  construction: site
+parameters:
+  construction:
+    text: The objects and arrows, the entities admitted, and the evaluation point.
+    generate: true
+    values:
+      site:
+        label: ordinary site
+        text: >-
+          A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. Let $D$ consist of a distinguished
+          point $*$ and countably many countably infinite blocks. The arrows are the functions $f$ from
+          $D$ to $D$ that fix $*$, send only finitely many other points to $*$, are one-to-one on the
+          rest, and send the surviving points of each block into one block in such a way that the blocks
+          are permuted. An arrow need not be surjective. The individuals are the points of $D$, and the
+          symmetries are the permutations of $D$ that fix $*$ and permute the blocks. A relational entity
+          is admitted if and only if it is symmetric and [[pinning|pinned down]] by finitely many points.
+          Evaluation is at the identity. Individual constants denote $*$ and relational constants the
+          empty relations.
+        sigma_scope: any Σ
+      entrance:
+        label: unrestricted predecessor
+        text: >-
+          There are two objects, a [[roots-and-entrances|root]] $R$ and an object $S$. Let $D$ consist
+          of a distinguished point $*$ and countably many countably infinite blocks. The arrows are the
+          functions $f$ from $D$ to $D$ that fix $*$, send only finitely many other points to $*$, are
+          one-to-one on the rest, and send the surviving points of each block into one block in such a
+          way that the blocks are permuted. An arrow need not be surjective. These are the arrows from
+          $S$ to itself, and there is a copy of each of them from $R$ to $S$; the only arrow from $R$
+          to itself is the identity, and none leads from $S$ to $R$. The individuals at both objects are
+          the points of $D$. A relational entity at $S$ is admitted if and only if it is [[pinning|pinned
+          down]] by finitely many points and [[symmetry-constraint|symmetric]] under the permutations
+          of $D$ that fix $*$ and permute the blocks. An entity at $R$ consists of an arbitrary extension
+          at $R$ and, independently, any admitted entity at $S$. Evaluation is at $R$. Individual constants
+          denote $*$ and relational constants the empty relations.
+        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Permuted infinite blocks with finite losses, 25
-  December 2026.
-- OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, An unrestricted predecessor for the finite-loss
-  action, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Permuted infinite blocks with finite losses, 25
+    December 2026.
+  - >-
+    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, An unrestricted predecessor for the finite-loss
+    action, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
-- Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Varies [[symmetric-class-reflecting-surjections]]: points can now be lost to a distinguished
-  point, finitely many at a time, while the blocks themselves are only permuted. Its purpose is to
-  have □Grz and □Weakly Rigid Weak Rigidity without Transversal. Placing a new root before the
-  model makes Transversal true there, with Vanishing Actuality, while □Transversal still fails.
-group: maps-allowing-finite-exceptions
-settings:
-  construction: site
-arguments:
-- id: shared
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: permuted-blocks-with-finite-losses
-  text: Losses on a pin can only grow. Surjective completions of the pinned maps allow weakly rigid
-    relations to be transported and recovered. A fresh block has no selected spelling.
-  holds:
-  - necessary-grz
-  - necessary-weakly-rigid-weak-rigidity-r
-  fails:
-  - necessary-transversal-r
-  - necessary-relational-choice-r
-- id: local
-  by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: permuted-blocks-with-finite-losses
-  text: Move a pin within a fresh block, then lose the moved points. A selector would have to distinguish
-    two blocks even when its observations agree. A classmate cannot be chosen equivariantly either.
-  when:
-    construction: site
-  fails:
-  - transversal-r
-  - relational-choice-r
-- id: predecessor
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: permuted-blocks-with-finite-losses
-  text: Projection to the ordinary site is onto. Every weakly rigid target relation lifts by taking
-    the inverse image of its current extension. The current-only truth can never recur.
-  when:
-    construction: entrance
-  holds:
-  - vanishing-actuality
-- id: joins-of-propositions
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {construction: site}
-  holds:
-  - necessary-boolean-completeness-t
-  text: >-
-    A proposition pinned down by a finite set $N$ of points depends only on which members of $N$
-    are lost (sent to $*$), since two arrows that lose the same members of $N$ agree on $N$ up
-    to a symmetry. Let $X$ be a property of propositions with pin $S$, and $\mathcal A$ its
-    extension at the identity, which is closed under the symmetries fixing $S$. Let $J$ be true
-    at $h$ if some $p\in\mathcal A$ is true at some arrow that loses the same members of $S$ as
-    $h$. It is symmetric and has pin $S$, and every member of $\mathcal A$ entails it. Let $G$
-    be entailed by every member of $\mathcal A$, with pin $T\supseteq S$, and let $J$ be true at
-    $h$, because $p\in\mathcal A$, with pin $U\supseteq S$, is true at $k$. Choose a symmetry
-    $\pi$ fixing $S$ and moving $U\setminus S$ off $T$, and an arrow $a$ that loses the same
-    members of $T$ as $h$, and loses $\pi(u)$, for $u\in U$, if and only if $k$ loses $u$. The
-    two requirements agree on $S$, and any finite set of points can be lost. Then $a\circ\pi$
-    loses the same members of $U$ as $k$, so $p$ is true at $a\circ\pi$, and $\pi\cdot p$, which
-    is in $\mathcal A$, is true at $a$. So $G$ is true at $a$, and hence at $h$. So $J$ is the
-    least upper bound of $X$. Greatest lower bounds follow by negation. There is one object, so
-    this holds necessarily.
-- id: no-join-of-block-properties
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {construction: site}
-  fails:
-  - boolean-completeness-r
-  text: >-
-    At type $et$. For a point $u$ of a block $C$ let $X_u$ be the property whose extension at
-    $h$ is the block of $h(u)$ if $h(u)\ne*$, and empty otherwise. A symmetry $g$ carries $X_u$
-    to $X_{g(u)}$, and a symmetry fixing one member $s$ of $C$ maps $C$ to itself; so the set of
-    all $X_u$ with $u\in C$ is the extension of a property $\mathcal X$ pinned down by $s$. For
-    $u\in C$ let $Z^u$ have as its extension at $h$ the block of $h(u)$ if $h(u)\ne*$, and all
-    individuals otherwise. Every $X_{u^{\prime}}$ with $u^{\prime}\in C$ entails $Z^u$, since
-    the surviving members of $C$ go to one block. Suppose that $L$ is a least upper bound of
-    $\mathcal X$, with finite pin $T$. Let $h$ send the members of $T$ to $*$ and fix all other
-    points, and take $u\in C\setminus T$. Since $L\le Z^u$, the extension of $L$ at $h$ is
-    included in $C$. Since $X_u\le L$, it includes $C$. Now let $k$ be a symmetry that exchanges
-    $C$ with a block $C^{\prime}$ and fixes all other points, with $C^{\prime}$ disjoint from
-    $T$. The arrows $k\circ h$ and $h$ agree on $T$, whose members they both send to $*$, so $L$
-    has the same extension at both. But by symmetry its extension at $k\circ h$ is
-    $k[C]=C^{\prime}$, a contradiction.
-- id: no-join-of-propositions-at-the-root
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {construction: entrance}
-  fails:
-  - boolean-completeness-t
-  text: >-
-    Every set of propositions is the extension at $R$ of some property. Let $x_0,x_1,\dots$ be
-    distinct points of $D$ other than $*$, and let $q_n$ be the proposition, false at $R$
-    itself, that $x_n$ is the first of them not to be sent to $*$. Suppose the set of all $q_n$
-    with $n$ even has a least upper bound $L$. Its extensions at the arrows to $S$ have a finite
-    pin $N$. Choose $m$ such that no $x_i$ with $i\ge m$ is in $N$. All arrows that send every
-    member of $N$ to $*$ agree on $N$, so $L$ has one truth value at all of them. For each $n\ge
-    m$ some arrow of this kind also sends $x_0,\dots,x_{n-1}$ to $*$ but not $x_n$. Taking $n$
-    even, $L$ is true at such an arrow, being entailed by $q_n$. So with $n$ odd, $L$ is also
-    true at one, and $L\land\neg q_n$ is a stronger upper bound, a contradiction.
-- id: extensions-on-a-pinning-set
-  by: >-
-    OpenAI Codex, prompted by Daniel Kodsi, for related models; this formulation, Claude Opus 5.6 (Anthropic),
-    prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - necessary-inextensible-comprehension-r
-  text: >-
-    This is about the object whose arrows to itself are the functions described (the one object of the
-    ordinary site, and the second object in the setting with a
-    predecessor). Throughout, $S$ is a finite set of points, not that object. *Two facts about the arrows.* Let $S$ be
-    any finite set of points that contains $*$. First, let $h$ agree on $S$ with the symmetry $\pi$, and
-    let $T,U\supseteq S$ be finite. Write $\beta_h$ and $\beta_\pi$ for the permutations of the blocks
-    by $h$ and $\pi$; they agree on the blocks that meet $S\setminus\{*\}$. Let $\pi'$ permute the blocks
-    as $\beta_h^{-1}\beta_\pi$, fix $S$ pointwise, and send each $u\in U\setminus S$ to $t$ if $\pi u=ht$
-    for some $t\in T$, and otherwise to a point outside $T$. This is possible: if $\pi u=ht$ then $t$
-    is unique, since $\pi u\ne*$, and lies in the block required. The map that agrees with $h$ on $T$
-    and with $\pi\circ\pi'^{-1}$ on $\pi'[U]$ respects $\beta_h$, and is one-to-one off the points it
-    sends to $*$, so it extends to an arrow $a$. Secondly, if $x\circ h$ agrees on $S$ with a symmetry
-    for some arrow $x$, then $h$ sends no point of $S$ but $*$ to $*$; so it is one-to-one on $S$, it
-    permutes the blocks, and it agrees on $S$ with a symmetry.
-
-
-    *The construction.* Let $E$ be the actual extension of a relation, and let $S$ be a finite set that
-    contains $*$ and pins down the relation. A symmetry $g$ that fixes every member of $S$ agrees with
-    the identity on $S$, so by pinning and symmetry $g\cdot E=E$. Let $L$ have extension $\pi\cdot E$
-    at each arrow from the object to itself that agrees on $S$ with a symmetry $\pi$, and empty extension
-    at every other arrow. This is well defined, since if $\pi_1$ and $\pi_2$ agree on $S$ then $\pi_1^{-1}\circ\pi_2$
-    fixes every member of $S$. It is pinned down by $S$ and symmetric, so it is in the domain, and it
-    is coextensive with the given relation.
-
-
-    *$L$ is weakly inextensible.* Let $Z$ necessarily hold of every member of $E$, and let $T\supseteq
-    S$ pin down $Z$. Let $h$ agree on $S$ with $\pi$, and let $\bar x\in E$, pinned down by $U\supseteq
-    S$. Take $\pi'$ and $a$ as above. Then $\pi'\cdot\bar x\in E$, so $a\cdot(\pi'\cdot\bar x)$ is in
-    the extension of $Z$ at $a$. But $a\cdot(\pi'\cdot\bar x)=\pi\cdot\bar x$, since $a\circ\pi'$ agrees
-    with $\pi$ on $U$; and $Z$ has the same extension at $a$ as at $h$, since these agree on $T$. So $Z$
-    holds at $h$ of every member of $\pi\cdot E$, and $L$ entails $Z$.
-
-
-    *$L$ is inextensible.* Suppose first that $h$ does not agree on $S$ with a symmetry. Neither does
-    $x\circ h$ for any $x$, as was shown, so the transport of $L$ along $h$ is empty at every arrow, and
-    entails everything. Suppose next that $h$ agrees on $S$ with $\pi$. Then $k\circ h$ agrees on $S$
-    with a symmetry $\rho$ just when $k$ agrees on $\pi[S]$ with $\rho\circ\pi^{-1}$, and then the extension
-    of $L$ at $k\circ h$ is $\rho\cdot E=(\rho\circ\pi^{-1})\cdot(\pi\cdot E)$. So the transport of $L$
-    along $h$ is the relation constructed in the same way from $\pi\cdot E$ and $\pi[S]$; here $\pi\cdot E$
-    is the actual extension of the transport along $\pi$ of the given relation, which $\pi[S]$ pins down.
-    What was shown of $E$ and $S$ holds of $\pi\cdot E$ and $\pi[S]$ too. So this transport is weakly inextensible too.
-
-
-    So Inextensible Comprehension holds at this object. At the predecessor $R$ an actual extension $E$
-    can be combined with the empty relation at the second object. This relation entails whatever necessarily
-    holds of the members of $E$, and its transports to the second object are empty; so Inextensible Comprehension holds
-    at $R$ as well, and is necessary.
+  Varies [[symmetric-class-reflecting-surjections]]: points can now be lost to a distinguished point,
+  finitely many at a time, while the blocks themselves are only permuted. Its purpose is to have □Grz
+  and □Weakly Rigid Weak Rigidity without Transversal. Placing a new root before the model makes Transversal
+  true there, with Vanishing Actuality, while □Transversal still fails.
+definition: '{{construction}}'
 meets:
-  losses: The permutations of blocks with finite losses form the one-object action, with its supported
-    extensions and all its term values.
   symmetric-domains:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      By definition the admitted entities are symmetric and pinned down by finitely many
-      individuals, and the symmetries are themselves arrows.
+      By definition the admitted entities are symmetric and pinned down by finitely many individuals,
+      and the symmetries are themselves arrows.
   finitely-pinned-domains:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      By definition the domains hold exactly the symmetric entities pinned down by a finite set
-      of individuals; arrows agreeing on such a set transport the entity alike, since they still
-      agree on it after any further arrow.
+      By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals;
+      arrows agreeing on such a set transport the entity alike, since they still agree on it after any
+      further arrow.
   construction-individuals:
-    when: {construction: site}
-    text: >-
-      The individuals are the points on which the arrows act.
+    when:
+      construction: site
+    text: The individuals are the points on which the arrows act.
   invariant-codomain-intensions: >-
-    At $D$ with its own arrows, an intension whose extension at an arrow depends only on the
-    arrow's target has an empty pin, and it is symmetric when its values are closed under the
-    symmetries. At a root in front, which has no symmetries, the extension there is arbitrary
-    and the rest is any admitted entity of the object after it. Identity is literal.
+    At $D$ with its own arrows, an intension whose extension at an arrow depends only on the arrow's target
+    has an empty pin, and it is symmetric when its values are closed under the symmetries. At a root in
+    front, which has no symmetries, the extension there is arbitrary and the rest is any admitted entity
+    of the object after it. Identity is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-    admitted. Identity is literal.
-  infinitely-many-individuals: >-
-    The points of $D$ are infinite in number.
-  infinitely-many-individuals-everywhere: >-
-    The individuals at every object are the points of $D$.
-  infinitely-many-propositions: >-
-    The propositions "$x$ is sent to $*$" for the different points $x$ other than $*$.
-  infinitely-many-propositions-everywhere: >-
-    The propositions "$x$ is sent to $*$" for the different points $x$ other than $*$.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted. Identity is
+    literal.
+  infinitely-many-individuals: The points of $D$ are infinite in number.
+  infinitely-many-individuals-everywhere: The individuals at every object are the points of $D$.
+  infinitely-many-propositions: The propositions "$x$ is sent to $*$" for the different points $x$ other
+    than $*$.
+  infinitely-many-propositions-everywhere: The propositions "$x$ is sent to $*$" for the different points
+    $x$ other than $*$.
   one-object-action-model:
-    when: {construction: site}
-    text: >-
-      By definition.
+    when:
+      construction: site
+    text: By definition.
   bounded-rank-on-finite-sets:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Let $r_N(h)$ be the number of members of $N$ other than $*$ that $h$ sends to $*$. It
-      never decreases, as every arrow fixes $*$. If a further arrow does not raise it, the same
-      members of $N$ are lost, and the others keep their pattern of identity and of blocks; so
-      the two arrows agree on $N$ up to a symmetry.
+      Let $r_N(h)$ be the number of members of $N$ other than $*$ that $h$ sends to $*$. It never decreases,
+      as every arrow fixes $*$. If a further arrow does not raise it, the same members of $N$ are lost,
+      and the others keep their pattern of identity and of blocks; so the two arrows agree on $N$ up to
+      a symmetry.
   bounded-rank-on-finite-sets-everywhere:
-    when: {construction: site}
-    text: >-
-      There is one object.
+    when:
+      construction: site
+    text: There is one object.
   retractable-means-actual-pattern:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      If a further arrow restores $N$, then no member of $N$ other than $*$ was lost; so the
-      arrow is one-to-one on $N$ and preserves the relation of being in one block, and some
-      symmetry agrees with it on $N$.
+      If a further arrow restores $N$, then no member of $N$ other than $*$ was lost; so the arrow is
+      one-to-one on $N$ and preserves the relation of being in one block, and some symmetry agrees with
+      it on $N$.
   eventually-fixed-on-finite-sets:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Let $v$ send all of $N$ to $*$. After any arrow the finitely many images of members of $N$
-      can all be lost, and what has been sent to $*$ stays there.
+      Let $v$ send all of $N$ to $*$. After any arrow the finitely many images of members of $N$ can all
+      be lost, and what has been sent to $*$ stays there.
   crossing-persistent-propositions: >-
-    That $x$ is sent to $*$, and that $y$ is sent to $*$, for two points other than $*$. Each
-    stays true once true, and either can be true without the other.
+    That $x$ is sent to $*$, and that $y$ is sent to $*$, for two points other than $*$. Each stays true
+    once true, and either can be true without the other.
   collapse-onto-point:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Take $a=*$ and let $F$ be the property of not being $*$. Some arrow sends all of $N$ to
-      $*$, and every point other than $*$ is moved by a symmetry; all symmetries fix $*$.
+      Take $a=*$ and let $F$ be the property of not being $*$. Some arrow sends all of $N$ to $*$, and
+      every point other than $*$ is moved by a symmetry; all symmetries fix $*$.
   section-arrows:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Keep the values of $k$ on $N$ and its permutation $\pi$ of the blocks. For a point $t$ of
-      $T$ other than $*$ let $\sigma(t)$ be the member of $N$ that $k$ sends to $t$, if there is
-      one, and otherwise a fresh point of the block that $\pi$ sends to the block of $t$, with
-      $k^{\prime}$ sending it to $t$. The prescriptions for $k^{\prime}$ and $\sigma$ are
-      one-to-one and respect the blocks, and extend to arrows because the blocks are infinite.
+      Keep the values of $k$ on $N$ and its permutation $\pi$ of the blocks. For a point $t$ of $T$ other
+      than $*$ let $\sigma(t)$ be the member of $N$ that $k$ sends to $t$, if there is one, and otherwise
+      a fresh point of the block that $\pi$ sends to the block of $t$, with $k^{\prime}$ sending it to
+      $t$. The prescriptions for $k^{\prime}$ and $\sigma$ are one-to-one and respect the blocks, and
+      extend to arrows because the blocks are infinite.
   no-atoms-anywhere:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Given an arrow in a proposition pinned down by $N$, a point outside $N$ may be sent to $*$
-      or not without changing the values on $N$; so the proposition that it is sent to $*$
-      divides the given one.
+      Given an arrow in a proposition pinned down by $N$, a point outside $N$ may be sent to $*$ or not
+      without changing the values on $N$; so the proposition that it is sent to $*$ divides the given
+      one.
   few-fixed-entities:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Take $F_0=\varnothing$. The individuals fixed by the symmetries fixing $F$ are $*$ and the
-      members of $F$, the blocks being infinite. Let $Y$ be a proposition, or an entity of type
-      $e^mt$, fixed by those symmetries, with pin $N\supseteq F$. Take a symmetry $g$ fixing $F$
-      that moves $N\setminus F$ off $N$; then $g[N]$ is a pin of $Y$ too. Given an arrow $k$,
-      let $k_1$ agree with $k$ on $N$ and lose $g[N\setminus F]$, let $k_2$ agree with $k$ on
-      $F$ and lose both $N\setminus F$ and $g[N\setminus F]$. The extension of $Y$ is the same
-      at $k$ and $k_1$, which agree on $N$, and at $k_1$ and $k_2$, which agree on $g[N]$; and
-      it is the same at $k_2$ as at any arrow that agrees with $k$ on $F$ and loses $N\setminus
-      F$. So it depends only on the restriction of $k$ to $F$, that is, $F$ is a pin of $Y$. Up
-      to symmetry there are finitely many such restrictions, one for each set of lost members of
-      $F$, and at each the extension of $Y$ is closed under the symmetries fixing the image of
-      $F$, which have finitely many orbits on $m$-tuples of points.
+      Take $F_0=\varnothing$. The individuals fixed by the symmetries fixing $F$ are $*$ and the members
+      of $F$, the blocks being infinite. Let $Y$ be a proposition, or an entity of type $e^mt$, fixed
+      by those symmetries, with pin $N\supseteq F$. Take a symmetry $g$ fixing $F$ that moves $N\setminus
+      F$ off $N$; then $g[N]$ is a pin of $Y$ too. Given an arrow $k$, let $k_1$ agree with $k$ on $N$
+      and lose $g[N\setminus F]$, let $k_2$ agree with $k$ on $F$ and lose both $N\setminus F$ and $g[N\setminus
+      F]$. The extension of $Y$ is the same at $k$ and $k_1$, which agree on $N$, and at $k_1$ and $k_2$,
+      which agree on $g[N]$; and it is the same at $k_2$ as at any arrow that agrees with $k$ on $F$ and
+      loses $N\setminus F$. So it depends only on the restriction of $k$ to $F$, that is, $F$ is a pin
+      of $Y$. Up to symmetry there are finitely many such restrictions, one for each set of lost members
+      of $F$, and at each the extension of $Y$ is closed under the symmetries fixing the image of $F$,
+      which have finitely many orbits on $m$-tuples of points.
   orbit-sequence-of-propositions:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      Let $p_n$ be the proposition that $n$ given points other than $*$ are all sent to $*$. A
-      symmetry carries it to the like proposition about another $n$ points.
+      Let $p_n$ be the proposition that $n$ given points other than $*$ are all sent to $*$. A symmetry
+      carries it to the like proposition about another $n$ points.
   actual-world-isolated:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      The proposition true at the identity of $R$ alone is admitted, extensions at $R$ being
-      arbitrary, and no arrow leads back to $R$.
+      The proposition true at the identity of $R$ alone is admitted, extensions at $R$ being arbitrary,
+      and no arrow leads back to $R$.
   full-continuum-everywhere: >-
-    Let $p_1,p_2,\dots$ be the propositions that $n$ given points of $D$ other than $*$ are all
-    sent to $*$; no symmetry carries one of them to another. For a set $A$ of natural numbers
-    let $d_A$ be the property of propositions that holds, at every arrow, of the images of $p_n$
-    under the symmetries, for $n$ in $A$. The $d_A$ are continuum many and each is fixed by
-    every symmetry, so every set of $k$-tuples of them is closed under the symmetries and is the
-    extension of an admitted relation. At a root in front, let $d_A$ be the property that has
-    this extension at the arrows to the object after it and holds of nothing at the root itself;
-    every set of tuples is an extension there.
+    Let $p_1,p_2,\dots$ be the propositions that $n$ given points of $D$ other than $*$ are all sent to
+    $*$; no symmetry carries one of them to another. For a set $A$ of natural numbers let $d_A$ be the
+    property of propositions that holds, at every arrow, of the images of $p_n$ under the symmetries,
+    for $n$ in $A$. The $d_A$ are continuum many and each is fixed by every symmetry, so every set of
+    $k$-tuples of them is closed under the symmetries and is the extension of an admitted relation. At
+    a root in front, let $d_A$ be the property that has this extension at the arrows to the object after
+    it and holds of nothing at the root itself; every set of tuples is an extension there.
   full-actual-extensions:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      An entity at $R$ consists of an arbitrary extension at $R$ and, independently, an entity
-      at $S$.
+      An entity at $R$ consists of an arbitrary extension at $R$ and, independently, an entity at $S$.
   exchangeable-classes:
-    when: {construction: site}
+    when:
+      construction: site
     text: >-
-      $E$ is a block disjoint from $P$. $g$ moves the members of $S$ outside $P$ out of $S$
-      within their blocks; $f$ is the identity on $S$ and sends the members of $g[S]$ outside
-      $P$ to $*$; $g'$ exchanges $E$ with another block disjoint from $P$.
+      $E$ is a block disjoint from $P$. $g$ moves the members of $S$ outside $P$ out of $S$ within their
+      blocks; $f$ is the identity on $S$ and sends the members of $g[S]$ outside $P$ to $*$; $g'$ exchanges
+      $E$ with another block disjoint from $P$.
   exchangeable-classes-somewhere:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      At $S$, as for the model evaluated there: $E$ is a block disjoint from the first pinning
-      set; the points of the second are moved off it within their blocks and then sent to $*$,
-      and the block is exchanged with another.
-  moved-instances:
-    when: {construction: [site, entrance]}
-    text: >-
-      $F$ is the property of being an individual other than $*$. Given $N$, let $h$ send all
-      of $N$ to $*$. Every other individual is moved by a permutation that fixes $*$ and
-      permutes the blocks.
+      At $S$, as for the model evaluated there: $E$ is a block disjoint from the first pinning set; the
+      points of the second are moved off it within their blocks and then sent to $*$, and the block is
+      exchanged with another.
+  moved-instances: >-
+    $F$ is the property of being an individual other than $*$. Given $N$, let $h$ send all of $N$ to $*$.
+    Every other individual is moved by a permutation that fixes $*$ and permutes the blocks.
   isolated-free-root:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      There are no arrows back to the root, whose only loop is its identity. An entity at $R$
-      is an arbitrary extension and, independently, any admitted entity at $S$; take the
-      bottom element there.
+      There are no arrows back to the root, whose only loop is its identity. An entity at $R$ is an arbitrary
+      extension and, independently, any admitted entity at $S$; take the bottom element there.
   nonidentity-arrow:
-    when: {construction: entrance}
-    text: >-
-      There is an arrow to another object.
+    when:
+      construction: entrance
+    text: There is an arrow to another object.
   pure-named-constant: >-
-    Every relational constant denotes the bottom element of its type, true of nothing at any
-    world.
+    Every relational constant denotes the bottom element of its type, true of nothing at any world.
   supported-extensions-in-agreeing-universes:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      At $R$ every set of tuples is an actual extension. Take the universe itself at each
-      object. At $S$ the group is that of the permutations of $D$ fixing $*$ and permuting the
-      blocks, which are arrows, with the subgroups fixing finitely many points; a set $E$
-      fixed by those that fix each member of $N$ is the actual extension of the entity whose
-      extension is $gE$ at a loop agreeing on $N$ with such a permutation $g$, and is empty
-      elsewhere.
+      At $R$ every set of tuples is an actual extension. Take the universe itself at each object. At $S$
+      the group is that of the permutations of $D$ fixing $*$ and permuting the blocks, which are arrows,
+      with the subgroups fixing finitely many points; a set $E$ fixed by those that fix each member of
+      $N$ is the actual extension of the entity whose extension is $gE$ at a loop agreeing on $N$ with
+      such a permutation $g$, and is empty elsewhere.
   compatible-futures-everywhere:
-    when: {construction: entrance}
+    when:
+      construction: entrance
     text: >-
-      Given finitely many points, from every world one can go to one where they have all been
-      sent to $*$, and there a proposition pinned down by them has the same value whatever
-      came before.
+      Given finitely many points, from every world one can go to one where they have all been sent to
+      $*$, and there a proposition pinned down by them has the same value whatever came before.
+arguments:
+  - id: shared
+    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: permuted-blocks-with-finite-losses
+    text: >-
+      Losses on a pin can only grow. Surjective completions of the pinned maps allow weakly rigid relations
+      to be transported and recovered. A fresh block has no selected spelling.
+    holds:
+      - necessary-grz
+      - necessary-weakly-rigid-weak-rigidity-r
+    fails:
+      - necessary-transversal-r
+      - necessary-relational-choice-r
+  - id: local
+    when:
+      construction: site
+    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: permuted-blocks-with-finite-losses
+    text: >-
+      Move a pin within a fresh block, then lose the moved points. A selector would have to distinguish
+      two blocks even when its observations agree. A classmate cannot be chosen equivariantly either.
+    fails:
+      - transversal-r
+      - relational-choice-r
+  - id: predecessor
+    when:
+      construction: entrance
+    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: permuted-blocks-with-finite-losses
+    text: >-
+      Projection to the ordinary site is onto. Every weakly rigid target relation lifts by taking the
+      inverse image of its current extension. The current-only truth can never recur.
+    holds:
+      - vanishing-actuality
+  - id: joins-of-propositions
+    when:
+      construction: site
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-boolean-completeness-t
+    text: >-
+      A proposition pinned down by a finite set $N$ of points depends only on which members of $N$ are
+      lost (sent to $*$), since two arrows that lose the same members of $N$ agree on $N$ up to a symmetry.
+      Let $X$ be a property of propositions with pin $S$, and $\mathcal A$ its extension at the identity,
+      which is closed under the symmetries fixing $S$. Let $J$ be true at $h$ if some $p\in\mathcal A$
+      is true at some arrow that loses the same members of $S$ as $h$. It is symmetric and has pin $S$,
+      and every member of $\mathcal A$ entails it. Let $G$ be entailed by every member of $\mathcal A$,
+      with pin $T\supseteq S$, and let $J$ be true at $h$, because $p\in\mathcal A$, with pin $U\supseteq
+      S$, is true at $k$. Choose a symmetry $\pi$ fixing $S$ and moving $U\setminus S$ off $T$, and an
+      arrow $a$ that loses the same members of $T$ as $h$, and loses $\pi(u)$, for $u\in U$, if and only
+      if $k$ loses $u$. The two requirements agree on $S$, and any finite set of points can be lost. Then
+      $a\circ\pi$ loses the same members of $U$ as $k$, so $p$ is true at $a\circ\pi$, and $\pi\cdot p$,
+      which is in $\mathcal A$, is true at $a$. So $G$ is true at $a$, and hence at $h$. So $J$ is the
+      least upper bound of $X$. Greatest lower bounds follow by negation. There is one object, so this
+      holds necessarily.
+  - id: no-join-of-block-properties
+    when:
+      construction: site
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-r
+    text: >-
+      At type $et$. For a point $u$ of a block $C$ let $X_u$ be the property whose extension at $h$ is
+      the block of $h(u)$ if $h(u)\ne*$, and empty otherwise. A symmetry $g$ carries $X_u$ to $X_{g(u)}$,
+      and a symmetry fixing one member $s$ of $C$ maps $C$ to itself; so the set of all $X_u$ with $u\in
+      C$ is the extension of a property $\mathcal X$ pinned down by $s$. For $u\in C$ let $Z^u$ have as
+      its extension at $h$ the block of $h(u)$ if $h(u)\ne*$, and all individuals otherwise. Every $X_{u^{\prime}}$
+      with $u^{\prime}\in C$ entails $Z^u$, since the surviving members of $C$ go to one block. Suppose
+      that $L$ is a least upper bound of $\mathcal X$, with finite pin $T$. Let $h$ send the members of
+      $T$ to $*$ and fix all other points, and take $u\in C\setminus T$. Since $L\le Z^u$, the extension
+      of $L$ at $h$ is included in $C$. Since $X_u\le L$, it includes $C$. Now let $k$ be a symmetry that
+      exchanges $C$ with a block $C^{\prime}$ and fixes all other points, with $C^{\prime}$ disjoint from
+      $T$. The arrows $k\circ h$ and $h$ agree on $T$, whose members they both send to $*$, so $L$ has
+      the same extension at both. But by symmetry its extension at $k\circ h$ is $k[C]=C^{\prime}$, a
+      contradiction.
+  - id: no-join-of-propositions-at-the-root
+    when:
+      construction: entrance
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Every set of propositions is the extension at $R$ of some property. Let $x_0,x_1,\dots$ be distinct
+      points of $D$ other than $*$, and let $q_n$ be the proposition, false at $R$ itself, that $x_n$
+      is the first of them not to be sent to $*$. Suppose the set of all $q_n$ with $n$ even has a least
+      upper bound $L$. Its extensions at the arrows to $S$ have a finite pin $N$. Choose $m$ such that
+      no $x_i$ with $i\ge m$ is in $N$. All arrows that send every member of $N$ to $*$ agree on $N$,
+      so $L$ has one truth value at all of them. For each $n\ge m$ some arrow of this kind also sends
+      $x_0,\dots,x_{n-1}$ to $*$ but not $x_n$. Taking $n$ even, $L$ is true at such an arrow, being entailed
+      by $q_n$. So with $n$ odd, $L$ is also true at one, and $L\land\neg q_n$ is a stronger upper bound,
+      a contradiction.
+  - id: extensions-on-a-pinning-set
+    by: >-
+      OpenAI Codex, prompted by Daniel Kodsi, for related models; this formulation, Claude Opus 5.6 (Anthropic),
+      prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-inextensible-comprehension-r
+    text: >-
+      This is about the object whose arrows to itself are the functions described (the one object of the
+      ordinary site, and the second object in the setting with a predecessor). Throughout, $S$ is a finite
+      set of points, not that object. *Two facts about the arrows.* Let $S$ be any finite set of points
+      that contains $*$. First, let $h$ agree on $S$ with the symmetry $\pi$, and let $T,U\supseteq S$
+      be finite. Write $\beta_h$ and $\beta_\pi$ for the permutations of the blocks by $h$ and $\pi$;
+      they agree on the blocks that meet $S\setminus\{*\}$. Let $\pi'$ permute the blocks as $\beta_h^{-1}\beta_\pi$,
+      fix $S$ pointwise, and send each $u\in U\setminus S$ to $t$ if $\pi u=ht$ for some $t\in T$, and
+      otherwise to a point outside $T$. This is possible: if $\pi u=ht$ then $t$ is unique, since $\pi
+      u\ne*$, and lies in the block required. The map that agrees with $h$ on $T$ and with $\pi\circ\pi'^{-1}$
+      on $\pi'[U]$ respects $\beta_h$, and is one-to-one off the points it sends to $*$, so it extends
+      to an arrow $a$. Secondly, if $x\circ h$ agrees on $S$ with a symmetry for some arrow $x$, then
+      $h$ sends no point of $S$ but $*$ to $*$; so it is one-to-one on $S$, it permutes the blocks, and
+      it agrees on $S$ with a symmetry.
+
+
+      *The construction.* Let $E$ be the actual extension of a relation, and let $S$ be a finite set that
+      contains $*$ and pins down the relation. A symmetry $g$ that fixes every member of $S$ agrees with
+      the identity on $S$, so by pinning and symmetry $g\cdot E=E$. Let $L$ have extension $\pi\cdot E$
+      at each arrow from the object to itself that agrees on $S$ with a symmetry $\pi$, and empty extension
+      at every other arrow. This is well defined, since if $\pi_1$ and $\pi_2$ agree on $S$ then $\pi_1^{-1}\circ\pi_2$
+      fixes every member of $S$. It is pinned down by $S$ and symmetric, so it is in the domain, and it
+      is coextensive with the given relation.
+
+
+      *$L$ is weakly inextensible.* Let $Z$ necessarily hold of every member of $E$, and let $T\supseteq
+      S$ pin down $Z$. Let $h$ agree on $S$ with $\pi$, and let $\bar x\in E$, pinned down by $U\supseteq
+      S$. Take $\pi'$ and $a$ as above. Then $\pi'\cdot\bar x\in E$, so $a\cdot(\pi'\cdot\bar x)$ is in
+      the extension of $Z$ at $a$. But $a\cdot(\pi'\cdot\bar x)=\pi\cdot\bar x$, since $a\circ\pi'$ agrees
+      with $\pi$ on $U$; and $Z$ has the same extension at $a$ as at $h$, since these agree on $T$. So
+      $Z$ holds at $h$ of every member of $\pi\cdot E$, and $L$ entails $Z$.
+
+
+      *$L$ is inextensible.* Suppose first that $h$ does not agree on $S$ with a symmetry. Neither does
+      $x\circ h$ for any $x$, as was shown, so the transport of $L$ along $h$ is empty at every arrow,
+      and entails everything. Suppose next that $h$ agrees on $S$ with $\pi$. Then $k\circ h$ agrees on
+      $S$ with a symmetry $\rho$ just when $k$ agrees on $\pi[S]$ with $\rho\circ\pi^{-1}$, and then the
+      extension of $L$ at $k\circ h$ is $\rho\cdot E=(\rho\circ\pi^{-1})\cdot(\pi\cdot E)$. So the transport
+      of $L$ along $h$ is the relation constructed in the same way from $\pi\cdot E$ and $\pi[S]$; here
+      $\pi\cdot E$ is the actual extension of the transport along $\pi$ of the given relation, which $\pi[S]$
+      pins down. What was shown of $E$ and $S$ holds of $\pi\cdot E$ and $\pi[S]$ too. So this transport
+      is weakly inextensible too.
+
+
+      So Inextensible Comprehension holds at this object. At the predecessor $R$ an actual extension $E$
+      can be combined with the empty relation at the second object. This relation entails whatever necessarily
+      holds of the members of $E$, and its transports to the second object are empty; so Inextensible
+      Comprehension holds at $R$ as well, and is necessary.

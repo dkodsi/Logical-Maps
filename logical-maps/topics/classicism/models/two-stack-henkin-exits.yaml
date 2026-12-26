@@ -1,5 +1,37 @@
 id: two-stack-henkin-exits
 name: Two stacks with additional projections
+group: two-stack-realizability
+settings:
+  construction: henkin
+parameters:
+  construction:
+    text: What is added to an entity of the two-stack model, and how Σ is interpreted.
+    generate: true
+    values:
+      henkin:
+        label: signature witnesses
+        text: >-
+          Start from [[realizability-two-stack-bottoms]]. A relational entity now has two parts: a table
+          of truth tests, as there, and an entity of [[coalesced-pinned-interpretations-root]], its *projection*.
+          The individuals are those of that model. Two entities are the same if necessarily their tables
+          agree on related arguments and their projections agree at one of the two atoms of a four-element
+          Boolean algebra in the realizability model. A proposition is necessary if its table is necessarily
+          true and its projection is top there. Constants of Σ have the table true of everything and their
+          interpretation in that model as projection. It is a model in the general sense, not an [[action-model|action
+          model]].
+      finite:
+        label: finite terminal projections
+        text: >-
+          Start from [[realizability-two-stack-bottoms]]. There is one individual. A relational entity
+          now has two parts: a table of truth tests, as there, and a sequence of entities of the full
+          one-world model on one individual, indexed by the natural numbers of the realizability model,
+          its *projection*. Two entities are the same if necessarily their tables agree on related arguments
+          and their projections agree at one of the two atoms of a four-element Boolean algebra in the
+          realizability model. A proposition is necessary if its table is necessarily true and its projection
+          is top there. Relational constants denote top. It is a model in the general sense, not an [[action-model|action
+          model]].
+        sigma_scope: Any set-sized signature. Both transversal principles fail at propositional argument
+          type.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -7,115 +39,117 @@ certificate:
   checked_by: []
   date: '2026-12-25'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Two stacks with a Henkin projection, 25 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Mathematical Possibilism at a singleton individual domain,
-  26 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Two stacks with a Henkin projection, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Mathematical Possibilism at a singleton individual domain,
+    26 December 2026.
 source_names:
-- Codex via Kodsi, 25 Dec
-- Codex via Kodsi, 26 Dec
+  - Codex via Kodsi, 25 Dec
+  - Codex via Kodsi, 26 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Definition 3.1
-- paper: fitelson-rc-without-tc
-  role: proof
-  locator: Theorem 1
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Definition 3.1
+  - paper: fitelson-rc-without-tc
+    role: proof
+    locator: Theorem 1
 sigma_scope: any Σ
 purpose: >-
-  Adds to [[realizability-two-stack-bottoms]] a coordinate valued in
-  [[coalesced-pinned-interpretations-root]], which gives Possibility+ (signature Σ) while Relational
-  Choice holds and Transversal Choice and Transversal fail. With values in a sequence of one-world
-  models instead, □Relational Choice, Modalized Relational Choice and Mathematical Possibilism hold
-  and □Axiom of Infinity (type t) fails.
-group: extensions-of-the-two-stack-construction
-settings:
-  construction: henkin
-arguments:
-- id: comparison
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: A single auxiliary box still compares the names. This gives local choice and preserves the injection
-    witnessing both transversal failures at propositional argument type.
-  writeup: two-stack-henkin-exits
-  holds:
-  - relational-choice-r
-  fails:
-  - transversal-choice-r
-  - transversal-r
-- id: henkin
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: The guard of a consistent request forces the projected negation to differ from top at the chosen
-    atom.
-  writeup: two-stack-henkin-exits
-  holds:
-  - possibility-plus-signature-r
-  when:
-    construction: henkin
-- id: finite
-  choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  text: Choose the local graph by the two-stack selector and its projections by finite orders. Singleton
-    projections supply an internal sequence of atoms, but at every terminal coordinate the scalar type
-    is finite.
-  writeup: two-stack-henkin-exits
-  holds:
-  - modalized-relational-choice-r
-  - necessary-relational-choice-r
-  - forcing-possibilism
-  fails:
-  - necessary-axiom-of-infinity-t
-  when:
-    construction: finite
-- id: two-coordinates
-  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
-  date: '2026-12-26'
-  choice: free
-  when:
-    construction: finite
-  fails:
-  - modal-dot-two
-  - necessary-potential-infinity-t
-  text: >-
-    The projection of a sentence is the sequence of its truth values in the one-world models,
-    and it is necessary only if this sequence is true everywhere. Let $p$ have a table true of
-    everything and a projection true at the first of these models and false at the others. In a
-    one-world model $\Box$ and $\Diamond$ make no difference, so $\Box p$, $\Diamond p$ and $p$
-    have the same projection. This is not bottom, so $\Box p$ is possible; and it is not top, so
-    $\Diamond p$ is not necessary. So .2 fails for $p$. (Two distinct sequences given in the
-    real universe remain distinct at each of the two atoms of the Boolean algebra.)
-
-
-    Potential Infinity (type $t$) is false in each one-world model, there being only two
-    propositions: three is a finite cardinality and could not hold of any property of
-    propositions. So its projection is not top, and it is not necessary.
+  Adds to [[realizability-two-stack-bottoms]] a coordinate valued in [[coalesced-pinned-interpretations-root]],
+  which gives Possibility+ (signature Σ) while Relational Choice holds and Transversal Choice and Transversal
+  fail. With values in a sequence of one-world models instead, □Relational Choice, Modalized Relational
+  Choice and Mathematical Possibilism hold and □Axiom of Infinity (type t) fails.
+definition: '{{construction}}'
 meets:
-  projection: Each type has an extra projection compared at the same auxiliary parameter as the individual
-    values.
   one-individual:
-    when: {construction: finite}
+    when:
+      construction: finite
     text: >-
-      There is one individual, both in the realizability model and in each of the one-world
-      models that provide projections.
+      There is one individual, both in the realizability model and in each of the one-world models that
+      provide projections.
   pure-named-constant:
-    when: {construction: finite}
-    text: >-
-      Every relational constant denotes the top element of its type.
+    when:
+      construction: finite
+    text: Every relational constant denotes the top element of its type.
   pure-truth-lost-for-good:
-    when: {construction: finite}
+    when:
+      construction: finite
     text: >-
-      There are at least three propositions; in each of the one-world models of the projection
-      there are two.
+      There are at least three propositions; in each of the one-world models of the projection there are
+      two.
   disjoint-persistent-propositions:
-    when: {construction: finite}
+    when:
+      construction: finite
     text: >-
-      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. A
-      proposition with an unrestricted table whose projection is true at one of the one-world
-      models and false at another.
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. A proposition with
+      an unrestricted table whose projection is true at one of the one-world models and false at another.
   propositions-settle:
-    when: {construction: finite}
+    when:
+      construction: finite
+    text: A proposition is necessary or impossible at each one-world model of its projection.
+arguments:
+  - id: comparison
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
     text: >-
-      A proposition is necessary or impossible at each one-world model of its projection.
+      A single auxiliary box still compares the names. This gives local choice and preserves the injection
+      witnessing both transversal failures at propositional argument type.
+    writeup: two-stack-henkin-exits
+    holds:
+      - relational-choice-r
+    fails:
+      - transversal-choice-r
+      - transversal-r
+  - id: henkin
+    when:
+      construction: henkin
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      The guard of a consistent request forces the projected negation to differ from top at the chosen
+      atom.
+    writeup: two-stack-henkin-exits
+    holds:
+      - possibility-plus-signature-r
+  - id: finite
+    when:
+      construction: finite
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Choose the local graph by the two-stack selector and its projections by finite orders. Singleton
+      projections supply an internal sequence of atoms, but at every terminal coordinate the scalar type
+      is finite.
+    writeup: two-stack-henkin-exits
+    holds:
+      - modalized-relational-choice-r
+      - necessary-relational-choice-r
+      - forcing-possibilism
+    fails:
+      - necessary-axiom-of-infinity-t
+  - id: two-coordinates
+    when:
+      construction: finite
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - modal-dot-two
+      - necessary-potential-infinity-t
+    text: >-
+      The projection of a sentence is the sequence of its truth values in the one-world models, and it
+      is necessary only if this sequence is true everywhere. Let $p$ have a table true of everything and
+      a projection true at the first of these models and false at the others. In a one-world model $\Box$
+      and $\Diamond$ make no difference, so $\Box p$, $\Diamond p$ and $p$ have the same projection. This
+      is not bottom, so $\Box p$ is possible; and it is not top, so $\Diamond p$ is not necessary. So
+      .2 fails for $p$. (Two distinct sequences given in the real universe remain distinct at each of
+      the two atoms of the Boolean algebra.)
+
+
+      Potential Infinity (type $t$) is false in each one-world model, there being only two propositions:
+      three is a finite cardinality and could not hold of any property of propositions. So its projection
+      is not top, and it is not necessary.

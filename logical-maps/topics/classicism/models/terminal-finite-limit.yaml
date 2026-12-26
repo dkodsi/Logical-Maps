@@ -1,188 +1,273 @@
 id: terminal-finite-limit
 name: Unbounded finite individual domains by compactness
+group: incoming-ultraproducts-and-hyperfinite-models
+settings:
+  factors: terminal
+parameters:
+  factors:
+    text: The model $M_m$ with $m$ individuals.
+    generate: true
+    values:
+      terminal:
+        label: full hierarchies
+        text: >-
+          $M_m$ is the full extensional model on $m$ individuals: one object, with only its identity arrow,
+          where every relation on the domains is admitted. Names are interpreted arbitrarily.
+      chain:
+        label: two-point chain
+        text: >-
+          $M_m$ is the full action model on two objects $a<b$ with one arrow from $a$ to $b$. The same
+          $m$ individuals are at both objects and the arrow fixes them; a relational entity at $a$ consists
+          of an extension at $a$ and an extension at $b$, each arbitrary. Evaluation point: $a$.
+      free:
+        label: free action
+        text: >-
+          $M_m$ has one object, whose arrows are the finite words on an infinite set of letters, composed
+          by concatenation. Each letter carries a transformation of the $m$ individuals, every transformation
+          being carried by infinitely many letters. A relational entity is an arbitrary assignment of
+          an extension to each word. The names are chosen, for a given finite set of sentences, so that
+          a different letter witnesses each instance of Logical Necessity required.
+      priorities:
+        label: cofinite priorities
+        text: >-
+          $M_m$ is the priority model with full extensions of [[ordinal-priority-cofinite-full]], with
+          $m$ individuals, all fixed. A relational entity is a table with an actual extension and an entry
+          at each letter $(a,n)$, where $a$ is a countable ordinal and $n$ a natural number, repeating
+          the actual extension at all sufficiently large $a$; tables agreeing in all but finitely many
+          columns $n$ at each $a$ are identified.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Finite bounds by compactness and a shrink after infinity,
-  24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
-  24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite bounds by compactness and a shrink after infinity,
+    24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
+    24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  A limit of models like [[full-henkin-finite-base]] with ever more individuals. The Infinity
-  Schema for individuals holds while Potential Infinity for individuals fails, since each
-  approximating model has a number that is not the number of any property of individuals. The
-  four kinds of approximating model combine this with Extensionality; with a bound on the
-  number of propositions but not of individuals; with Logical Necessity; or with necessary
-  Atomlessness.
-group: finite-individuals-at-a-limit
-settings:
-  factors: terminal
+  A limit of models like [[full-henkin-finite-base]] with ever more individuals. The Infinity Schema for
+  individuals holds while Potential Infinity for individuals fails, since each approximating model has
+  a number that is not the number of any property of individuals. The four kinds of approximating model
+  combine this with Extensionality; with a bound on the number of propositions but not of individuals;
+  with Logical Necessity; or with necessary Atomlessness.
 sigma_scope: any Σ
-arguments:
-- id: finite-bound
-  when:
-    factors:
-    - terminal
-    - free
-    - priorities
-  choice: uses
-  holds:
-  - infinity-e
-  fails:
-  - potential-infinity-e
-  writeup: finite-and-shrinking-limits
-  text: In each factor the numeral one greater than the bound counts no possible extension of individuals.
-    Thus the same denial of Potential Infinity persists while each standard finite lower bound can be
-    imposed at the source.
-- id: terminal
-  choice: uses
-  holds:
-  - extensionality-r
-  writeup: finite-and-shrinking-limits
-  text: A single point with relations interpreted as extensions gives Extensionality.
-  when:
-    factors: terminal
-- id: chain
-  choice: uses
-  holds:
-  - finitude-r
-  - infinity-e
-  fails:
-  - infinity-t
-  - pure-b-r
-  writeup: finite-actions-with-retractions
-  text: Each factor satisfies Finitude. There are four propositions at the source but two at its successor.
-    This separates the pure theories and supplies a fixed finite upper bound at $t$.
-  when:
-    factors: chain
-- id: free
-  choice: uses
-  holds:
-  - logical-necessity-r
-  writeup: finite-and-shrinking-limits
-  text: Distinct first letters install the finitely many counterassignments needed for Logical Necessity.
-  when:
-    factors: free
-- id: priorities
-  choice: uses
-  holds:
-  - necessary-atomlessness
-  writeup: finite-and-shrinking-limits
-  text: Splitting a cofinite row needs no increase in the number of individuals and gives necessary
-    Atomlessness.
-  when:
-    factors: priorities
-- id: finite-domains
-  when: {factors: terminal}
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [finitude-r, functional-choice-r, well-ordering-r]
-  text: >-
-    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
-    and so in the model obtained by compactness. A full extensional model on finitely many
-    individuals has finitely many entities of each type, and every set of tuples and every function
-    on the domains is available. So every relation has a finite cardinality, a serial relation
-    includes the graph of an operation, and every domain is well-ordered by a relation.
-- id: full-chain
-  when: {factors: chain}
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-vanishing-actuality, necessary-grz, necessary-mckinsey, necessary-modal-dot-three, necessary-barcan-r, necessary-rigid-rigidity-r, modal-well-ordering-r, necessary-intensional-choice-r, necessary-self-atomicity-r]
-  text: >-
-    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
-    and so in the model obtained by compactness. The two objects are in a chain, so .3, Grz and
-    McKinsey hold at both. Extensions at $a$ and at $b$ are chosen independently, so transport is
-    onto, the proposition true at $a$ only is admitted and is lost for good at $b$, a well-ordering
-    or a choice may be made at each object, and any relation that is not $\bot$ is entailed by one
-    true of a single tuple at a single object. Such a relation is a self-atom: it is again true of
-    one tuple, at the identity only, where it is true of something. As the model is full, the rigid
-    relations are those whose extension at $b$ is the image of that at $a$
-    ([[full-rigid-comprehension]]). The property of being rigid has as its extension at $b$ the
-    image of its extension at $a$, since every relation at $b$ is the image of a rigid one at $a$;
-    so it is rigid.
-- id: free-words
-  when: {factors: free}
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-strong-atomicity-r, necessary-vanishing-actuality, necessary-rigid-comprehension-r, necessary-barcan-relational, modal-well-ordering-r, necessary-intensional-choice-r, forcing-possibilism, second-order-analytic-necessitism, analytic-necessitism, arithmetic-necessitism]
-  fails: [barcan-r, grz, mckinsey]
-  text: >-
-    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
-    and so in the model obtained by compactness. Every intension is admitted, with one object, whose
-    arrows are free words. So the relation true of one tuple at one word is admitted; after a letter
-    it is again such a relation or is $\bot$, so it is a strong atom, and the proposition true at
-    the empty word alone is lost for good at every other. Rigid Comprehension and the forms of
-    choice hold as in every full model ([[full-rigid-comprehension]]). Different words after a given
-    word are different words, so transport is onto at relational types, which gives BF there; at
-    type $e$ it fails, since some letter carries a transformation that is not onto, and a property
-    may hold of its values and of nothing else at that letter, and of everything at the other words.
-    The proposition true at the words of even length is lost and regained without end, against Grz
-    and McKinsey. There are $m$ individuals at every arrow and infinitely many propositions, so
-    Mathematical Possibilism holds by [[forcing-possibilism-full-bounded-individuals]]. Colour a
-    word by its last letter, the letters being numbered so that every colour can come next; no real
-    number structure has type $e$, where there are finitely many entities. So both forms of Analytic
-    Necessitism hold by [[analytic-necessitism-recurrent-colouring]]. And as every set of tuples is
-    an extension at every arrow, the numbers are standard, and arithmetic is necessary by
-    [[arithmetic-necessitism-extensionally-full]].
-- id: priority-tables
-  when: {factors: priorities}
-  choice: uses
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  holds: [necessary-grz, necessary-finite-weak-inextensibility-r, no-pure-contingency-r, necessity-of-second-order-analysis, necessary-transversal-r, necessary-intensional-choice-r, modal-well-ordering-r]
-  fails: [modal-dot-two, countable-boolean-completeness-t, analytic-necessitism, arithmetic-necessitism]
-  text: >-
-    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
-    and so in the model obtained by compactness. The arguments given for
-    [[ordinal-priority-cofinite-full]] do not depend on the number of individuals, provided the
-    letters leave them alone. The least priority at which a proposition is true at infinitely many
-    columns gives Grz. Given infinitely many tuples with a relation, a second relation that omits a
-    different one of them at each column of a high priority holds necessarily of each, and is not
-    entailed by the first; so weakly inextensible relations are finite. The domains are the same
-    after every letter, so a pure sentence that is true is necessary, and with it any second-order
-    analytical sentence true of the real number structures here. Every set of tuples is an
-    extension, and one may repeat a well-ordering or a transversal at every letter, and choose
-    separately at each. A proposition true at an infinite set of columns of the least priority whose
-    complement is infinite, and false at the others, is settled one way or the other by a letter of
-    that priority, against .2. The propositions true at just one of infinitely many disjoint
-    infinite sets of these columns have no least upper bound. And there are real number structures
-    and infinitely many numbers at type $t$, while every rigid relation is finite, so neither
-    Analytic Necessitism nor Arithmetic Necessitism holds.
+definition: >-
+  For each positive integer $m$ take a model $M_m$ with exactly $m$ individuals. The model is a Henkin
+  model, obtained by compactness, of the sentences true in $M_m$ for all sufficiently large $m$; these
+  include every instance of the Infinity Schema at $e$. It is not itself an [[action-model|action model]].
+
+
+  {{factors}}
 meets:
   actual-world-isolated-everywhere:
-    when: {factors: [chain, free]}
+    when:
+      factors:
+        - chain
+        - free
     text: >-
-      In each model $M_m$ actual extensions are arbitrary and independent of the others, so
-      the proposition true at the identity alone is admitted, and no arrow but an identity has
-      a left inverse: one object of $M_m$ precedes the other, or the arrows form a free
-      monoid.
+      In each model $M_m$ actual extensions are arbitrary and independent of the others, so the proposition
+      true at the identity alone is admitted, and no arrow but an identity has a left inverse: one object
+      of $M_m$ precedes the other, or the arrows form a free monoid.
   full-actual-extensions-everywhere:
-    when: {factors: [terminal]}
+    when:
+      factors: terminal
     text: >-
-      Each factor is a model in which every set of tuples is an actual extension at every
-      world, being a full one-world model.
+      Each factor is a model in which every set of tuples is an actual extension at every world, being
+      a full one-world model.
   uniform-well-orders:
-    when: {factors: [terminal]}
-    text: >-
-      In each factor, one well-order of the domain at each world.
+    when:
+      factors: terminal
+    text: In each factor, one well-order of the domain at each world.
   no-real-number-structures-anywhere:
-    when: {factors: [terminal, chain]}
+    when:
+      factors:
+        - terminal
+        - chain
     text: >-
-      In each $M_m$ every type is finite at every object, so for each type the sentence that
-      necessarily there is no real number structure at that type is true in it; and the model
-      verifies every sentence true in all the $M_m$.
+      In each $M_m$ every type is finite at every object, so for each type the sentence that necessarily
+      there is no real number structure at that type is true in it; and the model verifies every sentence
+      true in all the $M_m$.
+arguments:
+  - id: finite-bound
+    when:
+      factors:
+        - terminal
+        - free
+        - priorities
+    choice: uses
+    holds:
+      - infinity-e
+    fails:
+      - potential-infinity-e
+    writeup: finite-and-shrinking-limits
+    text: >-
+      In each factor the numeral one greater than the bound counts no possible extension of individuals.
+      Thus the same denial of Potential Infinity persists while each standard finite lower bound can be
+      imposed at the source.
+  - id: terminal
+    when:
+      factors: terminal
+    choice: uses
+    holds:
+      - extensionality-r
+    writeup: finite-and-shrinking-limits
+    text: A single point with relations interpreted as extensions gives Extensionality.
+  - id: chain
+    when:
+      factors: chain
+    choice: uses
+    holds:
+      - finitude-r
+      - infinity-e
+    fails:
+      - infinity-t
+      - pure-b-r
+    writeup: finite-actions-with-retractions
+    text: >-
+      Each factor satisfies Finitude. There are four propositions at the source but two at its successor.
+      This separates the pure theories and supplies a fixed finite upper bound at $t$.
+  - id: free
+    when:
+      factors: free
+    choice: uses
+    holds:
+      - logical-necessity-r
+    writeup: finite-and-shrinking-limits
+    text: >-
+      Distinct first letters install the finitely many counterassignments needed for Logical Necessity.
+  - id: priorities
+    when:
+      factors: priorities
+    choice: uses
+    holds:
+      - necessary-atomlessness
+    writeup: finite-and-shrinking-limits
+    text: >-
+      Splitting a cofinite row needs no increase in the number of individuals and gives necessary Atomlessness.
+  - id: finite-domains
+    when:
+      factors: terminal
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - finitude-r
+      - functional-choice-r
+      - well-ordering-r
+    text: >-
+      Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance, and
+      so in the model obtained by compactness. A full extensional model on finitely many individuals has
+      finitely many entities of each type, and every set of tuples and every function on the domains is
+      available. So every relation has a finite cardinality, a serial relation includes the graph of an
+      operation, and every domain is well-ordered by a relation.
+  - id: full-chain
+    when:
+      factors: chain
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-vanishing-actuality
+      - necessary-grz
+      - necessary-mckinsey
+      - necessary-modal-dot-three
+      - necessary-barcan-r
+      - necessary-rigid-rigidity-r
+      - modal-well-ordering-r
+      - necessary-intensional-choice-r
+      - necessary-self-atomicity-r
+    text: >-
+      Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance, and
+      so in the model obtained by compactness. The two objects are in a chain, so .3, Grz and McKinsey
+      hold at both. Extensions at $a$ and at $b$ are chosen independently, so transport is onto, the proposition
+      true at $a$ only is admitted and is lost for good at $b$, a well-ordering or a choice may be made
+      at each object, and any relation that is not $\bot$ is entailed by one true of a single tuple at
+      a single object. Such a relation is a self-atom: it is again true of one tuple, at the identity
+      only, where it is true of something. As the model is full, the rigid relations are those whose extension
+      at $b$ is the image of that at $a$ ([[full-rigid-comprehension]]). The property of being rigid has
+      as its extension at $b$ the image of its extension at $a$, since every relation at $b$ is the image
+      of a rigid one at $a$; so it is rigid.
+  - id: free-words
+    when:
+      factors: free
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-strong-atomicity-r
+      - necessary-vanishing-actuality
+      - necessary-rigid-comprehension-r
+      - necessary-barcan-relational
+      - modal-well-ordering-r
+      - necessary-intensional-choice-r
+      - forcing-possibilism
+      - second-order-analytic-necessitism
+      - analytic-necessitism
+      - arithmetic-necessitism
+    fails:
+      - barcan-r
+      - grz
+      - mckinsey
+    text: >-
+      Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance, and
+      so in the model obtained by compactness. Every intension is admitted, with one object, whose arrows
+      are free words. So the relation true of one tuple at one word is admitted; after a letter it is
+      again such a relation or is $\bot$, so it is a strong atom, and the proposition true at the empty
+      word alone is lost for good at every other. Rigid Comprehension and the forms of choice hold as
+      in every full model ([[full-rigid-comprehension]]). Different words after a given word are different
+      words, so transport is onto at relational types, which gives BF there; at type $e$ it fails, since
+      some letter carries a transformation that is not onto, and a property may hold of its values and
+      of nothing else at that letter, and of everything at the other words. The proposition true at the
+      words of even length is lost and regained without end, against Grz and McKinsey. There are $m$ individuals
+      at every arrow and infinitely many propositions, so Mathematical Possibilism holds by [[forcing-possibilism-full-bounded-individuals]].
+      Colour a word by its last letter, the letters being numbered so that every colour can come next;
+      no real number structure has type $e$, where there are finitely many entities. So both forms of
+      Analytic Necessitism hold by [[analytic-necessitism-recurrent-colouring]]. And as every set of tuples
+      is an extension at every arrow, the numbers are standard, and arithmetic is necessary by [[arithmetic-necessitism-extensionally-full]].
+  - id: priority-tables
+    when:
+      factors: priorities
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - necessary-grz
+      - necessary-finite-weak-inextensibility-r
+      - no-pure-contingency-r
+      - necessity-of-second-order-analysis
+      - necessary-transversal-r
+      - necessary-intensional-choice-r
+      - modal-well-ordering-r
+    fails:
+      - modal-dot-two
+      - countable-boolean-completeness-t
+      - analytic-necessitism
+      - arithmetic-necessitism
+    text: >-
+      Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance, and
+      so in the model obtained by compactness. The arguments given for [[ordinal-priority-cofinite-full]]
+      do not depend on the number of individuals, provided the letters leave them alone. The least priority
+      at which a proposition is true at infinitely many columns gives Grz. Given infinitely many tuples
+      with a relation, a second relation that omits a different one of them at each column of a high priority
+      holds necessarily of each, and is not entailed by the first; so weakly inextensible relations are
+      finite. The domains are the same after every letter, so a pure sentence that is true is necessary,
+      and with it any second-order analytical sentence true of the real number structures here. Every
+      set of tuples is an extension, and one may repeat a well-ordering or a transversal at every letter,
+      and choose separately at each. A proposition true at an infinite set of columns of the least priority
+      whose complement is infinite, and false at the others, is settled one way or the other by a letter
+      of that priority, against .2. The propositions true at just one of infinitely many disjoint infinite
+      sets of these columns have no least upper bound. And there are real number structures and infinitely
+      many numbers at type $t$, while every rigid relation is finite, so neither Analytic Necessitism
+      nor Arithmetic Necessitism holds.

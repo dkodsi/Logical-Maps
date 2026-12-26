@@ -1,167 +1,198 @@
 id: return-settled-unpaired
 name: Settlement by returns with paired and unpaired points
+group: letters-undone-by-returns
+settings:
+  presentation: glued
+parameters:
+  presentation:
+    text: The group of permutations and the interpretation of the constants of Σ.
+    generate: true
+    values:
+      glued:
+        label: glued
+        text: >-
+          The markers are infinite sequences of members of $I\times\mathbb Z$, with $I$ uncountable, and
+          the group consists of the permutations that send $(b,k)$ to $(\pi b,k+z_b)$. After the first
+          reset, for a sentence $B$, the constants take values that make $B$ true, if any do (see [[sigma-interpretations]]).
+      full:
+        label: full
+        text: >-
+          The group is trivial, so every set of tuples is an actual extension. After the first reset,
+          for a sentence $B$, the constants take values that make $B$ true, if any do (see [[sigma-interpretations]]).
+      uniform:
+        label: uniform
+        text: >-
+          The markers are infinite sequences of members of $I\times\mathbb Z$, with $I$ uncountable, and
+          the group consists of the permutations that send $(b,k)$ to $(\pi b,k+z_b)$. The constants of
+          Σ keep one value throughout: relational constants denote the top elements.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
 source_names:
-- Codex via Kodsi, 24 Dec
+  - Codex via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Changes the individuals of [[return-settled-priority]] so that Finite Weak Rigidity is necessary
-  although Finite Inextensibility fails, with McKinsey still necessary. An unpaired individual can
-  be moved to any other, so the property of being unpaired is infinite and inextensible; but no
-  infinite relation is weakly rigid, because arrows cannot create pairs.
-group: settlement-by-returns
-settings:
-  individuals: pairs
-  presentation: glued
+  Changes the individuals of [[return-settled-priority]] so that Finite Weak Rigidity is necessary although
+  Finite Inextensibility fails, with McKinsey still necessary. An unpaired individual can be moved to
+  any other, so the property of being unpaired is infinite and inextensible; but no infinite relation
+  is weakly rigid, because arrows cannot create pairs.
+definition: >-
+  There is one object. The moves are finite sequences of letters: $H_{i,n}$ and $R_i$ for natural numbers
+  $i$ and $n$, where $H_{i,n}$ followed by $R_i$ undoes itself; a cut $S_L$ for each finite set $L$ of
+  markers, and for the set of all markers, which deletes the markers outside $L$; and a reset for each
+  closed sentence of the signature. Each entity is given by a table assigning an extension to every sequence
+  of moves. The table must depend, after any sequence, on finitely many markers and on the letters whose
+  index $i$ is below some bound; it must respect the permutations in a group acting on the markers; and
+  after some number of letters $R_0$ and the cut $S_\varnothing$ it must have become constant. Two tables
+  give the same entity, and a proposition is necessary, if they agree, or it is true, throughout a tree
+  of sequences in which each member can be continued by every letter, except finitely many of the $H_{i,n}$
+  for each $i$. So this is not literally an [[action-model|action model]]. Evaluate at the empty sequence.
+  The individuals are infinitely many disjoint pairs and infinitely many unpaired individuals, one of
+  them called $s$. There are further moves: every function on the individuals that fixes $s$ and takes
+  two individuals to the members of a pair only if they form a pair. An entity must also be [[pinning|finitely
+  pinned]] with respect to these, and becomes constant after the move that takes every individual to $s$.
+  A reset may in addition apply any function that fixes $s$. {{presentation}}
 arguments:
-- id: shared-construction
-  by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  date: '2026-12-24'
-  choice: uses
-  writeup: return-settled-unpaired
-  holds:
-  - necessary-atomlessness
-  - necessary-axiom-of-infinity-t
-  - necessary-axiom-of-infinity-e
-  - necessary-atoms-are-strong-atoms-r
-  - necessary-self-atoms-are-strong-atoms-r
-  - necessity-of-arithmetic
-  - necessity-of-second-order-analysis
-  - necessary-mckinsey
-  - necessary-finite-weak-rigidity-r
-  fails:
-  - countable-boolean-completeness-t
-  - analytic-necessitism
-  - two-hat-implies-nd-necessity
-  - modal-dot-two
-  - vicinity
-  - irrecoverability
-  - finite-inextensibility-r
-  text: >-
-    *Finite Inextensibility fails.* Let $P$ hold of the unpaired individuals until there is a
-    reset, or a letter $R_0$ that does not undo an earlier $H_{0,n}$, and of nothing after that.
-    Let $X$ necessarily hold of every instance of $P$, and take an unpaired individual $x\ne s$
-    outside a finite pin of $X$. In a tree that shows that $X$ necessarily holds of $x$,
-    consider a sequence of moves after which $P$ still has instances. It contains no reset, and
-    its maps of individuals can be composed into one map $g$. For any unpaired $y$ the map that
-    differs from $g$ only in sending $x$ to $y$ is again allowed, because $y$ is unpaired. $X$
-    has the same extension after either, so it holds of $y$. So $P$ entails $X$. The same holds
-    after any moves, so $P$ is inextensible, and it is infinite. *Finite Weak Rigidity* is
-    necessary, for this reason. No map in $M$ can make a pair out of individuals that were not
-    paired. So if an instance $y$ of a weakly rigid relation $F$ depended on a paired individual
-    $b$ outside a finite pin of $F$, closed under pairing, there would be a relation that fails
-    of $y$ just where an unpaired individual has been sent to the partner of $b$; it would
-    necessarily hold of every instance of $F$ without being entailed by $F$. It follows that the
-    instances of $F$ depend only on individuals in such a pin. If there were infinitely many,
-    the letters $H_{j,n}$, for one sufficiently large $j$, would give a relation that fails
-    after $H_{j,n}$ of an instance $b_n$ of $F$, for different $b_n$, and yet necessarily holds
-    of each instance, as in [[return-settled-priority]]. The write-up gives the details. *The
-    other verdicts* are proved as in [[return-settled-priority]], by relations and propositions
-    on which the maps of individuals have no effect. Analytic Necessitism fails because there is
-    a real number structure among the relations, while by Finite Weak Rigidity its universe,
-    being infinite, is not rigid.
-- id: case-glued-full
-  when:
-    presentation:
-    - glued
-    - full
-  by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  date: '2026-12-24'
-  choice: uses
-  writeup: return-settled-unpaired
-  holds:
-  - logical-necessity-r
-  text: >-
-    Closed sentences have countably many patterns, since a sentence remains the same in form
-    when its constants are replaced by variables. For each pattern that some assignment of
-    entities satisfies choose one such assignment. Until the first reset each constant has an
-    unimportant value; after a first reset for a sentence $B$ the constants in $B$ take the
-    values chosen for its pattern, provided that a marker listing the pairs on which all the
-    chosen entities depend has not been deleted and that the number of letters $R_0$ so far has
-    at no point exceeded that of the letters $H_{0,n}$ before them. The individual constants
-    denote distinct individuals other than $s$, and the reset may in addition apply any function
-    that fixes $s$; so there is a first move that takes them to the individuals of the chosen
-    assignment. Every tree that defines necessity contains the reset for $B$ as its first move,
-    so $B$ is possible if its pattern can be satisfied at all. If on the other hand $B$ is true
-    after some sequence of moves, the values of the constants there satisfy its pattern, as
-    there is only one object. So a sentence of Σ is possible just in case its pattern is
-    satisfiable, which is Logical Necessity.
-- id: case-full
-  when:
-    presentation:
-    - full
-  by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  date: '2026-12-24'
-  choice: uses
-  writeup: return-settled-unpaired
-  holds:
-  - modal-well-ordering-r
-  text: >-
-    The group is trivial, so any set of tuples whatever is unchanged by it, and the table that
-    has the same set as its extension after every sequence of moves is admitted. Choose in the
-    metatheory a well-ordering of the entities of the type in question. The relation that has it
-    as its extension after every sequence of moves necessarily well-orders them, there being one
-    object with the same entities after every move. So Modal Well-Ordering holds.
-- id: case-uniform
-  when:
-    presentation:
-    - uniform
-  by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  date: '2026-12-24'
-  choice: uses
-  writeup: return-settled-unpaired
-  holds:
-  - no-contingency-signature-r
-  fails:
-  - independence-signature-r
-  text: >-
-    The constants keep one value throughout: the relational constants denote the top elements,
-    and the individual constants the individual $s$. Every move leaves these unchanged, and
-    there is one object, so a closed sentence of Σ has the same truth value after every sequence
-    of moves. So No Contingency holds. A relational constant is identical to a closed pure term
-    for the top element, so Independence fails.
-- id: case-glued-uniform
-  when:
-    presentation:
-    - glued
-    - uniform
-  by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  date: '2026-12-24'
-  choice: uses
-  writeup: return-settled-unpaired
-  fails:
-  - relational-choice-r
-  - transversal-r
-  - intensional-choice-r
-  text: >-
-    For $b$ in $I$ and an integer $k$ let $q_{b,k}$ be the proposition that the marker all of
-    whose terms are $(b,k)$ has not been deleted by the cuts so far. The permutations carry
-    these propositions to one another as they do the pairs $(b,k)$. *Intensional Choice fails*:
-    the property of being one of the $q_{b,k}$ is unchanged by the group. If $Y$ entailed it and
-    necessarily had exactly one instance, then after the cut that deletes every marker $Y$ would
-    be unchanged by the whole group, and its one instance would be fixed by it; but no $q_{b,k}$
-    is, when the cuts are counted from there. *Relational Choice fails*: relate a property of
-    propositions to each of its instances, and one with none to every proposition. A functional
-    relation entailing this is unchanged by the permutations fixing some countable set of pairs.
-    Take $b$ and $c$ not occurring in it. The permutation that exchanges $(b,k)$ with $(c,k)$
-    for every $k$ leaves the relation and the property of being $q_{b,0}$ or $q_{c,0}$ unchanged
-    and exchanges the two. *Transversal fails*: let $U_b$ be the set of the $q_{b,k}$ for all
-    $k$. A transversal for having the same extension would be unchanged by the permutations
-    fixing some countable set of pairs; take $b$ not occurring in it. The property $Z$ selected
-    with extension $U_b$ would be fixed by the permutation $g$ that adds $1$ to $k$ in the pairs
-    $(b,k)$. Now $Z$ depends on a finite set of markers. The images of this set under the powers
-    of $g$ serve for $Z$ too, and so does the intersection of the set with a suitable one of
-    them, which contains no marker in which $b$ occurs. So a permutation exchanging $b$ with
-    some $c$ that does not occur either fixes $Z$; but it does not fix $U_b$.
+  - id: shared-construction
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - necessary-atomlessness
+      - necessary-axiom-of-infinity-t
+      - necessary-axiom-of-infinity-e
+      - necessary-atoms-are-strong-atoms-r
+      - necessary-self-atoms-are-strong-atoms-r
+      - necessity-of-arithmetic
+      - necessity-of-second-order-analysis
+      - necessary-mckinsey
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - countable-boolean-completeness-t
+      - analytic-necessitism
+      - two-hat-implies-nd-necessity
+      - modal-dot-two
+      - vicinity
+      - irrecoverability
+      - finite-inextensibility-r
+    text: >-
+      *Finite Inextensibility fails.* Let $P$ hold of the unpaired individuals until there is a reset,
+      or a letter $R_0$ that does not undo an earlier $H_{0,n}$, and of nothing after that. Let $X$ necessarily
+      hold of every instance of $P$, and take an unpaired individual $x\ne s$ outside a finite pin of
+      $X$. In a tree that shows that $X$ necessarily holds of $x$, consider a sequence of moves after
+      which $P$ still has instances. It contains no reset, and its maps of individuals can be composed
+      into one map $g$. For any unpaired $y$ the map that differs from $g$ only in sending $x$ to $y$
+      is again allowed, because $y$ is unpaired. $X$ has the same extension after either, so it holds
+      of $y$. So $P$ entails $X$. The same holds after any moves, so $P$ is inextensible, and it is infinite.
+      *Finite Weak Rigidity* is necessary, for this reason. No map in $M$ can make a pair out of individuals
+      that were not paired. So if an instance $y$ of a weakly rigid relation $F$ depended on a paired
+      individual $b$ outside a finite pin of $F$, closed under pairing, there would be a relation that
+      fails of $y$ just where an unpaired individual has been sent to the partner of $b$; it would necessarily
+      hold of every instance of $F$ without being entailed by $F$. It follows that the instances of $F$
+      depend only on individuals in such a pin. If there were infinitely many, the letters $H_{j,n}$,
+      for one sufficiently large $j$, would give a relation that fails after $H_{j,n}$ of an instance
+      $b_n$ of $F$, for different $b_n$, and yet necessarily holds of each instance, as in [[return-settled-priority]].
+      The write-up gives the details. *The other verdicts* are proved as in [[return-settled-priority]],
+      by relations and propositions on which the maps of individuals have no effect. Analytic Necessitism
+      fails because there is a real number structure among the relations, while by Finite Weak Rigidity
+      its universe, being infinite, is not rigid.
+  - id: case-glued-full
+    when:
+      presentation:
+        - glued
+        - full
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - logical-necessity-r
+    text: >-
+      Closed sentences have countably many patterns, since a sentence remains the same in form when its
+      constants are replaced by variables. For each pattern that some assignment of entities satisfies
+      choose one such assignment. Until the first reset each constant has an unimportant value; after
+      a first reset for a sentence $B$ the constants in $B$ take the values chosen for its pattern, provided
+      that a marker listing the pairs on which all the chosen entities depend has not been deleted and
+      that the number of letters $R_0$ so far has at no point exceeded that of the letters $H_{0,n}$ before
+      them. The individual constants denote distinct individuals other than $s$, and the reset may in
+      addition apply any function that fixes $s$; so there is a first move that takes them to the individuals
+      of the chosen assignment. Every tree that defines necessity contains the reset for $B$ as its first
+      move, so $B$ is possible if its pattern can be satisfied at all. If on the other hand $B$ is true
+      after some sequence of moves, the values of the constants there satisfy its pattern, as there is
+      only one object. So a sentence of Σ is possible just in case its pattern is satisfiable, which is
+      Logical Necessity.
+  - id: case-full
+    when:
+      presentation: full
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      The group is trivial, so any set of tuples whatever is unchanged by it, and the table that has the
+      same set as its extension after every sequence of moves is admitted. Choose in the metatheory a
+      well-ordering of the entities of the type in question. The relation that has it as its extension
+      after every sequence of moves necessarily well-orders them, there being one object with the same
+      entities after every move. So Modal Well-Ordering holds.
+  - id: case-uniform
+    when:
+      presentation: uniform
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - no-contingency-signature-r
+    fails:
+      - independence-signature-r
+    text: >-
+      The constants keep one value throughout: the relational constants denote the top elements, and the
+      individual constants the individual $s$. Every move leaves these unchanged, and there is one object,
+      so a closed sentence of Σ has the same truth value after every sequence of moves. So No Contingency
+      holds. A relational constant is identical to a closed pure term for the top element, so Independence
+      fails.
+  - id: case-glued-uniform
+    when:
+      presentation:
+        - glued
+        - uniform
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    fails:
+      - relational-choice-r
+      - transversal-r
+      - intensional-choice-r
+    text: >-
+      For $b$ in $I$ and an integer $k$ let $q_{b,k}$ be the proposition that the marker all of whose
+      terms are $(b,k)$ has not been deleted by the cuts so far. The permutations carry these propositions
+      to one another as they do the pairs $(b,k)$. *Intensional Choice fails*: the property of being one
+      of the $q_{b,k}$ is unchanged by the group. If $Y$ entailed it and necessarily had exactly one instance,
+      then after the cut that deletes every marker $Y$ would be unchanged by the whole group, and its
+      one instance would be fixed by it; but no $q_{b,k}$ is, when the cuts are counted from there. *Relational
+      Choice fails*: relate a property of propositions to each of its instances, and one with none to
+      every proposition. A functional relation entailing this is unchanged by the permutations fixing
+      some countable set of pairs. Take $b$ and $c$ not occurring in it. The permutation that exchanges
+      $(b,k)$ with $(c,k)$ for every $k$ leaves the relation and the property of being $q_{b,0}$ or $q_{c,0}$
+      unchanged and exchanges the two. *Transversal fails*: let $U_b$ be the set of the $q_{b,k}$ for
+      all $k$. A transversal for having the same extension would be unchanged by the permutations fixing
+      some countable set of pairs; take $b$ not occurring in it. The property $Z$ selected with extension
+      $U_b$ would be fixed by the permutation $g$ that adds $1$ to $k$ in the pairs $(b,k)$. Now $Z$ depends
+      on a finite set of markers. The images of this set under the powers of $g$ serve for $Z$ too, and
+      so does the intersection of the set with a suitable one of them, which contains no marker in which
+      $b$ occurs. So a permutation exchanging $b$ with some $c$ that does not occur either fixes $Z$;
+      but it does not fix $U_b$.

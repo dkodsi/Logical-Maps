@@ -1,197 +1,234 @@
 id: a-pointed-singleton-with-an-infinite-retracting-extension
 name: Symmetric maps between finite and infinite bases
+group: incoming-symmetric-ideally-full
+settings:
+  maps: pointed
+parameters:
+  maps:
+    text: The points, maps, symmetries, individuals and evaluation point.
+    generate: true
+    values:
+      pointed:
+        label: maps preserving a point
+        text: >-
+          The finite object has one point and each object has a distinguished point. The arrows are all
+          the maps that send distinguished point to distinguished point, so there is just one arrow from
+          the singleton to the infinite object and one back, and going there and back is the identity
+          of the singleton. The symmetries are all permutations of the infinite set that fix its distinguished
+          point. The individuals are the points. The evaluation point is the identity arrow of the singleton.
+          The constants of Σ may denote any entities there; no recorded verdict depends on the choice.
+      all:
+        label: all maps
+        text: >-
+          The finite object has two points, and the arrows are all maps between the two sets and from
+          each to itself. The symmetries are all permutations at the infinite object and only the identity
+          at the finite one. There is a single individual at each object, the points serving only for
+          pinning. The evaluation point is the identity arrow of the infinite object, and every constant
+          of Σ denotes the top element of its type.
+        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
-  narrower modalities, 25 December 2026.
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite proposition domains accessible from infinite
-  ones, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
+    narrower modalities, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite proposition domains accessible from infinite
+    ones, 24 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
-arguments:
-- id: pointed
-  choice: uses
-  holds:
-  - functional-choice-r
-  - necessary-inextensible-comprehension-r
-  fails:
-  - necessary-vicinity
-  writeup: bicyclic-stages-with-branching-entrances
-  text: The split entrance permits arbitrary current functional selections, but at the infinite object
-    every true finitely pinned proposition admits a fresh collapse.
-  when:
-    maps: pointed
-- id: all
-  choice: uses
-  holds:
-  - atomlessness
-  - necessary-boolean-completeness-r
-  - second-order-analytic-necessitism
-  - pure-b-r
-  fails:
-  - necessary-axiom-of-infinity-t
-  writeup: symmetric-maps-to-a-doubleton
-  text: The construction verifies Atomlessness, □Boolean Completeness, Second-Order Analytic Necessitism,
-    B for pure sentences. It refutes □Axiom of Infinity (type t).
-  when:
-    maps: all
 purpose: >-
-  Two variations on [[symmetric-two-object-all-maps]], the symmetric model on an infinite set
-  and a point. In the first the maps preserve a distinguished point and the model is evaluated
-  at the singleton, giving Functional Choice and □Inextensible Comprehension without □Vicinity.
-  In the second the point is replaced by a set of two elements, which makes every proposition at
-  the infinite object divisible: Atomlessness holds there although □Axiom of Infinity (type $t$)
-  fails.
-group: symmetric-maps-between-two-bases
-settings:
-  maps: pointed
+  Two variations on [[symmetric-two-object-all-maps]], the symmetric model on an infinite set and a point.
+  In the first the maps preserve a distinguished point and the model is evaluated at the singleton, giving
+  Functional Choice and □Inextensible Comprehension without □Vicinity. In the second the point is replaced
+  by a set of two elements, which makes every proposition at the infinite object divisible: Atomlessness
+  holds there although □Axiom of Infinity (type $t$) fails.
+definition: >-
+  A [[symmetry-constraint|symmetric ideally-full]] model with two objects, one with a finite set of points
+  and the other with a countably infinite set of points. Arrows are maps between these sets, composed
+  as maps, and the pinning sets are the finite ones: an entity's extension at an arrow depends only on
+  the arrow's target and its values at finitely many points, and following the arrow by a symmetry of
+  its target moves the extension by that symmetry. {{maps}}
 meets:
   finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension
-    at its target depends only on the target and is closed under the symmetries, so it is in the
-    domain; and the haecceity of each entity is in the domain, so identity is literal at the
-    identity arrow.
+    The property of properties that holds, at each arrow, of exactly those with finite extension at its
+    target depends only on the target and is closed under the symmetries, so it is in the domain; and
+    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
   invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under
-    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
-    is in the domain, so identity is literal.
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
+    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
+    identity is literal.
   finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    points.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of points.
   symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    points.
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of points.
   split-proposition: >-
-    The proposition that one is at the object at which the model is evaluated. From each of the
-    two objects one can go to either.
+    The proposition that one is at the object at which the model is evaluated. From each of the two objects
+    one can go to either.
   recurrent-proposition: >-
-    The proposition that one is at the object at which the model is evaluated. From each of the
-    two objects one can go to either.
+    The proposition that one is at the object at which the model is evaluated. From each of the two objects
+    one can go to either.
   directed-arrows-everywhere: >-
-    If the singleton with its distinguished point is the finite object, any two arrows out of
-    one object become equal on going on to it. If all maps are arrows, follow any two by
-    functions with the same constant value.
+    If the singleton with its distinguished point is the finite object, any two arrows out of one object
+    become equal on going on to it. If all maps are arrows, follow any two by functions with the same
+    constant value.
   crossing-persistent-propositions-somewhere: >-
-    At the infinite object, for four distinct points $a,b,c,d$ (none of them distinguished), the
-    propositions that $f(a)=f(b)$ and that $f(c)=f(d)$: points once identified stay so, and
-    neither proposition includes the other.
+    At the infinite object, for four distinct points $a,b,c,d$ (none of them distinguished), the propositions
+    that $f(a)=f(b)$ and that $f(c)=f(d)$: points once identified stay so, and neither proposition includes
+    the other.
   infinitely-many-propositions-eventually-everywhere: >-
-    The infinite object can be reached from both objects, and has the propositions that
-    $f(a)=f(b)$ for its various pairs of points.
+    The infinite object can be reached from both objects, and has the propositions that $f(a)=f(b)$ for
+    its various pairs of points.
   no-real-number-structures-at-small-types: >-
-    At the finite object these types have finitely many entities. At the infinite one the
-    entities are symmetric and finitely pinned; an entity fixed by all the symmetries that fix a
-    finite set $F$ pointwise is pinned by $F$, since a pin can be moved off itself outside $F$,
-    and these symmetries have finitely many orbits on $m$-tuples of points, so only finitely
-    many entities of each of these types are fixed (write-up
-    analytic-necessitism-instance-by-instance, Lemma 6).
+    At the finite object these types have finitely many entities. At the infinite one the entities are
+    symmetric and finitely pinned; an entity fixed by all the symmetries that fix a finite set $F$ pointwise
+    is pinned by $F$, since a pin can be moved off itself outside $F$, and these symmetries have finitely
+    many orbits on $m$-tuples of points, so only finitely many entities of each of these types are fixed
+    (write-up analytic-necessitism-instance-by-instance, Lemma 6).
   orbit-sequences-of-propositions-within-reach: >-
-    At the infinite object, which can be reached from both, let $p_n$, for $n\ge2$, be the
-    proposition that $n$ given points (none of them distinguished) are all sent to one point.
-    Its least pin has $n$ members, so symmetries carry no two of these to one another.
+    At the infinite object, which can be reached from both, let $p_n$, for $n\ge2$, be the proposition
+    that $n$ given points (none of them distinguished) are all sent to one point. Its least pin has $n$
+    members, so symmetries carry no two of these to one another.
   retractions:
-    when: {maps: pointed}
+    when:
+      maps: pointed
     text: >-
-      The arrows out of the singleton are its identity and the one arrow to the infinite
-      object, which is followed by the one arrow back; the composite is the identity.
+      The arrows out of the singleton are its identity and the one arrow to the infinite object, which
+      is followed by the one arrow back; the composite is the identity.
   comparable-arrows:
-    when: {maps: pointed}
+    when:
+      maps: pointed
     text: >-
-      The identity of the singleton and the one arrow to the infinite object each come after
-      the other.
+      The identity of the singleton and the one arrow to the infinite object each come after the other.
   finitely-many-individuals-somewhere:
-    when: {maps: pointed}
-    text: >-
-      The singleton has one individual.
+    when:
+      maps: pointed
+    text: The singleton has one individual.
   infinitely-many-individuals-eventually-everywhere:
-    when: {maps: pointed}
-    text: >-
-      The infinite object has infinitely many individuals and can be reached from both.
+    when:
+      maps: pointed
+    text: The infinite object has infinitely many individuals and can be reached from both.
   infinitely-many-propositions:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      The model is evaluated at the infinite object, which has the propositions that
-      $f(a)=f(b)$ for its various pairs of points.
+      The model is evaluated at the infinite object, which has the propositions that $f(a)=f(b)$ for its
+      various pairs of points.
   one-individual:
-    when: {maps: all}
-    text: >-
-      There is a single individual at each object.
+    when:
+      maps: all
+    text: There is a single individual at each object.
   sigma-top:
-    when: {maps: all}
-    text: >-
-      Every constant of Σ is relational and denotes the top element of its type.
+    when:
+      maps: all
+    text: Every constant of Σ is relational and denotes the top element of its type.
   finitely-many-propositions-somewhere:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      At the two-point object the arrows to the infinite object fall into two orbits under its
-      symmetries, and the other arrows are four in number.
+      At the two-point object the arrows to the infinite object fall into two orbits under its symmetries,
+      and the other arrows are four in number.
   directed-arrows:
-    when: {maps: all}
-    text: >-
-      Follow any two arrows by functions with the same constant value.
+    when:
+      maps: all
+    text: Follow any two arrows by functions with the same constant value.
   crossing-persistent-propositions:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      For four distinct points $a,b,c,d$ of the infinite object, the propositions that
-      $f(a)=f(b)$ and that $f(c)=f(d)$.
+      For four distinct points $a,b,c,d$ of the infinite object, the propositions that $f(a)=f(b)$ and
+      that $f(c)=f(d)$.
   pin-amalgamation:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      At the two-point object use the whole set as the only pin; arrows agreeing on it are
-      equal. At the infinite object, let $S$ be included in finite sets $T$ and $U$, and let
-      $f$ and $k$, with the same target, agree on $S$. Some permutation $\pi$ fixes $S$
-      pointwise and moves $U\setminus S$ off $T$, and some map $a$ agrees with $f$ on $T$ and
-      with $k\circ\pi^{-1}$ on $\pi[U]$, all maps being arrows. Entailment is inclusion at
-      every arrow.
+      At the two-point object use the whole set as the only pin; arrows agreeing on it are equal. At the
+      infinite object, let $S$ be included in finite sets $T$ and $U$, and let $f$ and $k$, with the same
+      target, agree on $S$. Some permutation $\pi$ fixes $S$ pointwise and moves $U\setminus S$ off $T$,
+      and some map $a$ agrees with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$, all maps being arrows.
+      Entailment is inclusion at every arrow.
   actual-world-regained-at-a-loss:
-    when: {maps: pointed}
+    when:
+      maps: pointed
     text: >-
-      At the singleton take the proposition true at the identity, which is its only loop. At
-      the infinite object let $x$ differ from the distinguished point and let $v$ be the
-      proposition that $x$ is not sent to that point. It is impossible after the arrow back.
+      At the singleton take the proposition true at the identity, which is its only loop. At the infinite
+      object let $x$ differ from the distinguished point and let $v$ be the proposition that $x$ is not
+      sent to that point. It is impossible after the arrow back.
   finitely-many-actual-individuals:
-    when: {maps: pointed}
-    text: >-
-      The evaluation object is the singleton, and its individuals are its points.
+    when:
+      maps: pointed
+    text: The evaluation object is the singleton, and its individuals are its points.
   finitely-many-actual-propositions:
-    when: {maps: pointed}
+    when:
+      maps: pointed
     text: >-
-      The arrows out of the singleton are its identity and one arrow to the infinite object,
-      so there are four propositions.
+      The arrows out of the singleton are its identity and one arrow to the infinite object, so there
+      are four propositions.
   infinitely-many-individuals-somewhere:
-    when: {maps: pointed}
+    when:
+      maps: pointed
     text: >-
-      The infinite object has its points as individuals. The entity whose extension at every
-      arrow is the set of properties with finite actual extension at its target is symmetric
-      and needs no pin.
+      The infinite object has its points as individuals. The entity whose extension at every arrow is
+      the set of properties with finite actual extension at its target is symmetric and needs no pin.
   finitely-many-propositional-atoms:
-    when: {maps: pointed}
-    text: >-
-      There are two arrows out of the singleton, its identity and one other, and so two atoms.
+    when:
+      maps: pointed
+    text: There are two arrows out of the singleton, its identity and one other, and so two atoms.
   reached-by-agreeing-arrows:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      Given an arrow $h$ from the infinite object, a finite set $N$ and an entity $y$ pinned
-      down by a finite set $M$ at the target, let $h'$ agree with $h$ on $N$ and send some
-      points $c_m$ outside $N$ to the members $m$ of $M$. Let $x$ have at $k$ the extension
-      that $y$ has at an arrow sending each $m$ to $k(c_m)$. Then $h'$ carries $x$ to $y$.
-      There is one individual.
+      Given an arrow $h$ from the infinite object, a finite set $N$ and an entity $y$ pinned down by a
+      finite set $M$ at the target, let $h'$ agree with $h$ on $N$ and send some points $c_m$ outside
+      $N$ to the members $m$ of $M$. Let $x$ have at $k$ the extension that $y$ has at an arrow sending
+      each $m$ to $k(c_m)$. Then $h'$ carries $x$ to $y$. There is one individual.
   truth-regained-after-losses:
-    when: {maps: all}
+    when:
+      maps: all
     text: >-
-      Take $p$ to say that one is at the infinite object. From there go to the other: of three
-      distinct points two are identified, so the truth that they are distinct is lost for
-      good, and by going back one makes $p$ true again.
+      Take $p$ to say that one is at the infinite object. From there go to the other: of three distinct
+      points two are identified, so the truth that they are distinct is lost for good, and by going back
+      one makes $p$ true again.
+arguments:
+  - id: pointed
+    when:
+      maps: pointed
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-inextensible-comprehension-r
+    fails:
+      - necessary-vicinity
+    writeup: bicyclic-stages-with-branching-entrances
+    text: >-
+      The split entrance permits arbitrary current functional selections, but at the infinite object every
+      true finitely pinned proposition admits a fresh collapse.
+  - id: all
+    when:
+      maps: all
+    choice: uses
+    holds:
+      - atomlessness
+      - necessary-boolean-completeness-r
+      - second-order-analytic-necessitism
+      - pure-b-r
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: symmetric-maps-to-a-doubleton
+    text: >-
+      The construction verifies Atomlessness, □Boolean Completeness, Second-Order Analytic Necessitism,
+      B for pure sentences. It refutes □Axiom of Infinity (type t).

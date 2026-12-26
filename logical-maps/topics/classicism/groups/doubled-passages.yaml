@@ -1,68 +1,34 @@
 id: doubled-passages
 name: Doubled passages
 about: >-
-  Models with a root $r$, a last object $l$ whose loops form a group, and usually an object $b$
-  between them with two copies of its arrows to $l$. Which copy was taken is visible from $b$ but
-  not from $r$. At $b$, then, there is a self-atom that is not an atom, true at one arrow of each
-  copy, while at the root self-atoms may all be atoms, or be lacking altogether. The members
-  differ in the loops of the root and in which entities are admitted, and so in how much else
-  holds: Witnessed Possibility with a single constant, □Boolean Completeness, or Second-Order
-  Analytic Necessitism.
-definition: '{{construction}}'
-parameters:
-  construction:
-    text: >-
-      The objects and arrows, the individuals and the relational entities, and the
-      interpretation of Σ.
-    generate: true
-    values:
-      finite:
-        label: finite intermediate site
-        requires: [visible-pair]
-        text: >-
-          There are three objects: a root $r$, a middle object $b$ and a last object $l$.
-          Both $b$ and $l$ have two loops, the identity and one that is its own inverse.
-          The four arrows from $b$ to $l$ are two copies of a pair exchanged by the loop
-          at $l$; the loop at $b$ makes no difference to them. The arrows from $r$ to $b$
-          record which of the four arrows to $l$ below they lead to, and one further bit.
-      free:
-        label: free intermediate paths
-        requires: [visible-pair]
-        text: >-
-          There are three objects: a root $r$, a middle object $b$ and a last object $l$,
-          which has two loops, the identity and one that is its own inverse. From $b$ to
-          $l$ there are four arrows: two copies of a pair exchanged by the loop at $l$.
-          The arrows within and between $r$ and $b$, in both directions, are freely
-          generated paths.
-      direct:
-        label: direct exits only
-        requires: [visible-pair]
-        text: >-
-          There are two objects: a root $r$ and a last object $l$, which has two loops,
-          the identity and one that is its own inverse.
-conditions:
-- id: visible-pair
-  text: >-
-    A single proposition name is interpreted by the prefix construction on
-    words with two visible and two fixed terminal arrows.
-- id: bounded-terminal
-  text: >-
-    There is a possible point at which necessarily there are at most four
-    propositions.
+  Models with a root $r$, a last object $l$ whose loops form a group, and usually an object $b$ between
+  them with two copies of its arrows to $l$. Which copy was taken is visible from $b$ but not from $r$.
+  At $b$, then, there is a self-atom that is not an atom, true at one arrow of each copy, while at the
+  root self-atoms may all be atoms, or be lacking altogether. The members differ in the loops of the root
+  and in which entities are admitted, and so in how much else holds: Witnessed Possibility with a single
+  constant, □Boolean Completeness, or Second-Order Analytic Necessitism.
+parameters: {}
 order:
-- one-name-visible-pair
-- linear-cylinders-with-a-doubled-passage
-- surjective-substitutions-with-label-forgetting-exits
+  - surjective-substitutions-with-label-forgetting-exits
+  - linear-cylinders-with-a-doubled-passage
+  - one-name-visible-pair
+conditions:
+  - id: bounded-terminal
+    text: There is a possible point at which necessarily there are at most four propositions.
 arguments:
-- id: fifth-numeral
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: free
-  requires: [bounded-terminal]
-  fails: [necessary-potential-infinity-t]
-  text: >-
-    At the indicated point the fifth successor of zero at type $t$ belongs
-    to every inductive property. An instance of it requires five distinct
-    propositions by the successor definition, deleting one member at each
-    step. The fixed numeral is the same closed term at every continuation.
-    Hence it cannot possibly have an instance there.
+  - id: fifth-numeral
+    members:
+      - surjective-substitutions-with-label-forgetting-exits
+      - one-name-visible-pair
+    requires:
+      - bounded-terminal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    fails:
+      - necessary-potential-infinity-t
+    text: >-
+      At the indicated point the fifth successor of zero at type $t$ belongs to every inductive property.
+      An instance of it requires five distinct propositions by the successor definition, deleting one
+      member at each step. The fixed numeral is the same closed term at every continuation. Hence it cannot
+      possibly have an instance there.

@@ -1,126 +1,118 @@
 id: support-cycle
 name: Split cycle with paired individuals
+group: incoming-atomic-partial-injection-and-multiset-returns
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the stated verdicts, 25
-    December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the stated verdicts,
+      25 December 2026
   date: '2026-12-25'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A cycle with changing support requirements, 25 December 2026.
-- The constructions of [[new-rigid-parts]] and [[recurrent-cantor-retraction]].
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A cycle with changing support requirements, 25 December 2026.
+  - The constructions of [[new-rigid-parts]] and [[recurrent-cantor-retraction]].
 source_names:
-- Codex via Kodsi, 25 Dec
-- Cyclic retractions
+  - Codex via Kodsi, 25 Dec
+  - Cyclic retractions
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: Appendix D, action models
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: Appendix D, action models
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - functional-choice-r
-  - gallin-extensional-comprehension-r
-  - atomicity-r
-  - necessary-rigid-comprehension-r
-  - possible-infinity-e
-  fails:
-  - infinity-e
-  - necessary-relational-choice-r
-  - necessary-rigid-power-r
-  - necessary-atomicity-r
-  writeup: support-cycle
-  text: The direct image construction gives rigid copies at every site. A single return to the first
-    site suffices for arbitrary choices there. Choosing one of each pair fails at the middle site and
-    becomes possible at the last, where a new rigid part appears.
 purpose: >-
-  Simplifies [[new-rigid-parts]] to one entrance and a cycle of three objects like that of
-  [[recurrent-cantor-retraction]]. Functional Choice, Atomicity and □Rigid Comprehension hold at
-  the evaluation point, while at the next object Relational Choice, Rigid Power and Atomicity all
-  fail.
-group: split-cycles
-settings:
-  construction: >-
-    There are three objects and a cycle of arrows $i:W\to V$, $H:V\to S$, $j:S\to W$, with $j\circ
-    H\circ i=1_W$ and no other equations. $W$ has one individual. The individuals at $V$ and at $S$
-    are a point $0$ and the members of countably many disjoint pairs; $i$ sends the individual of
-    $W$ to $0$, $H$ changes nothing, and $j$ sends everything to the individual of $W$. Swapping
-    the members of any of the pairs is a symmetry of $V$ and $S$, and acts on the entities of every
-    type there. An intension at $W$ is admitted when its extensions at $i$ and at $H\circ i$ are
-    fixed by all these swaps. An intension at $V$ is admitted when its actual extension and its
-    extension at $H$ are fixed by all swaps outside some finite set of pairs, and its transport to
-    $W$ is admitted. An intension at $S$ is admitted when its transport to $W$ is; its actual
-    extension is arbitrary. Evaluation is at $1_W$. Individual constants denote the individual of
-    $W$ and relational constants the intension that is true everywhere.
+  Simplifies [[new-rigid-parts]] to one entrance and a cycle of three objects like that of [[recurrent-cantor-retraction]].
+  Functional Choice, Atomicity and □Rigid Comprehension hold at the evaluation point, while at the next
+  object Relational Choice, Rigid Power and Atomicity all fail.
+definition: >-
+  There are three objects and a cycle of arrows $i:W\to V$, $H:V\to S$, $j:S\to W$, with $j\circ H\circ
+  i=1_W$ and no other equations. $W$ has one individual. The individuals at $V$ and at $S$ are a point
+  $0$ and the members of countably many disjoint pairs; $i$ sends the individual of $W$ to $0$, $H$ changes
+  nothing, and $j$ sends everything to the individual of $W$. Swapping the members of any of the pairs
+  is a symmetry of $V$ and $S$, and acts on the entities of every type there. An intension at $W$ is admitted
+  when its extensions at $i$ and at $H\circ i$ are fixed by all these swaps. An intension at $V$ is admitted
+  when its actual extension and its extension at $H$ are fixed by all swaps outside some finite set of
+  pairs, and its transport to $W$ is admitted. An intension at $S$ is admitted when its transport to $W$
+  is; its actual extension is arbitrary. Evaluation is at $1_W$. Individual constants denote the individual
+  of $W$ and relational constants the intension that is true everywhere.
 meets:
   finitely-many-individuals-somewhere: $W$ has one individual.
-  infinitely-many-individuals-eventually-everywhere: >-
-    $V$ can be reached from every object, and has infinitely many individuals.
+  infinitely-many-individuals-eventually-everywhere: $V$ can be reached from every object, and has infinitely
+    many individuals.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of just those properties whose extension is finite is
-    fixed by all the swaps. At $V$ an individual is fixed by the swaps of all but at most one pair,
-    and a proposition by all of them, so the property of being a given one is admitted. At $W$ and
-    $S$ actual extensions are unrestricted.
-  identity-singletons: >-
-    The proposition true at the identity alone is fixed by all the swaps.
+    The property that holds, at every arrow, of just those properties whose extension is finite is fixed
+    by all the swaps. At $V$ an individual is fixed by the swaps of all but at most one pair, and a proposition
+    by all of them, so the property of being a given one is admitted. At $W$ and $S$ actual extensions
+    are unrestricted.
+  identity-singletons: The proposition true at the identity alone is fixed by all the swaps.
   finitely-many-propositions: >-
-    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
-    set of arrows.
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a set
+    of arrows.
   finitely-many-propositions-somewhere: >-
-    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
-    set of arrows.
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a set
+    of arrows.
   finitely-many-propositions-everywhere: >-
-    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
-    set of arrows.
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a set
+    of arrows.
   boundedly-many-propositions: >-
-    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
-    set of arrows.
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a set
+    of arrows.
   nonidentity-arrow: $i$.
   returning-arrow: $i$, since $(j\circ H)\circ i=1_W$.
   noninvertible-retracted-arrow: $i$, since $(j\circ H)\circ i=1_W$ but $i\circ(j\circ H)\ne1_V$.
-  retractions: >-
-    The arrows out of $W$ are $1_W$, $i$ and $H\circ i$, and $j\circ H\circ i=1_W$.
+  retractions: The arrows out of $W$ are $1_W$, $i$ and $H\circ i$, and $j\circ H\circ i=1_W$.
   unique-retractions-everywhere: >-
-    From $W$, $i$ is undone only by $j\circ H$, the only arrow from $V$ to $W$, and $H\circ i$ only
-    by $j$, the only arrow from $S$ to $W$. From $V$ and $S$ one can return only through $W$, and
-    such a composite is not an identity.
+    From $W$, $i$ is undone only by $j\circ H$, the only arrow from $V$ to $W$, and $H\circ i$ only by
+    $j$, the only arrow from $S$ to $W$. From $V$ and $S$ one can return only through $W$, and such a
+    composite is not an identity.
   directed-arrows: >-
-    From any object the arrows follow one another in the order of the cycle, and all those from the
-    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
-    the other.
+    From any object the arrows follow one another in the order of the cycle, and all those from the first
+    arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
   directed-arrows-everywhere: >-
-    From any object the arrows follow one another in the order of the cycle, and all those from the
-    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
-    the other.
+    From any object the arrows follow one another in the order of the cycle, and all those from the first
+    arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
   comparable-arrows: >-
-    From any object the arrows follow one another in the order of the cycle, and all those from the
-    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
-    the other.
+    From any object the arrows follow one another in the order of the cycle, and all those from the first
+    arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
   comparable-arrows-everywhere: >-
-    From any object the arrows follow one another in the order of the cycle, and all those from the
-    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
-    the other.
+    From any object the arrows follow one another in the order of the cycle, and all those from the first
+    arrow into $W$ on follow each other. So of any two arrows out of one object one follows the other.
   recurrent-proposition: '$\{1_W\}$: go round the cycle.'
-  split-proposition: >-
-    $\{1_W\}$: after any arrow one can go on to $1_W$, and then to $V$.
+  split-proposition: '$\{1_W\}$: after any arrow one can go on to $1_W$, and then to $V$.'
   split-proposition-somewhere: $\{1_W\}$ at $W$.
   trivial-isomorphisms-everywhere: >-
-    The only equation is $j\circ H\circ i=1_W$, so the composites from $V$ to $V$ and from $S$
-    to $S$ round the cycle are not identities.
+    The only equation is $j\circ H\circ i=1_W$, so the composites from $V$ to $V$ and from $S$ to $S$
+    round the cycle are not identities.
   pure-named-constant: >-
-    Every relational constant denotes the universal relation of its type, which is the top
-    element.
-  arrows-back-fixing-names: >-
-    $j\circ H\circ i=1_W$, so from each object the rest of the cycle leads back to $W$.
-  finitely-many-actual-individuals: >-
-    $W$ has one individual.
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  arrows-back-fixing-names: $j\circ H\circ i=1_W$, so from each object the rest of the cycle leads back
+    to $W$.
+  finitely-many-actual-individuals: $W$ has one individual.
   infinitely-many-individuals-somewhere: >-
-    At $S$ the individuals are $0$ and the members of countably many pairs, and every set of
-    tuples is an actual extension.
+    At $S$ the individuals are $0$ and the members of countably many pairs, and every set of tuples is
+    an actual extension.
   finitely-many-actual-propositions: >-
-    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is
-    a set of arrows.
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a set
+    of arrows.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - functional-choice-r
+      - gallin-extensional-comprehension-r
+      - atomicity-r
+      - necessary-rigid-comprehension-r
+      - possible-infinity-e
+    fails:
+      - infinity-e
+      - necessary-relational-choice-r
+      - necessary-rigid-power-r
+      - necessary-atomicity-r
+    writeup: support-cycle
+    text: >-
+      The direct image construction gives rigid copies at every site. A single return to the first site
+      suffices for arbitrary choices there. Choosing one of each pair fails at the middle site and becomes
+      possible at the last, where a new rigid part appears.

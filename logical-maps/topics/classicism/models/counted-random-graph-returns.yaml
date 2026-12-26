@@ -1,304 +1,411 @@
 id: counted-random-graph-returns
 name: Random graph embeddings that miss one vertex
+group: incoming-symmetric-ideally-full
+settings:
+  construction: counted
+parameters:
+  construction:
+    text: >-
+      The objects, arrows, domains, evaluation point and interpretation of Σ. The values listed are for
+      [[counted-random-graph-returns]].
+    generate: true
+    values:
+      counted:
+        label: counted returns
+        text: >-
+          There are three objects, $R$, $E$ and $O$, each carrying a copy of the random graph; one vertex
+          $\ast$ of $O$ is distinguished. The random graph is the countable graph in which, for any two
+          disjoint finite sets of vertices, some further vertex is joined to every member of the first
+          and to none of the second. An arrow consists of an embedding of graphs (an injection preserving
+          and reflecting edges), a natural number $n$ and an integer $m$; arrows compose by composing
+          the embeddings and adding the numbers. When $n>0$ every embedding between any two objects is
+          allowed. When $n=0$ the arrows are the automorphisms of $R$, all embeddings from $R$ into $E$
+          and $O$, all embeddings from $E$ and $O$ into $E$, all those from $E$ and $O$ into $O$ that
+          miss $\ast$, and the automorphisms of $O$ that fix $\ast$. So one can return to $R$, but only
+          by increasing $n$.
+
+
+          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
+          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
+          sets of vertices. A symmetry has both numbers $0$. An entity's extension may depend in any way
+          on an arrow's two numbers and its target.
+
+
+          The individuals at each object are its vertices together with continuum many further individuals
+          that every arrow fixes. The evaluation point is the identity arrow of $R$. Individual constants
+          denote fixed individuals and relational constants the top elements of their types.
+        sigma_scope: any Σ
+      terminal:
+        label: common sink
+        text: >-
+          There are four objects, $R$, $E$, $O$ and $T$, each carrying a copy of the random graph; one
+          vertex $\ast$ of $O$ is distinguished. The random graph is the countable graph in which, for
+          any two disjoint finite sets of vertices, some further vertex is joined to every member of the
+          first and to none of the second. The arrows are embeddings of graphs (injections preserving
+          and reflecting edges), composed as maps: the automorphisms of $R$, all embeddings from $R$ into
+          $E$ and $O$, all embeddings from $E$ and $O$ into $E$, all those from $E$ and $O$ into $O$ that
+          miss $\ast$, the automorphisms of $O$ that fix $\ast$, all embeddings from $R$, $E$ and $O$
+          into $T$, and the automorphisms of $T$. So $T$ is a [[terminals|sink]], and nothing returns
+          to $R$.
+
+
+          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
+          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
+          sets of vertices.
+
+
+          The individuals at each object are its vertices together with continuum many further individuals
+          that every arrow fixes. The evaluation point is the identity arrow of $R$. Individual constants
+          denote fixed individuals and relational constants the top elements of their types.
+        sigma_scope: any Σ
+      auxiliary:
+        label: vertices only for pinning
+        text: >-
+          There are two objects, $E$ and $O$, each carrying a copy of the random graph; one vertex $\ast$
+          of $O$ is distinguished. The random graph is the countable graph in which, for any two disjoint
+          finite sets of vertices, some further vertex is joined to every member of the first and to none
+          of the second. The arrows are embeddings of graphs (injections preserving and reflecting edges),
+          composed as maps: all embeddings from either object into $E$, all those from either object into
+          $O$ that miss $\ast$, and the automorphisms of $O$ that fix $\ast$.
+
+
+          The domains are [[symmetry-constraint|symmetric ideally-full]]. The symmetries of an object
+          are the automorphisms of its graph, which at $O$ must fix $\ast$; the pinning sets are the finite
+          sets of vertices.
+
+
+          There is a single individual at each object, the vertices serving only for pinning. A vertex
+          $v$ of $E$ still corresponds to a proposition, true at an arrow into $O$ just when $v$ is sent
+          to a vertex joined to $\ast$. The evaluation point is the identity arrow of $E$, and every constant
+          of Σ denotes the top element of its type.
+        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
-  - Original construction (Random graph embeddings with a terminal). GPT-6.3 Astra (OpenAI), prompted
-    by Daniel Kodsi, independent mathematical review, 24 December 2026
-  - Original construction (Random graph embeddings with a marker). GPT-6.3 Astra (OpenAI), prompted
-    by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Random graph embeddings with a terminal). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Random graph embeddings with a marker). GPT-6.3 Astra (OpenAI), prompted
+      by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Counted random graph returns and failure of Inextensible
-  Comprehension, 24 December 2026.
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Strong atomhood without Tame Rigidity, 24 December
-  2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Counted random graph returns and failure of Inextensible
+    Comprehension, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Strong atomhood without Tame Rigidity, 24 December
+    2026.
 source_names:
-- Astra via Kodsi, 24 Dec
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Based on [[one-new-individual-upper-point]], with the random graph in place of a bare infinite
-  set, which lets the relations between two finite sets of points be copied. □Weak Rigid
-  Comprehension and □Boolean Completeness then hold although □Inextensible Comprehension fails.
-  Returns that are counted add B (signature Σ) and Analytic Necessitism; a common sink adds
-  □McKinsey instead; and using the graph only for pinning gives ND.
-group: embeddings-with-distinguished-points
-settings:
-  construction: counted
-arguments:
-- id: finite-patterns
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: counted-random-graph-returns
-  text: Copy the induced graph on two sets of images back into the source, fixing the common pattern.
-    Interpolation gives the least accepting persistent table and the join of each admitted family.
-  holds:
-  - necessary-weak-rigid-comprehension-r
-  - necessary-boolean-completeness-r
-- id: root
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: counted-random-graph-returns
-  text: Completing an embedding to hit a tuple pin and the marker gives a singleton pattern. Every nonzero
-    residual of this pattern is again an atom. At the accessible unmarked site an entrance misses a
-    vertex that a continuation can display.
-  when:
-    construction:
-    - counted
-    - terminal
-  holds:
-  - strong-atomicity-r
-  - necessary-atoms-are-self-atoms-t
-  fails:
-  - necessary-inextensible-comprehension-r
-- id: returns
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: counted-random-graph-returns
-  text: Positive counts give a return on which the signature is unchanged. Integer translations carry
-    the codes of the numbers and their subsets throughout.
-  when:
-    construction: counted
-  holds:
-  - signature-b-r
-  - analytic-necessitism
-- id: terminal
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: counted-random-graph-returns
-  text: All sites reach the terminal, where possible propositions hold necessarily.
-  when:
-    construction: terminal
-  holds:
-  - necessary-mckinsey
-- id: vertex-codes
-  by: OpenAI Codex, prompted by Daniel Kodsi
-  date: '2026-12-25'
-  choice: uses
-  writeup: random-graph-embeddings-with-marker
-  text: The extension property preserves any distinguishing row and splits every old entrance into two
-    patterns. The remaining atom rows stay singletons when they survive. Adjacency to the marked vertex
-    codes the missing point even with only one individual.
-  when:
-    construction: auxiliary
-  holds:
-  - distinctness-necessary-r
-  - necessary-atoms-are-strong-atoms-r
-  fails:
-  - inextensible-comprehension-r
+  Based on [[one-new-individual-upper-point]], with the random graph in place of a bare infinite set,
+  which lets the relations between two finite sets of points be copied. □Weak Rigid Comprehension and
+  □Boolean Completeness then hold although □Inextensible Comprehension fails. Returns that are counted
+  add B (signature Σ) and Analytic Necessitism; a common sink adds □McKinsey instead; and using the graph
+  only for pinning gives ND.
+definition: '{{construction}}'
 meets:
-  graph: The two ordinary sites carry the countable random graph. At zero count every ordinary arrow
-    into the marked site avoids the marker except for its symmetries.
   finite-extension-properties-everywhere: >-
-    The property of properties that holds, at each arrow, of exactly those with finite extension
-    at its target depends only on the target and is closed under the symmetries, so it is in the
-    domain; and the haecceity of each entity is in the domain, so identity is literal at the
-    identity arrow.
+    The property of properties that holds, at each arrow, of exactly those with finite extension at its
+    target depends only on the target and is closed under the symmetries, so it is in the domain; and
+    the haecceity of each entity is in the domain, so identity is literal at the identity arrow.
   invariant-codomain-intensions: >-
-    An intension whose value at an arrow depends only on the arrow's target, and is closed under
-    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
-    is in the domain, so identity is literal.
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under the symmetries
+    there, is symmetric and pinned by the empty set. The haecceity of each entity is in the domain, so
+    identity is literal.
   finitely-pinned-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    vertices. (An entity may depend in any way on the numbers of an arrow, where arrows have
-    them.)
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of vertices.
+    (An entity may depend in any way on the numbers of an arrow, where arrows have them.)
   symmetric-domains: >-
-    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
-    vertices. (An entity may depend in any way on the numbers of an arrow, where arrows have
-    them.)
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of vertices.
+    (An entity may depend in any way on the numbers of an arrow, where arrows have them.)
   pin-amalgamation: >-
-    Put $\ast$ into every pin at $O$, so that arrows agreeing on a pin are alike in being
-    symmetries of $O$ or not. Let $S$ be included in pins $T$ and $U$, and let $f$ and $k$ have
-    the same target and numbers and agree on $S$. Copy the finite graph on $f[T]\cup k[U]$ back
-    over $T$ by means of the inverse of $f$; the copy of $k[U]$ gives an isomorphism between
-    finite subgraphs that fixes $S$, and it extends to a symmetry $\pi$. The two prescriptions
-    together are an embedding of a finite graph, which extends to an arrow $a$ of the same kind
-    that agrees with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$. Entailment is inclusion
-    at every arrow. (Write-up, the amalgamation calculation.)
+    Put $\ast$ into every pin at $O$, so that arrows agreeing on a pin are alike in being symmetries of
+    $O$ or not. Let $S$ be included in pins $T$ and $U$, and let $f$ and $k$ have the same target and
+    numbers and agree on $S$. Copy the finite graph on $f[T]\cup k[U]$ back over $T$ by means of the inverse
+    of $f$; the copy of $k[U]$ gives an isomorphism between finite subgraphs that fixes $S$, and it extends
+    to a symmetry $\pi$. The two prescriptions together are an embedding of a finite graph, which extends
+    to an arrow $a$ of the same kind that agrees with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$.
+    Entailment is inclusion at every arrow. (Write-up, the amalgamation calculation.)
   infinitely-many-propositions: >-
-    Different vertices $v$ give different propositions that $v$ is sent to $\ast$, or, where
-    $\ast$ cannot be reached, that $v$ is sent to a vertex joined to $\ast$.
+    Different vertices $v$ give different propositions that $v$ is sent to $\ast$, or, where $\ast$ cannot
+    be reached, that $v$ is sent to a vertex joined to $\ast$.
   recurrent-proposition: >-
-    The proposition that one is not at $O$ or a sink. It is true at the identity arrow, and from
-    every object at which it is true one can go to $O$ and then to $E$.
+    The proposition that one is not at $O$ or a sink. It is true at the identity arrow, and from every
+    object at which it is true one can go to $O$ and then to $E$.
   infinitely-many-individuals:
-    when: {construction: [counted, terminal]}
-    text: >-
-      Continuum many individuals at every object are fixed by every arrow.
+    when:
+      construction:
+        - counted
+        - terminal
+    text: Continuum many individuals at every object are fixed by every arrow.
   infinitely-many-individuals-everywhere:
-    when: {construction: [counted, terminal]}
-    text: >-
-      Continuum many individuals at every object are fixed by every arrow.
+    when:
+      construction:
+        - counted
+        - terminal
+    text: Continuum many individuals at every object are fixed by every arrow.
   infinitely-many-propositions-everywhere:
-    when: {construction: [counted, auxiliary]}
+    when:
+      construction:
+        - counted
+        - auxiliary
     text: >-
-      For each vertex $v$ of $E$ (or, at $O$ and at the objects of the value *counted*, each
-      vertex other than $\ast$), the proposition that $v$ is sent to a vertex of $O$ joined to
-      $\ast$. An embedding can give any finite set of vertices any pattern of edges to $\ast$.
+      For each vertex $v$ of $E$ (or, at $O$ and at the objects of the value *counted*, each vertex other
+      than $\ast$), the proposition that $v$ is sent to a vertex of $O$ joined to $\ast$. An embedding
+      can give any finite set of vertices any pattern of edges to $\ast$.
   split-proposition:
-    when: {construction: [counted, auxiliary]}
-    text: >-
-      The proposition that one is at $E$. From every object one can go to $E$ and to $O$.
+    when:
+      construction:
+        - counted
+        - auxiliary
+    text: The proposition that one is at $E$. From every object one can go to $E$ and to $O$.
   recurrent-arrow-colouring:
-    when: {construction: counted}
+    when:
+      construction: counted
     text: >-
-      Colour an arrow by $\sigma(m)$, where $m$ is its integer and $\sigma$ is a map from the
-      integers onto $\mathbb N$. The identity embedding with any integer is an arrow from each
-      object to itself, so every colour is reached from every arrow. The extensions of the
-      entities carried by the colouring depend only on $m$ and are sets of entities fixed by
-      the symmetries, whose numbers are $0$.
+      Colour an arrow by $\sigma(m)$, where $m$ is its integer and $\sigma$ is a map from the integers
+      onto $\mathbb N$. The identity embedding with any integer is an arrow from each object to itself,
+      so every colour is reached from every arrow. The extensions of the entities carried by the colouring
+      depend only on $m$ and are sets of entities fixed by the symmetries, whose numbers are $0$.
   individuals-settled-for-analysis:
-    when: {construction: counted}
+    when:
+      construction: counted
     text: >-
-      Clause (b): continuum many individuals are fixed by every arrow. The relations among
-      them with one extension at every arrow, and the properties of these with one extension
-      at every arrow, are symmetric and pinned by the empty set.
+      Clause (b): continuum many individuals are fixed by every arrow. The relations among them with one
+      extension at every arrow, and the properties of these with one extension at every arrow, are symmetric
+      and pinned by the empty set.
   symmetric-dead-end:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after
-      that are automorphisms of $T$, which are symmetries.
+      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after that are
+      automorphisms of $T$, which are symmetries.
   symmetric-dead-end-everywhere:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after
-      that are automorphisms of $T$, which are symmetries.
+      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after that are
+      automorphisms of $T$, which are symmetries.
   finitely-many-propositions-somewhere:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
-      itself.
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only itself.
   boundedly-many-propositions-somewhere:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
-      itself.
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only itself.
   finitely-many-propositions-after-an-arrow:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
-      itself.
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only itself.
   common-final-types:
-    when: {construction: [terminal, auxiliary]}
+    when:
+      construction:
+        - terminal
+        - auxiliary
     text: >-
-      The propositions are symmetric and finitely pinned. Let $R$ be the set of all arrows
-      from the evaluation object into $T$ (at the value *auxiliary*, into $E$). Every arrow is
-      followed by one of these. If $h$ is an arrow and $r$ is in the set, let $m$ be any arrow
-      from the target of $h$ to that of $r$: then $m\circ h$ and $r$ embed the finite graph on
-      $N$ in the same random graph, and some automorphism of it, which is a symmetry, takes
-      one embedding to the other.
+      The propositions are symmetric and finitely pinned. Let $R$ be the set of all arrows from the evaluation
+      object into $T$ (at the value *auxiliary*, into $E$). Every arrow is followed by one of these. If
+      $h$ is an arrow and $r$ is in the set, let $m$ be any arrow from the target of $h$ to that of $r$:
+      then $m\circ h$ and $r$ embed the finite graph on $N$ in the same random graph, and some automorphism
+      of it, which is a symmetry, takes one embedding to the other.
   one-individual:
-    when: {construction: auxiliary}
-    text: >-
-      There is a single individual at each object.
+    when:
+      construction: auxiliary
+    text: There is a single individual at each object.
   sigma-top:
-    when: {construction: auxiliary}
-    text: >-
-      Every constant of Σ is relational and denotes the top element of its type.
+    when:
+      construction: auxiliary
+    text: Every constant of Σ is relational and denotes the top element of its type.
   no-real-number-structures-at-small-types:
-    when: {construction: auxiliary}
+    when:
+      construction: auxiliary
     text: >-
-      The entities are symmetric and finitely pinned. An entity fixed by all the symmetries
-      that fix a finite set $F$ of vertices pointwise (with $\ast\in F$ at $O$) is pinned by
-      $F$, since a pin can be moved off itself outside $F$ and two embeddings that agree on
-      $F$ can be joined by steps agreeing on one of the two pins; and there are finitely many
-      orbits of embeddings of the graph on $F$. So only finitely many entities of each of
-      these types are fixed (write-up analytic-necessitism-instance-by-instance, Lemma 6).
+      The entities are symmetric and finitely pinned. An entity fixed by all the symmetries that fix a
+      finite set $F$ of vertices pointwise (with $\ast\in F$ at $O$) is pinned by $F$, since a pin can
+      be moved off itself outside $F$ and two embeddings that agree on $F$ can be joined by steps agreeing
+      on one of the two pins; and there are finitely many orbits of embeddings of the graph on $F$. So
+      only finitely many entities of each of these types are fixed (write-up analytic-necessitism-instance-by-instance,
+      Lemma 6).
   orbit-sequences-of-propositions-within-reach:
-    when: {construction: auxiliary}
+    when:
+      construction: auxiliary
     text: >-
-      At $E$, which can be reached from both objects, let $p_n$ be the proposition that $n$
-      given vertices are all sent to vertices of $O$ joined to $\ast$. Its least pin has $n$
-      members, so symmetries carry no two of these to one another.
+      At $E$, which can be reached from both objects, let $p_n$ be the proposition that $n$ given vertices
+      are all sent to vertices of $O$ joined to $\ast$. Its least pin has $n$ members, so symmetries carry
+      no two of these to one another.
   actual-world-isolated:
-    when: {construction: terminal}
+    when:
+      construction: terminal
     text: >-
-      At $R$ take the proposition true at every loop. The loops are the symmetries of $R$, so
-      every truth contains them all. Nothing returns to $R$.
+      At $R$ take the proposition true at every loop. The loops are the symmetries of $R$, so every truth
+      contains them all. Nothing returns to $R$.
   isomorphism-changes-a-truth:
-    when: {construction: counted}
+    when:
+      construction: counted
     text: >-
-      The arrow from $R$ to itself with the identity embedding, $n=0$ and $m=1$ is invertible,
-      with inverse at $m=-1$. The proposition true when $m=0$ is admitted, since an extension
-      may depend in any way on the two numbers, and it is false there. The operator has the
-      same extension at every arrow to a given object, so it is admitted. It is closed under
-      the symmetries, which are invertible arrows.
+      The arrow from $R$ to itself with the identity embedding, $n=0$ and $m=1$ is invertible, with inverse
+      at $m=-1$. The proposition true when $m=0$ is admitted, since an extension may depend in any way
+      on the two numbers, and it is false there. The operator has the same extension at every arrow to
+      a given object, so it is admitted. It is closed under the symmetries, which are invertible arrows.
   movable-outputs: >-
-    Let the finite set $N$ of vertices pin $S$ down. There are vertices $a,b$ outside $N$ joined
-    to the same members of $N$, and an automorphism of the random graph that fixes $N$ and
-    exchanges them. It exchanges the individuals $a$ and $b$; and where the vertices are not
-    individuals, the propositions that the arrow goes to $O$ and sends $a$, or $b$, to a vertex
-    joined to $\ast$.
+    Let the finite set $N$ of vertices pin $S$ down. There are vertices $a,b$ outside $N$ joined to the
+    same members of $N$, and an automorphism of the random graph that fixes $N$ and exchanges them. It
+    exchanges the individuals $a$ and $b$; and where the vertices are not individuals, the propositions
+    that the arrow goes to $O$ and sends $a$, or $b$, to a vertex joined to $\ast$.
   missed-entity-somewhere:
-    when: {construction: [counted, terminal]}
+    when:
+      construction:
+        - counted
+        - terminal
     text: >-
-      $V=E$, $W=O$ and $b$ is the marked individual. Given a finite set $N$, take for $i$ an
-      embedding of the graph that avoids the marked individual and for $m$ one that undoes $i$
-      on $N$ up to an automorphism; both are arrows that count nothing. The first property is
-      that of not being the marked individual after such arrows. The second is that of not
-      being the image of the marked individual. At a terminal object both are top.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      $V=E$, $W=O$ and $b$ is the marked individual. Given a finite set $N$, take for $i$ an embedding
+      of the graph that avoids the marked individual and for $m$ one that undoes $i$ on $N$ up to an automorphism;
+      both are arrows that count nothing. The first property is that of not being the marked individual
+      after such arrows. The second is that of not being the image of the marked individual. At a terminal
+      object both are top.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   arrows-back-fixing-names:
-    when: {construction: counted}
+    when:
+      construction: counted
     text: >-
-      Arrows of positive count lead from any object to any other. Relational constants denote
-      top, and individual constants denote individuals that every arrow fixes.
+      Arrows of positive count lead from any object to any other. Relational constants denote top, and
+      individual constants denote individuals that every arrow fixes.
   finite-extension-properties-at-evaluation: >-
-    Identity is literal, and the actual extensions at the evaluation object are the sets of
-    tuples with a support of the kind described; the symmetries preserve finiteness, so the set
-    of properties with finite actual extension is one of them.
+    Identity is literal, and the actual extensions at the evaluation object are the sets of tuples with
+    a support of the kind described; the symmetries preserve finiteness, so the set of properties with
+    finite actual extension is one of them.
   finitely-many-propositional-atoms:
-    when: {construction: auxiliary}
+    when:
+      construction: auxiliary
     text: >-
-      There is one, true at the arrows into $E$, which agree on any finite set up to an
-      automorphism of the graph. An embedding into $O$ misses $\ast$, and whether a further
-      vertex is sent to one joined to $\ast$ is not settled by its values at finitely many
-      vertices, nor by the symmetries; so a proposition true at arrows into $O$ is split.
+      There is one, true at the arrows into $E$, which agree on any finite set up to an automorphism of
+      the graph. An embedding into $O$ misses $\ast$, and whether a further vertex is sent to one joined
+      to $\ast$ is not settled by its values at finitely many vertices, nor by the symmetries; so a proposition
+      true at arrows into $O$ is split.
   compatible-futures-everywhere:
-    when: {construction: [counted, terminal]}
+    when:
+      construction:
+        - counted
+        - terminal
     text: >-
-      In the version `counted`: Given two worlds, both see arrows to $E$ with any larger
-      number $n$ and any number $m$; and up to a symmetry of $E$ all embeddings into $E$ agree
-      on a given finite set of vertices. In the version `terminal`: Every world sees arrows to
-      $T$, and all these agree on any finite set of vertices up to a symmetry of $T$, which
-      sees nothing else.
+      In the version `counted`: Given two worlds, both see arrows to $E$ with any larger number $n$ and
+      any number $m$; and up to a symmetry of $E$ all embeddings into $E$ agree on a given finite set
+      of vertices. In the version `terminal`: Every world sees arrows to $T$, and all these agree on any
+      finite set of vertices up to a symmetry of $T$, which sees nothing else.
   crossing-persistent-propositions:
-    when: {construction: [counted, terminal]}
+    when:
+      construction:
+        - counted
+        - terminal
     text: >-
-      For two vertices $a$ and $b$ of $R$, let $p$ be false at $R$ and at the arrows to $O$
-      that send $b$ to $\ast$, and $q$ at $R$ and at those that send $a$ to $\ast$ (in the
-      version with counts, only as long as $n=0$); otherwise they are true. An embedding with
-      $n=0$ does not take a vertex to $\ast$ that was not there already, so both are
-      persistent.
+      For two vertices $a$ and $b$ of $R$, let $p$ be false at $R$ and at the arrows to $O$ that send
+      $b$ to $\ast$, and $q$ at $R$ and at those that send $a$ to $\ast$ (in the version with counts,
+      only as long as $n=0$); otherwise they are true. An embedding with $n=0$ does not take a vertex
+      to $\ast$ that was not there already, so both are persistent.
   reached-by-agreeing-arrows:
-    when: {construction: [counted, terminal]}
+    when:
+      construction:
+        - counted
+        - terminal
     text: >-
-      Given an embedding $h$ of $R$ into another object, and a finite set $N$, there is an
-      isomorphism $h'$ onto the graph of the target that agrees with $h$ on $N$ up to a
-      symmetry of the target, and exactly after composing with that symmetry; give it the same
-      numbers. Let $y$ at the target be pinned down by the finite set $F$, with $\ast$ added
-      to $F$ if it is a vertex there. Let $x$ have at $k$ the extension that $y$ has at any
-      arrow $k'$ out of the target that agrees with $k\circ h'^{-1}$ on $F$ and whose numbers
-      are those of $k$ less those of $h'$, and the empty extension if there is no such arrow.
-      As $F$ pins down $y$, it does not matter which $k'$ is taken. So $x$ is pinned down by
-      the finite set $h'^{-1}[F]$, it is symmetric, and $h'$ carries it to $y$. Every vertex
-      of the target is a value of $h'$.
+      Given an embedding $h$ of $R$ into another object, and a finite set $N$, there is an isomorphism
+      $h'$ onto the graph of the target that agrees with $h$ on $N$ up to a symmetry of the target, and
+      exactly after composing with that symmetry; give it the same numbers. Let $y$ at the target be pinned
+      down by the finite set $F$, with $\ast$ added to $F$ if it is a vertex there. Let $x$ have at $k$
+      the extension that $y$ has at any arrow $k'$ out of the target that agrees with $k\circ h'^{-1}$
+      on $F$ and whose numbers are those of $k$ less those of $h'$, and the empty extension if there is
+      no such arrow. As $F$ pins down $y$, it does not matter which $k'$ is taken. So $x$ is pinned down
+      by the finite set $h'^{-1}[F]$, it is symmetric, and $h'$ carries it to $y$. Every vertex of the
+      target is a value of $h'$.
   nested-futures-everywhere:
-    when: {construction: auxiliary}
+    when:
+      construction: auxiliary
     text: >-
-      All arrows into $E$ agree on a given finite set of vertices up to a symmetry of $E$, and
-      by an arrow to $O$ through $E$ a finite set can be given any relations to $\ast$ that
-      are possible without containing it. So from $E$ every world seen sees every other, and
-      from $O$ one sees first the arrows that fix $\ast$ and then such worlds.
+      All arrows into $E$ agree on a given finite set of vertices up to a symmetry of $E$, and by an arrow
+      to $O$ through $E$ a finite set can be given any relations to $\ast$ that are possible without containing
+      it. So from $E$ every world seen sees every other, and from $O$ one sees first the arrows that fix
+      $\ast$ and then such worlds.
+arguments:
+  - id: finite-patterns
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: counted-random-graph-returns
+    text: >-
+      Copy the induced graph on two sets of images back into the source, fixing the common pattern. Interpolation
+      gives the least accepting persistent table and the join of each admitted family.
+    holds:
+      - necessary-weak-rigid-comprehension-r
+      - necessary-boolean-completeness-r
+  - id: root
+    when:
+      construction:
+        - counted
+        - terminal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: counted-random-graph-returns
+    text: >-
+      Completing an embedding to hit a tuple pin and the marker gives a singleton pattern. Every nonzero
+      residual of this pattern is again an atom. At the accessible unmarked site an entrance misses a
+      vertex that a continuation can display.
+    holds:
+      - strong-atomicity-r
+      - necessary-atoms-are-self-atoms-t
+    fails:
+      - necessary-inextensible-comprehension-r
+  - id: returns
+    when:
+      construction: counted
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: counted-random-graph-returns
+    text: >-
+      Positive counts give a return on which the signature is unchanged. Integer translations carry the
+      codes of the numbers and their subsets throughout.
+    holds:
+      - signature-b-r
+      - analytic-necessitism
+  - id: terminal
+    when:
+      construction: terminal
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: counted-random-graph-returns
+    text: All sites reach the terminal, where possible propositions hold necessarily.
+    holds:
+      - necessary-mckinsey
+  - id: vertex-codes
+    when:
+      construction: auxiliary
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: random-graph-embeddings-with-marker
+    text: >-
+      The extension property preserves any distinguishing row and splits every old entrance into two patterns.
+      The remaining atom rows stay singletons when they survive. Adjacency to the marked vertex codes
+      the missing point even with only one individual.
+    holds:
+      - distinctness-necessary-r
+      - necessary-atoms-are-strong-atoms-r
+    fails:
+      - inextensible-comprehension-r

@@ -1,0 +1,89 @@
+id: reduced-power-stacks
+name: Reduced-power stacks
+about: >-
+  These models are [[reduced-power-stack]] with a bottom added: the [[core-and-stages|stages]] have depths
+  0, 1, 2, …, a return lowers the depth by one, and depth 0 has no return. They differ from [[stationary-floor-stack]]
+  in that entities at the bottom have a forecast as well, so that different entrances from it can be told
+  apart. The parameter sets the filter for comparing forecasts and says whether all extensions are admitted.
+
+
+  These models are [[reduced-power-stack]] with a bottom added. There one can go on returning for ever;
+  here the [[core-and-stages|stages]] have depths 0, 1, 2, …, a return lowers the depth by one, and depth
+  0, the *floor*, has no return. An entity at the floor fixes its later extensions exactly, one for each
+  depth, and they are the same whichever entrances lead there. In this sense the floor is *stationary*:
+  nothing at it tells one entrance from another. In [[forecast-floor-cofinite-full]] the bottom stage
+  does distinguish entrances.
+
+
+  In these models an entity settles its extensions after an entrance only for almost all of the entrances:
+  its *forecast* is a sequence of extensions, or of longer data, counted up to changes on a small set
+  of indices ([[reduced-returns]]). An entrance can be undone by a return, which hands back the original
+  entity. Two arguments recur. First, a property can omit a different tuple after each entrance: each
+  old tuple then still has the property after almost every entrance, so it has it necessarily, although
+  after no entrance is the property universal. This makes extensions finite where each entrance has a
+  forecast of its own. Secondly, a stage whose forecasts are constant may lead to one that has varying
+  forecasts by an arrow which a return undoes. Finiteness of inextensible relations carries back along
+  the return, while infinite weakly rigid relations may survive. The models develop [[reduced-power-retraction]]
+  and [[reduced-power-stack]].
+
+
+  Models of two sorts. In the first, later objects to which nothing returns supply all small complete
+  Boolean algebras as algebras of propositions, giving Mathematical Possibilism without infinite inextensible
+  relations. In the second, later objects are built within different set universes, so that arithmetic
+  and the continuum hypothesis are contingent.
+
+
+  Each of these models takes a construction in the style of [[reduced-power-stack]], with [[core-and-stages|stages]]
+  at depths 0, 1, 2, …, [[roots-and-entrances|entrances]] that raise the depth and [[loops-and-returns|returns]]
+  that lower it, and restricts or reinterprets the extensions by means of partitions. In [[iterated-returns-with-finite-partitions]]
+  a finite partition limits how an entity's extensions can vary with the first entrance. In [[the-partition-valued-stationary-floor]]
+  extensions take values in a Boolean algebra which adds a generic partition of an uncountable set.
+
+
+  These models are the ultrafilter version of [[reduced-power-stack]] with many returns in place of one.
+  All the returns undo an entrance, so they agree on whatever has just come in, but on other entities
+  they can differ freely. That freedom allows the constants of Σ to be [[gluing|glued]], so that Logical
+  Necessity holds, without disturbing the argument that inextensible and weakly rigid relations are finite.
+
+
+  These models have one [[core-and-stages|stage]], and their moves are words. Some moves are read exactly,
+  so that an entity has a definite extension after each of them; others are numbered [[roots-and-entrances|entrances]]
+  whose extensions count only for almost all numbers, in the sense of an ultrafilter ([[reduced-returns]]).
+  The words that are read exactly leave room for freely chosen propositions and constants, and the numbered
+  entrances give the omission arguments.
+parameters: {}
+order:
+  - reduced-power-stack
+  - reduced-power-stack-with-cantor-loops
+  - baire-property-reduced-power-stack
+  - index-symmetric-stack-base
+  - forecast-floor-cofinite-full
+  - stationary-floor-stack
+  - linear-atomic-stack
+  - disagreeing-atomic-stacks
+  - iterated-returns-with-finite-partitions
+  - the-partition-valued-stationary-floor
+  - free-returns
+  - protected-shift-letters
+conditions:
+  - id: direct
+    text: >-
+      At the designated point one can omit a single chosen tuple in each first forecast row, with other
+      tests full. A tuple passes necessarily if its possible omission indices are negligible.
+arguments:
+  - id: single-omission
+    members:
+      - linear-atomic-stack
+    requires:
+      - direct
+    choice: uses
+    by: OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - finite-weak-rigidity-r
+    writeup: return-series-forecasts
+    text: >-
+      Each of a list of distinct members of a weakly rigid relation persists on a large set of indices.
+      At index $n$ take the last successful one among the first $n$, if any, and omit its image. The positions
+      tend to infinity modulo the filter. By returning, a fixed tuple can be omitted only on a negligible
+      set. Yet inclusion fails at a large set of first entrances.

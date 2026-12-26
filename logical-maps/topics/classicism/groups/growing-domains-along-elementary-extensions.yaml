@@ -1,0 +1,163 @@
+id: growing-domains-along-elementary-extensions
+name: Growing domains along elementary extensions
+about: >-
+  Each [[core-and-stages|stage]] has a size $k$ that is finite in the sense of its own universe of sets.
+  A later stage lies in an elementary extension of that universe, and its size exceeds every integer of
+  the earlier one. So a set that is too large to be counted at one stage may be counted at the next, although
+  every domain has a finite count at every stage. What an entity will be at the next stage is given in
+  advance by a [[reduced-returns|germ]]: a function of size, taken modulo a filter.
+
+
+  This group is [[increasing-hyperfinite-stages]] with its features varied. That model replaces the final
+  group of [[absorbing-entrance-hyperfinite-group]] by a growing chain. Varying the loops, the individuals
+  and the first stage separates the effects of growth from the effects of the loops. If the filter is
+  that of cofinite sets, the chain becomes a tree, with a branch to witness each possible disagreement.
+
+
+  These models have one [[core-and-stages|stage]], and their moves are words. Some moves are read exactly,
+  so that an entity has a definite extension after each of them; others are numbered [[roots-and-entrances|entrances]]
+  whose extensions count only for almost all numbers, in the sense of an ultrafilter ([[reduced-returns]]).
+  The words that are read exactly leave room for freely chosen propositions and constants, and the numbered
+  entrances give the omission arguments.
+
+
+  These models combine stages that grow, as in [[growing-domains-along-elementary-extensions]], with some further arrows:
+  a return to the first site, a root placed in front, or [[terminals|sinks]] placed at the end. The members
+  do not share one construction, and each value below describes its own. Most are close to a model in
+  another group, named in the model's own description.
+parameters: {}
+order:
+  - increasing-hyperfinite-stages
+  - cofinite-priority-growth
+  - free-growth
+  - growing-ordered-stages
+  - free-word-loops-with-stationary-ultrapower-germs
+  - arrival-growth
+conditions:
+  - id: ultrafilter-chain
+    text: Departure germs are evaluated in a chain at a single ultrafilter.
+  - id: ordered
+    text: The ordered loop action admits a constant infinite domain as well as finite segments.
+  - id: variable-domain
+    text: The individual transport is defined for growing finite segments.
+  - id: finite-start
+    text: At size one the individual domain has one element.
+arguments:
+  - id: finite-everywhere-unbounded-at-each-stage
+    members:
+      - increasing-hyperfinite-stages
+      - growing-ordered-stages
+    holds:
+      - necessary-potential-infinity-t
+    fails:
+      - possible-infinity-t
+    choice: uses
+    writeup: increasing-hyperfinite-stages
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    text: >-
+      A proposition is given by $k$ truth values, one for each loop, and one more for its germ, so there
+      are $2^{k+1}$ of them. For each internal $m$ repeat the test for $m$ current instances on every
+      loop and use that family of tests at variable sizes in the germ. Leaving out one instance shows
+      that each of these properties is the successor of the one before. The set of them is the extension
+      of an entity, and by induction in the universe of the stage every property that contains zero and
+      is closed under successor contains all of them. The germs distinguish the counts at sufficiently
+      large sizes. One number counts all the propositions here, yet every number here counts a property
+      at the next stage.
+  - id: atomic-extensions
+    members:
+      - increasing-hyperfinite-stages
+      - growing-ordered-stages
+    holds:
+      - necessary-atomicity-r
+      - necessary-boolean-completeness-t
+    choice: uses
+    writeup: increasing-hyperfinite-stages
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    text: >-
+      At any stage take a tuple from an occupied loop entry and use it alone at that loop, with everything
+      else empty. This gives an atom. In a nonzero germ choose one tuple at each occupied size by internal
+      Choice. Every subgerm of this singleton germ is zero or the whole germ by the ultrafilter law. Every
+      admitted current family of propositions is internal and has a join in the internally finite scalar
+      algebra.
+  - id: inextensible-loop-extensions
+    members:
+      - increasing-hyperfinite-stages
+      - growing-ordered-stages
+    holds:
+      - necessary-inextensible-comprehension-r
+    choice: free
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    writeup: hyperfinite-stage-rigid-powers
+    text: >-
+      For a given actual extension use its transported images at the loops and an empty germ. At each
+      loop the subsequent extensions at the loops are exact images of the current members by composition
+      of direct images, and every extension after a strict entrance is empty. This gives inextensibility
+      at every stage.
+  - id: well-ordered-extensions
+    members:
+      - increasing-hyperfinite-stages
+      - growing-ordered-stages
+    holds:
+      - modal-well-ordering-r
+    choice: uses
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-11-27'
+    writeup: hyperfinite-stage-rigid-powers
+    text: >-
+      Internally choose a well-order of the given sort at every positive integer. Use the selected order
+      for the actual extensions at the loops and the function of all these orders for the germ. At every
+      subsequent stage the extension well-orders the internal domain, and every admitted nonempty property
+      has an internal extension.
+  - id: rigid-lifts-through-a-single-germ
+    members:
+      - increasing-hyperfinite-stages
+      - growing-ordered-stages
+    holds:
+      - necessary-tame-rigidity-r
+      - necessary-weakly-rigid-power-r
+      - necessary-rigid-power-r
+    choice: uses
+    by: >-
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex,
+      prompted by Daniel Kodsi
+    date: '2026-12-25'
+    writeup: hyperfinite-stage-rigid-powers
+    text: >-
+      In the internal ultrapower a tester can exclude any first-target tuple outside the image of the
+      current members of a weakly rigid relation. Project the resulting exact image to the individuals
+      and retained germs. These data are diagonal and internal, hence come from an internally finite family.
+      They determine all strict images. Any internal subfamily lifts, since subsets of an internally finite
+      set stay diagonal. For a subrelation after a loop take the full preimage within the current members.
+      Its strict data still lie in the same finite family, so its exact images are admitted even when
+      the loop has no inverse.
+  - id: unbounded-individual-counts
+    members:
+      - cofinite-priority-growth
+      - free-growth
+    holds:
+      - necessary-potential-infinity-e
+    fails:
+      - possible-infinity-e
+    choice: uses
+    writeup: growth-with-cyclic-and-priority-returns
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    text: >-
+      Let the property of having $m$ instances have the same extension at every loop, and let its germ
+      be given by the same property at each size. Later stages then give the same count, even where the
+      loops identify individuals, since every individual of the stage is considered. The set of these
+      properties is the extension of an entity, and by induction in the universe of the stage it is included
+      in every property that contains zero and is closed under successor. Different counts differ at all
+      sufficiently large sizes, enough even for cofinite germs. The total is counted by $k$, and every
+      old number is realized on a child. For free words both pure verdicts pass to the compactness model.

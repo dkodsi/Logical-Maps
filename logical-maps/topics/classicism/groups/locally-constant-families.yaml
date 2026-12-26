@@ -1,0 +1,39 @@
+id: locally-constant-families
+name: Locally constant families
+about: >-
+  In each of these models a Cantor space indexes the arrows out of some object, or its worlds, and an
+  entity's extensions may vary over the space only in a restricted way. Two kinds of restriction are used:
+  the extension must be a locally constant function of the point, or it must be [[external-support|supported]],
+  that is, invariant under the symmetries of the space that preserve some finite partition. Either way
+  a set of points singled out by a proposition is clopen, and so divides further. The models differ in
+  their other objects and arrows, each given in full below.
+
+
+  Both models contain the finite diagram $U\to L\rightrightarrows V$, in which the two arrows out of $L$
+  have the same composite with the arrow from $U$. A proposition true at that composite alone is an atom
+  at $U$, but its transport to $L$ is true at two arrows and so divides. Arrows indexed by Cantor space,
+  on which entities must be locally constant, are then added without adding atoms: in one model they lead
+  into the diagram, in the other from $U$ to further models.
+
+
+  Arrows from $R$ to $S$ indexed by a Cantor space are each the limit of a sequence of isolated arrows,
+  and a return leads from $S$ back to $R$. At $R$ the isolated arrows supply atoms below every proposition;
+  at $S$ only the Cantor family is seen, and its clopen sets have none. The two versions differ only in
+  the interpretation of Σ.
+
+
+  The evaluation object has a family of arrows, or reaches one after a step, indexed by a Cantor space,
+  on which entities must be locally constant or [[external-support|supported]] by finite clopen partitions.
+  A set of these arrows picked out by a proposition is clopen, so it divides further and contains no atom.
+  The models combine this with different later objects, chosen to separate principles about atoms at the
+  evaluation object from the same principles later on.
+parameters: {}
+order:
+  - invariant-cantor
+  - merger-with-a-common-return
+  - merger-with-possibility-cones
+  - returning-fan-top
+  - profinite-loops-with-zero-continuations
+  - restricted-entrances-to-swapped-exits
+  - stone-retract
+arguments: []

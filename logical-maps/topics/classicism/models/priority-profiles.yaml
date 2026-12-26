@@ -1,5 +1,7 @@
 id: priority-profiles
 name: Priority profiles
+group: letters-undone-by-returns
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, 13 December 2026
@@ -7,66 +9,84 @@ certificate:
   checked_by: []
   date: '2026-12-13'
 sources:
-- GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, priority profiles, 13 December 2026. Original
-  construction, proofs and standalone Lean replay package in verification/priority-profiles.
-- Cian Dorr, conjecture of 10 December 2026. Analysis of earlier attempts by Claude Fable 5.2
-  (Anthropic), prompted by Cian Dorr.
-- Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, reduced-power stack, 11 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, priority profiles, 13 December 2026. Original
+    construction, proofs and standalone Lean replay package in verification/priority-profiles.
+  - >-
+    Cian Dorr, conjecture of 10 December 2026. Analysis of earlier attempts by Claude Fable 5.2 (Anthropic),
+    prompted by Cian Dorr.
+  - >-
+    Claude Fable 5.2 (Anthropic), prompted by Cian Dorr, reduced-power stack, 11 December 2026.
 source_names:
-- GPT-6.3 Astra via Kodsi, 13 Dec
-- Dorr, 10 Dec
-- Fable 5.2, 11 Dec
+  - GPT-6.3 Astra via Kodsi, 13 Dec
+  - Dorr, 10 Dec
+  - Fable 5.2, 11 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
-group: priority-profiles-with-auxiliary-components
-settings:
-  stack: broad
-  construction: >-
-    Use one individual, no extra letters or coordinates, and top for
-    relation names. The standalone Lean replay concerns the original
-    profiles and the conclusions specified in the write-up.
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Witnesses [[finite-weak-inextensibility-without-finitude]]. Even the necessary form of
-  Finite Weak Inextensibility is compatible with infinitely many propositions and with the
-  failure of Actuality. Each relation has a cutoff, so a tester can use a fresh index to
-  challenge it without changing it.
-sigma_scope: "any Σ"
-arguments:
-- id: signature
-  choice: free
-  holds: [no-contingency-signature-r]
-  fails: [independence-signature-r]
-  writeup: priority-profiles
-  text: >-
-    All relational names denote top and individual names denote the sole individual.
-    Every closed sentence has a constant profile. A relational name, available by the
-    signature convention, denotes the same entity as the closed pure top of its type.
-- id: one-individual
-  choice: free
-  fails: [infinity-e, potential-infinity-e]
-  writeup: priority-profiles
-  text: The second Frege numeral at $e$ has no instance at any word.
-- id: opposite-returns
-  choice: free
-  fails: [modal-dot-two]
-  writeup: priority-profiles
-  text: Two unmatched returns can settle a bit in opposite ways.
+  Witnesses [[finite-weak-inextensibility-without-finitude]]. Even the necessary form of Finite Weak Inextensibility
+  is compatible with infinitely many propositions and with the failure of Actuality. Each relation has
+  a cutoff, so a tester can use a fresh index to challenge it without changing it.
+sigma_scope: any Σ
+definition: >-
+  There is one new object. Its arrows are finite words in the letters $H_{i,n}$ (*entrances*) and $R_i$
+  (*returns*), for natural numbers $i$ and $n$, together with any extra letters named below; $i$ is the
+  *priority* of the letter and $n$ its *column*. No arrow moves the individuals. An entity of relational
+  type is given by a table, which assigns to each word a set of tuples of entities, the set at the empty
+  word being its actual extension. Every table must satisfy three conditions after every word: letters
+  of priority above some finite bound change nothing; $R_i$ immediately after $H_{i,n}$ undoes it; and
+  immediately after $H_{i,n}$ no letter of priority above $i$ changes anything. The extra letters are
+  under no such condition.
+
+
+  Two tables give the same entity when they agree on a *broad tree* of words: a set of words that contains
+  the empty word, contains every initial segment of its members, and contains with each word its continuations
+  by every return, by every extra letter and, for each $i$, by all but finitely many of the $H_{i,n}$.
+  So a proposition is necessary when it is true throughout some broad tree. A single entrance $H_{i,n}$
+  acts on tables but not on entities, so this is not literally an [[action-model|action model]]. Where
+  there are exits to other models, an entity also has an independent component in each of them, which
+  no letter changes. The evaluation point is the empty word. Use one individual, no extra letters or coordinates,
+  and top for relation names. The standalone Lean replay concerns the original profiles and the conclusions
+  specified in the write-up.
 meets:
   omission-after-fresh-moves: >-
-    By the return $R_j$, for an index $j$ above the bound of $F$, with the tester described in
-    the argument.
+    By the return $R_j$, for an index $j$ above the bound of $F$, with the tester described in the argument.
   countable-family-without-join: >-
-    Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets
-    $D_0,D_1,\dots$, and let $p_k$ be true immediately after those numbered by members of $D_k$
-    and false elsewhere. More exactly, $p_k$ is true at a word just when a single letter
-    $H_{0,n}$ with $n\in D_k$ is left after deleting the letters of positive priority and then,
-    repeatedly, each $H_{0,n}$ with an $R_0$ just after it. This obeys the rules on tables, and
-    the propositions below are to be understood in the same way. A proposition $z$ entailed by
-    every $p_k$ is true after all but finitely many of those in each $D_k$; choose the least
-    such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered
-    $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they
-    overlap at one number only and tables that agree at all but finitely many numbers are
-    identified. Any set of tuples may be the actual extension of an admitted entity here, so the
-    property and the pairing with numerals are in the domain.
+    Divide the numbers $n$ of the entrances $H_{0,n}$ into infinitely many infinite sets $D_0,D_1,\dots$,
+    and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere. More
+    exactly, $p_k$ is true at a word just when a single letter $H_{0,n}$ with $n\in D_k$ is left after
+    deleting the letters of positive priority and then, repeatedly, each $H_{0,n}$ with an $R_0$ just
+    after it. This obeys the rules on tables, and the propositions below are to be understood in the same
+    way. A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each
+    $D_k$; choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered
+    $d_0,d_1,\dots$. Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap
+    at one number only and tables that agree at all but finitely many numbers are identified. Any set
+    of tuples may be the actual extension of an admitted entity here, so the property and the pairing
+    with numerals are in the domain.
+arguments:
+  - id: signature
+    choice: free
+    holds:
+      - no-contingency-signature-r
+    fails:
+      - independence-signature-r
+    writeup: priority-profiles
+    text: >-
+      All relational names denote top and individual names denote the sole individual. Every closed sentence
+      has a constant profile. A relational name, available by the signature convention, denotes the same
+      entity as the closed pure top of its type.
+  - id: one-individual
+    choice: free
+    fails:
+      - infinity-e
+      - potential-infinity-e
+    writeup: priority-profiles
+    text: The second Frege numeral at $e$ has no instance at any word.
+  - id: opposite-returns
+    choice: free
+    fails:
+      - modal-dot-two
+    writeup: priority-profiles
+    text: Two unmatched returns can settle a bit in opposite ways.

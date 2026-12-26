@@ -1,158 +1,145 @@
 id: a-zero-object-entrance-to-paired-sites
 name: A zero-object entrance to paired sites
+group: incoming-symmetric-ideally-full
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A zero-object entrance to paired sites, 25 December
-  2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A zero-object entrance to paired sites, 25 December
+    2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds an object with a single individual to a two-object model with paired individuals, like
-  [[paired-individuals-two-object]]. There is exactly one arrow from each object back to the new
-  one, which gives Gallin Extensional Comprehension there. At the other two objects an unpaired
-  individual appears that was not available before, so 5-necessity still differs from two-hat
-  necessity, and Boolean Completeness is necessary at every type.
-group: absorbing-maps-and-changes-of-orbit
-settings:
-  construction: >-
-    The objects are $R$, with the single individual $*$, and $0$ and $1$. At $0$ and at $1$ the
-    individuals are $*$ and countably infinitely many disjoint pairs; at $1$ there is also an
-    individual with no partner. The arrows from $0$ to $0$, from $0$ to $1$ and from $1$ to $1$
-    are the functions that fix $*$ and send partners to partners or to one individual, the members
-    of a block going into one block. There is one arrow from $R$ to each object, one from each
-    object to $R$, and, between any two objects, the function that sends everything to $*$, which
-    is the composite through $R$. The model is [[symmetric-ideally-full|symmetric and ideally
-    full]]: the admitted relational entities are all the [[pinning|finitely pinned]] assignments
-    of extensions to arrows that respect, at each target, the permutations that fix $*$ and
-    preserve the pairing. Evaluate at $R$. The constants of Σ may denote any entities of their
-    types at $R$.
+  Adds an object with a single individual to a two-object model with paired individuals, like [[paired-individuals-two-object]].
+  There is exactly one arrow from each object back to the new one, which gives Gallin Extensional Comprehension
+  there. At the other two objects an unpaired individual appears that was not available before, so 5-necessity
+  still differs from two-hat necessity, and Boolean Completeness is necessary at every type.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - gallin-extensional-comprehension-r
-  - necessary-boolean-completeness-r
-  - transversal-choice-r
-  fails:
-  - necessary-five-implies-two-hat-necessity
-  writeup: a-zero-object-entrance-to-paired-sites
-  text: Unique returns to the entrance give Gallin extensional comprehension, while the two ordinary
-    sites retain the modal separation under necessary Boolean completeness and necessary weakly inextensible
-    comprehension.
-- id: truths-of-the-new-object
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds:
-  - truth-implies-two-hat-necessity
-  text: >-
-    Let $p$ be true at $R$, and let $q$ be the proposition of $R$ true at its identity alone,
-    which is the only arrow from $R$ to $R$. At an arrow from $R$ to $0$ or to $1$ let $r$ be
-    the proposition true at the ordinary arrows from that object to itself. It is true there,
-    and it is impossible after the arrow back to $R$, since any composite with an arrow through
-    $R$ sends everything to $*$. So $q$ is not ND-possible there: no later world has $q$ true
-    and $r$ possible. So $q$ is ND-possible only where it is true, and there $p$ is true. So $p$
-    is two-hat necessary.
+definition: >-
+  The objects are $R$, with the single individual $*$, and $0$ and $1$. At $0$ and at $1$ the individuals
+  are $*$ and countably infinitely many disjoint pairs; at $1$ there is also an individual with no partner.
+  The arrows from $0$ to $0$, from $0$ to $1$ and from $1$ to $1$ are the functions that fix $*$ and send
+  partners to partners or to one individual, the members of a block going into one block. There is one
+  arrow from $R$ to each object, one from each object to $R$, and, between any two objects, the function
+  that sends everything to $*$, which is the composite through $R$. The model is [[symmetric-ideally-full|symmetric
+  and ideally full]]: the admitted relational entities are all the [[pinning|finitely pinned]] assignments
+  of extensions to arrows that respect, at each target, the permutations that fix $*$ and preserve the
+  pairing. Evaluate at $R$. The constants of Σ may denote any entities of their types at $R$.
 meets:
   symmetric-domains: >-
-    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by
-    the empty set, and its extension at each arrow is by definition unchanged by the symmetries
-    of the target.
+    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by the empty
+    set, and its extension at each arrow is by definition unchanged by the symmetries of the target.
   finitely-pinned-domains: >-
-    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity
-    down, and every assignment of extensions unchanged by the symmetries of the targets is
-    admitted at $R$.
+    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity down, and
+    every assignment of extensions unchanged by the symmetries of the targets is admitted at $R$.
   invariant-codomain-intensions: >-
-    An intension whose extension at an arrow depends only on the arrow's target has an empty
-    pin, and it is symmetric when its values are closed under the symmetries. Identity of
-    entities is literal.
+    An intension whose extension at an arrow depends only on the arrow's target has an empty pin, and
+    it is symmetric when its values are closed under the symmetries. Identity of entities is literal.
   finite-extension-properties-everywhere: >-
-    The property that holds, at every arrow, of the properties with finite extension there
-    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-    admitted at every object. Identity is literal.
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, and the symmetries preserve finiteness; so it is admitted at every object.
+    Identity is literal.
   pin-amalgamation: >-
-    Enlarge a pin by $*$, by the partners of its members, and at $1$ by the individual without a
-    partner. A symmetry fixing the common part $S$ moves the other pairs of one pin off the
-    other, there being infinitely many pairs. The two prescriptions then concern different
-    blocks outside $S$ and agree on $S$, and any function that sends blocks into blocks is an
-    arrow, so they extend together. The extensions at the arrows that send everything to $*$ are
-    independent of the rest and closed under unions and intersections, being only required to be
-    unchanged by the symmetries of the target.
+    Enlarge a pin by $*$, by the partners of its members, and at $1$ by the individual without a partner.
+    A symmetry fixing the common part $S$ moves the other pairs of one pin off the other, there being
+    infinitely many pairs. The two prescriptions then concern different blocks outside $S$ and agree on
+    $S$, and any function that sends blocks into blocks is an arrow, so they extend together. The extensions
+    at the arrows that send everything to $*$ are independent of the rest and closed under unions and
+    intersections, being only required to be unchanged by the symmetries of the target.
   comparable-arrows: >-
-    There is one arrow from $R$ to each object, and from each object there is an arrow to every
-    other.
+    There is one arrow from $R$ to each object, and from each object there is an arrow to every other.
   directed-arrows-everywhere: >-
-    There is one arrow from each object to $R$, so any two arrows are followed by arrows to $R$
-    that make them equal.
+    There is one arrow from each object to $R$, so any two arrows are followed by arrows to $R$ that make
+    them equal.
   recurrent-proposition: >-
-    The proposition that the target is $R$. It is true at the identity, and from $R$ an arrow
-    leads to $0$ and another back.
+    The proposition that the target is $R$. It is true at the identity, and from $R$ an arrow leads to
+    $0$ and another back.
   split-proposition: >-
-    The proposition that the target is $R$. From every object there are arrows to $R$ and arrows
-    to $0$.
+    The proposition that the target is $R$. From every object there are arrows to $R$ and arrows to $0$.
   crossing-persistent-propositions-somewhere: >-
-    At $0$: for two pairs, the proposition that the members of the one are sent to one
-    individual, and that the members of the other are. Each stays true once true, and an arrow
-    can identify the members of either pair and not those of the other.
-  finitely-many-individuals-somewhere: >-
-    $R$ has one individual.
-  finitely-many-propositions-somewhere: >-
-    $R$ has one arrow to each of the three objects, so eight propositions.
-  infinitely-many-individuals-eventually-everywhere: >-
-    Every object sees $0$, which has infinitely many individuals.
+    At $0$: for two pairs, the proposition that the members of the one are sent to one individual, and
+    that the members of the other are. Each stays true once true, and an arrow can identify the members
+    of either pair and not those of the other.
+  finitely-many-individuals-somewhere: $R$ has one individual.
+  finitely-many-propositions-somewhere: $R$ has one arrow to each of the three objects, so eight propositions.
+  infinitely-many-individuals-eventually-everywhere: Every object sees $0$, which has infinitely many
+    individuals.
   infinitely-many-propositions-eventually-everywhere: >-
-    Every object sees $0$, where the propositions that the members of a given pair are sent to
-    one individual are infinitely many.
+    Every object sees $0$, where the propositions that the members of a given pair are sent to one individual
+    are infinitely many.
   moved-instances: >-
-    Let $F$ hold, at every arrow to $0$ or $1$, of the individuals that have a partner, and at
-    the arrow to $R$ of $*$. The symmetries of $0$ leave the arrow from $R$ to $0$ unchanged and
-    fix $*$, and each member of $F$ there is moved by one of them, the one that exchanges it
-    with its partner.
+    Let $F$ hold, at every arrow to $0$ or $1$, of the individuals that have a partner, and at the arrow
+    to $R$ of $*$. The symmetries of $0$ leave the arrow from $R$ to $0$ unchanged and fix $*$, and each
+    member of $F$ there is moved by one of them, the one that exchanges it with its partner.
   full-continuum-everywhere: >-
-    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
-    holds, at every arrow to an object with infinitely many individuals, of those with exactly
-    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
-    individuals is the extension of an admitted property, so at each object the $p_S$ are
-    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
-    of $k$-tuples of them is the extension of an admitted relation.
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that holds,
+    at every arrow to an object with infinitely many individuals, of those with exactly $n$ instances
+    for some $n$ in $S$, and at other arrows of nothing. Every finite set of individuals is the extension
+    of an admitted property, so at each object the $p_S$ are continuum many. Each depends only on the
+    target and is fixed by the symmetries, so every set of $k$-tuples of them is the extension of an admitted
+    relation.
   actual-world-regained-at-a-loss: >-
-    At $R$ take the proposition true at the identity, which is the only arrow to $R$ from $R$.
-    At $0$ and at $1$ let $x$ be a member of a pair and $v$ the proposition that $x$ is not sent
-    to $*$. It is true and admitted, and it is impossible after the arrow to $R$, where
-    everything has been sent to $*$.
+    At $R$ take the proposition true at the identity, which is the only arrow to $R$ from $R$. At $0$
+    and at $1$ let $x$ be a member of a pair and $v$ the proposition that $x$ is not sent to $*$. It is
+    true and admitted, and it is impossible after the arrow to $R$, where everything has been sent to
+    $*$.
   arrows-back-fixing-names: >-
-    There is one arrow from each object back to $R$, and the only arrow from $R$ to itself is
-    its identity; so every constant is left unchanged, whatever it denotes.
+    There is one arrow from each object back to $R$, and the only arrow from $R$ to itself is its identity;
+    so every constant is left unchanged, whatever it denotes.
   haecceity-disjunctions-here: >-
-    There is one arrow from $R$ to each object, which the symmetries of that object leave
-    unchanged, so $h\cdot E$ is symmetric.
+    There is one arrow from $R$ to each object, which the symmetries of that object leave unchanged, so
+    $h\cdot E$ is symmetric.
   union-closed-domains-here: >-
-    There is one arrow from $R$ to each object, so pinning is no restriction, and unions of
-    symmetric extensions are symmetric.
+    There is one arrow from $R$ to each object, so pinning is no restriction, and unions of symmetric
+    extensions are symmetric.
   supported-extensions-in-agreeing-universes: >-
-    At $R$ all arrows agree on the only individual, and every set of tuples is an actual
-    extension. Take the universe itself at each object. At $0$ and $1$ the group is that of the
-    permutations fixing $*$ and preserving the pairing, with the subgroups fixing finitely many
-    individuals; a set of tuples fixed by the permutations that fix each member of $N$ is the
-    actual extension of the entity with extension $gE$ at an arrow agreeing on $N$ with a
-    permutation $g$ of the group, and empty elsewhere ($N$ being taken to include a pair, so
-    that constant arrows are not among these).
-  finitely-many-actual-individuals: >-
-    $R$ has the single individual $*$.
-  finitely-many-actual-propositions: >-
-    There is one arrow from $R$ to each of the three objects, so there are eight propositions.
+    At $R$ all arrows agree on the only individual, and every set of tuples is an actual extension. Take
+    the universe itself at each object. At $0$ and $1$ the group is that of the permutations fixing $*$
+    and preserving the pairing, with the subgroups fixing finitely many individuals; a set of tuples fixed
+    by the permutations that fix each member of $N$ is the actual extension of the entity with extension
+    $gE$ at an arrow agreeing on $N$ with a permutation $g$ of the group, and empty elsewhere ($N$ being
+    taken to include a pair, so that constant arrows are not among these).
+  finitely-many-actual-individuals: $R$ has the single individual $*$.
+  finitely-many-actual-propositions: There is one arrow from $R$ to each of the three objects, so there
+    are eight propositions.
   infinitely-many-individuals-somewhere: >-
-    $0$ and $1$ have infinitely many individuals. The entity whose extension at every arrow is
-    the set of properties with finite actual extension at its target is symmetric and needs no
-    pin.
+    $0$ and $1$ have infinitely many individuals. The entity whose extension at every arrow is the set
+    of properties with finite actual extension at its target is symmetric and needs no pin.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - gallin-extensional-comprehension-r
+      - necessary-boolean-completeness-r
+      - transversal-choice-r
+    fails:
+      - necessary-five-implies-two-hat-necessity
+    writeup: a-zero-object-entrance-to-paired-sites
+    text: >-
+      Unique returns to the entrance give Gallin extensional comprehension, while the two ordinary sites
+      retain the modal separation under necessary Boolean completeness and necessary weakly inextensible
+      comprehension.
+  - id: truths-of-the-new-object
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - truth-implies-two-hat-necessity
+    text: >-
+      Let $p$ be true at $R$, and let $q$ be the proposition of $R$ true at its identity alone, which
+      is the only arrow from $R$ to $R$. At an arrow from $R$ to $0$ or to $1$ let $r$ be the proposition
+      true at the ordinary arrows from that object to itself. It is true there, and it is impossible after
+      the arrow back to $R$, since any composite with an arrow through $R$ sends everything to $*$. So
+      $q$ is not ND-possible there: no later world has $q$ true and $r$ possible. So $q$ is ND-possible
+      only where it is true, and there $p$ is true. So $p$ is two-hat necessary.

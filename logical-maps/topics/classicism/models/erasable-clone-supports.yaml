@@ -1,223 +1,215 @@
 id: erasable-clone-supports
 name: Erasable Cohen coordinates with a nonstandard sink
+group: incoming-generic-labelled-classes
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
   date: '2026-12-25'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean completeness and analytical agreement without
-  arithmetical agreement, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Boolean completeness and analytical agreement without
+    arithmetical agreement, 25 December 2026.
 source_names:
-- Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Designed to combine Necessity of Second-Order Analysis and □Boolean Completeness($t$) with a
-  failure of Necessity of Arithmetic. The base object and the only other object disagree about
-  arithmetic. Only the other object has real number structures: at the base object, an entity
-  must stop depending on a Cohen real once the index points standing for it have been deleted,
-  and this leaves no entities to represent all the sets of numbers available there.
-  [[cohen-cuts]] also combines deletion of index points with an absorbing arrow into a
-  nonstandard sink.
+  Designed to combine Necessity of Second-Order Analysis and □Boolean Completeness($t$) with a failure
+  of Necessity of Arithmetic. The base object and the only other object disagree about arithmetic. Only
+  the other object has real number structures: at the base object, an entity must stop depending on a
+  Cohen real once the index points standing for it have been deleted, and this leaves no entities to represent
+  all the sets of numbers available there. [[cohen-cuts]] also combines deletion of index points with
+  an absorbing arrow into a nonstandard sink.
 definition: >-
-  There are two objects, the base object $o$ and a sink $h$. The sink is the full type hierarchy
-  over the natural numbers, as built inside a countable model of Zermelo set theory with Choice
-  in which that theory is said to be inconsistent. So $h$ is an [[terminals|extensionalist
-  sink]] with nonstandard numbers. The individuals at both objects are the numbers of that
-  model, and every arrow fixes them.
+  There are two objects, the base object $o$ and a sink $h$. The sink is the full type hierarchy over
+  the natural numbers, as built inside a countable model of Zermelo set theory with Choice in which that
+  theory is said to be inconsistent. So $h$ is an [[terminals|extensionalist sink]] with nonstandard numbers.
+  The individuals at both objects are the numbers of that model, and every arrow fixes them.
 
 
-  The loops at $o$ act on the set $\omega\times\omega$ of [[words-and-coefficients|index
-  points]]. The point $(i,j)$ is the $j$-th *copy* of the *label* $i$, and each label $i$ has a
-  Cohen real $c_i$. The loops are the injections of $\omega\times\omega$ into itself that
-  preserve labels and miss only finitely many points; the points missed count as deleted.
-  Following $m$ by $n$ gives the injection $m\circ n$. There is one arrow $d$ from $o$ to $h$,
-  which [[loops-and-returns|absorbs]] every loop at $o$, and no arrow back.
+  The loops at $o$ act on the set $\omega\times\omega$ of [[words-and-coefficients|index points]]. The
+  point $(i,j)$ is the $j$-th *copy* of the *label* $i$, and each label $i$ has a Cohen real $c_i$. The
+  loops are the injections of $\omega\times\omega$ into itself that preserve labels and miss only finitely
+  many points; the points missed count as deleted. Following $m$ by $n$ gives the injection $m\circ n$.
+  There is one arrow $d$ from $o$ to $h$, which [[loops-and-returns|absorbs]] every loop at $o$, and no
+  arrow back.
 
 
-  A relational entity at $o$ consists of an arbitrary entity of $h$, to which $d$ carries it,
-  and an extension at each loop $m$, specified by a name for the forcing that adds the reals
-  $c_i$. For some finite set $S$ of index points, the *support*, three conditions must hold.
-  First, the extensions are [[symmetry-constraint|symmetric]] under the invertible loops.
-  Secondly, what the entity becomes under $m$ depends only on which points of $S$ are deleted
-  and where the others came from. Thirdly, what it becomes is unchanged, apart from the
-  corresponding renaming, by any permutation of the labels and their reals that fixes the labels
-  of the points of $S$ that have not been deleted. So once all the copies of $i$ in $S$ have
-  been deleted, the entity can no longer depend on $c_i$.
+  A relational entity at $o$ consists of an arbitrary entity of $h$, to which $d$ carries it, and an extension
+  at each loop $m$, specified by a name for the forcing that adds the reals $c_i$. For some finite set
+  $S$ of index points, the *support*, three conditions must hold. First, the extensions are [[symmetry-constraint|symmetric]]
+  under the invertible loops. Secondly, what the entity becomes under $m$ depends only on which points
+  of $S$ are deleted and where the others came from. Thirdly, what it becomes is unchanged, apart from
+  the corresponding renaming, by any permutation of the labels and their reals that fixes the labels of
+  the points of $S$ that have not been deleted. So once all the copies of $i$ in $S$ have been deleted,
+  the entity can no longer depend on $c_i$.
 
 
-  The model is evaluated at the identity of $o$, and relational constants denote the top element
-  of their type. The construction is carried out in a forcing extension of the universe; that
-  ZFC proves the existence of a model with the same verdicts follows by the completeness
-  theorem.
+  The model is evaluated at the identity of $o$, and relational constants denote the top element of their
+  type. The construction is carried out in a forcing extension of the universe; that ZFC proves the existence
+  of a model with the same verdicts follows by the completeness theorem.
 sigma_scope: any Σ all of whose constants are relational
 meets:
-  sigma-top: >-
-    Every constant of Σ is relational and denotes top.
-  dead-end-arrows-everywhere: >-
-    The arrow $d$ to the sink $h$, and at $h$ the identity.
+  sigma-top: Every constant of Σ is relational and denotes top.
+  dead-end-arrows-everywhere: The arrow $d$ to the sink $h$, and at $h$ the identity.
   directed-arrows-everywhere: >-
-    Any arrow out of $o$ can be continued to $d$, since $d$ absorbs the loops and $h$ sees only
-    itself.
+    Any arrow out of $o$ can be continued to $d$, since $d$ absorbs the loops and $h$ sees only itself.
   crossing-persistent-propositions: >-
-    For two index points, the proposition true at $d$ and at the loops that delete the first, and
-    the same for the second. A deleted point stays deleted.
+    For two index points, the proposition true at $d$ and at the loops that delete the first, and the
+    same for the second. A deleted point stays deleted.
   bounded-rank-on-finite-sets-everywhere: >-
-    For a finite set $N$ of index points let the rank of a loop be the number of members of $N$ that
-    it deletes, and the rank of $d$ be $|N|+1$. Two loops that delete the same members of $N$ agree
-    on $N$ up to an invertible loop, and propositions are symmetric under these. At $h$ there is
-    only the identity.
-  fewer-propositions-after: >-
-    There are two propositions at $h$, which sees only itself, and infinitely many at $o$.
-  finitely-many-propositions-somewhere: >-
-    There are two at $h$.
-  boundedly-many-propositions-somewhere: >-
-    There are two at $h$, which sees only itself.
+    For a finite set $N$ of index points let the rank of a loop be the number of members of $N$ that it
+    deletes, and the rank of $d$ be $|N|+1$. Two loops that delete the same members of $N$ agree on $N$
+    up to an invertible loop, and propositions are symmetric under these. At $h$ there is only the identity.
+  fewer-propositions-after: There are two propositions at $h$, which sees only itself, and infinitely
+    many at $o$.
+  finitely-many-propositions-somewhere: There are two at $h$.
+  boundedly-many-propositions-somewhere: There are two at $h$, which sees only itself.
   movable-outputs: >-
-    Let the finite set of index points support $S$ and take two copies of one label outside it.
-    The invertible loop that exchanges these two copies fixes $S$ and exchanges the propositions
-    that the one survives and that the other does (false at the sink).
+    Let the finite set of index points support $S$ and take two copies of one label outside it. The invertible
+    loop that exchanges these two copies fixes $S$ and exchanges the propositions that the one survives
+    and that the other does (false at the sink).
   moved-instances: >-
-    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks),
-    and at the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some
-    invertible loop, which preserves the colours or labels, moves any given point; it fixes the
-    generic filter and so preserves the extension of $G$ at $h$.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $F$ holds, at every loop, of the propositions that $a$ survives (each false at the sinks), and at
+    the sinks of everything. Given $N$, let $h$ be a loop that deletes all of $N$. Some invertible loop,
+    which preserves the colours or labels, moves any given point; it fixes the generic filter and so preserves
+    the extension of $G$ at $h$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-boolean-completeness-t
-  - necessity-of-second-order-analysis
-  fails:
-  - necessity-of-arithmetic
-  - plenitude-r
-  writeup: erasable-clone-supports
-  text: Finite clone supports give complete admitted propositional joins, while erasure prevents unique
-    representatives of all admitted sets of numbers at the source, leaving the terminal as the only
-    site of real number structures.
-- id: infinity
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-axiom-of-infinity-e
-  - axiom-of-infinity-t
-  writeup: erasable-clone-supports
-  text: >-
-    At $o$ there are infinitely many individuals and infinitely many propositions, and for each of
-    these types the property that holds, at every loop, of just the properties with a finite
-    extension is admitted: finiteness is unchanged by the invertible loops and by permuting the
-    labels, so the support is empty. By induction every finite cardinality holds only of properties
-    with finite extensions, so neither the individuals nor the propositions have one. At $h$ the
-    axiom for individuals is true as well, because $h$ is the full hierarchy over the natural
-    numbers in the sense of a model of set theory.
-- id: lifting
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-rigid-rigidity-r
-  text: >-
-    Every entity at the target of an arrow is carried there from the source. For individuals this is
-    trivial, since every arrow fixes them. Let $m$ be a loop at $o$ and $X$ a relational entity
-    there with support $S$. Since $m$ is injective and preserves labels, and each label has
-    infinitely many copies, some invertible loop $u$ agrees with $m$ on $S$. The entity to which the
-    inverse of $u$ carries $X$ is carried by $m$ to $X$, because the composite of the two loops
-    fixes every member of $S$. For the arrow $d$, any entity of $h$ can be combined with empty
-    extensions at all the loops. At $h$ there is only the identity. It follows that rigidity is
-    itself rigid, and necessarily so. A rigid relation after an arrow remains so after every later
-    one. It remains to see that every rigid relation at the target of an arrow is carried there from
-    a rigid one. For the loop $m$, the entity just described is carried to $X$ by $m$ and obtained
-    from $X$ by an arrow, so it is rigid if $X$ is. For $d$, let $R$ be a relation at $h$; it is
-    rigid, as $h$ sees only itself. Let $P$ be the relation at $o$ that $d$ carries to $R$ and that
-    holds at each loop of just the tuples that $d$ carries to members of $R$. It has empty support
-    and is unchanged by loops. It is persistent. And if a property necessarily holds of all the
-    members of $P$, then it holds of all its members after a loop, because each of these is carried
-    there from a tuple that is also a member of $P$, and of all members of $R$ after $d$, because
-    each of these is carried there from some member of $P$. So $P$ is rigid.
-- id: restriction-to-a-live-support
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-inextensible-comprehension-r
-  text: >-
-    Inextensible Comprehension holds necessarily. Let $R$ be a relation at $o$ with support $S$, and
-    let $P$ hold of what $R$ holds of at the loops that delete no member of $S$, and be empty at all
-    other loops and at $h$. It is coextensive with $R$. Let $m$ be a loop that deletes no member of
-    $S$ and let $\bar z$ be a tuple of which $P$ holds after $m$. Let $B$ be a finite support for
-    $\bar z$. Some invertible loop $u$ agrees with $m$ on $B$ and on the points that $m$ sends into
-    $S$. Carry $\bar z$ along the inverse of $u$ to a tuple $\bar x$. As the composite of the
-    inverse of $u$ with $m$ fixes $B$, $m$ carries $\bar x$ to $\bar z$. And $m$ followed by the
-    inverse of $u$ fixes $S$, so by symmetry $R$, and hence $P$, holds of $\bar x$ now. So any
-    property that necessarily holds of the present members of $P$ holds after $m$ of all its
-    members. The same argument applies after any loop that deletes no member of $S$, and after every
-    other arrow $P$ is empty for good. At $h$, which sees only itself, every relation is
-    inextensible.
-- id: dividing-by-a-fresh-point
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  holds:
-  - necessary-self-atoms-are-atoms-r
-  fails:
-  - atomlessness
-  text: >-
-    Let $X$ be a relational entity at $o$, of any type, with support $S$, that has an instance at
-    some loop. For an index point $a$ outside $S$, let $X'$ hold of what $X$ holds of provided that
-    $a$ has not been deleted, and be empty at $h$. What $X$ becomes at a loop depends only on what
-    the loop does to $S$. So if $X$ has instances after a loop, it has them after some loop that
-    deletes $a$ and after some loop that does not. So $X'$ is possibly instantiated and strictly
-    stronger than $X$, and $X$ is not an atom. Hence the atoms at $o$ are the entities that are
-    empty at every loop and are carried by $d$ to an atom of $h$, that is, to an entity holding of a
-    single tuple. An entity instantiated at some loop is not an atom there, so a self-atom has no
-    instances at the loops, and it is carried by $d$ to an atom; so it is an atom. At $h$, which
-    sees only itself, all this is trivial. For propositions, it follows that the one true after $d$
-    alone is an atom, so Atomlessness fails.
-- id: a-further-deletion
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - vicinity
-  text: >-
-    Let $p$ be a true proposition at $o$ with support $S$, and let $a$ be an index point outside
-    $S$. Then $p$ is true at some loop that deletes $a$. The proposition $q$ true at just the loops
-    that do not delete $a$ is true now. After that loop $q$ is impossible, since a deleted point
-    stays deleted. So $p$ does not entail that every truth is possible, and Vicinity fails.
-- id: real-structures-at-the-sink-only
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - analytic-necessitism
-  writeup: erasable-clone-supports
-  text: >-
-    The sink $h$ is the full hierarchy over the natural numbers in the sense of a model of set
-    theory, so there are real number structures there. There are none at $o$, by the argument of the
-    write-up that a real of such a structure could be represented without the index points outside a
-    support of the structure, which some sets of its numbers depend on. So the antecedent of
-    Analytic Necessitism is true at $o$ and its consequent false.
-- id: every-point-moves
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  fails:
-  - intensional-choice-r
-  text: >-
-    Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
-    that do not delete $a$ and false at $h$. Let $F$ hold at each loop of just the propositions
-    $L_a$, for all the index points $a$, and at $h$ of the necessary proposition alone. It is
-    admitted, with empty support, and necessarily has instances. Suppose that $G$ entails $F$ and
-    necessarily has exactly one instance. Let the finite set $S$ support $G$, and let $m$ be a loop
-    that deletes every member of $S$. What $G$ becomes after $m$ is unchanged by every invertible
-    loop. Its one instance after $m$ is some $L_a$. An invertible loop that exchanges $a$ with
-    another copy $b$ of the same label shows that $L_b$ is also an instance, and it is distinct from
-    $L_a$, because some loop deletes one of the two points and not the other.
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessity-of-second-order-analysis
+    fails:
+      - necessity-of-arithmetic
+      - plenitude-r
+    writeup: erasable-clone-supports
+    text: >-
+      Finite clone supports give complete admitted propositional joins, while erasure prevents unique
+      representatives of all admitted sets of numbers at the source, leaving the terminal as the only
+      site of real number structures.
+  - id: infinity
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+      - axiom-of-infinity-t
+    writeup: erasable-clone-supports
+    text: >-
+      At $o$ there are infinitely many individuals and infinitely many propositions, and for each of these
+      types the property that holds, at every loop, of just the properties with a finite extension is
+      admitted: finiteness is unchanged by the invertible loops and by permuting the labels, so the support
+      is empty. By induction every finite cardinality holds only of properties with finite extensions,
+      so neither the individuals nor the propositions have one. At $h$ the axiom for individuals is true
+      as well, because $h$ is the full hierarchy over the natural numbers in the sense of a model of set
+      theory.
+  - id: lifting
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-rigid-rigidity-r
+    text: >-
+      Every entity at the target of an arrow is carried there from the source. For individuals this is
+      trivial, since every arrow fixes them. Let $m$ be a loop at $o$ and $X$ a relational entity there
+      with support $S$. Since $m$ is injective and preserves labels, and each label has infinitely many
+      copies, some invertible loop $u$ agrees with $m$ on $S$. The entity to which the inverse of $u$
+      carries $X$ is carried by $m$ to $X$, because the composite of the two loops fixes every member
+      of $S$. For the arrow $d$, any entity of $h$ can be combined with empty extensions at all the loops.
+      At $h$ there is only the identity. It follows that rigidity is itself rigid, and necessarily so.
+      A rigid relation after an arrow remains so after every later one. It remains to see that every rigid
+      relation at the target of an arrow is carried there from a rigid one. For the loop $m$, the entity
+      just described is carried to $X$ by $m$ and obtained from $X$ by an arrow, so it is rigid if $X$
+      is. For $d$, let $R$ be a relation at $h$; it is rigid, as $h$ sees only itself. Let $P$ be the
+      relation at $o$ that $d$ carries to $R$ and that holds at each loop of just the tuples that $d$
+      carries to members of $R$. It has empty support and is unchanged by loops. It is persistent. And
+      if a property necessarily holds of all the members of $P$, then it holds of all its members after
+      a loop, because each of these is carried there from a tuple that is also a member of $P$, and of
+      all members of $R$ after $d$, because each of these is carried there from some member of $P$. So
+      $P$ is rigid.
+  - id: restriction-to-a-live-support
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-inextensible-comprehension-r
+    text: >-
+      Inextensible Comprehension holds necessarily. Let $R$ be a relation at $o$ with support $S$, and
+      let $P$ hold of what $R$ holds of at the loops that delete no member of $S$, and be empty at all
+      other loops and at $h$. It is coextensive with $R$. Let $m$ be a loop that deletes no member of
+      $S$ and let $\bar z$ be a tuple of which $P$ holds after $m$. Let $B$ be a finite support for $\bar
+      z$. Some invertible loop $u$ agrees with $m$ on $B$ and on the points that $m$ sends into $S$. Carry
+      $\bar z$ along the inverse of $u$ to a tuple $\bar x$. As the composite of the inverse of $u$ with
+      $m$ fixes $B$, $m$ carries $\bar x$ to $\bar z$. And $m$ followed by the inverse of $u$ fixes $S$,
+      so by symmetry $R$, and hence $P$, holds of $\bar x$ now. So any property that necessarily holds
+      of the present members of $P$ holds after $m$ of all its members. The same argument applies after
+      any loop that deletes no member of $S$, and after every other arrow $P$ is empty for good. At $h$,
+      which sees only itself, every relation is inextensible.
+  - id: dividing-by-a-fresh-point
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-self-atoms-are-atoms-r
+    fails:
+      - atomlessness
+    text: >-
+      Let $X$ be a relational entity at $o$, of any type, with support $S$, that has an instance at some
+      loop. For an index point $a$ outside $S$, let $X'$ hold of what $X$ holds of provided that $a$ has
+      not been deleted, and be empty at $h$. What $X$ becomes at a loop depends only on what the loop
+      does to $S$. So if $X$ has instances after a loop, it has them after some loop that deletes $a$
+      and after some loop that does not. So $X'$ is possibly instantiated and strictly stronger than $X$,
+      and $X$ is not an atom. Hence the atoms at $o$ are the entities that are empty at every loop and
+      are carried by $d$ to an atom of $h$, that is, to an entity holding of a single tuple. An entity
+      instantiated at some loop is not an atom there, so a self-atom has no instances at the loops, and
+      it is carried by $d$ to an atom; so it is an atom. At $h$, which sees only itself, all this is trivial.
+      For propositions, it follows that the one true after $d$ alone is an atom, so Atomlessness fails.
+  - id: a-further-deletion
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - vicinity
+    text: >-
+      Let $p$ be a true proposition at $o$ with support $S$, and let $a$ be an index point outside $S$.
+      Then $p$ is true at some loop that deletes $a$. The proposition $q$ true at just the loops that
+      do not delete $a$ is true now. After that loop $q$ is impossible, since a deleted point stays deleted.
+      So $p$ does not entail that every truth is possible, and Vicinity fails.
+  - id: real-structures-at-the-sink-only
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - analytic-necessitism
+    writeup: erasable-clone-supports
+    text: >-
+      The sink $h$ is the full hierarchy over the natural numbers in the sense of a model of set theory,
+      so there are real number structures there. There are none at $o$, by the argument of the write-up
+      that a real of such a structure could be represented without the index points outside a support
+      of the structure, which some sets of its numbers depend on. So the antecedent of Analytic Necessitism
+      is true at $o$ and its consequent false.
+  - id: every-point-moves
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - intensional-choice-r
+    text: >-
+      Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
+      that do not delete $a$ and false at $h$. Let $F$ hold at each loop of just the propositions $L_a$,
+      for all the index points $a$, and at $h$ of the necessary proposition alone. It is admitted, with
+      empty support, and necessarily has instances. Suppose that $G$ entails $F$ and necessarily has exactly
+      one instance. Let the finite set $S$ support $G$, and let $m$ be a loop that deletes every member
+      of $S$. What $G$ becomes after $m$ is unchanged by every invertible loop. Its one instance after
+      $m$ is some $L_a$. An invertible loop that exchanges $a$ with another copy $b$ of the same label
+      shows that $L_b$ is also an instance, and it is distinct from $L_a$, because some loop deletes one
+      of the two points and not the other.

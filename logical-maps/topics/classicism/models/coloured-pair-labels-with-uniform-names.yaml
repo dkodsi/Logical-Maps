@@ -1,303 +1,342 @@
 id: coloured-pair-labels-with-uniform-names
 name: Shrinking colours on pair labels
+group: incoming-symmetric-ideally-full
+settings:
+  names: uniform
+parameters:
+  names:
+    text: The interpretation of the constants.
+    generate: true
+    values:
+      uniform:
+        label: No Contingency
+        text: >-
+          Relational constants denote the universal relation, and all individual constants denote one
+          individual with a single colour.
+      glued:
+        label: Logical Necessity
+        text: >-
+          The constants are interpreted so as to give Logical Necessity (signature Σ). For any finitely
+          many instances of it, distinct colours of an extra individual are used to tell apart arrows
+          after which the constants have the required denotations; these interpretations are then combined
+          ([[gluing|glued constants]]). An interpretation that serves for all instances at once is obtained
+          by compactness, so this model has the same true pure sentences as the action model just described,
+          but is not that model itself.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Rigidity under shrinking colours and branching entrances,
-  24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Rigidity under shrinking colours and branching entrances,
+    24 December 2026.
 source_names:
-- Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Adds to each individual of [[decreasing-pair-labels]] a finite set of colours, which arrows can
-  only shrink. Its purpose is to have □Boolean Completeness, □BF and □Rigid Rigidity without □Tame
-  Rigidity and without Weakly Rigid Weak Rigidity, together with Analytic Necessitism. The colours
-  supply the propositions needed to hold different interpretations of the constants apart, and so
-  allow a version with Logical Necessity beside the version with No Contingency (signature Σ).
-group: shrinking-colours-on-pair-labels
-settings:
-  names: uniform
-arguments:
-- id: case-uniform
-  choice: uses
-  holds:
-  - analytic-necessitism
-  - necessary-rigid-rigidity-r
-  - no-contingency-signature-r
-  - necessary-boolean-completeness-r
-  fails:
-  - necessary-weakly-rigid-weak-rigidity-r
-  writeup: coloured-pair-labels-with-uniform-names
-  text: The construction verifies Analytic Necessitism, □Rigid Rigidity, No Contingency (signature Σ),
-    □Boolean Completeness. It refutes □Weakly Rigid Weak Rigidity.
-  when:
-    names: uniform
-- id: case-glued
-  choice: uses
-  holds:
-  - analytic-necessitism
-  - logical-necessity-r
-  - necessary-rigid-rigidity-r
-  - necessary-boolean-completeness-r
-  fails:
-  - necessary-weakly-rigid-weak-rigidity-r
-  writeup: coloured-pair-labels-with-uniform-names
-  text: The construction verifies Analytic Necessitism, Logical Necessity, □Rigid Rigidity, □Boolean
-    Completeness. It refutes □Weakly Rigid Weak Rigidity.
-  when:
-    names: glued
-- id: no-transversal
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {names: uniform}
-  fails:
-  - transversal-r
-  text: >-
-    At type $e$, as in [[decreasing-pair-labels]]. Suppose a property $\Phi$ of properties, with
-    finite pin $P$, holds of exactly one property from each coextension class. Let $C$ be a
-    class of the relation "identical or with an even label" that is disjoint from $P$; it is the
-    extension of some property, namely that of being in the class of $c$, for a member $c$ of
-    $C$. Let $Y$ be the property with extension $C$ of which $\Phi$ holds. Every symmetry that
-    fixes $P$ and maps $C$ to itself fixes $Y$, since it carries $Y$ to a property with
-    extension $C$ of which $\Phi$ holds. Let $S\supseteq P$ be a finite pin of $Y$. Some
-    symmetry $g$ of this kind carries $S\setminus P$ to a set disjoint from $S$, each member to
-    one with the same colours and in the same class; so $S^{\prime}=g[S]$ is also a pin of $Y$.
-    Let $h$ fix $S$ and send the members of $S^{\prime}\setminus P$ to new individuals, with
-    their colours, that have label $1$ to one another and to $S$ and lie outside $C$. This
-    raises no label, so it extends to an arrow. As $h$ is the identity on $S$, the extension of
-    $Y$ at $h$ is $C$. No member of $h[S^{\prime}]$ is in $C$, so some individual outside $C$
-    has the same colours as $c$ and the same labels to $h[S^{\prime}]$, and there is a symmetry
-    $k$ that fixes $h[S^{\prime}]$ and does not map $C$ to itself. Since $k\circ h$ agrees with
-    $h$ on $S^{\prime}$, the extension of $Y$ at $k\circ h$ is $C$; by symmetry it is $k[C]$, a
-    contradiction.
-- id: merged-parameters
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {names: uniform}
-  fails:
-  - rigid-power-r
-  text: >-
-    A variant of the argument in the write-up of [[decreasing-pair-labels]] that does not need
-    all individuals to be mergeable. Write $d(x,y)$ for the label of $x$ and $y$, with
-    $d(x,x)=0$. For individuals $u,v$ let $F_{u,v}$ be the relation that holds of $x,y$ when
-    $d(x,u)\le2$ and $d(y,v)\le2$, and $D_u$ the relation that holds of $x,x$ when $d(x,u)\le2$
-    (so at an arrow $k$ with $k(u),k(v)$ for $u,v$). They are rigid. They persist, since labels
-    only decrease. Given a relation with finite pin $S\ni u,v$ that necessarily holds of all
-    pairs in $F_{u,v}$, and a pair $(x,y)$ in the extension at $k$, take new individuals
-    $x^{\prime},y^{\prime}$ with the colours of $x$ and $y$, with label $2$ to $u$ and to $v$
-    respectively, and with otherwise large labels. An arrow agreeing with $k$ on $S$ sends them
-    to $x$ and $y$; so the given relation holds of $(x,y)$ at $k$. The same goes for $D_u$, with
-    one new individual, and transports of these relations are relations of the same kinds. Now
-    let $b,c$ share a colour and have $d(b,c)=4$, and let $k$ be any arrow with $k(b)=k(c)=q$.
-    *Claim:* no rigid $C\le F_{b,c}$ has $k\cdot C=D_q$. Suppose $C$ does, and let $T\ni b,c$ be
-    a finite pin of $C$. (1) If $(x,y)$ is in the extension of $C$ and $x\ne y$, then $x$ and
-    $y$ are in $T$. Otherwise some arrow agrees with $k$ on $T$ and sends $x$ and $y$ to
-    different individuals, a member of the pair outside $T$ being sent to a new one; the
-    transport of $C$ along it is $D_q$, and by persistence holds of two different individuals.
-    (2) Let $g$ be an arrow that keeps the colours of the members of $T$ and sends them to
-    different individuals, with $d(gb,gc)=3$ and all other labels $1$. Let $Z$ be the relation
-    whose extension at an arrow $l$ consists of the pairs $(x,x)$ and the pairs from $l[T]$. It
-    necessarily holds of the pairs in $C$, by (1), so $C\le Z$. Hence a pair in the extension of
-    $C$ at $g$ is from $g[T]$ or is of the form $(z,z)$. In the latter case $d(z,gb)\le2$ and
-    $d(z,gc)\le2$, and these labels are not both $2$, since $d(gb,gc)$ is odd; so one of them is
-    at most $1$. (3) At the target of $g$ let $Z^{\prime}$ hold, at an arrow $l$, of the pairs
-    from $l[g[T]]$ and of the pairs $(z,z)$ with $d(z,lgb)\le1$ or $d(z,lgc)\le1$. By (2) it
-    necessarily holds of all pairs in the extension of $g\cdot C$, which is rigid, so $g\cdot
-    C\le Z^{\prime}$. (4) Let $a^{\prime}$ be an arrow that fixes $q$ and sends the members of
-    $k[T]$ to different individuals with label $1$ to one another and the same colours, and let
-    $a$ be an arrow with $a(g(t))=a^{\prime}(k(t))$ for $t\in T$; it raises no label and adds no
-    colour, as different members of $g[T]$ have label at least $1$. Then $a\circ g$ and
-    $a^{\prime}\circ k$ agree on $T$, so $(ag)\cdot C=(a^{\prime}k)\cdot C=a^{\prime}\cdot
-    D_q=D_q$. But there is $z$ outside the finite set $a[g[T]]$ with $d(z,q)=2$, and $(z,z)$ is
-    in $D_q$ and not in the extension of $Z^{\prime}$ at $a$, a contradiction. This proves the
-    claim. Finally let $\Psi$ be the property of binary relations that holds, at an arrow $k$
-    with $k(b)=k(c)$, of all relations but $D_{k(b)}$, and at every other arrow of all
-    relations. It is symmetric and pinned down by $b,c$. By the claim it necessarily holds of
-    every rigid relation that entails $F_{b,c}$. But at an arrow $k$ that merges $b$ and $c$
-    into $q$, $D_q$ is a rigid relation that entails $k\cdot F_{b,c}=F_{q,q}$. So the property
-    of being a rigid relation that entails $F_{b,c}$ does not entail $\Psi$, and it is not
-    rigid, although $F_{b,c}$ is.
-- id: powers-of-constant-relations
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  when: {names: uniform}
-  holds:
-  - second-order-analytic-necessitism
-  text: >-
-    The structures given in the write-up for Analytic Necessitism also have represented powers.
-    There is no real number structure at types $e$ and $t$. At any other type the numbers and
-    reals are relations $d_A$, for sets $A$ of natural numbers, that have the same extension at
-    every arrow, closed under the symmetries. For each set $T$ of $k$-tuples of sets of natural
-    numbers let $\hat T$ be the relation that holds, at every arrow, of the tuples
-    $(d_{A_1},\dots,d_{A_k})$ with $(A_1,\dots,A_k)$ in $T$, and let $\mathcal P_k$ hold, at
-    every arrow, of all these relations $\hat T$. All of these are fixed by every arrow, so they
-    are admitted, with empty pin, and are rigid. At every arrow a $k$-ary relation agrees on the
-    numbers and reals with one of the $\hat T$. So $\mathcal P_k$ is a represented power of
-    arity $k$.
-- id: same-pure-sentences
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  when: {names: glued}
-  writeup: coloured-pair-labels-with-uniform-names
-  holds:
-  - necessary-grz
-  - necessary-atomlessness
-  - necessary-axiom-of-infinity-e
-  - second-order-analytic-necessitism
-  fails:
-  - intensional-choice-r
-  - transversal-r
-  - rigid-power-r
-  text: >-
-    This model has the same true pure sentences as the version in which the constants denote
-    universal relations and one individual, its complete pure theory being retained when the
-    constants are interpreted by compactness. Each of these principles is pure, or a schema all
-    of whose instances are pure, and is settled in that version by the conditions it meets and
-    by its own arguments: Grz by the bounded rank on finite sets, Atomlessness by the absence of
-    atoms, the Axiom of Infinity by the infinitely many individuals, Second-Order Analytic
-    Necessitism by the constant relations, and the failures of Intensional Choice, Transversal
-    and Rigid Power by the moved instances, the classes of the relation "identical or with an
-    even label", and the merged parameters.
+  Adds to each individual of [[decreasing-pair-labels]] a finite set of colours, which arrows can only
+  shrink. Its purpose is to have □Boolean Completeness, □BF and □Rigid Rigidity without □Tame Rigidity
+  and without Weakly Rigid Weak Rigidity, together with Analytic Necessitism. The colours supply the propositions
+  needed to hold different interpretations of the constants apart, and so allow a version with Logical
+  Necessity beside the version with No Contingency (signature Σ).
+definition: >-
+  A one-object [[symmetric-ideally-full|symmetric ideally-full model]]. The individuals form a countable
+  set in which each pair of distinct individuals $x,y$ has a positive integer $d(x,y)=d(y,x)$ as its *label*,
+  and each individual has a nonempty finite set of natural numbers as its *colours*. Having an even label
+  (or being identical) is an equivalence relation. The labels and colours are otherwise unrestricted,
+  and the structure is generic: every way of adding one new individual to a finite set, consistent with
+  the condition on even labels, is realized. The arrows are the surjections $h$ with $d(hx,hy)\le d(x,y)$
+  for which every colour of $hx$ is a colour of $x$. The symmetries are the permutations that preserve
+  all labels and colours. A relational entity is admitted if and only if it is symmetric and [[pinning|pinned
+  down]] by finitely many individuals. Evaluation is at the identity. {{names}}
 meets:
   one-object-action-model:
-    when: {names: uniform}
-    text: >-
-      There is one object, by definition.
+    when:
+      names: uniform
+    text: There is one object, by definition.
   infinitely-many-individuals:
-    when: {names: uniform}
-    text: >-
-      By definition.
+    when:
+      names: uniform
+    text: By definition.
   infinitely-many-individuals-everywhere:
-    when: {names: uniform}
-    text: >-
-      There is one object, with infinitely many individuals.
+    when:
+      names: uniform
+    text: There is one object, with infinitely many individuals.
   bounded-rank-on-finite-sets-everywhere:
-    when: {names: uniform}
-    text: >-
-      There is one object, and the condition holds at it.
+    when:
+      names: uniform
+    text: There is one object, and the condition holds at it.
   symmetric-domains:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      By definition the admitted entities are symmetric and pinned down by finitely many
-      individuals, and the symmetries are themselves arrows.
+      By definition the admitted entities are symmetric and pinned down by finitely many individuals,
+      and the symmetries are themselves arrows.
   finitely-pinned-domains:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      By definition the domains hold exactly the symmetric entities pinned down by a finite set
-      of individuals; arrows agreeing on such a set transport the entity alike, since they still
-      agree on it after any further arrow.
+      By definition the domains hold exactly the symmetric entities pinned down by a finite set of individuals;
+      arrows agreeing on such a set transport the entity alike, since they still agree on it after any
+      further arrow.
   construction-individuals:
-    when: {names: uniform}
-    text: >-
-      The individuals are the points on which the arrows act.
+    when:
+      names: uniform
+    text: The individuals are the points on which the arrows act.
   invariant-codomain-intensions:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      An intension whose extension at an arrow depends only on the arrow's target is pinned down
-      by the empty set, and it is symmetric when its values are closed under the symmetries.
-      Identity of entities is literal.
+      An intension whose extension at an arrow depends only on the arrow's target is pinned down by the
+      empty set, and it is symmetric when its values are closed under the symmetries. Identity of entities
+      is literal.
   finite-extension-properties-everywhere:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      The property that holds, at every arrow, of the properties with finite extension there
-      depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
-      admitted. Identity is literal.
+      The property that holds, at every arrow, of the properties with finite extension there depends only
+      on the target of the arrow, and the symmetries preserve finiteness; so it is admitted. Identity
+      is literal.
   infinitely-many-propositions:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ
-      for different pairs of individuals that share a colour.
+      The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for different
+      pairs of individuals that share a colour.
   infinitely-many-propositions-everywhere:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ
-      for different pairs of individuals that share a colour.
+      The propositions "$x$ and $y$ are sent to one individual" are admitted, and they differ for different
+      pairs of individuals that share a colour.
   pin-amalgamation:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Pins are finite. Copy the second pin over the common part by a symmetry, each copied
-      individual keeping its colours, with labels between the copy and the rest of the first pin
-      that have the required parity and are as large as both prescriptions need. The two
-      prescriptions then lower labels and shrink colours together, and extend to one arrow.
+      Pins are finite. Copy the second pin over the common part by a symmetry, each copied individual
+      keeping its colours, with labels between the copy and the rest of the first pin that have the required
+      parity and are as large as both prescriptions need. The two prescriptions then lower labels and
+      shrink colours together, and extend to one arrow.
   bounded-rank-on-finite-sets:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Let $r_N(h)$ be the total amount by which $h$ lowers the labels of the pairs from $N$, a
-      merged pair having label $0$, plus the number of colours lost by members of $N$. It is
-      bounded and never decreases. If a further arrow does not raise it, the two arrows give the
-      members of $N$ the same labels and colours, so they agree on $N$ up to a symmetry.
+      Let $r_N(h)$ be the total amount by which $h$ lowers the labels of the pairs from $N$, a merged
+      pair having label $0$, plus the number of colours lost by members of $N$. It is bounded and never
+      decreases. If a further arrow does not raise it, the two arrows give the members of $N$ the same
+      labels and colours, so they agree on $N$ up to a symmetry.
   settling-arrows:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Take an arrow of greatest rank on $N$, in the sense of bounded-rank-on-finite-sets. Every
-      later arrow has the same rank, so it agrees with it on $N$ up to a symmetry.
+      Take an arrow of greatest rank on $N$, in the sense of bounded-rank-on-finite-sets. Every later
+      arrow has the same rank, so it agrees with it on $N$ up to a symmetry.
   retractable-means-actual-pattern:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Take $N^{\prime}=N$. If a further arrow restores $N$, no label of a pair from $N$ was
-      lowered and no member of $N$ lost a colour, so some symmetry agrees with the arrow on $N$.
+      Take $N^{\prime}=N$. If a further arrow restores $N$, no label of a pair from $N$ was lowered and
+      no member of $N$ lost a colour, so some symmetry agrees with the arrow on $N$.
   section-arrows:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Let $\sigma$ be a symmetry that carries $T$ to a set disjoint from $N$, in fresh classes,
-      with large odd labels between it and $N$. Let $k^{\prime}$ agree with $k$ on $N$ and send
-      $\sigma(t)$ to $t$ for $t$ in $T$. This raises no label if the labels between $\sigma[T]$
-      and $N$ are large enough, and it keeps the colours of $T$, so it extends to an arrow.
+      Let $\sigma$ be a symmetry that carries $T$ to a set disjoint from $N$, in fresh classes, with large
+      odd labels between it and $N$. Let $k^{\prime}$ agree with $k$ on $N$ and send $\sigma(t)$ to $t$
+      for $t$ in $T$. This raises no label if the labels between $\sigma[T]$ and $N$ are large enough,
+      and it keeps the colours of $T$, so it extends to an arrow.
   disjoint-persistent-propositions:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      For an individual $a$ with the colours $0$ and $1$, that $a$ has only the colour $0$, and
-      that $a$ has only the colour $1$. Colours can only be lost, and never all of them.
+      For an individual $a$ with the colours $0$ and $1$, that $a$ has only the colour $0$, and that $a$
+      has only the colour $1$. Colours can only be lost, and never all of them.
   moved-instances: >-
-    Fix an individual $a$ and let $F$ be the property of having an even label to $a$, which
-    excludes $a$ itself. We may suppose that $a$ is in $N$. Some arrow $h$ sends the members of
-    $N$ to different individuals with label $1$ to one another and with the same colours, so
-    that no other member of $N$ goes into the class of $h(a)$. An instance $y$ of $F$ at $h$ is
-    in that class and is not in $h[N]$, and another individual has the same colours and the same
-    labels to $h[N]$; a symmetry fixing $h[N]$ carries $y$ to it. (When the names are glued the
-    model has the same true pure sentences as this one.)
+    Fix an individual $a$ and let $F$ be the property of having an even label to $a$, which excludes $a$
+    itself. We may suppose that $a$ is in $N$. Some arrow $h$ sends the members of $N$ to different individuals
+    with label $1$ to one another and with the same colours, so that no other member of $N$ goes into
+    the class of $h(a)$. An instance $y$ of $F$ at $h$ is in that class and is not in $h[N]$, and another
+    individual has the same colours and the same labels to $h[N]$; a symmetry fixing $h[N]$ carries $y$
+    to it. (When the names are glued the model has the same true pure sentences as this one.)
   no-atoms-anywhere:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Given an arrow in a proposition pinned down by $N$, take two individuals outside $N$ with
-      one and the same single colour and with large labels to each other and to $N$. An arrow
-      with the same values on $N$ may merge them or not, so the proposition that they are merged
-      divides the given one.
+      Given an arrow in a proposition pinned down by $N$, take two individuals outside $N$ with one and
+      the same single colour and with large labels to each other and to $N$. An arrow with the same values
+      on $N$ may merge them or not, so the proposition that they are merged divides the given one.
   full-continuum-everywhere:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Fix an individual $a$, and for each set $A$ of positive integers let $d_A$ be the property
-      of having a label in $A$ to $a$. These are continuum many and are fixed by the symmetries
-      fixing $a$, so every set of $k$-tuples of them is the extension of an admitted relation
-      pinned down by $a$.
+      Fix an individual $a$, and for each set $A$ of positive integers let $d_A$ be the property of having
+      a label in $A$ to $a$. These are continuum many and are fixed by the symmetries fixing $a$, so every
+      set of $k$-tuples of them is the extension of an admitted relation pinned down by $a$.
   movable-outputs: >-
-    Let the finite set $N$ pin $S$ down. As the structure is generic, there are individuals
-    $a,b$ outside $N$ with the same colours and the same labels to the members of $N$, and a
-    symmetry that fixes $N$ and exchanges them. (When the names are glued the model has the same
-    true pure sentences as this one.)
+    Let the finite set $N$ pin $S$ down. As the structure is generic, there are individuals $a,b$ outside
+    $N$ with the same colours and the same labels to the members of $N$, and a symmetry that fixes $N$
+    and exchanges them. (When the names are glued the model has the same true pure sentences as this one.)
   exchangeable-classes: >-
-    $E$ is a class $K$ of the relation of having an even label, disjoint from $P$. $g$ moves the
-    members of $S$ outside $P$ out of $S$ within their classes; $f$ is the identity on $S$ and
-    sends the members of $g[S]$ outside $P$ to individuals outside $K$ with label $1$ to one
-    another and to all members of $S$, which is allowed since labels may fall; $g'$ fixes $P$
-    and these images and sends some member of $K$ to an individual of another class with the
-    same colours and the same labels to them. All these exist because the structure is generic.
-    (When the names are glued the model has the same true pure sentences as this one.)
+    $E$ is a class $K$ of the relation of having an even label, disjoint from $P$. $g$ moves the members
+    of $S$ outside $P$ out of $S$ within their classes; $f$ is the identity on $S$ and sends the members
+    of $g[S]$ outside $P$ to individuals outside $K$ with label $1$ to one another and to all members
+    of $S$, which is allowed since labels may fall; $g'$ fixes $P$ and these images and sends some member
+    of $K$ to an individual of another class with the same colours and the same labels to them. All these
+    exist because the structure is generic. (When the names are glued the model has the same true pure
+    sentences as this one.)
   pure-named-constant:
-    when: {names: uniform}
+    when:
+      names: uniform
     text: >-
-      Every relational constant denotes the universal relation of its type, which is the top
-      element.
+      Every relational constant denotes the universal relation of its type, which is the top element.
+arguments:
+  - id: case-uniform
+    when:
+      names: uniform
+    choice: uses
+    holds:
+      - analytic-necessitism
+      - necessary-rigid-rigidity-r
+      - no-contingency-signature-r
+      - necessary-boolean-completeness-r
+    fails:
+      - necessary-weakly-rigid-weak-rigidity-r
+    writeup: coloured-pair-labels-with-uniform-names
+    text: >-
+      The construction verifies Analytic Necessitism, □Rigid Rigidity, No Contingency (signature Σ), □Boolean
+      Completeness. It refutes □Weakly Rigid Weak Rigidity.
+  - id: case-glued
+    when:
+      names: glued
+    choice: uses
+    holds:
+      - analytic-necessitism
+      - logical-necessity-r
+      - necessary-rigid-rigidity-r
+      - necessary-boolean-completeness-r
+    fails:
+      - necessary-weakly-rigid-weak-rigidity-r
+    writeup: coloured-pair-labels-with-uniform-names
+    text: >-
+      The construction verifies Analytic Necessitism, Logical Necessity, □Rigid Rigidity, □Boolean Completeness.
+      It refutes □Weakly Rigid Weak Rigidity.
+  - id: no-transversal
+    when:
+      names: uniform
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - transversal-r
+    text: >-
+      At type $e$, as in [[decreasing-pair-labels]]. Suppose a property $\Phi$ of properties, with finite
+      pin $P$, holds of exactly one property from each coextension class. Let $C$ be a class of the relation
+      "identical or with an even label" that is disjoint from $P$; it is the extension of some property,
+      namely that of being in the class of $c$, for a member $c$ of $C$. Let $Y$ be the property with
+      extension $C$ of which $\Phi$ holds. Every symmetry that fixes $P$ and maps $C$ to itself fixes
+      $Y$, since it carries $Y$ to a property with extension $C$ of which $\Phi$ holds. Let $S\supseteq
+      P$ be a finite pin of $Y$. Some symmetry $g$ of this kind carries $S\setminus P$ to a set disjoint
+      from $S$, each member to one with the same colours and in the same class; so $S^{\prime}=g[S]$ is
+      also a pin of $Y$. Let $h$ fix $S$ and send the members of $S^{\prime}\setminus P$ to new individuals,
+      with their colours, that have label $1$ to one another and to $S$ and lie outside $C$. This raises
+      no label, so it extends to an arrow. As $h$ is the identity on $S$, the extension of $Y$ at $h$
+      is $C$. No member of $h[S^{\prime}]$ is in $C$, so some individual outside $C$ has the same colours
+      as $c$ and the same labels to $h[S^{\prime}]$, and there is a symmetry $k$ that fixes $h[S^{\prime}]$
+      and does not map $C$ to itself. Since $k\circ h$ agrees with $h$ on $S^{\prime}$, the extension
+      of $Y$ at $k\circ h$ is $C$; by symmetry it is $k[C]$, a contradiction.
+  - id: merged-parameters
+    when:
+      names: uniform
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - rigid-power-r
+    text: >-
+      A variant of the argument in the write-up of [[decreasing-pair-labels]] that does not need all individuals
+      to be mergeable. Write $d(x,y)$ for the label of $x$ and $y$, with $d(x,x)=0$. For individuals $u,v$
+      let $F_{u,v}$ be the relation that holds of $x,y$ when $d(x,u)\le2$ and $d(y,v)\le2$, and $D_u$
+      the relation that holds of $x,x$ when $d(x,u)\le2$ (so at an arrow $k$ with $k(u),k(v)$ for $u,v$).
+      They are rigid. They persist, since labels only decrease. Given a relation with finite pin $S\ni
+      u,v$ that necessarily holds of all pairs in $F_{u,v}$, and a pair $(x,y)$ in the extension at $k$,
+      take new individuals $x^{\prime},y^{\prime}$ with the colours of $x$ and $y$, with label $2$ to
+      $u$ and to $v$ respectively, and with otherwise large labels. An arrow agreeing with $k$ on $S$
+      sends them to $x$ and $y$; so the given relation holds of $(x,y)$ at $k$. The same goes for $D_u$,
+      with one new individual, and transports of these relations are relations of the same kinds. Now
+      let $b,c$ share a colour and have $d(b,c)=4$, and let $k$ be any arrow with $k(b)=k(c)=q$. *Claim:*
+      no rigid $C\le F_{b,c}$ has $k\cdot C=D_q$. Suppose $C$ does, and let $T\ni b,c$ be a finite pin
+      of $C$. (1) If $(x,y)$ is in the extension of $C$ and $x\ne y$, then $x$ and $y$ are in $T$. Otherwise
+      some arrow agrees with $k$ on $T$ and sends $x$ and $y$ to different individuals, a member of the
+      pair outside $T$ being sent to a new one; the transport of $C$ along it is $D_q$, and by persistence
+      holds of two different individuals. (2) Let $g$ be an arrow that keeps the colours of the members
+      of $T$ and sends them to different individuals, with $d(gb,gc)=3$ and all other labels $1$. Let
+      $Z$ be the relation whose extension at an arrow $l$ consists of the pairs $(x,x)$ and the pairs
+      from $l[T]$. It necessarily holds of the pairs in $C$, by (1), so $C\le Z$. Hence a pair in the
+      extension of $C$ at $g$ is from $g[T]$ or is of the form $(z,z)$. In the latter case $d(z,gb)\le2$
+      and $d(z,gc)\le2$, and these labels are not both $2$, since $d(gb,gc)$ is odd; so one of them is
+      at most $1$. (3) At the target of $g$ let $Z^{\prime}$ hold, at an arrow $l$, of the pairs from
+      $l[g[T]]$ and of the pairs $(z,z)$ with $d(z,lgb)\le1$ or $d(z,lgc)\le1$. By (2) it necessarily
+      holds of all pairs in the extension of $g\cdot C$, which is rigid, so $g\cdot C\le Z^{\prime}$.
+      (4) Let $a^{\prime}$ be an arrow that fixes $q$ and sends the members of $k[T]$ to different individuals
+      with label $1$ to one another and the same colours, and let $a$ be an arrow with $a(g(t))=a^{\prime}(k(t))$
+      for $t\in T$; it raises no label and adds no colour, as different members of $g[T]$ have label at
+      least $1$. Then $a\circ g$ and $a^{\prime}\circ k$ agree on $T$, so $(ag)\cdot C=(a^{\prime}k)\cdot
+      C=a^{\prime}\cdot D_q=D_q$. But there is $z$ outside the finite set $a[g[T]]$ with $d(z,q)=2$, and
+      $(z,z)$ is in $D_q$ and not in the extension of $Z^{\prime}$ at $a$, a contradiction. This proves
+      the claim. Finally let $\Psi$ be the property of binary relations that holds, at an arrow $k$ with
+      $k(b)=k(c)$, of all relations but $D_{k(b)}$, and at every other arrow of all relations. It is symmetric
+      and pinned down by $b,c$. By the claim it necessarily holds of every rigid relation that entails
+      $F_{b,c}$. But at an arrow $k$ that merges $b$ and $c$ into $q$, $D_q$ is a rigid relation that
+      entails $k\cdot F_{b,c}=F_{q,q}$. So the property of being a rigid relation that entails $F_{b,c}$
+      does not entail $\Psi$, and it is not rigid, although $F_{b,c}$ is.
+  - id: powers-of-constant-relations
+    when:
+      names: uniform
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - second-order-analytic-necessitism
+    text: >-
+      The structures given in the write-up for Analytic Necessitism also have represented powers. There
+      is no real number structure at types $e$ and $t$. At any other type the numbers and reals are relations
+      $d_A$, for sets $A$ of natural numbers, that have the same extension at every arrow, closed under
+      the symmetries. For each set $T$ of $k$-tuples of sets of natural numbers let $\hat T$ be the relation
+      that holds, at every arrow, of the tuples $(d_{A_1},\dots,d_{A_k})$ with $(A_1,\dots,A_k)$ in $T$,
+      and let $\mathcal P_k$ hold, at every arrow, of all these relations $\hat T$. All of these are fixed
+      by every arrow, so they are admitted, with empty pin, and are rigid. At every arrow a $k$-ary relation
+      agrees on the numbers and reals with one of the $\hat T$. So $\mathcal P_k$ is a represented power
+      of arity $k$.
+  - id: same-pure-sentences
+    when:
+      names: glued
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    writeup: coloured-pair-labels-with-uniform-names
+    holds:
+      - necessary-grz
+      - necessary-atomlessness
+      - necessary-axiom-of-infinity-e
+      - second-order-analytic-necessitism
+    fails:
+      - intensional-choice-r
+      - transversal-r
+      - rigid-power-r
+    text: >-
+      This model has the same true pure sentences as the version in which the constants denote universal
+      relations and one individual, its complete pure theory being retained when the constants are interpreted
+      by compactness. Each of these principles is pure, or a schema all of whose instances are pure, and
+      is settled in that version by the conditions it meets and by its own arguments: Grz by the bounded
+      rank on finite sets, Atomlessness by the absence of atoms, the Axiom of Infinity by the infinitely
+      many individuals, Second-Order Analytic Necessitism by the constant relations, and the failures
+      of Intensional Choice, Transversal and Rigid Power by the moved instances, the classes of the relation
+      "identical or with an even label", and the merged parameters.

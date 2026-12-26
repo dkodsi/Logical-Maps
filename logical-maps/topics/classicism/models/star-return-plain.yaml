@@ -1,191 +1,728 @@
 id: star-return-plain
 name: Descending maps on three-point stars
+group: priorities-with-maps-on-points
+settings:
+  markers: plain
+parameters:
+  markers:
+    text: >-
+      Whether there is a second object, how the arrows from it are compared, and whether there are markers.
+    generate: true
+    values:
+      plain:
+        label: with a base object
+        text: >-
+          There is a second object $r$, with one individual, an infinite sequence of arrows to $q$ and
+          an arrow $j$ back; going out and coming back is the identity ([[loops-and-returns|a retraction]]).
+          An entity at $r$ consists of an arbitrary extension there and a sequence of sets $V_0,V_1,\dots$
+          of tuples of entities at $q$, taken modulo a nonprincipal ultrafilter on the indices. An entity
+          at $q$ has, besides its table, an arbitrary entity of $r$ as a second component, to which $j$
+          leads. The $n$-th arrow from $r$ takes an entity to the one whose table is $V_n$ everywhere
+          and whose second component is the original entity. The evaluation point is $r$.
+      marked:
+        label: with a base object and markers
+        text: >-
+          At $q$ there are also markers. Fix uncountably many copies of the integers, whose members are
+          called labels; a *marker* is an infinite sequence of labels. An arrow at $q$ may also delete
+          all but finitely many markers; a table may depend on finitely many markers only, and its sets
+          must be fixed by every permutation of the labels that permutes the copies, translates each copy,
+          and fixes the labels in those of its markers that survive. The sets $V_n$ must be fixed by all
+          these permutations. There is a second object $r$, with one individual, an infinite sequence
+          of arrows to $q$ and an arrow $j$ back; going out and coming back is the identity ([[loops-and-returns|a
+          retraction]]). An entity at $r$ consists of an arbitrary extension there and a sequence of sets
+          $V_0,V_1,\dots$ of tuples of entities at $q$, taken modulo a nonprincipal ultrafilter on the
+          indices. An entity at $q$ has, besides its table, an arbitrary entity of $r$ as a second component,
+          to which $j$ leads. The $n$-th arrow from $r$ takes an entity to the one whose table is $V_n$
+          everywhere and whose second component is the original entity. The evaluation point is $r$.
+      cofinite:
+        label: with a base object and markers, cofinite comparison
+        text: >-
+          At $q$ there are also markers. Fix uncountably many copies of the integers, whose members are
+          called labels; a *marker* is an infinite sequence of labels. An arrow at $q$ may also delete
+          all but finitely many markers; a table may depend on finitely many markers only, and its sets
+          must be fixed by every permutation of the labels that permutes the copies, translates each copy,
+          and fixes the labels in those of its markers that survive. The sets $V_n$ must be fixed by all
+          these permutations. There is a second object $r$, with one individual, an infinite sequence
+          of arrows to $q$ and an arrow $j$ back; going out and coming back is the identity ([[loops-and-returns|a
+          retraction]]). An entity at $r$ consists of an arbitrary extension there and a sequence of sets
+          $V_0,V_1,\dots$ of tuples of entities at $q$, taken modulo the finite sets of indices. An entity
+          at $q$ has, besides its table, an arbitrary entity of $r$ as a second component, to which $j$
+          leads. The $n$-th arrow from $r$ takes an entity to the one whose table is $V_n$ everywhere
+          and whose second component is the original entity. The evaluation point is $r$.
+      single:
+        label: one object
+        text: There are no other objects. The evaluation point is the identity at $q$.
+      cohen:
+        label: one object, Boolean-valued
+        text: >-
+          There are no other objects, and the evaluation point is the identity at $q$. The model is built
+          in the symmetric Boolean-valued interpretation used for [[cohen-classes-on-priority-profiles]]:
+          the sets in a table are Boolean-valued, the points, functions, words and ultrafilter are taken
+          from the ground model, and each table must be fixed by the permutations of the labels of that
+          interpretation that fix each member of some countable set of them.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - Original construction (Returns on three-point stars). OpenAI Codex, prompted by Daniel Kodsi, independent
-    mathematical review, 24 December 2026
-  - Original construction (Descending maps on three-point stars). OpenAI Codex, prompted by Daniel Kodsi,
-    independent mathematical review, 24 December 2026
-  - Original construction (Descending stars over Cohen forcing). OpenAI Codex, prompted by Daniel Kodsi,
-    independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Returns on three-point stars). OpenAI Codex, prompted by Daniel Kodsi, independent
+      mathematical review, 24 December 2026
+    - >-
+      Original construction (Descending maps on three-point stars). OpenAI Codex, prompted by Daniel Kodsi,
+      independent mathematical review, 24 December 2026
+    - >-
+      Original construction (Descending stars over Cohen forcing). OpenAI Codex, prompted by Daniel Kodsi,
+      independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, A retraction over the descending maps, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Suppressing the entrance atoms, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Descending maps with three-point stars, 24 December 2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Descending maps in the Cohen interpretation, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, A retraction over the descending maps, 24 December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, Suppressing the entrance atoms, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Descending maps with three-point stars, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Descending maps in the Cohen interpretation, 24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 sigma_scope: any Σ
 purpose: >-
-  Uses the priorities of [[ordinal-priority-cofinite-full]] with an ultrafilter, and functions
-  that move points downward in place of those of [[priority-rows-on-mate-reflecting-maps]].
-  Designed to combine □Finite Weak Rigidity with the failure of □Finite Inextensibility, here
-  together with Functional Choice and Strong Actuality, which come from an object placed in
-  front with an arrow back to it. In the variants with markers the choice principles are not
-  necessary; the variant with one object has □Grz; and in the Boolean-valued one there are no
-  real number structures, so Second-Order Analytic Necessitism holds.
-group: returns-on-three-point-stars
-settings:
-  markers: plain
-arguments: []
+  Uses the priorities of [[ordinal-priority-cofinite-full]] with an ultrafilter, and functions that move
+  points downward in place of those of [[priority-rows-on-mate-reflecting-maps]]. Designed to combine
+  □Finite Weak Rigidity with the failure of □Finite Inextensibility, here together with Functional Choice
+  and Strong Actuality, which come from an object placed in front with an arrow back to it. In the variants
+  with markers the choice principles are not necessary; the variant with one object has □Grz; and in the
+  Boolean-valued one there are no real number structures, so Second-Order Analytic Necessitism holds.
+definition: >-
+  Take a well-ordered sequence of $\omega_1$ blocks of four points each. In a block the points are, in
+  order, an isolated point, the centre of a star, and the two tips of that star; two points are *adjacent*
+  when they are the centre and a tip of the same star. The object $q$ has these points as its individuals.
+  An arrow from $q$ to itself is a function $h$ on the points together with a word. The function must
+  never send a point to a later one, and may send two points to adjacent points only if they were adjacent.
+  A word is a finite sequence of letters $(i,n)$, with $i$ a countable ordinal, its *priority*, and $n$
+  a natural number, its *column*; it has the effect of its first letter of least priority. Functions and
+  words are composed independently.
+
+
+  An entity of relational type at $q$ is given by a table, which assigns to each arrow a set of tuples
+  of entities. It must be [[pinning|finitely pinned]]: for some finite set of points, the set assigned
+  to a word and a function depends only on the word and on the values of the function on those points.
+  Above some priority the set at $(i,n)$ and $h$ must be the set at the empty word and $h$. Two tables
+  give the same entity when they agree at the empty word and, for each priority separately, at almost
+  all columns according to a fixed nonprincipal ultrafilter, in each case for all functions $h$ at once.
+  So this is not literally an [[action-model|action model]].
+
+
+  {{markers}}
+
+
+  Relational constants denote top, and individual constants denote one individual fixed by all arrows.
 meets:
   finite-extension-properties-everywhere:
-    when: {markers: [plain, marked, cofinite, single]}
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+        - single
     text: >-
-      At $r$ every set of tuples is an actual extension. At $q$ the set of properties with
-      finite actual extension is fixed by all the symmetries, so it is one. Singletons are
-      actual extensions, so identity is literal.
+      At $r$ every set of tuples is an actual extension. At $q$ the set of properties with finite actual
+      extension is fixed by all the symmetries, so it is one. Singletons are actual extensions, so identity
+      is literal.
   infinitely-many-individuals-everywhere:
-    when: {markers: single}
-    text: >-
-      There is one object, whose individuals are the infinitely many points.
+    when:
+      markers: single
+    text: There is one object, whose individuals are the infinitely many points.
   infinitely-many-propositions-everywhere:
-    when: {markers: [cofinite, single]}
+    when:
+      markers:
+        - cofinite
+        - single
     text: >-
-      Checked for the ways in which tables are compared here. At $q$: for each priority, one
-      true at that priority only. At $r$, when there is one: for each infinite and
-      coinfinite set of indices, one true at the arrows with those indices; two of these are
-      the same only if the sets differ finitely.
+      Checked for the ways in which tables are compared here. At $q$: for each priority, one true at that
+      priority only. At $r$, when there is one: for each infinite and coinfinite set of indices, one true
+      at the arrows with those indices; two of these are the same only if the sets differ finitely.
   infinitely-many-individuals-eventually-everywhere:
-    when: {markers: [plain, marked, cofinite]}
-    text: >-
-      Both objects have an arrow to $q$, which has infinitely many individuals.
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    text: Both objects have an arrow to $q$, which has infinitely many individuals.
   infinitely-many-propositions-eventually-everywhere:
-    when: {markers: [plain, marked, cofinite]}
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
     text: >-
-      Both objects have an arrow to $q$, which has infinitely many propositions: for each
-      priority, one true at that priority only.
+      Both objects have an arrow to $q$, which has infinitely many propositions: for each priority, one
+      true at that priority only.
   finitely-many-individuals-somewhere:
-    when: {markers: [plain, marked, cofinite]}
-    text: >-
-      There is one individual at $r$.
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    text: There is one individual at $r$.
   finitely-many-propositions-somewhere:
-    when: {markers: [plain, marked]}
+    when:
+      markers:
+        - plain
+        - marked
     text: >-
-      A proposition at $r$ has an actual truth value and a truth value at each arrow to $q$,
-      the latter compared modulo an ultrafilter; so there are four.
+      A proposition at $r$ has an actual truth value and a truth value at each arrow to $q$, the latter
+      compared modulo an ultrafilter; so there are four.
   no-atoms-anywhere:
-    when: {markers: [single, cohen]}
+    when:
+      markers:
+        - single
+        - cohen
     text: >-
-      Checked for tables compared in almost all columns, and for Boolean values. Let $p$
-      be true (or have a value other than $0$) at a word and a function $h$, and let $z$
-      be an isolated point, not the least, outside a finite set of points on which $p$
-      depends. Changing $h$ at $z$ alone, to send $z$ to itself or to the least point,
-      gives an admitted function at which $p$ is still true (or has the same value). So
-      $p$ is split by the proposition that $z$ is fixed.
+      Checked for tables compared in almost all columns, and for Boolean values. Let $p$ be true (or have
+      a value other than $0$) at a word and a function $h$, and let $z$ be an isolated point, not the
+      least, outside a finite set of points on which $p$ depends. Changing $h$ at $z$ alone, to send $z$
+      to itself or to the least point, gives an admitted function at which $p$ is still true (or has the
+      same value). So $p$ is split by the proposition that $z$ is fixed.
   full-continuum-everywhere:
-    when: {markers: [plain, marked, cofinite, single]}
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+        - single
     text: >-
-      Checked for the ways in which tables are compared here. At $q$ let $D$ consist of the
-      propositions true just at the priorities in a subset of a fixed countable set,
-      whatever the function and the surviving markers, and false at $r$. All the symmetries
-      fix them, so every set of $k$-tuples from $D$ is an actual extension. At $r$ every set
-      of tuples is an actual extension, and the properties of propositions that hold after
-      every arrow to $q$ of just one member of that $D$ are continuum many.
+      Checked for the ways in which tables are compared here. At $q$ let $D$ consist of the propositions
+      true just at the priorities in a subset of a fixed countable set, whatever the function and the
+      surviving markers, and false at $r$. All the symmetries fix them, so every set of $k$-tuples from
+      $D$ is an actual extension. At $r$ every set of tuples is an actual extension, and the properties
+      of propositions that hold after every arrow to $q$ of just one member of that $D$ are continuum
+      many.
   actual-world-regained-at-a-loss:
-    when: {markers: [plain, marked, cofinite]}
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
     text: >-
-      At $r$ let $a$ be true there and have every $V_n$ empty. After an arrow to $q$ let $v$
-      be the proposition whose table is true everywhere and whose second component is empty.
-      The arrow $j$ is the only way in which $a$ becomes true again, and there $v$ has become
-      empty.
+      At $r$ let $a$ be true there and have every $V_n$ empty. After an arrow to $q$ let $v$ be the proposition
+      whose table is true everywhere and whose second component is empty. The arrow $j$ is the only way
+      in which $a$ becomes true again, and there $v$ has become empty.
   full-actual-extensions-everywhere:
-    when: {markers: single}
+    when:
+      markers: single
     text: >-
-      The only object is $q$, where any set of tuples is the extension, at every arrow, of an
-      entity with empty pin.
+      The only object is $q$, where any set of tuples is the extension, at every arrow, of an entity with
+      empty pin.
   uniform-well-orders:
-    when: {markers: single}
+    when:
+      markers: single
     text: >-
-      For each type, the constant table: at every arrow, one fixed well-order of the domain at
-      the arrow's target. Its pin is empty.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target. Its pin is empty.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join:
-    when: {markers: [single, cohen]}
+    when:
+      markers:
+        - single
+        - cohen
     text: >-
-      At the evaluation object $q$, let $e_0,e_1,\dots$ be the isolated points, other than the
-      least point, of the first infinitely many blocks, in order, and let $p_n$ be true at the
-      functions, with any word, that move $e_{2n}$ but no earlier $e_i$. A proposition $z$
-      entailed by every $p_n$ has a finite pin; for some $m$ it does not contain $e_i$ for
-      $i>2m$, and then a function that moves $e_{2m+1}$ and fixes every other point of the pin
-      agrees on the pin with one that moves $e_{2m+2}$ instead, so $z$ is true at it. Let $r$
-      be true at the functions that move $e_{2m+1}$ but no earlier $e_i$. In the
-      Boolean-valued version these propositions take only the values zero and one. All are
-      fixed by every permutation. The symmetries and the restrictions on tables do not affect
-      these propositions, so the property that holds of just the $p$'s, and the pairing with
-      numerals, continued unchanged wherever those restrictions require, are admitted.
+      At the evaluation object $q$, let $e_0,e_1,\dots$ be the isolated points, other than the least point,
+      of the first infinitely many blocks, in order, and let $p_n$ be true at the functions, with any
+      word, that move $e_{2n}$ but no earlier $e_i$. A proposition $z$ entailed by every $p_n$ has a finite
+      pin; for some $m$ it does not contain $e_i$ for $i>2m$, and then a function that moves $e_{2m+1}$
+      and fixes every other point of the pin agrees on the pin with one that moves $e_{2m+2}$ instead,
+      so $z$ is true at it. Let $r$ be true at the functions that move $e_{2m+1}$ but no earlier $e_i$.
+      In the Boolean-valued version these propositions take only the values zero and one. All are fixed
+      by every permutation. The symmetries and the restrictions on tables do not affect these propositions,
+      so the property that holds of just the $p$'s, and the pairing with numerals, continued unchanged
+      wherever those restrictions require, are admitted.
   countable-family-without-join-somewhere:
-    when: {markers: [plain, marked, cofinite]}
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
     text: >-
-      At $q$, let $e_0,e_1,\dots$ be the isolated points, other than the least point, of the
-      first infinitely many blocks, in order, and let $p_n$ be true at the functions, with any
-      word, that move $e_{2n}$ but no earlier $e_i$. A proposition $z$ entailed by every $p_n$
-      has a finite pin; for some $m$ it does not contain $e_i$ for $i>2m$, and then a function
-      that moves $e_{2m+1}$ and fixes every other point of the pin agrees on the pin with one
-      that moves $e_{2m+2}$ instead, so $z$ is true at it. Let $r$ be true at the functions
-      that move $e_{2m+1}$ but no earlier $e_i$. The symmetries and the restrictions on tables
-      do not affect these propositions, so the property that holds of just the $p$'s, and the
-      pairing with numerals, continued unchanged wherever those restrictions require, are
+      At $q$, let $e_0,e_1,\dots$ be the isolated points, other than the least point, of the first infinitely
+      many blocks, in order, and let $p_n$ be true at the functions, with any word, that move $e_{2n}$
+      but no earlier $e_i$. A proposition $z$ entailed by every $p_n$ has a finite pin; for some $m$ it
+      does not contain $e_i$ for $i>2m$, and then a function that moves $e_{2m+1}$ and fixes every other
+      point of the pin agrees on the pin with one that moves $e_{2m+2}$ instead, so $z$ is true at it.
+      Let $r$ be true at the functions that move $e_{2m+1}$ but no earlier $e_i$. The symmetries and the
+      restrictions on tables do not affect these propositions, so the property that holds of just the
+      $p$'s, and the pairing with numerals, continued unchanged wherever those restrictions require, are
       admitted.
   intermediate-value-at-every-world:
-    when: {markers: cohen}
+    when:
+      markers: cohen
     text: >-
-      Fix a label, and let $b$ be the Boolean value that the first bit of the real assigned to
-      its class is one. The table with value $b$ at every arrow is pinned by the empty set and
-      fixed by the permutations that fix that label.
+      Fix a label, and let $b$ be the Boolean value that the first bit of the real assigned to its class
+      is one. The table with value $b$ at every arrow is pinned by the empty set and fixed by the permutations
+      that fix that label.
   supported-extensions-in-agreeing-universes:
-    when: {markers: [plain, single]}
+    when:
+      markers:
+        - plain
+        - single
     text: >-
-      At $q$ tables need only be finitely pinned, so one with the same entry everywhere is
-      admitted, and where there is an object $r$ the actual extension of its entities is
-      arbitrary. The group is trivial. Take the universe itself, or its ultrapower at the
-      ultrapowers of $q$ to which the arrows from $r$ lead; it has the same analytical truths.
+      At $q$ tables need only be finitely pinned, so one with the same entry everywhere is admitted, and
+      where there is an object $r$ the actual extension of its entities is arbitrary. The group is trivial.
+      Take the universe itself, or its ultrapower at the ultrapowers of $q$ to which the arrows from $r$
+      lead; it has the same analytical truths.
   finitely-many-actual-individuals:
-    when: {markers: [plain, marked, cofinite]}
-    text: >-
-      The evaluation object $r$ has one individual.
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    text: The evaluation object $r$ has one individual.
   finitely-many-actual-propositions:
-    when: {markers: [plain, marked]}
+    when:
+      markers:
+        - plain
+        - marked
     text: >-
-      A proposition at $r$ is given by a truth value there and one for almost all of the $V_n$
-      according to an ultrafilter, so there are four.
+      A proposition at $r$ is given by a truth value there and one for almost all of the $V_n$ according
+      to an ultrafilter, so there are four.
   finite-extension-properties-at-evaluation:
-    when: {markers: single}
+    when:
+      markers: single
     text: >-
-      Every set of tuples is an actual extension at the evaluation object, and identity is
-      literal there.
+      Every set of tuples is an actual extension at the evaluation object, and identity is literal there.
   infinitely-many-individuals:
-    when: {markers: single}
-    text: >-
-      The individuals are the points of the $\omega_1$ blocks.
+    when:
+      markers: single
+    text: The individuals are the points of the $\omega_1$ blocks.
   infinitely-many-propositions:
-    when: {markers: single}
+    when:
+      markers: single
     text: >-
-      For each countable ordinal $i$ there is the proposition true at the letters of priority
-      $i$.
+      For each countable ordinal $i$ there is the proposition true at the letters of priority $i$.
   real-number-structure-with-finite-rigidity:
-    when: {markers: single}
+    when:
+      markers: single
     text: >-
-      The type is $t$. For each set $A$ of natural numbers there is the proposition false at
-      the identity and true at the letters of just the priorities in $A$, among the first
-      infinitely many; it is constant above a bound, as required. Every set of tuples of these
-      propositions is an actual extension at the evaluation object. Finite Rigidity follows
-      from [[necessary-finite-weak-rigidity-r]], which is proved separately for this model.
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at the identity
+      and true at the letters of just the priorities in $A$, among the first infinitely many; it is constant
+      above a bound, as required. Every set of tuples of these propositions is an actual extension at
+      the evaluation object. Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]], which
+      is proved separately for this model.
   pure-truths-recur:
-    when: {markers: [single, cohen]}
+    when:
+      markers:
+        - single
+        - cohen
     text: >-
-      In the version `single`: There is only one object, and a closed pure sentence has the
-      same truth value at every arrow. In the version `cohen`: There is only one object, and a
-      closed pure sentence has the same Boolean value at every arrow.
+      In the version `single`: There is only one object, and a closed pure sentence has the same truth
+      value at every arrow. In the version `cohen`: There is only one object, and a closed pure sentence
+      has the same Boolean value at every arrow.
+arguments:
+  - id: pinning
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: three-point-stars-ordinal-priority
+    holds:
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - necessary-finite-inextensibility-r
+    text: >-
+      *□Finite Weak Rigidity at the object $q$ of the stars.* Let $P$ be weakly rigid there, let $S$ be
+      a finite set of whole blocks that includes the points on which $P$ depends, and write $e_v$ for
+      the function that sends $v$ to the least point and fixes all others. *Every instance $y$ of $P$
+      is fixed by $e_v$ for each $v$ outside $S$.* If $v$ is adjacent to $w$, choose an isolated point
+      $z$ above $w$, outside $S$, and let $X$ hold of everything except of $y$ when $z$ goes to $w$. When
+      $z$ goes to $w$, $v$ is not a value of the function, so $e_v$ changes nothing that results; so if
+      $e_v$ changes $y$, everything necessarily has $X$. But $P$ still holds of $y$ after some function
+      that fixes $S$ and sends $z$ to $w$. If $v$ is isolated, the same is shown with the help of the
+      star in its block: see the write-up. (With markers, one first shows in the same way that each $y$
+      is unchanged when all markers are deleted but the finitely many on which $P$ depends, and lets the
+      exceptions made here count only while those survive.) So all instances of $P$ depend only on $S$.
+      *Finiteness.* If there were infinitely many, take distinct $y_0,y_1,\dots$ and priorities $k<i$
+      above all the bounds, and let $X$ hold of everything except of $y_n$ after a letter $(i,n)$ and
+      a function that fixes $S$. As in [[ordinal-priority-cofinite-full]], each instance meets its exception
+      in at most one column, but $P$ does not entail $X$. *At $r$*, when there is such an object, one
+      uses the return in place of this: at the $n$-th arrow to $q$ omit everything that returns to a chosen
+      instance, a different one for each $n$. *□Finite Inextensibility fails at $q$.* The property that
+      holds at every arrow of the isolated points (and on return of the one individual) is infinite. Suppose
+      they all necessarily have $X$. Given any isolated point $y$ and any function $h$, choose an isolated
+      point $x$ above $y$ on which $X$ does not depend, and change $h$ so that $x$ goes to $y$. This does
+      not change $X$, so $X$ holds of $y$; one $x$ serves for countably many columns. So the property
+      is inextensible.
+  - id: isolation
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: descending-star-returns
+    fails:
+      - necessary-vicinity
+      - necessary-atomicity-t
+      - necessary-countable-boolean-completeness-t
+    text: >-
+      At $q$. *Vicinity.* Given a true proposition $p$, choose an isolated point $z$, not the least, on
+      which $p$ does not depend. Sending $z$ alone to the least point leaves $p$ true, but makes the truth
+      that $z$ is fixed, taken as false on return, impossible. *Atomicity (type $t$).* Let $c$ be true
+      at every arrow from $q$ to $q$ and false on return. Any nonempty proposition below it is divided
+      by whether such a $z$, on which it does not depend, is fixed. *Countable Boolean Completeness (type
+      $t$).* Let $z_0,z_1,\dots$ be distinct isolated points other than the least, and let $p_k$ say that
+      the first of them not to be fixed is $z_k$, false on return. An upper bound of the $p_k$ with $k$
+      even is true when just $z_k$ is moved, for $k$ even; since it depends on finitely many points, it
+      is also true when just $z_{k+1}$ is moved, for some even $k$. Its conjunction with the negation
+      of $p_{k+1}$ is a smaller upper bound.
+  - id: return
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    choice: uses
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    writeup: descending-star-returns
+    holds:
+      - functional-choice-r
+    text: >-
+      For each entity $a$ in the domain of the given relation at $r$ choose an output $Y_a$ to which it
+      is related. At $r$ let the operation take $a$ to $Y_a$. At the $n$-th arrow to $q$ let it take any
+      $b$ to what $Y_a$ becomes after that arrow, where $a$ is what $b$ becomes on return to $r$. The
+      sets so defined are fixed by all the permutations in question, since the return is. Applied to $a$,
+      this gives $Y_a$, at $r$ and after every arrow to $q$. So the operation is as Functional Choice
+      requires.
+  - id: ultrafilter-entrance
+    when:
+      markers:
+        - plain
+        - marked
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: descending-star-returns
+    holds:
+      - strong-actuality
+      - boolean-completeness-t
+    text: >-
+      The ultrafilter decides whether a proposition at $r$ is true at almost all the arrows to $q$ or
+      false at almost all; so there are four propositions at $r$, given by two independent truth values,
+      and Boolean Completeness (type $t$) holds. The proposition true at $r$ alone is a true atom. After
+      an arrow to $q$ it is the proposition true only on return to $r$, which is an atom at $q$. So it
+      is a true strong atom.
+  - id: case-plain
+    when:
+      markers: plain
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: descending-star-returns
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      At $r$ every set of tuples is an actual extension, and at $q$ every set may occur in a table. Choose
+      a well-order of each domain at each object. Let a relation have the one at $r$ as its actual extension
+      there, and the one at $q$ as its set at every arrow to $q$. After an arrow to $q$, its table has
+      this set at every arrow, and on returning it is the original relation. So it is necessarily a well-order.
+  - id: case-marked
+    when:
+      markers:
+        - marked
+        - cofinite
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    writeup: descending-star-returns
+    fails:
+      - necessary-relational-choice-r
+      - necessary-transversal-r
+      - necessary-intensional-choice-r
+    text: >-
+      The three principles fail at $q$, by the arguments used for marker cuts in [[ordinal-priority-cofinite-full]].
+      For a copy $b$ of the integers and an integer $k$ let $q_{b,k}$ be the proposition that the constant
+      marker with value $k$ in $b$ survives, false on return. *Intensional Choice.* The property that
+      holds at every arrow of all the $q_{b,k}$, and on return of everything, is necessarily instantiated;
+      after all markers are deleted, an extension must be fixed by all the permutations of labels, so
+      it does not contain exactly one of them. *Relational Choice.* Let $R$ relate each instantiated property
+      to its actual instances, and every other property to everything. A functional relation included
+      in it would be fixed by all permutations that fix some countable set of labels. For two copies $b$
+      and $c$ without labels in that set, one of these exchanges $b$ and $c$, fixing the property that
+      holds of just $q_{b,0}$ and $q_{c,0}$ but neither of the two. *Transversal.* No entity whose extension
+      is the set of all $q_{b,k}$ for one $b$ is fixed by the translation of $b$ by one: it would depend
+      only on markers without labels in $b$, and so be fixed by a permutation that exchanges $b$ with
+      another copy and moves its extension. But a property that picks out exactly one property from each
+      coextension class would, for some $b$, pick out one that is so fixed.
+  - id: cofinite-entrance
+    when:
+      markers: cofinite
+    choice: uses
+    holds:
+      - necessary-atoms-are-strong-atoms-r
+    writeup: star-return-cofinite-marked
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    text: >-
+      At $r$, an entity with infinitely many nonempty sets at the arrows to $q$ is not an atom, since
+      one can keep the sets with indices in one of two infinite parts. So the atoms at $r$ are the entities
+      with one instance at $r$ and none at the arrows to $q$, except finitely many. At $q$, an entity
+      whose table is not empty is divided by whether an isolated point is fixed on which it does not depend;
+      so the atoms at $q$ are the entities that are empty there and are atoms on return. So every arrow
+      takes an atom to an atom, and all atoms are strong atoms, at both objects.
+  - id: unpaired
+    when:
+      markers:
+        - single
+        - cohen
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: three-point-stars-ordinal-priority
+    fails:
+      - finite-inextensibility-r
+    text: >-
+      The property that holds at every arrow of the isolated points is infinite. Suppose that all isolated
+      points necessarily have $X$. For given isolated points $y_n$ and functions $h_n$, one for each column
+      at some priority, choose an isolated point $x$ above all the $y_n$ on which $X$ does not depend;
+      there is one, since there are uncountably many blocks. Change each $h_n$ so that $x$ goes to $y_n$.
+      This is allowed, since $y_n$ is below $x$ and is adjacent to nothing, and it does not change $X$.
+      So $X$ holds of $y_n$ in almost all columns. So the property entails $X$. No arrow changes the property,
+      so it is inextensible.
+  - id: local-frames
+    when:
+      markers: single
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: three-point-stars-ordinal-priority
+    holds:
+      - necessary-grz
+      - necessary-modal-dot-two
+    text: >-
+      *□Grz.* Let $p$ be true, and let $i$ be the least priority such that in almost all columns some
+      function makes $p$ true. In each of these columns choose such a function for which the images of
+      the finitely many points on which $p$ depends are least, in the lexicographic order. After such
+      an arrow $p$ is true. Later functions can only move these images down, so once $p$ is false at priority
+      $i$ or above it cannot become true again; and after a letter of lower priority it is false for good,
+      in almost all columns. *□.2.* Let $r$ be the function that sends every point to the least one; $r\circ
+      h=r$ for all $h$. If $p$ can become necessary, it is true at $r$ after $(0,n)$ for almost all $n$;
+      if it can become impossible, it is false there for almost all $n$. Not both are so. There is one
+      object, so both principles are necessary.
+  - id: cohen
+    when:
+      markers: cohen
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: three-point-stars-cohen
+    text: Countable support in the Cohen interpretation excludes a real structure.
+    holds:
+      - second-order-analytic-necessitism
+  - id: one-individual-at-the-base
+    when:
+      markers:
+        - plain
+        - marked
+        - cofinite
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - possible-infinity-e
+      - possible-infinity-t
+    fails:
+      - infinity-e
+    text: >-
+      There is one individual at $r$. At $q$ there are infinitely many individuals and infinitely many
+      propositions, and the properties with finite extension form an actual extension; so the finite cardinalities
+      there hold only of properties with finite extension, and both Axioms of Infinity hold at $q$. The
+      arrows to $q$ cannot all be omitted in testing necessity.
+  - id: four-propositions
+    when:
+      markers:
+        - plain
+        - marked
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - atomicity-r
+    fails:
+      - infinity-t
+    text: >-
+      *Propositions.* A proposition at $r$ has an actual truth value and a truth value at each arrow to
+      $q$, and the latter are compared modulo an ultrafilter. So there are four. *Atomicity.* Let $X\ne\bot$
+      be an entity of relational type at $r$. If it has an instance at $r$, the entity with that instance
+      alone, and empty at the arrows to $q$, is an atom below $X$. If not, its set $V_n$ is not empty
+      for almost all $n$. Choose a member of each of these, and let $V^{\prime}_n$ be the set of its images
+      under the permutations of labels (itself alone, if there are no markers). The entity given by these
+      sets is below $X$. It is an atom: a set preserved by the permutations contains all of $V^{\prime}_n$
+      or none, and the ultrafilter decides which is so for almost all $n$.
+  - id: no-join-of-index-sets
+    when:
+      markers: cofinite
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Let $B_0,B_1,\dots$ be disjoint infinite sets of natural numbers, and let $p_k$ be true at the arrows
+      from $r$ to $q$ with index in $B_k$, and false at $r$. Every set of propositions is an actual extension
+      at $r$, so there is a property whose instances are the $p_k$, and it is countable. An upper bound
+      is true at all but finitely many of the indices in each $B_k$. Make it false at one such index from
+      each $B_k$. The result differs from it at infinitely many indices, so it is strictly smaller, and
+      it is still an upper bound. So there is no least upper bound.
+  - id: one-object
+    when:
+      markers: single
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - no-contingency-signature-r
+    writeup: three-point-stars-ordinal-priority
+    text: >-
+      There is one object, and the constants denote entities that no arrow changes. So a closed sentence
+      has the same truth value at every arrow.
+  - id: first-moved-point
+    when:
+      markers: single
+    by: >-
+      OpenAI Codex, prompted by Daniel Kodsi, for the other versions; carried over by Claude Opus 5.6
+      (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      Let $z_0,z_1,\dots$ be distinct isolated points other than the least point $s$, and let $p_k$ say
+      that the function fixes $z_0,\dots,z_{k-1}$ and does not fix $z_k$, whatever the word. Every set
+      of propositions is an actual extension, so there is a property whose instances are the $p_k$ with
+      $k$ even, and it is countable. Let $u$ be an upper bound, depending on a finite set $N$ of points.
+      At the empty word it is true at the function that sends $z_k$ to $s$ and fixes all other points,
+      for each even $k$. For large $k$ neither $z_k$ nor $z_{k+1}$ is in $N$, so $u$ is also true at the
+      function that sends $z_{k+1}$ alone to $s$. So the conjunction of $u$ with the negation of $p_{k+1}$
+      is strictly below $u$, and it is still an upper bound. So there is no least upper bound.
+  - id: cohen-closed-sentences
+    when:
+      markers: cohen
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - no-contingency-signature-r
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+    writeup: three-point-stars-cohen
+    text: >-
+      There is one object, and the constants denote entities that neither an arrow nor a permutation of
+      the labels changes. So the Boolean value of a closed sentence is the same at every arrow and is
+      fixed by all the permutations, and such a value is $0$ or $1$. So a true closed sentence is necessary.
+      The standard numerals form an admitted property, so the finite cardinalities are the standard ones.
+      The points are infinitely many individuals, and there are infinitely many propositions: for each
+      priority, the one with value $1$ at the letters of that priority and $0$ elsewhere. So both Axioms
+      of Infinity are true, and so necessary.
+  - id: cohen-unsettled-values
+    when:
+      markers: cohen
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - mckinsey
+      - irrecoverability
+    text: >-
+      Let $b$ be the Boolean value that the first bit of the real of some label's class is one; neither
+      $b$ nor $\neg b$ is $0$. Let $p$ be the proposition with value $b$ at every arrow; it or its negation
+      is true, and what follows applies to both. A proposition is necessary only if it has value $1$ throughout.
+      So after every arrow neither $p$ nor $\neg p$ is necessary, and both are possible. *McKinsey* fails,
+      since $p$ is necessarily possible and not possibly necessary. *Irrecoverability.* After any arrow,
+      choose an isolated point $z$ other than the least, and let $q$ have value $1$ where $z$ has not
+      been moved since and $0$ elsewhere. It is true. Sending $z$ to the least point makes $q$ impossible.
+      There $p\to\Diamond q$ has the same value as $\neg p$, so it is not necessary; and $\neg p$ does
+      not have value $0$, so $\neg p\to\Box(p\to\Diamond q)$ does not have value $1$. So there is no way
+      for $p$ to be true of the kind that Irrecoverability requires.
+  - id: cohen-first-moved-point
+    when:
+      markers: cohen
+    by: >-
+      OpenAI Codex, prompted by Daniel Kodsi, for the other versions; carried over by Claude Opus 5.6
+      (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      As in the version with one object. Let $z_0,z_1,\dots$ be distinct isolated points other than the
+      least point $s$, and let $p_k$ have value $1$ where $z_0,\dots,z_{k-1}$ are fixed and $z_k$ is not,
+      whatever the word, and value $0$ elsewhere. The property whose instances are the $p_k$ with $k$
+      even, and the relation that pairs them with the standard numerals, are fixed by all permutations
+      of the labels; so they are admitted, and the property is countable. Let $u$ be an upper bound. Since
+      $p_k$ entails $u$, $u$ has value $1$, at the empty word, at the function that sends just $z_k$ to
+      $s$, for each even $k$. It depends on finitely many points, so for some even $k$ it also has value
+      $1$ at the function that sends just $z_{k+1}$ to $s$. So the conjunction of $u$ with the negation
+      of $p_{k+1}$ is strictly below $u$, and it is still an upper bound.
+  - id: cohen-least-function
+    when:
+      markers: cohen
+    by: >-
+      OpenAI Codex, prompted by Daniel Kodsi, for the version with one object; carried over by Claude
+      Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-dot-two
+    text: >-
+      Let $r$ be the function that sends every point to the least one; $r\circ h=r$ for every $h$. If
+      a proposition $p$ can become necessary, then it has value $1$ at $r$ after $(0,n)$ for almost all
+      $n$: this is so whether it becomes necessary after a letter of priority $0$ or after an arrow that
+      leaves the letters of priority $0$ free to act. In the same way, if $\neg p$ can become necessary,
+      $p$ has value $0$ there for almost all $n$. Not both are so.
+  - id: cohen-two-labels-in-one-class
+    when:
+      markers: cohen
+    by: >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for cohen-classes-on-priority-profiles; carried
+      over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - relational-choice-r
+    text: >-
+      For a label $a$ let $p_a$ be the proposition whose value at every arrow is that the first bit of
+      the real of $a$'s class is one. Different labels give different propositions, since a condition
+      can put them in different classes with opposite bits. Let $X_{ab}$ hold at every arrow, with value
+      $1$, of just $p_a$ and $p_b$. Let $R$ relate each $X_{ab}$ with $a\ne b$ to $p_a$ and $p_b$, and
+      every other property of propositions to $\top$. All permutations of the labels fix $R$, so it is
+      admitted; and it is serial. Suppose that $G$ is a functional relation included in it, fixed by the
+      permutations that fix each member of a countable set $F$ of labels. By genericity some class contains
+      two labels $a$ and $b$ outside $F$. Exchanging them preserves the partition and all the reals, so
+      it preserves the truth of what is said about $G$; it fixes $G$ and $X_{ab}$ and exchanges $p_a$
+      and $p_b$. So $G$ relates $X_{ab}$ to both or to neither.
+  - id: cohen-testing-for-value-one
+    when:
+      markers: cohen
+    by: >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for cohen-classes-on-priority-profiles; carried
+      over by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - truth-implies-five-necessity
+    text: >-
+      Let $X$ be the property that holds at every arrow, with value $1$, of the propositions whose value
+      at the identity there is $1$, and has value $0$ of all others. All permutations of the labels fix
+      it. It satisfies the S5 laws at every arrow: what is necessary has value $1$; value $1$ is preserved
+      by modus ponens; and if the value of $p$ is not $0$, then $\neg p$ does not have $X$, and $X$ holds
+      of the proposition that it does not, so $p$ entails $X\neg X\neg p$. Now let $b$ be the Boolean
+      value that the first bit of the real of some label's class is one. Of the propositions with constant
+      values $b$ and $\neg b$ one is true, and neither has $X$. So some truth is not 5-necessary.

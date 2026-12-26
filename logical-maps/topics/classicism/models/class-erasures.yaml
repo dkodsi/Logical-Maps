@@ -1,127 +1,128 @@
 id: class-erasures
 name: Stack with erasures of sites in equivalence classes
+group: incoming-partial-class-isomorphisms-with-maximalist-exits
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Stack with erasures of sites in equivalence classes, 24 December
-  2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Stack with erasures of sites in equivalence classes, 24 December
+    2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Combines the arrows of [[partial-class-isomorphisms-with-terminals]] with a stack of entrances
-  and returns compared modulo an ultrafilter, as in [[linear-atomic-stack]]. It is designed to
-  have [[necessary-finite-inextensibility-r]], [[necessary-finite-weak-rigidity-r]],
-  [[necessary-weakly-inextensible-comprehension-r]] and [[necessary-atomlessness]] while
-  [[transversal-r]] fails. The stack lets one new tuple be excluded at each of infinitely many
-  entrances; the erasures let a symmetry move the class chosen by a proposed transversal.
-group: erasures-and-surviving-classes
-settings:
-  construction:
-    text: >-
-      There is one object. The structure is a set of size $\aleph_1$ with an equivalence
-      relation having $\aleph_1$ classes of size $\aleph_1$. An erasure removes any countable
-      set of points. An arrow pairs an erasure with a word in letters $H_0,H_1,\dots$ and $R$;
-      read from left to right, an entrance $H_i$ immediately followed by the return $R$
-      cancels. Pins are countable. The individuals are the natural numbers, fixed by all
-      arrows.
-
-
-      This is not literally an [[action-model]]. Two assignments of extensions count as the
-      same entity when they agree on a *broad tree* of words: one containing the empty word
-      and, with each word in it, that word followed by $R$ and by $H_i$ for almost all $i$, in
-      the sense of a fixed free ultrafilter. Relational constants denote top.
+  Combines the arrows of [[partial-class-isomorphisms-with-terminals]] with a stack of entrances and returns
+  compared modulo an ultrafilter, as in [[linear-atomic-stack]]. It is designed to have [[necessary-finite-inextensibility-r]],
+  [[necessary-finite-weak-rigidity-r]], [[necessary-weakly-inextensible-comprehension-r]] and [[necessary-atomlessness]]
+  while [[transversal-r]] fails. The stack lets one new tuple be excluded at each of infinitely many entrances;
+  the erasures let a symmetry move the class chosen by a proposed transversal.
 sigma_scope: any Σ
-arguments:
-- id: construction
-  choice: uses
-  holds:
-  - necessary-weakly-inextensible-comprehension-r
-  - necessary-finite-weak-rigidity-r
-  - necessary-finite-inextensibility-r
-  - necessary-atomlessness
-  fails:
-  - transversal-r
-  writeup: class-erasures
-  text: The return condition tests whole tuples. Erasing sites in classes prevents an invariant selection
-    even when the current extension has a weakly inextensible name.
-- id: one-object
-  choice: free
-  holds: [no-pure-contingency-r, axiom-of-infinity-e]
-  writeup: class-erasures
-  text: >-
-    There is just one object, and a closed pure term denotes the same entity after every
-    arrow. So a true closed pure sentence is true at every erasure and every word, and is
-    necessary. For the Axiom of Infinity, the set of standard numerals of cardinalities is
-    invariant under all permutations of the index points, so it is an actual extension; it
-    contains zero and is closed under successor, so every finite cardinality is a standard
-    one, and holds only of properties with finite actual extension. There are infinitely many
-    individuals, the natural numbers.
-- id: returns-and-erasures
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: free
-  holds: [modal-dot-two]
-  text: >-
-    Suppose that $\Box p$ is possible and $\Box\neg p$ is possible. Then there are an erasure
-    $k$ and a word $w$ such that $p$ is true, for all further erasures, throughout a broad
-    tree of words after $(k,w)$, and likewise $k^{\prime},w^{\prime}$ for $\neg p$. Adding
-    returns $R$ to a word first cancels its entrances and then lengthens the initial run of
-    $R$; so for some $r$ and $r^{\prime}$ the words $w$ followed by $r$ returns and
-    $w^{\prime}$ followed by $r^{\prime}$ returns have the same reduced form. A broad tree
-    contains all sequences of returns. After $k$ and after $k^{\prime}$, take further erasures
-    that erase all that is left of a countable pin of $p$. Then $p$ has the same truth value
-    at the two resulting arrows, whose words are equivalent and whose erasures agree on the
-    pin. This contradicts the choice of $p$ as true at one and false at the other. So .2
-    holds.
+definition: >-
+  Fix an infinite structure of [[words-and-coefficients|index points]], which are not individuals. An
+  *erasure* is an isomorphism from a part of the structure onto the whole of it. Erasures compose as partial
+  maps, so a point is erased by a composite if either step erases it. An entity of relational type assigns
+  to each outgoing arrow an extension over the domains at its target. It must have a [[pinning|pin]],
+  where agreement on a pin includes agreement about which points are erased, and it must obey the [[symmetry-constraint|symmetry
+  constraint]] for the automorphisms of the structure.
+
+
+  There is one object. The structure is a set of size $\aleph_1$ with an equivalence relation having $\aleph_1$
+  classes of size $\aleph_1$. An erasure removes any countable set of points. An arrow pairs an erasure
+  with a word in letters $H_0,H_1,\dots$ and $R$; read from left to right, an entrance $H_i$ immediately
+  followed by the return $R$ cancels. Pins are countable. The individuals are the natural numbers, fixed
+  by all arrows.
+
+
+  This is not literally an [[action-model]]. Two assignments of extensions count as the same entity when
+  they agree on a *broad tree* of words: one containing the empty word and, with each word in it, that
+  word followed by $R$ and by $H_i$ for almost all $i$, in the sense of a fixed free ultrafilter. Relational
+  constants denote top.
 meets:
-  fixed-infinite-individuals: >-
-    The individuals are the natural numbers, fixed by all arrows.
+  fixed-infinite-individuals: The individuals are the natural numbers, fixed by all arrows.
   infinitely-many-propositions: >-
-    For each index point $a$, the proposition that $a$ survives; erasing one point separates
-    two of them already at the empty word, where entities must agree exactly.
+    For each index point $a$, the proposition that $a$ survives; erasing one point separates two of them
+    already at the empty word, where entities must agree exactly.
   infinitely-many-propositions-everywhere: >-
-    There is one object, with infinitely many propositions: for each index point $a$, that $a$
-    survives.
+    There is one object, with infinitely many propositions: for each index point $a$, that $a$ survives.
   no-atoms-anywhere: >-
-    Checked for entities as classes of tables. A nonempty proposition is split by the
-    proposition that $a$ survives, for a point $a$ outside its countable pin: at each word
-    where it is true at some erasure, it is true at an erasure that agrees with that one on
-    the pin and keeps $a$, and at one that erases $a$. So a broad tree of words on which
-    either part is empty is one on which the whole is empty.
+    Checked for entities as classes of tables. A nonempty proposition is split by the proposition that
+    $a$ survives, for a point $a$ outside its countable pin: at each word where it is true at some erasure,
+    it is true at an erasure that agrees with that one on the pin and keeps $a$, and at one that erases
+    $a$. So a broad tree of words on which either part is empty is one on which the whole is empty.
   split-proposition: >-
-    Checked for entities as classes of tables. Let $p$ be true when the reduced word begins
-    with an even number of returns $R$. Whatever the word so far, enough further returns
-    cancel all its entrances, and after that each further return changes the parity. A broad
-    tree contains, with each word, that word followed by $R$, so these returns cannot be
-    avoided: at every world both $p$ and its negation are possible.
+    Checked for entities as classes of tables. Let $p$ be true when the reduced word begins with an even
+    number of returns $R$. Whatever the word so far, enough further returns cancel all its entrances,
+    and after that each further return changes the parity. A broad tree contains, with each word, that
+    word followed by $R$, so these returns cannot be avoided: at every world both $p$ and its negation
+    are possible.
   exchangeable-classes: >-
-    $E$ consists of the propositions that $a$ survives, for $a$ in a class $K$ disjoint from
-    $P$. $g$ moves the members of $S$ outside $P$ out of $S$ within their classes; $f$ is the
-    identity on $S$ and loses the members of $g[S]$ outside $P$; $g'$ exchanges $K$ with another
-    class disjoint from $P$. These arrows carry the empty word, or none.
+    $E$ consists of the propositions that $a$ survives, for $a$ in a class $K$ disjoint from $P$. $g$
+    moves the members of $S$ outside $P$ out of $S$ within their classes; $f$ is the identity on $S$ and
+    loses the members of $g[S]$ outside $P$; $g'$ exchanges $K$ with another class disjoint from $P$.
+    These arrows carry the empty word, or none.
   moved-instances: >-
-    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its
-    target. Given a pinning set $N$, let $h$ lose all of $N$ and carry no letter of a word. The
-    symmetries move every point, and the propositions for different points differ, since one of
-    the two can be lost and not the other. (Where the model is obtained by compactness, it has
-    the same true pure sentences as the one described.)
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    $F$ holds, at every arrow, of the propositions that $a$ survives, for the points $a$ at its target.
+    Given a pinning set $N$, let $h$ lose all of $N$ and carry no letter of a word. The symmetries move
+    every point, and the propositions for different points differ, since one of the two can be lost and
+    not the other. (Where the model is obtained by compactness, it has the same true pure sentences as
+    the one described.)
+  pure-named-constant: Every relational constant denotes the top element of its type.
   real-number-structure-with-finite-rigidity: >-
-    The type is $et$. The individuals are the natural numbers, fixed by all arrows and
-    symmetries, and for each set $A$ of them there is the property with the extension $A$ at
-    every arrow. These properties are fixed by every symmetry, so every set of tuples of them is
-    an actual extension. Finite Rigidity follows from [[necessary-finite-inextensibility-r]],
-    which is proved separately for this model.
+    The type is $et$. The individuals are the natural numbers, fixed by all arrows and symmetries, and
+    for each set $A$ of them there is the property with the extension $A$ at every arrow. These properties
+    are fixed by every symmetry, so every set of tuples of them is an actual extension. Finite Rigidity
+    follows from [[necessary-finite-inextensibility-r]], which is proved separately for this model.
   crossing-persistent-propositions: >-
-    For two points, the propositions that the one and that the other has been erased, whatever
-    the word.
+    For two points, the propositions that the one and that the other has been erased, whatever the word.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-weakly-inextensible-comprehension-r
+      - necessary-finite-weak-rigidity-r
+      - necessary-finite-inextensibility-r
+      - necessary-atomlessness
+    fails:
+      - transversal-r
+    writeup: class-erasures
+    text: >-
+      The return condition tests whole tuples. Erasing sites in classes prevents an invariant selection
+      even when the current extension has a weakly inextensible name.
+  - id: one-object
+    choice: free
+    holds:
+      - no-pure-contingency-r
+      - axiom-of-infinity-e
+    writeup: class-erasures
+    text: >-
+      There is just one object, and a closed pure term denotes the same entity after every arrow. So a
+      true closed pure sentence is true at every erasure and every word, and is necessary. For the Axiom
+      of Infinity, the set of standard numerals of cardinalities is invariant under all permutations of
+      the index points, so it is an actual extension; it contains zero and is closed under successor,
+      so every finite cardinality is a standard one, and holds only of properties with finite actual extension.
+      There are infinitely many individuals, the natural numbers.
+  - id: returns-and-erasures
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-dot-two
+    text: >-
+      Suppose that $\Box p$ is possible and $\Box\neg p$ is possible. Then there are an erasure $k$ and
+      a word $w$ such that $p$ is true, for all further erasures, throughout a broad tree of words after
+      $(k,w)$, and likewise $k^{\prime},w^{\prime}$ for $\neg p$. Adding returns $R$ to a word first cancels
+      its entrances and then lengthens the initial run of $R$; so for some $r$ and $r^{\prime}$ the words
+      $w$ followed by $r$ returns and $w^{\prime}$ followed by $r^{\prime}$ returns have the same reduced
+      form. A broad tree contains all sequences of returns. After $k$ and after $k^{\prime}$, take further
+      erasures that erase all that is left of a countable pin of $p$. Then $p$ has the same truth value
+      at the two resulting arrows, whose words are equivalent and whose erasures agree on the pin. This
+      contradicts the choice of $p$ as true at one and false at the other. So .2 holds.

@@ -1,142 +1,116 @@
 id: finite-collapsed-entrance
 name: 'Full action model: a collapsed entrance to a retraction'
+group: incoming-full-action-models
+settings: {}
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
-  24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Finite retractions, a rectangular band, and an unbounded family,
+    24 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
+  - OpenAI via Kodsi, 24 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Adds an idempotent loop to [[full-two-object-double-retraction]] and a new object in front of
-  its two objects, with a single arrow to each. Self-atoms are strong atoms and Vanishing
-  Actuality hold there, in a model of Finitude, while □Strong Actuality fails: at one of the later
-  objects the two retractions split the true atom.
-group: coalescing-continuations
-settings:
-  construction: >-
-    Two objects $W$ and $V$ are related by an arrow $i$ from $W$ to $V$ and two arrows $j_0,j_1$
-    from $V$ to $W$, each a retraction of $i$ ($j_a\circ i=1_W$), together with an idempotent
-    loop $e$ at $W$, and all composites of these. In front of them is an object $R$ with exactly
-    one arrow to $W$ and one to $V$, so that everything after either arrow is absorbed by it,
-    and with no arrow back. There is one individual throughout, and every intension of
-    relational type is admitted, so this is a finite [[full-action-models|full action model]].
-    It is evaluated at $R$. The constants of Σ denote the top element of their types.
+  Adds an idempotent loop to [[full-two-object-double-retraction]] and a new object in front of its two
+  objects, with a single arrow to each. Self-atoms are strong atoms and Vanishing Actuality hold there,
+  in a model of Finitude, while □Strong Actuality fails: at one of the later objects the two retractions
+  split the true atom.
 sigma_scope: any Σ
+definition: >-
+  Two objects $W$ and $V$ are related by an arrow $i$ from $W$ to $V$ and two arrows $j_0,j_1$ from $V$
+  to $W$, each a retraction of $i$ ($j_a\circ i=1_W$), together with an idempotent loop $e$ at $W$, and
+  all composites of these. In front of them is an object $R$ with exactly one arrow to $W$ and one to
+  $V$, so that everything after either arrow is absorbed by it, and with no arrow back. There is one individual
+  throughout, and every intension of relational type is admitted, so this is a finite [[full-action-models|full
+  action model]]. It is evaluated at $R$. The constants of Σ denote the top element of their types.
 meets:
-  full-model: >-
-    Every intension of relational type is admitted at every object.
-  full-action-model: >-
-    It is an action model with every intension of relational type admitted at every object.
-  extensionally-full: >-
-    Every intension is admitted, so every set of tuples is an extension at the identity.
-  codomain-intensions: >-
-    Every intension is admitted, in particular those whose value depends only on the target.
-  identity-singletons: >-
-    Every proposition is admitted, in particular the singleton of each identity arrow.
+  full-model: Every intension of relational type is admitted at every object.
+  full-action-model: It is an action model with every intension of relational type admitted at every object.
+  extensionally-full: Every intension is admitted, so every set of tuples is an extension at the identity.
+  codomain-intensions: Every intension is admitted, in particular those whose value depends only on the
+    target.
+  identity-singletons: Every proposition is admitted, in particular the singleton of each identity arrow.
   rigid-haecceity-disjunctions: >-
-    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the
-    rigid relations are exactly these.
+    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the rigid
+    relations are exactly these.
   finite-extension-properties-everywhere: >-
-    Every intension is admitted, in particular one that holds at the identity of just the entities
-    with finite extensions.
-  nonidentity-arrow: >-
-    The arrow $r_W$ from $R$ to $W$.
-  unretracted-arrow: >-
-    No arrow returns to $R$.
-  nonepic-arrow: >-
-    $e\circ r_W=1_W\circ r_W$ with $e\ne1_W$.
-  actual-world-isolated: >-
-    $\{1_R\}$ is in the domain, and no arrow returns to $R$.
-  irreversible-arrow: >-
-    No arrow returns to $R$.
-  fixed-arrow: >-
-    $e\circ r_W=r_W$ with $e\ne1_W$.
-  comparable-arrows: >-
-    The arrows out of $R$ are $1_R,r_W,r_V$, with $i\circ r_W=r_V$ and $j_0\circ r_V=r_W$.
-  directed-arrows: >-
-    Any two of $1_R,r_W,r_V$ are comparable.
-  incomparable-arrows-somewhere: >-
-    At $V$: $j_0$ and $j_1$, neither of which is obtained from the other by a later arrow.
+    Every intension is admitted, in particular one that holds at the identity of just the entities with
+    finite extensions.
+  nonidentity-arrow: The arrow $r_W$ from $R$ to $W$.
+  unretracted-arrow: No arrow returns to $R$.
+  nonepic-arrow: $e\circ r_W=1_W\circ r_W$ with $e\ne1_W$.
+  actual-world-isolated: $\{1_R\}$ is in the domain, and no arrow returns to $R$.
+  irreversible-arrow: No arrow returns to $R$.
+  fixed-arrow: $e\circ r_W=r_W$ with $e\ne1_W$.
+  comparable-arrows: The arrows out of $R$ are $1_R,r_W,r_V$, with $i\circ r_W=r_V$ and $j_0\circ r_V=r_W$.
+  directed-arrows: Any two of $1_R,r_W,r_V$ are comparable.
+  incomparable-arrows-somewhere: 'At $V$: $j_0$ and $j_1$, neither of which is obtained from the other
+    by a later arrow.'
   undirected-arrows-somewhere: >-
-    At $V$: nothing after $j_0$ is after $j_1$. Every composite of arrows out of $V$ that begins
-    with $j_0$ differs from every one that begins with $j_1$.
-  comparable-free-arrows: >-
-    Only $1_R$ is free: $e$ fixes $r_W$ and $i\circ j_0$ fixes $r_V$.
-  uniquely-factored-free-arrows: >-
-    The only free arrow is $1_R$, and it factors through $1_R$ alone.
-  one-individual: >-
-    There is one individual at every object.
-  finitely-many-individuals-everywhere: >-
-    There is one individual at every object.
-  finitely-many-arrows-everywhere: >-
-    3 arrows out of $R$, 4 out of $W$, 9 out of $V$.
-  finitely-many-propositions: >-
-    There are three arrows out of $R$, so eight propositions.
-  finitely-many-propositions-somewhere: >-
-    There are eight at $R$.
-  finitely-many-propositions-everywhere: >-
-    8 at $R$, 16 at $W$, 512 at $V$.
-  boundedly-many-propositions: >-
-    At most 512, at $V$.
-  boundedly-many-propositions-somewhere: >-
-    At most 512 at any object.
+    At $V$: nothing after $j_0$ is after $j_1$. Every composite of arrows out of $V$ that begins with
+    $j_0$ differs from every one that begins with $j_1$.
+  comparable-free-arrows: 'Only $1_R$ is free: $e$ fixes $r_W$ and $i\circ j_0$ fixes $r_V$.'
+  uniquely-factored-free-arrows: The only free arrow is $1_R$, and it factors through $1_R$ alone.
+  one-individual: There is one individual at every object.
+  finitely-many-individuals-everywhere: There is one individual at every object.
+  finitely-many-arrows-everywhere: 3 arrows out of $R$, 4 out of $W$, 9 out of $V$.
+  finitely-many-propositions: There are three arrows out of $R$, so eight propositions.
+  finitely-many-propositions-somewhere: There are eight at $R$.
+  finitely-many-propositions-everywhere: 8 at $R$, 16 at $W$, 512 at $V$.
+  boundedly-many-propositions: At most 512, at $V$.
+  boundedly-many-propositions-somewhere: At most 512 at any object.
   trivial-isomorphisms-everywhere: >-
-    The only composites of nonidentity arrows that are identities are $j_a\circ i=1_W$, and $i\circ
-    j_a\ne1_V$.
-  split-proposition: >-
-    $\{r_W\}$: every arrow out of $R$ is followed by one to $W$ and by one to $V$.
-  split-proposition-somewhere: >-
-    At $R$ itself: $\{r_W\}$.
+    The only composites of nonidentity arrows that are identities are $j_a\circ i=1_W$, and $i\circ j_a\ne1_V$.
+  split-proposition: '$\{r_W\}$: every arrow out of $R$ is followed by one to $W$ and by one to $V$.'
+  split-proposition-somewhere: 'At $R$ itself: $\{r_W\}$.'
   returning-arrow-outside-a-truth-somewhere: >-
-    At $W$, the arrow $i$ has a retraction, and the proposition true at $1_W$ alone is false
-    there; it is admitted, since the model is full.
+    At $W$, the arrow $i$ has a retraction, and the proposition true at $1_W$ alone is false there; it
+    is admitted, since the model is full.
   separated-retractions-somewhere: >-
-    At $W$, the arrow $i$ has the two retractions $j_0$ and $j_1$, and the proposition true at
-    the first alone is admitted, since the model is full.
-  noninvertible-retracted-arrow-somewhere: >-
-    At $W$, the arrow $i$ has the retractions $j_0$ and $j_1$, but $i\circ j_a\neq1_V$.
-  full-actual-extensions: >-
-    Every intension is admitted.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
+    At $W$, the arrow $i$ has the two retractions $j_0$ and $j_1$, and the proposition true at the first
+    alone is admitted, since the model is full.
+  noninvertible-retracted-arrow-somewhere: At $W$, the arrow $i$ has the retractions $j_0$ and $j_1$,
+    but $i\circ j_a\neq1_V$.
+  full-actual-extensions: Every intension is admitted.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   isolated-free-root: >-
-    There are no arrows back to the root, whose only loop is its identity. Every intension is
-    admitted.
+    There are no arrows back to the root, whose only loop is its identity. Every intension is admitted.
   incomparable-free-arrows-somewhere: >-
-    At $V$, the arrows $j_0$ and $j_1$: the loops of $W$ are $1$ and $e$, and $e\circ j_0$ is
-    neither $j_0$ nor $j_1$, and likewise for $j_1$.
+    At $V$, the arrows $j_0$ and $j_1$: the loops of $W$ are $1$ and $e$, and $e\circ j_0$ is neither
+    $j_0$ nor $j_1$, and likewise for $j_1$.
 arguments:
-- id: construction
-  choice: uses
-  holds:
-  - finitude-r
-  - vanishing-actuality
-  - self-atoms-are-strong-atoms-r
-  fails:
-  - necessary-strong-actuality
-  writeup: finite-actions-with-retractions
-  text: Compute transport by precomposition on the finite category. Singleton rows test the atom conditions,
-    while factorization of arrows determines the modal laws.
-- id: lost-and-regained
-  choice: free
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  fails: [irrecoverability]
-  text: >-
-    Let $p$ be the proposition true at $1_R$ and at $r_W$ only. For Irrecoverability there would
-    have to be an occurrence of $p$ whose every truth $q$ stays possible at any later point where
-    $p$ is true again after having been false. At $1_R$ take $q=\{1_R\}$: going to $V$ makes $p$
-    false, and going on by $j_0$ to $W$ makes it true again, but nothing returns to $R$. At $r_W$
-    take $q=\{1_W\}$, a proposition at $W$: going by $i$ to $V$ makes $p$ false, and going on by
-    $e\circ j_0$ makes it true again, since every arrow from $W$ to $W$ after $r_W$ is $r_W$; the
-    arrow from $W$ to $W$ so travelled has no left inverse, so $q$ is no longer possible.
+  - id: construction
+    choice: uses
+    holds:
+      - finitude-r
+      - vanishing-actuality
+      - self-atoms-are-strong-atoms-r
+    fails:
+      - necessary-strong-actuality
+    writeup: finite-actions-with-retractions
+    text: >-
+      Compute transport by precomposition on the finite category. Singleton rows test the atom conditions,
+      while factorization of arrows determines the modal laws.
+  - id: lost-and-regained
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    fails:
+      - irrecoverability
+    text: >-
+      Let $p$ be the proposition true at $1_R$ and at $r_W$ only. For Irrecoverability there would have
+      to be an occurrence of $p$ whose every truth $q$ stays possible at any later point where $p$ is
+      true again after having been false. At $1_R$ take $q=\{1_R\}$: going to $V$ makes $p$ false, and
+      going on by $j_0$ to $W$ makes it true again, but nothing returns to $R$. At $r_W$ take $q=\{1_W\}$,
+      a proposition at $W$: going by $i$ to $V$ makes $p$ false, and going on by $e\circ j_0$ makes it
+      true again, since every arrow from $W$ to $W$ after $r_W$ is $r_W$; the arrow from $W$ to $W$ so
+      travelled has no left inverse, so $q$ is no longer possible.

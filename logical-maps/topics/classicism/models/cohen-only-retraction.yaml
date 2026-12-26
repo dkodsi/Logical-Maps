@@ -1,297 +1,383 @@
 id: cohen-only-retraction
 name: Cohen entrances, atoms and rigid images
+group: a-ground-and-its-forcing-extension
+settings:
+  construction: single
+parameters:
+  construction:
+    text: The objects, the arrows and the relational entities.
+    generate: true
+    values:
+      single:
+        label: one return
+        text: >-
+          There is one site $F$ for each $G$. Its only arrow to a site is its identity, and one arrow
+          returns from it to the ground. So an entity at $F$ consists of an extension and a ground entity.
+      double:
+        label: two returns
+        text: >-
+          There is one site $F$ for each $G$. Its only arrow to a site is its identity, but two arrows
+          return from it to the ground. So an entity at $F$ consists of an extension and two ground entities,
+          which may differ.
+      distant:
+        label: two returns beyond the entrance
+        text: >-
+          There are two sites $Y$ and $S$ for each $G$, with an arrow $h:Y\to S$ and two arrows $j,k:S\to
+          Y$ such that $jh=kh=1$. Nothing returns to the ground.
+      fork:
+        label: a fork with a common return
+        text: >-
+          There are three sites $S$, $U$ and $V$ for each $G$, with arrows $S\to U$ and $S\to V$. An arrow
+          returns from each of them to the ground, and the return from $S$ is the same as going to $U$
+          or $V$ and returning from there. In this version the ground itself is Boolean-valued: the extension
+          of a ground entity assigns to each tuple a value in the forcing algebra. There is one copy $R_G$
+          of the ground for each $G$, in which $G$ determines the truth values, and the returns lead to
+          every copy.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
-  - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the single-return case, 24 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the single-return case,
+      24 December 2026
   date: '2026-12-24'
 sources:
-- OpenAI Codex, prompted by Daniel Kodsi, Rigid power with new reals and changing analysis, 24 December
-  2026.
-- OpenAI Codex, prompted by Daniel Kodsi, Two returns from a Cohen site,
-  A Cohen entrance to a two-return category and Atomless grounds with a fork
-  before return, 25 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Rigid power with new reals and changing analysis, 24 December
+    2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Two returns from a Cohen site, A Cohen entrance to a two-return
+    category and Atomless grounds with a fork before return, 25 December 2026.
 source_names:
-- OpenAI via Kodsi, 24 Dec
-- Codex via Kodsi, 25 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec
 references:
-- paper: bacon-dorr-classicism
-  role: background
-  locator: §1.3, the definition of C
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
 purpose: >-
-  Simplifies [[cardinal-ideal-retraction-with-continuum-collapse]] by dropping its reduced
-  power: the ground sees only Cohen extensions of itself, and some of them see the ground again.
-  The version with one return combines Rigid Comprehension, □Weakly Rigid Power and □Strong
-  Actuality with contingency about analysis and CH. The other three versions place the returns
-  differently, to separate the principles about atoms, [[strong-atoms]] and [[self-atoms]].
-group: entrances-through-forcing-extensions
-settings:
-  construction: single
-meets:
-  root-with-site-rows: Each site has one row per direct continuation and one whole ground value per return.
-  finite-extension-properties-everywhere: >-
-    At a site every set in $M[G]$ of tuples of arguments is the actual extension of some entity, and
-    at $R$ every set in $M$ is; and these universes are right about which of their sets are finite.
-    In the version `fork` an extension at $R$ assigns values in the forcing algebra, and the
-    property that assigns to each entity the value with which its extension is finite is admitted.
-    It holds in the world determined by $G$ of just the entities with a finite extension there.
-  infinitely-many-individuals-everywhere: >-
-    The individuals are the natural numbers at every object.
-  infinitely-many-propositions-everywhere:
-    when: {construction: [single, double, fork]}
-    text: >-
-      There are infinitely many propositions at $R$, since a name can give any value in the forcing
-      algebra to a proposition at the sites. An entity at a site includes, for each return, an
-      arbitrary ground entity, so there are infinitely many propositions there too.
-  comparable-arrows-everywhere:
-    when: {construction: single}
-    text: >-
-      Let $h_G$ be the arrow from $R$ to the site $F$ over $G$, and $j$ the return, so that
-      $jh_G=1$. Any arrow out of $R$ can be continued to the identity of $R$, and so to any other
-      arrow. The arrows out of $F$ are its identity and arrows that begin with $j$, and one that
-      begins with $j$ can be continued to any other of these; the identity can be continued to all
-      of them.
-  identity-singletons:
-    when: {construction: single}
-    text: >-
-      At $R$, the proposition true now and false at the arrows into the sites. At a site, the
-      proposition true now with the impossible proposition stored for the return.
-  unique-retractions-everywhere:
-    when: {construction: single}
-    text: >-
-      The arrow from $R$ to a site has just one retraction, the return. The return has none, since a
-      return followed by an arrow into a site is not the identity.
-  finitely-many-propositions-somewhere:
-    when: {construction: distant}
-    text: >-
-      A proposition at a site is given by its truth values at the arrows from that site to the two
-      sites, of which there are finitely many.
-  boundedly-many-propositions-somewhere:
-    when: {construction: distant}
-    text: >-
-      A proposition at a site is given by its truth values at the arrows from that site to the two
-      sites over the same $G$. There are finitely many such arrows, the same number for each $G$,
-      and nothing returns to $R$.
-  actual-world-isolated:
-    when: {construction: distant}
-    text: >-
-      The proposition true at the identity of $R$ alone. Nothing returns to $R$.
-  disjoint-persistent-propositions:
-    when: {construction: distant}
-    text: >-
-      Let $b$ be a value in the forcing algebra other than the top and bottom. Take the proposition
-      whose name gives it the value $b$ at every arrow into the sites, and the one whose name gives
-      it the complementary value there, both false at $R$.
-  split-proposition:
-    when: {construction: distant}
-    text: >-
-      The proposition true at the arrows with target $Y$. After every arrow there is a later one
-      with target $Y$ and a later one with target $S$.
-  recurrent-proposition:
-    when: {construction: distant}
-    text: >-
-      The proposition true at the arrows with target $R$ or $Y$. It is true now, false after any
-      arrow to $S$, and true again after an arrow back from $S$ to $Y$.
-  fewer-propositions-after:
-    when: {construction: distant}
-    text: >-
-      There are finitely many propositions at every site, the same number for each $G$, and
-      infinitely many at $R$, where a name can give a proposition any value in the forcing algebra.
-  trivial-isomorphisms-everywhere:
-    when: {construction: [single, double, distant]}
-    text: >-
-      An arrow to a site followed by a return is the identity, but a return followed by an
-      arrow to a site is not; in the setting with sites $Y$ and $S$, $h\circ j$ and $h\circ k$
-      are not the identity of $S$. So only identities are invertible.
-  full-actual-extensions-everywhere:
-    when: {construction: [double, distant, fork]}
-    text: >-
-      The extensions at the ground are all sets of tuples in $M$ (in the fork, all names for
-      such sets, read in $M[G]$), and those at a site all sets of tuples in $M[G]$.
-  uniform-well-orders:
-    when: {construction: [double, distant, fork]}
-    text: >-
-      At the ground a well-order in $M$ of the domain; at the arrows into the sites, one name
-      for a well-order of the domain there. A return brings the same ground entity back.
-  pure-named-constant: >-
-    Every relational constant denotes the top element of its type.
-  countable-family-without-join:
-    when: {construction: fork}
-    text: >-
-      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
-      sequence in the ground, and let $c$ be an infinite set of numbers, with infinite
-      complement, generic over the ground, so that no infinite ground set is included in it or
-      in its complement. At the evaluation object truth values are determined by $G$. The
-      property with extension $\{a_n:n\in c\}$ is admitted, being given by Boolean values in
-      the ground, and the $a_n$, being given by a ground sequence, are propositions. If $z$ is
-      entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails $z$ is in
-      the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be $a_n$.
-  countable-family-without-join-somewhere:
-    when: {construction: [single, double]}
-    text: >-
-      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a
-      sequence in the ground, and let $c$ be an infinite set of numbers, with infinite
-      complement, generic over the ground, so that no infinite ground set is included in it or
-      in its complement. At a site, whose actual extensions are arbitrary sets of the forcing
-      extension, the $a_n$ are taken as ground propositions, reached by the return and false
-      at the site itself. The property with extension $\{a_n:n\in c\}$ is admitted there. If
-      $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails $z$
-      is in the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be
-      $a_n$.
-  truth-regained-after-losses:
-    when: {construction: distant}
-    text: >-
-      Take $p$ to be true at $R$ and at $S$, and false at $Y$. From $R$ go to $Y$: the truth
-      that one was at $R$ is lost for good. From $S$ go to $Y$ by $j$: the truth of the
-      proposition true at the identity of $S$ only is lost for good. Either way going on to
-      $S$ makes $p$ true again.
-  compatible-futures-everywhere:
-    when: {construction: fork}
-    text: >-
-      From each site one can return to every copy of the ground, and this gives the same
-      ground entity whether or not one has gone from $S$ to $U$ or $V$ first; and from any
-      copy of the ground one can go out and return to every copy.
-definition: >-
-  In every version, $M$ is a countable transitive model of enough of ZFC together with $V=L$,
-  and $G$ ranges over the $M$-generic filters for the forcing that adds $\aleph_2$ Cohen reals.
-  The base object $R$, *the ground*, has domains built in $M$. For each $G$ there are further
-  objects, the *sites*, with domains built in $M[G]$. The setting says which arrows there are
-  between the sites over one $G$, and which arrows return from a site to the ground. There is
-  one arrow from $R$ to each site. An arrow into a site followed by a return is the identity on
-  ground entities; a return followed by an arrow into a site need not be the identity. The
-  individuals are the natural numbers at every object, and every arrow fixes them.
-
-
-  A relational entity at $R$ consists of an extension, which may be any set in $M$ of tuples
-  from the ground, and a single forcing name that specifies for all $G$ at once its extensions
-  at the arrows into the sites. A relational entity at a site consists of an arbitrary extension
-  in $M[G]$ for each arrow from it to a site, and, for each return, an arbitrary ground entity,
-  to which that return carries it. When a ground entity is carried to a site, it is itself the
-  ground entity stored for every return, so nothing is forgotten.
-
-
-  The model is evaluated at $R$. Constants of type $e$ denote zero, and relational constants
-  denote the top element of their type.
+  Simplifies [[cardinal-ideal-retraction-with-continuum-collapse]] by dropping its reduced power: the
+  ground sees only Cohen extensions of itself, and some of them see the ground again. The version with
+  one return combines Rigid Comprehension, □Weakly Rigid Power and □Strong Actuality with contingency
+  about analysis and CH. The other three versions place the returns differently, to separate the principles
+  about atoms, [[strong-atoms]] and [[self-atoms]].
 sigma_scope: any Σ
+definition: >-
+  {{construction}}
+
+
+  In every version, $M$ is a countable transitive model of enough of ZFC together with $V=L$, and $G$
+  ranges over the $M$-generic filters for the forcing that adds $\aleph_2$ Cohen reals. The base object
+  $R$, *the ground*, has domains built in $M$. For each $G$ there are further objects, the *sites*, with
+  domains built in $M[G]$. The setting says which arrows there are between the sites over one $G$, and
+  which arrows return from a site to the ground. There is one arrow from $R$ to each site. An arrow into
+  a site followed by a return is the identity on ground entities; a return followed by an arrow into a
+  site need not be the identity. The individuals are the natural numbers at every object, and every arrow
+  fixes them.
+
+
+  A relational entity at $R$ consists of an extension, which may be any set in $M$ of tuples from the
+  ground, and a single forcing name that specifies for all $G$ at once its extensions at the arrows into
+  the sites. A relational entity at a site consists of an arbitrary extension in $M[G]$ for each arrow
+  from it to a site, and, for each return, an arbitrary ground entity, to which that return carries it.
+  When a ground entity is carried to a site, it is itself the ground entity stored for every return, so
+  nothing is forgotten.
+
+
+  The model is evaluated at $R$. Constants of type $e$ denote zero, and relational constants denote the
+  top element of their type.
+meets:
+  finite-extension-properties-everywhere: >-
+    At a site every set in $M[G]$ of tuples of arguments is the actual extension of some entity, and at
+    $R$ every set in $M$ is; and these universes are right about which of their sets are finite. In the
+    version `fork` an extension at $R$ assigns values in the forcing algebra, and the property that assigns
+    to each entity the value with which its extension is finite is admitted. It holds in the world determined
+    by $G$ of just the entities with a finite extension there.
+  infinitely-many-individuals-everywhere: The individuals are the natural numbers at every object.
+  infinitely-many-propositions-everywhere:
+    when:
+      construction:
+        - single
+        - double
+        - fork
+    text: >-
+      There are infinitely many propositions at $R$, since a name can give any value in the forcing algebra
+      to a proposition at the sites. An entity at a site includes, for each return, an arbitrary ground
+      entity, so there are infinitely many propositions there too.
+  comparable-arrows-everywhere:
+    when:
+      construction: single
+    text: >-
+      Let $h_G$ be the arrow from $R$ to the site $F$ over $G$, and $j$ the return, so that $jh_G=1$.
+      Any arrow out of $R$ can be continued to the identity of $R$, and so to any other arrow. The arrows
+      out of $F$ are its identity and arrows that begin with $j$, and one that begins with $j$ can be
+      continued to any other of these; the identity can be continued to all of them.
+  identity-singletons:
+    when:
+      construction: single
+    text: >-
+      At $R$, the proposition true now and false at the arrows into the sites. At a site, the proposition
+      true now with the impossible proposition stored for the return.
+  unique-retractions-everywhere:
+    when:
+      construction: single
+    text: >-
+      The arrow from $R$ to a site has just one retraction, the return. The return has none, since a return
+      followed by an arrow into a site is not the identity.
+  finitely-many-propositions-somewhere:
+    when:
+      construction: distant
+    text: >-
+      A proposition at a site is given by its truth values at the arrows from that site to the two sites,
+      of which there are finitely many.
+  boundedly-many-propositions-somewhere:
+    when:
+      construction: distant
+    text: >-
+      A proposition at a site is given by its truth values at the arrows from that site to the two sites
+      over the same $G$. There are finitely many such arrows, the same number for each $G$, and nothing
+      returns to $R$.
+  actual-world-isolated:
+    when:
+      construction: distant
+    text: The proposition true at the identity of $R$ alone. Nothing returns to $R$.
+  disjoint-persistent-propositions:
+    when:
+      construction: distant
+    text: >-
+      Let $b$ be a value in the forcing algebra other than the top and bottom. Take the proposition whose
+      name gives it the value $b$ at every arrow into the sites, and the one whose name gives it the complementary
+      value there, both false at $R$.
+  split-proposition:
+    when:
+      construction: distant
+    text: >-
+      The proposition true at the arrows with target $Y$. After every arrow there is a later one with
+      target $Y$ and a later one with target $S$.
+  recurrent-proposition:
+    when:
+      construction: distant
+    text: >-
+      The proposition true at the arrows with target $R$ or $Y$. It is true now, false after any arrow
+      to $S$, and true again after an arrow back from $S$ to $Y$.
+  fewer-propositions-after:
+    when:
+      construction: distant
+    text: >-
+      There are finitely many propositions at every site, the same number for each $G$, and infinitely
+      many at $R$, where a name can give a proposition any value in the forcing algebra.
+  trivial-isomorphisms-everywhere:
+    when:
+      construction:
+        - single
+        - double
+        - distant
+    text: >-
+      An arrow to a site followed by a return is the identity, but a return followed by an arrow to a
+      site is not; in the setting with sites $Y$ and $S$, $h\circ j$ and $h\circ k$ are not the identity
+      of $S$. So only identities are invertible.
+  full-actual-extensions-everywhere:
+    when:
+      construction:
+        - double
+        - distant
+        - fork
+    text: >-
+      The extensions at the ground are all sets of tuples in $M$ (in the fork, all names for such sets,
+      read in $M[G]$), and those at a site all sets of tuples in $M[G]$.
+  uniform-well-orders:
+    when:
+      construction:
+        - double
+        - distant
+        - fork
+    text: >-
+      At the ground a well-order in $M$ of the domain; at the arrows into the sites, one name for a well-order
+      of the domain there. A return brings the same ground entity back.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  countable-family-without-join:
+    when:
+      construction: fork
+    text: >-
+      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a sequence in
+      the ground, and let $c$ be an infinite set of numbers, with infinite complement, generic over the
+      ground, so that no infinite ground set is included in it or in its complement. At the evaluation
+      object truth values are determined by $G$. The property with extension $\{a_n:n\in c\}$ is admitted,
+      being given by Boolean values in the ground, and the $a_n$, being given by a ground sequence, are
+      propositions. If $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails
+      $z$ is in the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be $a_n$.
+  countable-family-without-join-somewhere:
+    when:
+      construction:
+        - single
+        - double
+    text: >-
+      Let $a_0,a_1,\dots$ be infinitely many pairwise incompatible propositions, given by a sequence in
+      the ground, and let $c$ be an infinite set of numbers, with infinite complement, generic over the
+      ground, so that no infinite ground set is included in it or in its complement. At a site, whose
+      actual extensions are arbitrary sets of the forcing extension, the $a_n$ are taken as ground propositions,
+      reached by the return and false at the site itself. The property with extension $\{a_n:n\in c\}$
+      is admitted there. If $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$
+      entails $z$ is in the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be $a_n$.
+  truth-regained-after-losses:
+    when:
+      construction: distant
+    text: >-
+      Take $p$ to be true at $R$ and at $S$, and false at $Y$. From $R$ go to $Y$: the truth that one
+      was at $R$ is lost for good. From $S$ go to $Y$ by $j$: the truth of the proposition true at the
+      identity of $S$ only is lost for good. Either way going on to $S$ makes $p$ true again.
+  compatible-futures-everywhere:
+    when:
+      construction: fork
+    text: >-
+      From each site one can return to every copy of the ground, and this gives the same ground entity
+      whether or not one has gone from $S$ to $U$ or $V$ first; and from any copy of the ground one can
+      go out and return to every copy.
 arguments:
-- id: construction
-  when: {construction: single}
-  choice: uses
-  holds: [necessary-strong-actuality, necessary-atoms-are-strong-atoms-r,
-    necessary-modal-dot-three, necessary-weakly-rigid-power-r,
-    necessary-modalized-relational-choice-r]
-  writeup: cohen-only-retraction
-  text: >-
-    The unique return controls the images of rigid subrelations.
-    An atom transports to an atom or to bottom.
-- id: ground-images
-  when: {construction: [single, double, distant]}
-  choice: uses
-  holds: [rigid-comprehension-r, necessary-inextensible-comprehension-r]
-  writeup: cohen-only-retraction
-  text: >-
-    Send each current field to its exact image through the unique direct
-    entrance to each site. A return to the ground restores every member.
-    Fresh site extensions can use empty return coordinates for
-    Inextensible Comprehension.
-- id: recoverable
-  when: {construction: [single, double]}
-  choice: uses
-  holds: [functional-choice-r, necessary-axiom-of-infinity-e,
-    necessary-axiom-of-infinity-t, necessary-atoms-are-self-atoms-r]
-  fails: [necessary-countable-boolean-completeness-t, necessity-of-analysis, non-contingency-of-ch]
-  writeup: cohen-only-retraction
-  text: >-
-    Either return recovers each input, so chosen ground outputs can be
-    prescribed on its entrance images. Ground atoms can be instantiated only at
-    the ground. A new real picks a family with no join in the ground
-    coordinate, and forcing changes both analysis and CH.
-- id: independent-returns
-  when: {construction: double}
-  choice: uses
-  fails: [strong-actuality]
-  writeup: cohen-only-retraction
-  text: >-
-    The only true scalar atom acquires two independently restrictable
-    return coordinates at the entrance.
-- id: distant-returns
-  when: {construction: distant}
-  choice: uses
-  holds: [necessary-rigid-comprehension-r, atoms-are-strong-atoms-r]
-  fails: [necessary-strong-actuality]
-  writeup: cohen-only-retraction
-  text: >-
-    Full site tables permit all direct images. Root atoms vanish at the
-    entrance. The true atom there splits along the next arrow.
-- id: fork
-  when: {construction: fork}
-  choice: uses
-  holds: [atomlessness, distinctness-necessary-r]
-  fails: [necessary-self-atoms-are-atoms-r]
-  writeup: cohen-only-retraction
-  text: >-
-    Either ground coordinate splits over a Boolean condition. The tag
-    keeps all the ground objects distinct. The two branches support
-    separate parts of a single self-atom at the intervening site.
-- id: identity-alone
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  when: {construction: double}
-  holds:
-  - necessary-actuality
-  text: >-
-    At $R$ and at each site the proposition true at the identity alone is admitted, and it entails
-    every truth. So Actuality holds necessarily.
-- id: different-reals-without-return
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  when: {construction: distant}
-  fails:
-  - necessity-of-analysis
-  - non-contingency-of-ch
-  text: >-
-    At $R$, and at each site, every set of tuples in $M$, respectively in $M[G]$, is the actual
-    extension of a relation. So there are real number structures of type $et$ at each of these
-    objects, and each such structure is isomorphic to the numbers and all their sets in $M$,
-    respectively $M[G]$. That every real is constructible can be expressed by a first-order
-    analytical sentence. It is true in $M$, which satisfies $V=L$, and false in $M[G]$. So Necessity
-    of Analysis fails. The continuum hypothesis is also true in $M$, and it is false in $M[G]$, to
-    which $\aleph_2$ reals have been added.
-- id: self-atom-at-the-entrance
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  when: {construction: distant}
-  fails:
-  - self-atoms-are-atoms-t
-  text: >-
-    Let $p$ be the proposition true at the arrow from $R$ to $Y$, for every $G$, and at no other.
-    The only arrows out of $Y$ to a site are its identity and $h$, because $jh=kh=1$. So where $p$
-    is true it is true just at the identity of $Y$, and is an atom; thus $p$ is a self-atom. But a
-    name that gives the arrow into $Y$ a Boolean value strictly between bottom and top yields a
-    stronger proposition that is still possible. So $p$ is not an atom.
-- id: crisp-rigid-relations
-  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
-  date: '2026-12-26'
-  choice: uses
-  when: {construction: fork}
-  fails:
-  - analytic-necessitism
-  text: >-
-    At $R_G$ let $P$ be a rigid relation of the ground. If $P$ holds of a tuple with the Boolean
-    value $b$ and this is neither top nor bottom, then there are generic filters $G'$ and $G''$ with
-    $b$ in the first and not in the second. After an arrow into a site and a return to $R_{G'}$ or
-    $R_{G''}$ every ground entity is again the same, so $P$ holds of that tuple at the first and not
-    at the second. If $P$ holds of it at $R_G$, this contradicts persistence. If not, it contradicts
-    inextensibility, since $P$'s members at $R_G$ are necessarily distinct from that tuple. So the
-    extension of $P$ is the same set in $M$ at every $R_{G'}$. The numbers, the reals and the
-    membership relation of a rigid structure are therefore given by sets in $M$, and the set of
-    numbers belonging to any of its reals corresponds to a set in $M$. But at $R_G$ a property of
-    its numbers may have as extension any subset of them in $M[G]$, which contains new sets of
-    numbers. So a rigid structure is never a real number structure. There are real number structures
-    at the sites, at type $et$, where every relation in $M[G]$ is available. So Analytic Necessitism
-    fails.
+  - id: construction
+    when:
+      construction: single
+    choice: uses
+    holds:
+      - necessary-strong-actuality
+      - necessary-atoms-are-strong-atoms-r
+      - necessary-modal-dot-three
+      - necessary-weakly-rigid-power-r
+      - necessary-modalized-relational-choice-r
+    writeup: cohen-only-retraction
+    text: >-
+      The unique return controls the images of rigid subrelations. An atom transports to an atom or to
+      bottom.
+  - id: ground-images
+    when:
+      construction:
+        - single
+        - double
+        - distant
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+      - necessary-inextensible-comprehension-r
+    writeup: cohen-only-retraction
+    text: >-
+      Send each current field to its exact image through the unique direct entrance to each site. A return
+      to the ground restores every member. Fresh site extensions can use empty return coordinates for
+      Inextensible Comprehension.
+  - id: recoverable
+    when:
+      construction:
+        - single
+        - double
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - necessary-atoms-are-self-atoms-r
+    fails:
+      - necessary-countable-boolean-completeness-t
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    writeup: cohen-only-retraction
+    text: >-
+      Either return recovers each input, so chosen ground outputs can be prescribed on its entrance images.
+      Ground atoms can be instantiated only at the ground. A new real picks a family with no join in the
+      ground coordinate, and forcing changes both analysis and CH.
+  - id: independent-returns
+    when:
+      construction: double
+    choice: uses
+    fails:
+      - strong-actuality
+    writeup: cohen-only-retraction
+    text: >-
+      The only true scalar atom acquires two independently restrictable return coordinates at the entrance.
+  - id: distant-returns
+    when:
+      construction: distant
+    choice: uses
+    holds:
+      - necessary-rigid-comprehension-r
+      - atoms-are-strong-atoms-r
+    fails:
+      - necessary-strong-actuality
+    writeup: cohen-only-retraction
+    text: >-
+      Full site tables permit all direct images. Root atoms vanish at the entrance. The true atom there
+      splits along the next arrow.
+  - id: fork
+    when:
+      construction: fork
+    choice: uses
+    holds:
+      - atomlessness
+      - distinctness-necessary-r
+    fails:
+      - necessary-self-atoms-are-atoms-r
+    writeup: cohen-only-retraction
+    text: >-
+      Either ground coordinate splits over a Boolean condition. The tag keeps all the ground objects distinct.
+      The two branches support separate parts of a single self-atom at the intervening site.
+  - id: identity-alone
+    when:
+      construction: double
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-actuality
+    text: >-
+      At $R$ and at each site the proposition true at the identity alone is admitted, and it entails every
+      truth. So Actuality holds necessarily.
+  - id: different-reals-without-return
+    when:
+      construction: distant
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - necessity-of-analysis
+      - non-contingency-of-ch
+    text: >-
+      At $R$, and at each site, every set of tuples in $M$, respectively in $M[G]$, is the actual extension
+      of a relation. So there are real number structures of type $et$ at each of these objects, and each
+      such structure is isomorphic to the numbers and all their sets in $M$, respectively $M[G]$. That
+      every real is constructible can be expressed by a first-order analytical sentence. It is true in
+      $M$, which satisfies $V=L$, and false in $M[G]$. So Necessity of Analysis fails. The continuum hypothesis
+      is also true in $M$, and it is false in $M[G]$, to which $\aleph_2$ reals have been added.
+  - id: self-atom-at-the-entrance
+    when:
+      construction: distant
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - self-atoms-are-atoms-t
+    text: >-
+      Let $p$ be the proposition true at the arrow from $R$ to $Y$, for every $G$, and at no other. The
+      only arrows out of $Y$ to a site are its identity and $h$, because $jh=kh=1$. So where $p$ is true
+      it is true just at the identity of $Y$, and is an atom; thus $p$ is a self-atom. But a name that
+      gives the arrow into $Y$ a Boolean value strictly between bottom and top yields a stronger proposition
+      that is still possible. So $p$ is not an atom.
+  - id: crisp-rigid-relations
+    when:
+      construction: fork
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - analytic-necessitism
+    text: >-
+      At $R_G$ let $P$ be a rigid relation of the ground. If $P$ holds of a tuple with the Boolean value
+      $b$ and this is neither top nor bottom, then there are generic filters $G'$ and $G''$ with $b$ in
+      the first and not in the second. After an arrow into a site and a return to $R_{G'}$ or $R_{G''}$
+      every ground entity is again the same, so $P$ holds of that tuple at the first and not at the second.
+      If $P$ holds of it at $R_G$, this contradicts persistence. If not, it contradicts inextensibility,
+      since $P$'s members at $R_G$ are necessarily distinct from that tuple. So the extension of $P$ is
+      the same set in $M$ at every $R_{G'}$. The numbers, the reals and the membership relation of a rigid
+      structure are therefore given by sets in $M$, and the set of numbers belonging to any of its reals
+      corresponds to a set in $M$. But at $R_G$ a property of its numbers may have as extension any subset
+      of them in $M[G]$, which contains new sets of numbers. So a rigid structure is never a real number
+      structure. There are real number structures at the sites, at type $et$, where every relation in
+      $M[G]$ is available. So Analytic Necessitism fails.
