@@ -4,9 +4,11 @@ conditions:
     of Dorr's draft (Boolean Completeness does not imply Rigid Comprehension), with a single object.
   lean: Classicism.Meta.Intensional.Premodel.OneObject
 - id: extensionally-full
-  text: 'The model is extensionally full at every object: every set of tuples from the domains at an object
-    is the extension, at the identity arrow, of an element of the domain of the matching relational type
-    there.'
+  text: 'The model is an action model, its domains perhaps restricted, that is extensionally full at every
+    object: every set of tuples from the domains at an object is the extension, at the identity arrow, of
+    an element of the domain of the matching relational type there. (A model whose tables are compared
+    only up to a filter is not an action model: what is necessary need not hold at any one arrow, and the
+    arguments that use this condition can fail.)'
   lean: Classicism.Meta.Intensional.Premodel.ExtFull
 - id: d6-surjective
   text: The model is an ideally full action model in which every arrow out of the evaluation object acts
@@ -27,8 +29,10 @@ conditions:
     object.'
   lean: Classicism.Meta.Intensional.Premodel.Full
 - id: codomain-intensions
-  text: At every object reachable from the evaluation point, the domain contains every intension whose
-    value at an arrow depends only on the arrow's codomain.
+  text: The model is an action model, its domains perhaps restricted, and at every object reachable from
+    the evaluation point the domain contains every intension whose value at an arrow depends only on the
+    arrow's codomain. (As for extensionally-full, this excludes models whose tables are compared only up
+    to a filter.)
   lean: Classicism.Meta.Intensional.Premodel.CodomainIntensions
 - id: fixed-infinite-individuals
   text: At every object the individuals are the same infinite set, and every arrow acts on them as the
@@ -512,7 +516,8 @@ conditions:
 # argument finite-rigidity-invariant-proposition-classes.
 - id: invariant-codomain-intensions
   text: >-
-    Write $G_U$ for the symmetry group of an object $U$ (its identity alone in a model without
+    The model is an action model, its domains perhaps restricted, with tables compared exactly (not only up
+    to a filter). Write $G_U$ for the symmetry group of an object $U$ (its identity alone in a model without
     symmetries), a group of arrows $U\to U$ acting on the domains at $U$ by transport. At every object
     reachable from the evaluation point the domain of each relational type holds every intension whose
     value at an arrow depends only on the arrow's codomain $U$ and is a set of tuples of entities at $U$

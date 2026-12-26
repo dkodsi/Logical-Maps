@@ -205,6 +205,7 @@ notes: >-
 arguments:
 - id: exact-images
   when: {root: none}
+  requires: [single-component]
   holds: [necessary-barcan-r, necessary-tame-rigidity-r, necessary-rigid-power-r, necessary-weakly-rigid-power-r, necessary-inextensible-comprehension-r]
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
   date: '2026-11-27'
