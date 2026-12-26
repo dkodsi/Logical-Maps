@@ -113,6 +113,80 @@ principle_categories:
   name: Background consequences
 default_tab: lattice
 abbreviate_results: false
+# An editorial filter. Each named principle and its □ counterpart remain
+# available for deductions, assumptions, searches and specialist views.
+auxiliary_principles:
+# Comparisons of atoms, self-atoms and strong atoms
+- atoms-are-self-atoms-r
+- atoms-are-self-atoms-t
+- atoms-are-strong-atoms-r
+- atoms-are-strong-atoms-t
+- self-atoms-are-atoms-r
+- self-atoms-are-atoms-t
+- self-atoms-are-strong-atoms-r
+- self-atoms-are-strong-atoms-t
+# Restricted rigidity and closure tests
+- finite-inextensibility-r
+- finite-weak-inextensibility-r
+- finite-weak-rigidity-r
+- weakly-rigid-weak-rigidity-r
+- weakly-rigid-power-r
+- inextensible-comprehension-r
+# Comparisons of necessity operators and components of Grz
+- five-implies-two-hat-necessity
+- two-hat-implies-nd-necessity
+- truth-implies-two-hat-necessity
+- everything-entails-its-nd-necessity
+- irrecoverability
+# Optional shorter view, independent of the auxiliary filter.
+views:
+- id: overview
+  name: Overview
+  description: A selection across six subjects. Choose All positive principles for the full graph.
+  index_sections:
+  - name: Modality and identity
+    categories: [coarse, advanced-modal, extensionality, necessity-varieties]
+  - name: Propositions and atoms
+    categories: [lattice, more-boolean-structure]
+  - name: Comprehension and rigidity
+    categories: [comprehension, rigidity]
+  - name: Choice and representation
+    categories: [choice]
+  - name: Mathematics
+    categories: [mathematical-contingency, infinity]
+  - name: Pure and signature principles
+    categories: [signature, schematic]
+  principles:
+  - modal-five
+  - modal-b
+  - barcan-r
+  - distinctness-necessary-r
+  - extensionality-r
+  - actuality
+  - vicinity
+  - atomicity-r
+  - stable-atomicity-t
+  - correct-evaluation
+  - boolean-completeness-r
+  - rigid-comprehension-r
+  - weak-rigid-comprehension-r
+  - gallin-extensional-comprehension-r
+  - rigid-power-r
+  - plenitude-r
+  - transversal-r
+  - relational-choice-r
+  - functional-choice-r
+  - transversal-choice-r
+  - axiom-of-infinity-e
+  - axiom-of-infinity-t
+  - necessity-of-arithmetic
+  - necessity-of-second-order-arithmetic
+  - necessity-of-analysis
+  - non-contingency-of-ch
+  - no-pure-contingency-r
+  - distinctness-schema-r
+  - strong-possibility-r
+  - modal-freedom-signature-r
 # The top-level list of models (groups and models in no group). Set 1 December 2026 (Claude Opus 5.5,
 # prompted by Cian Dorr): first what was on the map before Daniel Kodsi's pull request #31, then what
 # it added; within each, roughly simple before complex and earlier before later, a model in no group

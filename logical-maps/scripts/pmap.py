@@ -2964,9 +2964,10 @@ def validate_topic(topic_id: str, *, quiet=False) -> bool:
             if pid not in ids:
                 errors.append(f"topic.yaml: background preset '{preset_id}' references unknown principle '{pid}'")
 
-    for pid in data["topic"].get("initial_principles", []):
-        if pid not in ids:
-            errors.append(f"topic.yaml: initial_principles references unknown principle '{pid}'")
+    for key in ("initial_principles", "auxiliary_principles"):
+        for pid in data["topic"].get(key, []):
+            if pid not in ids:
+                errors.append(f"topic.yaml: {key} references unknown principle '{pid}'")
     for key, label in (("views", "view"), ("lattice_views", "lattice view")):
         seen, defaults = set(), 0
         for view in data["topic"].get(key, []):
@@ -2985,6 +2986,21 @@ def validate_topic(topic_id: str, *, quiet=False) -> bool:
                                 "the lattice may exceed its drawing cap")
         if defaults > 1:
             errors.append(f"topic.yaml: more than one default {label}")
+
+    indices = [v for v in data["topic"].get("views", []) if isinstance(v, dict) and v.get("index_sections")]
+    if len(indices) > 1:
+        errors.append("topic.yaml: only one graph view can supply the principle index")
+    for view in indices:
+        grouped = set()
+        for section in view["index_sections"]:
+            if not isinstance(section, dict):
+                continue
+            for cid in section.get("categories", []):
+                if cid not in category_ids:
+                    errors.append(f"topic.yaml: unknown index category '{cid}'")
+                if cid in grouped:
+                    errors.append(f"topic.yaml: repeated index category '{cid}'")
+                grouped.add(cid)
 
     for b in data["topic"].get("background", []):
         if b not in ids:
