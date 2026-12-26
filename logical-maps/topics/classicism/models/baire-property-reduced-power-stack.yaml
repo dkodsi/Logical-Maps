@@ -108,3 +108,8 @@ meets:
     The exact worlds at a stage are the stage itself and those got by successive returns, which
     are in a line; everything else is reached by an entrance, compared modulo the filter, and an
     entrance is undone by a return.
+  nested-futures-everywhere: >-
+    A world is reached by $m$ returns and then some entrances. A proposition necessary there has
+    all its layers from the $m$th on full, so it is true at almost all worlds reached by $m$ or
+    more returns and then entrances. So of two worlds, the one with fewer returns settles what
+    is true at the other.

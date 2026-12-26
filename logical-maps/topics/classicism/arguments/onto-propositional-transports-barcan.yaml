@@ -1,0 +1,14 @@
+id: onto-propositional-transports-barcan
+requires:
+- onto-propositional-transports-everywhere
+choice: free
+holds:
+- necessary-barcan-t
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $h:U\to V$ be an arrow between objects that can be reached, and let $R$ be a property at $U$
+  of entities of the type in question such that $\Box Rx$ is true at $U$ for every $x$. Given an
+  entity $y$ of $V$, choose $x$ with $h\cdot x=y$. As $\Box Rx$ is true, $y$ is in the extension
+  of $R$ at $h$. So $\forall y\,Ry$ is true at $h$. As $h$ was arbitrary, $\Box\forall y\,Ry$. So
+  the Barcan Formula holds for propositions at every object that can be reached, and is necessary.

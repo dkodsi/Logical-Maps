@@ -1,0 +1,15 @@
+id: agreeing-arrows-barcan
+requires:
+- reached-by-agreeing-arrows
+choice: free
+holds:
+- barcan-r
+by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+date: '2026-12-26'
+text: >-
+  Let $R$ be a property, pinned down by $N$, such that $\Box Rx$ is true for every $x$. Let $h$ be
+  an arrow out of the evaluation object and $y$ an entity of its target. Choose $h'$ and $x$ as in
+  the condition, so that $y=h'\cdot x$. As $\Box Rx$ is true, $y$ is in the extension of $R$ at
+  $h'$, and this is also the extension of $R$ at $h$. So $\forall y\,Ry$ is true at $h$. As $h$
+  was arbitrary, $\Box\forall y\,Ry$. This is the argument barcan-d6, without its assumptions that
+  the model is ideally full and that arrows act surjectively.

@@ -756,10 +756,6 @@ conditions:
     further move carries $h\cdot x$ back to $x$, or to the image of $x$ in an elementary
     extension of the model, for all entities $x$ of the evaluation object at once. (Where moves
     are compared along a filter, the further moves with this effect must not be negligible.)
-- id: arrow-back-from-everywhere
-  text: >-
-    The model is an action model, and from the target of every arrow out of the evaluation
-    object there is an arrow back to the evaluation object.
 - id: full-actual-extensions
   text: >-
     At the evaluation object every set of tuples from the domains there is the extension of some
@@ -1399,3 +1395,147 @@ conditions:
     every set of tuples of members of $Y$ is an actual extension: as when every set of tuples is
     an actual extension there, or every set of tuples with a countable support, countable unions
     of supports being supports.
+- id: pure-truth-lost-for-good
+  text: >-
+    Some closed pure sentence is true at the evaluation point, while at some world seen from
+    there it is false for ever: false there and at every world seen from there. For example,
+    there is exactly one individual at the evaluation object, and there are always several at
+    some later object. (The model need not be an action model.)
+- id: pure-truths-recur
+  text: >-
+    Every world seen from the evaluation point sees a world at which the same closed pure
+    sentences are true as at the evaluation point: for instance one of the same object, or,
+    where the later domains are ultrapowers, one of an ultrapower of that object. This is so in
+    an action model if from the target of every arrow out of the evaluation object there is an
+    arrow back to the evaluation object. (The model need not be an action model.)
+- id: compatible-futures-everywhere
+  text: >-
+    At every object that can be reached, the evaluation object included, the following holds: if
+    two worlds are seen from there and $p$ is a proposition there, then either $p$ is possible
+    at both worlds or $\neg p$ is. This is so if some one world that sees only itself is seen
+    from every world seen from the object, as when each object has exactly one arrow to a
+    certain [[terminals|extensionalist sink]]; and if any two worlds see later worlds at which,
+    up to a symmetry of the target, everything pinned down by a given admissible set has the
+    same value. It is not so in general if there are several such worlds, even if they belong to
+    one object and every other world sees them all. (The model need not be an action model.)
+    Where entities are compared up to a filter or on trees, worlds are counted as they count for
+    necessity: a set of arrows that necessity disregards is left out. In a Boolean-valued model
+    a world includes a generic filter.
+- id: nested-futures
+  text: >-
+    For any two worlds seen from the evaluation point, and any two propositions $p$ and $q$
+    there: if $p$ is necessary at the first and $q$ at the second, then $p$ is true at the
+    second or $q$ at the first. This is so if the worlds fall into places that form a line, each
+    world seeing its own place and the later ones, where a proposition necessary at one world of
+    a place is necessary at all worlds of that place. (The model need not be an action model.)
+    Where entities are compared up to a filter or on trees, worlds are counted as they count for
+    necessity: a set of arrows that necessity disregards is left out. In a Boolean-valued model
+    a world includes a generic filter.
+- id: nested-futures-everywhere
+  text: >-
+    What nested-futures says of the evaluation object holds at every object that can be reached
+    from it, itself included.
+- id: propositions-settle
+  text: >-
+    For each proposition of the evaluation object, some world seen from the evaluation point is
+    one at which it is necessary or impossible. This is so if some world sees only itself. (The
+    model need not be an action model.) Where entities are compared up to a filter or on trees,
+    worlds are counted as they count for necessity: a set of arrows that necessity disregards is
+    left out. In a Boolean-valued model a world includes a generic filter.
+- id: propositions-settle-everywhere
+  text: >-
+    For each object that can be reached, the evaluation object included, and each proposition
+    there, some world seen from that object is one at which the proposition is necessary or
+    impossible. This is so if every world sees some world that sees only itself (at an
+    [[terminals|extensionalist sink]], for instance), the same or different ones. A sink with
+    loops is not enough. (The model need not be an action model.) Where entities are compared up
+    to a filter or on trees, worlds are counted as they count for necessity: a set of arrows
+    that necessity disregards is left out. In a Boolean-valued model a world includes a generic
+    filter.
+- id: truth-settles-on-paths
+  text: >-
+    Along every infinite sequence of worlds, beginning at the evaluation point, in which each is
+    seen from the one before, every proposition of the evaluation object is from some term on
+    always true or always false. (The model need not be an action model.) Where entities are
+    compared up to a filter or on trees, worlds are counted as they count for necessity: a set
+    of arrows that necessity disregards is left out. In a Boolean-valued model a world includes
+    a generic filter.
+- id: truth-settles-on-paths-everywhere
+  text: >-
+    What truth-settles-on-paths says of the evaluation object holds at every object that can be
+    reached from it, itself included.
+- id: truth-regained-after-losses
+  text: >-
+    Some proposition $p$ of the evaluation object is true there, and the following holds of the
+    evaluation point and of every world $w$ seen from it at which $p$ is true. From $w$ one sees
+    a world $v$ such that (i) some proposition true at $w$, which may be any proposition of the
+    object at which $w$ is, is impossible at $v$, and (ii) from $v$ one sees a world at which
+    $p$ is false and from which one sees a world at which $p$ is true. (The model need not be an
+    action model.) Where entities are compared up to a filter or on trees, worlds are counted as
+    they count for necessity: a set of arrows that necessity disregards is left out. In a
+    Boolean-valued model a world includes a generic filter.
+- id: truth-regained-after-losses-somewhere
+  text: >-
+    At some object that can be reached from the evaluation point there is a proposition as
+    described in truth-regained-after-losses.
+- id: well-founded-layers
+  text: >-
+    The evaluation point and the worlds that can be reached from it have ordinals as ranks. A
+    world never sees one of higher rank. And if a world $w$ sees a world $v$ of the same rank,
+    then every proposition true at $w$ is possible at $v$, as it is if the arrow from $w$ to $v$
+    has a left inverse. The usual case: finitely many objects, or clusters of objects, passed in
+    one order, with invertible loops. (The model need not be an action model. If it is an
+    ultraproduct, this is required of each factor.) Where entities are compared up to a filter
+    or on trees, worlds are counted as they count for necessity: a set of arrows that necessity
+    disregards is left out. In a Boolean-valued model a world includes a generic filter.
+- id: recoverable-or-settled
+  text: >-
+    Each world seen from the evaluation point is of one of two kinds. At worlds of the first
+    kind every proposition true at the evaluation point is possible. At worlds of the second
+    kind, from which only worlds of the second kind are seen, either no proposition of the
+    evaluation object ever changes its truth value again, or the condition well-founded-layers
+    holds. (The model need not be an action model.) Where entities are compared up to a filter
+    or on trees, worlds are counted as they count for necessity: a set of arrows that necessity
+    disregards is left out. In a Boolean-valued model a world includes a generic filter.
+- id: onto-transports-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, and for every arrow $h:U\to V$
+    between objects that can be reached, and every type, every entity of $V$ is $h\cdot x$ for
+    some entity $x$ of $U$.
+- id: onto-propositional-transports-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, and for every arrow $h:U\to V$
+    between objects that can be reached, every proposition of $V$ is $h\cdot p$ for some
+    proposition $p$ of $U$.
+- id: onto-relational-transports-everywhere
+  text: >-
+    The model is an action model, its domains perhaps restricted, and for every arrow $h:U\to V$
+    between objects that can be reached, and every relational type, every entity of $V$ is
+    $h\cdot x$ for some entity $x$ of $U$.
+- id: reached-by-agreeing-arrows
+  text: >-
+    The model is an action model whose entities are [[pinning|pinned down]] by certain sets of
+    points. For every arrow $h$ out of the evaluation object $W$, every pinning set $N$ there
+    and every entity $y$ of the target of $h$, of any type, some arrow $h'$ from $W$ to the same
+    target agrees with $h$ on $N$, so that every entity of $W$ pinned down by $N$ has the same
+    extension at $h'$ as at $h$, and $y=h'\cdot x$ for some entity $x$ of $W$.
+- id: untransported-proposition
+  text: >-
+    Some property of propositions at the evaluation object holds, at every world seen, of the
+    images there of all the propositions of the evaluation object; and at some world seen it
+    does not hold of every proposition of the object there. (The model need not be an action
+    model.)
+- id: untransported-individual
+  text: >-
+    Some property of individuals at the evaluation object holds, at every world seen, of the
+    images there of all the individuals of the evaluation object; and at some world seen it does
+    not hold of every individual of the object there. (The model need not be an action model.)
+- id: infinite-rigid-relation-somewhere
+  text: >-
+    At some object $V$ that can be reached from the evaluation point there is an entity of
+    relational type $\sigma t$ whose extension at the identity is infinite, and whose extension
+    at each arrow out of $V$ consists exactly of the images there of the members it has at the
+    identity. And the domain at $V$ contains a property of entities of type $\sigma t$ whose
+    extension at the identity of $V$ holds only of entities with a finite extension there, and
+    among them of the empty entity, and is closed under adding one member. (The model need not
+    be an action model; for arrows then read the worlds that count for necessity.)

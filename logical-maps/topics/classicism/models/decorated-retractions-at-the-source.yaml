@@ -137,3 +137,24 @@ meets:
     is not an atom.
   nonidentity-arrow: Any arrow whose decoration is not empty.
   source: Use the two-retraction diagram with finite flips, with or without the union predecessor.
+  truth-regained-after-losses:
+    when: {construction: [branch, predecessor]}
+    text: >-
+      In the version `branch`: Take $p$ to be true at the arrows to $1$ and false at those to
+      $0$. From a $p$-world go to $0$: $p$ is false there, the truth that one had not yet left
+      the object, whatever the decoration, is lost for good, and $s$ leads to $1$, where $p$
+      is true again. In the version `predecessor`: Take $p$ to be true at the arrows to $R$
+      and to $1$, and false at those to $0$. From a $p$-world go to $0$: $p$ is false there,
+      the truth that one had not yet left the object, whatever the decoration, is lost for
+      good, and $s$ leads to $1$, where $p$ is true again.
+  untransported-proposition:
+    when: {construction: branch}
+    text: >-
+      At $s\circ r_0$, the property of having the same truth value after $r_0$ as after $r_1$.
+      Since $r_b\circ s=1_0$, the transport of any proposition has it, while a proposition
+      true at $r_0$ and false at $r_1$ lacks it. The property holds of everything at the other
+      arrows, and depends on no decorations.
+  pure-truths-recur:
+    when: {construction: branch}
+    text: >-
+      From $0$ the arrows with $s$ lead back to $1$.

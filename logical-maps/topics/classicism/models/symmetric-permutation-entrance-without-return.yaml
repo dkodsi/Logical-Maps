@@ -293,3 +293,14 @@ meets:
     when: {construction: [permutations, functions, pins]}
     text: >-
       There are two arrows out of $R$, its identity and $j$, and so two atoms.
+  well-founded-layers:
+    when: {construction: [permutations, pins]}
+    text: >-
+      Give $R$ rank 1 and $V$ rank 0. The arrows from $V$ to itself are permutations.
+  truth-regained-after-losses-somewhere:
+    when: {construction: functions}
+    text: >-
+      At $V$, take $p$ to say that two given individuals go to distinct members of one class.
+      From a $p$-world a function sends them to different classes and identifies two others
+      that are distinct: the truth that these are distinct is lost for good, and a further
+      function brings the first two into one class again, still distinct.

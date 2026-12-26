@@ -58,6 +58,27 @@ meets:
   finite-types-somewhere: >-
     At the objects of the finite diagrams there are finitely many arrows and individuals, so
     every type is finite.
+  well-founded-layers:
+    when: {exit: [merger, switch]}
+    text: >-
+      In the version `merger`: Give the points of $K$ rank 3, and $U$, $L$ and $V$ the ranks
+      2, 1 and 0. The arrows within $K$ are invertible, and the only loops elsewhere are
+      identities. In the version `switch`: Give the points of $K$ rank 2, $U$ rank 1 and $F$
+      rank 0. The arrows within $K$ are invertible, and the only loops elsewhere are
+      identities.
+  untransported-proposition:
+    when: {exit: merger}
+    text: >-
+      At the arrows to $L$, the property of having the same truth value at $a$ as at $b$.
+      Since $ad=bd$, every transport has it; a proposition true at $a$ and false at $b$ lacks
+      it. The property holds of everything at the other arrows, and does not depend on the
+      point of $Z$.
+  untransported-individual:
+    when: {exit: switch}
+    text: >-
+      At the arrows to $F$, the property of being the individual $0$, the image of the one
+      individual. It does not depend on the point of $Z$, and exchanging $1$ and $2$ leaves it
+      alone.
 arguments:
 - id: least-upper-bounds-of-propositions
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr

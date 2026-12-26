@@ -101,6 +101,22 @@ meets:
     when: {construction: [sequence, predecessor]}
     text: >-
       $H_0$ is an extensionalist sink with one individual, so every type is finite there.
+  pure-truth-lost-for-good:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      There are infinitely many propositions; at the sink $H_0$ there are two.
+  truth-settles-on-paths-everywhere:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      Every arrow but an identity leads to a later object of the finite chain formed by the
+      root (if there is one), $S$, and the $H_j$ with $j$ decreasing. So after finitely many
+      steps nothing changes.
+  truth-regained-after-losses-somewhere:
+    when: {construction: cantor}
+    text: >-
+      At $H_0$ take the proposition true at the even positions. After a shift to a later odd
+      position the truth that the position was no later than it was is lost for good, and one
+      more step makes the proposition true again.
 settings: {construction: sequence}
 sigma_scope: any Σ
 arguments:

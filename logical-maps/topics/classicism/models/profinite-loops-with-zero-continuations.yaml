@@ -82,6 +82,15 @@ meets:
   atom-divided-where-true-somewhere: >-
     At $D$ take $k=z$, the loop other than the identity. It makes up a proposition by itself,
     $z\circ z=z$, and another proposition is true at the identity and not at $z$.
+  truth-regained-after-losses: >-
+    Take $p$ to be true at the arrows to $R$ and false at those to $D$. From any $p$-world go to
+    $D$: $p$ is false there, the truth that holds only at the invertible loops from that world
+    is lost for good, and the arrow from $D$ to $R$ makes $p$ true again.
+  untransported-proposition: >-
+    At the loops indexed by $K$, the property of having the same truth value at all the
+    invertible loops. Since $gk=k$ for $g\in G$ and such a loop $k$, every transport has it,
+    while a proposition true at half of $G$ lacks it. The property holds of everything at the
+    other arrows.
 arguments:
 - id: construction
   choice: uses

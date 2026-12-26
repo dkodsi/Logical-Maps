@@ -66,6 +66,12 @@ meets:
       $K$. At the other objects the write-up shows that there is none either: the Cohen reals
       of infinitely many classes cannot be told apart by a table that depends on countably
       many labels.
+  well-founded-layers:
+    when: {construction: ultra}
+    text: >-
+      In $K$ every arrow is invertible: give its worlds rank 0. At the new object give a world
+      its least priority so far (or, if none, one more than all priorities), plus 1. A letter
+      of a priority that is not lower changes nothing, and a lower one lowers the rank.
 arguments:
 - id: arithmetic
   choice: uses

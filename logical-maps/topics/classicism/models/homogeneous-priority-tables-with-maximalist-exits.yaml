@@ -106,6 +106,24 @@ meets:
       infinitely many; it is constant above a bound, as required. Every set of tuples of these
       propositions is an actual extension at the evaluation object. Finite Rigidity follows
       from [[finite-weak-inextensibility-r]], which is proved separately for this model.
+  truth-regained-after-losses:
+    when: {construction: single-destination}
+    text: >-
+      At the labelled object let $x_0>x_1>\dots$ be priorities with none below them all. Take
+      $p$ true at the first object, and at the labelled object false exactly at the priorities
+      $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the truth that one is at an
+      earlier object or at a priority above $x_{2k+1}$ is lost for good, and $p$ can be
+      regained at $x_{2k+2}$.
+  compatible-futures-everywhere:
+    when: {construction: single-destination}
+    text: >-
+      Every world sees worlds of the labelled object, and the arrow from the first object
+      leads to it alone. Any two worlds, at either object, both see the letters of every
+      priority below those already used at the labelled object, with every label and either
+      bit, and there is no least priority. What is true after such a letter depends on the
+      letter alone, or in the case of a proposition of the first object on what it becomes at
+      the exit. In almost every column of that priority either $p$ or $\neg p$ is true, so one
+      of them is possible at both worlds.
 arguments:
 - id: construction
   when: {construction: [signature-exits, one-proposition]}

@@ -308,3 +308,24 @@ meets:
     $f'$ from the arrow through $R$. Two such injections that agree on $N'$ then send no other
     individual into $Q$, so on any finite set they differ by a permutation of the target that
     fixes $Q$ and the marked individuals.
+  nested-futures-everywhere:
+    when: {construction: [split, forward]}
+    text: >-
+      In the version `split`: All arrows between two given objects that are not through $R$
+      agree on any finite set of individuals up to a symmetry of the target. So from $A$ one
+      sees $A$, then $B$, then $C$, and from $B$ and $C$ the corresponding part of this list;
+      then, by returning, $R$ and what lies beyond it, where any two worlds see each other's
+      futures by returning. In the version `forward`: All arrows between two given objects
+      agree on any finite set of individuals up to a symmetry of the target. So a proposition
+      has one truth value at each object, and the objects seen form the line $R,A,B,C$ or a
+      final part of it.
+  truth-settles-on-paths-everywhere:
+    when: {construction: forward}
+    text: >-
+      All arrows between two given objects agree on any finite set of individuals up to a
+      symmetry of the target. So a proposition has one truth value at each object, and arrows
+      never lead backwards in the order $R,A,B,C$.
+  pure-truth-lost-for-good:
+    when: {construction: forward}
+    text: >-
+      There is exactly one individual; at the later objects there are always more.

@@ -223,6 +223,44 @@ meets:
       tuples of these propositions is an actual extension at the evaluation object. Finite
       Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately for
       this model.
+  pure-truth-lost-for-good:
+    when: {construction: [mate-label-exit, linked-exits]}
+    text: >-
+      In the version `mate-label-exit`: There are at least three propositions, since a
+      proposition may differ from its value at the exits; at the one-world exit there are two,
+      and it sees only itself. In the version `linked-exits`: That some truth is possibly
+      impossible holds at the start, where a proposition may be true at every word of the main
+      object and false at the exits. In the model of $\mathbb Z$ every arrow is invertible, so
+      there it is false for ever.
+  truth-regained-after-losses:
+    when: {construction: [mate-label-exit, bare-priority-exit]}
+    text: >-
+      Let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ false at the exits
+      and exactly at the priorities $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the
+      truth that the priority is still above $x_{2k+1}$ and no exit has been taken is lost for
+      good, and $p$ can be regained at $x_{2k+2}$.
+  nested-futures-everywhere:
+    when: {construction: linked-exits}
+    text: >-
+      At the main object a proposition has one value at each priority (in almost all columns),
+      one at $S$, and one at $\mathbb Z$, and a world at one of these places sees the lower
+      priorities and the later places: the places form a line. At $S$ there are only $S$ and
+      $\mathbb Z$, and at $\mathbb Z$ every world sees every other.
+  propositions-settle:
+    when: {construction: linked-exits}
+    text: >-
+      A proposition has the same value at every arrow of the model of $\mathbb Z$, which every
+      world sees.
+  truth-settles-on-paths:
+    when: {construction: linked-exits}
+    text: >-
+      Along a sequence of worlds each seen from the one before, the priority falls only
+      finitely often, since the priorities are well ordered, and after an arrow to $S$ and one
+      to $\mathbb Z$ nothing changes.
+  split-proposition-somewhere:
+    when: {construction: linked-exits}
+    text: >-
+      At the object of $\mathbb Z$, the even numbers.
 arguments:
 - id: full-scalar-joins
   when: {construction: own}

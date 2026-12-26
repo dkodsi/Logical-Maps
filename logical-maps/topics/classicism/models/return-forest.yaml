@@ -160,6 +160,23 @@ meets:
       tuples is an actual extension at the evaluation object. Finite Rigidity follows from
       [[necessary-finite-inextensibility-r]] or, with unpaired labels, is part of
       [[necessary-finite-rigidity-r]], each proved separately for this model.
+  pure-truth-lost-for-good:
+    when: {domains: arithmetic}
+    text: >-
+      There are at least five propositions; at $L$, from which only $L$ is seen, there are
+      four.
+  pure-truths-recur:
+    when: {domains: [saturated-order, paired, unpaired]}
+    text: >-
+      In the version `saturated-order`, `unpaired`: From a positive height the returns lead
+      back to the root. In the version `paired`: The returns lead back to a root, and there
+      are ordinary arrows from $V$ to $W$, such as one sending everything to one block.
+  truth-regained-after-losses:
+    when: {domains: saturated-order}
+    text: >-
+      Take $p$ to say that the number of letters over a fixed point $b_0$ used at the root is
+      even. After one more the truth that there had been no more than there were is lost for
+      good, and after another $p$ is true again.
 arguments:
 - id: basic-construction-over-a-saturated-order
   when: {domains: [saturated-order]}

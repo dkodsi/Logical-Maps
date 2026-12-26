@@ -101,3 +101,24 @@ meets:
       markers, so it is fixed by every permutation, and every set of tuples of these
       propositions is an actual extension. Finite Rigidity follows from
       [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.
+  truth-regained-after-losses:
+    when: {heads: [multiple, single, priorities, exit]}
+    text: >-
+      In the version `multiple`: Take $p$ to say that one is at the first object. Go to the
+      second by cutting a marker that has not been cut: the truth that it has not been cut is
+      lost for good, and by going back one makes $p$ true again. In the version `single`,
+      `priorities`: Choose markers $c_0,c_1,\dots$, one from each of infinitely many blocks.
+      As a cut lies within finitely many blocks, only finitely many of them are ever cut; let
+      $p$ say that their number is even. Cut one more: the truth that it has not been cut is
+      lost for good, and by cutting another one makes $p$ true again. In the version `exit`:
+      Choose markers $c_0,c_1,\dots$, one from each of infinitely many blocks. As a cut lies
+      within finitely many blocks, only finitely many of them are ever cut; let $p$ say that
+      their number is even and that the exit has not been taken. Cut one more: the truth that
+      it has not been cut is lost for good, and by cutting another one makes $p$ true again.
+  pure-truth-lost-for-good:
+    when: {heads: exit}
+    text: >-
+      Grz fails for some proposition: that an even number of certain markers, one from each of
+      infinitely many blocks, have been cut can be lost and regained for ever. In the exit
+      what is true depends on a priority that is an ordinal and can only fall, so there Grz
+      holds for every proposition at every world.

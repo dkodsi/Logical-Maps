@@ -39,6 +39,18 @@ meets:
     At each node every function from tuples of entities to $\mathbb B_v$ that respects identity
     is an extension, so the extensions are the sets of tuples of the Boolean-valued universe at
     $v$.
+  truth-regained-after-losses: >-
+    Take $p$ to have the value one at the nodes an even number of steps up the tree and zero at
+    the others, or the opposite, whichever is true. The proposition with the value one at a
+    node, and zero above it, is lost for good at the next node, where $p$ has the value zero,
+    and one more step makes $p$ true again.
+  disjoint-persistent-propositions:
+    when: {construction: fixed-names}
+    text: >-
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The
+      ultrafilter is concentrated on incomparable nodes; above each of these let the
+      proposition have the value one if the first step was to a stationary node, and zero if
+      it was to an advancing one.
 settings:
   construction:
     text: >-

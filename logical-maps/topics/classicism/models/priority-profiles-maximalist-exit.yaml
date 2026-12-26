@@ -252,3 +252,25 @@ meets:
       with the same extension at every arrow is admitted, so every set of tuples is an actual
       extension. Finite Rigidity follows from [[finite-inextensibility-r]], which is proved
       separately for this model.
+  disjoint-persistent-propositions:
+    when: {terms: [bare, terminals]}
+    text: >-
+      In the version `bare`: The propositions $\Box p$ and $\Box\neg p$, for the following
+      proposition $p$. The proposition true at the grades of priority 1 with an even column:
+      an arrow of priority 1 settles it, one way or the other, since later grades of priority
+      1 or more have no effect. In the version `terminals`: The propositions $\Box p$ and
+      $\Box\neg p$, for the following proposition $p$. The proposition true at one sink and
+      false at another.
+  pure-truths-recur:
+    when: {terms: bare}
+    text: >-
+      From $V$ and from $U$ there are maps to $W$.
+  split-proposition:
+    when: {terms: bare}
+    text: >-
+      The proposition true at the arrows ending at $W$ and false at those ending at $V$ or
+      $U$: there are arrows from $W$ to $V$, and from $V$ and $U$ to $W$.
+  propositions-settle-everywhere:
+    when: {terms: terminals}
+    text: >-
+      Every world outside the sinks sees all the sinks, and at a sink nothing can change.

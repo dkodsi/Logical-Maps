@@ -149,6 +149,22 @@ meets:
     extension of a property. At $o$ an entity is an arbitrary extension with an arbitrary entity
     of $v$, so unions are taken in each part. Entailment is inclusion of extensions at every
     arrow.
+  untransported-proposition: >-
+    The property that holds at $o$, and at level 1 of $v$, of every proposition, and at level 0
+    of those whose value at a constant function and an integer is the same at the two levels.
+    Once a constant function has been performed all later functions are constant and at level 0,
+    so what has become of a proposition has the property. The proposition that the level is 1
+    lacks it.
+  truth-regained-after-losses: >-
+    Take $p$ to be true at $o$ and, at $v$, where the integer is even. From $o$ go to $v$ and
+    move by 1: the truth that one was at $o$ is lost for good. At level 1, move by 1 while
+    identifying two distinct members of $A$: the truth that they are distinct is lost for good.
+    At level 0, move by 1 and by a constant function: the truth that no move to level 0 had been
+    made since is lost for good. Another move by 1 makes $p$ true again.
+  pure-truth-lost-for-good: >-
+    Some true proposition entails every truth: at $o$, the one true at the identity only. At $v$
+    there is none, since a proposition is pinned by countably many members of $A$, and what an
+    arrow does to the others makes further truths.
 sees:
 - model: transformation-tables-with-constant-level
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr

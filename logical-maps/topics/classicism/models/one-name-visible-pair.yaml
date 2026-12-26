@@ -70,6 +70,17 @@ meets:
     At $l$: the proposition true just at the identity.
   recurrent-proposition: >-
     “The arrow is a word in which $d$ occurs an even number of times”.
+  truth-regained-after-losses:
+    when: {construction: [finite, direct, free]}
+    text: >-
+      In the version `finite`, `direct`: Fix a letter that may be used in the loops of $r$.
+      Take the proposition true at the words with an even number of occurrences of it and
+      false at the later objects. Another occurrence makes it false and makes the truth that
+      there had been no more than there were impossible; one more makes it true again. In the
+      version `free`: Take the proposition true at the paths ending at $r$ and false at the
+      others. A step to $b$ makes it false, and makes the truth that $b$ had not been entered
+      since then impossible, since paths are freely generated; a step back to $r$ makes it
+      true again. Neither proposition depends on the letters that count for nothing.
 sigma_scope: A single nonlogical constant of type t.
 arguments:
 - id: construction

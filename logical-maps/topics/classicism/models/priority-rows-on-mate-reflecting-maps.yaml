@@ -175,6 +175,36 @@ meets:
       members of $A$. Every set of tuples of these propositions is an actual extension. Finite
       Rigidity follows from [[necessary-finite-weak-rigidity-r]], which is proved separately
       for this model.
+  pure-truths-recur:
+    when: {construction: homogeneous}
+    text: >-
+      There is only one object, and a closed pure sentence has the same truth value at every
+      arrow.
+  compatible-futures-everywhere:
+    when: {construction: homogeneous}
+    text: >-
+      Any two arrows can be continued by the function sending every point to $s$ and the same
+      letter of priority below both of theirs, and then have the same effect.
+  truth-regained-after-losses:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      In the version `homogeneous`: Let $x_0>x_1>\dots$ be priorities with none below them
+      all, and $p$ false exactly at the $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$:
+      the truth that the priority is still above it is lost for good, and $p$ can be regained
+      at $x_{2k+2}$. In the version `terminals`: Take $p$ false at the exits, and elsewhere
+      true if the reduced word has an even number of returns $R_0$ undoing no entrance. From a
+      $p$-world make one more such return: the truth that their number was what it was is lost
+      for good, and another makes $p$ true again.
+  pure-truth-lost-for-good:
+    when: {construction: terminals}
+    text: >-
+      There are at least three propositions; at an exit there are two, and it sees only
+      itself.
+  disjoint-persistent-propositions:
+    when: {construction: terminals}
+    text: >-
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The
+      proposition true at one exit and false at another.
 arguments:
 - id: universal-coordinates
   when: {construction: henkin}

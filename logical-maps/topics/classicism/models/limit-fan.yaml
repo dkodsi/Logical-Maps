@@ -272,6 +272,22 @@ meets:
     text: >-
       The restrictions concern only extensions at other arrows, so every set of tuples is an
       actual extension at the evaluation object.
+  well-founded-layers:
+    when: {limit: [integer, collapsed]}
+    text: >-
+      Give $W$, $V$ and $T$ the ranks 2, 1 and 0. The arrows from each to itself are
+      invertible.
+  pure-truth-lost-for-good:
+    when: {limit: integer}
+    text: >-
+      That some truth is possibly impossible holds at $W$, where a proposition may be true
+      there only. At $T$ every arrow is invertible, so there it is false for ever.
+  untransported-proposition:
+    when: {limit: homogeneous}
+    text: >-
+      At $W$ in the first copy, the property of having the same truth value at all the arrows
+      to $T$. Every transport from $R$ has it; a proposition true at one numbered arrow only
+      lacks it. The property holds of everything at the other arrows.
 group: fans-with-a-limiting-observation
 settings:
   limit: single

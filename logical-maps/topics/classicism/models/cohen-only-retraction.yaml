@@ -140,6 +140,19 @@ meets:
       $z$ is entailed by all $a_n$ with $n\in c$, the set of $n$ for which $a_n$ entails $z$
       is in the ground and includes $c$, so it contains some $n\notin c$, and $r$ may be
       $a_n$.
+  truth-regained-after-losses:
+    when: {construction: distant}
+    text: >-
+      Take $p$ to be true at $R$ and at $S$, and false at $Y$. From $R$ go to $Y$: the truth
+      that one was at $R$ is lost for good. From $S$ go to $Y$ by $j$: the truth of the
+      proposition true at the identity of $S$ only is lost for good. Either way going on to
+      $S$ makes $p$ true again.
+  compatible-futures-everywhere:
+    when: {construction: fork}
+    text: >-
+      From each site one can return to every copy of the ground, and this gives the same
+      ground entity whether or not one has gone from $S$ to $U$ or $V$ first; and from any
+      copy of the ground one can go out and return to every copy.
 definition: >-
   In every version, $M$ is a countable transitive model of enough of ZFC together with $V=L$,
   and $G$ ranges over the $M$-generic filters for the forcing that adds $\aleph_2$ Cohen reals.

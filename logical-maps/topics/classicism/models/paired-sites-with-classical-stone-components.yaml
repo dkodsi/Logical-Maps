@@ -61,6 +61,9 @@ meets:
     true, so $z$ is true at it. Let $r$ be true at the maps for which $a_{2m+1}$ is the first to
     be fixed. All are false at the sinks. Any set of tuples may be the actual extension of an
     admitted entity here, so the property and the pairing with numerals are in the domain.
+  untransported-individual: >-
+    At the sinks, the property of being the individual to which all the individuals of $0$ and
+    $1$ are sent.
 arguments:
 - id: construction
   choice: uses
@@ -73,3 +76,19 @@ arguments:
   text: Classical Stone components realize every externally small complete Boolean algebra as a propositional
     ideal, while finite pins on the ordinary arrows preserve the separation of 5-necessity from two-hat
     necessity and all individual domains are infinite.
+- id: relations-lifted-on-finite-sets
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-barcan-relational]
+  text: >-
+    Let $h$ be an arrow from one main object to a main object, let $R$ be a property of relations of some type at the source
+    of $h$ such that $\Box Rx$ for every $x$, and let $Y$ be a relation of that type at the target. Let $N$ be a
+    finite set that pins down $R$, and $F$ one that pins down $Y$. Some arrow $h'$ to the same target agrees with
+    $h$ on $N$ and has every member of $F$ as a value, the block with one member being the image of a pair. Choose
+    a finite set $F'$ that $h'$ maps onto $F$. Let $x$ have at an arrow $k$ to a main object the extension of $Y$
+    at any $g$ such that $g\circ h'$ agrees with $k$ on $F'$, and the empty extension if there is none; and at the
+    sinks let $x$ be what $Y$ is, as an arrow to a sink is unaffected by the arrows before it. Then $x$ is in the
+    domain, being pinned down by $F'$, and $h'\cdot x=Y$. So $Y$ is in the extension of $R$ at $h'$, which is its
+    extension at $h$. At a sink nothing depends on the arrows before, and every entity is the image of one of the
+    source; so there too $R$ holds of everything.

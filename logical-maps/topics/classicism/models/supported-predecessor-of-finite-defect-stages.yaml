@@ -112,3 +112,25 @@ meets:
       so it is fixed by every symmetry, and every set of tuples of these propositions is an
       actual extension. Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]],
       which is proved separately for this model.
+  split-proposition:
+    when: {extension: [supported, words, trees]}
+    text: >-
+      In the version `supported`: The proposition true at the arrows to stage 0 and false at
+      $R$ and at the arrows to the other stages. Each stage has arrows to the others. In the
+      version `words`: The proposition true at stage 0 and false at the words and at the other
+      stages. Every world sees a stage, and each stage has arrows to the others. In the
+      version `trees`: The proposition true at stage 0 and false at the other stages and at
+      every node above a stage. From every node one can return to the stage, and each stage
+      has arrows to the others.
+  crossing-persistent-propositions:
+    when: {extension: [supported, trees]}
+    text: >-
+      In the version `supported`: For two doublets of stage 0, the propositions that the one
+      and that the other has been collapsed. In the version `trees`: For two doublets of stage
+      0, the propositions that the one and that the other has been collapsed, at the stages
+      and at the nodes above them.
+  pure-truths-recur:
+    when: {extension: trees}
+    text: >-
+      From every node above a stage one can return to the stage, and each stage has arrows to
+      stage 0.

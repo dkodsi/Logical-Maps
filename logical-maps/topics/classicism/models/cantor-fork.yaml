@@ -68,6 +68,11 @@ meets:
     every arrow. These properties are fixed by every symmetry, so every set of tuples of them is
     an actual extension. Finite Rigidity follows from [[finite-weak-inextensibility-r]], which
     is proved separately for this model.
+  truth-regained-after-losses: >-
+    Let $x_0>x_1>\dots$ be priorities with none below them all, and $p$ false exactly at the
+    $x_{2k+1}$ and at $D$ and beyond. From a $p$-world go to a lower $x_{2k+1}$: the truth that
+    the priority is still above it and $D$ has not been entered is lost for good, and $p$ can be
+    regained at $x_{2k+2}$.
 arguments:
 - id: construction
   choice: uses

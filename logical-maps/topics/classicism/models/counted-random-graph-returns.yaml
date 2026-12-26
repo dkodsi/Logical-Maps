@@ -266,3 +266,39 @@ meets:
       automorphism of the graph. An embedding into $O$ misses $\ast$, and whether a further
       vertex is sent to one joined to $\ast$ is not settled by its values at finitely many
       vertices, nor by the symmetries; so a proposition true at arrows into $O$ is split.
+  compatible-futures-everywhere:
+    when: {construction: [counted, terminal]}
+    text: >-
+      In the version `counted`: Given two worlds, both see arrows to $E$ with any larger
+      number $n$ and any number $m$; and up to a symmetry of $E$ all embeddings into $E$ agree
+      on a given finite set of vertices. In the version `terminal`: Every world sees arrows to
+      $T$, and all these agree on any finite set of vertices up to a symmetry of $T$, which
+      sees nothing else.
+  crossing-persistent-propositions:
+    when: {construction: [counted, terminal]}
+    text: >-
+      For two vertices $a$ and $b$ of $R$, let $p$ be false at $R$ and at the arrows to $O$
+      that send $b$ to $\ast$, and $q$ at $R$ and at those that send $a$ to $\ast$ (in the
+      version with counts, only as long as $n=0$); otherwise they are true. An embedding with
+      $n=0$ does not take a vertex to $\ast$ that was not there already, so both are
+      persistent.
+  reached-by-agreeing-arrows:
+    when: {construction: [counted, terminal]}
+    text: >-
+      Given an embedding $h$ of $R$ into another object, and a finite set $N$, there is an
+      isomorphism $h'$ onto the graph of the target that agrees with $h$ on $N$ up to a
+      symmetry of the target, and exactly after composing with that symmetry; give it the same
+      numbers. Let $y$ at the target be pinned down by the finite set $F$, with $\ast$ added
+      to $F$ if it is a vertex there. Let $x$ have at $k$ the extension that $y$ has at any
+      arrow $k'$ out of the target that agrees with $k\circ h'^{-1}$ on $F$ and whose numbers
+      are those of $k$ less those of $h'$, and the empty extension if there is no such arrow.
+      As $F$ pins down $y$, it does not matter which $k'$ is taken. So $x$ is pinned down by
+      the finite set $h'^{-1}[F]$, it is symmetric, and $h'$ carries it to $y$. Every vertex
+      of the target is a value of $h'$.
+  nested-futures-everywhere:
+    when: {construction: auxiliary}
+    text: >-
+      All arrows into $E$ agree on a given finite set of vertices up to a symmetry of $E$, and
+      by an arrow to $O$ through $E$ a finite set can be given any relations to $\ast$ that
+      are possible without containing it. So from $E$ every world seen sees every other, and
+      from $O$ one sees first the arrows that fix $\ast$ and then such worlds.

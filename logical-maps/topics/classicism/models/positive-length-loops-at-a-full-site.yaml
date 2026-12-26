@@ -168,3 +168,27 @@ meets:
   pure-named-constant: >-
     Every relational constant denotes the bottom element of its type, true of nothing at any
     world.
+  recoverable-or-settled:
+    when: {grading: length}
+    text: >-
+      The loops at $R$ are invertible, and the loops at $W$ leave the entrances unchanged, so
+      after an entrance no proposition of $R$ ever changes its truth value.
+  truth-regained-after-losses-somewhere:
+    when: {grading: length}
+    text: >-
+      At $W$, take the proposition that the length is even. A loop of length 1 makes it false
+      and makes the truth that the length was no more than it was impossible; another makes it
+      true again.
+  truth-regained-after-losses:
+    when: {grading: collapse}
+    text: >-
+      Take $p$ to be true at $R$ and at the entrances $(n,g)$ with $n$ even. An entrance or
+      loop that makes $n$ odd makes it false and makes the truth that one was still at $R$, or
+      that $n$ was no more than it was, impossible; one more step makes it true again.
+  untransported-proposition:
+    when: {grading: collapse}
+    text: >-
+      After an entrance, the property of having the same truth value at the loop $(0,0,1)$ as
+      at the identity. The loops act on entrances without regard to $b$, so every transport
+      has it; a proposition true at just one of the two lacks it. The property holds of
+      everything at the loops of $R$.

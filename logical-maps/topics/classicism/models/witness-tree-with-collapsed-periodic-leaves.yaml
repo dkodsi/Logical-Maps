@@ -128,6 +128,19 @@ meets:
     text: >-
       The individuals are the natural numbers. Every set of tuples is an actual extension at
       every object, so successor is one.
+  well-founded-layers:
+    when: {diagram: tree}
+    text: >-
+      In each factor give each vertex its height above the leaves plus 1, and the periodic
+      objects rank 0. The only arrow from a vertex to itself is its identity, and the loops at
+      a periodic object are invertible. The verdict passes to the ultraproduct.
+  truth-regained-after-losses:
+    when: {diagram: chain}
+    text: >-
+      Take the proposition true at the objects divisible by 4 and false at the others. Moving
+      to the next object of the form $4k+2$ makes it false and makes the truth that one had
+      come no further than one had impossible; the next object divisible by 4 makes it true
+      again.
 sigma_scope: any Σ
 arguments:
 - id: common

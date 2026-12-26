@@ -99,3 +99,23 @@ meets:
     sets of natural numbers. Every set of tuples is an actual extension at the source. Finite
     Rigidity follows from [[finite-weak-inextensibility-r]], which is proved separately for this
     model.
+  propositions-settle-everywhere:
+    when: {targets: growing}
+    text: >-
+      From the source, after any path, one can take an exit to $K$, and a proposition of the
+      source becomes one of $K$. At a stage of $K$ the next stage has a size that lies in
+      every set of the ultrafilter there. So after a move to a later stage a proposition has
+      at every arrow the truth value given by its germ, which is true or false on a set of the
+      ultrafilter and never changes.
+  propositions-settle:
+    when: {targets: several}
+    text: >-
+      Take an exit to $K$ and then a move to a later stage. The size of that stage lies in
+      every set of the ultrafilter, so from then on a proposition has the truth value given by
+      its germ, whatever arrows follow.
+  split-proposition-somewhere:
+    when: {targets: several}
+    text: >-
+      At the root of the exit with moving terminal symbols, the proposition false at the root
+      and true at the sites. From the root one goes to a site, where it is true, and from
+      every site one returns to the root, where it is false.

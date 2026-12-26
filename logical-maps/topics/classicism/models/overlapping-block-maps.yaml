@@ -145,3 +145,19 @@ meets:
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top
     element.
+  crossing-persistent-propositions:
+    when: {construction: [chain, ranks]}
+    text: >-
+      In the version `chain`: For two doublets of $W$, the propositions that the one and that
+      the other has been collapsed, both true at every object of the chain. In the version
+      `ranks`: For two doublets of $W$, the propositions that the one and that the other has
+      been collapsed.
+  compatible-futures-everywhere:
+    when: {construction: ranks}
+    text: >-
+      Any two arrows out of the same object can be followed by arrows of rank 0 with the same
+      constant value, and then become the same arrow.
+  pure-truths-recur:
+    when: {construction: ranks}
+    text: >-
+      There are arrows in both directions between $W$ and $V$.

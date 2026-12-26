@@ -181,3 +181,17 @@ meets:
     when: {maps: pointed}
     text: >-
       There are two arrows out of the singleton, its identity and one other, and so two atoms.
+  reached-by-agreeing-arrows:
+    when: {maps: all}
+    text: >-
+      Given an arrow $h$ from the infinite object, a finite set $N$ and an entity $y$ pinned
+      down by a finite set $M$ at the target, let $h'$ agree with $h$ on $N$ and send some
+      points $c_m$ outside $N$ to the members $m$ of $M$. Let $x$ have at $k$ the extension
+      that $y$ has at an arrow sending each $m$ to $k(c_m)$. Then $h'$ carries $x$ to $y$.
+      There is one individual.
+  truth-regained-after-losses:
+    when: {maps: all}
+    text: >-
+      Take $p$ to say that one is at the infinite object. From there go to the other: of three
+      distinct points two are identified, so the truth that they are distinct is lost for
+      good, and by going back one makes $p$ true again.

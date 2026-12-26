@@ -51,6 +51,19 @@ arguments:
   writeup: equivariant-pairs-with-cancellable-entrances
   text: Finite supports give Boolean completeness and necessary weakly inextensible comprehension, while
     cancellable entrances force necessary finite inextensibility without closing the two-hat gap.
+- id: common-later-functions
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [modal-dot-two]
+  text: >-
+    What is true after a path from $A$ depends only on its composite, computed by the equations of the
+    construction, so that a visit to $D$ from $A$ makes no difference. From every world seen one can go to a world
+    at $A$ by a constant function, taking the arrow $r$ first if one is at $D$, and the composite of the path is
+    then a constant function from $A$ to $A$. Any two of these differ by a permutation of $A$ that preserves
+    blocks, and a proposition is invariant under such permutations, so it has the same truth value at them all. If
+    $\Diamond\Box p$ and $\Diamond\Box\neg p$ were both true, $p$ would be true at such a world seen from the
+    first world and false at one seen from the second.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
@@ -68,3 +81,16 @@ meets:
     different, one for each set of natural numbers. Every set of tuples is an actual extension
     at $D$. Finite Rigidity follows from [[necessary-finite-inextensibility-r]], which is proved
     separately for this model.
+  pure-truths-recur: >-
+    From $D$ the arrow $r$ leads to $A$, and from $B$ there are functions to $A$, such as one
+    with a single block as its range.
+  disjoint-persistent-propositions-somewhere: >-
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. At $D$, the
+    proposition true after any path that starts with $r$ and false after any that starts with
+    $R$ followed by $r$.
+  split-proposition: >-
+    The proposition true at the paths ending at $A$ and false at the others: there are arrows
+    $j$ from $A$ to $D$, and $r$ from $D$ and functions from $B$ to $A$.
+  crossing-persistent-propositions: >-
+    For two pairs, the propositions that the one and that the other has been collapsed: neither
+    collapse can be undone.

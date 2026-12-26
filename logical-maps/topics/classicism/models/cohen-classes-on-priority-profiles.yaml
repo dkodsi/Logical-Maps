@@ -83,6 +83,50 @@ meets:
       Let $b$ be the value of one bit of one of the reals. The proposition with value $b$ at
       every word is supported by one label and obeys the rules on tables, which concern
       changes from word to word. There is one object and there are no exits.
+  split-proposition:
+    when: {construction: [priority, frames, free]}
+    text: >-
+      The proposition that has at every world one and the same Boolean value, neither zero nor
+      one. It never becomes necessary or impossible.
+  truth-regained-after-losses:
+    when: {construction: [priority, frames, free]}
+    text: >-
+      In the version `priority`: Take $p$ to have at every word one Boolean value, neither
+      zero nor one (this value or its complement is true). After the letter $R_0$ the truth
+      that there had been no effective letter since is lost for good, as no later letter
+      cancels it; and $p$ can be false there and can become true again. In the version
+      `frames`: Take $p$ to have at every word one Boolean value, neither zero nor one (this
+      value or its complement is true), and to be false after the arrows to the further
+      models. After the letter $R_0$ the truth that there had been no effective letter since
+      is lost for good, as no later letter cancels it; and $p$ can be false there and can
+      become true again. In the version `free`: Take $p$ to say that there have been an even
+      number of letters $l_m$. After one more of them the truth that there had been no more
+      than there were is lost for good, and after another $p$ is true again.
+  disjoint-persistent-propositions:
+    when: {construction: [priority, frames, free]}
+    text: >-
+      In the version `priority`: The propositions $\Box p$ and $\Box\neg p$, for the following
+      proposition $p$. Ignore the letters of priority 2 or more, and in the rest cancel each
+      $H_{i,n}$ with the $R_i$ that undoes it and drop the letters without effect. The
+      proposition is true if what remains begins with $R_0$ and false otherwise; after $R_0$
+      it is necessary, and after $R_1$ impossible. In the version `frames`: The propositions
+      $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
+      throughout the first of the two further models and false throughout the second. In the
+      version `free`: The propositions $\Box p$ and $\Box\neg p$, for the following
+      proposition $p$. The proposition that the word, reduced by cancelling each $h_n$ with an
+      $r$ that directly follows it, begins with $l_0$. It is necessary after $l_0$ and
+      impossible after $l_1$.
+  pure-truth-lost-for-good:
+    when: {construction: frames}
+    text: >-
+      There are at least two individuals; in the first of the two further models there is
+      always one.
+  nested-futures-everywhere:
+    when: {construction: satellite}
+    text: >-
+      From $o$, whatever is seen can return to $o$, with every entity of $o$ as it was, so all
+      worlds see one another. From $s$ one sees first $s$ itself (with every generic filter),
+      and then, through $r$, worlds that see one another.
 definition: >-
   **The Boolean values.** Every version is built in a countable transitive model $M$ of enough
   of ZFC. Let $A$ be the first uncountable ordinal of $M$; its members are called *labels*. A

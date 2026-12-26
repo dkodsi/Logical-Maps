@@ -180,3 +180,22 @@ meets:
     text: >-
       An entity at $R$ is an extension at each of the four arrows, unchanged by the symmetries
       of the target; unions of these are again such.
+  nested-futures-everywhere:
+    when: {site: root}
+    text: >-
+      All arrows from $R$, $E$ or $O$ to $E$ agree on any finite set of individuals up to a
+      symmetry of $E$, and so do all arrows into $O$ that do not have $*$ as a value. So from
+      $R$ one sees $R$, then $E$ and $O$, which see each other, then $T$; from $O$ one sees
+      first the arrows that fix $*$.
+  truth-regained-after-losses:
+    when: {site: root}
+    text: >-
+      Take $p$ true at $R$ and at $O$, and false at $E$ and at $T$. From $R$ go to $E$: the
+      truth that one was at $R$ is lost for good. From $O$ go to $E$: the truth that $*$ had
+      not been moved is lost for good. Either way going on to $O$ makes $p$ true again.
+  recoverable-or-settled:
+    when: {site: old}
+    text: >-
+      A proposition of $E$ has one value at the arrows to $E$, one at those to $O$ and one at
+      $T$, by the symmetries. From $E$ and $O$ one can go to $E$, so there every truth of $E$
+      is possible; and $T$ is a sink.

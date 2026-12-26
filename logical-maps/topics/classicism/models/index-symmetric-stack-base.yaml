@@ -154,3 +154,17 @@ meets:
     entrance is undone by a return. At a base stage an extension may be any set of tuples of
     base entities, since the permutations fix these; and a layer above the base is arbitrary. So
     an entity with one tuple at one exact world is admitted at every stage.
+  nested-futures-everywhere: >-
+    A world is reached by $m$ returns and then some entrances. A proposition necessary there has
+    all its layers from the $m$th on full, so it is true at almost all worlds reached by $m$ or
+    more returns and then entrances. So of two worlds, the one with fewer returns settles what
+    is true at the other.
+  split-proposition: >-
+    The proposition whose even-numbered layers are full and whose odd-numbered layers are empty.
+  truth-regained-after-losses: >-
+    Take the proposition whose even-numbered layers are full and whose odd-numbered layers are
+    empty. From a world where it is true make returns until the next odd-numbered layer is on
+    top: the truth whose layers up to the present one are full and whose others are empty is
+    lost for good, and one more return makes $p$ true again.
+  pure-truths-recur: >-
+    From depth $d$, $d$ returns lead to a base stage.

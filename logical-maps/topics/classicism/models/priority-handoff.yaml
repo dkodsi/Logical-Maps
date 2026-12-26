@@ -135,6 +135,23 @@ meets:
       symmetries that fix each member of $N$ is the actual extension of the entity whose
       extension is $gX$ at an arrow to the same object agreeing on $N$ with a symmetry $g$,
       and is empty elsewhere.
+  truth-settles-on-paths-everywhere:
+    when: {target: finite-pair}
+    text: >-
+      At the main object, and at the exit with well-ordered priorities, what is true after a
+      word depends only on its first letter of least priority. Along a sequence of words each
+      continuing the one before, the least priority falls only finitely often, and after that
+      the deciding letter does not change. The one-world exits see only themselves.
+  pure-truth-lost-for-good:
+    when: {target: infinite-pair}
+    text: >-
+      That some truth is possibly impossible holds at the start, where a proposition may be
+      true at every word of the main object and false at the exits. In a full model of
+      $\mathbb Z$ every arrow is invertible, so there it is false for ever.
+  propositions-settle:
+    when: {target: infinite-pair}
+    text: >-
+      At the exit with well-ordered priorities a proposition of the main object is constant.
 arguments:
 - id: construction
   choice: uses

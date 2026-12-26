@@ -47,6 +47,14 @@ meets:
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top
     element.
+  truth-regained-after-losses: >-
+    Take $p$ to be true at the positive worlds and false at the negative ones. After a loop to a
+    later node the proposition true at the first node only becomes $\bot$, and so its truth is
+    lost for good; go on to a negative world, and back, and $p$ is true again.
+  disjoint-persistent-propositions: >-
+    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The first
+    node has arity 1; the tree above its first child, with the codes there, has the value true
+    throughout, and the trees above the others the value false.
 arguments:
 - id: construction
   choice: uses

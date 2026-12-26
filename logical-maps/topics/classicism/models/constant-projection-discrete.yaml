@@ -120,3 +120,8 @@ meets:
     A constant table satisfies every condition on tables, and the set of entities with constant
     tables is mapped to itself by every symmetry. The component at the exit may be bottom. The
     second object is the same construction inside $M$, where the same reasoning applies.
+  truth-regained-after-losses: >-
+    Let $x_0>x_1>\dots$ be priorities. Take $p$ false after an exit, at the priorities at or
+    below every $x_k$, and at the $x_{2k+1}$, and true elsewhere. From a $p$-world go to a lower
+    $x_{2k+1}$: the truth that the priority is still above it is lost for good, and $p$ can be
+    regained at $x_{2k+2}$.

@@ -103,6 +103,31 @@ meets:
       At a stage a proposition may be true at any set of the countably many further objects.
       These propositions are fixed by every symmetry, so every set of tuples of them is an
       actual extension.
+  crossing-persistent-propositions:
+    when: {exit: terminal}
+    text: >-
+      For two doublets, the propositions that the one and that the other has been collapsed,
+      both true at the further objects and at $T$.
+  crossing-persistent-propositions-somewhere:
+    when: {exit: [invariant-cluster, invariant-terminal]}
+    text: >-
+      At a stage, for two doublets, the propositions that the one and that the other has been
+      collapsed, both true at the final objects.
+  nested-futures:
+    when: {exit: [invariant-cluster, invariant-terminal]}
+    text: >-
+      In the version `invariant-cluster`: From $R$ one sees $R$ itself, then the stages, which
+      see one another, then the final objects, which see one another. A proposition of $R$ has
+      one truth value at each of these objects, and they form a line of clusters. In the
+      version `invariant-terminal`: From $R$ one sees $R$ itself, then the stages, which see
+      one another, then the sink $T$. A proposition of $R$ has one truth value at each of
+      these objects, and they form a line of clusters.
+  pure-truth-lost-for-good:
+    when: {exit: invariant-cluster}
+    text: >-
+      That some truth is possibly impossible holds at $R$, where a proposition may be true
+      there only. At a final object there is exactly one arrow in each direction between any
+      two worlds seen, so every arrow is invertible and it is false for ever.
 arguments:
 - id: terminal-intervals
   choice: uses

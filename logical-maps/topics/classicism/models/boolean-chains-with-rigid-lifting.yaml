@@ -61,6 +61,33 @@ meets:
     when: {construction: common-endpoint}
     text: >-
       Every relational constant denotes the top element of its type.
+  disjoint-persistent-propositions:
+    when: {construction: own}
+    text: >-
+      The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The
+      proposition true throughout the first chain and false throughout the second.
+  split-proposition:
+    when: {construction: own}
+    text: >-
+      The proposition true at the levels with an even number, in both chains.
+  truth-regained-after-losses:
+    when: {construction: [own, common-endpoint]}
+    text: >-
+      In the version `own`: Take the proposition true at the root and at the levels with an
+      even number. Moving to a later level with an odd number makes it false and makes the
+      truth that one had come no further than one had impossible; the level after that makes
+      it true again. In the version `common-endpoint`: Take the proposition true at the root
+      and at the levels with an even number, and false at the sink. Moving to a later level
+      with an odd number makes it false and makes the truth that one had come no further than
+      one had impossible; the level after that makes it true again.
+  pure-truth-lost-for-good:
+    when: {construction: common-endpoint}
+    text: >-
+      There are infinitely many propositions; at the sink there are two.
+  propositions-settle-everywhere:
+    when: {construction: common-endpoint}
+    text: >-
+      Every world sees the sink, where nothing can change.
 arguments:
 - id: lifting
   choice: uses

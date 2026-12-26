@@ -151,6 +151,11 @@ meets:
     $A$ everywhere in its table and empty components at the exits. These properties are fixed by
     every symmetry, so every set of tuples of them is an actual extension. Finite Rigidity
     follows from [[finite-weak-inextensibility-r]], which is proved separately for this model.
+  truth-regained-after-losses: >-
+    Let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ false at the exits and
+    exactly at the priorities $x_{2k+1}$. From a $p$-world go to a lower $x_{2k+1}$: the truth
+    that the priority is still above $x_{2k+1}$ and no exit has been taken is lost for good, and
+    $p$ can be regained at $x_{2k+2}$.
 sees:
 - model: symmetric-qualitative-links
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr

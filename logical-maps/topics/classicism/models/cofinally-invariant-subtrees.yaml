@@ -92,6 +92,10 @@ meets:
     Take two one-letter words $b_0$ and $b_1$. A proposition true at one of them alone is
     admitted, since its transport along $w$ followed by $b_n$ is fixed by $h$ in every case: it
     is either bottom or true at the identity alone.
+  onto-relational-transports-everywhere: >-
+    It is enough to consider one letter. Given a relation $Y$, let $X$ have $Y$ as its transport
+    along that letter and empty extensions elsewhere; if the letter is some $b_n$ it is the one
+    exception allowed.
 arguments:
 - id: construction
   choice: uses

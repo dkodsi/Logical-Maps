@@ -104,3 +104,27 @@ meets:
     when: {construction: split}
     text: >-
       The one individual of $R$ is $0$.
+  split-proposition:
+    when: {construction: dense}
+    text: >-
+      For a member $i$ of $I$ and an infinite set $E\subset I$ with infinite complement, the
+      proposition that $i$ is sent into $E$. It has a finite pin, and finite-to-one functions
+      can always move a point into $E$ or out of it.
+  truth-regained-after-losses:
+    when: {construction: dense}
+    text: >-
+      Take $p$ to say that a certain $i\in I$ is sent into $E$, an infinite set with infinite
+      complement which contains $i$. At any world it is true that two given further members of
+      $I$ have not been identified; an arrow that identifies them and moves the image of $i$
+      out of $E$ makes this impossible and $p$ false, and another makes $p$ true again.
+  crossing-persistent-propositions-somewhere:
+    when: {construction: split}
+    text: >-
+      At $C$, for two individuals $a,b$ of $C$ other than $0$, the propositions that $a$ and
+      that $b$ is sent to $0$, both true at the arrows through $R$, whatever the sequence. A
+      function sending just one of them to $0$ separates them.
+  compatible-futures-everywhere:
+    when: {construction: split}
+    text: >-
+      From $C$ every world sees $R$ and what lies beyond it, where any two worlds see each
+      other by returning; and from $R$ every world seen can return.
