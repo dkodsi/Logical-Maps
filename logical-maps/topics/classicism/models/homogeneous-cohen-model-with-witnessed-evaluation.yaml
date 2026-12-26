@@ -42,8 +42,20 @@ settings:
       when it is top. This is not literally an [[action-model|action model]]. The set of all
       such ultrafilters, each seeing every other, gives an equivalent model with ordinary
       worlds.
-sigma_scope: All admitted types and the full fixed signature Σ for the positive schemas. Both negative
-  principles fail at σ=t, the second-order principle for every n≥1.
+sigma_scope: any Σ
+meets:
+  finite-extension-properties-everywhere: >-
+    The worlds are the ultrafilters that supply witnesses for existential statements. The property
+    that assigns to each entity the Boolean value with which its extension is finite is admitted. If
+    that value belongs to such an ultrafilter, so does the value with which the extension is some
+    particular finite set; and conversely.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are the natural numbers.
+  infinitely-many-propositions-everywhere: >-
+    The propositions are the elements of an infinite Boolean algebra, the same at every world.
+  no-atoms-anywhere: >-
+    The algebra of the Cohen forcing has no atoms, and this passes to the elementary substructure.
+    Every world sees every world, and entailment is the order of the algebra.
 arguments:
 - id: construction
   choice: uses

@@ -38,6 +38,24 @@ settings:
     action model: the maps $h_i$ respect the term operations only for $U$-almost all $i$, and a
     proposition at $r$ is necessary when it is true at $r$ and after $h_i$ for almost all $i$.
 sigma_scope: any Σ
+meets:
+  finitely-many-propositions-after-an-arrow: >-
+    Going from $Z$ to $s$ and returning to $r$. A proposition at $r$ is given by two truth
+    values, its own and the predicted one, so there are four. (Here and in the other
+    conditions this model meets, its *worlds* are the points at which its propositions are
+    evaluated: $Z$; the positions $0,1,2,\dots$ of $s$; $r$; and $s$ after $h_i$ for almost
+    every $i$. Each argument that uses the condition goes through when read in this way.)
+  real-number-structure-of-propositions-possible: >-
+    At $s$ every sequence of truth values is available and every actual extension is
+    available, so there is a real number structure of propositions there.
+  split-proposition: >-
+    The proposition at $Z$ that is true at $r$ and false at $Z$ and at every position of $s$,
+    and so predicted at $r$ to be false. From every world one can reach $r$, where it is true,
+    and then $s$ after $h_i$, where it is false for almost every $i$.
+  recurrent-proposition: >-
+    The proposition true at $Z$ and at $r$ and false at every position of $s$, and so
+    predicted at $r$ to be false. From $Z$ or $r$ one can reach $s$, where it is false, and
+    return from there to $r$, where it is true.
 arguments:
 - id: construction
   choice: uses
@@ -53,3 +71,74 @@ arguments:
   writeup: atomic-returns
   text: Choose one tuple in each occupied column. The ultrafilter makes their joint forecast an atom.
     The shift and return calculations determine which of those atoms persist.
+- id: extensional-fullness
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  - vanishing-actuality
+  - necessity-of-second-order-analysis
+  text: >-
+    At each of $Z$, $s$ and $r$ every set of tuples is an actual extension. A closed sentence
+    that is true at all three objects is necessary at $Z$, and one that is false at all three
+    is necessarily false. There are infinitely many propositions at $Z$, for instance those
+    true at just one position of $s$. As some property holds at $Z$ of exactly the numerals,
+    every finite cardinality at $Z$ is a numeral, and holds only of properties with finite
+    extension. So none holds of the universal property of propositions. The proposition true
+    at $Z$ only is admitted, entails every truth at $Z$, and is impossible at every later
+    world, since nothing returns to $Z$. So Vanishing Actuality holds. Finally, let there be a
+    real number structure at one of the objects. Since every actual extension is available
+    there, its numbers with zero and successor are a copy of the natural numbers, every set of
+    them is the set of members of exactly one real, and every relation on them is available.
+    So a sentence of second-order analysis has at this structure the truth value it has in the
+    metatheory. This does not depend on the object or the structure.
+- id: unpredicted-numeral
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - arithmetic-necessitism
+  text: >-
+    The instance at type $e$ fails. At each of $Z$, $s$ and $r$ there are infinitely many
+    individuals and every actual extension is available, so the numbers are exactly the
+    numerals $\bar 0,\bar 1,\ldots$, they satisfy the Peano conditions, and the antecedent
+    holds. But the number property $\mathbb N_e$ is not rigid. At $r$ its predicted extension
+    at $s$ is the class of the constant sequence of the set of numerals. Let $X$ at $r$ have
+    as its actual extension everything, and as its predicted extension the class of the
+    sequence $(X_i)$, where $X_i$ is everything except $\bar i$. For each $n$, the numeral
+    $\bar n$ is in $X_i$ for every $i\ne n$, so for almost every $i$; so each number at $r$
+    necessarily has $X$. But the set of numerals is included in no $X_i$, so the number
+    property does not entail $X$. So it is not weakly inextensible at $r$, which is reached
+    from $Z$.
+- id: limit-row
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - tame-rigidity-r
+  - barcan-t
+  - countable-boolean-completeness-t
+  text: >-
+    For $n\in\mathbb N$ let $p_n$ be the proposition at $Z$ true just at position $n$ of $s$,
+    and $e_n$ its transport to $s$; both are $\bot$ after the return to $r$. Tame Rigidity:
+    let $D=\{\bot\}\cup\{e_n:n\in\mathbb N\}$, and let $F$ be the property of propositions
+    whose extension is $\{\bot\}\cup\{p_n:n\in\mathbb N\}$ at $Z$, $D$ at every position of
+    $s$ and in the prediction, and $\{\bot\}$ at $r$. It is admitted. The shift by $m$ takes
+    $e_n$ to $e_{n-m}$ if $m\le n$ and otherwise to $\bot$; so at each position of $s$, and at
+    $r$, the extension of $F$ consists of exactly the transports of its members at $Z$. So $F$
+    is weakly persistent, $\bot$ being in every extension. Suppose $X$ necessarily holds of
+    each member at $Z$. Then the extension of $X$ includes $D$ at every position of $s$; so
+    does its prediction, which is the extension at all late positions; and at $r$ it has
+    $\bot$. So $F$ entails $X$, and $F$ is weakly rigid. But at $r$ the only member of $F$ is
+    $\bot$. The property with actual extension $\{\bot\}$ and predicted extension $\{\bot\}$
+    necessarily holds of it, and is not entailed by $F$. So $F$ is not rigid. The Barcan
+    Formula: let $q$ be a proposition at $s$ true at exactly the even positions. It is not the
+    transport of any proposition at $Z$, since these are constant from some position on. The
+    property that holds of everything, except that at position 0 of $s$ it does not hold of
+    $q$, is admitted; it necessarily holds of every proposition at $Z$, but not necessarily of
+    every proposition. Countable Boolean Completeness: some property holds at $Z$ of exactly
+    the $p_{2n}$, and it is countable, every actual extension being available. An upper bound
+    $z$ is true at every even position, so it is true at all late positions, and at some odd
+    position $m$. Making it false at $m$ alone gives another upper bound, which $z$ does not
+    entail. So no upper bound is least.

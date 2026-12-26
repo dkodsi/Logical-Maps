@@ -82,6 +82,46 @@ meets:
     text: >-
       Both extra coordinates are fixed by the shifts. Every indicated one-site construction
       admits a constant table for each extension, and all shifts fix such tables.
+  finite-extension-properties-everywhere:
+    when: {construction: [own, strings]}
+    text: >-
+      The set of properties with finite actual extension is fixed by all the symmetries, so
+      at every object it is an actual extension; singletons are actual extensions, so
+      identity is literal.
+  infinitely-many-individuals-everywhere:
+    when: {construction: strings}
+    text: >-
+      There is one object, whose individuals are the finite sequences of 0s and 1s.
+  infinitely-many-propositions-everywhere:
+    when: {construction: [own, strings]}
+    text: >-
+      Checked for tables compared in almost all columns: for each priority, the proposition
+      true at the letters of that priority only is not the same as any other of these.
+  dead-end-arrow:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    text: >-
+      One exit leads to a full one-world model, which sees only itself. It is one arrow,
+      never omitted in testing necessity.
+  disjoint-persistent-propositions:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    text: >-
+      One true at one exit only, at every arrow there, and one true at the other exit only.
+      Exits are single arrows, never omitted in testing necessity.
+  full-continuum-everywhere: >-
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions
+    true just at the priorities in a subset of a fixed countable set of priorities (and false
+    at any exit). One bound serves for all of them, and the symmetries that leave alone the
+    priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual
+    extension. In the models to which the exits lead, every set of tuples is an actual
+    extension; there every type is finite, or some type has continuum many entities.
+  finitely-many-propositions-somewhere:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    text: >-
+      One exit leads to a one-world model, with two propositions.
+  boundedly-many-propositions-somewhere:
+    when: {construction: [mate-label-exit, bare-priority-exit, protected-shift-exit]}
+    text: >-
+      One exit leads to a one-world model, with two propositions.
 arguments:
 - id: full-scalar-joins
   when: {construction: own}
@@ -240,3 +280,100 @@ arguments:
     The least true priority or a constant true exit bit witnesses Grz. Fixed well-orders
     give modal well-orders. The protected shift is atomic and bounds inextensible
     relations, yet it has an infinite weakly rigid property.
+- id: alternating-with-exits
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability]
+  when: {construction: [mate-label-exit, bare-priority-exit]}
+  text: >-
+    Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$ and at the exits,
+    and true at the identity and at all other priorities. Take any arrow at which $p$ is true,
+    and let $i$ be the least priority of its letters, if it has any (there is no exit after
+    which $p$ is true). Choose odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let
+    $q$ be true at the identity and at the priorities above $(0,-m)$ and false at the others,
+    and false at the exits; it is true now. A letter of priority $(0,-m)$ makes $p$ false, and
+    makes $q$ impossible, since only letters of lower priority can then change anything. A
+    further letter of priority $(0,-m^{\prime})$ makes $p$ true again, while $q$ is still
+    impossible. So there is no way for $p$ to be true of the kind that Irrecoverability
+    requires.
+- id: parity-at-the-exit
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [necessary-mckinsey]
+  when: {construction: [mate-label-exit, bare-priority-exit]}
+  text: >-
+    In the priority model to which the second exit leads, let $p$ say that the number of
+    letters $H_{0,n}$ and $R_0$ so far is even, whatever happens to labels. It is admitted:
+    letters of priority above $0$ do not affect it, and $R_0$ after $H_{0,n}$ undoes the
+    change. A further $R_0$ always reverses it, and returns are never omitted in testing
+    necessity. So at every arrow there both $p$ and its negation are possible, and McKinsey
+    fails at that exit.
+- id: instances-with-exits
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds: [intensional-choice-r]
+  when: {construction: [mate-label-exit, bare-priority-exit]}
+  text: >-
+    Let $F$ be necessarily instantiated, with bound $c$. Choose one actual instance $a$, and
+    let the new set at the identity and at every priority above $c$ be $\{a\}$. At each of the
+    countably many priorities up to $c$ choose, in each column where the set of $F$ is not
+    empty, one member, and let the new set contain it alone; let the others be empty. The
+    members chosen have a common bound, so this is admitted. At each exit the component of $F$
+    is instantiated. At the one-world model keep one of its instances. At the other exit the
+    component has the same extension at every arrow; take the entity that has at every arrow
+    just one of its members. The result entails $F$ and necessarily has exactly one instance.
+- id: removable-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [boolean-completeness-t]
+  when: {construction: [protected-shift-exit, linked-exits]}
+  text: >-
+    Consider the property that holds of the propositions true at just one priority, a
+    successor ordinal, and false at every exit. Every set of propositions is an actual
+    extension, so there is such a property. An upper bound is true at every successor ordinal;
+    being constant from some priority on, it is true at all priorities from some countable
+    ordinal on, and at the identity. Make it false at one limit ordinal beyond that point. The
+    result is admitted, is still an upper bound, and is strictly below the first. So there is
+    no least upper bound.
+- id: countable-joins
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [countable-boolean-completeness-t]
+  when: {construction: [protected-shift-exit, linked-exits]}
+  text: >-
+    A proposition is given by one truth value for each priority, constant from some priority
+    on and equal from there on to its actual truth value, and by its components at the exits.
+    A countable property of propositions has countably many instances, the finite
+    cardinalities being the standard ones, so some countable ordinal is a bound for all of
+    them. Take the union at each priority; it is constant from there on. At an exit the
+    components of propositions have constant truth value in each model reached, and any set of
+    them has a least upper bound, given by unions. Together these give the least upper bound.
+- id: through-the-layer
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [mckinsey, necessary-countable-boolean-completeness-t, necessary-atomicity-r]
+  fails: [necessary-mckinsey, necessary-finite-rigidity-r, arithmetic-necessitism]
+  when: {construction: linked-exits}
+  text: >-
+    *McKinsey.* The component of a proposition at the model of $\mathbb Z$ is the same at
+    every integer. So after the arrows to $S$ and on to that model each proposition is settled
+    for good. In that model itself, the proposition that the integer is even is never settled,
+    so □McKinsey fails. *□Countable Boolean Completeness.* At the main object this is the
+    argument countable-joins of this record; $S$ has four propositions; and at the model of
+    $\mathbb Z$ every set of integers is a proposition. *□Atomicity.* At the main object it is
+    recorded. At $S$ an entity is given by an arbitrary extension there and an arbitrary set
+    of tuples, the same at every integer; so those with one tuple in one of the two places are
+    atoms, and every entity other than $\bot$ has one below it. The model of $\mathbb Z$ is
+    full. *□Finite Rigidity.* At the model of $\mathbb Z$ every arrow is invertible, so the
+    universal property of propositions, which is infinite, is rigid. *Arithmetic Necessitism*,
+    for the type of properties of propositions. There are infinitely many of these at every
+    object, and every set of them is an actual extension, so everywhere the finite
+    cardinalities are the standard ones, zero is not a successor and successor is injective.
+    But they form an infinite property, and at the evaluation point no infinite property is
+    weakly inextensible, so none is rigid.

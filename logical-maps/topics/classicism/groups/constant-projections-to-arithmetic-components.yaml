@@ -74,6 +74,20 @@ arguments:
   holds:
   - necessary-modal-dot-three
   - necessary-atomicity-r
+  text: >-
+    Relative to the ultrafilter a proposition has one truth value at each priority, besides
+    those at the identity and at the exit.
+
+    *Atomicity.* A relation that is not bottom has instances at almost all columns of some
+    priority, or at the exit. In the first case keep one tuple from each of those extensions and
+    nothing else. A part of this has at almost every column the chosen tuple, or at almost every
+    column nothing, so it is an atom. In the second case keep a single tuple at the exit, where
+    the value is a constant table.
+
+    *The axiom .3.* Put the exit first, then the priorities in their order, then the identity. A
+    proposition necessary at one of these places is true there and at all the earlier ones. So
+    $\Box p\land\neg q$ and $\Box q\land\neg p$ cannot be true at two of them. At the second
+    object, which has no exit, the reasoning is the same.
 - id: case-cantor
   when:
     rows:
@@ -86,3 +100,10 @@ arguments:
   - necessary-atomlessness
   fails:
   - modal-dot-two
+  text: >-
+    *Atomlessness.* A relation that is not bottom has instances at some priority, or at the
+    exits, over a nonempty open set of points of Cantor space on which it is constant. Dividing
+    that set into two nonempty clopen parts divides the relation into two that are not bottom.
+
+    *Failure of .2.* Take a proposition that is top at the exits in one clopen half of the space
+    of exits and bottom at those in the other. It is possibly necessary and possibly impossible.

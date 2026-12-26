@@ -31,4 +31,172 @@ purpose: >-
 group: forests-returning-to-a-root
 settings:
   domains: full
-arguments: []
+meets:
+  one-individual:
+    when: {domains: [full, symmetric, saturated-order, paired, arithmetic]}
+    text: >-
+      There is one individual at every stage, and in the version with arithmetic exits also in
+      the further models.
+  finite-extension-properties-everywhere:
+    when: {domains: [saturated-order, paired, unpaired]}
+    text: >-
+      At every stage every set of tuples (in the version over a saturated order, every such
+      set with a countable support) is the actual extension of some entity, and identity is
+      literal. The set of the properties with finite extension is fixed by the symmetries.
+  infinitely-many-propositions-everywhere:
+    when: {domains: [saturated-order, paired, unpaired]}
+    text: >-
+      The propositions true exactly at the stages of height $k$, for different $k$, are
+      different at the root. At a positive height, those true exactly after $k$ returns or $k$
+      entrances may be used together with the proposition that is returned to. None of them
+      depends on the labels, so they satisfy the conditions on entities.
+  infinitely-many-individuals-everywhere:
+    when: {domains: unpaired}
+    text: >-
+      There are infinitely many individuals, the same at every stage.
+  split-proposition:
+    when: {domains: [paired, unpaired]}
+    text: >-
+      Fix one of the labels that are countable ordinals. Take the proposition true at the root
+      when that label, or one obtained from it, has been used an even number of times, and
+      false at all positive heights. From every stage one can return to the root and there use
+      the label once more. Only one ordinal label, with the labels obtained from it, makes any
+      difference, so the conditions on entities hold.
+  disjoint-persistent-propositions:
+    when: {domains: [paired, unpaired, new-parts, arithmetic]}
+    text: >-
+      With paired roots, and with paired and unpaired individuals, fix two of the ordinal
+      labels. Take the proposition that the first of the two to have been used, together with
+      the labels obtained from it, is the one, and the proposition that it is the other. A
+      stage of positive height counts the label by which the root was left. Later moves do not
+      change which came first. In the version with new rigid parts take two copies of one
+      target of a step from the first node, and for each the proposition whose vector is top
+      at that copy and at the nodes beyond it, and bottom elsewhere, all entries in the basic
+      construction being false. In the arithmetic version take two of the arrows from $K$ to
+      $L$ after which entities of $L$ are independent, and for each the proposition that is
+      top in $L$ after it and false everywhere else. In both versions the additional component
+      is not changed by moves of the basic construction.
+  fewer-propositions-after:
+    when: {domains: arithmetic}
+    text: >-
+      The object $L$ of the additional action model sees only itself and has four
+      propositions, there being two arrows from it. The root has infinitely many.
+  boundedly-many-propositions-somewhere:
+    when: {domains: arithmetic}
+    text: >-
+      The object $L$ of the additional action model sees only itself and has four
+      propositions. Take $n=4$.
+  split-proposition-somewhere:
+    when: {domains: arithmetic}
+    text: >-
+      At the object $L$ of the additional action model take the proposition true at the
+      identity and false at the loop of order two. The loop exchanges its two truth values.
+arguments:
+- id: basic-construction-over-a-saturated-order
+  when: {domains: [saturated-order]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - barcan-r
+  - necessity-of-second-order-analysis
+  - atomlessness
+  - signature-b-r
+  - truth-implies-two-hat-necessity
+  writeup: return-forest
+  text: >-
+    The arguments for the version `symmetric` apply here, with the bound on the letters in place
+    of countable sets of exceptions. (1) Every entity of every stage is the image of an entity
+    of the root under each given move: prescribe the required table after that one word of
+    labels, make all else empty up to a bound above the labels and the support used, and repeat
+    the table above it. So a property necessarily had by every entity of the root is had by
+    every entity of every stage, which is the Barcan Formula. (2) All sets of numbers, and all
+    relations between a given structure's numbers and reals, are available with a common
+    countable support, so every real number structure at every stage is standard and all agree
+    on second-order analysis. (3) A nonzero relation has a tuple somewhere, say after a word $w$
+    of labels. For a new high label $i$ the table is the same after $w$ and after $wi$, so the
+    relation is divided by the proposition that the pair of labels to which $i$ belongs has been
+    used; Atomlessness follows. (4) Constants denote top, so the truth of a sentence of Σ
+    depends only on the height, and every stage can reach the root. This gives the Signature B
+    principle. (5) Let $p$ be true at the root, and let $q$ be true just at the words of labels
+    all of which are above a bound beyond which $p$ does not change. Wherever $q$ is possible
+    and could be made false and regained, no other label has been used, so $p$ is true at the
+    root positions; at a positive height the truth confined to the present is lost for good by
+    every move that makes $q$ true, so the condition is not met there. Hence $p$ is necessary in
+    the two-hat sense.
+- id: failures-over-a-saturated-order
+  when: {domains: [saturated-order]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - modal-dot-two
+  - boolean-completeness-t
+  - weakly-inextensible-comprehension-r
+  - self-atoms-are-atoms-t
+  writeup: return-forest
+  text: >-
+    The labels $(b,0)$ and $(b,1)$ are treated alike throughout, except in (2). (1) The
+    proposition that the labels at $b$ were used before those at $b^{\prime}$, and the one that
+    they were used after, are possible, exclude each other and persist; so .2 fails. (2) For
+    $c>b$ and $d=0,1$ let $q_{c,b,d}$ be true just at the first height after leaving the root by
+    the label $(b,d)$, with only labels above $c$ used before. Let $c_n$ decrease to $b$, or to
+    any protection interval above it, and let $z$ be an upper bound of all $q_{c,b,0}$ with
+    $c>b$. For some $j>b$ the part of $z$ after the label $(j,0)$ is unchanged by exchanging the
+    two labels at $b$. Choose $c$ between $b$ and $j$. Then $z$ is true after $(j,0)$ followed
+    by leaving through $(b,0)$, hence also after $(j,0)$ followed by leaving through $(b,1)$.
+    Making $z$ false whenever a label at $j$ was used and the root was then left through $(b,1)$
+    with only labels above $c$ used before gives a smaller upper bound. So Boolean Completeness
+    fails at type $t$. (3) Let $x_b$ be true until a label at $b$ is used and false ever after.
+    A relation whose extension is the set of all $x_b$ is unchanged by some new label $i$, at
+    $b$ say. The property that leaves out just $x_b$ after a use of a label at $b$ necessarily
+    holds of each $x_c$, but is not entailed by the relation. So Weakly Inextensible
+    Comprehension fails. (4) The proposition true just at the first height after leaving the
+    root by a label at $b$, no such label having been used before, is a self-atom, since
+    wherever it is true it is true at that moment only; it is not an atom.
+- id: new-label-with-paired-roots
+  when: {domains: paired}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - signature-b-r
+  - atomlessness
+  fails:
+  - weakly-inextensible-comprehension-r
+  text: >-
+    (1) Relational constants denote top, so the truth of a sentence of Σ depends only on the
+    root and the height at which it is evaluated. From every stage one can return to a root and
+    go from there to $W$. So whatever sentence is true at $W$ is necessarily possible. (2) A
+    nonzero relation has a tuple at some path, or at some height above the end of one. For all
+    but countably many $i$ the table is the same at the end of the path $w$ and after following
+    it by $r_i$. For such an $i$ not already in $w$, the proposition that $r_i$ has been used
+    divides the relation into two possible parts. (3) For each countable ordinal $i$ let $x_i$
+    be true until $r_i$ is used, and false ever after. Suppose the extension of $F$ is the set
+    of all $x_i$. Choose $i$ with $F$ unchanged by $r_i$. The property that holds of everything,
+    except that it does not hold of $x_i$ once $r_i$ has been used, necessarily holds of every
+    $x_j$, since $x_i$ itself becomes bottom and no other $x_j$ becomes $x_i$. But after $r_i$
+    the extension of $F$ still contains $x_i$. So $F$ is not weakly inextensible.
+- id: height-determines-sentences
+  when: {domains: unpaired}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - signature-b-r
+  text: >-
+    Every move fixes the individual $o$, and the constants denote $o$ and top. So the truth of a
+    sentence of Σ depends only on the height at which it is evaluated. From every stage one can
+    return to the root. So whatever sentence is true at the root is necessarily possible.
+- id: settled-at-the-two-element-exit
+  when: {domains: arithmetic}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - mckinsey
+  text: >-
+    Let $p$ be a proposition of the root and $k$ its value in the domain of the object $K$. All
+    but finitely many of the exits to $L$ give $p$ the image of $k$ under the arrow $h$. This
+    image is unchanged by the loop at $L$, so it is top or bottom there. If $p$ is necessarily
+    possible it must be top. So it is possible that $p$ is necessary.

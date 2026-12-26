@@ -30,6 +30,27 @@ purpose: >-
 group: entrances-through-forcing-extensions
 meets:
   split: Each forcing-side object retains its whole ground component and the entrance names are invariant.
+  finitely-many-propositions-everywhere: >-
+    There are four at $r$ and eight at $s$.
+  boundedly-many-propositions: >-
+    There are at most eight at each object.
+  finite-extension-properties-everywhere: >-
+    At $r$, and at $s$ within its own universe, every set of tuples of arguments is the actual
+    extension of some entity, and finiteness is the same in both universes.
+  infinitely-many-individuals-everywhere: >-
+    The members of the infinite ordinal $K$, at both objects.
+  comparable-arrows-everywhere: >-
+    Since $ji=1$, any arrow out of $r$ can be continued to any other arrow out of $r$. Of two arrows
+    out of $s$, the identity can be continued to every arrow, and $j$ and $ij$ can each be continued
+    to the other.
+  directed-arrows-everywhere: >-
+    Any two arrows out of $r$ can be continued to the identity of $r$, and any two arrows out of $s$
+    to $j$.
+  identity-singletons: >-
+    At $r$, the proposition true there with the empty name, which is invariant. At $s$, the
+    proposition true there that $j$ carries to the impossible proposition.
+  unique-retractions-everywhere: >-
+    The arrow $i$ has the one retraction $j$, and $j$ and $ij$ have none.
 settings:
   construction:
     text: >-
@@ -56,9 +77,7 @@ settings:
       denote the top element of their type. Since truth at $s$ takes values in $A$, this is not
       literally an [[action-model|action model]]. Carrying out the construction in a countable
       transitive model, with one copy of $s$ for each generic filter, gives one.
-sigma_scope: Any standing signature, with individual names denoting zero and relational names
-  denoting top. All Functional Choice instances are included. Non-contingency of CH fails
-  at $e$ and relational Atomicity fails at $(et)t$.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -106,3 +125,29 @@ arguments:
   text: >-
     At $e$ the real structures already used to test CH disagree on
     whether every real is constructible.
+- id: exact-images-under-the-return
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-inextensible-comprehension-r
+  - necessary-weakly-rigid-power-r
+  text: >-
+    Let $i$ carry $r$ to $s$ and $j$ return, with $ji=1$. For any set $E$ of tuples at $r$ let $R_E$
+    be the relation whose extension is $E$ and whose name denotes at $s$ the set of images of
+    members of $E$ along $i$; this name is invariant. At $s$, and at every later arrow, the relation
+    holds of just the images of members of $E$, so it is rigid. A weakly rigid relation at $r$ with
+    extension $E$ has at $i$ the images of members of $E$ and no others, so it is $R_E$. Now let $X$
+    be a weakly rigid relation at $s$ with extension $T$. After $j$ its extension is the image
+    $j[T]$, and after $ij$ it is the image of that, so $j$ carries $X$ to $R_{j[T]}$. Conversely, if
+    $j[T]$ is an actual extension at $r$, the relation with extension $T$ that $j$ carries to
+    $R_{j[T]}$ is rigid. So weakly rigid relations are rigid at both objects. For Rigid Power, let
+    $F$ be rigid. A rigid relation entailing $F$ after $i$ holds of images of tuples at $r$, and is
+    the one to which $i$ carries $R_A$ for some set $A$ of members of $F$. A rigid relation $R_B$
+    entailing $F$ after $j$ is the one to which $j$ carries the rigid relation at $s$ whose
+    extension is the set of members of $F$ that $j$ sends into $B$. So after every arrow the rigid
+    relations entailing $F$ are the ones to which the present ones are carried, and the property of
+    being one of them is rigid. As the rigid and the weakly rigid relations are the same, this gives
+    Weakly Rigid Power at both objects. For Inextensible Comprehension at $s$, take the relation
+    with the given extension that $j$ carries to the empty relation; it is empty after every arrow
+    but the identity. At $r$ the relations $R_E$ serve.

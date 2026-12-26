@@ -41,8 +41,7 @@ settings:
       constants denote distinct individuals; after an arrow whose word begins with a letter for a
       requirement, the constants take values that witness that requirement (see
       [[sigma-interpretations]]).
-sigma_scope: Every set-sized signature Σ of typed nonlogical constants, including individual constants;
-  all relational types, including t.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -56,3 +55,44 @@ arguments:
   writeup: witnessed-entrances-with-a-terminal-detector
   text: A single interpretation satisfies Witnessed Possibility and Strong Atomicity at every relational
     type, but an upper site has no inextensible coextension of a certain property of propositions.
+- id: entities-copied-back
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - barcan-relational
+  text: >-
+    Let $P$ be a property of entities of a relational type at $R$ that some entity $y$ lacks at
+    an arrow $h$ from $R$ to an object $V$, with word $w$. Both objects have $\aleph_1$ points,
+    and $h$ is one-to-one on points, so some arrow $b$ from $R$ to $V$ with word $w$ is
+    one-to-one onto the points of $V$ and agrees with $h$ on a countable set that pins $P$ down.
+    So $y$ lacks $P$ at $b$. Let $M$ be a countable pin of $y$ that contains the marked point of
+    $V$ if there is one. Define $x$ at $R$ as follows. If an arrow $k$ from $R$ agrees with
+    $g\circ b$ on $b^{-1}(M)$, for some arrow $g$ out of $V$, and has the same target and the
+    same word, the extension of $x$ at $k$ is that of $y$ at $g$; at all other arrows it is
+    empty. Two such $g$ have the same word, words being cancelled on the left, and agree on $M$,
+    so $x$ is well defined. It is pinned down by $b^{-1}(M)$, and it respects the permutations
+    because $y$ does. The image of $x$ under $b$ is $y$. So $x$ is an entity of $R$ that lacks
+    $P$ at $b$, and $P$ is not necessarily true of every entity of $R$. So the Barcan formula
+    holds at every relational type.
+meets:
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty pin
+    and does not depend on the word, and it respects the permutations when its values are closed
+    under them. Identity of entities is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
+    admitted at every object. Identity is literal.
+  infinitely-many-propositions: >-
+    The propositions that the word has $n$ letters, for the different $n$.
+  infinitely-many-propositions-everywhere: >-
+    The propositions that the word has $n$ letters, for the different $n$: from every object
+    there are arrows with words of every length.
+  split-proposition: >-
+    The proposition that the word has an even number of letters. Any arrow can be followed by
+    one that adds a letter and by one that adds none.
+  actual-world-isolated: >-
+    The proposition that the target is $R$ and the word is empty. The arrows
+    for which it is true are the symmetries of $R$, so it entails every truth. No
+    arrow leads back to $R$ from another object, and a word that is not empty stays so.

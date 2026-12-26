@@ -210,11 +210,85 @@ arguments:
   - transversal-r
   when:
     construction: reversible
+- id: four-propositions-with-swaps
+  when: {construction: swaps}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - boolean-completeness-t
+  - atomicity-t
+  fails:
+  - infinity-t
+  text: >-
+    The swaps do not affect truth values, so a proposition at the root is given by a truth value
+    now and one that holds at almost all entrances. There are four, and they form a Boolean
+    algebra in which every set has a least upper bound and every nonzero member has an atom
+    below it. In particular there are not five propositions.
+- id: infinitely-many-stone-components
+  when: {construction: stone-exit}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    The root has infinitely many propositions, by way of the component in [[stone-retract]].
+    Every set of properties of propositions is the actual extension of some entity, in
+    particular the set of those with finite extension, and this separates every finite property
+    of propositions from the property of being one. So the propositions are not finite in
+    number.
 meets:
   split-columns: Within the retraction each entrance followed by the return is the identity. A stack
     has no effect after an entrance. The Stone coordinate, when present, is unchanged along these paths.
   reversible-columns: Use the free product of the indicated two-element groups, with an entrance after
     any reduced word.
+  one-individual:
+    when: {construction: [reversible, stone-exit]}
+    text: >-
+      In these two versions there is one individual at each stage; in the version with a Stone
+      exit this includes the stages of [[stone-retract]].
+  dead-end-arrows-everywhere:
+    when: {construction: stone-exit}
+    text: >-
+      The last stage $T$ of [[stone-retract]] sees only itself, and it can be reached from
+      both stages of the retraction, through the additional component, and from every stage of
+      that model.
+  fewer-propositions-after:
+    when: {construction: stone-exit}
+    text: >-
+      The root has infinitely many propositions, by way of the additional component. The last
+      stage $T$ of [[stone-retract]] has two, and sees only itself.
+  boundedly-many-propositions-somewhere:
+    when: {construction: stone-exit}
+    text: >-
+      The last stage $T$ of [[stone-retract]] has two propositions and sees only itself. Take
+      $n=2$.
+  disjoint-persistent-propositions:
+    when: {construction: stone-exit}
+    text: >-
+      In the additional component, the arrows to the last stage $T$ of [[stone-retract]]
+      include isolated points $w_1$ and $w_2$ outside the closed set along which the return is
+      defined. Take the proposition true only after $w_1$ and the proposition true only after
+      $w_2$. The stage $T$ sees only itself.
+  finite-extension-properties-everywhere:
+    when: {construction: [swaps, reversible]}
+    text: >-
+      At every stage every set of tuples that has a finite support, or in the reversible
+      version the kind of support required there, is the actual extension of some entity, and
+      identity is literal. The set of the properties with finite extension is fixed by every
+      symmetry, so some entity has it as its extension.
+  infinitely-many-individuals-everywhere:
+    when: {construction: swaps}
+    text: >-
+      The individuals at both stages are one unpaired point and infinitely many pairs.
+  infinitely-many-propositions-everywhere:
+    when: {construction: reversible}
+    text: >-
+      At the later stage the extensions after the finite sequences of moves $H_j$ and $J$ are
+      independent, up to the filter, so for example the propositions true exactly after $k$
+      returns $J$, for different $k$, are different. At the root the constant tables of these
+      give infinitely many propositions; they are fixed by every loop and every symmetry.
 definition: >-
   The basic retraction is [[reduced-power-retraction]] with a free ultrafilter on the natural
   numbers in place of the cofinite filter. There are two [[core-and-stages|stages]]. A relational

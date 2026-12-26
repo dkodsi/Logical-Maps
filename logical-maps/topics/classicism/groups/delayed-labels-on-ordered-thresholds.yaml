@@ -107,9 +107,39 @@ arguments:
   - transversal-r
   - self-atomicity-t
   - analytic-necessitism
-  text: A bounded support cannot select one spelling from every pair reached by changing a late label.
-    Two thresholds above the bounds of a countable sequence of parameters allow a tester to omit a different
-    argument in each column. This defeats weak inextensibility for infinite extensions.
+  text: >-
+    Write *plain* for arrows without a column. *Choice principles.* For $b$ in $I$, $c>b$ and
+    a label $d$ of $b$ let $q_{c,d}$ be the proposition true just at the plain arrow with
+    threshold $(c,b)$ and label $d$, and let $U_d$ be the set of the $q_{c,d}$ for all $c>b$.
+    Exchanging the two labels of $b$ exchanges the two sets $U_d$. Suppose $Z$ is fixed by the
+    automorphisms of $I$ that fix everything up to $b$. If $Z$ has extension $U_d$ now, it has
+    it after plain arrows of high threshold $(c,b)$, hence, by an automorphism, also after
+    ones with $c$ close to $b$; but there the sets of a table are not changed by exchanging
+    the labels of $b$. So no such $Z$ has extension $U_d$. A property that picks out exactly
+    one property from each coextension class has a countable support, and for $b$ above it
+    would pick out such a $Z$: so Transversal fails. A functional relation that chooses one
+    from each pair $q_{c,d},q_{c,d^{\prime}}$ is ruled out in the same way: so Relational
+    Choice fails. The property that holds of all the $q_{c,d}$ at every arrow is necessarily
+    instantiated, but after an arrow of least threshold every extension is unchanged by all
+    exchanges of labels, so none contains exactly one of them: so Intensional Choice fails.
+    *□Finite Weak Inextensibility.* Given distinct instances $x_0,x_1,\dots$ of $F$, choose
+    thresholds $k<j$ above everything on which $F$ and the $x_n$ depend, and let $X$ hold of
+    everything except of $x_n$ after an arrow with threshold $j$ and column $n$. If $a$
+    becomes $x_n$ after this arrow, it does so after the plain arrow with threshold $k$ too,
+    which does not change $x_n$; so this happens for at most one $n$, and everything
+    necessarily has $X$, though $F$ is not included in it. *□.3.* Of two arrows from one
+    object, the one of lower threshold can be reproduced after the other; at the same
+    threshold and column, either can be reproduced after the other; and there is just one
+    exit. *□Atomicity.* Take an arrow, or almost all columns of one threshold, at which the
+    given entity has an instance, and keep just the images of one instance under exchanges of
+    the labels that make no difference there. *Truths and 5-necessities* are treated as in
+    [[tagged-prefix-cuts]], the labels playing no part. *Infinity, analysis, Mathematical
+    Possibilism.* There is one individual, and there are infinitely many propositions.
+    Countably many entities have a common support, so the finite cardinalities are the
+    standard ones and all relations on the numbers and reals of a real number structure are
+    actual extensions. Such structures exist, on propositions, but no infinite property is
+    rigid. For Mathematical Possibilism, only a few ordinals can be defined on one individual,
+    and every finite Boolean algebra is found below a join of atoms.
 - id: case-paired-line-singleton
   when:
     sites:
@@ -122,6 +152,12 @@ arguments:
   writeup: delayed-labels
   holds:
   - necessary-mckinsey
+  text: >-
+    *One object.* Composing any arrow with the arrow of least threshold gives the same arrow,
+    so after it every proposition is settled for good. *With an exit.* An entity that comes
+    from $W$ or $V$ has the same extension at every arrow of the model to which the exit
+    leads. So at the exit every proposition of $W$ or $V$ is settled for good. In the model
+    itself McKinsey holds necessarily, since Grz does.
 - id: case-line
   when:
     sites:
@@ -137,6 +173,27 @@ arguments:
   fails:
   - independence-signature-r
   - boolean-completeness-t
+  text: >-
+    *No Contingency (signature Σ).* There is one object, and the constants denote entities
+    that no arrow changes, so a true closed sentence is true at every arrow. *Independence
+    (signature Σ)* fails, since a relational constant denotes the top of its type. *Everything
+    entails its ND-necessity.* Let $p$ be true after some arrow, and let $c$ be a bound for it
+    there. Let $q$ be true at the identity and at the thresholds above $c$, and false at the
+    others. It is true, and after an arrow of threshold $c$ or lower it is impossible, since
+    only lower thresholds can then change anything; at the other arrows $p$ is true. So $p$ is
+    ND-necessary there. *□Countable Boolean Completeness (type $t$).* At each threshold there
+    are only finitely many labels, so the ultrafilter gives a proposition one truth value for
+    each threshold and label, together with those at the arrows without a column. Take the
+    union of countably many of these. There is a common bound for the thresholds and a common
+    countable support; and for each $a$ in $I$ there is one $v>a$ that serves for all of them,
+    since every countable set of points above $a$ has a lower bound above $a$. So the union is
+    admitted, and is the least upper bound. *Boolean Completeness (type $t$).* For $b$ in $I$
+    and a label $d$ of $b$, let $U_d$ be the set of the propositions, one for each $c>b$, true
+    just at the arrow without a column that has threshold $(c,b)$ and label $d$. It is an
+    actual extension. For an upper bound there is some $v>b$ such that at thresholds $(c,b)$
+    with $c\le v$ exchanging the labels of $b$ makes no difference; so there the bound is also
+    true at the other label. Make it false at one such arrow with the other label. The result
+    is admitted, with a lower $v$, is an upper bound, and is strictly below the first.
 - id: case-recurrent
   when:
     sites:
@@ -149,6 +206,13 @@ arguments:
   - signature-b-r
   fails:
   - mckinsey
+  text: >-
+    The only objects are $W$ and $V$, and from each both can be reached, by arrows without a
+    column, which are never omitted in testing necessity. *B for sentences of the signature.*
+    The constants denote the same entities after every arrow, so a closed sentence is true at
+    an arrow just when it is true at its target; if it is true now, it can be true after any
+    arrow. *McKinsey.* The proposition that the arrow goes to $W$ can be made true and made
+    false after every arrow, so it is never settled.
 - id: case-singleton
   when:
     sites:
@@ -162,6 +226,22 @@ arguments:
   fails:
   - two-hat-implies-nd-necessity
   - necessary-five-implies-two-hat-necessity
+  text: >-
+    *Every truth at $V$ is two-hat necessary.* Let $p$ be true at the identity of $V$, let $N$
+    consist of $*$ and finitely many whole pairs of points that include those on which $p$
+    depends and a pair at or above its bound, and let $q$ say that the arrow goes to $V$ and
+    fixes $N$. Suppose $q$ is ND-possible after an arrow $a$: for every proposition $r$ true
+    there, some later arrow makes $q$ true and leaves $r$ possible. Then $a$ is not the exit,
+    and it keeps the pairs in $N$ distinct, so it fixes them and its threshold is above
+    theirs. If $a$ sent $*$ to a member of a pair, let $r$ say that this pair is fixed by an
+    arrow back to the same object; a later arrow that brings $*$ back to $*$ collapses the
+    pair, and leaves $r$ impossible. So $a$ fixes $N$ and goes to $V$, and $p$ is true at $a$.
+    *Some two-hat necessary proposition is not ND-necessary.* Let $p$ be the truth that the
+    arrow goes to $V$, and let $q$ be any true proposition. An arrow to $W$ of a threshold
+    above everything on which $q$ depends makes $p$ false; an arrow of the same threshold back
+    to $V$ that sends the points at or above it to $*$ makes $q$ true again. *Later failure.*
+    From $V$ one can always go to $W$, where some 5-necessary proposition is not two-hat
+    necessary.
 - id: case-paired-recurrent-singleton
   when:
     sites:
@@ -175,6 +255,19 @@ arguments:
   fails:
   - countable-boolean-completeness-t
   - irrecoverability
+  text: >-
+    *Countable Boolean Completeness (type $t$)* fails at $W$ and at $V$. Let $z_0,z_1,\dots$
+    be distinct points of $W$ in pairs, and let $p_k$ be true just at the arrows to $W$ that
+    have the least threshold and a column and send the points to $z_k$. This is a countable
+    set, and it is an actual extension. Let $u$ be an upper bound. In column $n$ let $k(n)\le
+    n$ be the greatest $k$ such that $u$ is true there for all of $z_0,\dots,z_k$, if there is
+    one. For each $k$, $k(n)$ exceeds $k$ in almost all columns. Make $u$ false, in each
+    column $n$, at the arrow that sends the points to $z_{k(n)}$: the result is an upper bound
+    strictly below $u$. *Irrecoverability.* Let $p$ be the truth that the arrow goes to the
+    object of evaluation. Wherever it is true, let $q$ say that the pair at the least
+    threshold is fixed by an arrow back to the same object. An arrow of least threshold to the
+    other object makes $p$ false and collapses that pair, and an arrow back makes $p$ true
+    again while $q$ is impossible.
 - id: case-paired-singleton
   when:
     sites:
@@ -186,6 +279,11 @@ arguments:
   writeup: delayed-labels
   fails:
   - pure-b-r
+  text: >-
+    By the failure of Countable Boolean Completeness (type $t$) at $W$ and $V$, the negation
+    of some instance is a true closed pure sentence. In the model to which the exit leads,
+    every instance holds, and nothing leads out of that model. So at the exit the sentence is
+    not even possible.
 - id: case-paired-recurrent
   when:
     sites:
@@ -197,3 +295,37 @@ arguments:
   writeup: delayed-labels
   fails:
   - five-implies-two-hat-necessity
+  text: >-
+    At $W$ let $Y$ be the property that holds of every proposition at $W$ and at the exit, if
+    there is one, and at $V$ of exactly the propositions that can be given without reference
+    to $*$. That $*$ goes to $*$ cannot, so the proposition $P$ that every proposition has $Y$
+    is false exactly at the arrows to $V$. *$P$ is 5-necessary.* Let $z$ be a proposition at
+    $W$, choose finitely many whole pairs that include the points on which it depends and a
+    pair at or above its bound, and let $q$ say that the arrow goes to $W$ or $V$ and fixes
+    them. Then $q$ is true. If it is possible after an arrow, that arrow fixes those pairs, so
+    $z$ still does not depend on $*$, and has $Y$. So $Yz$ is ND-necessary, hence 5-necessary,
+    for every $z$; and the Barcan principle holds for 5-necessity. *$P$ is not two-hat
+    necessary.* Let $q$ be true at $W$, let $h:W\to V$ keep every point fixed, and let $r$ be
+    true at $V$. Choose a threshold above everything on which $q$ and $r$ depend. Follow $h$
+    by an arrow to $W$ of that threshold that sends the later points to a point of a pair: $q$
+    is true there. Following that by an arrow to $V$ of the same threshold that sends them to
+    $*$ makes $r$ true again. So $q$ is ND-possible at $h$, where $P$ is false.
+- id: truths-at-the-two-objects
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [no-pure-contingency-r]
+  when: {sites: recurrent}
+  text: >-
+    Consider the pure sentence that every truth is two-hat necessary. At $W$ it is false:
+    every truth is 5-necessary there, but some 5-necessary proposition, and so some truth, is
+    not two-hat necessary. At $V$ it is true. For let $p$ be true at the identity of $V$, let
+    $N$ consist of $*$ and finitely many whole pairs of points that include those on which $p$
+    depends and a pair at or above its bound, and let $q$ say that the arrow goes to $V$ and
+    fixes $N$. Suppose $q$ is ND-possible after an arrow $a$: for every proposition $r$ true
+    there, some later arrow makes $q$ true and leaves $r$ possible. Then $a$ keeps the pairs
+    in $N$ distinct, so it fixes them and its threshold is above theirs. If $a$ sent $*$ to a
+    member of a pair, let $r$ say that this pair is fixed by an arrow back to the same object;
+    a later arrow that brings $*$ back to $*$ collapses the pair, and leaves $r$ impossible.
+    So $a$ fixes $N$ and goes to $V$, and $p$ is true at $a$. So the negation of the sentence
+    is true at $W$ and is not necessary.

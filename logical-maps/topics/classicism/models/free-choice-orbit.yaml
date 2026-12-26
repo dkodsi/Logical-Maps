@@ -22,9 +22,33 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: All simple relational types, including nullary relations, with individuals of type e. Current
-  choice holds for every pair of types. Transversal fails at a single accessible world simultaneously
-  for every σ, including e and t.
+sigma_scope: any Σ
+meets:
+  invertible-arrows: >-
+    There is exactly one arrow from each world to each world, so each is invertible.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at each world, of just the entities with a finite extension there is
+    unchanged by the whole group, so it is admitted.
+  one-individual:
+    when: {world: markers}
+    text: >-
+      There is one individual.
+  infinitely-many-individuals-everywhere:
+    when: {world: [free, fixed]}
+    text: >-
+      There are infinitely many individuals, the same at every world.
+  infinitely-many-individuals:
+    when: {world: [free, fixed]}
+    text: >-
+      There are infinitely many individuals.
+  infinitely-many-propositions-everywhere: >-
+    Every world has the same propositions, and there are infinitely many. With $A$ the individuals
+    and $b$ one of them, there is for each $a$ the proposition true at the permutations taking $b$
+    to $a$ (`free`); for each two individuals, the proposition true at the cosets $gH$ such that $g$
+    carries some block to a set containing both (`fixed`); and for each label, the proposition true
+    at that label alone (`markers`).
+  infinitely-many-propositions: >-
+    As for `infinitely-many-propositions-everywhere`.
 arguments:
 - id: cluster
   choice: uses

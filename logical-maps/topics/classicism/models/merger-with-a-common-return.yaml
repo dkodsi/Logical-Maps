@@ -18,6 +18,40 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  codomain-intensions: >-
+    An assignment of extensions depending only on the target of the arrow is constant on every
+    indexed family, so it satisfies the condition on that family.
+  retractions: >-
+    Every arrow out of $R$ can be continued by a return to the identity.
+  comparable-arrows: >-
+    Every arrow out of $R$ can be continued to the identity of $R$.
+  directed-arrows-everywhere: >-
+    There is one arrow from each object to $R$, so any two arrows from one object agree when
+    continued to $R$.
+  crossing-persistent-propositions-somewhere: >-
+    At $L$: true at $a$ and at all arrows to $R$ and beyond; the same with $b$.
+  recurrent-proposition: >-
+    $\{1_R\}$.
+  split-proposition: >-
+    $\{1_R\}$.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    There is one return from each object.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, propositions true just at the arrows to $U$ with index in a clopen set. Every other
+    object has an arrow to $R$ back along which each of these is the transport of a proposition true
+    at the corresponding composites, and these are distinct.
 arguments:
 - id: construction
   choice: uses
@@ -39,12 +73,13 @@ group: finite-diagrams-with-cantor-entrances
 settings:
   construction:
     text: >-
-      The finite diagram $U\to L\rightrightarrows V$ has an arrow $d$ from $U$ to $L$ and two arrows $a,b$
-      from $L$ to $V$ with $ad=bd$. The evaluation object $R$ has an [[roots-and-entrances|entrance]] to $U$
-      for each point of Cantor space, and from each of $U$, $L$ and $V$ there is one
-      [[loops-and-returns|return]] to $R$; every path from $R$ back to $R$ is the identity. There is one
-      individual. An entity of relational type at $U$, $L$ or $V$ consists of an arbitrary assignment of
-      extensions to the arrows out of that object within the diagram, together with an arbitrary entity at
-      $R$ to which it returns. An entity at $R$ has an arbitrary actual extension and assigns to the points
-      of Cantor space, in a locally constant way, extensions at the arrows to $U$, $L$ and $V$. Relational
-      constants of Σ denote top.
+      The finite diagram $U\to L\rightrightarrows V$ has an arrow $d$ from $U$ to $L$ and two arrows
+      $a,b$ from $L$ to $V$ with $ad=bd$. The evaluation object $R$ has an
+      [[roots-and-entrances|entrance]] to $U$ for each point of Cantor space, and from each of $U$,
+      $L$ and $V$ there is one [[loops-and-returns|return]] to $R$; every path from $R$ back to $R$
+      is the identity. There is one individual. An entity of relational type at $U$, $L$ or $V$
+      consists of an arbitrary assignment of extensions to the arrows out of that object within the
+      diagram, together with an arbitrary entity at $R$ to which it returns. An entity at $R$ has an
+      arbitrary actual extension and assigns to the points of Cantor space, in a locally constant
+      way, extensions at the arrows to $U$, $L$ and $V$. Relational constants of Σ denote top, and
+      individual constants the one individual.

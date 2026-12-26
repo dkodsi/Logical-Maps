@@ -37,6 +37,13 @@ settings:
       is a Henkin ultraproduct of these trees, as the list and the height grow, and is not
       itself an action model.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    Every factor has one individual at every vertex, so the ultraproduct has too.
+  fewer-propositions-after: >-
+    With $n=5$: a leaf has two arrows out of it, so four propositions, while a vertex above the
+    leaves has at least six arrows out of it, so at least 64. This is one sentence, true in every
+    factor.
 arguments:
 - id: construction
   choice: uses

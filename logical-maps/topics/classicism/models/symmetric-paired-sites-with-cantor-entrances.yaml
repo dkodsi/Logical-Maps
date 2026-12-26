@@ -47,3 +47,26 @@ arguments:
   - five-implies-two-hat-necessity
   - truth-implies-two-hat-necessity
   - relational-choice-r
+- id: two-hat-guards-at-the-pairs
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  writeup: symmetric-paired-sites-and-truth-necessity
+  holds:
+  - two-hat-implies-nd-necessity
+  text: >-
+    The write-up proves this for the core without entrances. Let $p$ be two-hat necessary at $W$:
+    some true $q$ is such that necessarily, if $q$ is ND-possible then $p$. Let $N$ be a finite
+    union of blocks that is a pin of $q$, and let $r$ be true at the core arrows from $W$ to itself
+    that are injective on $N$, and false at every other core arrow and at every entrance. It is true
+    at $W$. It is enough that wherever $r$ is possible $q$ is ND-possible, since then $r$ is a truth
+    that makes $p$ ND-necessary. As $r$ is false at the entrances and ever after them, it is
+    possible only after a core arrow $h$ from $W$ to $B$ that is injective on $N$, and so sends the
+    pairs in $N$ onto different pairs of $B$. Let $s$ be any truth at $B$, with a finite union of
+    blocks $T$ as a pin at the core arrows. Let $k$ from $B$ to $W$ undo $h$ on $h[N]$, send the
+    other pairs in $T$ to different pairs outside $N$, and send the singleton block, if it is in
+    $T$, into yet another pair. Then $kh$ agrees with the identity on $N$, so $q$ is true at $kh$.
+    And some arrow $v$ from $W$ to $B$ undoes $k$ on $T$, collapsing the pair that received the
+    singleton; $vk$ agrees with the identity on $T$, so $s$ is true again after $v$. So for every
+    truth $s$ at $B$ there is a later arrow where $q$ is true and $s$ is possible: $q$ is
+    ND-possible at $h$. All the arrows used are core arrows, so the entrances make no difference.

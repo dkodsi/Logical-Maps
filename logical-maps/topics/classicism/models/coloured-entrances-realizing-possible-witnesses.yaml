@@ -51,6 +51,40 @@ settings:
     something at $z$ has its own direct entrance.
 sigma_scope: Every signature Σ in which each immediate argument type of a relational constant is either
   e or a type not containing e; individual constants are unrestricted.
+meets:
+  dead-end-arrow: >-
+    Any direct entrance to $z$, whose only loop is its identity.
+  dead-end-arrows-everywhere: >-
+    Any arrow to $z$; at $z$ its identity.
+  finite-extension-properties-everywhere: >-
+    The entity that holds, at the identity, of just the properties of finite extension, and of
+    nothing at any other arrow, is unchanged by every permutation of $\omega_1$, since such a
+    permutation carries finite extensions to finite extensions.
+  infinitely-many-individuals: >-
+    The functions with countably many values; the constant ones already are $\omega_1$ in number.
+  infinitely-many-individuals-everywhere: >-
+    At $r$ as above; $\omega_1$ at $s$ and $z$.
+  finitely-many-propositions-somewhere: >-
+    There are two at $z$.
+  boundedly-many-propositions-somewhere: >-
+    There are two at $z$, whose only loop is its identity.
+  unretracted-arrow: >-
+    No arrow returns to $r$.
+  identity-singletons: >-
+    Only the identity takes a set of arrows containing the identity to itself: the identity of $r$
+    is the empty word, which no permutation moves, and at $s$ and $z$ the identity is the only loop.
+  unique-retractions-everywhere: >-
+    Only identities have retractions: no arrow returns to $r$ from $s$ or $z$ or to $s$ from $z$,
+    and a nonempty word has no left inverse in a free monoid.
+  fewer-propositions-after: >-
+    With $n=3$: there are two propositions at $z$, which leads nowhere else, and infinitely many at
+    $r$.
+  infinitely-many-propositions: >-
+    The permutations considered at $r$ fix every arrow out of $r$, so every set of those arrows is a
+    proposition there.
+  recurrent-proposition: >-
+    “The arrow is a word in which a given letter occurs an even number of times.” As every set of
+    arrows out of $r$ is a proposition there, this is one.
 arguments:
 - id: construction
   choice: uses
@@ -62,3 +96,24 @@ arguments:
   writeup: coloured-entrances-realizing-possible-witnesses
   text: Finite-permutation invariance makes the colours of each required witness tuple uniformly supported,
     allowing all possible pure instances to be realized without supplying a representative selector.
+- id: singletons
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-atomicity-r, necessary-self-atomicity-r, necessary-atoms-are-self-atoms-r, necessary-vanishing-actuality]
+  fails: [self-atoms-are-atoms-t, atoms-are-strong-atoms-t]
+  text: >-
+    Every arrow, and every tuple of entities, is fixed by the permutations that fix pointwise some
+    countable set. So the entity true of one tuple at one arrow, and of nothing at any other, is
+    admitted at every object. Such entities are atoms, and every entity other than $\bot$ is
+    entailed by one of them. If one of them is true of something at a later point, that point is the
+    target of its arrow. Following an arrow by another that is not an identity never gives the same
+    arrow: the loops of $r$ are free, and $s$ and $z$ have no loops but their identities. So its
+    transport there is true of one tuple, at the identity only, and is an atom again; that is, it is
+    a self-atom. In particular the proposition true at the identity alone is never true again once
+    lost, which gives Vanishing Actuality at every object. The proposition true at two direct
+    entrances to $z$ with different indices, and at nothing else, is carried by each to the
+    proposition true at $1_z$, so it is a self-atom that is not an atom. Lastly consider the atom
+    true only at the entrance to $z$ given by $b_j(w)$ and one colour. Carried along $b_j(w)$ to $s$
+    it becomes the proposition true at the arrows from $s$ to $z$ of that colour, of which there are
+    infinitely many, and it is not an atom there.

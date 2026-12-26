@@ -25,4 +25,20 @@ purpose: >-
 group: freely-branching-returns
 settings:
   domain: symmetric
-arguments: []
+meets:
+  one-individual:
+    when: {domain: singleton}
+    text: >-
+      In this version there is one individual, and only one stage.
+arguments:
+- id: truths-restored-by-every-return
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - strong-actuality
+  text: >-
+    Let $w$ be any true proposition. After an entrance every return gives $w$ back as it was, so
+    $w$ is true after every single letter. The proposition that is true after one letter and
+    false after another is therefore one that $w$ does not entail after the entrance, nor does
+    it entail its negation. So no true proposition is a strong atom.

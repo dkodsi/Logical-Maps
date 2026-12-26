@@ -20,8 +20,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any set-sized signature Σ; Functional Choice for every permitted input and output type and
-  Inextensible Comprehension at every relational type.
+sigma_scope: any Σ
 arguments:
 - id: pointed
   choice: uses
@@ -59,3 +58,101 @@ purpose: >-
 group: symmetric-maps-between-two-bases
 settings:
   maps: pointed
+meets:
+  finite-extension-properties-everywhere: >-
+    The property of properties that holds, at each arrow, of exactly those with finite extension
+    at its target depends only on the target and is closed under the symmetries, so it is in the
+    domain; and the haecceity of each entity is in the domain, so identity is literal at the
+    identity arrow.
+  invariant-codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under
+    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
+    is in the domain, so identity is literal.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    points.
+  symmetric-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    points.
+  split-proposition: >-
+    The proposition that one is at the object at which the model is evaluated. From each of the
+    two objects one can go to either.
+  recurrent-proposition: >-
+    The proposition that one is at the object at which the model is evaluated. From each of the
+    two objects one can go to either.
+  directed-arrows-everywhere: >-
+    If the singleton with its distinguished point is the finite object, any two arrows out of
+    one object become equal on going on to it. If all maps are arrows, follow any two by
+    functions with the same constant value.
+  crossing-persistent-propositions-somewhere: >-
+    At the infinite object, for four distinct points $a,b,c,d$ (none of them distinguished), the
+    propositions that $f(a)=f(b)$ and that $f(c)=f(d)$: points once identified stay so, and
+    neither proposition includes the other.
+  infinitely-many-propositions-eventually-everywhere: >-
+    The infinite object can be reached from both objects, and has the propositions that
+    $f(a)=f(b)$ for its various pairs of points.
+  no-real-number-structures-at-small-types: >-
+    At the finite object these types have finitely many entities. At the infinite one the
+    entities are symmetric and finitely pinned; an entity fixed by all the symmetries that fix a
+    finite set $F$ pointwise is pinned by $F$, since a pin can be moved off itself outside $F$,
+    and these symmetries have finitely many orbits on $m$-tuples of points, so only finitely
+    many entities of each of these types are fixed (write-up
+    analytic-necessitism-instance-by-instance, Lemma 6).
+  orbit-sequences-of-propositions-within-reach: >-
+    At the infinite object, which can be reached from both, let $p_n$, for $n\ge2$, be the
+    proposition that $n$ given points (none of them distinguished) are all sent to one point.
+    Its least pin has $n$ members, so symmetries carry no two of these to one another.
+  retractions:
+    when: {maps: pointed}
+    text: >-
+      The arrows out of the singleton are its identity and the one arrow to the infinite
+      object, which is followed by the one arrow back; the composite is the identity.
+  comparable-arrows:
+    when: {maps: pointed}
+    text: >-
+      The identity of the singleton and the one arrow to the infinite object each come after
+      the other.
+  finitely-many-individuals-somewhere:
+    when: {maps: pointed}
+    text: >-
+      The singleton has one individual.
+  infinitely-many-individuals-eventually-everywhere:
+    when: {maps: pointed}
+    text: >-
+      The infinite object has infinitely many individuals and can be reached from both.
+  infinitely-many-propositions:
+    when: {maps: all}
+    text: >-
+      The model is evaluated at the infinite object, which has the propositions that
+      $f(a)=f(b)$ for its various pairs of points.
+  one-individual:
+    when: {maps: all}
+    text: >-
+      There is a single individual at each object.
+  sigma-top:
+    when: {maps: all}
+    text: >-
+      Every constant of Σ is relational and denotes the top element of its type.
+  finitely-many-propositions-somewhere:
+    when: {maps: all}
+    text: >-
+      At the two-point object the arrows to the infinite object fall into two orbits under its
+      symmetries, and the other arrows are four in number.
+  directed-arrows:
+    when: {maps: all}
+    text: >-
+      Follow any two arrows by functions with the same constant value.
+  crossing-persistent-propositions:
+    when: {maps: all}
+    text: >-
+      For four distinct points $a,b,c,d$ of the infinite object, the propositions that
+      $f(a)=f(b)$ and that $f(c)=f(d)$.
+  pin-amalgamation:
+    when: {maps: all}
+    text: >-
+      At the two-point object use the whole set as the only pin; arrows agreeing on it are
+      equal. At the infinite object, let $S$ be included in finite sets $T$ and $U$, and let
+      $f$ and $k$, with the same target, agree on $S$. Some permutation $\pi$ fixes $S$
+      pointwise and moves $U\setminus S$ off $T$, and some map $a$ agrees with $f$ on $T$ and
+      with $k\circ\pi^{-1}$ on $\pi[U]$, all maps being arrows. Entailment is inclusion at
+      every arrow.

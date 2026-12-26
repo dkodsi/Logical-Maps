@@ -100,3 +100,124 @@ arguments:
 meets:
   graph: The two ordinary sites carry the countable random graph. At zero count every ordinary arrow
     into the marked site avoids the marker except for its symmetries.
+  finite-extension-properties-everywhere: >-
+    The property of properties that holds, at each arrow, of exactly those with finite extension
+    at its target depends only on the target and is closed under the symmetries, so it is in the
+    domain; and the haecceity of each entity is in the domain, so identity is literal at the
+    identity arrow.
+  invariant-codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under
+    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
+    is in the domain, so identity is literal.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    vertices. (An entity may depend in any way on the numbers of an arrow, where arrows have
+    them.)
+  symmetric-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    vertices. (An entity may depend in any way on the numbers of an arrow, where arrows have
+    them.)
+  pin-amalgamation: >-
+    Put $\ast$ into every pin at $O$, so that arrows agreeing on a pin are alike in being
+    symmetries of $O$ or not. Let $S$ be included in pins $T$ and $U$, and let $f$ and $k$ have
+    the same target and numbers and agree on $S$. Copy the finite graph on $f[T]\cup k[U]$ back
+    over $T$ by means of the inverse of $f$; the copy of $k[U]$ gives an isomorphism between
+    finite subgraphs that fixes $S$, and it extends to a symmetry $\pi$. The two prescriptions
+    together are an embedding of a finite graph, which extends to an arrow $a$ of the same kind
+    that agrees with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$. Entailment is inclusion
+    at every arrow. (Write-up, the amalgamation calculation.)
+  infinitely-many-propositions: >-
+    Different vertices $v$ give different propositions that $v$ is sent to $\ast$, or, where
+    $\ast$ cannot be reached, that $v$ is sent to a vertex joined to $\ast$.
+  recurrent-proposition: >-
+    The proposition that one is not at $O$ or a sink. It is true at the identity arrow, and from
+    every object at which it is true one can go to $O$ and then to $E$.
+  infinitely-many-individuals:
+    when: {construction: [counted, terminal]}
+    text: >-
+      Continuum many individuals at every object are fixed by every arrow.
+  infinitely-many-individuals-everywhere:
+    when: {construction: [counted, terminal]}
+    text: >-
+      Continuum many individuals at every object are fixed by every arrow.
+  infinitely-many-propositions-everywhere:
+    when: {construction: [counted, auxiliary]}
+    text: >-
+      For each vertex $v$ of $E$ (or, at $O$ and at the objects of the value *counted*, each
+      vertex other than $\ast$), the proposition that $v$ is sent to a vertex of $O$ joined to
+      $\ast$. An embedding can give any finite set of vertices any pattern of edges to $\ast$.
+  split-proposition:
+    when: {construction: [counted, auxiliary]}
+    text: >-
+      The proposition that one is at $E$. From every object one can go to $E$ and to $O$.
+  recurrent-arrow-colouring:
+    when: {construction: counted}
+    text: >-
+      Colour an arrow by $\sigma(m)$, where $m$ is its integer and $\sigma$ is a map from the
+      integers onto $\mathbb N$. The identity embedding with any integer is an arrow from each
+      object to itself, so every colour is reached from every arrow. The extensions of the
+      entities carried by the colouring depend only on $m$ and are sets of entities fixed by
+      the symmetries, whose numbers are $0$.
+  individuals-settled-for-analysis:
+    when: {construction: counted}
+    text: >-
+      Clause (b): continuum many individuals are fixed by every arrow. The relations among
+      them with one extension at every arrow, and the properties of these with one extension
+      at every arrow, are symmetric and pinned by the empty set.
+  symmetric-dead-end:
+    when: {construction: terminal}
+    text: >-
+      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after
+      that are automorphisms of $T$, which are symmetries.
+  symmetric-dead-end-everywhere:
+    when: {construction: terminal}
+    text: >-
+      The propositions are symmetric. Every object has an arrow into $T$, and the arrows after
+      that are automorphisms of $T$, which are symmetries.
+  finitely-many-propositions-somewhere:
+    when: {construction: terminal}
+    text: >-
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
+      itself.
+  boundedly-many-propositions-somewhere:
+    when: {construction: terminal}
+    text: >-
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
+      itself.
+  finitely-many-propositions-after-an-arrow:
+    when: {construction: terminal}
+    text: >-
+      The arrows out of $T$ are its symmetries, so $T$ has two propositions, and it sees only
+      itself.
+  common-final-types:
+    when: {construction: [terminal, auxiliary]}
+    text: >-
+      The propositions are symmetric and finitely pinned. Let $R$ be the set of all arrows
+      from the evaluation object into $T$ (at the value *auxiliary*, into $E$). Every arrow is
+      followed by one of these. If $h$ is an arrow and $r$ is in the set, let $m$ be any arrow
+      from the target of $h$ to that of $r$: then $m\circ h$ and $r$ embed the finite graph on
+      $N$ in the same random graph, and some automorphism of it, which is a symmetry, takes
+      one embedding to the other.
+  one-individual:
+    when: {construction: auxiliary}
+    text: >-
+      There is a single individual at each object.
+  sigma-top:
+    when: {construction: auxiliary}
+    text: >-
+      Every constant of Σ is relational and denotes the top element of its type.
+  no-real-number-structures-at-small-types:
+    when: {construction: auxiliary}
+    text: >-
+      The entities are symmetric and finitely pinned. An entity fixed by all the symmetries
+      that fix a finite set $F$ of vertices pointwise (with $\ast\in F$ at $O$) is pinned by
+      $F$, since a pin can be moved off itself outside $F$ and two embeddings that agree on
+      $F$ can be joined by steps agreeing on one of the two pins; and there are finitely many
+      orbits of embeddings of the graph on $F$. So only finitely many entities of each of
+      these types are fixed (write-up analytic-necessitism-instance-by-instance, Lemma 6).
+  orbit-sequences-of-propositions-within-reach:
+    when: {construction: auxiliary}
+    text: >-
+      At $E$, which can be reached from both objects, let $p_n$ be the proposition that $n$
+      given vertices are all sent to vertices of $O$ joined to $\ast$. Its least pin has $n$
+      members, so symmetries carry no two of these to one another.

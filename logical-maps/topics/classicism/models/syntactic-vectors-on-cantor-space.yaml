@@ -46,3 +46,21 @@ arguments:
   writeup: syntactic-vectors-on-cantor-space
   text: The construction verifies Maximalism (signature Σ), BF, Atomlessness. It refutes Possibility+
     (pure).
+- id: exchanged-halves
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - relational-choice-r
+  text: >-
+    Relational Choice fails. Let $U$ relate each property $X$ of propositions to each proposition
+    that has it, and to every proposition if $X$ has no instances. Suppose that $S$ is a functional
+    subrelation of $U$ at the evaluation point $x$, and let $n$ be such that $S$ commutes with all
+    homeomorphisms of the space that preserve each set of sequences with a given initial segment of
+    length $n$. Choose such a set not containing $x$, and divide it into two nonempty clopen halves
+    $D$ and $D'$. Consider the two propositions true at just the points of $D$ and just the points
+    of $D'$, each with the constant vector whose value is the class of $\bot$, and let $P$ be the
+    property that at every world has just these two instances, with a constant vector. Some
+    homeomorphism exchanges $D$ and $D'$ and fixes every point outside them. It preserves all sets
+    of sequences with a given initial segment of length $n$, fixes $x$, $S$ and $P$, and exchanges
+    the two instances of $P$. So $S$ does not relate $P$ to exactly one of them at $x$.

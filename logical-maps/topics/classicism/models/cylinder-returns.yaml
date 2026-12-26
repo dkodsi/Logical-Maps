@@ -33,8 +33,8 @@ settings:
     extensions at two sequences that agree at those positions are the same. And its actual
     extension has finite [[external-support|support]] under the permutations of positions: every
     permutation that fixes each member of some finite set of positions fixes it. Evaluation is at
-    $1_r$. Σ consists of a single propositional constant, which denotes $\top$.
-sigma_scope: "Σ consisting of a single propositional constant"
+    $1_r$. Relational constants denote the intension that is true everywhere.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -64,3 +64,59 @@ arguments:
     surjective, giving Barcan. A finite pin cannot break the symmetry of a fresh pair of coordinate
     propositions. Rigid Power follows by lifting on cylinders and using finite unions of tuple
     haecceities at the two targets.
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  finite-reachable-object: >-
+    At $w$ the domains are full, there are finitely many arrows out of $w$ and $v$, and there is one
+    individual; so $w$ has finitely many entities of every type. There is a real number structure at
+    $r$, since the continuum many entities given for full-continuum-everywhere can serve as its
+    numbers and reals, every relation among them being admitted.
+  boundedly-many-propositions-somewhere: >-
+    There are two arrows out of $w$ and five out of $v$, so $w$ has four propositions and $v$ has
+    $32$, and only these two objects can be reached from them.
+  finitely-many-propositions-somewhere: >-
+    There are two arrows out of $w$ and five out of $v$, so $w$ has four propositions and $v$ has
+    $32$, and only these two objects can be reached from them.
+  fewer-propositions-after: >-
+    $r$ has infinitely many propositions. $w$ has four and $v$ has $32$, and only these two objects
+    can be reached from $w$.
+  finite-extension-properties-everywhere: >-
+    At $r$, the property that holds, at every arrow, of just those properties whose extension is
+    finite is fixed by every permutation of the positions, and its extensions at sequences depend
+    only on the target. The property of being a given entity has the support of that entity. The
+    domains at $w$ and $v$ are full.
+  identity-singletons: >-
+    $\{1_r\}$ is false at every sequence and is fixed by every permutation; the domains at $w$ and
+    $v$ are full.
+  infinitely-many-propositions: >-
+    At $r$, for each $n$, the proposition true at the sequences whose $n$th term is $1_w$.
+  full-continuum-everywhere: >-
+    $w$ and $v$ have finitely many entities of every type. At $r$, let $E_n$ be the property of
+    propositions whose actual extension consists of the $n$ propositions true at the sequences whose
+    $k$th term is $1_w$, for $k<n$, and whose extensions at sequences are empty. Permutations of the
+    positions do not change the size of an actual extension, so different $E_n$ are never exchanged.
+    For each set $A$ of positive integers let $D_A$, of type $(tt)t$, have as its actual extension
+    all the images of the $E_n$ with $n\in A$ under permutations, and have empty extensions at
+    sequences. The $D_A$ are continuum many, and each is fixed by every permutation; so any set of
+    tuples of them is fixed too, and is the actual extension of an admitted entity.
+  actual-world-isolated: $\{1_r\}$ is admitted, and no arrow leads back to $r$.
+  disjoint-persistent-propositions: >-
+    At $r$, true at the sequences whose first term is an arrow from $w$, and true at those whose
+    first term is an arrow from $v$. Composition does not change where the first term comes from.
+  disjoint-persistent-propositions-somewhere: >-
+    At $r$, true at the sequences whose first term is an arrow from $w$, and true at those whose
+    first term is an arrow from $v$. Composition does not change where the first term comes from.
+  crossing-persistent-propositions: >-
+    At $r$, true at the sequences whose first term is an arrow from $w$, and true at those whose
+    first term is an arrow from $v$. Composition does not change where the first term comes from.
+  crossing-persistent-propositions-somewhere: >-
+    At $r$, true at the sequences whose first term is an arrow from $w$, and true at those whose
+    first term is an arrow from $v$. Composition does not change where the first term comes from.
+  recurrent-proposition: >-
+    At $r$, true at $1_r$ and at the sequences of arrows into $w$: after any arrow one can go to
+    $v$, and from there to $w$.
+  split-proposition: >-
+    At $r$, true at the sequences of arrows into $w$: after any arrow one can go to $w$, and to $v$.
+  split-proposition-somewhere: >-
+    At $r$, true at the sequences of arrows into $w$: after any arrow one can go to $w$, and to $v$.

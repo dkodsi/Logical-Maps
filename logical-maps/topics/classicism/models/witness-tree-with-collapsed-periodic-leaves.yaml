@@ -28,6 +28,80 @@ settings:
   diagram: tree
 meets:
   ordinary-base: The initial site has no nontrivial loop and strict paths do not return.
+  one-individual:
+    when: {diagram: tree}
+    text: >-
+      Each factor of the ultraproduct has one individual at each object, so the ultraproduct
+      has one at each world.
+  extensionally-full:
+    when: {diagram: chain}
+    text: >-
+      At each object every set of tuples is an actual extension: at a periodic object take
+      the entity with the same extension at every loop, which has period 1.
+  codomain-intensions:
+    when: {diagram: chain}
+    text: >-
+      An entity whose extension at an arrow depends only on the target is unaffected by the
+      loops of its target, so its extensions have period 1 and its values along collapsed
+      entrances are fixed by the loops.
+  comparable-arrows:
+    when: {diagram: chain}
+    text: >-
+      One arrow leads from each object to each later one, and it comes after all the loops
+      of the first. The loops at an odd object are integers under addition, each of which
+      comes after every other.
+  comparable-arrows-everywhere:
+    when: {diagram: chain}
+    text: >-
+      One arrow leads from each object to each later one, and it comes after all the loops
+      of the first. The loops at an odd object are integers under addition, each of which
+      comes after every other.
+  infinitely-many-propositions:
+    when: {diagram: chain}
+    text: >-
+      At an even object, the propositions true just at one arrow to a later even object; at
+      an odd one the same, these being unaffected by its loops.
+  infinitely-many-propositions-everywhere:
+    when: {diagram: chain}
+    text: >-
+      At an even object, the propositions true just at one arrow to a later even object; at
+      an odd one the same, these being unaffected by its loops.
+  infinitely-many-individuals:
+    when: {diagram: chain}
+    text: >-
+      The natural numbers.
+  infinitely-many-individuals-everywhere:
+    when: {diagram: chain}
+    text: >-
+      The natural numbers.
+  finite-extension-properties-everywhere:
+    when: {diagram: chain}
+    text: >-
+      By extensional fullness at every object: the property of having a finite extension
+      there is the actual extension of an entity, and the singleton of an entity is
+      available, so identity is literal.
+  split-proposition:
+    when: {diagram: chain}
+    text: >-
+      The target of the arrow is an even number. Both even and odd objects can be reached
+      from every object.
+  recurrent-proposition:
+    when: {diagram: chain}
+    text: >-
+      The target of the arrow is an even number. It is true at the identity of $0$, and can
+      always be lost and regained by moving to the next object and the one after.
+  recurrent-arrow-colouring:
+    when: {diagram: chain}
+    text: >-
+      Colour the even objects so that each colour is given to infinitely many of them, give
+      odd objects the colour 0, and give an arrow the colour of its target. The extension at
+      an arrow of an entity carried by this colouring depends only on the target, so these
+      entities are admitted by codomain-intensions.
+  individuals-settled-for-analysis:
+    when: {diagram: chain}
+    text: >-
+      (a): every actual extension is available at each object, and the individuals are
+      countable, so the sets of natural numbers do not inject into them.
 sigma_scope: any Σ
 arguments:
 - id: common
@@ -70,3 +144,55 @@ arguments:
   text: Every even site repeats the pointed signature structure, and every site can reach an even one.
   when:
     diagram: chain
+- id: unrestricted-root
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - rigid-comprehension-r
+  text: >-
+    Consider the evaluation object of the chain, or the root of one factor of the ultraproduct
+    of trees. Exactly one arrow leads from it to each later object, periodic or not, and it
+    has no loops but the identity. For any set of tuples there, take the relation whose
+    extension at each arrow consists of their transports. It is admitted: along the entrance
+    to a periodic object it has just one extension, and this is fixed by the loops because its
+    members are, a value along a collapsed entrance being fixed by every loop. It is rigid,
+    because at each later object it holds, at every further arrow, of just the transports of
+    its members. In the ultraproduct Rigid Comprehension holds because each instance is a
+    sentence true in every factor (Łoś's theorem).
+- id: choice-in-the-factors
+  when: {diagram: tree}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  text: >-
+    In each factor choose a well-order of the domain at each object, and take the relation at
+    the root whose extension at every arrow is the chosen order at its target. It is admitted,
+    since its extension depends only on the target: it has period 1 at the periodic objects
+    and is fixed by their loops along the collapsed entrances. It is necessarily a well-order.
+    So each instance of Modal Well-Ordering is a sentence true in every factor, and it is true
+    in the ultraproduct by Łoś's theorem.
+- id: finite-roots
+  when: {diagram: tree}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-potential-infinity-t
+  fails:
+  - axiom-of-infinity-t
+  - necessary-mckinsey
+  text: >-
+    By Łoś's theorem a sentence is true in the ultraproduct if it is true in almost all
+    factors. The root of a factor has finitely many arrows out, since a collapsed entrance
+    followed by a loop is the same entrance; so it has finitely many propositions. The Axiom
+    of Infinity therefore fails at type $t$: the numeral for the number of propositions at the
+    root is a finite cardinality that holds of the universal property of propositions. But
+    every object of a factor sees a periodic object, where there are infinitely many
+    propositions and every set of them is an actual extension. There the Axiom of Infinity
+    holds at type $t$, so Potential Infinity holds at type $t$ at every object of the factor,
+    by [[possible-infinity-t-implies-potential-infinity-t]]. McKinsey fails at a periodic
+    object, since after every loop the proposition true at the even integers can become true
+    and can become false; and the periodic objects are reached from the root.

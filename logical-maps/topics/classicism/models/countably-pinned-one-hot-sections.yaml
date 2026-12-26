@@ -33,8 +33,7 @@ settings:
     extension. Every set of tuples is the actual extension of an admitted intension. Evaluation is
     at $1_A$. Individual constants denote a fixed member of $I$ and relational constants the
     intension that is empty everywhere.
-sigma_scope: The fixed relational signature Σ, all relational types, and every countability benchmark
-  type.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -48,3 +47,53 @@ arguments:
   text: Isolated arrows supply arbitrary current extensions, countable supports supply necessary countable
     completeness, and a common projection supplies Gallin comprehension, but no operation can track
     a suitable permutation of the sections.
+meets:
+  codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target is pinned down by
+    the empty set.
+  finite-extension-properties-everywhere: >-
+    An intension whose extension at an arrow depends only on the arrow's target is pinned down by
+    the empty set.
+  extensionally-full: >-
+    Every set of tuples is the actual extension of an intension with empty extensions elsewhere. At
+    $A$ this is pinned down by the empty set, since $1_A$ is the only arrow from $A$ to $A$. At $B$
+    it is pinned down by $(i,0)$ and $(i,1)$ for any $i\in I$, since the arrows $f_k\circ\pi$ send
+    these to the same individual.
+  identity-singletons: >-
+    $\{1_A\}$ is pinned down by the empty set, since $1_A$ is the only arrow from $A$ to $A$.
+    $\{1_B\}$ is pinned down by $(i,0)$ and $(i,1)$ for any $i\in I$, since the arrows $f_k\circ\pi$
+    send these to the same individual.
+  nonidentity-arrow: Any $f_i$.
+  returning-arrow: Any $f_i$, since $\pi\circ f_i=1_A$.
+  noninvertible-retracted-arrow: Any $f_i$, since $\pi\circ f_i=1_A$ but $f_i\circ\pi\ne1_B$.
+  retractions: >-
+    The arrows out of $A$ are $1_A$ and the $f_i$, and $\pi\circ f_i=1_A$.
+  unique-retractions-everywhere: >-
+    $f_i$ is undone only by $\pi$, the only arrow from $B$ to $A$; and $\pi$ and $f_i\circ\pi$ are
+    not injective.
+  infinitely-many-individuals: $I$ is infinite.
+  infinitely-many-individuals-everywhere: $I$ is infinite.
+  infinitely-many-propositions: >-
+    For each $i\in I$ the proposition true at just $f_i$ is pinned down by $i$ at $A$, and the
+    proposition true at just $f_i\circ\pi$ by $(i,0)$ at $B$.
+  infinitely-many-propositions-everywhere: >-
+    For each $i\in I$ the proposition true at just $f_i$ is pinned down by $i$ at $A$, and the
+    proposition true at just $f_i\circ\pi$ by $(i,0)$ at $B$.
+  recurrent-proposition: '$\{1_A\}$: go along any $f_i$ and return by $\pi$.'
+  split-proposition: >-
+    $\{1_A\}$: after any arrow one can return to $1_A$, and then go along any $f_i$.
+  split-proposition-somewhere: $\{1_A\}$ at $A$.
+  directed-arrows: >-
+    The arrows out of $A$ are $1_A$ and the $f_i$, and any of them can be followed by one that gives
+    any other, since $\pi\circ f_i=1_A$.
+  comparable-arrows: >-
+    The arrows out of $A$ are $1_A$ and the $f_i$, and any of them can be followed by one that gives
+    any other, since $\pi\circ f_i=1_A$.
+  directed-arrows-everywhere: >-
+    From $A$ any arrow can be followed by one that gives any other, since $\pi\circ f_i=1_A$. From
+    $B$ there are $1_B$ and, after it, $\pi$ and the $f_i\circ\pi$, any of which can be followed by
+    one that gives any other of these.
+  comparable-arrows-everywhere: >-
+    From $A$ any arrow can be followed by one that gives any other, since $\pi\circ f_i=1_A$. From
+    $B$ there are $1_B$ and, after it, $\pi$ and the $f_i\circ\pi$, any of which can be followed by
+    one that gives any other of these.

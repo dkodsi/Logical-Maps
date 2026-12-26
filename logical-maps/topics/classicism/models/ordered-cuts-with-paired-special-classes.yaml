@@ -61,3 +61,88 @@ arguments:
   writeup: ordered-cuts-with-paired-special-classes
   text: The construction verifies □Boolean Completeness (type t), □Finite Weak Inextensibility. It refutes
     Transversal.
+- id: one-object
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-25'
+  choice: uses
+  writeup: ordered-cuts-with-paired-special-classes
+  holds:
+  - no-pure-contingency-r
+  text: >-
+    There is one object, and the constants play no part in a pure sentence. So a closed pure
+    sentence is evaluated in the same way after every arrow, and if it is true it is true at
+    every uncut arrow and, for each cut, at almost all (indeed all) columns; that is, it is
+    necessary. The construction uses a free ultrafilter.
+- id: infinitely-many-propositions
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-axiom-of-infinity-t
+  text: >-
+    There are infinitely many propositions: for different special labels $s$, the propositions
+    that $s$ survives differ, since a cut can keep any one special label and lose another. The
+    property of properties of propositions that holds, at every arrow, of those with finite
+    extension is admitted, since it has an empty pin and symmetries preserve finiteness. It has,
+    for each property of propositions with finite extension, that property as an instance, and
+    removing or restoring one instance keeps an extension finite, identity being literal at the
+    identity arrow. So the property of cardinalities that hold only of properties with finite
+    extension is admitted, holds of zero and passes to successors. Hence every finite
+    cardinality has it, and none holds of the universal property of propositions. So the Axiom
+    of Infinity (type $t$) is true, and since the model has one object it is necessary.
+- id: early-cuts
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-modal-dot-two
+  text: >-
+    Suppose that $\Box p$ holds after some arrow $f$, and let $h$ be any arrow. Choose a level
+    $i$ below the source level of $f$ if $f$ is a cut, and below that of $h$ if $h$ is a cut;
+    there is one, as the levels have no first member. Let $g$ be a cut after $f$ whose source
+    level is the image of $i$ under $f$ and which loses every label above it, and $g^{\prime}$ a
+    cut chosen likewise after $h$. As cuts apart from their columns, $g\circ f$ and
+    $g^{\prime}\circ h$ both have source level $i$ and keep exactly the labels below $i$, which
+    they map isomorphically onto those below a level. So one is the other followed by a
+    symmetry. The column of each composite is the column of the later cut, since that is made at
+    the lower level. Because $\Box p$ holds after $f$, $p$ is true at $g\circ f$ for almost all
+    columns of $g$; by symmetry it is true at $g^{\prime}\circ h$ for almost all columns of
+    $g^{\prime}$. So $\Diamond p$ holds after $h$. As $h$ was arbitrary, $\Box\Diamond p$ holds.
+    So .2 is true, and since the model has one object it is necessary.
+- id: level-of-the-cut
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - mckinsey
+  text: >-
+    Fix a level $c$, and divide the levels up to $c$ into two sets $X$ and $Y$, each with
+    members below any given level. Let $p$ be true at the cuts whose source level is in $X$,
+    whatever their column, and at no other arrow. Symmetries at the target do not change the
+    source level, and a pin with a label at each of the countably many levels up to $c$
+    determines which of these levels, if any, is the source level; so $p$ is admitted. After any
+    arrow, a further cut made at a suitable lower level gives a composite whose source level is
+    any chosen member of $X$ or of $Y$ low enough, at every column. So $\Box\Diamond p$ and
+    $\Box\Diamond\neg p$ are both true, and McKinsey fails.
+- id: halves-and-losses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - modal-dot-three
+  text: >-
+    Let $q$ be the proposition that a given label $a$ is lost, and $r$ the proposition that
+    another label $b$ is lost. What is lost stays lost, so each is necessary once true; and a
+    cut can lose either label and keep the other. So $\Diamond(\Box q\land\neg r)$ and
+    $\Diamond(\Box r\land\neg q)$ are both true, and .3 fails.
+meets:
+  one-individual: >-
+    There is a single individual, by definition.
+  full-continuum-everywhere: >-
+    There is one object, and any set of tuples closed under the symmetries that fix a pin is the
+    extension of an admitted relation. Let $p_1,p_2,\dots$ be the propositions that $n$ given
+    special labels all survive (are not lost); no symmetry carries one of them to another. For a
+    set $A$ of natural numbers let $d_A$ be the property of propositions that holds, at every
+    arrow, of the images of $p_n$ under the symmetries, for $n$ in $A$. The $d_A$ are continuum
+    many and each is fixed by every symmetry, so every set of $k$-tuples of them is such an
+    extension.

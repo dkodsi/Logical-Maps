@@ -173,6 +173,12 @@ arguments:
   holds:
   - modal-well-ordering-r
   - countable-boolean-completeness-r
+  text: >-
+    Choose a well-ordering of the entities of the given type at each height, and take the
+    relation whose extension at every position of its table is the one chosen for the height.
+    This gives Modal Well-Ordering. The union of countably many root entities, taken position by
+    position, is again one: after each word the labels that change some member of the family are
+    countably many. It is the least upper bound of the family.
 - id: case-symmetric
   when:
     domains:
@@ -186,6 +192,26 @@ arguments:
   - relational-choice-r
   - intensional-choice-r
   - countable-boolean-completeness-t
+  text: >-
+    For $c>b$ and $d=0,1$ let $q_{c,b,d}$ be the proposition true just at the first height after
+    leaving the root by the label $(b,d)$, only labels above $c$ having been used before. The
+    part of any entity after a label $(j,0)$, for $j$ just above $b$, is unchanged by the flip
+    at $b$. (1) Suppose names were assigned to extensions, one to each, and let $z$ be the name
+    of the set of all $q_{c,b,0}$ with $c>b$, for some $b$ outside the support of the
+    assignment. Then $z$ is fixed by all automorphisms of the order that fix everything up to
+    $b$. A high label $(j,0)$ leaves $z$ unchanged, and moving $j$ by such an automorphism, so
+    does one just above $b$. So $z$ is unchanged by the flip at $b$, but its extension is not.
+    This refutes Transversal. (2) Consider the property whose extension after every word of
+    labels is $\{q_{c,b,0},q_{c,b,1}\}$ and whose extension at positive heights is $\{\top\}$.
+    It necessarily has an instance. A property selecting one instance necessarily would, after a
+    label just above $b$, be unchanged by the flip at $b$, which exchanges the two. This refutes
+    Intensional Choice, and choosing for all such properties at once is impossible for the same
+    reason, which refutes Relational Choice. (3) Let $c_n$ decrease to $b$, and let $z$ be an
+    upper bound of the propositions $q_{c_n,b,0}$. For some $j>b$ the part of $z$ after $(j,0)$
+    is unchanged by the flip at $b$. With $c_n<j$, $z$ is true after $(j,0)$ followed by leaving
+    through $(b,0)$, and so also when leaving through $(b,1)$. Making $z$ false whenever a label
+    at $j$ was used and the root was then left through $(b,1)$ with only labels above $c_n$ used
+    before gives a smaller upper bound. This refutes Countable Boolean Completeness at type $t$.
 - id: countable-joins
   when:
     domains: saturated-order

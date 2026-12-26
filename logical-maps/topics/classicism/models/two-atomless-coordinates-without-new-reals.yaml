@@ -40,8 +40,13 @@ settings:
       and the arrows leave entities unchanged; the extension at a world consists of the
       tuples whose value is in its ultrafilter. Evaluation point: an ultrafilter generic
       for $Q$. Every interpretation of $\Sigma$ is allowed.
-sigma_scope: Both positive schemas at every indicated type, including necessary atomlessness; CH disagreement
-  at σ=t.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every world.
+  invertible-arrows: >-
+    Any two worlds see each other, by a single arrow, and arrows leave every entity as it is. So
+    going to a world and back is the identity.
 arguments:
 - id: construction
   choice: uses
@@ -54,3 +59,25 @@ arguments:
   writeup: two-atomless-coordinates-without-new-reals
   text: Replacing the designated atom of the continuum-collapse construction by a sufficiently closed
     atomless coordinate preserves the necessary rigid real structures and makes atomlessness necessary.
+- id: entities-of-the-ground
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [modal-well-ordering-r, necessary-countable-boolean-completeness-r]
+  fails: [boolean-completeness-t]
+  text: >-
+    The domain of each type belongs to the ground universe $M$ and is the same at every world.
+    Choose in $M$ a well-ordering of it, and take the relation with value $\top$ at the pairs in
+    this ordering and $\bot$ at the others. At every world its extension is that ordering, and every
+    nonempty set of entities in the generic extension has a least member, since ordinals of $M$
+    remain well-ordered. This gives Modal Well-Ordering. Neither forcing adds a sequence of members
+    of $M$ indexed by the natural numbers. So a countable set of entities, at any world, belongs to
+    $M$, where the function whose value at a tuple is the join of their values is defined. This is
+    an entity, and it is the least upper bound. But take the ground set $E$ of $\lambda^+$ pairwise
+    incompatible nonzero members of the algebra of $Q$, which exists since $Q$ has $2^\lambda$
+    incompatible conditions with domain $\lambda$. Index $E$ by $\lambda^+$ and let $X$ have at the
+    member with index $\alpha$, taken as a proposition, the value that the generic subset of
+    $\lambda^+$ contains $\alpha$. At a world generic for $Q$ the extension of $X$ is a set of
+    members of $E$ not in $M$. An upper bound is a member of $\mathbb B$, and the set of members of
+    $E$ below it is in $M$, so includes some $e$ outside the extension. Removing $e$ from the bound
+    gives a smaller upper bound. So $X$ has no least upper bound.

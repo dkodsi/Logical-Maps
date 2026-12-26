@@ -34,6 +34,7 @@ settings:
   returns: one
   point: root
   case: transformations
+definition: Individual constants denote $0$ and relational constants denote the top element of their type.
 sigma_scope: any Σ
 arguments:
 - id: construction
@@ -70,6 +71,106 @@ arguments:
     case: permutations
   holds:
   - necessary-vicinity
+- id: self-atoms-at-the-stage
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-self-atoms-are-strong-atoms-r
+  text: >-
+    An entity at the stage consists of an ordinary part, a set of pairs $(h,x)$ of an ordinary arrow
+    and a tuple, and an entity of the root as its return coordinate. No entity with a nonempty
+    ordinary part is an atom. For suppose its ordinary part contains $(h,x)$ and has the finite pin
+    $S$. Take two members $y,y^{\prime}$ of one block, outside $S$. The pairs whose arrow sends $y$
+    and $y^{\prime}$ into the same block, and those whose arrow does not, are two parts of it,
+    admitted since the symmetries preserve the blocks. Both are nonempty, since $h$ can be altered
+    outside $S$ to an arrow $h^{\prime}$ of either kind, and $(h^{\prime},x)$ still belongs to the
+    entity.
+
+
+    So a self-atom of the stage has an empty ordinary part, since otherwise it would have an
+    instance after some ordinary arrow without being an atom there; and its return coordinate is a
+    self-atom of the root. A self-atom of the root has an empty extension at the entrance, since
+    otherwise its transport to the stage would have an instance and a nonempty ordinary part. So it
+    is an atom of the root with a single tuple as its extension there. Every entity of the root
+    either holds of that tuple or does not, and the transport to the stage has only that atom as its
+    return coordinate. So it is a strong atom.
+- id: analysis
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - second-order-analytic-necessitism
+  text: >-
+    At type $e$, at type $t$ and at the types all of whose arguments are individuals no real number
+    structure is possible. The root has finitely many entities of each of these types. At the stage
+    the relations of such a structure would have a common finite pin $S$ containing $0$, and the
+    symmetries fixing every member of $S$ would fix its zero and hence, one after another, all its
+    standard numbers. But they fix only finitely many entities of these types: an individual they
+    fix is in $S$; and an entity of another of these types that they fix has itself the pin $S$ (the
+    intersection of two pins is a pin), so that it is given by a return coordinate and, for each of
+    the finitely many kinds of arrow on $S$ up to symmetries of the target, a set of tuples of
+    individuals invariant under the symmetries fixing the images of $S$, of which there are finitely
+    many. At every other relational type $\sigma$ there are at least as many entities at the root as
+    sets of natural numbers, because some argument type is relational, and the tuples at the stage
+    then fall into infinitely many orbits under the symmetries. (Propositions already do: for each
+    $n\ge2$ take the proposition that $n$ given members of one block are sent into one block, whose
+    least pin has $n$ nonzero members. And each proposition gives an entity of any relational type,
+    holding of every tuple where the proposition is true and of none elsewhere.) Any union of these
+    orbits is the extension at the stage of some entity of the root. So choose different entities of
+    type $\sigma$ at the root, one for each natural number and one for each set of natural numbers.
+    The entrance $h$ keeps them different, being undone by the return, and the ordinary arrows of
+    the stage fix their images. For any set $H$ of $k$-tuples of the chosen entities let $K_H$ be
+    the relation at the root with extension $H$ there and $h[H]$ at the stage, which is admitted
+    since the symmetries of the stage fix every member of $h[H]$. After every arrow the instances of
+    $K_H$ are exactly the transports of the members of $H$, so it is rigid. Give the chosen entities
+    the structure of the natural numbers and their sets, using for each part of the structure the
+    relation $K_H$ with the right $H$. Whatever properties an object has, each picks out some set of
+    the numbers, which is one of the reals; so this is a real number structure at both objects, and
+    it is rigid. For each $k$, the relations $K_H$ with $H$ a set of $k$-tuples of its numbers and
+    reals are themselves entities at the root, and the property of being one of them can be given in
+    the same way by its instances at the root and their images; it is rigid, and at each object
+    every $k$-ary relation agrees on the numbers and reals with one of its instances. So all the
+    represented powers exist.
 meets:
+  directed-arrows-everywhere: >-
+    Write $H$ for the entrance and $J$ for the return. $JH=1$, and $Jh=J$ for every ordinary arrow
+    $h$ of the stage, so any two arrows out of either object can be followed by arrows that make
+    them equal.
+  finite-extension-properties-everywhere: >-
+    At the root every extension is admitted. At the stage the symmetries permute each domain, so the
+    family of the properties with finite extension is invariant under them, and it is the extension
+    at every ordinary arrow of an entity with empty pin.
+  finitely-many-individuals-somewhere: The root, with one.
+  finitely-many-propositions: 'Four at the root: a truth value there and one for the entrance.'
+  finitely-many-propositions-somewhere: The root, with four.
+  infinitely-many-individuals-eventually-everywhere: >-
+    The stage has infinitely many, and both objects have an arrow to it.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Both objects have an arrow to the stage, where the propositions $\{h:h(x)\text{ and }h(y)\text{
+    lie in the same block}\}$ for different pairs of nonzero individuals $x,y$ are different.
+  pin-amalgamation:
+    when: {case: transformations}
+    text: >-
+      Enlarge every pin to contain $0$. Let $f$ and $k$ agree on $S$, and let $T$ and $U$ be pins
+      including $S$. Some symmetry $\pi$ fixes every member of $S$ and moves the other members of
+      $U$ outside $T$, each within its own infinite block. Let $a$ agree with $f$ on $T$, send
+      $\pi(u)$ to $k(u)$ for each $u$ in $U$, and send everything else to $0$; these demands agree,
+      and every function fixing $0$ is an arrow. Then $a$ agrees with $f$ on $T$ and $a\pi$ with $k$
+      on $U$. The extensions at the root, and the return coordinates, are independent of the
+      ordinary ones, and any union or intersection of them is admitted.
+  crossing-persistent-propositions-somewhere:
+    when: {case: transformations}
+    text: >-
+      At the stage, for different nonzero $x,y,z$: the propositions $\{h:h(x)=h(y)\}$ and
+      $\{h:h(x)=h(z)\}$, both true at the return and ever after. Once two individuals are sent to
+      the same one they stay together, so both are persistent; and neither includes the other.
+  comparable-arrows-everywhere:
+    when: {case: permutations}
+    text: >-
+      Write $H$ for the entrance and $J$ for the return. The only arrows out of the root are $1$ and
+      $H$. At the stage an ordinary arrow $h$ is invertible, so any ordinary arrow comes after any
+      other; $J=J\circ h$ and $HJ=HJ\circ h$ come after every one of them, and $J=J\circ HJ$ and
+      $HJ$ come after each other.
   symmetric-classes: The other individuals form countably many infinite blocks, and the designated symmetries
     permute these blocks and their members.

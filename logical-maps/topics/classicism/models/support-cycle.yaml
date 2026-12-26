@@ -18,7 +18,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: Appendix D, action models
-sigma_scope: Any Σ, with names for the designated individual and top relations.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -56,3 +56,55 @@ settings:
     $W$ is admitted. An intension at $S$ is admitted when its transport to $W$ is; its actual
     extension is arbitrary. Evaluation is at $1_W$. Individual constants denote the individual of
     $W$ and relational constants the intension that is true everywhere.
+meets:
+  finitely-many-individuals-somewhere: $W$ has one individual.
+  infinitely-many-individuals-eventually-everywhere: >-
+    $V$ can be reached from every object, and has infinitely many individuals.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of just those properties whose extension is finite is
+    fixed by all the swaps. At $V$ an individual is fixed by the swaps of all but at most one pair,
+    and a proposition by all of them, so the property of being a given one is admitted. At $W$ and
+    $S$ actual extensions are unrestricted.
+  identity-singletons: >-
+    The proposition true at the identity alone is fixed by all the swaps.
+  finitely-many-propositions: >-
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
+    set of arrows.
+  finitely-many-propositions-somewhere: >-
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
+    set of arrows.
+  finitely-many-propositions-everywhere: >-
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
+    set of arrows.
+  boundedly-many-propositions: >-
+    There are three arrows out of $W$, five out of $V$ and four out of $S$, and a proposition is a
+    set of arrows.
+  nonidentity-arrow: $i$.
+  returning-arrow: $i$, since $(j\circ H)\circ i=1_W$.
+  noninvertible-retracted-arrow: $i$, since $(j\circ H)\circ i=1_W$ but $i\circ(j\circ H)\ne1_V$.
+  retractions: >-
+    The arrows out of $W$ are $1_W$, $i$ and $H\circ i$, and $j\circ H\circ i=1_W$.
+  unique-retractions-everywhere: >-
+    From $W$, $i$ is undone only by $j\circ H$, the only arrow from $V$ to $W$, and $H\circ i$ only
+    by $j$, the only arrow from $S$ to $W$. From $V$ and $S$ one can return only through $W$, and
+    such a composite is not an identity.
+  directed-arrows: >-
+    From any object the arrows follow one another in the order of the cycle, and all those from the
+    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
+    the other.
+  directed-arrows-everywhere: >-
+    From any object the arrows follow one another in the order of the cycle, and all those from the
+    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
+    the other.
+  comparable-arrows: >-
+    From any object the arrows follow one another in the order of the cycle, and all those from the
+    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
+    the other.
+  comparable-arrows-everywhere: >-
+    From any object the arrows follow one another in the order of the cycle, and all those from the
+    first arrow into $W$ on follow each other. So of any two arrows out of one object one follows
+    the other.
+  recurrent-proposition: '$\{1_W\}$: go round the cycle.'
+  split-proposition: >-
+    $\{1_W\}$: after any arrow one can go on to $1_W$, and then to $V$.
+  split-proposition-somewhere: $\{1_W\}$ at $W$.

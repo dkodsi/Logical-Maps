@@ -47,4 +47,48 @@ arguments:
   fails:
   - tame-rigidity-r
   writeup: random-graph-embeddings-with-marker
-  text: The construction verifies Functional Choice, □Atoms are strong atoms. It refutes Tame Rigidity.
+  text: >-
+    For Functional Choice, choose for each entity $x$ of $R$ one entity to which the given
+    relation relates it. Let the operation have at $R$ the extension of the chosen entity as its
+    section at $x$, and at the $i$th entrance, on an argument whose return is the diagonal image
+    of $x$, the extension given at $i$ by the chosen entity. Since the return from $S$ gives
+    back the diagonal image of $x$, applying the operation to $x$ gives the chosen entity. Next,
+    an entity of $R$ with nonzero second part can be divided, by dividing the uncountably many
+    indices at which it has an instance. So an atom at $R$ is a single tuple in the actual
+    extension. After an entrance it has empty extension and the same return, and is still an
+    atom. An atom at $S$ is a single tuple in the actual extension, or its second part is given
+    by an atom of $R$ at almost every index. Each of these decides every relation, now and
+    later. So every atom is necessarily a strong atom. Finally, the property $F$ of being an
+    individual is weakly rigid at $R$: a property necessarily had by each number $n$ holds of
+    $n$ at all but countably many entrances, and so of all numbers together at all but countably
+    many. At $S$ take the property that holds of every individual now and whose return is given
+    at index $n$ by the property of being an individual other than $n$. Every individual
+    necessarily has it, being left out at one index only, but $F$ does not entail it. So $F$ is
+    not weakly inextensible at $S$, and is not rigid.
+- id: countable-unions-of-exceptions
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - countable-boolean-completeness-r
+  text: >-
+    At $R$ take a countable family of relations and choose a representative $(A,B)$ of each.
+    Take the intersection of the first components, and the intersection of the $B_i$ at each
+    index $i$. If a relation entails every member of the family, then at each index outside a
+    countable union of countable sets its extension is included in all the $B_i$, so it entails
+    the intersection. So the family has a greatest lower bound, and by taking complements a
+    least upper bound. A family that is countable in the sense of the object language is
+    countable, since the numbers at $R$ are the standard ones.
+- id: uncountable-families-of-index-sets
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - boolean-completeness-t
+  text: >-
+    Let $A_\alpha$, for $\alpha<\omega_1$, be disjoint uncountable sets of indices, and let
+    $p_\alpha$ be the proposition of $R$ false now and true at the indices in $A_\alpha$. Let
+    $z$ be an upper bound of all the $p_\alpha$. It is true at all but countably many members of
+    each $A_\alpha$. Choose one such member from each, and make $z$ false at all of these. This
+    changes $z$ at uncountably many indices, but at only one in each $A_\alpha$. The result is a
+    smaller upper bound. So the $p_\alpha$ have no least upper bound.

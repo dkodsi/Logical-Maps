@@ -23,18 +23,46 @@ purpose: >-
   self-atom, while at $w$ the two returns make the true atom divide.
 definition: >-
   There are three objects. The arrows among $w$ and $v$ are those of the two-return category of
-  [[descriptor-entrance-to-two-returns]]: an arrow $f$ from $w$ to $v$, two [[loops-and-returns|returns]]
-  $l_0,l_1$ from $v$ to $w$ with $l_0f=l_1f=1_w$, and their composites. The evaluation object is $r$.
-  Besides its identity and these arrows, the category has arrows of each positive length; those between $r$
-  and the other two objects, in either direction, have odd length and the others even length. From a given
-  source there is one arrow of each permitted length into $r$, while the arrows of that length into $b=w,v$
-  are indexed by the infinite sequences of sets of arrows out of $b$ in the two-return category. Lengths add
-  under composition, and only the last index is kept, transported along any later arrow of the two-return
-  category. There is one individual. An entity of relational type is any assignment of extensions to arrows
-  such that, for each length, its transport along an indexed arrow depends on only finitely many terms of
-  the index. Constants of Σ denote top.
-sigma_scope: All relational types of C and every fixed relational signature Σ; the analytic and forcing
-  principles hold at every admitted carrier type.
+  [[descriptor-entrance-to-two-returns]]: an arrow $f$ from $w$ to $v$, two
+  [[loops-and-returns|returns]] $l_0,l_1$ from $v$ to $w$ with $l_0f=l_1f=1_w$, and their
+  composites. The evaluation object is $r$. Besides its identity and these arrows, the category has
+  arrows of each positive length; those between $r$ and the other two objects, in either direction,
+  have odd length and the others even length. From a given source there is one arrow of each
+  permitted length into $r$, while the arrows of that length into $b=w,v$ are indexed by the
+  infinite sequences of sets of arrows out of $b$ in the two-return category. Lengths add under
+  composition, and only the last index is kept, transported along any later arrow of the two-return
+  category. There is one individual. An entity of relational type is any assignment of extensions to
+  arrows such that, for each length, its transport along an indexed arrow depends on only finitely
+  many terms of the index. Relational constants of Σ denote top, and individual constants the one
+  individual.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  codomain-intensions: >-
+    An assignment of extensions depending only on the target of the arrow is constant on every
+    indexed family, so it satisfies the condition on that family.
+  infinitely-many-propositions-everywhere: >-
+    The singletons of the arrows into $r$, one for each permitted length.
+  directed-arrows-everywhere: >-
+    There is one arrow into $r$ of each permitted length, so any two arrows can be continued to the
+    same one.
+  crossing-persistent-propositions: >-
+    For a fixed length, true at the arrows of that length whose first index term is empty
+    (respectively, is everything), and at all longer arrows.
+  recurrent-proposition: >-
+    The arrows into $r$ of length divisible by four.
+  split-proposition: >-
+    The same.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
 arguments:
 - id: construction
   choice: uses

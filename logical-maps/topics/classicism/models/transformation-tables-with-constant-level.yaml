@@ -43,8 +43,7 @@ settings:
     There is a single individual, $A$ serving only for pinning. The evaluation point is the
     identity arrow, and every constant of Σ is relational and denotes the top element of its
     type.
-sigma_scope: All relational types and all admitted carrier types of forcing-possibilism; singleton individual
-  domain; interpret the relational signature by top relations.
+sigma_scope: any Σ all of whose constants are relational
 arguments:
 - id: construction
   choice: uses
@@ -56,3 +55,63 @@ arguments:
   writeup: transformation-tables-with-constant-level
   text: Free amalgamation of transformations gives Boolean completeness, while the distinction between
     supporting an equivalence class and supporting a spelling of that class prevents a transversal.
+meets:
+  one-object-action-model: >-
+    There is one object, and the model is symmetric ideally-full.
+  finite-extension-properties-everywhere: >-
+    The property of properties that holds, at each arrow, of exactly those with finite extension
+    at its target depends only on the target and is closed under the symmetries, so it is in the
+    domain; and the haecceity of each entity is in the domain, so identity is literal at the
+    identity arrow.
+  infinitely-many-propositions: >-
+    For each set of integers there is the proposition that the integer of the arrow is in it;
+    there is one object.
+  infinitely-many-propositions-everywhere: >-
+    For each set of integers there is the proposition that the integer of the arrow is in it;
+    there is one object.
+  one-individual: >-
+    There is a single individual at the one object.
+  sigma-top: >-
+    Every constant of Σ is relational and denotes the top element of its type.
+  invariant-codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under
+    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
+    is in the domain, so identity is literal.
+  full-continuum-everywhere: >-
+    For each set $D$ of integers let $x_D$ be the proposition that the arrow's integer is in
+    $D$. Every symmetry has integer $0$ and so fixes each $x_D$. So for any set of $k$-tuples of
+    these propositions, the relation with that set as its extension at every arrow is symmetric
+    and pinned by the empty set.
+  recurrent-arrow-colouring: >-
+    Colour $(f,d,j)$ by $\sigma(j)$, for some map $\sigma$ from the integers onto $\mathbb N$.
+    Any integer can be reached from any other. The extension at an arrow of each entity carried
+    by the colouring depends only on the arrow's integer, and is a set of entities fixed by the
+    symmetries.
+  individuals-settled-for-analysis: >-
+    Clause (a): there is a single individual.
+  split-proposition: >-
+    The proposition that the arrow's integer is even. It is true at the identity arrow, and
+    later arrows can always change it.
+  recurrent-proposition: >-
+    The proposition that the arrow's integer is even. It is true at the identity arrow, and
+    later arrows can always change it.
+  directed-arrows: >-
+    Follow $(f,d,j)$ and $(f',d',j')$ by $(c,0,k-j)$ and $(c,0,k-j')$, where $c$ is a constant
+    function: both composites are $(c,0,k)$. There is one object.
+  directed-arrows-everywhere: >-
+    Follow $(f,d,j)$ and $(f',d',j')$ by $(c,0,k-j)$ and $(c,0,k-j')$, where $c$ is a constant
+    function: both composites are $(c,0,k)$. There is one object.
+  crossing-persistent-propositions: >-
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that
+    $f(c)=f(e)$. Points once identified stay so, and neither proposition includes the other.
+  crossing-persistent-propositions-somewhere: >-
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that
+    $f(c)=f(e)$. Points once identified stay so, and neither proposition includes the other.
+  pin-amalgamation: >-
+    Take as pins the nonempty countable subsets of $A$, any pinning set being included in one.
+    Let $S$ be included in pins $T$ and $U$, and let $f$ and $k$ agree on $S$, with the same
+    level and integer. The classes being uncountable, some symmetry $\pi$, moving points only
+    within their classes, fixes $S$ pointwise and moves $U\setminus S$ off $T$. At level $1$ let
+    $a$ agree with $f$ on $T$ and with $k\circ\pi^{-1}$ on $\pi[U]$; these agree on the overlap
+    $S$. At level $0$ the constant functions $f$ and $k$ agree on the nonempty $S$, so they are
+    equal, and $a=f$ serves. Entailment is inclusion at every arrow.

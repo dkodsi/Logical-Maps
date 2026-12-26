@@ -23,14 +23,37 @@ purpose: >-
 group: cantor-entrances-and-symmetries
 settings:
   construction: >-
-    There are two objects $r$ and $z$. The loops at each, and also the arrows from $r$ to $z$, are the
-    infinite binary sequences; arrows are composed by adding sequences digit by digit modulo two, and
-    nothing leads back from $z$ to $r$. Thus the loops at each object form a group. There is one individual.
-    Entities at $z$ are unrestricted. An entity of relational type at $r$ must satisfy two conditions. Its
-    extension at an arrow depends only on the arrow's target and finitely many of its digits; and its
-    extension at a loop $g$ is the image of its actual extension under transport along $g$. The second
-    condition is not imposed at the arrows to $z$. Relational constants of Σ denote top. Evaluate at $r$.
+    There are two objects $r$ and $z$. The loops at each, and also the arrows from $r$ to $z$, are
+    the infinite binary sequences; arrows are composed by adding sequences digit by digit modulo
+    two, and nothing leads back from $z$ to $r$. Thus the loops at each object form a group. There
+    is one individual. Entities at $z$ are unrestricted. An entity of relational type at $r$ must
+    satisfy two conditions. Its extension at an arrow depends only on the arrow's target and
+    finitely many of its digits; and its extension at a loop $g$ is the image of its actual
+    extension under transport along $g$. The second condition is not imposed at the arrows to $z$.
+    Relational constants of Σ denote top, and individual constants the one individual. Evaluate at
+    $r$.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  comparable-arrows-everywhere: >-
+    Loops are invertible, and any two arrows from one object to another differ by a loop.
+  recurrent-proposition: >-
+    All loops, with the arrows to $z$ whose first digit is 0.
+  split-proposition: >-
+    The arrows to $z$ whose first digit is 0.
+  finite-extension-properties-everywhere: >-
+    The property of having a finite extension is unchanged by all the symmetries and given by one
+    rule at every object, so it is admitted at every type.
+  infinitely-many-propositions-everywhere: >-
+    At $r$ the sets of arrows to $z$ fixed by finitely many digits; $z$ is full with infinitely many
+    loops.
+  actual-world-isolated: >-
+    Take the set of all loops.
 arguments:
 - id: translations
   by: OpenAI Codex, prompted by Daniel Kodsi

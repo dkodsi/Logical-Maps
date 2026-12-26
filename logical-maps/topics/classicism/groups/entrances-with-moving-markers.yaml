@@ -27,7 +27,7 @@ parameters:
           Evaluate at $R$. Individual constants denote $d$, relational constants the top elements.
         requires:
         - intermediate
-        sigma_scope: Every purely relational signature Σ, also allowing individual constants.
+        sigma_scope: any Σ
       forward:
         label: one-way entrances
         text: >-
@@ -42,8 +42,7 @@ parameters:
           Evaluate at $R$. Individual constants denote $d$, relational constants the top elements.
         requires:
         - intermediate
-        sigma_scope: Any signature Σ of the indicated types, with individual constants denoting the
-          distinguished point and relational constants denoting top.
+        sigma_scope: any Σ
 order:
 - split-entrances-and-an-intermediate-marker
 - marker-reserves

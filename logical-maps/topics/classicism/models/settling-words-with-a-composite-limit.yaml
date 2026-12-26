@@ -29,7 +29,14 @@ settings:
       $uv$ for $v$ followed by $u$. In addition to settling, an entity must respect the
       convergence of $c_n$ to $ad$: for all words $u,v$, its transports along $uc_nv$ and
       along $uadv$ are the same for all but finitely many $n$.
-sigma_scope: Every fixed set-sized signature Σ, with sufficiently many free letters for its schema instances.
+sigma_scope: any Σ
+meets:
+  identity-singletons: >-
+    The proposition true at the empty word only is false after any letter, so it settles. It
+    also respects the convergence of $c_n$ to $ad$, since the words $uc_nv$ and $uadv$ are
+    never empty.
+  unique-retractions-everywhere: >-
+    The arrows form a free monoid, so only the identity has a left inverse, namely itself.
 arguments:
 - id: construction
   choice: uses

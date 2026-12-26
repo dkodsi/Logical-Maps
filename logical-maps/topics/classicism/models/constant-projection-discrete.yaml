@@ -26,4 +26,78 @@ purpose: >-
 group: constant-projections-to-arithmetic-components
 settings:
   rows: discrete
-arguments: []
+arguments:
+- id: alternating-proposition
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - grz
+  - irrecoverability
+  text: >-
+    Let $p$ be true at the priorities $(0,-n)$ with $n$ a positive even number and false at
+    those with $n$ odd; false at the least priority and at the exit; and true at the identity
+    and at every other priority. (In the version with Cantor space it does not depend on the
+    point of that space.) An order automorphism fixing every priority up to some bound beyond
+    the first block of rationals fixes $p$, so it is admitted.
+
+
+    Suppose $p$ is true at a world, either the identity or after a move of priority $i$. Then
+    $i$ is not the least priority, and there are priorities $k<j$, below $i$ if there is an $i$,
+    with $p$ false at $j$ and true at $k$. A move of priority $j$ makes $p$ false, and one of
+    priority $k$ after that makes it true again. So $p$ is never true and necessarily impossible
+    if false: the Grzegorczyk axiom fails. For Irrecoverability let $q$ be true at that world
+    and at the priorities above $j$, and false at the priorities up to $j$ and at the exit. It
+    is a truth. After the moves of priority $j$ and then $k$, $q$ is false at every priority and
+    at the exit, so impossible, while $p$ is true.
+- id: later-priority
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - relational-choice-r
+  text: >-
+    This is the argument of [[homogeneous-priority-tables]]. For each priority $i$ let $a_i$ be
+    the proposition true at $i$ and nowhere else, neither at the identity nor at the exit.
+    Consider the relation between propositions that $a_i$ bears to $a_j$ whenever $i<j$, and
+    that every other proposition bears to bottom. It is serial, and its extension is mapped to
+    itself by every order automorphism, so it is admitted. Suppose it had a functional
+    subrelation. The extension of this is mapped to itself by all the order automorphisms that
+    fix the priorities up to some $c$. Take $i>c$, and let $a_j$ with $j>i$ be the value for
+    $a_i$. Some order automorphism fixes the priorities up to $i$ and moves $j$. It fixes $a_i$
+    and takes $a_j$ to a different proposition, which would have to be a second value for $a_i$.
+    So Relational Choice fails.
+- id: constant-tables
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-transversal-r
+  - necessary-intensional-choice-r
+  text: >-
+    *Transversal.* At the first object take the property of being a property given by a table
+    with the same extension at the identity and at every move, and with the bottom value at the
+    exit. The symmetries preserve it. Every actual extension is that of exactly one such
+    property. At the second object take the properties given by constant tables. So Transversal
+    holds at both objects, and as the truth of a closed sentence depends only on the object, it
+    holds necessarily.
+
+
+    *Intensional Choice.* Let $F$ be necessarily instantiated, at the first object. Above some
+    countable bound its extension is the actual one: let $G$ have there, and at the identity, a
+    single tuple chosen from that extension. For each priority $i$ up to the bound and each
+    column $n$ let $G$ have at $(i,n)$ a single tuple chosen from the extension of $F$ there, if
+    there is one. There are countably many choices and each tuple is fixed by the order
+    automorphisms that fix the priorities up to some bound, so one bound serves for all of them
+    and $G$ is admitted. At the exit $F$ has a constant table with a nonempty extension; give
+    $G$ there the constant table with one tuple from it. Then $G$ entails $F$ and necessarily
+    has exactly one instance. At the second object the same argument works, without an exit,
+    inside the model $M$ of set theory.
+
+
+    In the version with Cantor space, the extensions of $F$ at a priority $i$ depend on a point
+    $x$, and as a function of $x$ the whole sequence of them is constant on each of countably
+    many disjoint clopen sets whose union is dense. Choose one tuple for each priority up to the
+    bound, each of these clopen sets and each column. There are still countably many choices,
+    and $G$ is locally constant where $F$ is. Do the same at the exits, whose points also range
+    over Cantor space.

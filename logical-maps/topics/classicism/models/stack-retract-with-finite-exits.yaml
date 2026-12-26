@@ -24,6 +24,19 @@ purpose: >-
 group: forecasts-and-stacks-with-returns
 meets:
   retract: The constant map h has extraction r. At B edit the A-component at the empty reduced word alone, keeping all terminal tags full. Entrance rows use the broad tree test.
+  one-individual: >-
+    There is one individual at $A$, at $B$ and at every sink.
+  dead-end-arrows-everywhere: >-
+    Each sink $E_n$ sees only itself. From $A$ there is an arrow to $E_0$, and from $B$ the
+    return $r$ to $A$ followed by that arrow.
+  fewer-propositions-after: >-
+    At $A$ the truth values at the sinks $E_0,E_1,\dots$ are independent, so there are
+    infinitely many propositions. At $E_0$, which sees only itself, there are two.
+  boundedly-many-propositions-somewhere: >-
+    Take $E_0$ and $n=2$. The sink $E_0$ sees only itself and has two propositions.
+  disjoint-persistent-propositions: >-
+    Take the propositions at $A$ that are true at $E_0$ only and at $E_1$ only. A sink sees only
+    itself, so each stays true wherever it is true.
 settings:
   construction: >-
     The [[core-and-stages|stages]] are $A$, where the model is evaluated, $B$, and infinitely many
@@ -52,5 +65,81 @@ arguments:
   fails:
   - finite-weak-rigidity-r
   writeup: stack-retract-with-finite-exits
-  text: The construction verifies Arithmetic Necessitism, □Finite Inextensibility. It refutes Finite
-    Weak Rigidity.
+  text: >-
+    At a sink there are finitely many entities of each type, so the axioms of infinity are never
+    necessary, and Arithmetic Necessitism holds because its condition fails. At $B$ suppose $F$
+    has infinitely many instances. Either some instance is not the return of an instance after
+    almost every entrance, and it can be left out after the return alone, or one can leave out a
+    different instance after each entrance; each instance necessarily has the property so
+    obtained, but $F$ does not entail it. So inextensible relations at $B$ are finite. If $F$ is
+    inextensible at $A$, its image under $h$ is, and every instance of $F$ is the return of an
+    instance of that image, since otherwise it could be left out on returning. So $F$ is finite.
+    At a sink every relation is finite. On the other hand let $F$ have every proposition of $A$
+    at $A$, just their images at $B$, and every proposition at the sinks. Any property that each
+    proposition of $A$ necessarily has is entailed by $F$, so $F$ is weakly rigid, and it is
+    infinite.
+- id: algebra-at-the-evaluation-stage
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - boolean-completeness-r
+  - atomicity-r
+  text: >-
+    At $A$ the actual extension, the extension at $B$ and the entities at the sinks are chosen
+    independently. For each relational type, therefore, the entities at $A$ ordered by
+    entailment form a product of the full powersets of the tuples at $A$ and at $B$ and the
+    domains of the full one-world models at the sinks. Each factor is complete and atomic, so
+    the product is. Every set of entities has a least upper bound, and every nonzero entity has
+    an atom below it, concentrated on one tuple in one factor.
+- id: self-atom-at-two-sinks
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - self-atoms-are-atoms-t
+  text: >-
+    A proposition at $A$ is given by a truth value at $A$, one at $B$ and one at each sink. The
+    proposition true at $E_0$ and at $E_1$ only is not an atom. It is possible only at these two
+    sinks, and there it is top, which is an atom because a sink has two propositions. So it is a
+    self-atom.
+- id: truths-restored-by-the-return
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - strong-actuality
+  text: >-
+    Let $w$ be a true proposition of $A$. After $h$ its $A$-component is $w$ itself at every
+    sequence of moves. Let $q$ be a proposition of $B$ whose $A$-component is top at the empty
+    sequence and is a proposition false at $A$ and true at every sink at the sequence consisting
+    of the return $R$ alone. Returning directly from $B$ makes both $w$ and $q$ true at $A$;
+    making the move $R$ within the stack and then returning makes $w$ true and $q$ false. So
+    after $h$ the proposition $w$ entails neither $q$ nor its negation, and $w$ is not a strong
+    atom.
+- id: finite-inextensibility-and-the-continuum
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - analytic-necessitism
+  text: >-
+    Finite Inextensibility is necessary here. At $A$ there are infinitely many propositions, and
+    every set of them is an actual extension, so there are real number structures whose numbers
+    are propositions, or properties of propositions. The set of numbers of such a structure is
+    infinite, so no relation with that extension is inextensible, and a fortiori none is rigid.
+    So the numbers of such a structure do not form a rigid relation as Analytic Necessitism
+    requires.
+- id: infinitely-many-propositions-at-the-evaluation-stage
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    The truth values at the sinks are independent, so there are infinitely many propositions at
+    $A$. Every set of properties of propositions is the extension at $A$ of some entity, in
+    particular the set of those whose extension is finite. That set contains the empty property
+    and is closed under adding one instance, so it contains every property with finitely many
+    instances in the sense of the Axiom of Infinity. It does not contain the property that every
+    proposition has.

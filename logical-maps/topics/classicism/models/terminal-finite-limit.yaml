@@ -84,3 +84,82 @@ arguments:
     Atomlessness.
   when:
     factors: priorities
+- id: finite-domains
+  when: {factors: terminal}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [finitude-r, functional-choice-r, well-ordering-r]
+  text: >-
+    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
+    and so in the model obtained by compactness. A full extensional model on finitely many
+    individuals has finitely many entities of each type, and every set of tuples and every function
+    on the domains is available. So every relation has a finite cardinality, a serial relation
+    includes the graph of an operation, and every domain is well-ordered by a relation.
+- id: full-chain
+  when: {factors: chain}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-vanishing-actuality, necessary-grz, necessary-mckinsey, necessary-modal-dot-three, necessary-barcan-r, necessary-rigid-rigidity-r, modal-well-ordering-r, necessary-intensional-choice-r, necessary-self-atomicity-r]
+  text: >-
+    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
+    and so in the model obtained by compactness. The two objects are in a chain, so .3, Grz and
+    McKinsey hold at both. Extensions at $a$ and at $b$ are chosen independently, so transport is
+    onto, the proposition true at $a$ only is admitted and is lost for good at $b$, a well-ordering
+    or a choice may be made at each object, and any relation that is not $\bot$ is entailed by one
+    true of a single tuple at a single object. Such a relation is a self-atom: it is again true of
+    one tuple, at the identity only, where it is true of something. As the model is full, the rigid
+    relations are those whose extension at $b$ is the image of that at $a$
+    ([[full-rigid-comprehension]]). The property of being rigid has as its extension at $b$ the
+    image of its extension at $a$, since every relation at $b$ is the image of a rigid one at $a$;
+    so it is rigid.
+- id: free-words
+  when: {factors: free}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-strong-atomicity-r, necessary-vanishing-actuality, necessary-rigid-comprehension-r, necessary-barcan-relational, modal-well-ordering-r, necessary-intensional-choice-r, forcing-possibilism, second-order-analytic-necessitism, analytic-necessitism, arithmetic-necessitism]
+  fails: [barcan-r, grz, mckinsey]
+  text: >-
+    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
+    and so in the model obtained by compactness. Every intension is admitted, with one object, whose
+    arrows are free words. So the relation true of one tuple at one word is admitted; after a letter
+    it is again such a relation or is $\bot$, so it is a strong atom, and the proposition true at
+    the empty word alone is lost for good at every other. Rigid Comprehension and the forms of
+    choice hold as in every full model ([[full-rigid-comprehension]]). Different words after a given
+    word are different words, so transport is onto at relational types, which gives BF there; at
+    type $e$ it fails, since some letter carries a transformation that is not onto, and a property
+    may hold of its values and of nothing else at that letter, and of everything at the other words.
+    The proposition true at the words of even length is lost and regained without end, against Grz
+    and McKinsey. There are $m$ individuals at every arrow and infinitely many propositions, so
+    Mathematical Possibilism holds by [[forcing-possibilism-full-bounded-individuals]]. Colour a
+    word by its last letter, the letters being numbered so that every colour can come next; no real
+    number structure has type $e$, where there are finitely many entities. So both forms of Analytic
+    Necessitism hold by [[analytic-necessitism-recurrent-colouring]]. And as every set of tuples is
+    an extension at every arrow, the numbers are standard, and arithmetic is necessary by
+    [[arithmetic-necessitism-extensionally-full]].
+- id: priority-tables
+  when: {factors: priorities}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-grz, necessary-finite-weak-inextensibility-r, no-pure-contingency-r, necessity-of-second-order-analysis, necessary-transversal-r, necessary-intensional-choice-r, modal-well-ordering-r]
+  fails: [modal-dot-two, countable-boolean-completeness-t, analytic-necessitism, arithmetic-necessitism]
+  text: >-
+    Each verdict holds in every factor $M_m$ (for $m\ge2$ where it matters), at the same instance,
+    and so in the model obtained by compactness. The arguments given for
+    [[ordinal-priority-cofinite-full]] do not depend on the number of individuals, provided the
+    letters leave them alone. The least priority at which a proposition is true at infinitely many
+    columns gives Grz. Given infinitely many tuples with a relation, a second relation that omits a
+    different one of them at each column of a high priority holds necessarily of each, and is not
+    entailed by the first; so weakly inextensible relations are finite. The domains are the same
+    after every letter, so a pure sentence that is true is necessary, and with it any second-order
+    analytical sentence true of the real number structures here. Every set of tuples is an
+    extension, and one may repeat a well-ordering or a transversal at every letter, and choose
+    separately at each. A proposition true at an infinite set of columns of the least priority whose
+    complement is infinite, and false at the others, is settled one way or the other by a letter of
+    that priority, against .2. The propositions true at just one of infinitely many disjoint
+    infinite sets of these columns have no least upper bound. And there are real number structures
+    and infinitely many numbers at type $t$, while every rigid relation is finite, so neither
+    Analytic Necessitism nor Arithmetic Necessitism holds.

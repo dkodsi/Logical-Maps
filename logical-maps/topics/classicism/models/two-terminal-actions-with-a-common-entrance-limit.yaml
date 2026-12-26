@@ -31,7 +31,32 @@ settings:
     $\infty+n=\infty$. Every profile is admitted at $B$. An entity at $R$ is admitted when its
     whole value along $s_i$ equals its whole value along $s_\infty$ for all but finitely many
     $i$.
-sigma_scope: Any set-sized signature Σ; all relational types, including t.
+sigma_scope: any Σ
+meets:
+  infinitely-many-propositions: >-
+    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those
+    true just at one natural number.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those
+    true just at one natural number.
+  comparable-arrows: >-
+    The identity comes before every arrow, $s_{i+n}=n\circ s_i$, and $s_\infty=z_0\circ s_i$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every
+    loop $m$.
+  crossing-persistent-propositions-somewhere: >-
+    At $B$, the propositions true just at $z_0$ and just at $z_1$: $m\circ z_i=z_i$ for every
+    loop $m$.
+  dead-end-arrow: >-
+    At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
+  dead-end-arrows-everywhere: >-
+    At $B$, $z_0$; at $R$, $s_\infty$. Every loop at $B$ fixes them.
+  finitely-many-propositions-after-an-arrow: >-
+    Only $s_\infty$ itself comes after $s_\infty$, so a proposition is sent along it to $\top$
+    or $\bot$.
+  real-number-structure-of-propositions-possible: >-
+    At $B$ every set of natural-number loops is a proposition, and every actual extension is
+    available.
 arguments:
 - id: construction
   choice: uses

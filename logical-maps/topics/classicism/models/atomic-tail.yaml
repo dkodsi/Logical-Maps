@@ -33,6 +33,40 @@ settings:
     admitted value at $M$ whose extension is the same at every $E_x$ and at all sufficiently
     large $n$.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    At both objects every set of tuples is an actual extension: the conditions concern only
+    extensions after long shifts and at the limit loops.
+  codomain-intensions: >-
+    All the restrictions compare extensions at arrows to $M$, so an extension that depends
+    only on the target meets them.
+  one-individual: >-
+    There is one individual at each object.
+  infinitely-many-propositions: >-
+    At $Z$, the propositions true just at the entrance followed by a given natural number; at
+    $M$, those true just at a given natural number.
+  infinitely-many-propositions-everywhere: >-
+    At $Z$, the propositions true just at the entrance followed by a given natural number; at
+    $M$, those true just at a given natural number.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  finitely-many-propositions-after-an-arrow: >-
+    The entrance followed by $E_0$. After it come only arrows of the form entrance, then a
+    limit loop, since $nE_0=E_0$ and $E_xE_0=E_x$; and a proposition at $Z$ has the same truth
+    value at all of them, so it is sent to $\top$ or $\bot$.
+  real-number-structure-of-propositions-possible: >-
+    At $M$ every set of natural-number loops is a proposition, and every actual extension is
+    available.
+  comparable-arrows: >-
+    At $M$, of two natural numbers the greater is the smaller followed by their difference;
+    $E_x$ comes after every number, since $E_xn=E_x$; and if $x\le y$ then $E_yE_x=E_y$. At
+    $Z$ the arrows are the identity and the entrance followed by these loops.
+  comparable-arrows-everywhere: >-
+    At $M$, of two natural numbers the greater is the smaller followed by their difference;
+    $E_x$ comes after every number, since $E_xn=E_x$; and if $x\le y$ then $E_yE_x=E_y$. At
+    $Z$ the arrows are the identity and the entrance followed by these loops.
 arguments:
 - id: construction
   choice: uses

@@ -22,7 +22,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: Appendix D, action models
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   A new two-object construction, in which the limit entrance is reached from every other entrance
   by a jump. It combines □Self-Atomicity and Self-atoms are strong atoms (at the root) with the
@@ -43,6 +43,35 @@ settings:
     label. An entity at $r$ is admitted when its extension at $e_i$ equals its extension at
     $e_\infty$ for all but finitely many $i$. Relational constants of Σ denote top, individual
     constants the one individual.
+meets:
+  infinitely-many-propositions: >-
+    At $r$, the propositions true just at one entrance $e_n$ with $n$ finite; at $s$, those
+    true just at one loop $a^n$.
+  infinitely-many-propositions-everywhere: >-
+    At $r$, the propositions true just at one entrance $e_n$ with $n$ finite; at $s$, those
+    true just at one loop $a^n$.
+  comparable-arrows: >-
+    The identity comes before every arrow, $e_{i+n}=a^n\circ e_i$, and $e_\infty=b_x\circ
+    e_i$. (At $s$, two jumps with different labels are not comparable.)
+  directed-arrows: >-
+    The loops at $s$ commute, and any two arrows out of $r$ are comparable.
+  directed-arrows-everywhere: >-
+    The loops at $s$ commute, and any two arrows out of $r$ are comparable.
+  dead-end-arrow: >-
+    $e_\infty$: the advance and every jump fix it.
+  split-proposition-somewhere: >-
+    At $s$, the proposition that the number of advances is even. It takes no account of
+    labels, so it is admitted, and one more advance changes its truth value.
+  crossing-persistent-propositions-somewhere: >-
+    At $s$, the proposition true at the loops with at least two jumps and at those with one
+    jump whose label begins with 0, and the same with 1 in place of 0. They depend on one
+    digit of the label, both persist, and they differ on the loops with one jump.
+  finitely-many-propositions-after-an-arrow: >-
+    Only $e_\infty$ itself comes after $e_\infty$, so a proposition is sent along it to $\top$
+    or $\bot$.
+  real-number-structure-of-propositions-possible: >-
+    At $s$, where every actual extension is available: every set of loops without jumps is a
+    proposition there, so the sets of natural numbers inject into the propositions.
 arguments:
 - id: order
   choice: uses

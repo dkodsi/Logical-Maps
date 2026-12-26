@@ -68,3 +68,69 @@ arguments:
 meets:
   overlap: There are uncountably many pairs at each site and additional singleton blocks at the second.
     Arbitrary maps carrying blocks into blocks are allowed on the unranked or limiting rows.
+  one-individual: >-
+    There is a single individual at every object, by definition.
+  infinitely-many-propositions-everywhere: >-
+    In the first model, propositions about which object of the chain an arrow leads to; in the
+    second, for a point $a$, the propositions "$a$ is sent to $b$" for the different points $b$.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow (so it is the same at all ranks), and symmetries,
+    where there are any, preserve finiteness; so it is admitted. Identity is literal.
+  recurrent-arrow-colouring: >-
+    In the first model: let $c$ of an arrow into the object $n$ of the chain be the exponent of
+    $2$ in $n+1$, and let $c$ of any other arrow be $0$. Every arrow is followed by arrows of
+    every value, as the exponent takes each value at arbitrarily late $n$. The propositions
+    $d_A$ and the relations and properties they carry depend only on the target of the arrow,
+    and their values are fixed by the symmetries, so they are admitted. In the second: colour
+    the points of both objects with the natural numbers so that every colour is used at each
+    object. Fix a point $a$ of $W$, and let $c$ of an arrow be the colour of the image of $a$.
+    The image of $a$ under any arrow can be sent on to a point of any colour, and after an arrow
+    of finite rank the composite still has a countable image. The propositions $d_A$ and the
+    relations and properties they carry have the same extensions at all ranks, and depend on an
+    arrow only through the image of $a$, so they are admitted.
+  codomain-intensions:
+    when: {construction: ranks}
+    text: >-
+      An intension whose extension at an arrow depends only on the arrow's target has an empty
+      pin and the same extension at all ranks, and no symmetry is required.
+  extensionally-full:
+    when: {construction: ranks}
+    text: >-
+      Every set of tuples is the extension at the identity of an entity whose extension at an
+      arrow depends only on the arrow's target, and every such entity is admitted.
+  full-continuum-everywhere:
+    when: {construction: chain}
+    text: >-
+      Take the propositions false at every arrow between $W$ and $V$ and true at the arrows to
+      an arbitrary set of objects of the chain, or, at an object of the chain, true at the
+      arrows to an arbitrary set of later ones. They are continuum many and are fixed by the
+      symmetries, so every set of $k$-tuples of them is the extension of an admitted relation.
+  individuals-settled-for-analysis: >-
+    Clause (a): there is one individual at every object.
+  pin-amalgamation:
+    when: {construction: chain}
+    text: >-
+      Pins are countable unions of blocks. A symmetry fixing the common part $S$ moves the other
+      blocks of one pin off the other, since there are $\aleph_1$ blocks of each kind. Arrows
+      are arbitrary functions sending blocks into blocks, so the two prescriptions, which agree
+      on $S$, extend together to an arrow, whether or not their images overlap. The extensions
+      at the objects of the chain are arbitrary and independent of the rest.
+  directed-arrows-everywhere:
+    when: {construction: chain}
+    text: >-
+      Two arrows are both followed by the one arrow to a later object of the chain.
+  split-proposition:
+    when: {construction: chain}
+    text: >-
+      The proposition true at the arrows to objects of the chain with an even number, and at no
+      others. After every arrow there are later arrows to both even and odd objects.
+  invariant-codomain-intensions:
+    when: {construction: chain}
+    text: >-
+      An intension whose extension at an arrow depends only on the arrow's target has an empty
+      pin, and at $W$ and $V$ it is symmetric when its values are closed under the symmetries;
+      at the objects of the chain, which have no symmetries, every intension is admitted.
+      Identity is literal.
+  infinitely-many-propositions: >-
+    As at every object.

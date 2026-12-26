@@ -26,9 +26,7 @@ purpose: >-
   structure.
 group: generic-labelled-classes
 settings: {entrances: one-arithmetic, individuals: singleton, sigma: top}
-sigma_scope: All types and all represented-power arities in the positive schemas; the negative instance
-  is at counting type t. Singleton individuals, with the unique interpretation of individual names and
-  top for every relational name.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -42,3 +40,34 @@ arguments:
     surjectivity. Along loops rigidity gives exact images by inversion. The lift
     therefore has exact images and is rigid. Every old rigid relation thus has a
     rigid preimage, giving exact images also for the predicate of rigidity.
+- id: arithmetic-at-the-exit
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  writeup: generic-labelled-classes-with-absorbing-entrance
+  holds:
+  - necessary-axiom-of-infinity-t
+  fails:
+  - pure-b-r
+  - mckinsey
+  text: >-
+    The Axiom of Infinity at type $t$ is one of the axioms of the theory of which the component is a
+    model, and it holds at the source, where the numerals of type $t$ are the standard ones and
+    there are infinitely many propositions. Loops do not change the truth value of a closed pure
+    sentence, so it holds after every arrow. Pure B. The sentence saying that the arithmetical
+    consequences of that theory are consistent is a closed pure sentence. It is true at the source,
+    whose arithmetic is standard, and false at the component. The only arrows out of the component
+    are the members of its group, which do not change the truth values of closed pure sentences, so
+    it is impossible there. McKinsey. The component has infinitely many propositions, so one of
+    them, $q$, is neither necessary nor impossible there: it is true after some member of the group
+    and false after another. As the arrows form a group, after every member of it $q$ can become
+    true and can become false. Let $p$ be a proposition of the source with $q$ as its coordinate at
+    the component. The entrance can be taken after every arrow out of the source, so $p$ is
+    necessarily possible; and wherever $p$ is it can become false, so it is not possibly necessary.
+meets:
+  one-individual: There is one individual at the source and one in the component.
+  comparable-arrows-everywhere: >-
+    The loops at the source are invertible, so any loop comes after any other. The arrows from the
+    source to the component are the entrance followed by a member of the group of the component; the
+    entrance absorbs the loops, so each of these arrows comes after every loop, and any one of them
+    comes after any other. Within the component the arrows form a group.

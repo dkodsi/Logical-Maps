@@ -41,6 +41,33 @@ settings:
     ([[external-support|external support]]). The actual extension of an entity at $Z$ is
     supported in the same sense.
 sigma_scope: any Σ
+meets:
+  recurrent-proposition: >-
+    Let $u$ be a basis vector of the group of shifts. The proposition true at the identity of
+    $Z$ and at the entrance followed by $2nu$, for $n\in\mathbb N$, and nowhere else. It is
+    supported by the index of $u$, and it is false at all shifts whose leading index is
+    greater and at the limit loops, as entities at $Z$ require. A further shift by $u$ changes
+    its truth value.
+  finitely-many-propositions-after-an-arrow: >-
+    The entrance followed by the limit loop of index 0. After it further shifts change
+    nothing, and a proposition at $Z$ has the same truth value at all limit loops; so it is
+    sent to $\top$ or $\bot$.
+  real-number-structure-of-propositions-possible: >-
+    At $M$: let $u$ be a basis vector of the group of shifts and for $A\subseteq\mathbb N$ let
+    $p_A$ be the proposition true just at the shifts $nu$ with $n\in A$. All the $p_A$ have a
+    common support, the index of $u$. So every set of tuples of them has that support, and is
+    an actual extension. The $p_A$, with suitable ones chosen as numbers, form a real number
+    structure: its clauses can be tested by these extensions.
+  comparable-arrows: >-
+    At $M$ the shifts are the nonnegative elements of a linearly ordered abelian group, so the
+    greater of two is the smaller followed by their difference; a limit loop comes after every
+    shift; and of two limit loops the one with the greater index comes after the other. At $Z$
+    the arrows are the identity and the entrance followed by these loops.
+  comparable-arrows-everywhere: >-
+    At $M$ the shifts are the nonnegative elements of a linearly ordered abelian group, so the
+    greater of two is the smaller followed by their difference; a limit loop comes after every
+    shift; and of two limit loops the one with the greater index comes after the other. At $Z$
+    the arrows are the identity and the entrance followed by these loops.
 arguments:
 - id: construction
   choice: uses

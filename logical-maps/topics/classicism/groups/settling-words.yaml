@@ -17,9 +17,10 @@ definition: >-
   transport is precomposition. It is admitted when it *settles*: along every infinite sequence of
   successive letters there is a finite initial word after which its extensions are the same
   whatever further letters follow. Σ is [[gluing|glued]]: each sentence of $\mathcal L(\Sigma)$
-  true under some interpretation in this domain has a letter of its own, and after a word whose
-  first such letter it is, the constants have the values given by that interpretation; before any
-  such letter their extensions are empty. Evaluate at the identity, the empty word.
+  true under some interpretation in this domain has a letter of its own, and after an arrow whose
+  first letter it is (any moves before it being ignored), the constants have the values given by
+  that interpretation; at all other arrows the extensions of relational constants are empty.
+  Individual constants denote the one individual. Evaluate at the identity, the empty word.
 parameters:
   construction:
     text: The monoid of arrows and any further condition on entities.
@@ -34,6 +35,12 @@ parameters:
           each containing a letter.
         requires:
         - moves
+        meets:
+          identity-singletons: >-
+            The proposition true at the identity only is false at every arrow containing a letter, so
+            it settles.
+          unique-retractions-everywhere: >-
+            In the free product only $1$ and $h$ have left inverses, and each has just one, itself.
       partial:
         label: partial isomorphisms
         text: >-
@@ -56,14 +63,60 @@ order:
 - settling-doublet
 - settling-words-with-a-composite-limit
 - settling-words-with-intervening-moves
+meets:
+  one-object-action-model: >-
+    There is one object. An entity assigns an extension to each arrow, and entities are
+    compared exactly.
+  extensionally-full: >-
+    An entity with the same extension at every arrow is admitted.
+  codomain-intensions: >-
+    There is one object, so an entity whose extension depends only on the target of the arrow
+    has the same extension at every arrow, and is admitted.
+  one-individual: >-
+    By construction.
+  infinitely-many-propositions: >-
+    For each of the infinitely many letters for Σ, the proposition that the first letter of
+    the arrow is that one, any moves before it being ignored. It is settled by the first
+    letter.
+  infinitely-many-propositions-everywhere: >-
+    For each of the infinitely many letters for Σ, the proposition that the first letter of
+    the arrow is that one, any moves before it being ignored. It is settled by the first
+    letter.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  disjoint-persistent-propositions: >-
+    For two of the letters for Σ, $x$ and $y$: the propositions that the first letter of the
+    arrow is $x$, and that it is $y$, any moves before it being ignored. Whatever follows, the
+    first letter stays the same.
+  crossing-persistent-propositions: >-
+    For two of the letters for Σ, $x$ and $y$: the propositions that the first letter of the
+    arrow is $x$, and that it is $y$, any moves before it being ignored. Whatever follows, the
+    first letter stays the same.
+  real-number-structure-of-propositions-possible: >-
+    For each set of letters for Σ there is the proposition that the first letter of the arrow
+    is in the set, any moves before it being ignored. There are infinitely many of these
+    letters, so the sets of natural numbers inject into the propositions; and the model is
+    extensionally full.
 arguments:
 - id: settlement
   choice: uses
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'
-  text: The last of finitely many stopping stages fixes whole transported parameters. Each witness sector
-    therefore admits the prescribed tables. A constant residual decides a proposition, and a constant
-    order works at every observation.
+  text: >-
+    Logical Necessity: suppose a pure sentence $\exists\bar x\,P$ is true, and put constants $\bar c$ for
+    the variables. Then $P[\bar c]$ is true under some interpretation, so it has a letter, and after that
+    letter the constants have the values this interpretation gives them; so $P[\bar c]$ is true there, and
+    hence possible. These values of the constants are admitted, since they settle along every sequence
+    beginning with that letter. So whatever is possible for some values of the constants is possible,
+    which is Logical Necessity, contraposed. □McKinsey: let a proposition be necessarily possible. Follow any
+    infinite sequence of letters until the proposition has settled; with a coefficient, take also an arrow
+    of coefficient $0$, after which the coefficient no longer changes. The proposition then has the same
+    truth value at all later arrows, and since it is still possible, it is necessary there. As there is
+    one object, McKinsey is necessary. Modal Well-Ordering: well-order the domain of the type, and take
+    the relation whose extension at every arrow is that order. It is admitted, being the same at every
+    arrow, and it is necessarily a well-order.
   writeup: settling-words-glued-constants
   holds:
   - logical-necessity-r

@@ -26,6 +26,13 @@ parameters:
         text: There is one arrow of each grade.
       rational:
         label: an interval of arrows per grade
+        meets:
+          no-atoms-anywhere: >-
+            Let $p$ be a proposition true at some arrow. If it is true at $\Omega$ it is also true at
+            the arrows of grade $\omega+n$ for all large $n$; so it is true at some arrow $(d,k)$ of a
+            grade below $\Omega$, and then at all the arrows of that grade in some interval of rational
+            numbers. The proposition that the grade is $d$ and the number is above a rational number
+            inside that interval divides $p$ into two nonempty parts.
         text: >-
           There is one arrow of grade $\Omega$. Below $\Omega$ an arrow is a pair $(d,k)$
           of a grade and a rational number $k\in[0,1]$. The arrow $(d,k)$ followed by
@@ -35,6 +42,40 @@ parameters:
           $0<q<1$.
 order:
 - hidden-limit-discrete
+meets:
+  one-object-action-model: >-
+    There is one object. An entity assigns an extension to each arrow, and entities are
+    compared exactly.
+  extensionally-full: >-
+    An entity with the same extension at every arrow is admitted; so every set of tuples is an
+    actual extension.
+  codomain-intensions: >-
+    There is one object, so these are the entities with the same extension at every arrow, and
+    they are admitted.
+  one-individual: >-
+    There is one individual.
+  infinitely-many-propositions: >-
+    For each finite grade, the proposition true at just the arrows of that grade.
+  infinitely-many-propositions-everywhere: >-
+    For each finite grade, the proposition true at just the arrows of that grade.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  comparable-arrows: >-
+    If $d<d^{\prime}$, some positive ordinal $e$ has $d+e=d^{\prime}$, so an arrow of grade
+    $d^{\prime}$ comes after every arrow of grade $d$. With an interval of arrows per grade,
+    of two arrows of the same grade the one with the smaller rational number comes after the
+    other.
+  comparable-arrows-everywhere: >-
+    If $d<d^{\prime}$, some positive ordinal $e$ has $d+e=d^{\prime}$, so an arrow of grade
+    $d^{\prime}$ comes after every arrow of grade $d$. With an interval of arrows per grade,
+    of two arrows of the same grade the one with the smaller rational number comes after the
+    other.
+  countably-many-propositions-everywhere: >-
+    A proposition is constant on the finite grades from some number on, and from some
+    $\omega+n$ on, and at each of the finitely many other grades it is given by a truth value,
+    or by finitely many intervals with rational endpoints. There are infinitely many.
 arguments:
 - id: shared-construction
   by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -55,9 +96,43 @@ arguments:
   - axiom-of-infinity-e
   - countable-boolean-completeness-t
   - functional-choice-r
-  text: A weakly rigid extension need only satisfy the tests visible at the initial position. After shifting
-    by $\omega$ the final limit can be reached by a further isolated grade. An additional endpoint value
-    then violates rigidity. The linear comparison of futures and settlement give .3 and Grz.
+  text: >-
+    Any two arrows are comparable, which gives .3. For Grz, along later and later arrows the grade never
+    falls, and a proposition changes its truth value only finitely often, so a true proposition cannot be
+    lost and regained for ever. There is one object, so both hold necessarily, and so does every truth of
+    the pure language; the constants of Σ denote what pure terms denote, or the one individual, so there
+    is no contingency in the language of Σ. A relation with one fixed well-order of the domain as its
+    extension at every arrow gives Modal Well-Ordering. There are infinitely many propositions and one
+    individual, and every actual extension is available: this gives the Axiom of Infinity at type $t$ and
+    its failure at type $e$. For Second-Order Analytic Necessitism, there is no real number structure
+    of individuals, or of propositions or relations between individuals, since these are countable; at
+    any other type use for the numbers, the reals and the relations on them entities with the same
+    extension at every arrow, which every arrow fixes.
+
+
+    Tame Rigidity fails. Let $x_i$ be the proposition true just at grade $\omega+i$ and $y_i$ that true
+    just at grade $i$, and let $A=\{\bot\}\cup\{x_i:i\in\mathbb N\}$ and
+    $B=\{\bot\}\cup\{y_i:i\in\mathbb N\}$. Let $F$ have extension $A$ at the finite grades and $B$ at the
+    others, $\Omega$ included. A finite grade fixes every member of $A$, grade $\omega+j$ takes $A$ to $B$,
+    and $\Omega$ takes every member of $A$ to $\bot$. So $F$ is weakly persistent. A property that necessarily
+    holds of the members of $A$ includes $B$ at every grade $\omega+j$, hence at $\Omega$, so $F$ entails it,
+    and $F$ is weakly rigid. But after a move of grade $\omega$ the members of $F$ are those of $B$, a further
+    move of grade $\omega$ takes them all to $\bot$, and there $F$ still has the extension $B$. A property
+    that holds of everything except that at grade $\omega$ it holds of $\bot$ only necessarily holds of those
+    members and is not entailed by the transport of $F$. Weak Rigid Comprehension fails for the extension
+    $\{\bot\}\cup\{x_{2i}:i\in\mathbb N\}$: a weakly rigid relation with it would have at each grade
+    $\omega+j$ just the transports of its members, and these alternate with the parity of $j$ between the $y_i$
+    of even and of odd index, never becoming constant.
+
+
+    BF fails at type $t$: the property that holds of everything, except that at grade $\omega$ it does not hold
+    of $x_0$, necessarily holds of every proposition, because the transport of a proposition along an arrow
+    of grade $\omega$ has the same value at grades $\omega$ and $\omega+1$. Countable Boolean Completeness
+    fails at type $t$ for the $y_i$ with $i$ even: an upper bound is true at all large finite grades, and can
+    be made false at an odd one. Functional Choice fails for the relation between propositions $p$ and $q$
+    that holds when $p=\bot$ and $q=\top$, or $p\ne\bot$ and $q=\bot$: a representing operation would give $\bot$
+    and $y_0$ the values $\top$ and $\bot$, which every arrow fixes, while an arrow of grade 1 takes both
+    $\bot$ and $y_0$ to $\bot$.
 - id: case-discrete
   when:
     grades:
@@ -70,6 +145,21 @@ arguments:
   - necessary-strong-atomicity-r
   - necessary-inextensible-comprehension-r
   - forcing-possibilism
+  text: >-
+    Strong Atomicity: a relation other than $\bot$ holds of some tuple at some arrow, and at one other
+    than $\Omega$, because its extension at $\Omega$ is also its extension at $\omega+n$ for large $n$. The
+    relation that holds of just that tuple at just that arrow is admitted. For each arrow there is at most
+    one further arrow leading from it to a given grade below $\Omega$, so every transport of this relation
+    is $\bot$ or again of the same kind, and entails every relation or its negation. Inextensible Comprehension:
+    take the relation with the given actual extension and empty extensions at the other arrows; after any
+    arrow but the identity it is $\bot$. There is one object, so both hold necessarily. Mathematical
+    Possibilism: take the finitely many entities that apply one fixed Boolean function, the same at every
+    arrow, to the two truth values that an order on the one individual and a property of it have there. They
+    include zero and are closed under successor and under limits of rigid families, so there are only
+    finitely many inexact ordinals. Every infinite carrier has a countably infinite part, all of whose
+    smaller parts are finite and can be coded in it, since every actual extension is available. So only
+    finite Boolean algebras have to be represented, and one with $k$ atoms is isomorphic to the propositions
+    entailing the disjunction of $k$ propositions each true at one arrow.
 - id: case-rational
   when:
     grades:
@@ -82,3 +172,14 @@ arguments:
   - necessary-atomlessness
   fails:
   - weakly-inextensible-comprehension-r
+  text: >-
+    Atomlessness: a proposition true at some arrow is true throughout an interval of arrows of one grade
+    below $\Omega$, since its value at $\Omega$ is also its value at $\omega+n$ for large $n$; a rational number
+    inside the interval divides it. There is one object, so this holds necessarily. Weakly Inextensible
+    Comprehension fails: for rational $r$ with $0<r<1$ let $z_r$ be the proposition true just at the arrows
+    $(0,k)$ with $k>r$, and suppose $Y$ holds, at the identity, of exactly these. By the condition on
+    each grade there is $a<1$ such that $Y$ has the same extension at every $(0,k)$ with $k>a$. Choose $r$
+    with $a<r<1$, and let $X$ hold of everything, except that at $(0,k)$ with $k\le r$ it does not hold of
+    $z_r$. The arrow $(0,k)$ takes $z_s$ to $\bot$ if $k\le s$ and to $z_s$ itself if $k>s$; so it never takes
+    one of these propositions to $z_r$ when $k\le r$, and $X$ necessarily holds of each of them. But at $(0,r)$
+    $Y$ holds of $z_r$ and $X$ does not. So $Y$ is not weakly inextensible.

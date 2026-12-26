@@ -64,12 +64,13 @@ arguments:
   writeup: iterated-ultrafilter-fronts
   fails: [arithmetic-necessitism]
   text: >-
-    Count at $e$ with labelled paths and at $t$ with branching alone.
-    In the latter case tables true at different fixed depths distinguish
-    infinitely many propositions. In either case every finite size occurs,
-    and the current extension consisting of the ordinary numerals is admitted.
-    Thus these are exactly the root numbers. Łoś gives the necessary Peano
-    guard and makes $[i\mapsto\mathbf i]_U$ a number at the first branching
-    front. A tester omitting only $\mathbf i$ at each one-edge branching
-    path $i$ accepts each fixed numeral necessarily, since any single such
-    leaf is null. It rejects the displayed number there.
+    With labelled steps use the individuals, and with branching alone the propositions: those
+    true exactly at the paths of a given length are infinitely many different ones. In either
+    case every finite number counts some property at the trivial front, and the set of these
+    numerals is the extension of an entity, so the numbers there are exactly the standard ones
+    $\mathbf 0,\mathbf 1,\dots$. By the theorem of Łoś, the element of the first branching front
+    given by the function sending each $i$ to $\mathbf i$ is a number there. Consider the
+    property that holds of everything, except that after the step to child $i$ of the first
+    branching node it does not hold of $\mathbf i$. Each numeral necessarily has it, since a
+    single child is negligible. The new number at the first branching front does not have it. So
+    it is not necessary that every number has a property which every number necessarily has.

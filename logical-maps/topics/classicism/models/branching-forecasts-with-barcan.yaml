@@ -39,6 +39,9 @@ settings:
       members ignores the later ones, which can therefore be used to select a witness. The
       return part is the image of the whole tree. Evaluation point: positive.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every world.
 arguments:
 - id: construction
   choice: uses
@@ -49,3 +52,33 @@ arguments:
   - necessity-of-arithmetic
   writeup: branching-forecasts-with-barcan
   text: The construction verifies □BF, B for sentences of Σ. It refutes Necessity of Arithmetic.
+- id: numbers-as-propositions
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-t]
+  text: >-
+    At the positive world, for each number $n$ there is a proposition true just at depth $n$, with
+    false readings at the negative world; at the negative world there are the propositions false
+    there with these as their return parts. In each case the operation from numbers to propositions
+    is one-one and available in the world's own set universe, and every property admitted at the
+    world, restricted to its values, is a set of that universe, for which induction holds. So at
+    every world the numbers at type $t$ do not run out, and there is no finite number of
+    propositions.
+- id: real-numbers-as-properties-of-propositions
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [well-ordering-r]
+  fails: [necessity-of-analysis]
+  text: >-
+    At the positive world every set of tuples in $A$ is an extension, so a well-ordering of the
+    domain of any type is the extension of a relation. At each world let a set of numbers be
+    represented by the property of propositions that holds, at that world, of just the propositions
+    representing its members, as in the previous argument, and has empty readings elsewhere. These
+    representatives are distinct for distinct sets of numbers, and there is one for each set of
+    numbers in the world's own universe. Relations among them, in particular that of number to set,
+    are given by sets in that universe, and conversely every property admitted at the world
+    restricts to such a set. So there is a real number structure of type $tt$ at the positive world
+    with the numbers and sets of numbers of $A$, and one at the negative world with those of $B$.
+    They disagree about an arithmetical sentence, which is a sentence of analysis.

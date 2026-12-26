@@ -97,6 +97,14 @@ arguments:
   - necessary-atoms-are-strong-atoms-r
   fails:
   - atomicity-t
+  text: >-
+    A forecast that is not identified with the empty one is occupied, at the first step or
+    somewhere beyond it, for infinitely many first entrances. Dividing these into two infinite
+    sets divides the forecast. So no proposition false now and with a nonzero forecast is
+    entailed by an atom at depth 0, which refutes Atomicity at type $t$. It also follows that an
+    atom, at any depth, has only empty forecasts, and consists of a single tuple in the actual
+    extension or in that of one predecessor. After any move it is still such a single tuple or
+    is bottom, so it is an atom that decides every relation, and hence a strong atom.
 - id: case-cofinite-full-ultra-full
   when:
     table:
@@ -109,6 +117,15 @@ arguments:
   holds:
   - modal-well-ordering-r
   - functional-choice-r
+  text: >-
+    All entities of the kind described are admitted, so for each type there is a relation whose
+    extension at every stage is a well-ordering chosen once for each depth. This gives Modal
+    Well-Ordering. For Functional Choice, let a relation at depth 0 relate every entity to
+    something, and choose for each entity $z$ of depth 0 one entity $f(z)$ to which it is
+    related. At a later stage, reached by a sequence $s$ of entrances, give an argument $z$ the
+    value that the image of $f$ of its predecessor at depth 0 has there. Since entrances
+    followed by the returns give back the original entity, the operation so defined has the
+    value $f(z)$ for each $z$ of depth 0.
 - id: case-ultra-full-ultra-supported
   when:
     table:
@@ -122,6 +139,16 @@ arguments:
   - necessary-atomicity-r
   fails:
   - self-atomicity-t
+  text: >-
+    Below any nonzero relation there is an atom. If it has an instance now, or in a predecessor,
+    take one tuple there. Otherwise its forecast is nonzero. Take the sequences of entrances at
+    which it first has an instance, no one of which continues another, and one tuple at each.
+    Since the first entrances, and those at each later step, are compared by an ultrafilter,
+    whatever entails the relation so obtained is either bottom or identical to it. On the other
+    hand let $p$ be the proposition true exactly after a single entrance. It is an atom at depth
+    0. After an entrance it is true now, and also after a return followed by one entrance, and
+    it can be divided accordingly. So $p$ is not a self-atom, and, being an atom, is entailed by
+    none.
 - id: case-cofinite-supported-ultra-supported
   when:
     table:
@@ -133,3 +160,9 @@ arguments:
   writeup: forecast-floor-stack
   fails:
   - relational-choice-r
+  text: >-
+    Consider the relation between a nonempty property $F$ of individuals and an individual $y$
+    that holds when $y$ is an instance of $F$. A relation choosing one instance for each such
+    $F$ would have a countable support. Take two individuals outside it, and let $F$ have just
+    these as instances. A permutation that exchanges them and fixes the support fixes $F$ and
+    the choosing relation, but not the individual chosen.

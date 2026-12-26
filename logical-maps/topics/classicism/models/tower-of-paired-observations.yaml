@@ -28,7 +28,52 @@ purpose: >-
   Strong Atomicity, but at $S$ there is an interval of propositions without atoms.
 group: paired-observations-at-a-limit
 meets:
-  ordinary: The terminal and shift sites have unrestricted rows and no return.
+  ordinary: Every set of tuples is an extension at each object of the trees, and there are no returns.
+  one-individual: >-
+    There is one individual at every stage.
+  dead-end-arrows-everywhere:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      The object $H_0$ sees only itself, and there is an arrow to it from every object.
+  maximal-partial-order-everywhere:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      No arrow leads back, and every object has only its identity as a loop. An arrow out of
+      $R$ can be followed by one to $S$, then by one to some $H_j$, and then by at most $j$
+      more. So no arrow has infinitely many arrows one after another beyond it, and every
+      nonempty set of arrows has a last member.
+  fewer-propositions-after:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      The object $H_0$ sees only itself and has two propositions. At $S$ and $R$ there are
+      infinitely many, since a proposition may be true at any finite set of the exits with
+      finite index and false elsewhere.
+  boundedly-many-propositions-somewhere:
+    when: {construction: [sequence, predecessor]}
+    text: >-
+      The object $H_0$ sees only itself and has two propositions. Take $n=2$.
+  disjoint-persistent-propositions: >-
+    Take two of the isolated exits to $H_0$ (in the version over Cantor space, two of those
+    added at $R$), and for each the proposition true just after it and after whatever follows
+    it. Being true at a single isolated index, it is continuous. In the version over Cantor
+    space its value there is the sequence that is constantly true, and shifts leave this
+    unchanged; in the others $H_0$ sees only itself.
+  split-proposition-somewhere:
+    when: {construction: cantor}
+    text: >-
+      The object $H_0$ admits every sequence of truth values. Take one that alternates. After
+      any shift a further one makes it true and another makes it false.
+  finite-extension-properties-everywhere:
+    when: {construction: cantor}
+    text: >-
+      At every object every set of tuples is the actual extension of some entity, and identity
+      is literal.
+  infinitely-many-propositions-everywhere:
+    when: {construction: cantor}
+    text: >-
+      At $H_0$ the propositions are all sequences of truth values. Every other object has an
+      independent choice for each arrow to a copy of $H_0$, or, at $S$, for the infinitely
+      many open and closed parts of Cantor space.
 settings: {construction: sequence}
 sigma_scope: any Σ
 arguments:
@@ -39,24 +84,72 @@ arguments:
   fails: [necessary-barcan-t]
   writeup: tower-of-paired-observations
   text: >-
-    In the tower and its independent copies all lower sites have dense
-    single entries with single or empty residuals. The tower remains
-    accessible with its repeated-child obstruction to Barcan.
+    At every object, a relation with an instance somewhere is entailed by one with a single tuple at a single isolated place, and after any arrow that relation still has a single tuple or none. The object $S$ is $R$ or can be reached from it, and the Barcan Formula fails there, because of the exits whose left and right indices coincide.
 - id: restoration
   when: {construction: predecessor}
   choice: uses
   holds: [barcan-r]
   writeup: tower-of-paired-observations
   text: >-
-    Every independent copy is surjective by a single edit. A predicate
-    necessarily accepting all current arguments is full there and hence
-    full at the copied observation by convergence of whole values.
+    Every entity of an object reached by one of the new exits is the value there of an entity of $R$, since the value at one new exit can be changed freely. So a property that everything at $R$ necessarily has holds of everything after each new exit. By convergence it also holds of everything after the exit from $S$ that these approximate.
 - id: cantor-component
   when: {construction: cantor}
   choice: uses
   fails: [necessary-atoms-are-self-atoms-t, necessary-atomicity-t]
   writeup: paired-cantor
   text: >-
-    At S the Cantor summand has no minimal nonempty clopen subset.
-    An atom on the other summand becomes the constantly true sequence
-    at the shift site, where a single time splits it.
+    At $S$, no proposition confined to the exits indexed by Cantor space is an atom, since every nonempty open and closed set can be divided. The proposition true just at the exit with the added isolated index is an atom, but at $H_0$ it becomes the sequence that is constantly true, which can be divided.
+- id: omitted-late-index
+  when: {construction: [sequence, predecessor]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - countable-boolean-completeness-t
+  text: >-
+    For each $n$ let $p_n$ be the proposition true just after the exit from $S$ to $H_0$ with
+    index $2n$; at $R$ let it be true also at the new exits that approximate this one. The $p_n$
+    form a countable family. An upper bound $z$ is true at every even index, hence by continuity
+    at $\infty$, and hence at all large enough indices. Make $z$ false at one large odd index,
+    and at $R$ also at the new exits that approximate it. The result is a smaller upper bound.
+    So the family has no least upper bound.
+- id: omitted-nearby-exit
+  when: {construction: cantor}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - countable-boolean-completeness-t
+  text: >-
+    Fix an exit $e$ from $S$ to $H_0$ with infinitely many isolated copies among the exits from
+    $R$. These copies converge to $e$. Divide them into two infinite sets, and for each member
+    of the first take the proposition true just after that copy and the shifts that follow it.
+    An upper bound of this countable family is true after all these copies, hence by continuity
+    after $e$, and hence after all but finitely many of the copies in the second set. Making it
+    false after one of these gives a smaller upper bound. So the family has no least upper
+    bound.
+- id: settled-after-the-exits-of-s
+  when: {construction: cantor}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - mckinsey
+  text: >-
+    From $R$ one can go to $S$ and from there to $H_0$. The values there of an entity of $S$ are
+    constant sequences, which the shifts leave unchanged. So after this arrow every proposition
+    of $R$ is settled: it is necessary or its negation is. If it is necessarily possible, it is
+    therefore possibly necessary.
+- id: infinitely-many-exits
+  when: {construction: [sequence, predecessor]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    At $S$ and at $R$ a proposition may be true at any finite set of the exits with finite index
+    and false elsewhere, so there are infinitely many propositions. Every set of tuples is the
+    actual extension of some entity there, in particular the set of the properties of
+    propositions with finite extension. So no finite property has every proposition as an
+    instance.

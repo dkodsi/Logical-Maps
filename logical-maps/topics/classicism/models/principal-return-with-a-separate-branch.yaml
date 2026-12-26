@@ -15,7 +15,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   Based on [[principal-entrances-with-an-ultrafilter-return]]: a root with one entrance to a
   site, which returns to an ultrapower of the root. That return makes every inextensible
@@ -52,13 +52,102 @@ arguments:
   fails:
   - necessary-rigid-power-r
   writeup: rigidity-under-returns
-  text: Independent rows give all joins and weakly rigid copies at the root. Moving omissions exclude
+  text: Since the extensions at $R$ and $S$ are independent, there are all joins and weakly rigid copies at the root. Moving omissions exclude
     infinite inextensible extensions. The independent branch witnesses failure of Rigid Power.
   when:
     construction: limit
+- id: omission-at-the-return
+  when: {construction: signature}
+  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - finite-inextensibility-r
+  writeup: maximalist-entrances-and-returns
+  text: >-
+    Let $F$ be inextensible at $R$, with extension $E$. The extension of $F$ at $S$ is included
+    in the image of $E$ under the entrance, since the relation with that image as its extension
+    at $S$, and full otherwise, necessarily holds of each member of $E$. Suppose $E$ is
+    infinite, and let $x_1,x_2,\dots$ be different members. At $S$ take the relation that has
+    every tuple in its extension and whose return is given at index $i$ by the relation of $R$
+    that leaves out just $x_i$ from its actual extension. Every member of $F$ at $S$ is the
+    image of a fixed member of $E$, which is left out at one index at most, so it necessarily
+    has this relation. But after the return $F$ holds of the class of the sequence
+    $x_1,x_2,\dots$, and this relation does not. So $F$ is not weakly inextensible at $S$,
+    against the assumption. Nothing here depends on the separate branch.
+- id: present-truth-at-the-root
+  when: {construction: limit}
+  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - strong-actuality
+  writeup: maximalist-entrances-and-returns
+  text: >-
+    Let $w$ be the proposition true at $R$ now, and with nothing in its other two components. It
+    is true, and it entails every proposition true at $R$. At $S$ its image is false now and
+    returns, at every index, to $w$ itself. Of any sequence of propositions of $R$, almost all
+    are true now or almost all are false now, so the image of $w$ entails every proposition of
+    $S$ or its negation. On the separate branch the image of $w$ is bottom. After a return the
+    same situation recurs in the ultrapower. So $w$ is a strong atom.
+- id: infinitely-many-exits-of-the-fan
+  when: {construction: limit}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    The values at the numbered exits of the fan are independent, so there are infinitely many
+    propositions at $R$. Every set of tuples is the actual extension of some entity of $R$, in
+    particular the set of the properties of propositions with finite extension. So no finite
+    property has every proposition as an instance.
+- id: orders-on-the-two-parts
+  when: {construction: limit}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  text: >-
+    At each type choose a well-order of the domain at $R$, one of the domain at $S$, and a
+    relation of the first object of the fan that is necessarily a well-order there;
+    [[limit-fan]] has one, by its recorded argument for Modal Well-Ordering. The three parts of
+    an entity of $R$ are independent, so together these give an entity. It is a well-order at
+    $R$, at $S$ and along the separate branch. After a return one has the corresponding entity
+    of the ultrapower, so the same holds there and later, by the theorem of Łoś.
 meets:
-  signature: At the root keep the current extension, its entrance row and an independent value on the
-    separate branch. The site returns through an ultrapower of the root. Evaluate at the root.
+  signature: >-
+    An entity of the root has an extension there, a second extension at the entrance, and an
+    independent value on the separate branch. The site returns to an ultrapower of the root. The
+    model is evaluated at the root.
+  one-individual:
+    when: {construction: limit}
+    text: >-
+      There is one individual at every stage.
+  dead-end-arrows-everywhere:
+    when: {construction: limit}
+    text: >-
+      The object $T$ at the end of the fan sees only itself. It can be reached from $R$ along
+      the separate branch, and from $S$ by returning first. After a return the same holds in
+      the ultrapower, in which $T$ is unchanged, its domains being finite.
+  fewer-propositions-after:
+    when: {construction: limit}
+    text: >-
+      The object $T$ at the end of the fan sees only itself and has two propositions. At $R$
+      there are infinitely many, since the values at the numbered exits of the fan are
+      independent.
+  boundedly-many-propositions-somewhere:
+    when: {construction: limit}
+    text: >-
+      The object $T$ at the end of the fan sees only itself and has two propositions. Take
+      $n=2$.
+  disjoint-persistent-propositions:
+    when: {construction: limit}
+    text: >-
+      Take the proposition true only after the first numbered exit of the fan, and the one
+      true only after the second. The value at the limit is false in both cases. Each of these
+      exits leads to an object that sees only itself.
 definition: >-
   There are a root $R$, a site $S$ and an old model on a separate branch, whose domain at type
   $\tau$ is $K_\tau$. At a relational type, an entity of the root is a triple $(P,Q,a)$: any

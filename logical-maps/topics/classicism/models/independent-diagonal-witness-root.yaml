@@ -63,6 +63,19 @@ meets:
       At the root use its single-coordinate action on the whole supported domains.
       The traces include all clopens and the shifted evaluation tables extend by
       empty rows at proper descendants.
+  one-individual: >-
+    There is one individual at every object.
+  no-atoms-anywhere:
+    when: {construction: homogeneous}
+    text: >-
+      A proposition true at a point of some cluster is true throughout a clopen neighbourhood of it
+      there. Restricting it to a smaller clopen set in that cluster, and making it false elsewhere,
+      gives a stronger proposition that is not $\bot$; it is admitted, with a larger number $b(u)$
+      at that node.
+  split-proposition: >-
+    The proposition true, in every cluster that is a Cantor space, at the points whose first digit
+    is 0, and at no single-point cluster. From any arrow one can go on to such a cluster below, and
+    there to points of both kinds.
 arguments:
 - id: cluster-laws
   choice: uses
@@ -94,3 +107,43 @@ arguments:
     each cluster by density. A true universal sentence therefore holds everywhere.
     Each false one has a counterexample at the designated constants on its own
     child cone.
+- id: lost-and-regained
+  when: {construction: mixed}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [irrecoverability]
+  text: >-
+    Let $p$ be the proposition true throughout the root's cluster and, in every other cluster that
+    is a Cantor space, at the points whose first digit is 0, and false elsewhere. It is admitted:
+    each transport depends on the first digit in each cluster. For Irrecoverability there would have
+    to be an occurrence of $p$ whose every truth is still possible whenever $p$ has been lost and
+    regained. At any occurrence of $p$ take the truth $q$ that is true just in the cluster then
+    occupied. Go on to a child that is a Cantor cluster, first to a point with first digit 1, where
+    $p$ is false, and then to one with first digit 0, where $p$ is true again. Nothing leads back
+    from there to the earlier cluster, so $q$ is impossible.
+- id: two-single-children
+  when: {construction: mixed}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [self-atoms-are-atoms-t]
+  text: >-
+    Let $p$ be true at two single-point children of the root and nowhere else. From a point other
+    than these two $p$ is not true, and at either of them its transport is true at that point only,
+    which is an atom there. So $p$ is a self-atom. It is not an atom, since the proposition true at
+    just one of the two children is admitted and entails it.
+- id: infinitely-many-propositions
+  when: {construction: mixed}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-t]
+  text: >-
+    At a point of a Cantor cluster no truth entails every truth: given a truth, one false at some
+    other points of a clopen neighbourhood is stronger. So by [[finitely-many-truths]] the Axiom of
+    Infinity (type $t$) holds there. At a single point suppose instead that the number of
+    propositions were finite. Transports are restrictions to subtrees and take the propositions
+    there onto those of any later point, so the property that every proposition has is weakly rigid,
+    and by [[internally-finite-rigid-power]] it would be necessary that the number of propositions
+    is finite. But the point has a Cantor cluster among its children.

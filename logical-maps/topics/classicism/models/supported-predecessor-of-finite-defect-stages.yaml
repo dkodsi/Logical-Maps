@@ -42,3 +42,29 @@ arguments:
 group: extensions-of-finite-defect-stages
 settings:
   extension: supported
+meets:
+  fixed-infinite-individuals:
+    when: {extension: supported}
+    text: >-
+      The individuals at every object are the natural numbers, and every arrow fixes them.
+  infinitely-many-individuals-everywhere:
+    when: {extension: supported}
+    text: >-
+      The individuals at every object are the natural numbers.
+  one-individual:
+    when: {extension: [words, trees]}
+    text: >-
+      There is a single individual at every object, by definition.
+  finite-extension-properties-everywhere:
+    when: {extension: supported}
+    text: >-
+      The property that holds, at every arrow, of the properties with finite extension there
+      depends only on the target of the arrow and is invariant under all the symmetries, at $R$
+      as at the stages. Identity is literal.
+  full-continuum-everywhere:
+    when: {extension: supported}
+    text: >-
+      For each set $A$ of natural numbers take the property of individuals with extension $A$ at
+      every arrow. The symmetries fix all individuals, so they fix all these properties, and
+      every set of $k$-tuples of them is the extension of an admitted relation, with an empty
+      pin.

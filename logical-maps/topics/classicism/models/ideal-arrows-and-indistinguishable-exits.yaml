@@ -39,6 +39,29 @@ settings:
     arrows to $D$. The model is evaluated at $A$. The constants of Σ denote the top element of
     their types.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    An extension that is the same at all arrows to a given object satisfies both conditions.
+  codomain-intensions: >-
+    Such an extension satisfies both conditions.
+  one-individual: >-
+    There is one individual at every object.
+  directed-arrows-everywhere: >-
+    Follow both arrows by ideal arrows to one object, with labels chosen so that the sums agree.
+  comparable-arrows-everywhere: >-
+    An ideal arrow is obtained from any arrow out of the same object by following that arrow with a
+    suitable ideal one. Of the ordinary arrows, all come after the identity, and the two from $B$ to
+    $D$ are exchanged by the loop at $D$.
+  finite-extension-properties-everywhere: >-
+    The entity that holds, at every arrow to the object in question, of just the entities with
+    finite extension there, and of nothing at arrows to other objects, satisfies both conditions.
+  infinitely-many-propositions: >-
+    “The arrow is ideal and coordinate $n$ of its label is 0”, for each $n$.
+  infinitely-many-propositions-everywhere: >-
+    “The arrow is ideal and coordinate $n$ of its label is 0”, for each $n$.
+  split-proposition: >-
+    “The arrow is ideal and coordinate 0 of its label is 0”: every arrow is followed by ideal arrows
+    of both kinds.
 arguments:
 - id: construction
   choice: uses

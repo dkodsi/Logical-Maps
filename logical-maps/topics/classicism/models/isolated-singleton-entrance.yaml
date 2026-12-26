@@ -43,8 +43,7 @@ settings:
 
       The evaluation point is the identity arrow of $L$. Every constant of Σ is relational
       and denotes the top element of its type.
-sigma_scope: All finite relational arities, including arity zero, over arbitrary admitted argument types;
-  all purely relational signatures, with nonlogical symbols interpreted by top.
+sigma_scope: any Σ all of whose constants are relational
 arguments:
 - id: construction
   choice: uses
@@ -59,3 +58,58 @@ arguments:
   text: The isolated entrance has vanishing actuality, ND-necessity of truths and unrestricted current
     choice, while a reachable object witnesses failure of inextensible comprehension despite weak rigid
     comprehension throughout the action.
+meets:
+  finite-extension-properties-everywhere: >-
+    The property of properties that holds, at each arrow, of exactly those with finite extension
+    at its target depends only on the target and is closed under the symmetries, so it is in the
+    domain; and the haecceity of each entity is in the domain, so identity is literal at the
+    identity arrow.
+  invariant-codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under
+    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
+    is in the domain, so identity is literal.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    individuals.
+  symmetric-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    individuals.
+  actual-world-isolated: >-
+    The proposition true only at the identity arrow of $L$ is in the domain, $L$ having no other
+    symmetry, and no arrow leads back to $L$.
+  sigma-top: >-
+    Every constant of Σ is relational and denotes the top element of its type.
+  split-proposition: >-
+    The proposition that one is at $L$ or $E$. It is true at the identity arrow, and from $E$ or
+    $O$ one can go to either of $E$ and $O$.
+  recurrent-proposition: >-
+    The proposition that one is at $L$ or $E$. It is true at the identity arrow, and from $E$ or
+    $O$ one can go to either of $E$ and $O$.
+  comparable-on-finite-sets: >-
+    Let $h,h'$ be arrows out of one object and $N$ a finite set of its individuals. If $h$ is an
+    identity or a permutation of $O$ then $h'=(h'\circ h^{-1})\circ h$, and likewise for $h'$.
+    Otherwise the values of $h$ and $h'$ are all natural numbers, and the injection sending
+    $h(x)$ to $h'(x)$ for $x\in N$ extends to an injection $m$ from the target of $h$ to that of
+    $h'$ whose values are natural numbers; $m\circ h$ agrees with $h'$ on $N$.
+  comparable-on-finite-sets-everywhere: >-
+    Let $h,h'$ be arrows out of one object and $N$ a finite set of its individuals. If $h$ is an
+    identity or a permutation of $O$ then $h'=(h'\circ h^{-1})\circ h$, and likewise for $h'$.
+    Otherwise the values of $h$ and $h'$ are all natural numbers, and the injection sending
+    $h(x)$ to $h'(x)$ for $x\in N$ extends to an injection $m$ from the target of $h$ to that of
+    $h'$ whose values are natural numbers; $m\circ h$ agrees with $h'$ on $N$.
+  finitely-many-individuals-somewhere: >-
+    $L$ has one individual.
+  infinitely-many-individuals-eventually-everywhere: >-
+    From every object one can go to $E$, which has infinitely many.
+  finitely-many-propositions-everywhere: >-
+    A symmetric, finitely pinned proposition holds of two arrows alike if they are both arrows
+    into $E$, both injections into the natural numbers of $O$, or both permutations of $O$
+    fixing $d$, since on a finite set (which at $O$ may be taken to contain $d$) two arrows of
+    one kind differ by a symmetry of the target. So there are at most three kinds of arrow out
+    of any object, counting the identity of $L$, and at most eight propositions.
+  boundedly-many-propositions: >-
+    A symmetric, finitely pinned proposition holds of two arrows alike if they are both arrows
+    into $E$, both injections into the natural numbers of $O$, or both permutations of $O$
+    fixing $d$, since on a finite set (which at $O$ may be taken to contain $d$) two arrows of
+    one kind differ by a symmetry of the target. So there are at most three kinds of arrow out
+    of any object, counting the identity of $L$, and at most eight propositions.

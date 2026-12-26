@@ -50,8 +50,27 @@ arguments:
   - necessary-axiom-of-infinity-e
   fails:
   - necessary-intensional-choice-r
-  text: Compare the selector at the predecessor with a proposed necessary selector at the switches. The
-    latter would have to distinguish both sides of arbitrarily many fresh pairs.
+  text: >-
+    *Intensional Choice* fails at $R$. Let $P$ hold there of $a$ at $R$ and at each $T_n$ of the
+    two individuals marked there. Exchanging marked pairs does not change it. If $Y$ entailed
+    $P$ and necessarily had exactly one instance, it would hold at each $T_n$ of just one of the
+    two, and the exchange at any one world $T_n$ would change it; but it must be unchanged by
+    the exchanges outside some finite set. It holds at $U$. Let $P$ be necessarily instantiated
+    at $U$, and let $N$ be the number that the condition on entities of $U$ gives for it. Choose
+    one instance at $U$ and one at $R$. At $T_n$ take any instance; its finite support may
+    contain marked members of $D_m$ with $N\le m\le n$, but some permutation of $D_m$ that fixes
+    the support of $P$ there moves them to unmarked ones. So there is an instance whose support
+    avoids these pairs, and the property $Y$ whose only instance at each $T_n$ is one so chosen
+    satisfies the condition with the same $N$. *Transversal Choice* holds at $U$, since every
+    set of tuples is an actual extension there. *.3*: of any two worlds one sees the other.
+    *Strong Atomicity*: at every world, for any one world seen and one tuple there, the relation
+    that holds of that tuple at that world and of nothing at any other is admitted. After an
+    arrow it is again such a relation, or it is empty; so it is a strong atom, and every
+    relation that is not empty is entailed by one. *Barcan at $t$*: the conditions restrict only
+    the tuples, so every set of worlds seen is a proposition, and every proposition of a later
+    world is the image of one of the present world. *The Axiom of Infinity at $e$*: there are
+    infinitely many individuals everywhere, and the property of having a finite extension is
+    admitted, being unchanged by all the permutations.
 - id: case-line
   when:
     end:
@@ -63,6 +82,13 @@ arguments:
   holds:
   - axiom-of-infinity-t
   - necessary-grz
+  text: >-
+    Every set of worlds seen from $U$ is a proposition, so there are infinitely many, and since
+    every set of propositions is an actual extension at $U$ the Axiom of Infinity holds there at
+    type $t$. For Grz let $p$ be true at a world $w$. The worlds that $w$ sees and at which $p$
+    is true include a last one: if some $T_m$ is among them take the least such $m$; otherwise
+    take $R$ if $p$ is true there, and $w$ itself if not. From that world $p$, once false, stays
+    false. This holds at every world, so Grz is necessary.
 - id: case-cluster
   when:
     end:
@@ -74,3 +100,19 @@ arguments:
   holds:
   - second-order-analytic-necessitism
   - necessary-axiom-of-infinity-t
+  text: >-
+    Every world sees the infinitely many worlds of the cluster, and every set of worlds seen is
+    a proposition. So there are infinitely many propositions everywhere, and as the property of
+    having a finite extension is admitted the Axiom of Infinity at type $t$ is necessary.
+    *Second-Order Analytic Necessitism.* At type $e$ let the labels be the members of $A$, which
+    are continuum many. At each relational type let the label of a set of worlds of the cluster
+    be the relation that is universal at those worlds and empty at all others. Labels are the
+    same at every world, different labels stay different, since every world sees the whole
+    cluster, and all the permutations and exchanges fix them. So for any relation in the
+    metatheory between labels there is an entity whose extension at every world consists of
+    exactly the tuples so related; it is rigid. Take disjoint sets of labels for the natural
+    numbers and for their sets, and relations of this kind for the number structure and for
+    membership. The property that holds, at every world, of exactly these entities of a given
+    arity on the labelled numbers and sets is again of this kind, and it represents every
+    relation on the structure. So there is, at every type, a structure that is necessarily a
+    real number structure, with represented powers of every arity.

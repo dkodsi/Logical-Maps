@@ -37,6 +37,57 @@ settings:
   limit: clock
 meets:
   internal-terminal: At the extra exit the loops, individuals and relations are internal to the ultrapower.
+  split-proposition:
+    when: {limit: clock}
+    text: >-
+      At the numbered arrows, true when the loop at $T$ is an even number; at the limit
+      arrow, its class, true when the loop at $T^*$ is even in the ultrapower. Every arrow
+      is followed by an arrow to one of these sinks, and there adding one changes the truth
+      value.
+  recurrent-proposition:
+    when: {limit: clock}
+    text: >-
+      The proposition described under split-proposition, made true at the identity as well.
+  finitely-many-propositions-somewhere:
+    when: {limit: quotient}
+    text: >-
+      $T$ has only its identity as a loop, so it has two propositions.
+  boundedly-many-propositions-somewhere:
+    when: {limit: quotient}
+    text: >-
+      $T$ has two propositions and sees only itself.
+  disjoint-persistent-propositions:
+    when: {limit: quotient}
+    text: >-
+      The propositions true just at the numbered arrow of index 1, and just at that of index
+      2; both are false at the limit. Nothing but the arrow itself comes after either.
+  crossing-persistent-propositions:
+    when: {limit: quotient}
+    text: >-
+      The propositions true just at the numbered arrow of index 1, and just at that of index
+      2; both are false at the limit. Nothing but the arrow itself comes after either.
+  fewer-propositions-after:
+    when: {limit: quotient}
+    text: >-
+      $T$ sees only itself and has two propositions; $W$ has infinitely many.
+  finitely-many-propositions-after-an-arrow:
+    when: {limit: quotient}
+    text: >-
+      Any numbered arrow: $T$ has two propositions.
+  real-number-structure-of-propositions-possible:
+    when: {limit: quotient}
+    text: >-
+      At $W$ every actual extension is available, and for each set of indices there is a
+      proposition true at just the numbered arrows with an index in it, its value at the
+      limit being then determined.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object. At the limit sink it
+    is the class of the sequence of such propositions at $T$; at $W$ and $V$ it is false at
+    every other arrow.
+  unique-retractions-everywhere: >-
+    Nothing returns to an earlier object, and the only loops besides identities are natural
+    numbers, or elements of their ultrapower, under addition. So only an identity arrow has a
+    left inverse.
 sigma_scope: any Σ
 arguments:
 - id: construction
@@ -75,3 +126,36 @@ arguments:
     relation at the intermediate site by realizing its current tuples and their representatives
     simultaneously. Changing one coordinate leaves the quotient unchanged, giving exact images
     at the individual terminal sites too.
+- id: nonstandard-numerals
+  when: {limit: clock}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - arithmetic-necessitism
+  text: >-
+    The instance at type $e$ fails. At every object there are infinitely many individuals, and
+    the numbers satisfy the Peano conditions: at $W$, $V$ and $T$ because every actual
+    extension is available, so that the numbers are exactly the numerals; and at $T^*$ by
+    Łoś's theorem. So the antecedent holds. But the number property $\mathbb N_e$ is not
+    rigid. At $V$ the numbers are the numerals $\bar n$. At $T^*$ the class $d$ of the
+    sequence of numerals $\bar 1,\bar 2,\bar 3,\ldots$ at $T$ is also a number, and it differs
+    from every $\bar n$. Let $X$ be the entity at $V$ whose extension is everything at every
+    arrow, except that it does not hold of $d$ at the limit arrow or that arrow followed by
+    any loop. This is admitted: it is internal at $T^*$, and the values at $V$ are
+    unrestricted. Every number at $V$ necessarily has $X$, but the number property does not
+    entail $X$. So its transport to $V$ is not weakly inextensible.
+- id: order-in-the-ultrapower
+  when: {limit: quotient}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  text: >-
+    At each type, choose a well-order of the domain at each of $W$, $V$ and $T$. Take the
+    relation at $W$ whose extension is the chosen order at the identity, at $h$ and at every
+    numbered arrow. Its value at the limit is then the class of the constant sequence of the
+    order at $T$. By Łoś's theorem it satisfies at $T^*$ the condition for being a well-order,
+    the properties considered there being the internal ones. So the relation is necessarily a
+    well-order.

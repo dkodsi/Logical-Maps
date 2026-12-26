@@ -98,8 +98,27 @@ arguments:
   - necessary-finite-weak-inextensibility-r
   - necessary-atomlessness
   - modal-well-ordering-r
-  text: Use shifts at the paired site and compute the effect of any added letters or entrance on the
-    images. The ordinal expansion preserves the pure theory.
+  text: >-
+    *□Finite Weak Inextensibility.* Let $F$ have infinitely many instances, and let $j$ be a
+    priority above the bound for $F$. One can choose instances $b_n$ such that each tuple
+    becomes $b_n$ after $H_{j,n}$ for only finitely many $n$: if $R_j$ takes the instances of
+    $F$ to infinitely many tuples, choose the $b_n$ so that these are distinct; if not, choose
+    them among infinitely many taken to one tuple $u$, with $b_n$ different from what $u$
+    becomes after $H_{j,n}$. Let $X$ hold of everything, except that it does not hold of $b_n$
+    when, after cancelling matched entrances and returns, just $H_{j,n}$ is left, the moves
+    since then have total shift zero and fix the finitely many points that may matter, and no
+    return has gone unmatched and no sentence letter has occurred. Then everything necessarily
+    has $X$: remove from the tree of paths, wherever nothing is left after cancelling, the
+    finitely many $H_{j,n}$ after which the tuple is $b_n$ or the points provided for are too
+    few. But after $H_{j,n}$ with $n$ arbitrary, $F$ still holds of $b_n$. With the ordinal
+    entrance the argument at the evaluation point is that of
+    [[ordinal-priority-cofinite-full]]. *□Atomlessness.* Take a control pair on which a given
+    entity $X\ne\bot$ does not depend, and the proposition that its members have been
+    exchanged an even number of times. The move that exchanges them leaves $X$ unchanged and
+    reverses this proposition, so if one of the two parts of $X$ were $\bot$, both would be.
+    With the ordinal entrance, at the evaluation point, split infinitely many columns, or an
+    open set of exits, into two. *Modal Well-Ordering.* Every set of tuples may be used at
+    every path, so take a well-order of each domain and use it throughout.
 - id: case-lower-ordinal
   when:
     entrance:
@@ -111,6 +130,11 @@ arguments:
   writeup: shifted-pairs-and-ordinal-entrances
   holds:
   - necessary-axiom-of-infinity-e
+  text: >-
+    The individuals are the natural numbers at every object, and no arrow moves them. Every
+    set is an actual extension, so the standard numerals are all the finite cardinalities, and
+    none of them holds of the universal property. For the ordinal entrance, the passage to a
+    model in which the constants are independent keeps the truth values of all pure sentences.
 - id: case-lower
   when:
     entrance:
@@ -121,6 +145,9 @@ arguments:
   writeup: shifted-pairs-and-ordinal-entrances
   holds:
   - no-contingency-signature-r
+  text: >-
+    There is one object, and the constants denote entities that no arrow changes. So a closed
+    sentence has the same truth value after every path, and if true it is necessary.
 - id: case-glued
   when:
     entrance:
@@ -131,6 +158,13 @@ arguments:
   writeup: shifted-pairs-and-ordinal-entrances
   holds:
   - logical-necessity-r
+  text: >-
+    Let $P$ be a pure formula, with distinct constants in place of its free variables. Suppose
+    $P$ is true of some entities. Then the resulting sentence is true under some
+    interpretation of the constants, so its letter gives the constants values that make it
+    true. That letter is never omitted in testing necessity, so the sentence is possible.
+    Conversely, if the sentence is possible, the values of the constants after some path make
+    $P$ true, and since there is one object, $P$ is true of those entities now.
 - id: case-ordinal
   when:
     entrance:
@@ -146,6 +180,19 @@ arguments:
   - necessary-five-implies-two-hat-necessity
   - necessary-truth-implies-five-necessity
   - necessary-mckinsey
+  text: >-
+    *Grz* holds at the evaluation point. Let $p$ be true. If it is true at some exit, it has
+    there the same truth value after every path, so it is never lost. If not, take the least
+    priority at which it is true in infinitely many columns. After such a letter it is true,
+    and at each lower priority it is false in all but finitely many columns; after a letter at
+    which it is false, it is false for good. *What fails later.* After an exit one is at the
+    object of the version with infinitely many individuals, where some 5-necessary proposition
+    is not two-hat necessary, some truth is not 5-necessary, and McKinsey fails; these are
+    failures of closed pure sentences, so the three are not necessary at the evaluation point.
+    *Independence (signature Σ).* Every relational type is infinite. So for any finite set of
+    inequations of the kind in question there are values of the constants that satisfy them
+    all, and by compactness there is a model with the same true pure sentences in which all of
+    them are true.
 - id: case-lower-glued
   when:
     entrance:
@@ -159,3 +206,24 @@ arguments:
   - five-implies-two-hat-necessity
   - truth-implies-five-necessity
   - mckinsey
+  text: >-
+    *A 5-necessary proposition that is not two-hat necessary.* Let $s$ be the total shift of
+    the moves so far, and let $Y$ be the property that holds of every proposition when
+    $s\le0$, and when $s>0$ of exactly the propositions that can be given without reference to
+    the single point at position $s$, to which position $0$ has been moved. Some proposition
+    always fails to be of this kind, so the proposition $P$ that every proposition has $Y$ is
+    true just when $s\le0$. *$P$ is 5-necessary.* For a proposition $z$, take whole pairs and
+    single points that include all those on which $z$ depends, and let $q$ say that the total
+    shift is zero, that these points are where they were, and that no entrance is unmatched.
+    It is true. Where it is ND-possible, no entrance is unmatched and none of these points
+    have been merged; so none from position $0$, where all points are in pairs, has gone to a
+    single point, and $z$ has $Y$. So $Yz$ is two-hat necessary, hence 5-necessary, for every
+    $z$; and the Barcan principle holds for 5-necessity. *$P$ is not two-hat necessary.* A
+    move with shift one that merges nothing makes $P$ false. For any truth $q$ before it and
+    any truth $r$ after it, some move with shift minus one makes $q$ true again and leaves $r$
+    possible: it sends the single point at position $1$ into a pair on which $r$ does not
+    depend. *A truth that is not 5-necessary, and McKinsey.* Let $a$ be the move that
+    exchanges the members of one control pair and changes nothing else. That $p$ is true both
+    now and after $a$ defines an S5 operator, since $a\circ a=1$. The truth that the members
+    of this pair have been exchanged an even number of times does not satisfy it. A further
+    move always reverses its truth value, so it is never settled.

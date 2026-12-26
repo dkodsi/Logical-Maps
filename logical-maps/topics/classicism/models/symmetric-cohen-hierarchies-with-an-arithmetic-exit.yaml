@@ -59,7 +59,20 @@ settings:
   construction: infinite
 meets:
   symmetric-clusters: Use conditional flips at each site and a bijection between the individual domains.
-sigma_scope: Every set-sized signature Σ, with fixed individual names and relational names top. In the infinite setting both arithmetic counterinstances occur at e and t. With one individual they occur at t.
+  one-individual:
+    when: {construction: singleton}
+    text: >-
+      There is one individual at every world.
+  split-proposition: >-
+    The proposition paired with the generic bit $d_i$ of the target, for some set $i$ of numbers of
+    the target, and true throughout the source. After every arrow there are later target worlds at
+    which $d_i$ is true and later ones at which it is false.
+  no-atoms-anywhere: >-
+    In each algebra a nonzero value is divided by a bit on which it does not depend. At a target
+    world this divides every possible proposition. At a source world a proposition possible in the
+    source is divided in its first component, and one possible only in the target is divided in its
+    second.
+sigma_scope: any Σ
 arguments:
 - id: clusters
   by: OpenAI Codex, prompted by Daniel Kodsi, combining the symmetric cluster constructions of GPT-6.3 Astra

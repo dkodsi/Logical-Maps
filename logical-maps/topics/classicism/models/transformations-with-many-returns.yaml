@@ -28,13 +28,10 @@ settings:
     There is one object. Its arrows are all functions from the natural numbers to the natural
     numbers, composed as functions. Evaluate at the identity function.
   individuals: singleton
-  sigma:
-    text: >-
-      Every individual name denotes the sole individual and every relational name denotes
-      the top element of its type, so no sentence of Σ is contingent.
-sigma_scope: any Σ
+  sigma: top
 arguments:
 - id: construction
+  when: {sigma: top}
   choice: uses
   holds:
   - necessary-rigid-comprehension-r
@@ -45,6 +42,51 @@ arguments:
   text: Taking direct images at each arrow gives rigid copies. The identity singleton pulls back along
     successor to a set of several left inverses and therefore splits.
 meets:
+  nonidentity-arrow: The successor function.
+  nonidentity-isomorphism: The transposition of $0$ and $1$.
+  returning-arrow: >-
+    The successor function, since the predecessor function comes after it to give the identity.
+  noninvertible-retracted-arrow: >-
+    The successor function, which has a left inverse and is not surjective.
+  separated-retractions: >-
+    Left inverses $g$ of the successor function can take any value at $0$, and the proposition
+    $\{g:g(0)=0\}$ separates those that take the value $0$ from the others.
+  unretracted-arrow: The constant function $0$, which is not injective.
+  irreversible-arrow: >-
+    The constant function $0$: every arrow after it is a constant function, so never the identity.
+  nonepic-arrow: >-
+    The constant function $0$: two different functions with the same value at $0$ give the same
+    arrow after it.
+  fixed-arrow: >-
+    The constant function $0$, fixed by every function that sends $0$ to $0$.
+  directed-arrows: >-
+    Any two arrows followed by the constant function $0$ give that constant function.
+  directed-arrows-everywhere: >-
+    There is one object, and any two arrows followed by the constant function $0$ give that constant
+    function.
+  incomparable-arrows: >-
+    Take two functions $h,h^{\prime}$ such that each identifies some pair of numbers which the other
+    does not. A function $m\circ h$ identifies every pair that $h$ does.
+  incomparable-free-arrows: >-
+    Take two surjections each identifying some pair which the other does not. Neither is a left
+    multiple of the other, since $m\circ h$ identifies every pair that $h$ does; and $m\circ h=h$
+    with $h$ surjective gives $m=1$.
+  free-nonepic-composite: >-
+    Let $h$ be the successor function and $j\ne j^{\prime}$ two of its left inverses. Then $j\circ
+    h=j^{\prime}\circ h=1$, which is fixed only by $1$.
+  split-proposition: >-
+    The proposition $\{h:h(0)=0\}$: after any $h$ a further function can send $h(0)$ to $0$, and
+    another can send it to $1$.
+  recurrent-proposition: >-
+    The proposition $\{h:h(0)=0\}$ contains the identity. After any $h$ in it, the constant function
+    $1$ leads outside it, and the constant function $0$ then leads back into it.
+  recurrent-arrow-colouring: >-
+    Let $c(h)=h(0)$. After any $h$ a further function can send $h(0)$ to any number. The model is
+    full, so the entities carried by $c$ are in the domain.
+  individuals-settled-for-analysis: >-
+    With one individual, clause (a). With an infinite set $D$ of individuals fixed by every arrow,
+    clause (b) if the sets of natural numbers inject into $D$, and otherwise clause (a), the model
+    being extensionally full.
   one-object-action-model: The arrows are a monoid at one object.
   infinitely-many-propositions: Take the singletons of distinct constant functions.
   infinitely-many-propositions-everywhere: Take the singletons of distinct constant functions. There

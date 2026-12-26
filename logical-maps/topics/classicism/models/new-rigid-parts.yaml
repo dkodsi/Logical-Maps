@@ -37,12 +37,43 @@ settings:
       ultrafilter on the positive integers.
 sigma_scope: any Σ
 meets:
-  free-return: Use one free ultrafilter on the positive integers for the two invariant entrance rows before and after the ordinary step.
+  free-return: >-
+    One free ultrafilter on the positive integers is used to compare the extensions at the two
+    sites, before and after the arrow between them.
+  boundedly-many-propositions: >-
+    There are 8 propositions at $W$, 32 at $V$ and 16 at $S$. Swapping individuals does not
+    affect truth values, and sequences of truth values are compared by an ultrafilter. Take
+    $n=32$.
+  finitely-many-propositions-everywhere: >-
+    There are 8 propositions at $W$, 32 at $V$ and 16 at $S$. Swapping individuals does not
+    affect truth values, and sequences of truth values are compared by an ultrafilter.
+  finite-extension-properties-everywhere: >-
+    At $W$ and at $S$ every set of tuples is the actual extension of some entity, and at $V$
+    every set with a finite support. The set of the properties with finite extension is fixed by
+    all swaps. Identity is literal.
+  infinitely-many-individuals-eventually-everywhere: >-
+    There are infinitely many individuals at $V$ and at $S$, and $V$ can be entered from $W$.
 arguments:
 - id: construction
   choice: uses
   fails:
   - necessary-rigid-power-r
   writeup: new-rigid-parts
-  text: At the later site choose one point of every pair. Its lack of finite support prevents the resulting
-    rigid part from coming from the earlier domain.
+  text: >-
+    At the later site take the property that holds there just of one chosen member of each pair. It is a rigid
+    subrelation of the image of a rigid property. Its extension has no finite support, so it is not the image
+    of any property of the earlier site. So the property of being a rigid subrelation has a new
+    instance after the arrow, and is not weakly inextensible.
+- id: individuals-at-the-root-and-the-sites
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-e
+  fails:
+  - infinity-e
+  text: >-
+    There is one individual at the root, so it is false there that there are at least two. At
+    $V$ there are infinitely many, and the set of properties with finite extension is the
+    extension of some entity, so no finite property has every individual as an instance. So the
+    Axiom of Infinity for individuals is possible, though the root has only one individual.

@@ -60,3 +60,51 @@ arguments:
   writeup: an-atomless-witnessed-tower-with-vicinity
   text: Reversible colour layers split every possible proposition while preserving Vicinity, witnessed
     possibilities and the failure of Tame Rigidity.
+- id: unused-constant
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [barcan-r, necessary-barcan-relational]
+  fails: [necessary-barcan-r]
+  text: >-
+    Let $G$ be an entity at $W_n$, pinned by a finite set $S$ of constants of $L$, that necessarily
+    holds of each entity at $W_n$ of the type of its argument. Take an arrow from $W_n$ to an
+    earlier level given by an interpretation $I$, and an entity $y$ of that type there. Choose a
+    constant $c$ of the type outside $S$, and let $I^{\prime}$ be like $I$ except that $c$ is
+    interpreted by $y$. The denotation of $c$ at $W_n$ is carried by $I^{\prime}$ to $y$, so $G$
+    holds of $y$ at $I^{\prime}$, and therefore at $I$. The arrows within a level change nothing. So
+    BF holds at every $W_n$ at every type. The arrow from $B$ to $D$ takes the relational entities
+    at $B$ onto those at $D$, since any entity at $D$, with any extension at $B$, makes an entity at
+    $B$; so BF is necessary at relational types. At type $e$ it fails at $B$: the property whose
+    extension is $\{b\}$ at $B$ and $\{0\}$ at $D$ holds necessarily of the only individual at $B$,
+    but there is another at $D$. As each instance has the same verdict at every $W_n$, it has it in
+    the ultraproduct.
+- id: levels
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-irrecoverability, necessary-vicinity]
+  text: >-
+    The levels are well-ordered, later arrows never return to a higher level, and any two points of
+    one level are connected by arrows both ways, which change nothing but the copy. The proposition
+    that the level present has not been left is admitted; from every point where it is true, any
+    point of the level can be reached, so every truth is still possible, and this is a vicinity. For
+    Irrecoverability, given a true $p$, go to an occurrence of $p$ at the lowest level where it
+    occurs. If from there $p$ is lost and regained, it is regained at the same level, where every
+    truth is possible again.
+- id: first-digit
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [axiom-of-infinity-e]
+  fails: [mckinsey, no-pure-contingency-r, pure-b-r]
+  text: >-
+    The proposition that the first digit of the copy is 0 is admitted, and from any point one can go
+    to copies of both kinds; this refutes McKinsey. The sentence that there are at least three
+    individuals is true at each $W_n$, which has infinitely many, and false at $B$ and $D$, which
+    have one and two, so it is a pure truth that is not necessary, and at $B$ not even possible. At
+    $W_n$ the entity that holds, at arrows within the level, of just the properties of finite
+    extension, and becomes $\bot$ at earlier levels, is admitted: changing digits carries finite
+    extensions to finite extensions, and no constants are needed to pin it. So the Axiom of Infinity
+    (type $e$) holds at each $W_n$. All these are matters of single sentences, true or false at
+    every $W_n$ alike, and so in the ultraproduct.

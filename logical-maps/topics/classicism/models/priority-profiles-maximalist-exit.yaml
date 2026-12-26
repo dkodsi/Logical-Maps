@@ -31,7 +31,7 @@ purpose: >-
   everything 5-necessary is two-hat necessary, nor everything two-hat necessary ND-necessary. Finite
   Weak Inextensibility holds together with Possibility+ (signature Σ), which the closed terms
   attached to entities provide.
-sigma_scope: Any fixed set-sized signature Σ. All relational arities, including zero.
+sigma_scope: any Σ
 arguments:
 - id: two-priorities
   choice: uses
@@ -129,3 +129,71 @@ arguments:
     relation. Priority omissions there give the finite bound, yet the
     unpaired individuals form an infinite inextensible property. The
     whole exit coordinate transfers both conclusions to the box tests.
+- id: kind-of-object
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  when:
+    terms: bare
+  fails:
+  - mckinsey
+  - analytic-necessitism
+  - modal-dot-two
+  text: >-
+    Let $p$ say that one is at a world of kind $W$: it is true at every arrow into $W$, whatever
+    its grade. There are arrows from each of the three objects to $W$ and to $V$. So $p$ is
+    necessarily possible and nowhere necessary, and the McKinsey axiom fails.
+
+
+    Priority $1$ is the least. Let $p$ be true at the grades $H_{1,n}$ with $n$ even, and false
+    at every other grade. After $H_{1,n}$ no later move changes the grade, so $p$ is then
+    necessary if $n$ is even and impossible if $n$ is odd. There are infinitely many columns of
+    each kind, so $p$ is possibly necessary and possibly impossible, contrary to .2.
+
+
+    At $W$ there is a real number structure of propositions. Its numbers can be the propositions
+    true at one finite priority only, and its reals the propositions true just at the priorities
+    $\omega+j$ for $j$ in some set of positive integers, every set of tuples of entities being
+    an actual extension. But every weakly inextensible relation is finite
+    ([[necessary-finite-weak-inextensibility-r|□Finite Weak Inextensibility]]), so no infinite
+    property is rigid, and there is no rigid real number structure. So Analytic Necessitism
+    fails at type $t$.
+- id: two-sinks
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    terms: terminals
+  fails:
+  - modal-dot-two
+  - modal-dot-three
+  text: >-
+    Every world sees every sink, and a sink sees only itself. The proposition whose extra data
+    are top at the first sink and bottom at the second is therefore possibly necessary and
+    possibly impossible, contrary to .2.
+
+
+    For .3, priority $1$ is the least. Let $p$ be true at the grades $H_{1,n}$ with $n$ even and
+    $q$ at those with $n$ odd, both false at all other grades and top at every sink. After
+    $H_{1,n}$ no later move changes the grade. So if $n$ is even $p$ is then necessary and $q$
+    is false, and if $n$ is odd it is the other way round. There are infinitely many columns of
+    each kind, so neither $\Box(\Box p\to q)$ nor $\Box(\Box q\to p)$ is true.
+meets:
+  no-atoms-anywhere:
+    when: {terms: bare}
+    text: >-
+      There are no extra data, so a proposition that is not bottom is true, at some priority,
+      in infinitely many columns; dividing these into two infinite sets divides the
+      proposition into two that are not bottom. This holds at each of the three objects.
+  one-individual:
+    when: {terms: [bare, terminals]}
+    text: >-
+      There is a single individual at each object, and at each sink that provides extra data.
+  finite-reachable-object:
+    when: {terms: terminals}
+    text: >-
+      Every type is finite at a sink. At $W$ take, for each $0<j<\omega_1$, the proposition
+      true just at the priority $j$, with bottom extra data. Those with $j$ finite serve as
+      numbers, and for each set $A$ of positive integers the proposition true just at the
+      priorities $\omega+j$ with $j\in A$ serves as a real; every set of tuples of entities is
+      an actual extension, so this gives a real number structure.

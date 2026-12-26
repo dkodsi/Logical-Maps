@@ -23,4 +23,28 @@ order:
 - free-loops-with-labelled-entrances
 - symmetric-exit-indices
 - a-free-word-entrance-with-finite-resolution-exits
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-propositions-somewhere: >-
+    The object $T$ has only its identity as a loop, so it has two propositions.
+  boundedly-many-propositions-somewhere: >-
+    The object $T$ has two propositions and sees only itself.
+  dead-end-arrow: >-
+    Every object has an arrow to $T$, whose only loop is its identity.
+  dead-end-arrows-everywhere: >-
+    Every object has an arrow to $T$, whose only loop is its identity.
+  finitely-many-propositions-after-an-arrow: >-
+    Any arrow to $T$: $T$ has two propositions.
+  fewer-propositions-after: >-
+    $R$ has at least three propositions, and $T$, which sees only itself, has two.
+  disjoint-persistent-propositions-somewhere: >-
+    At $S$, the propositions true just at one arrow to $T$, for two such arrows of finite
+    index. Nothing but the arrow itself comes after an arrow to $T$.
+  identity-singletons: >-
+    The proposition true just at the identity is admitted at each object: it is false at all
+    the other arrows, and permuting indices does not affect it.
+  unique-retractions-everywhere: >-
+    Only an identity arrow has a left inverse: nothing returns to an earlier object, and the
+    only loops besides identities are free words.
 arguments: []

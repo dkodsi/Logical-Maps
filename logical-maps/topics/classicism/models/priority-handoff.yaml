@@ -41,6 +41,53 @@ settings:
 sigma_scope: any Σ
 meets:
   terminal-handoff: Every priority history admits each listed exit to its designated terminal site.
+  one-individual:
+    when: {target: [stationary, range-gap, finite-image, finite-pair, infinite-pair]}
+    text: >-
+      Every object, exits included, has one individual.
+  disjoint-persistent-propositions:
+    when: {target: [finite-pair, infinite-pair]}
+    text: >-
+      One true at the second exit only, at every arrow there, and one true at the third exit
+      only. Exits are single arrows, never omitted in testing necessity.
+  dead-end-arrow:
+    when: {target: finite-pair}
+    text: >-
+      The second exit leads to a full one-world model, which sees only itself. It is one
+      arrow, never omitted in testing necessity.
+  split-proposition:
+    when: {target: new-individual}
+    text: >-
+      The proposition, false at every letter, whose component at the exit is that the arrow
+      goes to $E$. The exit can always be taken, and from either object of the model to
+      which it leads there are arrows to both.
+  recurrent-proposition:
+    when: {target: [new-individual, infinite-pair]}
+    text: >-
+      Let $p$ be actually true and true at every letter. With one new individual, let its
+      component at the exit be that the arrow goes to $E$; both objects there can always be
+      reached. With two integer exits, let $p$ be true at the even integers at each of those
+      two exits and false at the first exit. Then after every arrow at which $p$ is true, it
+      can be lost, and then regained, within one of the models to which the exits lead.
+  boundedly-many-propositions-somewhere:
+    when: {target: new-individual}
+    text: >-
+      At the exit: both objects of [[one-new-individual-upper-point]] have at most eight
+      propositions.
+  finitely-many-propositions-somewhere:
+    when: {target: new-individual}
+    text: >-
+      At the exit: the first object of [[one-new-individual-upper-point]] has at most eight
+      propositions.
+  full-continuum-everywhere:
+    when: {target: [stationary, finite-pair, infinite-pair]}
+    text: >-
+      Checked for tables compared in almost all columns. At the new object, and in each of
+      the models to which the exits lead, every set of tuples is an actual extension. At the
+      new object the propositions true just at the letters of finite priority in a given set
+      are continuum many. In each of the other models either every type is finite, or there
+      are infinitely many propositions and so at least continuum many properties of
+      propositions.
 arguments:
 - id: construction
   choice: uses
@@ -182,3 +229,83 @@ arguments:
   text: The group exits have a distinct proposition for each subset of the integers.
   when:
     target: infinite-pair
+- id: removable-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [boolean-completeness-t]
+  text: >-
+    Consider the property that holds of the propositions true at just one priority, a
+    successor ordinal, and false at every exit. Every set of propositions is an actual
+    extension, so there is such a property. An upper bound is true at every successor ordinal;
+    being constant from some priority on, it is true at all priorities from some countable
+    ordinal on, and at the identity. Make it false at one limit ordinal beyond that point. The
+    result is admitted, is still an upper bound, and is strictly below the first. So there is
+    no least upper bound.
+- id: joins-with-two-copies
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [countable-boolean-completeness-t]
+  fails: [necessary-countable-boolean-completeness-t]
+  when: {target: [finite-pair, infinite-pair]}
+  text: >-
+    A countable property of propositions has countably many instances, the finite
+    cardinalities being the standard ones. So some countable ordinal is a bound for all of
+    them, and the union of their truth values at each priority is constant from there on. At
+    the first exit a component is a single truth value, and at the other two it is an
+    arbitrary set of elements of the group. So the unions give a least upper bound. At the
+    first exit, in [[ordinal-priority-cofinite-full]], some instance of Countable Boolean
+    Completeness at type $t$ fails.
+- id: joins-with-a-new-individual
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-countable-boolean-completeness-t]
+  when: {target: new-individual}
+  text: >-
+    At the new object a countable property of propositions has countably many instances, so
+    some countable ordinal is a bound for all of them, and the union of their truth values at
+    each priority is constant from there on. The components at the exit take at most eight
+    values, and any set of them has a least upper bound. Together these give the least upper
+    bound. In [[one-new-individual-upper-point]] Boolean Completeness holds necessarily at
+    every type.
+- id: atomless-part-of-the-exit
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atomicity-t]
+  when: {target: range-gap}
+  text: >-
+    At the exit some proposition $c\ne\bot$ has no atom below it, since Atomicity at type $t$
+    fails there. The proposition that is false at every letter and has component $c$ at the
+    exit is not $\bot$. Any proposition below it is given by its component, which may be any
+    proposition of the other model below $c$; so no atom is below it.
+- id: least-true-priority
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-grz]
+  when: {target: finite-pair}
+  text: >-
+    At the new object let $p$ be true. If it is true at some exit, take that exit: at the
+    first exit its truth value is the same at every arrow, and the other two are one-world
+    models, so it is never lost. If not, let $i$ be the least priority at which $p$ is true in
+    almost all columns; there is one, since the actual truth value is repeated at high
+    priorities. After such a letter $p$ is true, and at each priority below $i$ it is false in
+    almost all columns; after a letter of lower priority at which it is false, it is false for
+    good, being false at the exits. So Grz holds at the new object. At the first exit Grz
+    holds necessarily (see [[ordinal-priority-cofinite-full]]), and at a one-world model it
+    holds trivially.
+- id: settled-at-the-first-exit
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [mckinsey]
+  fails: [necessary-mckinsey]
+  when: {target: infinite-pair}
+  text: >-
+    At the first exit every proposition of the new object has the same truth value at every
+    arrow, so there it is settled for good, and McKinsey holds. At the second exit, the full
+    model of the group $\mathbb Z$, the proposition that the integer is even is never settled,
+    so McKinsey fails there.

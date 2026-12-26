@@ -64,9 +64,40 @@ arguments:
   - transversal-r
   - relational-choice-r
   - axiom-of-infinity-e
-  text: Unused markers let the spelling of a selector retain the information needed at every cut. Independent
-    translations still prevent a transversal. In the versions with priorities the varying-column omission
-    test also excludes infinite weakly inextensible extensions.
+  text: >-
+    *Intensional Choice.* Let $P$ be necessarily instantiated, depending on the countable set
+    $C$, and let $C'$ add to $C$ one marker in each of countably many new blocks. At a cut $D$
+    take any instance of $P$. It is fixed by the permutations that fix some countable set of
+    markers, and this set touches countably many blocks. A permutation that fixes the markers in
+    $C\setminus D$ moves the other blocks among these into the new ones that $D$ has left alone,
+    infinitely many of them, as $D$ lies within finitely many blocks. A permutation that fixes
+    one marker of a block fixes the whole block; so there is an instance of $P$ at $D$ that is
+    fixed by all the permutations fixing $C'\setminus D$. Choose one such instance for each set
+    $D\cap C'$, and let $Y$ have it as its only instance at $D$. Then $Y$ is admitted, with the
+    set $C'$, it entails $P$ and necessarily has exactly one instance. With several objects
+    choose separately for each; with priorities choose separately for each priority and column
+    below the bound; at the further model, where every extension is admitted, choose as one
+    likes. This applies after every arrow. *The Axiom of Infinity at $t$*: the propositions that
+    a given marker has not been deleted are infinitely many everywhere, except in the further
+    model, where the propositions about the priority are, and the property of having a finite
+    extension is admitted. It fails at type $e$, as there is one individual. *Relational Choice*
+    fails: relate a property of propositions to each of its instances, and one with none to
+    every proposition. A functional relation entailing this would depend on a countable set $C$.
+    Let $b$ and $c$ be blocks that $C$ does not touch, and $p$ and $q$ the propositions that a
+    marker of the one, and that the corresponding marker of the other, has not been deleted. A
+    permutation that exchanges the two blocks fixes $C$ and the property of being $p$ or $q$ and
+    exchanges $p$ with $q$. *Transversal* fails. For a block $b$ let $U_b$ be the set of
+    propositions, for the markers $u$ of $b$, that $u$ has not been deleted. Properties of
+    propositions with the same extension form the classes of an equivalence relation. A
+    transversal of these would be fixed by the permutations fixing some countable set; let $b$
+    be a block that this set does not touch. The property $Z$ that the transversal selects with
+    extension $U_b$ would be fixed by all the permutations that move the markers of $b$ by
+    adding an element of $A$. But let $C$ be a countable set for $Z$. As $A$ is uncountable,
+    some such permutation takes the part of $C$ in $b$ to a disjoint set, and the image of $C$
+    serves for $Z$ as well. Deleting the markers of $C$ in $b$ changes nothing about $Z$, as
+    they do not belong to the second set; and by the first set, after that deletion the
+    extension of $Z$, still $U_b$, is unchanged by the permutations that exchange $b$ with a
+    block that $C$ does not touch. That is false.
 - id: case-single-multiple-priorities
   when:
     heads:
@@ -83,6 +114,19 @@ arguments:
   - necessity-of-second-order-analysis
   fails:
   - mckinsey
+  text: >-
+    *Atomlessness.* A proposition other than $\bot$ depends on a countable set $C$ of markers.
+    Whether a marker outside $C$ has been deleted divides it, since the marker may be deleted or
+    left without affecting $C$. *No Contingency.* A closed sentence has the same truth value at
+    every world: the constants denote the single individual and the top elements, and what
+    follows any world is the same as what follows the first, up to the permutations and, with
+    several objects, up to an exchange of the objects. *Second-order analysis.* The parts of a
+    real number structure are fixed by the permutations that fix some countable set. These fix
+    zero, so each number, and so each real; so every relation on the numbers and reals is an
+    actual extension, and every real number structure is standard. *McKinsey fails.* Take one
+    marker in each of countably many blocks. Any cut contains finitely many of them. That the
+    number deleted is even is a proposition, depending on this countable set, which can be made
+    true and made false after any cut.
 - id: case-single-multiple-exit
   when:
     heads:
@@ -95,6 +139,18 @@ arguments:
   writeup: reserve-markers
   holds:
   - necessary-modal-dot-two
+  text: >-
+    *Without the further model*: any two cuts are followed by their union, and with several
+    objects by one that leads to the same object, so any two worlds have a common later world,
+    and .2 is necessary. *With the exit*: in the further model an arrow with priority $0$
+    replaces whatever priority is present, unless that is $0$, and no later arrow changes it. So
+    if $\Diamond\Box p$ holds at a world there whose priority is not $0$, arrows with priority
+    $0$ make $p$ true in a set of columns that belongs to the ultrafilter; and this cannot be so
+    for $p$ and for $\neg p$. At a world with priority $0$ nothing can change. So .2 holds in
+    the further model. Now suppose $\Diamond\Box p$ and $\Diamond\Box\neg p$ at a world outside
+    it. From every world outside there is an arrow into the further model, and what an entity
+    becomes there does not depend on the cuts and priorities that went before. So $p$ and $\neg
+    p$ would both be necessary at its first point, which is impossible.
 - id: case-single
   when:
     heads:
@@ -105,6 +161,12 @@ arguments:
   writeup: reserve-markers
   holds:
   - everything-entails-its-nd-necessity
+  text: >-
+    Let $p$ be a proposition true after a cut $D$, depending on the countable set $C$. Let $q$
+    be the proposition that no marker in $C\setminus D$ has been deleted since. It is true at
+    $D$. Wherever it is still possible it is true, since what is deleted stays deleted, and
+    there $p$ has the same truth value as at $D$. So $p$ is ND-necessary at $D$. As this holds
+    at every cut, every proposition entails its own ND-necessity.
 - id: case-single-multiple
   when:
     heads:
@@ -116,6 +178,14 @@ arguments:
   writeup: reserve-markers
   holds:
   - necessary-countable-boolean-completeness-r
+  text: >-
+    Let countably many relations of a given type be given after some cut. Each depends on a
+    countable set of markers. Take the union $C$ of these sets, and at each cut and object the
+    union of the extensions. Permutations fixing $C\setminus D$ leave each of the extensions at
+    $D$ unchanged, and so their union; so it is an admitted relation, and it is the least upper
+    bound. What counts as countable in the model is countable: the numerals and the property of
+    having a finite extension are unchanged by all the permutations, so the finite cardinalities
+    are the standard ones. So Countable Boolean Completeness is necessary.
 - id: case-multiple
   when:
     heads:
@@ -128,6 +198,22 @@ arguments:
   - second-order-analytic-necessitism
   fails:
   - truths-are-nd-necessary
+  text: >-
+    *Truths need not be ND-necessary.* Let $p$ be true at the arrows to the present object and
+    at no others. For any true $q$ and an arrow to another object, take any $r$ true there. The
+    arrow back with the empty cut makes $q$ true again, and after it the arrow with the empty
+    cut to the other object makes $r$ true again. So $q$ is ND-possible at that object, where
+    $p$ is false, and no $q$ witnesses the ND-necessity of $p$. *Second-Order Analytic
+    Necessitism.* At any relational type, for each set $A$ of objects take the relation that is
+    universal at the arrows to members of $A$ and empty at the others. These are continuum many,
+    no cut or arrow changes them, distinct ones stay distinct, and the permutations fix them. So
+    for any relation in the metatheory between them there is an entity whose extension at every
+    world is that relation; it is rigid. Take disjoint sets of these entities for the natural
+    numbers and for their sets, with the relations of this kind for the number structure and for
+    membership. The property that holds at every world of exactly the relations of this kind of
+    a given arity, on these numbers and sets, is also of this kind, and represents every
+    relation on the structure. So the consequent holds at every relational type. There is one
+    individual, so at type $e$ the antecedent is false.
 - id: case-priorities-exit
   when:
     heads:
@@ -139,6 +225,23 @@ arguments:
   writeup: reserve-markers
   holds:
   - necessary-finite-weak-inextensibility-r
+  text: >-
+    Let $F$ have infinitely many instances. Choose distinct instances $b_0,b_1,\ldots$, let $B$
+    be a countable set of markers on which all of them depend, and choose priorities $k<j$ above
+    the bounds that belong to $F$ and to the $b_n$. Let $X$ hold of everything, except that at
+    priority $j$ and column $n$, after a cut that contains no member of $B$, it does not hold of
+    $b_n$. This is admitted, with the set $B$. Without a cut $F$ holds of $b_n$ at priority $j$
+    and column $n$, for every $n$, so $F$ does not entail $X$. But $X$ necessarily holds of each
+    entity $a$ that is an instance of $F$. For suppose that $a$ becomes $b_n$ at column $n$
+    after a cut $D$, and $b_{n'}$ at column $n'$ after $D'$, neither cut containing a member of
+    $B$. Follow both by the cut $D\cup D'$, which changes neither $b_n$ nor $b_{n'}$, and then
+    by an arrow with priority $k$ and a column that avoids the finitely many exceptions to the
+    two identities. As $k<j$, this arrow replaces both earlier priorities, so $a$ becomes the
+    same entity both times, while $b_n$ and $b_{n'}$, whose bounds are below $k$, are unchanged.
+    So $b_n=b_{n'}$. So $X$ fails of $a$ in at most one column, and that does not count against
+    its necessity. So $F$ is not weakly inextensible. This holds for tuples too, and at every
+    world; in the further model the same argument applies, without cuts and with sets in the
+    ultrafilter in place of sets that leave out finitely many columns.
 - id: case-exit
   when:
     heads:
@@ -150,6 +253,19 @@ arguments:
   holds:
   - necessary-mckinsey
   - forcing-possibilism
+  text: >-
+    *McKinsey.* From every world there is an arrow into the further model, and there an arrow
+    with priority $0$, in almost every column, gives a proposition a truth value that no later
+    arrow changes. If $\Box\Diamond p$ holds that value is truth, so $\Diamond\Box p$ holds.
+    *Mathematical Possibilism.* There is a single individual, and the finitely many relations on
+    it that are the same at every world bound the ordinals that can be recognized as inexact, as
+    in the isolated entrances of [[coalesced-sums]]. Every infinite set of entities at the
+    evaluation point has a countably infinite subset, and all relations on such a subset are
+    actual extensions, its members depending together on countably many markers. This exceeds
+    the bound, so every complete Boolean algebra that is small in the relevant sense is finite.
+    For each priority in the further model the proposition true there and nowhere else is an
+    atom, so there are infinitely many atoms. A finite Boolean algebra with $n$ atoms is
+    isomorphic to the propositions that entail the disjunction of $n$ of these.
 - id: case-priorities
   when:
     heads:
@@ -161,3 +277,16 @@ arguments:
   fails:
   - modal-dot-two
   - countable-boolean-completeness-t
+  text: >-
+    *.2 fails.* Divide the columns into two infinite sets. That the priority is $0$ and the
+    column lies in the one set, and the same with the other set, are propositions. An arrow with
+    priority $0$ settles which of them is true for good, since only a lower priority would
+    replace it; and each can be so settled in infinitely many columns, so each is possibly
+    necessary. *Countable Boolean Completeness at $t$ fails.* Divide the columns into infinitely
+    many infinite sets $B_0,B_1,\ldots$, and let $p_i$ be the proposition that the priority is
+    $0$ and the column is in $B_i$. The property of being one of the $p_i$ is admitted, with a
+    numbering of them. Let $q$ be an upper bound. For each $i$ it is true after every cut at
+    priority $0$ in all but finitely many columns in $B_i$; choose one such column in each $B_i$
+    and let $q'$ be false at priority $0$ in the chosen columns and otherwise like $q$. It is
+    still an upper bound, since only one column of each $B_i$ has been removed. But it differs
+    from $q$ in infinitely many columns at priority $0$, so it is a smaller one.

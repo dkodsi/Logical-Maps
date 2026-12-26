@@ -25,11 +25,7 @@ settings:
     $i$, and $r$ has only its identity. There are no other arrows; in particular nothing
     passes between different $t_n$. Evaluate at $r$.
   individuals: singleton
-  sigma:
-    text: >-
-      Every individual name denotes the sole individual and every relational name denotes
-      the top element of its type.
-sigma_scope: any Σ
+  sigma: top
 purpose: >-
   Places a root below infinitely many copies of [[transformations-with-many-returns]], each
   entered by one arrow which every loop there fixes. So a proposition at the root is settled by
@@ -38,6 +34,25 @@ purpose: >-
   fails because an injection has two left inverses, and truths need not be 5-necessary because
   there are nontrivial permutations.
 meets:
+  undirected-arrows: >-
+    $e_0$ and $e_1$: they lead to different objects $t_0$ and $t_1$, which have no arrows to a
+    common object.
+  irreversible-arrow: $e_0$, since there is no arrow back to $r$.
+  comparable-free-arrows: >-
+    The identity is the only arrow out of $r$ that is fixed only by an identity: each $e_n$ is fixed
+    by every function.
+  uniquely-factored-free-arrows: >-
+    The identity is the only arrow out of $r$ that is fixed only by an identity, and $1=m\circ h$
+    only when $m=h=1$.
+  finitely-many-propositions-after-an-arrow: >-
+    $e_0$: since $i\circ e_0=e_0$ for every function $i$, a proposition transported along $e_0$ is
+    true at every arrow or at none.
+  real-number-structure-of-propositions-possible: >-
+    At $r$ itself. The model is extensionally full, and $r$ has infinitely many arrows, so that the
+    sets of natural numbers inject into the propositions there.
+  split-proposition-somewhere: >-
+    At $t_0$, the proposition $\{h:h(0)=0\}$: after any arrow, the constant function $0$ leads to a
+    world in it and the constant function $1$ to one outside it.
   maximal-partial-order: >-
     Above the root identity each entrance sees only itself. Any set containing an entrance
     has a maximal member, and the identity alone also has one.

@@ -55,8 +55,29 @@ arguments:
   fails:
   - necessary-atomicity-t
   - necessary-atoms-are-self-atoms-t
-  text: The return establishes B for closed pure sentences. The two interpretations of the constants
-    give separate signature conclusions.
+  text: |-
+    Strong Atomicity holds at $R$. By the second condition on entities, wherever an entity at $R$
+    holds of some tuple at an arrow whose path passes through some $z_rf$, it holds of the same
+    tuple when that step is replaced by $f_{r,n}$ for large $n$. So a nonempty entity holds of some
+    tuple at an arrow $w$ whose path contains no $z_r$. The entity holding of that tuple at $w$
+    alone meets both conditions. It is an atom, and a strong one, since for any arrow $h$ from $R$
+    there is at most one $k$ with $kh=w$, so its transport along $h$ is empty or again a single
+    tuple at a single arrow.
+
+    The proposition true at the identity alone is admitted at both objects, which gives □Vanishing
+    Actuality. For □Modal Well-Ordering, choose a well-order of each domain of $R$ and of $S$ and
+    take the relation whose extension at every arrow is the chosen well-order for its target; it is
+    constant on the families that the two conditions concern. At both objects there are infinitely
+    many propositions, and the numerals form an admitted property, so induction on them gives □Axiom
+    of Infinity (t).
+
+    At $S$, let $*$ be the isolated point of $D$. The proposition true at $z_*$ alone is an atom.
+    After $z_*$ it is true at both the identity and $z_*$, and these are divided by the proposition
+    true at the identity alone. So it is not then an atom, though it is true; hence it is not a
+    self-atom, and Atoms are self-atoms (t) is not necessary. And the proposition true just at the
+    loops $z_r$ with $r$ in the Cantor part of $D$ has no atom below it: a nonempty part is true at
+    $z_r$ for all $r$ in some nonempty relatively clopen set, by the first condition, and is divided
+    by a smaller clopen set. So Atomicity (t) is not necessary.
 - id: case-top
   when:
     names:
@@ -67,6 +88,11 @@ arguments:
   writeup: returning-fan
   holds:
   - signature-b-r
+  text: >-
+    Every constant denotes top or the one individual, so its transport along any arrow is again its
+    denotation at the target, and the truth value of a sentence of the signature at an arrow depends
+    only on the arrow's target. Every object has an arrow to $R$: the identity at $R$ and the return
+    $u$ at $S$. So a sentence true at $R$ is possible after every arrow, which is B (Σ).
 - id: case-witnesses
   when:
     names:
@@ -78,3 +104,16 @@ arguments:
   holds:
   - pure-b-r
   - possibly-witnessed-possibility-r
+  text: >-
+    Pure sentences have truth values depending only on the target, and every object has an arrow to
+    $R$, so a pure sentence true at $R$ is possible after every arrow. This is Pure B. For Possibly
+    Witnessed Possibility, a possible pure existential is witnessed at $R$ or at $S$. Reserve a
+    different free loop at $R$ for each pure formula witnessed at one of these objects and each
+    choice of distinct constants to replace its variables. If there are witnesses at $R$, let the
+    constants have them as transports along the reserved loop. If there are witnesses only at $S$,
+    use entities at $R$ whose transports along $f$ are those witnesses, and evaluate after the loop
+    followed by $f$. Such entities exist: given $Y$ at $S$, let $X$ have at $kf$ the extension of
+    $Y$ at $k$, at $kf_{r,n}$ and at $kz_rf$ the extension of $Y$ at $kz_r$, and be empty elsewhere;
+    since $z_sz_r=z_r$ this is consistent, and $X$ meets both conditions because $Y$ does. A free
+    loop never disappears from a composite, so the requirements for different loops do not
+    interfere, and constants may be empty at the arrows no requirement concerns.

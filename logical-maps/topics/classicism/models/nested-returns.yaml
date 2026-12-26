@@ -41,11 +41,44 @@ settings:
 sigma_scope: any Σ
 meets:
   free-return: Use one free ultrafilter on the positive integers for both sites of the inner retraction.
+  boundedly-many-propositions: >-
+    There are 8 propositions at $W$, 32 at $V$ and 64 at $S$, since sequences of truth values
+    are compared by an ultrafilter and so contribute one truth value each. Take $n=64$.
+  finitely-many-propositions-everywhere: >-
+    There are 8 propositions at $W$, 32 at $V$ and 64 at $S$, since sequences of truth values
+    are compared by an ultrafilter and so contribute one truth value each.
+  finite-extension-properties-everywhere: >-
+    At every stage every set of tuples is the actual extension of some entity, and identity is
+    literal.
+  infinitely-many-individuals-eventually-everywhere: >-
+    There are infinitely many individuals at $V$ and at $S$, and $V$ can be entered from $W$.
 arguments:
 - id: construction
   choice: uses
   fails:
   - necessary-tame-rigidity-r
   writeup: nested-returns
-  text: The common return sees every source possibility and recovers distinct source values. The inner
-    retraction witnesses the additional failures.
+  text: >-
+    At $V$ let $F$ be the property of individuals whose extension is the set of all individuals
+    at $V$ and at $S$, and whose part at the root is the haecceity of zero. All individuals are
+    sent to zero by the return, so every individual necessarily has $F$. A property that every
+    individual necessarily has holds of everything at $V$ and at $S$, and at the root is
+    necessarily had by zero, so $F$ entails it. So $F$ is weakly rigid. After the arrow $H$,
+    take the property that holds of everything now and after a return to the root, and that
+    after the arrow $L_k$ holds of every individual but $k$, there and at $S$. Every individual
+    necessarily has this, since it is left out at one index only, but $F$ does not entail it. So
+    $F$ is not weakly inextensible after $H$, and so is not rigid. Tame Rigidity therefore fails
+    at $V$.
+- id: individuals-at-the-root-and-the-sites
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-e
+  fails:
+  - infinity-e
+  text: >-
+    There is one individual at the root, so it is false there that there are at least two. At
+    $V$ there are infinitely many, and the set of properties with finite extension is the
+    extension of some entity, so no finite property has every individual as an instance. So the
+    Axiom of Infinity for individuals is possible, though the root has only one individual.

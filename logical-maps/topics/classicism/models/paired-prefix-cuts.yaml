@@ -84,3 +84,101 @@ arguments:
     only at arrows fixing them. There an arbitrarily late cut restores the initial witness, and
     if the local pin includes $*$ the next cut restores that point too. This supplies an ND
     witness at $W$.
+- id: isolated-cuts
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-atomicity-r]
+  text: >-
+    Let $R\ne\bot$ be an entity of relational type at an object, with finite pin $N$. If the
+    extension of $R$ at the arrow to $o$ has a member, the entity that has just that tuple
+    there and is empty elsewhere is admitted. Otherwise $R$ has a member at some cut: if it
+    has one at the identity or the inclusion, take a cut with the same target at an index
+    above every pair that meets $N$, with output $*$ if the source is $V$; it agrees with that
+    arrow on $N$, so $R$ has the same extension at it. A cut at $n$ is the only arrow with its
+    target that fixes $b_{n-1}$ (if $n>0$) and sends $b_n$ and $b^{\prime}_n$ to its output,
+    so the entity that has one of the members of $R$ at that cut and is empty elsewhere is
+    admitted. In each case the entity found is below $R$, and is an atom, having a single
+    tuple at a single arrow. At $o$ everything is admitted. So Atomicity holds at every
+    object. This extends to all relational types the argument for propositions in the last
+    section of the write-up equivariant-entrances-to-shifted-ordinal-cuts.
+- id: truths-and-five-necessity
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-truth-implies-five-necessity]
+  text: >-
+    At $W$, let $P$ be the proposition of the write-up that is false exactly at the arrows
+    into $V$; it is 5-necessary. Let $p$ be true at the identity of $W$, with a pin $N$
+    consisting of whole pairs, and let $q$ say that the target is $W$ and the points of $N$
+    are fixed. Then $q$ is true. If $q$ is possible after an arrow $a:W\to W$, then $a$ is
+    injective on each pair in $N$, so it fixes $N$, and $p$ is true at $a$. At the arrow to
+    $o$, $q$ is impossible, and at arrows into $V$, $P$ is false. So $\Box(\Diamond q\to(P\to
+    p))$, and $P\to p$ is ND-necessary, hence 5-necessary; since $P$ is 5-necessary, so is
+    $p$. At $V$, let $p$ be true with a pin $N$ consisting of $*$ and whole pairs, and let $q$
+    say that the target is $V$ and the points of $N$ are fixed. Suppose $q$ is ND-possible
+    after an arrow $a$: for every proposition $r$ true there, some later arrow makes $q$ true
+    and leaves $r$ possible. Then $a$ fixes the pairs in $N$ as before. If $a$ sent $*$ to a
+    member of a pair, let $r$ say that this pair is fixed by an arrow back to the same object;
+    a later arrow that brings $*$ back to $*$ collapses the pair, and leaves $r$ impossible.
+    So $a$ sends $*$ to $*$, and $p$ is true at $a$. So $q$ witnesses that $p$ is two-hat
+    necessary, hence 5-necessary. At $o$ the only arrow is the identity.
+- id: no-join-of-cuts
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    For each $n$ let $q_n$ be the proposition that the arrow is the cut at $n$ from $W$ to $W$
+    with output $b_n$. It is pinned by the pairs $n-1$ and $n$. Actual extensions are
+    arbitrary at $W$, so there is a property whose instances are the $q_n$ with $n$ even, and
+    it is countable. Let $u$ be an upper bound, with finite pin $N$. All the cuts at indices
+    above every pair that meets $N$ agree with the identity on $N$, so $u$ contains them all,
+    being true at some of them. Remove from $u$ the cut in $q_n$ for one such $n$ that is odd.
+    The result is admitted, is still an upper bound, and is strictly below $u$. So there is no
+    least upper bound.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  codomain-intensions: >-
+    An assignment of extensions that depends only on the target of the arrow has the empty
+    pin. At the arrow to $o$ extensions are unrestricted.
+  extensionally-full: >-
+    Any set of tuples at an object is the actual extension of the entity that has it at every
+    arrow back to that object and is empty at arrows to other objects; the empty set pins it.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, so it is admitted.
+  dead-end-arrow: >-
+    The arrow to the sink $o$.
+  dead-end-arrows-everywhere: >-
+    From $W$ and $V$, the arrow to the sink $o$; from $o$, its identity.
+  finitely-many-propositions-somewhere: >-
+    There are two propositions at $o$.
+  boundedly-many-propositions-somewhere: >-
+    At $o$, which sees only itself, there are two propositions.
+  fewer-propositions-after: >-
+    There are infinitely many propositions at $W$, and two at $o$, which sees only itself.
+  finitely-many-propositions-after-an-arrow: >-
+    The target $o$ of the exit has two propositions.
+  infinitely-many-propositions: >-
+    For each $n$ there is the proposition that $b_n$ is fixed, pinned by $b_n$; a cut at $m$
+    makes it true just for $n<m$, apart from the output of the cut, so these are pairwise
+    distinct.
+  comparable-arrows-everywhere: >-
+    A cut at $n\le m$ is the cut at $m$ followed by a cut at $n$ with the desired output.
+    Every cut out of $W$ factors through the inclusion, every arrow through the identity, and
+    the arrow to $o$ through every other arrow.
+  real-number-structure-of-propositions-possible: >-
+    At $W$ itself: actual extensions are arbitrary, and for each $A\subseteq\mathbb N$ there
+    is the proposition that $b_0$ and $b^{\prime}_0$ both go to $b_n$ for some $n\in A$,
+    pinned by those two points; these are distinct because of the cuts at $0$ with output
+    $b_n$.
+  finite-reachable-object: >-
+    At $o$ there is one individual and one arrow, so every type is finite. At $W$ there is a
+    real number structure of propositions, since actual extensions are arbitrary there and
+    there are continuum many propositions.

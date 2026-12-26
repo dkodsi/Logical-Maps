@@ -63,3 +63,15 @@ arguments:
     test. Cofinite rows split on infinite subsets. At negative, one future
     table cannot supply distinct singleton choices on the real-indexed
     requests of the first copy of the priority order.
+- id: two-sets-of-columns
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [modal-dot-two]
+  text: >-
+    Divide the columns into two infinite sets. Let $p$ be the proposition given by a table whose
+    entries at the least priority are true, both here and at the negative world, for the columns in
+    the first set, and false, both here and there, for those in the second; the other entries do not
+    matter, so let them be false. After a letter of the least priority the whole table is constant,
+    and so is its return part, so $p$ has become necessary or impossible. Each happens at infinitely
+    many columns, so $\Diamond\Box p$ and $\Diamond\Box\neg p$ are both true, and .2 fails.

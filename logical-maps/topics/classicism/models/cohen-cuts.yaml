@@ -32,6 +32,31 @@ settings:
   construction: disagreement
 meets:
   cofinite: The cuts and exit equations are common to all three settings.
+  crossing-persistent-propositions: >-
+    For two index points $a$ and $b$, the proposition true at the loops that delete $a$ and at the
+    sinks, and the same for $b$. A deleted point stays deleted, and either can be deleted without
+    the other.
+  one-individual:
+    when: {construction: veto}
+    text: >-
+      There is one individual at every object.
+  disjoint-persistent-propositions:
+    when: {construction: veto}
+    text: >-
+      The proposition true only at one sink, and the proposition true only at the other. No arrow
+      connects the sinks.
+  dead-end-arrow:
+    when: {construction: veto}
+    text: >-
+      The arrow to the second sink, which sees only itself.
+  finitely-many-propositions-somewhere:
+    when: {construction: veto}
+    text: >-
+      There are two at the second sink.
+  boundedly-many-propositions-somewhere:
+    when: {construction: veto}
+    text: >-
+      There are two at the second sink, which sees only itself.
 definition: >-
   **The loops.** Let $M$ be a countable transitive model of enough of ZFC, and let $A$ be a
   countably infinite set of [[words-and-coefficients|index points]]. A generic filter partitions
@@ -58,8 +83,9 @@ definition: >-
   at all loops and are carried to the same entities at the sinks.
 
 
-  The model is evaluated at the identity of $o$.
-sigma_scope: Any signature Σ with a fixed individual and top relation names. The arithmetic failures are at t.
+  The model is evaluated at the identity of $o$. Constants of type $e$ denote a fixed individual,
+  and relational constants denote the top element of their type.
+sigma_scope: any Σ
 arguments:
 - id: cuts
   choice: uses
@@ -105,3 +131,41 @@ arguments:
   holds: [arithmetic-necessitism]
   writeup: cohen-cuts
   text: The finite exit defeats every necessary Peano guard.
+- id: every-point-moves
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - intensional-choice-r
+  text: >-
+    Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
+    that do not delete $a$ and false at the sinks. Let $F$ hold at each loop of just the
+    propositions $L_a$, for all the index points $a$, and at the sinks of the necessary proposition
+    alone. It is admitted, with empty pin, and necessarily has instances. Suppose that $G$ entails
+    $F$ and necessarily has exactly one instance. Let the finite set $N$ pin $G$, and let $h$ be a
+    loop that deletes every member of $N$. After $h$ the pin of $G$ is empty, so its extension is
+    unchanged by the colour-preserving permutations of the index points. The one instance of $G$
+    after $h$ is some $L_a$. But one of these permutations moves $a$ to another point $b$ of the
+    same class, which is infinite, so $L_b$ is an instance of $G$ too, and it is distinct from
+    $L_a$, because some loop deletes one of the two points and not the other.
+- id: finite-sink-propositions
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  when: {construction: veto}
+  holds:
+  - axiom-of-infinity-t
+  fails:
+  - atomlessness
+  - atomicity-t
+  text: >-
+    The proposition true at the second sink alone is an atom, since that sink sees only itself; so
+    Atomlessness fails. The proposition true at all the loops and false at both sinks has no atom
+    below it. For let $q$ be a possible proposition that entails it, with finite pin $S$, and let
+    $a$ be an index point not in $S$. If $q$ is true at a loop $h$, then it is true at every loop
+    that agrees with $h$ on $S$, and some of these delete $a$ and others do not. So the proposition
+    that $q$ is true and $a$ not deleted is possible and strictly stronger than $q$. So Atomicity
+    (t) fails. For Axiom of Infinity (t), at the base object the propositions that a given point has
+    not been deleted are infinitely many, and the property that holds of just the propositional
+    properties with a finite extension is admitted, having empty pin; so induction gives that no
+    finite cardinality belongs to the property that every proposition has.

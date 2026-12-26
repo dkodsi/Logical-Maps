@@ -99,6 +99,14 @@ arguments:
   - necessary-mckinsey
   fails:
   - pure-b-r
+  text: >-
+    *□McKinsey.* An entity that comes from $W$ or $V$ has the same extension at every arrow
+    out of $T$. So after any arrow the exit to $T$ settles each proposition for good: either
+    $\Box p$ or $\Box\neg p$ is possible. At $T$ the propositions are those of the
+    well-ordered priority model, where McKinsey holds necessarily. *Pure B.* At $W$ and $V$
+    some instance of [[countable-boolean-completeness-t]] fails, so its negation is a true
+    closed pure sentence. At $T$ every such instance holds, and only $T$ can be reached from
+    $T$, so after the exit the sentence is impossible.
 - id: case-full
   when:
     setting:
@@ -109,6 +117,11 @@ arguments:
   writeup: tagged-prefix-cuts
   holds:
   - modal-well-ordering-r
+  text: >-
+    No symmetry of entities is required. So at each target choose a well-order of the domain
+    of the given type, and let a relation have that well-order as its extension at every arrow
+    with that target. This depends only on the target, so the relation is admitted, and it is
+    a well-order at every arrow.
 - id: case-no-exit
   when:
     setting:
@@ -121,6 +134,14 @@ arguments:
   - signature-b-r
   fails:
   - mckinsey
+  text: >-
+    *B for sentences of the signature.* The only objects are $W$ and $V$, and each can be
+    reached from both, by plain cuts, which no entity can ignore. The constants denote the
+    same entities after every arrow, so a closed sentence is true at an arrow just when it is
+    true at its target. So a closed sentence that is true at $W$ or at $V$ is possible after
+    every arrow. *McKinsey.* The proposition that the target is $W$ is admitted, since it
+    depends only on the target. After every arrow a plain cut to $W$ makes it true and a plain
+    cut to $V$ makes it false. So neither it nor its negation is ever possibly necessary.
 - id: case-singleton
   when:
     setting:
@@ -134,6 +155,24 @@ arguments:
   fails:
   - necessary-five-implies-two-hat-necessity
   - two-hat-implies-nd-necessity
+  text: >-
+    *Every truth at $V$ is two-hat necessary.* Let $p$ be true at the identity of $V$, let $N$
+    consist of $*$ and finitely many pairs that include its pin and a pair at or above its
+    bound, and let $q$ say that the arrow goes to $V$ and fixes $N$. Suppose $q$ is
+    ND-possible after an arrow $a$: for every proposition $r$ true there, some later arrow
+    makes $q$ true and leaves $r$ possible. Then $a$ goes to $W$ or $V$ and keeps the pairs in
+    $N$ distinct, so it fixes them, and the index of $a$, if it is a cut, is above them all.
+    If $a$ sent $*$ to a member of a pair, let $r$ say that this pair is fixed by an arrow
+    back to the same object; a later arrow that brings $*$ back to $*$ collapses the pair, and
+    leaves $r$ impossible. So $a$ fixes $N$ and goes to $V$, and $p$ is true at $a$. *Some
+    two-hat necessary proposition is not ND-necessary.* Let $p$ be the true proposition that
+    the arrow goes to $V$, and let $q$ be any true proposition. A plain cut to $W$ at an index
+    $i$ above the pin and bound of $q$, with output $b_i$, makes $p$ false; following it by
+    the plain cut at $i$ to $V$ with output $*$ gives an arrow that agrees with the identity
+    on the pin, so $q$ is still possible after the first cut. So $q$ does not witness that $p$
+    is ND-necessary. *Later failure.* Every arrow out of $V$ can be followed by a plain cut to
+    $W$, where by the argument for the settings evaluated at $W$ some 5-necessary proposition
+    is not two-hat necessary.
 - id: case-paired-full-no-exit
   when:
     setting:
@@ -146,6 +185,22 @@ arguments:
   writeup: tagged-prefix-cuts
   fails:
   - five-implies-two-hat-necessity
+  text: >-
+    At $W$ let $Y$ be the property of propositions that holds of every proposition at $W$ and
+    at the exit, if there is one, and at $V$ holds of exactly the propositions that are
+    determined without reference to $*$. Not every proposition at $V$ has it: that $*$ goes to
+    $*$ does not. So the proposition $P$ that every proposition has $Y$ is false exactly at
+    the arrows to $V$. *$P$ is 5-necessary.* Let $z$ be a proposition at $W$, choose finitely
+    many pairs that include its pin and a pair at or above its bound, and let $q$ say that the
+    arrow goes to $W$ or $V$ and fixes them. Then $q$ is true. If $q$ is possible after an
+    arrow, that arrow fixes those pairs, so the pin of the transported proposition does not
+    contain $*$, and it has $Y$. So $Yz$ is ND-necessary, and hence 5-necessary, for every
+    $z$; and the Barcan principle holds for 5-necessity. *$P$ is not two-hat necessary.* Let
+    $q$ be a true proposition at $W$, let $h:W\to V$ be the inclusion, and let $r$ be true at
+    $V$. Choose $i$ above the pins and bounds of both. Follow $h$ by the plain cut at $i$ to
+    $W$ with output $b_i$: the composite agrees with the identity on the pin of $q$, so $q$ is
+    true there. Following that by the plain cut at $i$ to $V$ with output $*$ makes $r$ true
+    again. So $q$ is ND-possible at $h$, where $P$ is false.
 - id: case-paired-no-exit-singleton
   when:
     setting:
@@ -158,3 +213,11 @@ arguments:
   writeup: tagged-prefix-cuts
   fails:
   - relational-choice-r
+  text: >-
+    Countable supports are required. Consider the relation that each property having exactly
+    two instances, both of them individuals, bears to each of its instances. It is admitted,
+    with empty support, and is serial once other properties are related to everything. A
+    functional subrelation with the same domain would be unchanged by all permutations of the
+    individuals that fix some countable set $C$. Take two individuals outside $C$ and the
+    property that they alone have at every arrow. Exchanging them fixes the property, so the
+    subrelation would relate it to both or to neither.

@@ -36,6 +36,35 @@ settings:
     has a generating loop, or an entrance with a large enough label, along which the constants
     take the values of a chosen witness. Elsewhere relational constants denote top.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    At every object every set of tuples is an actual extension: the restrictions concern only
+    extensions at arrows to $T$ out of $S$ and $R$.
+  codomain-intensions: >-
+    The restrictions compare only extensions at arrows with the same target $T$, so an
+    extension that depends only on the target meets them.
+  infinitely-many-propositions: >-
+    The propositions true just at one word.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  disjoint-persistent-propositions: >-
+    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and
+    that it is $y$, whatever follows, entrances and arrows to $T$ included.
+  crossing-persistent-propositions: >-
+    Two generating letters $x,y$: the propositions that the first letter traversed is $x$, and
+    that it is $y$, whatever follows, entrances and arrows to $T$ included.
+  recurrent-proposition: >-
+    The arrow is a word of even length: true at the identity, false after one more letter,
+    true after another.
+  finite-reachable-object: >-
+    $T$ has one individual, two propositions and the full hierarchy over them, so every type
+    is finite there. At $R$ every set of words is a proposition and every actual extension is
+    available, so there is a real number structure of propositions.
+  real-number-structure-of-propositions-possible: >-
+    At $R$ itself: every set of words is a proposition, and every actual extension is
+    available.
 arguments:
 - id: construction
   choice: uses
@@ -48,3 +77,19 @@ arguments:
   writeup: ordered-erasures-over-a-fan
   text: The construction verifies Possibly Witnessed Possibility, Rigid Comprehension, □Self-Atomicity.
     It refutes □Countable Boolean Completeness (type t).
+- id: atoms-off-the-label
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-atomicity-r
+  text: >-
+    At each object, a relation other than $\bot$ holds of some tuple $\bar x$ at some arrow,
+    and there is an atom below it. At $T$, at $S$, and at the arrows out of $R$ that do not
+    lead to $T$, the relation that holds just of $\bar x$ at just that arrow is admitted, and
+    it is an atom. (At $S$, one arrow to $T$ is a finite exception.) At $R$, suppose the arrow
+    is $t_n\circ i\circ w$. If $n\in A_i$ the same is true. If $n\notin A_i$, every admitted
+    relation has the same extension at all the arrows $t_m\circ i\circ w$ with $m\notin A_i$;
+    so the relation that holds just of $\bar x$ at just these arrows is admitted, is below the
+    given one, and has nothing but $\bot$ properly below it. So Atomicity holds at every
+    object.

@@ -85,6 +85,11 @@ arguments:
   writeup: stationary-floor-stack
   holds:
   - modal-well-ordering-r
+  text: >-
+    Choose at each depth a well-ordering of the entities of the type in question at that depth.
+    Since all entities of the kind described are admitted, there is a relation at the floor
+    whose extension after any moves is the ordering chosen for the depth reached. It is
+    therefore a well-ordering necessarily.
 - id: case-supported
   when:
     extensions:
@@ -95,3 +100,10 @@ arguments:
   writeup: stationary-floor-stack
   fails:
   - relational-choice-r
+  text: >-
+    Consider the relation between a nonempty property $F$ of individuals and an individual $y$
+    that holds when $y$ is an instance of $F$. It is fixed by all permutations. A relation
+    choosing one instance for each such $F$ would have a countable support. Take two individuals
+    outside it, and let $F$ be the property whose instances are these two. A permutation that
+    exchanges them and fixes the support fixes $F$ and the choosing relation, but not the
+    individual chosen.

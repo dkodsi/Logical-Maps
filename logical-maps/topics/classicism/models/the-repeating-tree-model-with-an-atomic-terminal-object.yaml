@@ -36,9 +36,39 @@ definition: >-
   every automorphism $g$ of the tree of words that, at each word $w$, fixes the letters in $T(w)$
   and, for all but finitely many letters $i$, acts below $wi$ as it does below $w$. (Automorphisms
   act on words, hence on arrows and on tuples in extensions, leaving $h$ in $(w,h)$ unchanged.)
-  Relational constants have empty extensions. Evaluate at the identity of $A$.
-sigma_scope: The fixed countable relational signature $\Sigma$; all relational types, all countability
-  parameters, and every finite represented-power arity.
+  Relational constants have empty extensions, and individual constants denote the one individual.
+  Evaluate at the identity of $A$.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    By construction.
+  infinitely-many-propositions: >-
+    At $A$, for each letter $i$, the proposition that $i$ occurs in the word, whether at a
+    loop or at an arrow to $B$; as template take $\{i\}$ until $i$ occurs and the empty set
+    afterwards. At $B$ every set of loops is a proposition.
+  infinitely-many-propositions-everywhere: >-
+    At $A$, for each letter $i$, the proposition that $i$ occurs in the word, whether at a
+    loop or at an arrow to $B$; as template take $\{i\}$ until $i$ occurs and the empty set
+    afterwards. At $B$ every set of loops is a proposition.
+  split-proposition: >-
+    At the loops, the number of occurrences of a fixed letter $i$ is even; at the arrows
+    $(w,h)$ to $B$, the integer part of the real coordinate of $h$ is even. As template take
+    $\{i\}$ at every word. One more $i$, or one more loop of $B$, changes its truth value.
+  recurrent-proposition: >-
+    At the loops, the number of occurrences of a fixed letter $i$ is even; at the arrows
+    $(w,h)$ to $B$, the integer part of the real coordinate of $h$ is even. As template take
+    $\{i\}$ at every word. It is true at the identity, and one more $i$, or one more loop of
+    $B$, changes its truth value; another changes it back.
+  disjoint-persistent-propositions: >-
+    For two letters $i_0,i_1$: the propositions that the first of them to occur in the word is
+    $i_0$, and that it is $i_1$, at the loops and at the arrows to $B$ alike. As template take
+    $\{i_0,i_1\}$ until one of them occurs and the empty set afterwards. What is true at an
+    arrow stays true, since the word is only extended, or no longer changes.
+  crossing-persistent-propositions: >-
+    For two letters $i_0,i_1$: the propositions that the first of them to occur in the word is
+    $i_0$, and that it is $i_1$, at the loops and at the arrows to $B$ alike. As template take
+    $\{i_0,i_1\}$ until one of them occurs and the empty set afterwards. What is true at an
+    arrow stays true, since the word is only extended, or no longer changes.
 arguments:
 - id: construction
   choice: uses

@@ -59,3 +59,57 @@ meets:
       them.
   plain: A finite pin controls a table on isomorphisms of final segments, equivariantly for automorphisms
     of the entire order.
+  one-object-action-model: >-
+    There is one object, and entities are tables of extensions at its arrows, compared
+    exactly.
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  comparable-arrows-everywhere: >-
+    The part that survives an arrow is everything or lies above its cut, so of any two arrows
+    $h,k$ one, say $k$, erases everything that the other does. Then $k=(k\circ h^{-1})\circ
+    h$, and $k\circ h^{-1}$ is an arrow.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin.
+  infinitely-many-propositions: >-
+    For each index point $a$, the proposition that $a$ survives; a cut between two points
+    separates theirs.
+  infinitely-many-propositions-everywhere: >-
+    For each index point $a$, the proposition that $a$ survives; a cut between two points
+    separates theirs.
+  symmetric-domains: >-
+    The points are the index points, not individuals. The group is that of the automorphisms
+    of the structure, which are arrows, and entities are required to be symmetric for it and
+    to have a finite pin.
+  retractable-means-actual-pattern: >-
+    Take $N^\prime:=N$. If $x\circ u$ is the identity on $N$, then every point of $N$ survives
+    $u$, and $u$ is an isomorphism on the part that survives, so on $N$ it is a finite partial
+    isomorphism, which extends to an automorphism of the structure.
+  settling-arrows: >-
+    Given a finite set $N$ of index points, let $h$ erase all of $N$. Every later arrow erases
+    it too, and so agrees with $h$ on $N$.
+  bounded-rank-on-finite-sets-everywhere: >-
+    The rank $r_N(h)\in\{0,\dots,|N|\}$ is the number of points of $N$ that $h$ erases. Later
+    arrows erase no fewer. If $m\circ h$ erases no more, then $m$ is defined on all the
+    surviving points of $h(N)$ and is there a finite partial isomorphism, so it agrees on them
+    with an automorphism $g$, and $m\circ h$ agrees with $g\circ h$ on $N$.
+  moved-instances: >-
+    The points are the index points. Let $F$ be the property of being, for some point $a$, the
+    proposition that $a$ survives. Its extension depends only on the target and is closed
+    under the symmetries, and it is never empty. Given $N$, let $h$ erase all of $N$. Then
+    every automorphism fixes $h(N)=\varnothing$ pointwise, and for each $a$ some automorphism
+    moves $a$, and with it the proposition that $a$ survives.
+  no-atoms-anywhere: >-
+    Any nonempty proposition with finite pin $N$ splits: at an arrow $h$ in it, take a point
+    $a\notin N$ above the points of $N$ that $h$ erases and below those that survive. There
+    are arrows that agree with $h$ on $N$ and erase $a$, and others that agree with $h$ on $N$
+    and keep $a$.

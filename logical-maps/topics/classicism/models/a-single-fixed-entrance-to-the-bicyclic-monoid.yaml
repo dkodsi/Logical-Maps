@@ -32,7 +32,7 @@ settings:
     The only loop at $R$ is the identity. There is just one entrance $R\to B$, left unchanged by
     every loop at $B$. Every assignment of extensions is admitted at $R$ too, so this is a full
     action model. Relational constants denote top.
-sigma_scope: Any signature allowed by the map, with the unique individual and top relations as names.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -55,3 +55,59 @@ arguments:
     changing the relational names from bottom to top preserves the conclusions. Every initial
     truth is either permanent or lost forever at the unique entrance. At the target, the identity
     singleton transports to the set of left inverses, always empty or a singleton.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  full-model: >-
+    Every assignment of extensions is admitted at both objects.
+  full-action-model: >-
+    Every assignment of extensions is admitted at both objects.
+  codomain-intensions: >-
+    Every assignment of extensions is admitted at both objects.
+  extensionally-full: >-
+    Every assignment of extensions is admitted at both objects.
+  finite-extension-properties-everywhere: >-
+    Every assignment of extensions is admitted at both objects. Identity is literal.
+  rigid-haecceity-disjunctions: >-
+    The model is a full action model. The intension $k\mapsto k\cdot E$ is there and is rigid,
+    and it is included in any rigid relation $Y$ with actual extension $E$ by persistence; it
+    includes $Y$ by inextensibility, since it necessarily holds of each member of $E$.
+  identity-singletons: >-
+    Every assignment of extensions is admitted at both objects.
+  unique-retractions-everywhere: >-
+    The entrance has no retraction. At $B$, $a^ib^j$ has a left inverse only if $j=0$, and the
+    only left inverse of $a^i$ is $b^i$.
+  trivial-isomorphisms-everywhere: >-
+    The entrance has no inverse, and the only invertible element of the bicyclic monoid is
+    $1$.
+  fixed-arrow: >-
+    The entrance is left unchanged by every loop at $B$.
+  unretracted-arrow: >-
+    The entrance: there are no arrows from $B$ to $R$.
+  nonidentity-arrow: >-
+    The entrance.
+  dead-end-arrow: >-
+    The entrance is left unchanged by every loop at $B$.
+  split-proposition-somewhere: >-
+    At $B$, that $i-j$ is even at the loop $a^ib^j$: a further $a$ or $b$ changes $i-j$ by
+    one.
+  comparable-arrows-everywhere: >-
+    At $R$ there are two arrows, the identity and the entrance. At $B$, since $b^i\circ
+    a^i=1$, if $j\le l$ then $a^kb^l=(a^kb^{l-j}b^i)\circ(a^ib^j)$.
+  finitely-many-propositions: >-
+    There are two arrows out of $R$, so there are four propositions.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Both objects have an arrow to $B$, where every set of loops is a proposition.
+  real-number-structure-of-propositions-possible: >-
+    At $B$, where everything is admitted and there are infinitely many loops.
+  no-real-number-structure-of-propositions: >-
+    There are four propositions at $R$.
+  comparable-free-arrows: >-
+    The identity is the only arrow out of $R$ that no other arrow fixes.
+  uniquely-factored-free-arrows: >-
+    The only arrow out of $R$ fixed only by the identity is $1_R$, and it factors only through
+    itself.

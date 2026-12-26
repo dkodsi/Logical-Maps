@@ -43,8 +43,13 @@ settings:
       diagonal embedding; the arrow from $b$ to $c$ keeps the last part. The individuals
       are the natural numbers, unaffected by substitution. Individual constants denote
       zero and relational constants top. Evaluate at $a$.
-sigma_scope: At the initial stage, for the entire fixed signature. Boolean Completeness covers every
-  relational type, atomlessness holds throughout, and Arithmetic Necessitism fails at σ = e.
+sigma_scope: any Σ
+meets:
+  split-proposition: >-
+    Fix an index $i$. Take the proposition true at a function when its value at $i$ is of the
+    first colour, with the same table at each of the three objects. It depends on one member of
+    $I$ and is unchanged by permutations that preserve colour. After any arrow a further
+    substitution can send the present value to a member of either colour.
 arguments:
 - id: construction
   choice: uses
@@ -56,3 +61,15 @@ arguments:
   writeup: a-compressed-terminal-ultrapower
   text: Fresh substitutions split every possible proposition, while saturation over substitutions fixing
     a finite support computes initial greatest lower bounds.
+- id: infinitely-many-individuals-at-every-object
+  choice: uses
+  holds:
+  - necessary-axiom-of-infinity-e
+  writeup: a-compressed-terminal-ultrapower
+  text: >-
+    The individuals are the natural numbers, in the last object those of the ultrapower, and
+    substitutions do not affect them. For each $n$, a natural number in the sense of the object,
+    the property of having $n$ instances is given by a table that does not depend on any index.
+    The set of these is the extension of an entity, contains zero and is closed under successor.
+    So every finite number of individuals is one of them, and none of them is the number of all
+    individuals.

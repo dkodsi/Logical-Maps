@@ -27,8 +27,8 @@ parameters:
           $D$, and the symmetries are the permutations of $D$ that fix $*$ and permute the
           blocks. A relational entity is admitted if and only if it is symmetric and
           [[pinning|pinned down]] by finitely many points. Evaluation is at the identity.
-        sigma_scope: All admitted relational types, including propositions, for both weak-rigidity schemata.
-          Transversal fails at σ=e, and Relational Choice fails at σ=τ=e.
+          Individual constants denote $*$ and relational constants the empty relations.
+        sigma_scope: any Σ
       entrance:
         label: unrestricted predecessor
         requires:
@@ -46,7 +46,8 @@ parameters:
           and only if it is [[pinning|pinned down]] by finitely many points and
           [[symmetry-constraint|symmetric]] under the permutations of $D$ that fix $*$ and
           permute the blocks. An entity at $R$ consists of an arbitrary extension at $R$
-          and, independently, any admitted entity at $S$. Evaluation is at $R$.
+          and, independently, any admitted entity at $S$. Evaluation is at $R$. Individual
+          constants denote $*$ and relational constants the empty relations.
         sigma_scope: any Σ
 order:
 - permuted-blocks-with-finite-losses

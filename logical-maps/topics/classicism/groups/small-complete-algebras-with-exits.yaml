@@ -75,6 +75,13 @@ arguments:
   - necessary-finite-weak-inextensibility-r
   fails:
   - possible-infinity-e
+  text: >-
+    At the source, given infinitely many tuples with a relation, a second relation can be admitted
+    that holds necessarily of each of them but is not entailed by the first; its values at the exits
+    are $\top$. So weakly inextensible relations are finite there. They are finite in $K$ too, at
+    every stage, so this is necessary. And every object that can be reached has finitely many
+    individuals, in the sense of its own universe, so it is not possible that there be infinitely
+    many.
 - id: case-several
   when:
     targets:
@@ -90,3 +97,13 @@ arguments:
   - necessary-relational-choice-r
   - necessary-transversal-r
   - intensional-choice-r
+  text: >-
+    At the source weakly inextensible relations are finite, by the argument of the first setting,
+    since a relation may have any value at each exit. The root of [[nested-returns]] leads to a
+    world where Tame Rigidity fails. The second further exit leads to a world where relations have
+    finite support under permutations that exchange the members of pairs of symbols, and there
+    neither a transversal nor a choice function can be had for the pairs, against Transversal and
+    Relational Choice. The third is a priority model in which some property of propositions is
+    necessarily instantiated, though no property that entails it is necessarily instantiated just
+    once. The property that has this one as its value at that exit, and holds of everything
+    elsewhere, is a counterexample to Intensional Choice at the source.

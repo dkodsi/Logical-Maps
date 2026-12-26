@@ -43,8 +43,7 @@ settings:
       depend only on a bounded initial part of the label. So that generic filters exist, a
       countable elementary substructure of the three universes and the maps between them
       is used. Evaluation point: the positive world.
-sigma_scope: All simple types for the positive schemas; arithmetic disagreement at counting type e;
-  failure of necessary transversal choice and modal well-ordering already at the type et.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -58,3 +57,37 @@ arguments:
   text: Gallin Extensional Comprehension is compatible simultaneously with necessary strongness of atoms
     at every relational type and Necessity of Analysis, while arithmetic changes between accessible
     worlds.
+- id: one-world-with-real-numbers
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessity-of-second-order-analysis]
+  text: >-
+    Only the positive world has real number structures. Any two real number structures at one world,
+    of the same type, are isomorphic by an admitted relation ([[real-structures-isomorphic]]), and
+    so satisfy the same second-order analytical sentences there. So given such a sentence $A$,
+    either every real number structure at the positive world satisfies it or every one satisfies
+    $\neg A$. As there are none at the negative worlds, and every arrow back to the positive world
+    leads to the same domains, that is so of every real number structure at every world.
+- id: successor-of-a-number
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-e]
+  text: >-
+    At every world the individuals are the numbers of a set universe, and the relation of a number
+    to its successor is admitted: it is one-one and total, but nothing has 0 as its successor. A
+    property of finite cardinality admits no such relation on its instances: by induction on its
+    cardinal number, every one-one function from it to itself is onto. So the universal property of
+    individuals has no finite cardinality at any world.
+- id: any-extension-at-the-positive-world
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [axiom-of-infinity-t, well-ordering-r]
+  text: >-
+    Every set of tuples in $A$ is an extension at the positive world. So there is a property that
+    holds there of just the properties of propositions with finite extension, and there are
+    infinitely many propositions, for instance those saying that a given number belongs to the label
+    of the arrow; this gives the Axiom of Infinity (type $t$). And a well-ordering in $A$ of the
+    domain of any type is the extension of a relation.

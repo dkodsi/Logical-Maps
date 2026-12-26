@@ -17,7 +17,23 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any Σ, with singleton individuals and all relational constants top.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  comparable-arrows-everywhere: >-
+    The arrows within a cluster are invertible, and every arrow into the first cluster can be
+    continued to any given world of the second.
+  recurrent-proposition: >-
+    True on a clopen cell of $K$ containing the evaluation point, false elsewhere.
+  split-proposition: >-
+    True on half of $K$ and on half of the second cluster.
+  infinitely-many-propositions: >-
+    The clopen sets give infinitely many.
 arguments:
 - id: construction
   choice: uses
@@ -31,6 +47,24 @@ arguments:
   text: All points see a linearly ordered pair of clusters or just the final one. Cylinder splitting
     eliminates atoms and self-atoms in the first cluster. Potential Infinity fails in the second cluster
     by transfer from the finite factors.
+- id: later-atoms
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - barcan-t
+  text: >-
+    Let $X$ be the property of not being an atom. After every arrow, every proposition of the
+    evaluation point has $X$. After an arrow to a point of $K$ it is again a proposition there. If
+    it is true somewhere in $K$ then, being supported by a partition of $K$ into clopen sets, it is
+    true throughout some cell, and is divided by a proposition true just on a smaller clopen part of
+    that cell. If it is true only in the second cluster, its worlds there are for some $m$ a union
+    of sets each consisting of all strings with given first $m$ digits, and it is divided by the
+    proposition true just at the strings in one of these with a given next digit. After an arrow to
+    the second cluster it becomes the empty proposition or such a union, and in the latter case is
+    divided in the same way. So $\forall p\,.\,\Box Xp$ is true at the evaluation point. But in the
+    second cluster, as in each of its factors, the proposition true at a single string is an atom,
+    so $\Box\forall p\,.\,Xp$ is false.
 purpose: >-
   Puts a Cantor cluster, whose propositions are its clopen sets, in front of an ultraproduct of the finite
   clusters with $2^n$ worlds. It is designed to combine Atomlessness and necessary .3 with the failure of
@@ -40,13 +74,15 @@ purpose: >-
 group: cantor-entrances-and-symmetries
 settings:
   construction: >-
-    There are two clusters of worlds, each with exactly one arrow between any two of its members, and one
-    arrow from every world of the first to every world of the second. The worlds of the first are the points
-    of Cantor space $K=2^\omega$. The second is the ultraproduct, over a nonprincipal ultrafilter on the
-    natural numbers, of the full models whose worlds are the binary strings of length $n$, each accessible
-    from each; its domains are the ultraproducts of theirs, so it is not full. There is one individual. An
-    entity of relational type at a world of $K$ has two independent parts: its extensions at the points of
-    $K$, which must be [[external-support|supported]] by a partition of $K$ into finitely many clopen sets
-    (invariant under every homeomorphism preserving each cell), and an entity of the second cluster that is
+    There are two clusters of worlds, each with exactly one arrow between any two of its members,
+    and one arrow from every world of the first to every world of the second. The worlds of the
+    first are the points of Cantor space $K=2^\omega$. The second is the ultraproduct, over a
+    nonprincipal ultrafilter on the natural numbers, of the full models whose worlds are the binary
+    strings of length $n$, each accessible from each; its domains are the ultraproducts of theirs,
+    so it is not full. There is one individual. An entity of relational type at a world of $K$ has
+    two independent parts: its extensions at the points of $K$, which must be
+    [[external-support|supported]] by a partition of $K$ into finitely many clopen sets (invariant
+    under every homeomorphism preserving each cell), and an entity of the second cluster that is
     invariant, for some $m$, under the permutations of strings that preserve their first $m$ digits.
-    Constants of Σ are relational and denote top. Evaluate at any point of $K$.
+    Relational constants of Σ denote top, and individual constants the one individual. Evaluate at
+    any point of $K$.

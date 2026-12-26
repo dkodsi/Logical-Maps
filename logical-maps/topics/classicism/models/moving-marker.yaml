@@ -49,5 +49,87 @@ arguments:
   - barcan-relational
   - tame-rigidity-r
   writeup: moving-marker
-  text: Scalar rows depend only on the target and a finite decoration, so their transports are onto.
-    No source property can be transported to the singleton property of the new marker.
+  text: >-
+    *Propositions.* Two arrows with the same source, target and digits agree on any finite set
+    of individuals up to a permutation of the target. So a proposition is given, for each
+    target, by a set of digit sequences that depends on finitely many digits, and every such
+    assignment is admitted. *Barcan at t.* Let $q$ be a proposition of the target of an arrow
+    $f$ with digits $a$. Let $p$ be true at an arrow with digits $b$, to an object seen from
+    that target, if $q$ is true at the arrows to it with digits $a+b$, and false at other
+    arrows. Since $a+a=0$, $p$ becomes $q$ after $f$. So every later proposition is what a
+    present one becomes. *Atomlessness.* A digit on which a possible proposition does not depend
+    divides it. *.3.* Of two arrows out of an object, the one with the earlier target can be
+    followed by one that ends at the other's target with the other's digits; so any two later
+    worlds are such that every proposition true at the one is possible at the other. *Tame
+    Rigidity fails.* Let $F$ hold at every arrow of the ordinary individuals. Its instances at
+    $W$ necessarily have it. If a property necessarily holds of every instance of $F$, take an
+    arrow and an ordinary individual $a$ of its target that is not the image of an ordinary
+    individual. Another arrow with the same digits that agrees with it on a finite pin of the
+    property sends an individual outside the pin to $a$, so the property holds of $a$ there. So
+    $F$ is weakly rigid. But after an arrow to $V$ the property of being distinct from $*$
+    necessarily holds of every instance of $F$, since arrows are one-to-one, and $F$ does not
+    entail it: arrows to $U$ send $*$ to an ordinary individual. So $F$ is not rigid. *Barcan at
+    relational types fails.* Let $M$ be the property at $V$ of being $*$. Let $P$ be the
+    property of properties that fails only of $M$, and only at the arrows to $V$; it is
+    admitted, as the permutations of $V$ leave $M$ unchanged. No property $Y$ of $W$ becomes $M$
+    after an arrow $h$ to $V$: the images under $h$ of the members of a pin of $Y$ would then,
+    with finitely many digits, be a pin of $M$; but these are ordinary, and two arrows from $V$
+    to $U$ with the same digits that agree on all of them can send $*$ to different individuals.
+    So every property necessarily has $P$, but it is possible that some property lacks it.
+meets:
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty
+    pin, and it is symmetric when its values are closed under the symmetries. Identity of
+    entities is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
+    admitted at every object. Identity is literal.
+  finitely-pinned-domains: >-
+    Count as points the individuals and, for each place, the digit at that place, on which
+    arrows act by addition. By definition the domains hold exactly the symmetric entities pinned
+    down by finitely many of these; arrows agreeing on such a set transport the entity alike,
+    since they still agree on it after any further arrow.
+  infinitely-many-individuals: >-
+    By definition.
+  infinitely-many-individuals-everywhere: >-
+    By definition, at each of the three objects.
+  infinitely-many-propositions: >-
+    The propositions that the digit at place $n$ is $1$, for the different $n$.
+  infinitely-many-propositions-everywhere: >-
+    The propositions that the digit at place $n$ is $1$, for the different $n$.
+  split-proposition: >-
+    The proposition that the first digit is $1$. Any arrow can be followed by an identity
+    function with a digit $1$ or $0$ in the first place.
+  recurrent-proposition: >-
+    The proposition that the first digit is $0$. It is true at the identity, and an identity
+    function with first digit $1$, followed by itself, makes it false and then true again.
+  comparable-on-finite-sets-everywhere: >-
+    Let two arrows from one object be given, the target of the first not later than that of the
+    second, and a finite set of individuals and places. Some function from the first target to
+    the second carries the image of each of these individuals under the first arrow to its image
+    under the second: both functions are injections that fix $0$, and only a permutation of $V$
+    has $*$ as a value, and then it is the image of $*$. Give it the sum of the two sequences of
+    digits. The composite agrees with the second arrow on the finite set and has the same
+    digits.
+  no-real-number-structures-at-small-types: >-
+    Up to a symmetry of the target an arrow has finitely many patterns on a finite set of
+    individuals and digits; only finitely many sets of $m$-tuples of individuals are unchanged
+    by the symmetries that fix a given finite set of individuals; and only finitely many
+    individuals are fixed by them. So at each object there are countably many propositions and
+    countably many entities of each type $e^mt$, and the symmetries fixing a given finite set
+    fix finitely many individuals. In a real number structure at an object, whose parts have a
+    common finite pin, zero and its successors, and so all the numbers, are each fixed by the
+    symmetries fixing the pin. This excludes type $e$. At types $t$ and $e^mt$ every set of the
+    numbers is the extension of an admitted property, being fixed by these symmetries, so there
+    would be continuum many reals, and there are only countably many entities.
+  orbit-sequences-of-propositions-within-reach: >-
+    At each object let $p_n$ be the proposition that the digit at place $n$ is $1$. The
+    symmetries have only digits $0$, so they fix each $p_n$.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at each object the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation.

@@ -96,9 +96,33 @@ arguments:
   - independence-signature-r
   - analytic-necessitism
   - boolean-completeness-t
-  text: The least priority with a possible true occurrence gives Grz. Two high priorities and a sequence
-    of varying omissions witness failure of weak inextensibility for every infinite extension. The ability
-    to decide a set of columns determines the atomicity and scalar completeness tests.
+  text: >-
+    *□Grz.* Let $p$ be true, and let $i$ be the least priority at which $p$ is true in columns
+    that no member of the filter excludes; there is one, since the actual truth value is
+    repeated at high priorities. After such a letter $p$ is true, and at each lower priority
+    it is false in filter-many columns; after a letter of lower priority at which it is false,
+    it is false for good. (With marker cuts, take first a cut that leaves as few markers as
+    possible for which there is such a priority.) *□Finite Weak Inextensibility.* Let $F$ have
+    distinct instances $b_0,b_1,\dots$. Choose priorities $k<j$ above the bounds for $F$ and
+    for all the $b_n$, and let $X$ hold of everything, except that at $(j,n)$ it does not hold
+    of $b_n$. If $a$ becomes $b_n$ after $(j,n)$, then it becomes $b_n$ after $(k,m)$ for
+    filter-many $m$, since the lower priority decides and does not change $b_n$. So this
+    happens for at most one $n$, and everything necessarily has $X$; but $F$ still holds of
+    $b_n$ after $(j,n)$. *Infinity and analysis.* The set of standard numerals is an actual
+    extension, so the finite cardinalities are the standard ones; there are infinitely many
+    individuals, and infinitely many propositions, one for each priority. In a real number
+    structure the numbers and the reals are all fixed by the symmetries that fix the
+    structure, so every relation on them is an actual extension, and second-order sentences
+    about them have their usual truth values. The propositions true just at the priorities in
+    a set of natural numbers carry such a structure; a rigid one would have infinitely many
+    numbers, against Finite Weak Inextensibility. *The signature.* The constants denote
+    entities that no arrow changes, so true closed sentences are necessary; and a relational
+    constant denotes the top of its type, against Independence. *Boolean Completeness.* Take
+    the propositions true at one successor ordinal only. An upper bound is true at all
+    priorities from some point on, and remains one if made false at one limit ordinal beyond
+    it. *Self-atoms.* An instantiated entity is still instantiated after letters of every high
+    priority, so it can be divided by a single one of these; so nothing is an atom where it is
+    instantiated, and there are no self-atoms.
 - id: case-cofinite-full-ultra-full-cofinite-supported-ultra-supported
   when:
     columns:
@@ -113,6 +137,15 @@ arguments:
   holds:
   - necessary-transversal-r
   - necessary-intensional-choice-r
+  text: >-
+    *□Transversal.* The entities whose tables have the same set at every arrow form a set
+    fixed by all permutations of the individuals, and every actual extension is that of
+    exactly one of them. *□Intensional Choice.* Let $F$ be necessarily instantiated. Choose
+    one actual instance, and use it alone at the identity and at every priority above the
+    bounds for $F$ and for it. At each of the countably many lower priorities keep one
+    instance in each column where there is one. The instances kept are countably many, so
+    together they have a countable support; the result entails $F$ and necessarily has exactly
+    one instance.
 - id: case-cofinite-full-cofinite-supported-markers
   when:
     columns:
@@ -129,6 +162,19 @@ arguments:
   fails:
   - countable-boolean-completeness-t
   - modal-dot-two
+  text: >-
+    *No atoms.* An entity of relational type other than $\bot$ has instances, at some
+    priority, in infinitely many columns. Split these columns into two infinite sets; the
+    parts of the entity in the two are both different from $\bot$. (With markers one can also
+    split by whether a fresh marker survives.) So Atomlessness holds and all atoms are strong
+    atoms, there being none. *.2.* Let $p$ be true at priority $0$ in the even columns and
+    false in the odd ones. After a letter of priority $0$ nothing can change, so $p$ may
+    become necessary and may become impossible. *Countable Boolean Completeness (type $t$).*
+    Divide the columns into infinitely many infinite sets $B_k$, and let $p_k$ be true at
+    $(0,n)$ for $n\in B_k$. An upper bound of the $p_k$ is true at $(0,n)$ for all but
+    finitely many $n$ in each $B_k$. Make it false at one such column for each $k$: the result
+    is an upper bound strictly below it. (With markers, do so only where all the markers on
+    which the bound depends survive.)
 - id: case-cofinite-full-ultra-full
   when:
     columns:
@@ -140,6 +186,9 @@ arguments:
   writeup: ordinal-priority
   holds:
   - modal-well-ordering-r
+  text: >-
+    Every set of tuples may occur in a table. So choose a well-order of the domain of each
+    type, and use it at every arrow. The resulting relation is necessarily a well-order.
 - id: case-ultra-full-ultra-supported
   when:
     columns:
@@ -156,6 +205,23 @@ arguments:
   fails:
   - self-atomicity-t
   - countable-boolean-completeness-r
+  text: >-
+    The ultrafilter decides, for each priority, whether a proposition is true in almost all
+    columns or false in almost all. So a proposition amounts to one truth value for each
+    priority, constant from some point on and equal from there on to its actual truth value.
+    *□.3.* Put the actual position after all the priorities. At each position necessity tests
+    just that position and the earlier ones, so of two positions the later sees everything the
+    earlier sees. *□Atomicity.* An entity other than $\bot$ has instances, at some priority,
+    in almost all columns. Keep one in each of these columns and nothing else; the ultrafilter
+    decides whether an entity below the result keeps almost all of these or almost none, so it
+    is an atom. *□Countable Boolean Completeness (type $t$).* The bounds of countably many
+    propositions have a common bound, so their union is admitted. *Self-Atomicity (type $t$)*
+    fails, there being no self-atoms. *Countable Boolean Completeness* fails at type $et$. Let
+    $d_0,d_1,\dots$ be distinct individuals, and let $F_k$ hold of $d_k$ alone, at the letters
+    of priority $0$ and nowhere else. If $Z$ is an upper bound, then at $(0,n)$ let $k(n)\le
+    n$ be the greatest $k$ such that $Z$ holds there of all of $d_0,\dots,d_k$, if there is
+    one. For each $k$, $k(n)$ exceeds $k$ in almost all columns. Remove $d_{k(n)}$ from the
+    set of $Z$ at $(0,n)$ for each $n$: the result is an upper bound strictly below $Z$.
 - id: case-cofinite-supported-ultra-supported-markers
   when:
     columns:
@@ -168,6 +234,16 @@ arguments:
   writeup: ordinal-priority
   fails:
   - relational-choice-r
+  text: >-
+    *Supported extensions.* Let $R$ relate each instantiated property of individuals to its
+    actual instances, and every other property to everything. It is fixed by all permutations
+    of the individuals, and it is serial. A functional relation included in it would be fixed
+    by all permutations that fix some countable set. Take two individuals outside this set and
+    the property that holds of just these two at every arrow. Exchanging them fixes the
+    property but neither of them, so the relation would relate it to both or to neither.
+    *Marker cuts.* Use in the same way, for two copies of the integers outside the support,
+    the pair of propositions that the constant marker with value zero in the one, or in the
+    other, survives; some permutation of the labels exchanges these two copies.
 - id: case-markers
   when:
     columns:
@@ -179,3 +255,19 @@ arguments:
   fails:
   - transversal-r
   - intensional-choice-r
+  text: >-
+    For a copy $b$ of the integers and an integer $k$, let $q_{b,k}$ be the proposition that
+    the constant marker with value $k$ in $b$ survives. *Intensional Choice.* The property
+    that holds at every arrow of all the $q_{b,k}$ is fixed by all the permutations in
+    question and is necessarily instantiated. After the cut that deletes every marker, the
+    extension of any entity is fixed by all these permutations, so it is not a set with
+    exactly one $q_{b,k}$. *Transversal.* Let $U_b$ be the set of the $q_{b,k}$ for all
+    integers $k$. If $Z$ has $U_b$ as its actual extension, then $Z$ is not fixed by the
+    translation of $b$ by one. For suppose it is, and let it depend on the finite set $E$ of
+    markers. Then it also depends only on the markers in $E$ and in the translate of $E$ by
+    $n$, for every $n$; for large $n$ no marker with a label in $b$ is in both. So $Z$ is
+    fixed by some permutation that exchanges $b$ with another copy, which moves $U_b$. But a
+    property picking out exactly one property from each coextension class would be fixed by
+    all permutations that fix some countable set of labels, and for a copy $b$ that contains
+    none of these labels the property it picks out with extension $U_b$ would be fixed by the
+    translation of $b$.

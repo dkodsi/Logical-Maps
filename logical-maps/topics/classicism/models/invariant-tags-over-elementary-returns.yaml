@@ -54,3 +54,32 @@ arguments:
   writeup: invariant-tags-over-elementary-returns
   text: The construction verifies Gallin Extensional Comprehension, □Weak Rigid Comprehension. It refutes
     Necessity of Analysis, Non-contingency of the Continuum Hypothesis.
+- id: any-extension-at-every-world
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
+  text: >-
+    At every world every set of tuples belonging to the set universe of that world is an extension.
+    So there is always a property that holds there of just the properties of individuals, or of
+    propositions, with finite extension. There are infinitely many individuals at every world, the
+    reals; and infinitely many propositions, since at each kind of world the second member of a
+    proposition, the name for a proposition at the next world, can be chosen in infinitely many
+    ways.
+- id: generics-outside-a-real
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [relational-choice-r]
+  text: >-
+    At $M$ let $R$ relate a real $x$ to each of the $c_j$ that is not constructible from $x$. Every
+    real of $M$ belongs to the part of the construction below some member of $I$, so $R$ is serial.
+    Suppose a function $f$ included in $R$ were an extension at $M$. It would belong to $M$, and so
+    have a name fixed by the automorphisms that fix some finite $S\subseteq I$. Choose $i$ above
+    every member of $S$, and let $x$ be a real that codes $c_i$ and the sequence of the $c_k$ for
+    $k<i$ in the order of the enumeration of the predecessors of $i$. Then $f(x)=c_j$ for some
+    $j>i$, since the others are constructible from $x$. Take a condition that forces this, and an
+    automorphism that fixes everything up to $i$ and moves the other indices the condition mentions,
+    $j$ among them, to new places. It fixes $f$ and $x$, and it takes the condition to one
+    compatible with it, which forces that $f(x)$ is a different one of the generic reals. That is a
+    contradiction.

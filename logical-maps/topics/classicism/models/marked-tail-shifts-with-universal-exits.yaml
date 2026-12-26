@@ -37,7 +37,7 @@ settings:
     term model are not all the admissible assignments there. Evaluate at $W$. The individual
     constants denote distinct individuals, and a relational constant takes at each $(D,d)$ the
     value required for $D$ to realize its formula.
-sigma_scope: Pure C and every fixed set-sized signature Σ of individual and relational constants.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -49,5 +49,47 @@ arguments:
   fails:
   - inextensible-comprehension-r
   writeup: marked-tail-shifts-with-universal-exits
-  text: A strong actual atom supplies actuality, weakly inextensible comprehension and two-hat necessity,
-    but a departure and return expose an individual obstructing inextensible comprehension.
+  text: >-
+    *Possibility+ and Distinctness.* For each formula that is consistent in C, with distinct
+    free variables or constants, some further model $D$ satisfies it, and some arrow $(D,d)$
+    takes the individuals in question to individuals of $D$ that satisfy it; the values of the
+    relational constants at $(D,d)$ are those required. For each identity that C does not prove
+    there is a further model in which it is false, and an arrow into it that takes the constants
+    to the values they have there; if the identity were true at $W$ it would be true at that
+    arrow. *Strong Actuality.* On any finite set two arrows from $W$ to $W$ of the same kind
+    agree up to a symmetry, so whether a proposition is true at such an arrow depends only on
+    its kind. Let $w$ be true at the arrows of kind $(0,0)$ and at no exit; it is pinned down by
+    $b_0$, and it entails every truth. After an arrow of kind $(k,0)$ it is true at just the
+    arrows of kind $(-k,k)$, so it is still an atom, and after any other arrow it is impossible.
+    So $w$ is a true strong atom. *Truths are two-hat necessary*, with $w$ as the witness. Where
+    $w$ is false but still possible, the arrow has a kind $(k,0)$ with $k>0$. There let $r$ be
+    the proposition that $b_0$ is not moved. It is true, but an arrow after which $w$ is true
+    again moves every slot down $k$ places and so sends $b_0$ to an unmarked individual, and
+    then $r$ is impossible. So $w$ is not ND-possible there, and wherever it is ND-possible it
+    is true, and so is any proposition that was true. *Inextensible Comprehension fails.*
+    Suppose $Y$ is inextensible and holds of all individuals of $W$. An arrow that moves every
+    slot up one place and keeps the marks does not have $b_0$ as a value. So the property that
+    holds, at the arrows that move the slots up, of everything but $b_0$, and at all other
+    arrows of everything, necessarily holds of each individual. So $Y$ entails it, and at an
+    arrow $f$ of kind $(1,0)$ $Y$ does not hold of $b_0$. There $Y$ is still weakly
+    inextensible. The property that holds at each arrow $h$ from $W$ to $W$ of everything but
+    $h(b_0)$, and at the exits of everything, necessarily holds of each individual other than
+    $b_0$, since arrows are one-to-one. So $Y$ entails it after $f$, and at $h\circ f$, with $h$
+    of kind $(-1,1)$, $Y$ does not hold of $h(b_0)$. But $h\circ f$ has kind $(0,0)$, so it
+    agrees with a symmetry on a finite pin of $Y$, and there $Y$ holds of every individual.
+- id: infinitely-many-individuals
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-e
+  text: >-
+    There are infinitely many individuals at $W$. Let $\Phi$ hold, at each arrow from $W$ to
+    $W$, of the properties of individuals with finite extension there, and let it be the
+    universal property at each exit. It has an empty pin and respects the symmetries, so it is
+    admitted. The property $\lambda Y\,.\,\forall X\,.\,YX\to\Phi X$ of cardinalities actually
+    holds of $\mathbf 0_e$, and it passes from $Y$ to $\operatorname{Suc}_eY$, since a property
+    that $\operatorname{Suc}_eY$ holds of has one instance more than one that $Y$ holds of,
+    identity of individuals being literal at $W$. So every finite cardinality holds only of
+    properties with finite extension, and none holds of the universal property. Only what is
+    actually true at $W$ is used.

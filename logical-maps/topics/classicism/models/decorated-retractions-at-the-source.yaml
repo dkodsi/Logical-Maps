@@ -80,5 +80,60 @@ arguments:
   - truths-are-nd-necessary
   fails:
   - everything-entails-its-nd-necessity
+- id: no-countable-joins
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - countable-boolean-completeness-t
+  text: >-
+    For each $n$ let $p_n$ be true at just those arrows from the evaluation object to itself that
+    have the undecorated form of the identity and whose decoration has $2n+1$ as its least member.
+    Actual extensions are unrestricted, so some property $X$ holds of exactly the $p_n$. It is
+    countable: some relation pairs each $p_n$ with just the $n$th finite cardinality of properties
+    of propositions, and these cardinalities are all distinct, since there are infinitely many
+    propositions. Now let $p$ be any upper bound of $X$. For some $N$, whether $p$ is true at one of
+    these arrows depends only on which numbers less than $N$ are in the decoration. Choose $n$ with
+    $2n+1\ge N$. A set whose least member is $2n+2$ and one whose least member is $2n+1$ both have
+    no members less than $N$; and $p$ is true at the arrow with the latter as its decoration, since
+    $p_n$ is. So $p$ is true at every one of these arrows whose decoration has $2n+2$ as its least
+    member. No $p_m$ is true at any of those. So the proposition that is false at them and otherwise
+    like $p$, which is admitted, is an upper bound of $X$ too, and $p$ does not entail it. So $X$
+    has no least upper bound.
 meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  codomain-intensions: >-
+    The condition compares the extensions of an intension only at arrows with the same undecorated
+    arrow, and so with the same target. An intension whose extension at an arrow depends only on the
+    arrow's target therefore satisfies it.
+  finite-extension-properties-everywhere: >-
+    The condition compares the extensions of an intension only at arrows with the same undecorated
+    arrow, and so with the same target. An intension whose extension at an arrow depends only on the
+    arrow's target therefore satisfies it.
+  extensionally-full: >-
+    Any set of tuples can be made the extension at every decoration of the identity arrow (or, at
+    $R$, at every arrow from $R$ to itself), with empty extensions elsewhere.
+  infinitely-many-propositions: >-
+    At every object, for each $n$, the proposition true at the arrows whose decoration contains $n$.
+  infinitely-many-propositions-everywhere: >-
+    At every object, for each $n$, the proposition true at the arrows whose decoration contains $n$.
+  countably-many-propositions-everywhere: >-
+    There are finitely many undecorated arrows out of each object. A proposition is given by a
+    finite set of numbers for each of them, and by the set of those subsets of it whose presence in
+    the decoration makes the proposition true. So there are countably many propositions, and
+    infinitely many by the preceding condition.
+  no-atoms-anywhere: >-
+    Let a proposition be true at some arrow, and let $n$ be a number outside the finite set on which
+    its truth at decorations of the same undecorated arrow depends. Putting $n$ into the decoration
+    or taking it out leaves the proposition true. So its conjunction with the proposition that $n$
+    is in the decoration, and its conjunction with the negation of that, are both possible, and it
+    is not an atom.
+  no-actuality-anywhere: >-
+    Let a proposition be true at some arrow, and let $n$ be a number outside the finite set on which
+    its truth at decorations of the same undecorated arrow depends. Putting $n$ into the decoration
+    or taking it out leaves the proposition true. So its conjunction with the proposition that $n$
+    is in the decoration, and its conjunction with the negation of that, are both possible, and it
+    is not an atom.
+  nonidentity-arrow: Any arrow whose decoration is not empty.
   source: Use the two-retraction diagram with finite flips, with or without the union predecessor.

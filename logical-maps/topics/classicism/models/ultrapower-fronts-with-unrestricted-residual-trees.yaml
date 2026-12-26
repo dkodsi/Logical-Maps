@@ -28,9 +28,14 @@ purpose: >-
 group: well-founded-ultrafilter-fronts
 settings:
   paths: branching
-sigma_scope: All finite relational types, including propositions; a singleton individual domain. Any
-  standing signature, with individual constants at the unique individual and relational constants at
-  top. Arithmetic Necessitism fails at t.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every stage.
+  split-proposition: >-
+    Take the proposition true at the paths of even length. At any front the image of this
+    proposition is given at almost all leaves by the proposition itself, or at almost all leaves
+    by its negation. Moving on to the front with one branching node changes its truth value.
 arguments:
 - id: construction
   choice: uses
@@ -60,3 +65,16 @@ arguments:
     goodness. Thus the nodes with only good prefixes, including themselves, give the required
     tree. The quotients, residual computations and current applications coincide. Grafting gives
     Barcan at every front, and the signature names are fixed under every shift.
+- id: infinitely-many-propositions-at-every-front
+  choice: uses
+  holds:
+  - necessary-axiom-of-infinity-t
+  writeup: a-compressed-terminal-ultrapower
+  text: >-
+    The propositions true exactly at the paths of length $n$, for different $n$, are different,
+    since the front all of whose branches have length $n$ distinguishes them. So there are
+    infinitely many propositions at the trivial front. Every set is an extension there, among
+    them the set of the standard numerals, which contains zero and is closed under successor. So
+    every number is a standard numeral and counts only properties with that many instances, and
+    the Axiom of Infinity for propositions holds. Every other front is an ultrapower of the
+    trivial one, so by the theorem of Łoś the same holds there.

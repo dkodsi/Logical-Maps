@@ -39,8 +39,45 @@ settings:
     whole values at $C$ are, and for each such $y$ its whole values along $z_{y,n}$ and
     $z_{y,\infty}$ are the same for all but finitely many $n$. Relational constants of Σ denote
     top, individual constants the one individual.
-sigma_scope: Every fixed set-sized signature Σ; singleton individuals and top relational names at the
-  distinguished first object.
+sigma_scope: any Σ
+meets:
+  infinitely-many-propositions: >-
+    At $R$, the propositions true just at the entrance $z_0$ followed by $r_0^k$, for one $k$;
+    at $C$, those true just at the loop $r_0^k$. The words contain none of $a$, $d$, $c_n$, so
+    the restrictions hold.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, the propositions true just at the entrance $z_0$ followed by $r_0^k$, for one $k$;
+    at $C$, those true just at the loop $r_0^k$. The words contain none of $a$, $d$, $c_n$, so
+    the restrictions hold.
+  disjoint-persistent-propositions: >-
+    Give each arrow out of $R$ a value in $\{*,0,1\}$. The identity and $z_0$ have the value
+    $*$; $c_0$ changes $*$ to 0, $c_1$ changes $*$ to 1, and every other letter leaves the
+    value alone; $z_{y,n}$ and $z_{y,\infty}$ have the value of $y$. This respects $ab_n=a$
+    and $r_nz_{y,n}=b_ny$. The propositions "value 0" and "value 1" are nonempty, disjoint and
+    persistent. They are admitted: for $n\ge2$ the letters $c_n$, $a$ and $d$ all leave the
+    value alone, so the transports to be compared are equal.
+  crossing-persistent-propositions: >-
+    The two propositions given for disjoint-persistent-propositions are nonempty and disjoint,
+    so neither includes the other.
+  split-proposition: >-
+    Give each arrow out of $R$ a parity: the identity and $z_0$ are even; $z_{y,\infty}$ and
+    $z_{y,n}$ with $n\ge1$ have the parity of $y$, and $z_{y,0}$ the opposite one; the letter
+    $r_0$ changes the parity and no other letter does. This respects $ab_n=a$ and
+    $r_nz_{y,n}=b_ny$, and $z_{y,0}$ is a single exception to convergence. So "even" is an
+    admitted proposition, and a further $r_0$ always changes its truth value.
+  recurrent-proposition: >-
+    The proposition "even" described under split-proposition is true at the identity, and one
+    further $r_0$, or two, make it false and then true again.
+  recurrent-arrow-colouring: >-
+    The letters $a$ and $c_n$ with $n\ge1$ add one to the colour, $c_0$ resets it to 0, the
+    other letters leave it alone; the identity and $z_0$ have colour 0, and $z_{y,n}$ and
+    $z_{y,\infty}$ have the colour of $y$. This respects $ab_n=a$ and $r_nz_{y,n}=b_ny$, and
+    for $n\ge1$ the transports along $uc_nv$ and $uadv$ of anything determined by the colour
+    are equal. Resetting and then adding reaches every colour. The extension at an arrow of an
+    entity carried by the colouring is determined by the colour of that arrow, so those
+    entities are admitted.
+  individuals-settled-for-analysis: >-
+    (a): there is one individual at each object.
 arguments:
 - id: construction
   choice: uses

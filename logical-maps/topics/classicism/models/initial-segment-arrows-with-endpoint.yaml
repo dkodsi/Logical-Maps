@@ -49,3 +49,74 @@ arguments:
   writeup: initial-segment-arrows-with-endpoint
   text: The construction verifies □Boolean Completeness, □.3. It refutes 5-necessities are two-hat necessary,
     □Inextensible Comprehension.
+- id: bounded-pins-against-inextensibility
+  choice: free
+  fails: [inextensible-comprehension-r]
+  writeup: initial-segment-arrows-with-endpoint
+  text: >-
+    At $W$, suppose that some inextensible $Y$ holds of every proposition, and let $N$ be a
+    countable pin for it. Let $h:W\to V$ be the inclusion. At $V$ let $Z$ have as its
+    extension at an arrow $v$ the set of all transports of propositions at $V$ along arrows
+    with the same target that agree with $v$ on $m$; it is pinned by $m$ and symmetric. Every
+    proposition at $V$ necessarily has $Z$, so inextensibility gives $h\cdot Y\le Z$. Let
+    $f:V\to W$ fix $N$ and send $m$ to a point $d$ above $N$. Then $f\circ h$ agrees with the
+    identity on $N$, so the extension of $Y$ there contains every proposition at $W$. But
+    every member of the extension of $Z$ at $f$ has a pin all of whose points are at most $d$,
+    and the proposition that a given point above $d$ is in the domain has no such pin.
+- id: atoms-with-greatest-points
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atomlessness, necessary-atoms-are-self-atoms-t, no-pure-contingency-r]
+  text: >-
+    *Atomlessness fails at $W$.* Fix a point $n$ and let $q_n$ say that the target is $V$ and
+    $n$ goes to the greatest point $m$. It is admitted and possible. If $f$ is an arrow in
+    $q_n$, its domain is the set of points up to $n$, since no point of $V$ is above $m$, and
+    on any countable set of points below $n$ it is order-preserving into the order of $W$. So
+    on any countable set of points, two arrows in $q_n$ agree up to an automorphism of the
+    order, that is, a symmetry of $V$. A proposition true at one of them is therefore true at
+    the other, and $q_n$ is an atom. *Atomicity (type $t$) fails at $W$.* Let $p$ be a
+    nonempty proposition entailing that the target is $W$, with countable pin $N$, true at
+    $f$. Choose a point $b\notin N$ above the points of $N$ in the domain of $f$ and below the
+    others. Since $W$ has no greatest point, some arrow agrees with $f$ on $N$ and is defined
+    at $b$, and another agrees with $f$ on $N$ and is not. So the proposition that $b$ is in
+    the domain splits $p$, and no atom entails that the target is $W$. *No Pure Contingency
+    fails.* The same argument shows that at $W$ no true proposition is an atom, the identity
+    being a possible $f$; so Actuality fails there. At $V$ the proposition that the target is
+    $V$ and $m$ goes to $m$ is true at the identity, and is an atom, as for $q_n$. So
+    Actuality holds at $V$, and its negation is a true closed pure sentence at $W$ that is not
+    necessary. *At $V$ some atom is not a self-atom.* At $V$ let $u$ say that the target is
+    $V$ and $m$ goes to a point below $m$. Every arrow in $u$ is defined everywhere, and is
+    order-preserving into the order of $W$; so, as before, $u$ is an atom. Let $h$ be an arrow
+    in $u$, with $h(m)=y$. The transport of $u$ along $h$ says that the target is $V$ and $y$
+    goes to a point below $m$. It is true at $h$, but it is not an atom there: a point $b$
+    with $y<b<m$ can be put in the domain or left out.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin.
+  infinitely-many-propositions: >-
+    For each point $x$, the proposition that $x$ is in the domain of the arrow.
+  infinitely-many-propositions-everywhere: >-
+    For each point $x$ of the order of the object, the proposition that $x$ is in the domain
+    of the arrow.
+  pin-amalgamation: >-
+    Entailment is inclusion of extensions at every arrow, and a pin at $V$ is taken to contain
+    $m$. Given $f$ and $k$ that agree on $S$, merge the points of $T$ in the domain of $f$ and
+    those of $U$ in the domain of $k$ in the order of their images, identifying points with
+    the same image, and put all the other points after them. This respects both orders.
+    Realize it with $T$ fixed; an automorphism $\pi$ fixing $S$ puts $U$ in place, and one
+    arrow $a$ then agrees with $f$ on $T$ and has $a\circ\pi$ agreeing with $k$ on $U$.
+  split-proposition: >-
+    That the target of the arrow is $W$. Every object has arrows to both $W$ and $V$.

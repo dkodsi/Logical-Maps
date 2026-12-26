@@ -25,15 +25,23 @@ group: growth-with-returns
 settings:
   construction:
     text: >-
-      There is a root $W$ with one individual, and a stage $V(k)$ for each of a chain of
-      increasing sizes $k$, integers of successive elementary extensions of the universe
-      of sets, chosen by a free ultrafilter $U$ on the positive integers. The individuals
-      at $V(k)$ are the natural numbers. The loops at $V(k)$ form the cyclic group of
-      order $k$. At a relational type an entity of $W$ is an extension at $W$ and the
-      [[reduced-returns|germ]] of a function giving an extension at $V(y)$ for each size
-      $y$. An entity of $V(k)$ is an arbitrary extension for each loop together with an
-      entity of $W$. The entrance to $V(k)$ gives every loop the value of the germ at $k$
-      and keeps the original root entity; the return reads that entity. Evaluate at $W$.
+      There are two kinds of object. At $W$ the only loop is the identity. For a size $k$, a
+      positive integer, the loops at $V(k)$ form the cyclic group of order $k$. From $W$ there
+      is an arrow to $V(k)$ for a new size $k$, and from $V(k)$ an arrow back to $W$. Each new
+      size lies in an elementary extension of the universe of sets, and belongs to every set
+      of positive integers of the earlier universe that is large in a fixed free ultrafilter
+      $U$. After a return one is at $W$ as constructed in the enlarged universe, and can go on
+      to a still larger size. The individuals at both kinds of object are the natural numbers
+      of the universe, and the arrows are inclusions on them.
+
+
+      At a relational type an entity of $W$ is an extension at $W$ and the
+      [[reduced-returns|germ]] modulo $U$ of a function giving an extension at $V(y)$ for each
+      size $y$. An entity of $V(k)$ is an arbitrary extension for each loop together with an
+      entity of $W$. The entrance to $V(k)$ gives every loop the value of the germ at $k$ and
+      keeps the original entity of $W$; the return reads that entity. Individual constants
+      denote zero and relational constants top. The model is evaluated at $W$ in the first
+      universe.
 sigma_scope: any Σ
 arguments:
 - id: construction
@@ -49,5 +57,16 @@ arguments:
   - infinity-t
   - possible-infinity-t
   writeup: growing-return
-  text: A current count and a germ of later counts give the required Frege numbers at the returning
-    point. The reverse arrow recovers the old values.
+  text: >-
+    For Functional Choice, choose for each entity $a$ of $W$ one entity $b$ to which the given
+    relation relates it. Let the operation give $a$ the extension of $b$, and at size $k$ give
+    any argument whose return is $a$ the extension that $b$ has at $k$. Since the return
+    recovers $a$, applying the operation to $a$ gives exactly $b$. For Modal Well-Ordering,
+    choose a well-order at $W$ and one at $V(k)$ for each $k$, and use the second family for the
+    germ. There are four propositions at $W$ and $4\cdot 2^k$ at $V(k)$. The property of being a
+    proposition is therefore always finite, in the sense of the universe of the object, and at
+    $W$ there are not five propositions. But each number of an earlier universe counts some
+    property of propositions at a later $V(k)$, so Potential Infinity is necessary. The finite
+    algebras of propositions have least upper bounds for all properties of propositions. The
+    individuals are always all the natural numbers. Of any two arrows from an object one is
+    followed by the other up to a further arrow, which gives .3.

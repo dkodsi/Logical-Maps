@@ -16,8 +16,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: The fixed signature Σ, with every constant interpreted by a coherent family; all types and
-  all finite represented-power arities.
+sigma_scope: any Σ
 purpose: >-
   An [[externally-supported-action-models|externally supported]] one-object model of injections
   with a collapsing arrow, and an entrance in front of it. At the inner object some 5-necessity is
@@ -55,3 +54,36 @@ arguments:
     a real number structure and supplies rigid analysis at the larger types.
   when:
     arrows: returning
+meets:
+  one-individual: >-
+    There is a single individual at each object, by definition.
+  dead-end-arrows-everywhere: >-
+    From $D$ the arrow $0$, which any further arrow leaves unchanged; from $O$ its one arrow to
+    $D$, which is likewise unaffected by the arrows after it.
+  directed-arrows-everywhere: >-
+    Any two arrows out of $D$ become equal after $0$. From $O$ there are only its identity and
+    the one arrow to $D$, which is later than both.
+  comparable-arrows:
+    when: {arrows: one-way}
+    text: >-
+      The arrows out of $O$ are its identity and one arrow to $D$, which comes after it.
+  crossing-persistent-propositions:
+    when: {arrows: returning}
+    text: >-
+      For two doublets, the propositions that the one, and that the other, is not sent to a
+      doublet (it is separated or the arrow is $0$). Arrows never make a doublet out of two
+      points that are not one, so each proposition stays true once true; and an injection can
+      separate either doublet and preserve the other. Each depends on finitely many points and
+      is fixed by the permutations fixing them.
+  crossing-persistent-propositions-somewhere: >-
+    At $D$: for two doublets, the propositions that the one, and that the other, is not sent to
+    a doublet (it is separated or the arrow is $0$). Arrows never make a doublet out of two
+    points that are not one, so each proposition stays true once true; and an injection can
+    separate either doublet and preserve the other.
+  recurrent-proposition:
+    when: {arrows: returning}
+    text: >-
+      That the arrow is an injection sending the block $A$ to $A$. After any such arrow a
+      further injection can send $A$ into another block, doublets to doublets, and a later one
+      can send that block into $A$, with its single point going to a point of a doublet that is
+      otherwise unused.

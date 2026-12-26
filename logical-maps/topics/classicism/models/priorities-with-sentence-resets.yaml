@@ -66,3 +66,47 @@ arguments:
   writeup: priorities-with-sentence-resets
   text: A singleton row or an atom beyond a reset lifts through a single priority. If both are impossible
     the table is zero on a broad tree.
+- id: parity-of-resets
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - mckinsey
+  - grz
+  - irrecoverability
+  text: >-
+    Let $p$ be true at a word just when the number of resets in it is even. No move $H_{i,n}$
+    affects it, so it is given by an admitted table, and a reset always reverses its truth
+    value. A necessary truth is true throughout some tree that keeps every reset. So $p$ is
+    necessarily possible but nowhere necessary, and the McKinsey axiom fails. Wherever $p$ is
+    true, one reset makes it false and a second makes it true again, so it is never necessarily
+    impossible if false, and the Grzegorczyk axiom fails. And at any world where $p$ is true let
+    $q$ be the proposition that no reset has occurred since. It is true, and after two resets
+    $p$ is true again while $q$ is impossible. So Irrecoverability fails for $p$.
+- id: counting-resets
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - countable-boolean-completeness-t
+  text: >-
+    For each natural number $k$ let $c_k$ be true at a word just when it begins with a run of
+    moves $H$ whose winner has priority $0$ and contains exactly $k+1$ resets. This is an
+    admitted table: a move $H_{i,n}$ with $i>0$ does not change it at the empty word, and once a
+    reset has occurred, or a move of priority $0$ has been made, no move $H_{i,n}$ changes it.
+    Every set of propositions is the extension of a property here, and every relation between
+    propositions is available, so the property of being one of the $c_k$ is countable.
+
+
+    Let $Z$ be an upper bound of the $c_k$. For each $k$, for $U$-almost all $n$, $Z$ is still
+    entailed by $c_k$ after the move $H_{0,n}$. When this holds for $k=0$, let $k(n)$ be the
+    largest $k\le n$ such that after $H_{0,n}$ all of $c_0,\dots,c_k$ entail $Z$. For each $m$,
+    $k(n)>m$ for $U$-almost all $n$. Let $Z'$ be like $Z$, except that it is false at the words
+    that begin with a run won by $H_{0,n}$ and contain exactly $k(n)+1$ resets. This is an
+    admitted table. For each $m$ it differs from $Z$ on the worlds where $c_m$ is true only
+    after $U$-few of the moves $H_{0,n}$, so $c_m$ entails it. So $Z'$ is an upper bound. But
+    for $U$-almost all $n$ it is false after $H_{0,n}$ at worlds where $c_{k(n)}$, and so $Z$,
+    is true. Hence $Z$ does not entail $Z'$, and is not a least upper bound.
+meets:
+  one-individual: >-
+    There is a single individual, fixed by every move.

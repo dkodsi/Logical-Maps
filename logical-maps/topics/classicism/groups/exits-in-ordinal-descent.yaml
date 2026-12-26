@@ -70,6 +70,10 @@ arguments:
   - axiom-of-infinity-e
   fails:
   - necessary-axiom-of-infinity-e
+  text: >-
+    The individuals of the source are the natural numbers, and every set of tuples of entities
+    is an actual extension there, so the Axiom of Infinity (type $e$) holds. At the exit there
+    is one individual, so it is not necessary.
 - id: case-permutation
   when:
     exit:
@@ -82,6 +86,10 @@ arguments:
   - necessary-weakly-rigid-power-r
   fails:
   - necessary-finite-rigidity-r
+  text: >-
+    At the source Weakly Rigid Power follows from Finite Weak Inextensibility. The model at the
+    exit satisfies it, and refutes Finite Rigidity. A closed pure sentence is necessary here
+    just when it is true at the source and necessary at the exit.
 - id: case-collapse
   when:
     exit:
@@ -95,6 +103,11 @@ arguments:
   - necessary-axiom-of-infinity-e
   fails:
   - necessary-rigid-power-r
+  text: >-
+    At the source Tame Rigidity and Rigid Power follow from Finite Weak Inextensibility. The
+    model at the exit satisfies □Tame Rigidity and refutes Rigid Power. Both have infinitely
+    many individuals, and every set of tuples of entities as an actual extension at the source
+    and at the exit, so the Axiom of Infinity (type $e$) is necessary.
 - id: case-limit
   when:
     exit:
@@ -107,3 +120,12 @@ arguments:
   - necessary-grz
   fails:
   - necessary-tame-rigidity-r
+  text: >-
+    The model at the exit satisfies □Grz and refutes Tame Rigidity. For Grz at the source write
+    $T(p)$ for $p\land\Box(\neg p\to\Box\neg p)$, and show by induction on the height of its
+    state that a true $p$ has $T(p)$ possible. Suppose not. Then $T(p)$ is false throughout some
+    tree of the kind used for necessity, and impossible at the exit from each of its words. By
+    □Grz at the exit $p$ is impossible there too. As $T(p)$ is false at the start though $p$ is
+    true, $p$ can be lost and then regained within the tree. Its state has then changed, so its
+    height has gone down, and by the induction hypothesis $T(p)$ is possible at the later word,
+    against the choice of the tree.

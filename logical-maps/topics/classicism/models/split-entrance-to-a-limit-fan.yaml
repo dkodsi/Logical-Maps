@@ -15,7 +15,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   Puts a base object, with one arrow to and one arrow back from each object, under a category
   containing infinitely many parallel arrows with a limit; compare [[limit-fan]]. The returns give
@@ -53,3 +53,52 @@ arguments:
   writeup: rigidity-under-returns
   text: The split returns supply operations, arbitrary joins and Gallin copies at the root. Direct images
     stay exact, but the limit is independently testable at the middle site.
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  codomain-intensions: >-
+    The only condition on intensions, at $W$, compares extensions at arrows with the same target
+    $T$, so an intension whose extension at an arrow depends only on the arrow's target satisfies
+    it.
+  finite-extension-properties-everywhere: >-
+    The only condition on intensions, at $W$, compares extensions at arrows with the same target
+    $T$, so an intension whose extension at an arrow depends only on the arrow's target satisfies
+    it.
+  extensionally-full: >-
+    The only condition on intensions does not concern the extension at an identity.
+  identity-singletons: >-
+    The only condition on intensions, at $W$, does not concern the extension at an identity.
+  retractions: >-
+    $g_X\circ h_X=1_R$, and the $h_X$ are the arrows out of $R$ other than $1_R$.
+  unique-retractions-everywhere: >-
+    $h_X$ is undone only by $g_X$, the one arrow from $X$ to $R$. An arrow among $W$, $V$ and $T$
+    other than an identity has no left inverse, since what follows it is never an identity; and
+    neither has $g_X$ or an arrow through $R$, since $h_Y\circ g_X$ is not an identity.
+  nonidentity-arrow: $h_W$.
+  returning-arrow: $h_W$, since $g_W\circ h_W=1_R$.
+  directed-arrows: >-
+    Each object has exactly one arrow to $R$, so any two arrows out of one object, followed by the
+    arrows from their targets to $R$, give the same arrow.
+  directed-arrows-everywhere: >-
+    Each object has exactly one arrow to $R$, so any two arrows out of one object, followed by the
+    arrows from their targets to $R$, give the same arrow.
+  comparable-arrows: >-
+    There is one arrow from $R$ to each object, and each is reached from every other by going
+    through $R$.
+  finitely-many-propositions: There are four arrows out of $R$, and so sixteen propositions.
+  finitely-many-propositions-somewhere: There are four arrows out of $R$, and so sixteen propositions.
+  no-real-number-structure-of-propositions: There are only sixteen propositions at $R$.
+  finitely-many-propositions-after-an-arrow: 'The identity $1_R$: there are only sixteen propositions at $R$.'
+  infinitely-many-propositions-eventually-everywhere: >-
+    $V$ can be reached from every object, its domains are full, and it has infinitely many arrows
+    $t_n$.
+  real-number-structure-of-propositions-possible: >-
+    The domains at $V$ are full, and it has infinitely many arrows $t_n$, so the sets of natural
+    numbers inject into the propositions there.
+  recurrent-proposition: '$\{1_R\}$: go to any other object and return.'
+  split-proposition: >-
+    $\{1_R\}$: after any arrow one can return to $1_R$, and then go to another object.
+  split-proposition-somewhere: $\{1_R\}$ at $R$.
+  crossing-persistent-propositions-somewhere: >-
+    At $V$, the arrows that follow $t_1$ and those that follow $t_2$. Besides $t_1$ and $t_2$
+    themselves, these are arrows through $R$.

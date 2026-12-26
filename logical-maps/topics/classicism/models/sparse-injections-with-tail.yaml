@@ -78,6 +78,173 @@ arguments:
     failures there obstruct necessary claims at the root.
   when:
     construction: entrance
+- id: fixed-barcan
+  choice: free
+  when:
+    construction: fixed
+  fails:
+  - barcan-t
+  writeup: return-series-comparisons
+  text: >-
+    Let $Y$ hold at every main arrow of every proposition, and at every absorbing arrow of
+    exactly the propositions that are true at all main arrows or at none. This depends only on
+    whether the arrow is main or absorbing, so $Y$ is in the domain. For any proposition $p$,
+    the transport of $p$ along $E_x$ is true at a main arrow $a$ just if $p$ is true at $a\circ
+    E_x=E_x$, so it is the same at all main arrows. So $\Box Yp$ holds for every proposition
+    $p$. But at $E_x$ the proposition true at just the main arrows with shift $0$ does not have
+    $Y$. So $\forall p\,\Box Yp$ holds and $\Box\forall p\,Yp$ fails. (The write-up gives this
+    argument for the independent interpretation of the constants; it says nothing about them.)
+- id: unbounded-blocks
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - boolean-completeness-t
+  text: >-
+    The proof is for the structure described at the values *fixed constants* and *independent
+    constants at an entrance* before the constants are reinterpreted. Boolean Completeness (type
+    $t$) is pure, and reinterpreting the constants by compactness preserves the pure theory.
+
+
+    Every countable subset of $I$ has a strict upper bound, so by recursion on the countable
+    ordinals $\alpha$ we can choose $c_\alpha<d_\alpha$ in $I$ with $d_\alpha<c_\beta$ whenever
+    $\alpha<\beta$. Let $p_\alpha$ be the proposition true at exactly the $E_x$ with
+    $c_\alpha\le x<d_\alpha$ (at an entrance, at the arrows from $R$ given by these). There is a
+    property that holds, at the identity arrow, of exactly the $p_\alpha$, since any set of
+    propositions is an extension there. Suppose $q$ is its least upper bound. For each $\alpha$
+    the negation of the proposition true at the $E_x$ with $d_\alpha\le x<c_{\alpha+1}$ is an
+    upper bound, so $q$ is false at $E_{d_\alpha}$. But whether $q$ is true at $E_x$ depends
+    only on which members of some countable set $C$ are at most $x$. The intervals from
+    $c_\alpha$ to $d_\alpha$ are disjoint and uncountably many, so for some $\alpha$ no member
+    of $C$ is greater than $c_\alpha$ and at most $d_\alpha$. Since $q$ is true at
+    $E_{c_\alpha}$, it is true at $E_{d_\alpha}$, a contradiction.
+- id: three-settled-propositions
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - analytic-necessitism
+  text: >-
+    Analytic Necessitism is pure, so it is enough to refute it in the structures described at
+    the values *fixed constants* and *independent constants at an entrance* before the constants
+    are reinterpreted by compactness. In both, every set of tuples is an extension at the
+    identity arrow, and there are continuum many propositions, such as those true at just the
+    main arrows with shift in $D$, for $D$ a set of integers. So there is a real number
+    structure of propositions. If the instance at type $t$ held, there would be three
+    propositions $p_0,p_1,p_2$ among the numbers of some such structure that are necessarily
+    pairwise distinct.
+
+
+    Say that $p_i$ is settled at a world if it is necessary or impossible there. A proposition
+    once settled stays settled. Suppose first that no accessible world settles all three. Let
+    $q$ be the proposition that $p_i$ is true for the least $i$ such that $p_i$ is not settled.
+    From any world one can go to a world after which no more of the three become settled. From
+    there on the least unsettled $p_i$ stays the same and is never settled, so it is possible
+    that $q$ and possible that $\neg q$. Hence $\Box\Diamond q$ and $\Box\Diamond\neg q$,
+    contradicting McKinsey, which holds here. So some accessible world settles all three. Two of
+    them are then both necessary there or both impossible there, so they are identical there, a
+    contradiction.
+- id: pure-theory-independent
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    construction: independent
+  holds:
+  - necessary-axiom-of-infinity-e
+  text: >-
+    This model has the same pure theory as the one with fixed constants, which is an
+    extensionally full action model with one object and infinitely many individuals. There the
+    Axiom of Infinity (type $e$) holds, by the general argument infinitely-many-individuals; and
+    its necessitation holds too, since with one object every true closed pure sentence is
+    necessary. Both are pure.
+- id: pure-theory-entrance
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    construction: entrance
+  holds:
+  - necessary-axiom-of-infinity-e
+  - necessary-axiom-of-infinity-t
+  - necessity-of-second-order-analysis
+  text: >-
+    These principles are pure, and the constants are made independent without changing the pure
+    theory of the structure described. That structure is an action model in which, at $R$ and at
+    the old object alike, every set of tuples of entities is the extension at the identity arrow
+    of some entity. The individuals are the real numbers at both objects. At both there are
+    infinitely many propositions: at the old object, for each $n$, the proposition true at just
+    the main arrows with shift $n$, and at $R$ any proposition with that one as its transport.
+    So the general arguments necessary-axiom-of-infinity-individuals,
+    necessary-axiom-of-infinity-propositions and second-order-analysis-extensionally-full apply
+    to that structure.
 meets:
   fixed: At the sparse object, injections translate integer positions and preserve doublets below a
     cut. Ideal arrows absorb subsequent core maps.
+  one-object-action-model:
+    when: {construction: fixed}
+    text: >-
+      There is one object, and entities differ whenever their extensions differ at some arrow.
+  extensionally-full:
+    when: {construction: fixed}
+    text: >-
+      The entity with one given extension at every arrow is pinned by the empty set, and has
+      that extension at the identity.
+  codomain-intensions:
+    when: {construction: fixed}
+    text: >-
+      With one object such an intension has the same value at every arrow, so it is pinned by
+      the empty set.
+  finite-extension-properties-everywhere:
+    when: {construction: fixed}
+    text: >-
+      Every set of entities is the extension, at the identity arrow of any object, of some
+      property in the domain there.
+  infinitely-many-individuals:
+    when: {construction: fixed}
+    text: >-
+      The individuals are the real numbers, fixed by every arrow of the one object.
+  infinitely-many-individuals-everywhere:
+    when: {construction: fixed}
+    text: >-
+      The individuals are the real numbers, fixed by every arrow of the one object.
+  fixed-infinite-individuals:
+    when: {construction: fixed}
+    text: >-
+      The individuals are the real numbers, fixed by every arrow of the one object.
+  infinitely-many-propositions:
+    when: {construction: fixed}
+    text: >-
+      For each integer $n$, the proposition true at exactly the main arrows that shift
+      positions by $n$, which is pinned by any one point.
+  infinitely-many-propositions-everywhere:
+    when: {construction: fixed}
+    text: >-
+      For each integer $n$, the proposition true at exactly the main arrows that shift
+      positions by $n$, which is pinned by any one point.
+  comparable-arrows:
+    when: {construction: fixed}
+    text: >-
+      An arrow with threshold $i$ factors through every arrow with threshold $j\ge i$ and
+      every arrow without a threshold; arrows without thresholds compare by their shifts;
+      $E_x$ comes after every main arrow, and the $E_x$ compare by the order of their indices.
+      (Write-up, section on one object with sparse injections.)
+  comparable-arrows-everywhere:
+    when: {construction: fixed}
+    text: >-
+      An arrow with threshold $i$ factors through every arrow with threshold $j\ge i$ and
+      every arrow without a threshold; arrows without thresholds compare by their shifts;
+      $E_x$ comes after every main arrow, and the $E_x$ compare by the order of their indices.
+      (Write-up, section on one object with sparse injections.)
+  no-atoms-anywhere:
+    when: {construction: fixed}
+    text: >-
+      At a main arrow, some change of an unpinned value or threshold keeps the pinned values
+      the same, and at $E_x$ a small increase of $x$ crosses none of the countably many pinned
+      members of $I$. So every nonempty proposition can be divided. (Write-up, the same
+      section.)
+  real-number-structure-of-propositions-possible:
+    when: {construction: fixed}
+    text: >-
+      The model is extensionally full, and for each set $D$ of integers there is the
+      proposition true at exactly the main arrows whose shift is in $D$.

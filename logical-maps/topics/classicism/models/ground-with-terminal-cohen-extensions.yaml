@@ -28,6 +28,34 @@ settings:
 meets:
   free-two-level: The ground has independent edges to each extension and to itself. There are no return
     edges.
+  dead-end-arrow: >-
+    Any arrow into some $b_G$, which sees only itself.
+  dead-end-arrows-everywhere: >-
+    From $a$ there is an arrow into $b_G$, which sees only itself; at $b_G$ take the identity.
+  recurrent-proposition: >-
+    The paths of even length that end at $a$. After any path ending at $a$ it can be made true or
+    false by one more step.
+  fewer-propositions-after: >-
+    There are two propositions at $b_G$ and infinitely many at $a$.
+  disjoint-persistent-propositions: >-
+    The proposition true at the paths whose first edge is $s_0$, and the proposition true at the
+    paths whose first edge is $s_1$.
+  finite-extension-properties-everywhere: >-
+    At $a$ every set in $M$, and at $b_G$ every set in $M[G]$, of tuples of arguments is the actual
+    extension of some entity, and $M$ and $M[G]$ are right about which of their sets are finite.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are the natural numbers at every object.
+  finitely-many-propositions-somewhere: >-
+    There are two at $b_G$.
+  boundedly-many-propositions-somewhere: >-
+    There are two at $b_G$, which sees only itself.
+  identity-singletons: >-
+    Extensions along different edges can be chosen independently, so there is a proposition true now
+    and false after every edge.
+  unique-retractions-everywhere: >-
+    Arrows are paths, composed by concatenation, so only identities have retractions.
+  actual-world-isolated: >-
+    The proposition true at the identity of $a$ alone. No longer path returns to it.
 definition: >-
   The arrows are the finite paths along the edges listed above, and composition is concatenation
   of paths. The individuals are the natural numbers at every object. Fix an enumeration
@@ -48,7 +76,7 @@ definition: >-
   the ground or an extension as target, an index $i$ is reserved, and the constants are
   [[gluing|glued]] so that along the edges of that index they denote witnesses for the formula
   whenever it has any.
-sigma_scope: Every countable typed signature Σ. Analysis fails at σ = et.
+sigma_scope: any countable Σ
 arguments:
 - id: common
   choice: uses
@@ -71,3 +99,30 @@ arguments:
   writeup: ground-with-terminal-cohen-extensions
   text: Without returns every forward image stays in its own universe. An extension where the ground
     verdict fails cannot regain it.
+- id: independent-edges
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-barcan-relational
+  fails:
+  - barcan-r
+  text: >-
+    The entities to which the edges out of $a$ carry a relational entity can be chosen independently
+    of one another. So every relational entity at the target of an edge is carried there from $a$,
+    and Barcan holds necessarily at relational types. It fails for individuals. Some edge $s_i$ acts
+    by a map $f_i$ whose values do not include a certain number $n$. Let $X$ be the property of
+    individuals that holds of everything at every path other than $s_i$, and of everything but $n$
+    at $s_i$. Every individual necessarily has $X$, but after $s_i$ not every individual has it.
+- id: direct-images
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-rigid-comprehension-r
+  text: >-
+    Given a set $E$ of tuples that is an actual extension at $a$, let $R$ hold at each path of just
+    the images of members of $E$ along that path. The images along paths ending at $a$ belong to
+    $M$, and those along paths ending at $b_G$ are given by names, so $R$ is admitted. It is rigid:
+    its members remain members, and at every path each member comes from a present one. At $b_G$,
+    which sees only itself, every relation is rigid. So Rigid Comprehension holds necessarily.

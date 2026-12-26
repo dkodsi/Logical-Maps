@@ -49,5 +49,59 @@ arguments:
   fails:
   - tame-rigidity-r
   writeup: marker-reserves
-  text: Use ordinary individuals on the core and the full domain at the exit. The reserve coordinates
-    distinguish possible witnesses from transported individuals.
+  text: >-
+    *Barcan.* Suppose $P$ holds of some $y$ at an arrow $h$ from $W$ to $W$ or $V$, or from $V$
+    to one of them. Take a finite pin of $P$ and one of $y$, and for each member of the pin of
+    $y$ a different individual of the reserve, other than $b_0$ and outside the pin of $P$. Let
+    $j$ agree with $h$ except that it sends these to the corresponding members of the pin of
+    $y$. Then $P$ becomes the same after $j$ as after $h$. There is an $x$ that becomes $y$
+    after $j$: if $y$ is an individual it is the reserve individual chosen for it, and if $y$ is
+    a relation let $x$ have after $k\circ j$ the extension that $y$ has after $k$. This is well
+    defined, since where $k\circ j$ and $k'\circ j$ agree on the chosen individuals $k$ and $k'$
+    agree on the pin of $y$. Let $x$ be empty at the other arrows among $W$ and $V$, and like
+    $y$ at the arrows to $o$. At an arrow to $o$, and from $o$ to itself, every relation is what
+    some present one becomes, since adding a sequence of digits can be undone. So if possibly
+    something is $P$, something is possibly $P$. *.2.* Any two arrows can be followed by arrows
+    to $o$ that make the results the same. *Modal Well-Ordering.* Choose a well-ordering of the
+    entities of the type in question at each object, and take the relation that has it as its
+    extension at every arrow to that object. *Atomlessness.* If a proposition is true at some
+    arrow to $o$, or at $o$, a digit on which it does not depend divides it. If it is true at an
+    arrow to $W$ or $V$, a reserve individual outside its pin can be sent to $b_0$ or elsewhere,
+    and that divides it. *Tame Rigidity fails.* At $W$ let $F$ hold of the ordinary individuals
+    at every arrow to $W$ or $V$, and of the one individual at the arrows to $o$. Its instances
+    necessarily have it. If a property necessarily holds of every instance of $F$, take an arrow
+    and an ordinary individual $a$ of its target that is not the image of an ordinary
+    individual. An arrow that differs from it only in sending an ordinary individual outside the
+    property's pin to $a$ shows that the property holds of $a$ there. So $F$ is weakly rigid.
+    But consider $F$ after an arrow to $V$, and the property that holds at the arrows from $V$
+    to $W$ and $V$ of everything but the image of $*$, and at the arrows to $o$ of everything.
+    It necessarily holds of every instance of $F$, since arrows are one-to-one on the ordinary
+    individuals and $*$ together. $F$ does not entail it, as arrows to $W$ send $*$ to an
+    ordinary individual. So $F$ is not rigid.
+meets:
+  extensionally-full: >-
+    Every set of tuples is the extension at the identity of an entity whose extension at an
+    arrow depends only on the arrow's target; such entities have an empty pin and depend on no
+    digit, and no symmetry is required.
+  codomain-intensions: >-
+    An assignment that depends only on the target of the arrow has an empty pin and depends on
+    no digit, and no symmetry is required.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target. Identity is literal.
+  split-proposition: >-
+    The proposition that the target is $o$ and the first digit is $1$. From every object there
+    are arrows to $o$, and an arrow from $o$ to itself can change the first digit.
+  recurrent-proposition: >-
+    The proposition that the target is $W$. It is true at the identity, and from $W$ an arrow
+    leads to $V$, and another back.
+  infinitely-many-individuals: >-
+    By definition of $W$.
+  infinitely-many-propositions: >-
+    The propositions that the target is $o$ and the $n$th digit is $1$, for the different $n$.
+  infinitely-many-propositions-everywhere: >-
+    The propositions that the target is $o$ and the $n$th digit is $1$, for the different $n$.
+  finitely-many-individuals-somewhere: >-
+    $o$ has one individual.
+  boundedly-many-individuals-somewhere: >-
+    $o$ has one individual and sees only itself.

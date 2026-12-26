@@ -34,8 +34,26 @@ settings:
     word, the transport along that word followed by a letter of the Stone space is a locally constant
     function of the point. The constants of Σ are [[gluing|glued]]: their extensions at words beginning with
     the various $b_{j,d}$ realize the possibilities required by Logical Necessity.
-sigma_scope: C(Σ), for any fixed set-sized typed nonlogical signature Σ; all admitted types and all
-  eligible Logical Necessity instances.
+sigma_scope: any set-sized Σ
+meets:
+  one-object-action-model: >-
+    The arrows are the words in the letters, all from the one object to itself.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  infinitely-many-individuals-everywhere: >-
+    There are infinitely many at the one object.
+  infinitely-many-propositions-everywhere: >-
+    For each letter $b=b_{j,d}$ the proposition true just at the words $b$ and $sb$; there are
+    infinitely many such letters.
+  invariant-codomain-intensions: >-
+    There is one object, and an assignment that is constant and invariant under $s$ is admitted.
+  disjoint-persistent-propositions: >-
+    The words whose first step is one free letter, and those whose first step is another.
+  recurrent-proposition: >-
+    The words with an even number of occurrences of a given free letter.
+  split-proposition: >-
+    The words with an even number of occurrences of a given letter $b_{j,d}$.
 arguments:
 - id: construction
   choice: uses

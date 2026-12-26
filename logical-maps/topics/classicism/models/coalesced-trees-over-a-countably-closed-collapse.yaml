@@ -46,6 +46,11 @@ settings:
       Σ. The model is obtained from these trees by compactness, and is not itself an action
       model.
 sigma_scope: any Σ
+meets:
+  fewer-propositions-after: >-
+    With $n=3$: a leaf has two propositions and no arrow out of it but its identity, while a vertex
+    above the leaves has at least four. This is one sentence, true in every tree of height at least
+    one, and so in the model obtained by compactness.
 arguments:
 - id: construction
   choice: uses
@@ -61,3 +66,34 @@ arguments:
   text: The construction verifies □Countable Boolean Completeness, □Strong Atomicity, Analytic Necessitism,
     Witnessed Possibility, □Boolean Completeness (type t). It refutes Non-contingency of the Continuum
     Hypothesis.
+- id: onto-transports
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-barcan-r]
+  text: >-
+    An entity at a vertex, of type $e$ or relational, includes one chosen entity of that type at
+    each child, and any choice is allowed. So transport to a child, which picks out the component,
+    is onto at every type, and so is transport to any descendant. If everything at a vertex
+    necessarily has a property, then, everything at a later vertex being the transport of something,
+    everything there has it; and the same from any later vertex. Each instance holds in every tree,
+    and so in the model.
+- id: finite-trees
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-vanishing-actuality, necessary-grz, necessary-mckinsey, modal-well-ordering-r, necessary-axiom-of-infinity-e]
+  fails: [possible-infinity-t, potential-infinity-t]
+  text: >-
+    Extensions at a vertex above the leaves are arbitrary. The proposition true at a vertex and at
+    nothing after it is thus admitted; it entails every truth there and is never possible again. The
+    arrows out of a vertex form a finite partial order, so a proposition true at a vertex is true at
+    some arrow after which it is never lost and regained, which gives Grz; and every arrow is
+    followed by one to a leaf, where nothing changes any more, which gives McKinsey. Choose a
+    well-ordering of the domain of each type at each vertex above the leaves, and at each leaf one
+    belonging to its own type hierarchy, and let the ordering relation have it as extension there.
+    This gives Modal Well-Ordering. There are infinitely many individuals at every vertex and all
+    finite sets of them are extensions, as is the set of those, so the Axiom of Infinity (type $e$)
+    is necessary. But each vertex has finitely many descendants and so finitely many propositions,
+    with a bound for the whole tree, so in no tree is it possible that there be infinitely many
+    propositions, and in none is every finite number a possible number of propositions.

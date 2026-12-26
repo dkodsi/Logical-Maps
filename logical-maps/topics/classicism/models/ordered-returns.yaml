@@ -30,6 +30,28 @@ group: suffix-observations-and-returns
 settings:
   blocks: iterated
 sigma_scope: any Σ
+meets:
+  one-individual:
+    when: {blocks: iterated}
+    text: >-
+      There is one individual, at every stage.
+  split-proposition:
+    when: {blocks: single}
+    text: >-
+      Write each countable ordinal as $\lambda+n$ with $\lambda$ zero or a limit and $n$
+      finite. Take the proposition true at $K_{\lambda+n}$ when $n$ is even, and false at $H$.
+      From every $K_i$, and from $H$, one can move to later $K_m$ of both kinds.
+  finite-extension-properties-everywhere:
+    when: {blocks: single}
+    text: >-
+      At every stage every set of tuples is the actual extension of some entity, and identity
+      is literal.
+  infinitely-many-propositions-everywhere:
+    when: {blocks: single}
+    text: >-
+      The extensions at the stages $K_m$ with $m\geq i$ are independent, which gives
+      infinitely many propositions at $K_i$. At $H$ there are infinitely many sequences of
+      truth values no two of which agree from some index on.
 arguments:
 - id: construction
   choice: uses
@@ -86,3 +108,69 @@ arguments:
     the common bound at the forecast. The exact initial suffix has full products of extension sets.
   when:
     blocks: single
+- id: settling-of-countable-families
+  when: {blocks: single}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-countable-boolean-completeness-r
+  text: >-
+    Entities of $H$ are compared from some index on, and any countable set of countable ordinals
+    has an upper bound below $\omega_1$. So countably many facts, each of which holds at $K_i$
+    for all large enough $i$, hold together at $K_i$ for all large enough $i$. For a countable
+    family of relations at $H$, take the union of representatives at every $K_i$. An upper bound
+    is above each member from some index on, hence above all from one index on, so this union is
+    the least upper bound. At $K_i$ unions can be taken stage by stage.
+- id: uncountable-families-at-the-limit
+  when: {blocks: single}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - necessary-inextensible-comprehension-r
+  - necessary-boolean-completeness-t
+  - necessary-atomicity-t
+  text: >-
+    Divide the countable ordinals into $\aleph_1$ disjoint unbounded sets, and let $x_\alpha$,
+    for $\alpha<\omega_1$, be the proposition of $H$ true at $K_i$ for $i$ in the $\alpha$th
+    set, and false at $H$. No two of them agree from any index on. Suppose a relation $F$ of $H$
+    has all the $x_\alpha$ in its extension and holds of each necessarily. Choose strictly
+    increasing indices $i_\alpha$ such that $F$ holds of the image of $x_\alpha$ at
+    $K_{i_\alpha}$, and leave out that image there. Since no proposition agrees with $x_\alpha$
+    at $K_{i_\alpha}$ for two different $\alpha$, the resulting property necessarily holds of
+    every instance of $F$, but is not entailed by $F$. So nothing with the extension
+    $\{x_\alpha\}$ is inextensible. Further, if $z$ is an upper bound of the $x_\alpha$, choose
+    for each $\alpha$ an index in the $\alpha$th set at which $z$ is true, all these being
+    different and unbounded, and make $z$ false at them. The result is a smaller upper bound. So
+    the $x_\alpha$ have no least upper bound. Finally, any proposition false at $H$ and true at
+    unboundedly many $K_i$ is the union of two such propositions, so no atom entails it.
+- id: no-rigid-continuum
+  when: {blocks: single}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - analytic-necessitism
+  text: >-
+    The numbers and the reals of a rigid real number structure would be necessarily distinct,
+    and there would be at least $\aleph_1$ reals. After the move to $H$ their images $x_\alpha$,
+    for $\alpha<\omega_1$, would differ at every later stage. Choose strictly increasing indices
+    $i_\alpha$ such that the property of being a real holds of the image of $x_\alpha$ at
+    $K_{i_\alpha}$, and leave out that image there. No entity of $H$ agrees with $x_\alpha$ at
+    $K_{i_\alpha}$ for two different $\alpha$. So the property obtained necessarily holds of
+    every real of $H$, and is not entailed by the property of being a real, which is therefore
+    not inextensible.
+- id: returning-to-similar-stages
+  when: {blocks: single}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - signature-b-r
+  text: >-
+    All the stages $K_i$ are isomorphic, since the countable ordinals from $i$ on are ordered
+    like all the countable ordinals, and the constants denote the corresponding entities at
+    each. So a sentence without variables free that is true at $K_0$ is true at every $K_i$.
+    From every stage, $H$ included, one can move to some $K_i$. So the sentence is necessarily
+    possible.

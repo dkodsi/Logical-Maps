@@ -19,7 +19,7 @@ references:
 group: truncation-and-agreement-at-the-limit
 settings:
   construction: empty
-sigma_scope: Every set-sized signature Σ; all relational arities and argument types.
+sigma_scope: any Σ
 arguments:
 - id: common
   choice: uses
@@ -50,8 +50,91 @@ arguments:
   text: Disjoint sectors allow the prescribed witnesses to be installed independently.
   when:
     construction: letters
+- id: infinity-at-the-integers
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-e
+  fails:
+  - infinity-e
+  text: >-
+    There is one individual at $R$, so the instance of the Infinity schema at type $e$ asking
+    for two fails. But an integer object has infinitely many individuals, and every actual
+    extension is available there. So some property holds there of exactly the numerals
+    $\mathbf 0_e,\operatorname{Suc}_e\mathbf 0_e,\ldots$; every finite cardinality is
+    therefore a numeral, and holds only of properties with finite extension, and none holds of
+    the universal property of individuals.
+- id: eight-propositions
+  when: {construction: empty}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-t
+  fails:
+  - infinity-t
+  text: >-
+    A proposition at $R$ is given by its truth values at the identity, at the arrows to the
+    integers, where it is constant because the translation takes each integer to the next, and
+    at the arrow to $T$. So there are eight, and the Infinity schema at type $t$ fails. At an
+    integer there are infinitely many propositions, and every actual extension is available;
+    so, as for individuals, no finite cardinality there holds of the universal property of
+    propositions.
 meets:
   empty: The member uses this construction throughout its variants.
+  extensionally-full: >-
+    At every object every set of tuples is an actual extension. At an integer, the entity with
+    that extension at every arrow back to the same object and empty extensions elsewhere has
+    the empty set as a pin. At $R$ the conditions concern only extensions at arrows to the
+    integers.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  dead-end-arrow: >-
+    Every object has an arrow to $T$, whose only loop is its identity.
+  dead-end-arrows-everywhere: >-
+    Every object has an arrow to $T$, whose only loop is its identity.
+  finitely-many-propositions-after-an-arrow: >-
+    Any arrow to $T$, which has two propositions.
+  real-number-structure-of-propositions-possible: >-
+    At an integer $a$. For each set $A$ of integers the proposition that the target of the
+    arrow is in $A$ has the empty set as a pin, and arrows lead from $a$ to every $b\ge a$; so
+    the sets of natural numbers inject into the propositions there. Every actual extension is
+    available.
+  finitely-many-propositions-somewhere: >-
+    $T$ has only its identity as a loop, so it has two propositions.
+  boundedly-many-propositions-somewhere: >-
+    $T$ has two propositions and sees only itself.
+  finitely-many-individuals-somewhere: >-
+    There is one individual at $R$ and one at $T$.
+  boundedly-many-individuals-somewhere: >-
+    $T$ has one individual and sees only itself.
+  fewer-propositions-after: >-
+    $T$ sees only itself and has two propositions. $R$ has more: a proposition at $R$ may be
+    true or false at the identity, whatever its values elsewhere.
+  infinitely-many-propositions:
+    when: {construction: letters}
+    text: >-
+      The propositions true just at one word.
+  recurrent-proposition:
+    when: {construction: letters}
+    text: >-
+      The arrow is a word of even length: true at the identity, false after one more letter,
+      true after another.
+  disjoint-persistent-propositions:
+    when: {construction: letters}
+    text: >-
+      For two letters $x,y$: the propositions that the first letter traversed is $x$, and
+      that it is $y$, whatever follows, arrows to the other objects included. They are the
+      same at all integers, as entities at $R$ require.
+  crossing-persistent-propositions:
+    when: {construction: letters}
+    text: >-
+      For two letters $x,y$: the propositions that the first letter traversed is $x$, and
+      that it is $y$, whatever follows, arrows to the other objects included. They are the
+      same at all integers, as entities at $R$ require.
 purpose: >-
   Puts a root in front of a two-way infinite sequence of objects linked by inclusions and
   truncations, like the integer stages of [[symmetric-integer-paired-stages]]. It is designed to

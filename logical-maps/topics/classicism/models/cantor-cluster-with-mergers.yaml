@@ -17,7 +17,45 @@ references:
   role: background
   locator: §1.3, the definition of C
 sigma_scope: any Σ
-arguments: []
+meets:
+  one-individual:
+    when: {exit: merger}
+    text: >-
+      There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. Individual constants denote the one individual of the
+    cluster; the argument used here needs only one relational constant denoting top.
+  recurrent-proposition: >-
+    True on a clopen cell of $K$ containing the evaluation point, false elsewhere.
+  dead-end-arrows-everywhere: >-
+    Every world reaches a sink.
+  disjoint-persistent-propositions: >-
+    True in the diagrams with index in a clopen set; the same with its complement.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at the last object of the diagram.
+  infinitely-many-propositions: >-
+    The clopen sets give infinitely many.
+arguments:
+- id: least-upper-bounds-of-propositions
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-boolean-completeness-t
+  text: >-
+    Every property of propositions has a least upper bound, at every world. At a point $k$ of $K$
+    let $X$ be the actual extension of a property supported by partitions of $K$ and of $Z$ into
+    clopen sets. It is unchanged by the homeomorphisms that preserve the cells and fix $k$. So the
+    set of points of $K$ at which some member of $X$ is true includes, in a cell not containing $k$,
+    all points or none; and in the cell of $k$, all, none, or all but $k$, since a clopen set
+    containing $k$ contains other points of the cell. In each case there is a least clopen set
+    including it, and this is supported by the partition. For each point $z$ of $Z$, the members of
+    $X$ give at $U$ a family of propositions, and by the same symmetry the union of these is the
+    same for all $z$ in one cell. At $U$ and the later objects every union of propositions is a
+    proposition: the entities there are unrestricted, or need only be unchanged by the exchange of
+    $1$ and $2$, which moves no world. So there is a least proposition true wherever a member of $X$
+    is, and it is the least upper bound. The same unions serve at the objects of the diagram. Taking
+    negations gives greatest lower bounds.
 purpose: >-
   Puts a Cantor cluster, whose propositions are its clopen sets, in front of a Cantor family of copies of a
   small finite diagram. The cluster is designed to give Atomlessness and necessary Countable Boolean

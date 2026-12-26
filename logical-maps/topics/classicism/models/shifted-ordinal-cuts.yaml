@@ -55,3 +55,106 @@ arguments:
     (type t), Mathematical Possibilism. It refutes □5-necessities are two-hat necessary.
   when:
     entrance: equivariant
+- id: countable-joins
+  choice: free
+  holds: [necessary-countable-boolean-completeness-r]
+  writeup: equivariant-entrances-to-shifted-ordinal-cuts
+  text: >-
+    A property with countable actual extension, in the sense of the model, has countably many
+    instances, the standard numerals forming an admitted inductive extension with a countable
+    pin. Choose a countable pin for each instance. The union of the pins is countable, and it
+    pins the entity whose extension at each arrow is the union of the extensions of the
+    instances there, which is symmetric where symmetry is required. Entailment is inclusion of
+    extensions at every arrow, so this is the least upper bound. The argument is the same at
+    every relational type and every object.
+- id: choice-along-orbits
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds: [necessary-intensional-choice-r]
+  when: {entrance: equivariant}
+  text: >-
+    Let $F$ be necessarily instantiated, at any object, and let $S$ be a countable pin for it.
+    *Arrows into $v$.* No symmetry is required. Sort these arrows by what $S$ records of them;
+    $F$ has the same extension at all arrows of one sort, and one member of it is chosen for
+    each sort. *Arrows into $W_i$.* The symmetries of $W_i$ are its loops, one for each label
+    in $G$. Fix one arrow $k$ into $W_i$; every other arrow into $W_i$ that counts as zero,
+    and so every arrow into $W_i$, is $g\circ k$ for exactly one symmetry $g$. Choose $y_i$ in
+    the extension of $F$ at $k$, and at $g\circ k$ choose $g\cdot y_i$, which is in the
+    extension of $F$ there because $F$ is symmetric. This choice is symmetric, and it depends
+    only on the values of the label of the arrow on a countable set that pins $y_i$. There are
+    countably many $W_i$, so all the choices together have a countable pin. They give an
+    admitted $G\le F$ with exactly one instance at every arrow.
+- id: swapped-pairs
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [relational-choice-r]
+  when: {entrance: equivariant}
+  text: >-
+    For $\alpha<\omega_1$ let $u_\alpha$ and $v_\alpha$ be the propositions at $W_0$ that the
+    arrow goes to $v$ and its label has the value $1$, or $0$, at $\alpha$. A loop at $W_0$
+    whose label is $1$ at $\alpha$ exchanges them, and every other loop fixes them. Let
+    $E_\alpha$ be the property of propositions whose extension at the arrows into $W_0$ is
+    $\{u_\alpha,v_\alpha\}$ and which is empty elsewhere. It is symmetric with the empty pin,
+    and is fixed by every loop at $W_0$. The relation that $E_\alpha$ bears to $u_\alpha$ and
+    to $v_\alpha$, for each $\alpha$, and that every other property of propositions bears to
+    $\top$ alone, is preserved by the loops at $W_0$, so it is an actual extension there; and
+    it is serial. A functional subrelation with the same domain would have a countable pin
+    $S$, and its actual extension would be preserved by every loop whose label vanishes on
+    $S$. For $\alpha\notin S$ one of these exchanges $u_\alpha$ and $v_\alpha$ and fixes
+    $E_\alpha$, so the subrelation would relate $E_\alpha$ to both or to neither.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  codomain-intensions:
+    when: {entrance: unrestricted}
+    text: >-
+      An assignment of extensions that depends only on the target of the arrow has the empty
+      pin.
+  extensionally-full:
+    when: {entrance: unrestricted}
+    text: >-
+      Any set of tuples at an object is the actual extension of the entity that has it at
+      every arrow back to that object and is empty at arrows to other objects; the empty set
+      pins it.
+  invariant-codomain-intensions:
+    when: {entrance: equivariant}
+    text: >-
+      Entities are tables compared exactly. At each $W_i$ the symmetries are the loops
+      there, and at $v$ there are none. An assignment that depends only on the target, with
+      values closed under these symmetries, is symmetric and has the empty pin.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  infinitely-many-propositions: >-
+    For each $i$, the proposition that the arrow goes to $W_i$.
+  infinitely-many-propositions-everywhere: >-
+    For each $i$, the proposition that the arrow goes to $W_i$; every object has an arrow to
+    every $W_i$.
+  no-atoms-anywhere:
+    when: {entrance: unrestricted}
+    text: >-
+      A nonempty proposition has a countable pin, so it splits according to a coordinate of
+      the label in $G$ outside the pin.
+  retractions: >-
+    An arrow from $W_0$ to any object is undone by the arrow back to $W_0$ with the same label
+    in $G$: labels add modulo $2$, and there is one arrow from $W_0$ to itself for each label.
+  comparable-arrows-everywhere: >-
+    Between any two objects there is an arrow for each label in $G$, so out of a $W_i$ any
+    arrow factors through any other. At $v$, the arrows that count as zero factor through
+    every arrow; of two nonzero loops, a cut factors through any full shift and through any
+    cut at the same or a greater ordinal, and of two full shifts the greater factors through
+    the smaller. Labels can always be adjusted.
+  recurrent-arrow-colouring: >-
+    Colour the arrows into $W_n$ by $n$ and the arrows into $v$ by $0$. Every object has an
+    arrow into each $W_n$, so every arrow is followed by arrows of every colour. The colour
+    depends only on the target, so the transport of $d_A$ along an arrow does too; all the
+    entities required have the empty pin, and the symmetries fix each transported $d_A$.
+  individuals-settled-for-analysis: >-
+    Case (a): there is one individual at each object.

@@ -44,3 +44,63 @@ arguments:
   text: Calculate counts by deleting one current tuple at a time. In the limits impose every standard
     finite lower bound along with the finite-factor laws. In the shrinking versions use the independent
     exit to test persistence of the counts.
+- id: least-priority
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-grz
+  text: >-
+    Let $p$ be true at a world, and suppose first that its value at the exit, if the world is at
+    the source, is bottom. $p$ is true at all sufficiently high priorities, so there is a least
+    priority $i$ at which it is true at infinitely many columns. Consider one of the infinitely
+    many moves $(i,n)$ after which $p$ is true. After it $p$ is true at every priority from $i$
+    on, and at each lower priority it is still false at all but finitely many columns, and it is
+    impossible at the exit. So after a further move of lower priority that makes $p$ false, $p$
+    is false at all but finitely many columns of every priority, and is impossible. Hence after
+    $(i,n)$ it is true that $p$ is necessarily impossible if false. As there are infinitely many
+    such $n$, this is possible at the world we began from.
+
+
+    If the value of $p$ at the exit is not bottom, then $p$ can be true at a world at the exit,
+    and the first case applies there.
+- id: omission
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-finite-weak-inextensibility-r
+  fails:
+  - analytic-necessitism
+  - arithmetic-necessitism
+  text: >-
+    This is the argument of [[ordinal-priority-cofinite-full]]. Let $F$ have infinitely many
+    instances at the source, and choose distinct instances $b_n$, for $n\in\mathbb N$. There are
+    countable priorities $k<j$ above which neither $F$ nor any $b_n$ is changed by any move. Let
+    $X$ hold of everything, at the exit too, except that at $(j,n)$ it does not hold of $b_n$.
+    Any given tuple $a$ becomes $b_n$ after the move $(j,n)$ for at most one $n$. For suppose it
+    does so for $n$ and for $n'$. The move $(k,m)$ after $(j,n)$, or after $(j,n')$, has the
+    same effect as $(k,m)$ alone, and for almost all $m$ it takes $a$ to $b_n$, and to $b_{n'}$,
+    as it leaves these unchanged. So $b_n=b_{n'}$. Hence each tuple necessarily has $X$. But
+    after every move $(j,n)$ the relation $F$, being unchanged, holds of $b_n$, and $X$ does
+    not; so $F$ does not entail $X$. Thus $F$ is not weakly inextensible. Every set of tuples is
+    an actual extension, so a relation with finitely many instances is finite in the sense of
+    the model. So Finite Weak Inextensibility holds at the source, and at the exit for the same
+    reason, and therefore necessarily.
+
+
+    There is a real number structure of propositions at the source: as numbers take the
+    propositions true at one finite priority only, and as reals, for each set $A$ of natural
+    numbers, the proposition true just at the priorities $\omega+i$ with $i\in A$. No infinite
+    property is rigid, so there is no rigid real number structure, and Analytic Necessitism
+    fails at type $t$. Arithmetic Necessitism fails there too: there are infinitely many
+    propositions at both objects, so the numbers counted at type $t$ are necessarily distinct
+    and satisfy the Peano axioms necessarily, but they are infinitely many and so do not form a
+    rigid property.
+meets:
+  no-atoms-anywhere: >-
+    A proposition at the source that is not bottom is true, at some priority, at infinitely many
+    columns, or has a value at the exit that is not bottom. In the first case dividing those
+    columns into two infinite sets divides it into two propositions that are not bottom. The
+    same is true at the exit, whose model is of the same kind, and so of a proposition with a
+    value there that is not bottom.

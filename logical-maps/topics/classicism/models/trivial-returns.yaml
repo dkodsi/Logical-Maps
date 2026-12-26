@@ -50,7 +50,7 @@ arguments:
   fails:
   - potential-infinity-t
   writeup: growth-with-cyclic-and-priority-returns
-  text: With identity loops the scalar domains have sizes four and eight. Full finite rows give atomicity.
+  text: With identity loops there are four propositions at the root and eight at a site. Every extension at a site is allowed, which gives atoms.
     No nontop proposition becomes necessary on an ordinary loop.
   when:
     construction: identity
@@ -64,7 +64,7 @@ arguments:
   fails:
   - possible-infinity-t
   writeup: growth-with-cyclic-and-priority-returns
-  text: The scalar domains are finite but unbounded in size. A singleton row gives an atom, and invertibility
+  text: There are finitely many propositions at each site, but unboundedly many as the size grows. A single tuple at a single loop gives an atom, and invertibility
     prevents a nontop proposition becoming necessary on an ordinary loop.
   when:
     construction: cyclic
@@ -76,8 +76,7 @@ arguments:
   - necessary-vicinity
   - necessary-weakly-inextensible-comprehension-r
   writeup: growth-with-cyclic-and-priority-returns
-  text: The root identity supports a strongest truth deciding all propositions at every point. The priority
-    rows admit unbounded scalar counts, and the splitting and omission tests apply at a stage.
+  text: The root identity supports a strongest truth deciding all propositions at every point. With priorities, properties of propositions have unboundedly many instances, and the splitting and omission tests apply at a stage.
   when:
     construction: priority
 meets:

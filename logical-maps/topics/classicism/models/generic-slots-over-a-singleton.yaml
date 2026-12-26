@@ -39,7 +39,7 @@ settings:
     with the arrows of $K$, and must depend on the values of only finitely many slots. Σ
     consists of one propositional constant. At every entrance its transport is its denotation in
     $K$; its truth value at the root is arbitrary. The model is evaluated at the root.
-sigma_scope: Free signature with a single propositional name
+sigma_scope: Σ consists of one propositional constant.
 arguments:
 - id: construction
   choice: uses
@@ -51,3 +51,24 @@ arguments:
   writeup: singleton-entrance-to-infinite-individuals
   text: The construction verifies BF (relational types), Possibility+ (signature Σ). It refutes Infinity
     Schema (type e).
+- id: isolated-root
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [vanishing-actuality, inextensible-comprehension-r]
+  text: >-
+    There are no arrows back to the root, and an entity at the root has an arbitrary extension at
+    the identity and, independently, any admitted transports along the entrances. So the proposition
+    true at the identity and $\bot$ along every entrance is admitted; it entails every truth, and is
+    impossible after every entrance, which gives Vanishing Actuality. Given an inextensible
+    relation, the entity with its actual extension, and $\bot$ along every entrance, is coextensive
+    with it and is inextensible, since nothing has it after any entrance.
+- id: well-orders-at-the-root
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [well-ordering-r]
+  text: >-
+    An entity at the root may have any set of tuples as its actual extension, with $\bot$ along
+    every entrance. Take a well-ordering of the domain of the type in question as the actual
+    extension.

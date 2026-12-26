@@ -49,3 +49,55 @@ arguments:
   writeup: paired-reset-root
   text: At each entrance prescribe the output transported from the source. The return makes the transported
     input unique.
+- id: atoms-at-the-stages
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-self-atoms-are-strong-atoms-r
+  fails:
+  - necessary-atomicity-t
+  text: >-
+    An entity at a stage consists of an ordinary part, a set of pairs $(f,x)$ of an ordinary arrow
+    and a tuple, and an entity of the root as its return coordinate. No entity with a nonempty
+    ordinary part is an atom. For suppose its ordinary part contains $(f,x)$ and has the finite pin
+    $N$. Take a pair of auxiliary points outside $N$, neither of which shares its block with a
+    member of $N$. The pairs $(f^{\prime},x^{\prime})$ for which $f^{\prime}$ collapses those two
+    points, and those for which it does not, are two parts of it. Both are nonempty, since $f$ can
+    be altered on those two points alone to collapse them or to send them to a two-element block;
+    the new arrow agrees with $f$ on $N$, so with $x$ it still makes a pair belonging to the entity.
+
+
+    So the proposition at a stage true at every ordinary arrow and false at the return is possible
+    and has no atom below it, and Atomicity at type $t$ is not necessary. And a self-atom of a stage
+    has an empty ordinary part, since otherwise it would have an instance after some ordinary arrow
+    without being an atom there; so its return coordinate is a self-atom of the root. A self-atom of
+    the root has an empty extension at every entrance, since otherwise its transport to that stage
+    would have an instance and a nonempty ordinary part. So it is an atom of the root with a single
+    tuple as its extension there. Every entity of the root either holds of that tuple or does not,
+    and the transport to a stage has only that atom as its return coordinate. So it is a strong
+    atom.
+meets:
+  codomain-intensions: >-
+    No symmetry is required. An entity whose extension at each arrow depends only on the object the
+    arrow leads to has the empty pin, and its return coordinate is the entity of the root with the
+    same extensions.
+  finite-extension-properties-everywhere: >-
+    The property whose extension at every arrow is the family of all properties with finite
+    extension at the object the arrow leads to is in the domain, as codomain-intensions says.
+  directed-arrows-everywhere: >-
+    Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_c\circ m=j_b$, and $j_b\circ h_b=1$, so
+    any two arrows out of an object can be followed by arrows that make them equal.
+  fixed-infinite-individuals: >-
+    There are continuum many, the same at every object and fixed by every arrow.
+  infinitely-many-individuals: There are continuum many.
+  infinitely-many-individuals-everywhere: There are continuum many at every object.
+  infinitely-many-propositions: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances.
+  infinitely-many-propositions-everywhere: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances,
+    and a proposition at a stage has any proposition of the root as its return coordinate.
+  crossing-persistent-propositions-somewhere: >-
+    At a stage, for two different pairs of auxiliary points, the propositions that the arrow
+    collapses the first pair and that it collapses the second, both true at the return and ever
+    after. A collapsed pair stays collapsed, so both are persistent, and neither includes the other.

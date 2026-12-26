@@ -37,8 +37,7 @@ settings:
     [[symmetry-constraint|symmetry constraint]] for the order automorphisms of $\mathbb
     Q_{\ge0}$. A root entity's actual extension is arbitrary. Evaluate at $R$. Relational
     constants denote bottom.
-sigma_scope: Pure and arbitrary signatures Σ, with singleton individual domains and bottom interpretations
-  of relational constants.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -50,3 +49,105 @@ arguments:
   writeup: final-ray-entrances-with-a-movable-lower-endpoint
   text: Moving the source cutoff to the left makes onto entrances dense for finite pins, while the target's
     distinguished least point supports a non-self atom.
+- id: atoms-with-least-points
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-atomicity-r]
+  text: >-
+    Write $A$ for the group of order automorphisms of $\mathbb Q_{\ge0}$, the symmetries at
+    $B$. Take an entity $X\ne\bot$ of relational type at $R$ or $B$, with finite pin $N$. If
+    $X$ has a member at the identity of $R$, the entity with just that tuple at that arrow is
+    below $X$. Otherwise let $\bar x$ be in the extension of $X$ at an arrow $f$ into $B$; if
+    the source is $B$, let $N$ contain $0$. If $f$ is defined at the least point $0$ of its
+    source, let $f^{\prime}:=f$. If not, choose a rational $c$ above the points of $N$ that
+    $f$ loses and at most every point of $N$ that survives (the least such point, if $f$ sends
+    it to $0$), and an arrow $f^{\prime}$ that agrees with $f$ on $N$ and is defined exactly
+    from $c$ on, with $f^{\prime}(c)=0$. Then $\bar x$ is in the extension of $X$ at
+    $f^{\prime}$. Let $I$ consist of the tagged tuples $\langle g\cdot\bar x,g\circ
+    f^{\prime}\rangle$ for $g\in A$. It is symmetric. It has a finite pin: whether an arrow
+    $k$ is some $g\circ f^{\prime}$ depends on its value at the lower endpoint of
+    $f^{\prime}$, and which $g\cdot\bar x$ occur at it depends only on that value and on its
+    values at the finitely many points that $f^{\prime}$ sends into a finite pin of $\bar x$,
+    since the points of that pin that are not values of $f^{\prime}$ are moved freely by $g$
+    between $0$ and the least value of $k$. By symmetry any nonempty entity below $I$ contains
+    all of $I$, so $I$ is an atom, and it is below $X$. So □Atomicity holds.
+- id: shifts-that-return
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability, everything-entails-its-nd-necessity]
+  text: >-
+    *Irrecoverability.* Fix a rational $x_1$ and let $p$ be true at the identity of $R$ and at
+    the entrances that send $x_1$ to a positive point. Let $h$ be any arrow at which $p$ is
+    true. If $h$ is the identity, let $q$ be true at the identity alone. If $h(x_1)=y>0$, let
+    $q$ say, at $B$, that $y/2$ survives. In either case $q$ is true at $h$. Next follow $h$
+    by an arrow after which $x_1$ goes to $0$: an entrance with least point $x_1$, or an arrow
+    of $B$ with least point $y$. There $p$ is false, and $q$ has become impossible. Then
+    follow by the shift $x\mapsto x+1$: $p$ is true again, and $q$ is still impossible. So at
+    no arrow is $p$ true in the way that Irrecoverability requires. *Not every proposition
+    entails its ND-necessity.* Fix a rational $x_0$, and let $p$ be true at the entrances that
+    send $x_0$ to $0$. After such an entrance $p$ says that $0$ goes to $0$. Let $q$ be any
+    true proposition at $B$. The shift $x\mapsto x+1$ has a left inverse, so $q$ is possible
+    after it, while $p$ is false at it. So $p$ is true there but not ND-necessary.
+- id: no-join-of-least-points
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    For $n\ge1$ let $q_n$ say that $1/n$ goes to $0$; it is true at the entrances with least
+    point $1/n$, and it is symmetric. Actual extensions at $R$ are arbitrary, so there is a
+    property whose instances are the $q_n$ with $n$ even, and it is countable. Let $u$ be an
+    upper bound, with finite pin $N$, and let $n$ and $n+1$ be so large that no point of $N$
+    is in $(0,1/n]$. For every entrance with least point $1/n$ there is one with least point
+    $1/(n+1)$ that agrees with it on $N$, and conversely: both lose the points of $N$ up to
+    $0$, and the values at the others, all positive, can be interpolated. So $u$, being true
+    at one, is true at the other, and contains $q_n$ for every large $n$. Remove $q_n$ from
+    $u$ for one large odd $n$. The result is admitted, is still an upper bound, and is
+    strictly below $u$. So there is no least upper bound.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  comparable-arrows-everywhere: >-
+    Of two arrows other than identities out of the same object, let $k$ have the higher lower
+    endpoint. Then $k=(k\circ h^{-1})\circ h$, and $k\circ h^{-1}$ is an increasing bijection
+    between closed final rays of $\mathbb Q_{\ge0}$, hence an arrow. The identity comes before
+    every arrow.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin. At the identity of $R$ nothing is required.
+  infinitely-many-propositions: >-
+    For each point $x$, the proposition that $x$ survives.
+  infinitely-many-propositions-everywhere: >-
+    For each point $x$ of the order of the object, the proposition that $x$ survives.
+  symmetric-domains: >-
+    The points are the rationals, not individuals. The group is that of the order
+    automorphisms of $\mathbb Q_{\ge0}$, which follow every entrance. The entities at $R$ are
+    required to be symmetric for it and finitely pinned at the entrances; the identity of $R$
+    is the only arrow with its target.
+  settling-arrows: >-
+    Given a finite set $N$ of points of $\mathbb Q$, let $h$ be an entrance whose lower
+    endpoint is above all of $N$. Every point of $N$ is lost at $h$ and at every later arrow.
+  moved-instances: >-
+    The points are the rationals. Let $F$ hold of every proposition at $R$ and, at $B$, of
+    exactly the propositions that $x$ survives, for $x>0$. Its extension depends only on the
+    target and is closed under the order automorphisms of $\mathbb Q_{\ge0}$. Given $N$, let
+    $h$ be an entrance that loses all of $N$. Every automorphism fixes $h(N)=\varnothing$
+    pointwise, and for each $x>0$ some automorphism moves $x$, and with it the proposition
+    that $x$ survives.
+  recurrent-proposition: >-
+    Fix a rational $x_0$ and let $p$ be true at the identity and at the entrances that send
+    $x_0$ to $0$; it is symmetric, automorphisms of $\mathbb Q_{\ge0}$ fixing $0$. The
+    identity is followed by an entrance sending $x_0$ to $1$, and any entrance in $p$ by the
+    shift $x\mapsto x+1$, both outside $p$; the inverse shift, from $[1,\infty)$ onto
+    $[0,\infty)$, then restores $p$.

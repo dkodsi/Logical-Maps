@@ -34,6 +34,28 @@ settings:
     locally constant function on the Stone space. Constants of Σ denote fixed entities; the verdicts do not
     depend on which.
 sigma_scope: any Σ
+meets:
+  dead-end-arrows-everywhere: >-
+    Every arrow but the identity leads to a sink.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no returns.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  actual-world-isolated: >-
+    The proposition true at the evaluation object alone.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at a sink.
+  disjoint-persistent-propositions: >-
+    A member of $L$ other than 0 and 1, and its complement.
+  finite-extension-properties-everywhere: >-
+    The property of having a finite extension is unchanged by all the symmetries and given by one
+    rule at every object, so it is admitted at every type.
+  infinitely-many-individuals-everywhere: >-
+    There are infinitely many at the evaluation object and at each sink.
+  infinitely-many-propositions: >-
+    The clopen subsets of the Stone space of $L$ give infinitely many.
 arguments:
 - id: construction
   choice: uses

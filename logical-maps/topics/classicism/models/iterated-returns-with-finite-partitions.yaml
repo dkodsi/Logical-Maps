@@ -45,6 +45,17 @@ settings:
     constants top. The model is this structure evaluated as it stands, not an [[action-model|action
     model]].
 sigma_scope: any Σ
+meets:
+  finite-extension-properties-everywhere: >-
+    At every stage every set of tuples is the actual extension of some entity, and identity is
+    literal. The restriction on trees at depth 0 does not concern the entry at the empty
+    sequence.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are the natural numbers at every stage.
+  infinitely-many-propositions-everywhere: >-
+    At depth 0 take, for each $k$, the tree true exactly at the sequences of $k$ entrances. It
+    is the same beyond $(n,k)$ for all $n$ and $k$, and no two of these are identified. The
+    corresponding trees serve at the other depths.
 arguments:
 - id: construction
   choice: uses
@@ -55,5 +66,19 @@ arguments:
   fails:
   - plenitude-r
   writeup: iterated-returns-with-finite-partitions
-  text: The construction verifies Gallin Extensional Comprehension, □Finite Weak Rigidity, □Finite Inextensibility.
-    It refutes Plenitude.
+  text: >-
+    For any extension at depth 0 take the relation that holds of a tuple, wherever one is, when
+    its return to depth 0 is in that extension. Its tree satisfies the restriction. The original
+    entity is kept by every entrance and given back by the returns, so both this relation and
+    its negation are persistent, which gives Gallin Extensional Comprehension. For Plenitude,
+    let $p_h$, for each number $h$, be the proposition true just after an entrance $(n,k)$ with
+    $k=h$. Suppose a function $X$ took each individual $h$ to $p_h$. Its tree has a partition
+    into finitely many cells, so two different numbers $h$ and $k$ lie in one cell. After
+    $(n,h)$ and $(n,k)$ the tree of $X$ is the same, so it gives the individual $h$ the same
+    truth value, whereas $p_h$ is true after the first and false after the second. So no such
+    $X$ exists. Finally let $F$ have infinitely many instances, at any depth. One can leave out
+    a different instance after each entrance $n$, or $(n,0)$ at depth 0. Each instance
+    necessarily has the property obtained, but $F$ does not entail it, so $F$ is not weakly
+    rigid. If $F$ is inextensible, consider it after an entrance: every instance there returns
+    to an instance of $F$, or could be left out on returning. So the same omission shows that
+    $F$ is finite.

@@ -88,3 +88,85 @@ arguments:
     Intensional Choice.
   when:
     entrance: invariant
+- id: no-join-of-times
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  when: {entrance: clock}
+  text: >-
+    Let $q_n$ be true at $h_n$ alone. The group fixes every proposition, so there is a
+    property whose instances are the $q_n$ with $n$ even, and it is countable, the numbering
+    being invariant under the group. An upper bound $u$ is true at $h_n$ for every even $n$,
+    and it is eventually constant, so it is true at $h_n$ for every large $n$. Make it false
+    at $h_n$ for one large odd $n$: the result is an upper bound strictly below $u$. So there
+    is no least upper bound.
+- id: no-join-of-times-later
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [necessary-countable-boolean-completeness-t]
+  when: {entrance: [free, invariant]}
+  text: >-
+    At $v$ let $q_n$ be true at $h_n$ alone. The group fixes every proposition, so there is a
+    property at $v$ whose instances are the $q_n$ with $n$ even, and it is countable, the
+    numbering being invariant under the group. An upper bound $u$ is true at $h_n$ for every
+    even $n$, and it is eventually constant, so it is true at $h_n$ for every large $n$. Make
+    it false at $h_n$ for one large odd $n$: the result is an upper bound strictly below $u$.
+    So there is no least upper bound at $v$.
+- id: small-root
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [possible-infinity-e, possible-infinity-t]
+  fails: [infinity-e, infinity-t]
+  when: {entrance: [free, invariant]}
+  text: >-
+    At the root there is one individual, and there are four propositions, given by a truth
+    value at the root and one at $j$. So the Infinity schemas fail there. At $v$ there are
+    infinitely many individuals and infinitely many propositions, and some property of
+    properties holds of exactly those with finite actual extension. So every finite
+    cardinality at $v$ holds only of properties with finite actual extension, and the Axioms
+    of Infinity hold at $v$.
+meets:
+  finite-extension-properties-everywhere: >-
+    Identity is literal. At $v$, take at every time the set of properties whose actual
+    extension is finite; the group preserves it. At a root, take the set of properties with
+    finite actual extension there, and at $v$ the entity just described, whose extensions are
+    all the same and invariant under $G$.
+  comparable-arrows-everywhere: >-
+    Loops at $v$ compose by minimum, so the one with the lesser index is the other followed by
+    it. The arrow $j$ out of a root factors through the identity, and there are no others.
+  dead-end-arrow: >-
+    At $v$ the loop $h_0$, since $h_i\circ h_0=h_0$; at a root the arrow $j$, since $h_i\circ
+    j=j$.
+  dead-end-arrows-everywhere: >-
+    At $v$ the loop $h_0$, since $h_i\circ h_0=h_0$; at a root the arrow $j$, since $h_i\circ
+    j=j$.
+  infinitely-many-individuals:
+    when: {entrance: clock}
+    text: >-
+      The constant sequences are individuals.
+  infinitely-many-individuals-everywhere:
+    when: {entrance: clock}
+    text: >-
+      The constant sequences are individuals, and there is one object.
+  infinitely-many-propositions:
+    when: {entrance: clock}
+    text: >-
+      Every eventually constant sequence of truth values is a proposition.
+  infinitely-many-propositions-everywhere:
+    when: {entrance: clock}
+    text: >-
+      Every eventually constant sequence of truth values is a proposition, and there is one
+      object.
+  finitely-many-propositions-after-an-arrow:
+    when: {entrance: clock}
+    text: >-
+      The loop $h_0$ sends every proposition to $\top$ or $\bot$, making all its terms equal
+      to the first.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every object has an arrow to $v$, whose individuals include all the constant sequences.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Every object has an arrow to $v$, where every eventually constant sequence of truth values
+    is a proposition.

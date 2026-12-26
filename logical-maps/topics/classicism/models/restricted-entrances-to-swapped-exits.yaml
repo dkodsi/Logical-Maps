@@ -35,6 +35,23 @@ settings:
     constant way, and the transports to $E$ must have finite supports containing neither $0$ nor $1$.
     Constants of Σ denote the individual and top relations. Evaluate at $R$.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  dead-end-arrows-everywhere: >-
+    Every object reaches the sink $S$.
+  recurrent-proposition: >-
+    Half of the loops, with everything else false.
+  disjoint-persistent-propositions: >-
+    True beyond the entrances with index in a clopen set; the same with its complement.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at $S$.
+  infinitely-many-propositions: >-
+    The clopen sets give infinitely many.
 arguments:
 - id: construction
   choice: uses

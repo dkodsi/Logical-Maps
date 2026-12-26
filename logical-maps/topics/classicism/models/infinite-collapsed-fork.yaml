@@ -31,6 +31,73 @@ settings:
     admitted, so this is a [[full-action-models|full action model]]. It is evaluated at $W$. The
     constants of Σ may be interpreted in any way.
 sigma_scope: any Σ
+meets:
+  full-model: >-
+    Every intension of relational type is admitted at every object.
+  full-action-model: >-
+    It is an action model with every intension of relational type admitted at every object.
+  extensionally-full: >-
+    Every intension is admitted, so every set of tuples is an extension at the identity.
+  codomain-intensions: >-
+    Every intension is admitted, in particular those whose value depends only on the target.
+  identity-singletons: >-
+    Every proposition is admitted, in particular the singleton of each identity arrow.
+  rigid-haecceity-disjunctions: >-
+    In a full model the disjunction of the haecceities of any set of tuples is admitted, and the
+    rigid relations are exactly these.
+  finite-extension-properties-everywhere: >-
+    Every intension is admitted, in particular one that holds at the identity of just the entities
+    with finite extensions.
+  nonidentity-arrow: >-
+    $h$.
+  unretracted-arrow: >-
+    No arrow returns.
+  nonepic-arrow: >-
+    $j_0\circ h=j_1\circ h$.
+  actual-world-isolated: >-
+    $\{1_W\}$ is in the domain, and no arrow returns to $W$.
+  irreversible-arrow: >-
+    No arrow returns to $W$.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  retracted-arrows-invertible-everywhere: >-
+    Only identities have retractions.
+  trivial-isomorphisms-everywhere: >-
+    Only identities are invertible.
+  trivial-left-stabilisers-everywhere: >-
+    The only loops are identities.
+  comparable-arrows: >-
+    The arrows out of $W$ form the chain $1_W$, $h$, $j_n\circ h$.
+  incomparable-arrows-somewhere: >-
+    At $V$: $j_0$ and $j_1$.
+  directed-arrows: >-
+    The arrows out of $W$ form a chain.
+  undirected-arrows-somewhere: >-
+    At $V$: $j_0$ and $j_1$.
+  dead-end-arrow: >-
+    The arrow to $Z$.
+  dead-end-arrows-everywhere: >-
+    An arrow to $Z$, or $1_Z$.
+  comparable-free-arrows: >-
+    All arrows out of $W$ are comparable.
+  free-nonepic-composite: >-
+    $j_0\circ h=j_1\circ h$, fixed only by $1_Z$.
+  fixed-infinite-individuals: >-
+    The natural numbers at every object, fixed by every arrow.
+  infinitely-many-individuals: >-
+    The natural numbers at every object, fixed by every arrow.
+  infinitely-many-individuals-everywhere: >-
+    The natural numbers at every object, fixed by every arrow.
+  finitely-many-propositions: >-
+    There are three arrows out of $W$, so eight propositions.
+  finitely-many-propositions-somewhere: >-
+    2 at $Z$.
+  boundedly-many-propositions-somewhere: >-
+    2 at $Z$.
+  maximal-partial-order: >-
+    A chain of three arrows.
+  maximal-partial-order-everywhere: >-
+    At $V$ the $j_n$ lie above $1_V$; at $Z$ there is only $1_Z$.
 arguments:
 - id: construction
   choice: uses

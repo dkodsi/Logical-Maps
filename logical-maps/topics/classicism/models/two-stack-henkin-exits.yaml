@@ -20,7 +20,7 @@ references:
 - paper: fitelson-rc-without-tc
   role: proof
   locator: Theorem 1
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   Adds to [[realizability-two-stack-bottoms]] a coordinate valued in
   [[coalesced-pinned-interpretations-root]], which gives Possibility+ (signature Σ) while Relational
@@ -70,6 +70,33 @@ arguments:
   - necessary-axiom-of-infinity-t
   when:
     construction: finite
+- id: two-coordinates
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    construction: finite
+  fails:
+  - modal-dot-two
+  - necessary-potential-infinity-t
+  text: >-
+    The projection of a sentence is the sequence of its truth values in the one-world models,
+    and it is necessary only if this sequence is true everywhere. Let $p$ have a table true of
+    everything and a projection true at the first of these models and false at the others. In a
+    one-world model $\Box$ and $\Diamond$ make no difference, so $\Box p$, $\Diamond p$ and $p$
+    have the same projection. This is not bottom, so $\Box p$ is possible; and it is not top, so
+    $\Diamond p$ is not necessary. So .2 fails for $p$. (Two distinct sequences given in the
+    real universe remain distinct at each of the two atoms of the Boolean algebra.)
+
+
+    Potential Infinity (type $t$) is false in each one-world model, there being only two
+    propositions: three is a finite cardinality and could not hold of any property of
+    propositions. So its projection is not top, and it is not necessary.
 meets:
   projection: Each type has an extra projection compared at the same auxiliary parameter as the individual
     values.
+  one-individual:
+    when: {construction: finite}
+    text: >-
+      There is one individual, both in the realizability model and in each of the one-world
+      models that provide projections.

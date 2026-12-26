@@ -35,8 +35,7 @@ settings:
       [[symmetry-constraint|invariant]] under the automorphisms of each target object, which are
       the order automorphisms of $\mathbb Q$, required to fix $0$ in the case of $B$. Evaluation is
       at $1_A$. Relational constants denote the intension that is empty everywhere.
-sigma_scope: The fixed countable relational signature Σ; the verdicts are pure and hold for every interpretation
-  of Σ at the designated object.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -48,3 +47,51 @@ arguments:
   writeup: double-retractions-with-a-movable-rational-cut
   text: The movable cut prevents atoms over the section and idempotent labels, while order-isomorphism
     extensions of finite restrictions supply weakly rigid representatives at both objects.
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of just those properties whose extension is finite is
+    pinned down by the empty set and invariant. The property of being a given entity is admitted, by
+    abstraction.
+  nonidentity-arrow: Any arrow with the label $h$.
+  infinitely-many-propositions: >-
+    At $A$, for each rational $q$, the proposition true at the arrows with label $h$ whose map sends
+    $q$ below $0$; at $B$ the same with the label $e_1$ in place of $h$. It is pinned down by $q$,
+    and it is invariant, since the automorphisms of $B$ fix $0$. For different $q$ these are
+    different.
+  infinitely-many-propositions-everywhere: >-
+    At $A$, for each rational $q$, the proposition true at the arrows with label $h$ whose map sends
+    $q$ below $0$; at $B$ the same with the label $e_1$ in place of $h$. It is pinned down by $q$,
+    and it is invariant, since the automorphisms of $B$ fix $0$. For different $q$ these are
+    different.
+  recurrent-proposition: >-
+    At $A$, true at the arrows with label $1_A$: from such an arrow go along one with label $h$, and
+    then along one with label $j_1$.
+  split-proposition: >-
+    At $A$, true at the arrows with label $1_A$: after any arrow one can go to $A$, where the label
+    is again $1_A$, and to $B$.
+  split-proposition-somewhere: >-
+    At $A$, true at the arrows with label $1_A$: after any arrow one can go to $A$, where the label
+    is again $1_A$, and to $B$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $B$, the arrows with label $j_1$ or $e_1$, and those with label $j_2$ or $e_2$. What follows
+    an arrow with label $j_i$ or $e_i$ again has one of these two labels, since $e_k\circ e_i=e_i$
+    and $j_k\circ e_i=j_i$.
+  crossing-persistent-propositions-somewhere: >-
+    At $B$, the arrows with label $j_1$ or $e_1$, and those with label $j_2$ or $e_2$. What follows
+    an arrow with label $j_i$ or $e_i$ again has one of these two labels, since $e_k\circ e_i=e_i$
+    and $j_k\circ e_i=j_i$.
+  pin-amalgamation: >-
+    An entity entails another iff its extension at every arrow is included in the other's, and the
+    domains hold exactly the finitely pinned invariant intensions. Unions of finite sets are finite,
+    and at $B$ we may add $0$ to every pin. Let $f$ and $k$ have the same label and agree on $S$,
+    and let $T$ and $U$ be finite sets including $S$. For $u$ in $U\setminus S$, choose a point
+    $\pi(u)$ that lies among the points of $T$ as $k(u)$ lies among their values under $f$; if
+    $k(u)=f(t)$ let $\pi(u)=t$. Since $\mathbb Q$ is a dense order without endpoints, this can be
+    done so that $\pi$ preserves order and, being the identity on $S$, extends to an order
+    automorphism of $\mathbb Q$ that fixes every member of $S$. The finite map that agrees with $f$
+    on $T$ and sends $\pi(u)$ to $k(u)$ for $u\in U$ is then strictly increasing. It takes no value
+    $0$ if the label is $h$, $e_1$ or $e_2$, and fixes $0$ if it is $1_B$. So it extends to an arrow
+    $a$ with the given label, which agrees with $f$ on $T$, while $a\circ\pi$ agrees with $k$ on
+    $U$.

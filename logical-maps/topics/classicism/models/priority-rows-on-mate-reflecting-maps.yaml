@@ -35,6 +35,71 @@ sigma_scope: "any Σ"
 meets:
   unpaired-maps: >-
     The monoid has both properties by definition in each version.
+  one-individual:
+    when: {construction: terminals}
+    text: >-
+      Every object, exits included, has one individual.
+  dead-end-arrow:
+    when: {construction: terminals}
+    text: >-
+      Each exit leads to a full one-world model, which sees only itself. It is one arrow,
+      never omitted in testing necessity.
+  dead-end-arrows-everywhere:
+    when: {construction: terminals}
+    text: >-
+      The main object has an exit to a full one-world model, which sees only itself, and at
+      that model the identity is such an arrow. The exits are never omitted in testing
+      necessity.
+  finite-extension-properties-everywhere:
+    when: {construction: homogeneous}
+    text: >-
+      The set of properties with finite actual extension is fixed by all the symmetries, so
+      at every object it is an actual extension; singletons are actual extensions, so
+      identity is literal.
+  infinitely-many-individuals-everywhere:
+    when: {construction: homogeneous}
+    text: >-
+      There is one object, whose individuals are the points of the infinite set $D$.
+  infinitely-many-propositions-everywhere:
+    when: {construction: homogeneous}
+    text: >-
+      Checked for tables compared in almost all columns: for each priority, the proposition
+      true at the letters of that priority only is not the same as any other of these.
+  no-atoms-anywhere:
+    when: {construction: homogeneous}
+    text: >-
+      Checked for tables compared in almost all columns. Let $p$ be true at a word and a
+      function $h$, and let $z$ be an unpaired point other than $s$ outside a finite set of
+      points on which $p$ depends. Changing $h$ at $z$ alone to send $z$ to $s$, or to
+      another unpaired point, gives an admitted function at which $p$ is still true. So $p$
+      is split by the proposition that $z$ goes to $s$, which every permutation of $D$ in
+      question respects, since it fixes $s$.
+  split-proposition:
+    when: {construction: homogeneous}
+    text: >-
+      Checked for tables compared in almost all columns. Let $p$ be true at the priorities
+      $(0,-n)$ for even natural numbers $n$, and false at all others, whatever the function.
+      Whatever has happened, a letter of low enough priority $(0,-n)$ makes $p$ true, and
+      another makes it false.
+  full-continuum-everywhere:
+    when: {construction: [homogeneous, terminals]}
+    text: >-
+      Checked for the ways in which tables are compared here. With homogeneous priorities,
+      let $D$ consist of the propositions true just at the priorities in a subset of a fixed
+      countable set, whatever the function: the permutations of the points fix them, and so
+      do the order automorphisms that leave alone the priorities up to some bound, so every
+      set of $k$-tuples from $D$ is an actual extension. With points as labels, every set of
+      tuples is an actual extension at the main object, which has infinitely many
+      propositions and so at least continuum many properties of propositions; at the exits
+      every type is finite.
+  finitely-many-propositions-somewhere:
+    when: {construction: terminals}
+    text: >-
+      Each exit leads to a one-world model, with two propositions.
+  boundedly-many-propositions-somewhere:
+    when: {construction: terminals}
+    text: >-
+      Each exit leads to a one-world model, with two propositions.
 arguments:
 - id: universal-coordinates
   when: {construction: henkin}
@@ -74,3 +139,121 @@ arguments:
     property with empty terminal parts. Both omission tests use full terminal
     parts. Terminal bits realize the finite Boolean algebras allowed by the
     singleton bound, and each terminal defeats every Peano guard.
+- id: one-object
+  choice: free
+  holds: [no-contingency-signature-r]
+  when: {construction: homogeneous}
+  writeup: homogeneous-unpaired-priorities
+  text: >-
+    There is one object, and the constants denote entities that no arrow changes: top, and the
+    point $s$. So a closed sentence has the same truth value at every arrow.
+- id: alternating-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability]
+  when: {construction: homogeneous}
+  text: >-
+    Truth values here do not depend on the function. Let $p$ be false at the priorities
+    $(0,-n)$ for odd natural numbers $n$, and true at the identity and at all other
+    priorities. Take any arrow at which $p$ is true, and let $i$ be the least priority of its
+    letters, if it has any. Choose odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$.
+    Let $q$ be true at the identity and at the priorities above $(0,-m)$ and false at the
+    others; it is true now. A letter of priority $(0,-m)$ makes $p$ false, and makes $q$
+    impossible, since only letters of lower priority can then change anything. A further
+    letter of priority $(0,-m^{\prime})$ makes $p$ true again, while $q$ is still impossible.
+    So there is no way for $p$ to be true of the kind that Irrecoverability requires.
+- id: collapsing-to-the-fixed-point
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [modal-dot-two]
+  when: {construction: homogeneous}
+  text: >-
+    Let $r$ be the function that sends every point to $s$; it is admitted, and $r\circ h=r$
+    for every $h$. Suppose that $\Box p$ is possible and $\Box\neg p$ is possible. A letter of
+    priority $i$ leaves the table unchanged below $i$. So at every priority below some $i$,
+    $p$ is true at $r$ in almost all columns, and at every priority below some $i^{\prime}$ it
+    is false at $r$ in almost all columns. There is no least priority, so this is impossible.
+- id: pairing-an-unpaired-point
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [truths-are-nd-necessary]
+  when: {construction: homogeneous}
+  text: >-
+    Let $x\ne s$ be an unpaired point, and let $p$ be the true proposition that $x$ goes to an
+    unpaired point. It is admitted, since the permutations in question take unpaired points to
+    unpaired points. Let $q$ be any true proposition, depending on a finite set $N$ of points,
+    which we may suppose to contain $x$ and $s$. Choose a pair $\{b,b^{\prime}\}$ disjoint
+    from $N$. Let $h$ fix the points of $N$ other than $x$, send $x$ to $b$, and send all
+    other points to $s$; it is admitted, since $b^{\prime}$ is not a value. Let $k$ send $b$
+    to $x$ and fix all other points; it is admitted, since $b$ is not a value. Then $k\circ h$
+    agrees with the identity on $N$. So after $h$, $q$ is still possible and $p$ is false. So
+    no truth $q$ makes $p$ ND-necessary.
+- id: no-lasting-unpaired-choice
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [intensional-choice-r]
+  when: {construction: homogeneous}
+  text: >-
+    Let $F$ hold at every arrow of the unpaired points other than $s$. It is admitted, since
+    the permutations in question fix $s$ and preserve this set, and it is necessarily
+    instantiated. Suppose that $G$ entails $F$ and necessarily has exactly one instance. Let
+    $r$ be the function that sends every point to $s$, and let $\{y\}$ be the extension of $G$
+    at $r$. For every permutation $\gamma$ in question, $\gamma\circ r=r$, so $\gamma(y)=y$.
+    But the only point fixed by all of them is $s$, of which $F$ does not hold.
+- id: no-join-of-blocks
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  when: {construction: terminals}
+  text: >-
+    Ignore the functions. For a set $C$ of natural numbers let $P_C$ be true at a word when,
+    after cancelling matched entrances and returns, it consists of a single entrance $H_{0,n}$
+    with $n\in C$, provided that no unmatched $R_0$ has occurred; let it be false at the
+    exits. (Letters of priority above $0$ are ignored.) Let $B_0,B_1,\dots$ be disjoint
+    infinite sets of natural numbers. Every set of propositions is an actual extension at the
+    main object, so there is a property whose instances are the $P_{B_k}$, and it is
+    countable. Let $u$ be an upper bound. For each $k$, $u$ is true at the single letter
+    $H_{0,n}$, with the identity function, for all but finitely many $n\in B_k$. Let $d_k$ be
+    the least such $n$ in $B_k$, let $D=\{d_0,d_1,\dots\}$, and take the conjunction of $u$
+    and the negation of $P_D$. It is strictly below $u$, since a broad tree contains all but
+    finitely many $H_{0,n}$. It is an upper bound: for each $k$ remove from a broad tree on
+    which $P_{B_k}$ entails $u$ all continuations by the one letter $H_{0,d_k}$; what remains
+    is broad, and on it $P_{B_k}$ and $P_D$ are never both true. So there is no least upper
+    bound.
+- id: parity
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability]
+  when: {construction: terminals}
+  text: >-
+    Let $p$ say that the number of letters $H_{0,n}$ and $R_0$ so far is even, whatever the
+    function, and let it be false at the exits. It is true at the empty word. At any arrow at
+    which it is true, let $q$ be the proposition, false at the exits, that no $R_0$ has
+    occurred since without a matching entrance. It is true. Two letters $R_0$ make $p$ false
+    and then true again, and after the first $q$ is false for good. Returns are never omitted
+    in testing necessity. So there is no way for $p$ to be true of the kind that
+    Irrecoverability requires.
+- id: atoms-at-the-exits
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-atoms-are-strong-atoms-r]
+  when: {construction: terminals}
+  text: >-
+    At the main object let $X$ be an atom of relational type. Suppose its table is not empty.
+    After the letters of some priority $i$ or more nothing changes in $X$. Let $q$ be the
+    proposition that, of the unmatched $R_i$ and $R_{i+1}$, an $R_i$ occurs first (after an
+    unmatched entrance, letters of higher priority are ignored until it is matched). After the
+    single letter $R_i$, $X$ is unchanged and $q$ is true for good; after the single letter
+    $R_{i+1}$, $X$ is unchanged and $q$ is false for good. So the part of $X$ where $q$ is
+    true and the part where it is false are both different from $\bot$, and $X$ is not an
+    atom. So the table of $X$ is empty, and $X$ has just one tuple, at one exit. This does not
+    change under words and functions; at that exit $X$ has one instance, in a full one-world
+    model, and is an atom there; at every other exit it is $\bot$. So it is $\bot$ or an atom
+    after every arrow. At the exits, one-world models, every atom is a strong atom.

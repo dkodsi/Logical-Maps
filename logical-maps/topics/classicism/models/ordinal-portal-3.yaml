@@ -26,4 +26,66 @@ purpose: >-
 group: exits-in-ordinal-descent
 settings:
   exit: permutation
-arguments: []
+arguments:
+- id: carried-up-from-the-exit
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    exit: [permutation, collapse]
+  fails:
+  - mckinsey
+  - grz
+  text: >-
+    The model at the exit refutes both principles ([[finite-support-permutations]] with one
+    individual, and [[finite-support-pair-injections-or-collapses]]). If $r$ is a proposition of
+    that model, let $p$ be true at every world of the source and have the value $r$ at the exit.
+
+
+    Let $r$ be necessarily possible at the exit and not possibly necessary there. Then $p$ is
+    possible at every world of the source, and necessarily possible at the exit, so it is
+    necessarily possible. But at a world of the source it is necessary only if $r$ is necessary
+    at the exit, and so it is not possibly necessary. So the McKinsey axiom fails at the source.
+
+
+    Let $r$ be true at the exit, and let there be no world there at which $r$ is true and
+    necessarily impossible if false. In particular it is not necessarily impossible if false
+    when one arrives at the exit. So $p$, which is true at the source, is never true and
+    necessarily impossible if false, at any world of the source or beyond the exit. So the
+    Grzegorczyk axiom fails at the source.
+- id: descent-to-a-final-loss
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when:
+    exit: permutation
+  holds:
+  - necessary-irrecoverability
+  text: >-
+    The model at the exit, [[finite-support-permutations]] with one individual, satisfies
+    □Irrecoverability. Let $p$ be true at a world of the source. If its value at the exit is not
+    bottom, then it is true at some world beyond the exit, and Irrecoverability there gives a
+    further world at which $p$ is true and has the required property.
+
+
+    Suppose its value at the exit is bottom. We show by induction on its height that $p$ could
+    be true in such a way that it is necessarily impossible if false. If it is not already so,
+    it can become false, by moves within the source, and then true again. A move that changes
+    the state of $p$ takes it to a state of lower height, so when $p$ is true again its height
+    is smaller, and the induction hypothesis applies. When $p$ is true and necessarily
+    impossible if false, it can never be regained once given up, and so has the property that
+    Irrecoverability asks for.
+
+
+    The truth of a closed sentence depends only on whether one is at the source or at the exit,
+    so the principle is necessary.
+meets:
+  boundedly-many-individuals-somewhere:
+    when: {exit: [permutation, limit]}
+    text: >-
+      The model at the exit has one object, with a single individual.
+  no-atoms-anywhere: >-
+    At the source let $p$ be a proposition that is not bottom, and take two resets whose index
+    is at least the height of $p$. They leave $p$ unchanged. Some proposition is made necessary
+    by one of them and impossible by the other, so its conjunction with $p$ is neither $p$ nor
+    bottom. The model at the exit satisfies □Atomlessness.

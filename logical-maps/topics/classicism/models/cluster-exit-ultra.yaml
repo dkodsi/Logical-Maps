@@ -33,6 +33,23 @@ meets:
     The group and Boolean cores provide standard examples of the
     respective exit theories. Their supported numeral orbits identify
     the standard numbers at all the new sites.
+  boundedly-many-individuals-somewhere:
+    when: {construction: [ultra, cofinite]}
+    text: >-
+      $K$ has one individual, and nothing leaves it. This is one sentence, so it carries over to the
+      model obtained by compactness.
+  split-proposition:
+    when: {construction: [ultra, cofinite]}
+    text: >-
+      Take a proposition whose value at $K$ is neither $\top$ nor $\bot$ there. After every arrow
+      one can go on into $K$, and the arrows of $K$ form a group, so from any of its points there
+      are arrows to points where the proposition is true and to points where it is false.
+  recurrent-proposition:
+    when: {construction: [ultra, cofinite]}
+    text: >-
+      Take the proposition that is true everywhere before $K$ and has at $K$ a value that is neither
+      $\top$ nor $\bot$. Wherever it is true, one can go on into $K$ to a point where it is false;
+      and as the arrows of $K$ form a group, one can go on from there to a point where it is true.
 arguments:
 - id: arithmetic
   choice: uses
@@ -86,3 +103,28 @@ arguments:
     or the base. Assign finitely many witnesses on disjoint clopen cylinders
     and apply compactness. Clopen splitting handles nonzero projections,
     row splitting handles occupied local tables, and the base is atomless.
+- id: a-consistency-statement-lost
+  when: {construction: [direct, hierarchy]}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [pure-b-r]
+  text: >-
+    The consistency statement that $K$ denies, as a pure sentence about the numbers at type $t$, is
+    true at the evaluation object, and at every level before $K$, where the numbers are standard. It
+    is false at $K$, and necessarily so, because $K$ satisfies No Pure Contingency. So it is true
+    but not necessarily possible.
+- id: one-priority
+  when: {construction: ultra}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [atomlessness, atomicity-t, atoms-are-strong-atoms-t]
+  text: >-
+    Let $p$ be the proposition that is true at every column of one priority $a$, false at all other
+    priorities, false actually, and $\bot$ at $K$. A proposition entailing $p$ is, on the columns of
+    $a$, either true at $U$-almost all or false at $U$-almost all, so is $p$ or $\bot$: $p$ is an
+    atom. After a letter of priority $a$ it is true actually and at every priority from $a$ up. It
+    is then entailed by propositions true at only one of these, so it is no longer an atom, though
+    it is not $\bot$. And nothing entailing the proposition that is $\top$ at $K$ and false
+    everywhere before is an atom, because $K$ is atomless.

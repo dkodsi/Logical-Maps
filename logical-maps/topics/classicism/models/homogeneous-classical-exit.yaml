@@ -38,7 +38,7 @@ settings:
       is one world, seeing only itself. $M$ disagrees with the real universe about the continuum
       hypothesis and satisfies the false arithmetical statement that the fragment is inconsistent.
       An entity at the source also has an arbitrary value at the exit, which no move changes. The
-      exit sends every individual to $0$. Relational constants denote top. Evaluation is at the
+      exit sends every individual to $0$. Relational constants denote top, and individual constants $0$. Evaluation is at the
       source. It is an interpretation of the terms and not literally an [[action-model|action
       model]].
 sigma_scope: any Σ
@@ -59,3 +59,116 @@ arguments:
   text: Omission at two priorities bounds weakly inextensible relations locally. Tail symmetry gives
     scalar joins. The exit has infinite individuals, a rigid infinite field and only two propositions.
     Fixed labels at the outer point display the mathematical disagreements.
+- id: alternating-proposition
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - grz
+  - irrecoverability
+  text: >-
+    Let $p$ be true at the priorities $(0,-n)$ with $n$ a positive even number and false at
+    those with $n$ odd; true at the identity and at every other priority; and false at the exit.
+    An order automorphism fixing every priority up to some bound beyond the first block of
+    rationals fixes $p$, so it is admitted.
+
+
+    Suppose $p$ is true at a world, either the identity or after a move of priority $i$. There
+    are priorities $k<j$, below $i$ if there is an $i$, with $p$ false at $j$ and true at $k$. A
+    move of priority $j$ makes $p$ false, and one of priority $k$ after that makes it true
+    again. So $p$ is never true and necessarily impossible if false: the Grzegorczyk axiom
+    fails. For Irrecoverability let $q$ be true at that world and at the priorities above $j$,
+    and false at the priorities up to $j$ and at the exit. It is a truth. After the moves of
+    priority $j$ and then $k$, $q$ is false at every priority and at the exit, so impossible,
+    while $p$ is true.
+- id: later-priority
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - relational-choice-r
+  - atoms-are-self-atoms-t
+  text: >-
+    For each priority $i$ let $a_i$ be the proposition true at $i$ and nowhere else, neither at
+    the identity nor at the exit.
+
+
+    *Relational Choice.* This is the argument of [[homogeneous-priority-tables]]. Consider the
+    relation between propositions that $a_i$ bears to $a_j$ whenever $i<j$, and that every other
+    proposition bears to bottom. It is serial, and its extension is mapped to itself by every
+    order automorphism, so it is admitted. Suppose it had a functional subrelation. The
+    extension of this is mapped to itself by all the order automorphisms that fix the priorities
+    up to some $c$. Take $i>c$, and let $a_j$ with $j>i$ be the value for $a_i$. Some order
+    automorphism fixes the priorities up to $i$ and moves $j$. It fixes $a_i$ and takes $a_j$ to
+    a different proposition, which would have to be a second value for $a_i$.
+
+
+    *Atoms.* At each priority a proposition has a single truth value, that at almost all the
+    columns. So $a_i$ is an atom. After a move of priority $i$ it has become true at the
+    identity and at every priority from $i$ on, and is not an atom. So it is not a self-atom.
+- id: single-tuples
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-atomicity-r
+  - necessary-modal-dot-three
+  text: >-
+    *Atomicity.* Let $F$ be a relation at the source that is not bottom. If it has instances at
+    the identity, it has them at every sufficiently high priority. If it has instances at almost
+    all the columns of some priority $i$, choose one tuple from each of its extensions there and
+    let $y$ have just those instances, and the bottom value at the exit. Each tuple is fixed by
+    the order automorphisms fixing the priorities up to some bound, and one bound serves for
+    these countably many, so $y$ is admitted. Whatever entails $y$ has at each of those columns
+    the chosen tuple or nothing, and one of the two is the case at almost all of them; so $y$ is
+    an atom. Otherwise $F$ has an instance at the exit, and the relation with that one instance
+    there and none at the source is an atom. At the exit itself single tuples are atoms.
+
+
+    *The axiom .3.* A proposition has one truth value at the exit, one at each priority and one
+    at the identity. Put the exit first, then the priorities in their order, then the identity.
+    If $\Box p$ is true at one of these places, then $p$ is true there and at every earlier
+    place, since a move of priority $i$ keeps the values at the lower priorities and at the
+    exit. So if $\Box p\land\neg q$ were true at one place and $\Box q\land\neg p$ at another,
+    the one that is not later would have both $p$ and $\neg p$, or both $q$ and $\neg q$. The
+    exit sees only itself.
+- id: constant-tables
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-transversal-r
+  - necessary-intensional-choice-r
+  text: >-
+    *Transversal.* At the source take the property of being a property given by a table with the
+    same extension at the identity and at every move, and with the bottom value at the exit. The
+    symmetries preserve it, and every actual extension is that of exactly one such property. At
+    the exit coextensive properties are identical, so the property that holds of every property
+    serves. The truth of a closed sentence depends only on whether one is at the source or at
+    the exit, so Transversal holds necessarily.
+
+
+    *Intensional Choice.* Let $F$ be necessarily instantiated, at the source. Above some bound
+    its extension is the actual one: let $G$ have there, and at the identity, a single tuple
+    chosen from that extension. For each priority up to the bound and each column let $G$ have
+    there a single tuple chosen from the extension of $F$, if there is one; and at the exit let
+    $G$ have a single one of the instances of $F$ there. There are countably many choices, and
+    each tuple is fixed by the order automorphisms that fix the priorities up to some bound, so
+    one bound serves for all of them and $G$ is admitted. It entails $F$ and necessarily has
+    exactly one instance. At the exit an instantiated property is entailed by one with a single
+    instance.
+- id: rigid-powers
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-weakly-rigid-power-r
+  - necessary-tame-rigidity-r
+  text: >-
+    At the source Finite Weak Inextensibility holds, and Weakly Rigid Power and Tame Rigidity
+    follow from it on the map. At the exit there is a single world, which sees only itself. So
+    every relation there is rigid, and both principles hold. The truth of a closed sentence
+    depends only on whether one is at the source or at the exit, so both hold necessarily.
+meets:
+  boundedly-many-propositions-somewhere: >-
+    The model at the exit is a single world with two propositions, and sees only itself.

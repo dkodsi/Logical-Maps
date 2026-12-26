@@ -40,6 +40,24 @@ definition: >-
   satisfying that description.
 sigma_scope: Any set-sized Σ containing a relational constant, including a propositional constant as
   a special case; every relational type.
+meets:
+  extensionally-full: >-
+    Repeat the given extension at every loop and make it empty at the other object; no generator
+    changes the result.
+  codomain-intensions: >-
+    No generator changes an entity whose extension depends only on the target.
+  boundedly-many-individuals: >-
+    1 at $r$ and 2 at $s$.
+  finitely-many-individuals-everywhere: >-
+    1 at $r$ and 2 at $s$.
+  infinitely-many-propositions-everywhere: >-
+    “The generator $g$ has occurred”, for different $g$.
+  dead-end-arrow: >-
+    $d$: $m\circ d=d$ for every loop $m$ of $s$.
+  split-proposition-somewhere: >-
+    At $s$: “$g$ has occurred an even number of times”.
+  recurrent-proposition: >-
+    “$g$ has occurred an even number of times, and no exit has been taken”.
 arguments:
 - id: construction
   choice: uses
@@ -54,3 +72,34 @@ arguments:
   text: A generator absent from the occupied path and fixing the profile distinguishes two occupied
     rows by its occurrence. This excludes atoms at every type at both objects. Hence there are no
     self-atoms either. The absorbing exit prevents the constants from realizing a possible witness.
+- id: few-exceptional-generators
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-truths-are-nd-necessary, necessary-countable-boolean-completeness-r]
+  text: >-
+    Call a generator exceptional for an entity if, applied next, it changes it; an admitted entity
+    has at most $\kappa$ exceptional generators. If $p$ is true, let $q$ be the proposition that no
+    generator exceptional for $p$ has since occurred and that no arrow from $r$ to $s$ has been
+    taken. It is admitted and true. Where it is still possible, only generators that leave $p$
+    unchanged have occurred, so $p$ is the same proposition as before and is true. So $\Box(\Diamond
+    q\to p)$, and $p$ is $\Box_{\ne}$-necessary. For the second claim, there are infinitely many
+    propositions at both objects and any set of entities is an extension, so the numerals are
+    standard, and a countable property is one with countably many instances. The union of countably
+    many admitted entities, taken at each arrow, is admitted: at each word it has at most
+    $\aleph_0\cdot\kappa=\kappa$ exceptional generators. It is their least upper bound.
+- id: odd-and-even
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [irrecoverability, barcan-t]
+  text: >-
+    Let $p$ be the proposition that $g$ has occurred an even number of times and that no arrow to
+    $s$ has been taken. At any occurrence of $p$ take a generator $g^{\prime}\ne g$ and the truth
+    $q$ that $g^{\prime}$ has not since occurred. Apply $g$ and $g^{\prime}$, which makes $p$ false,
+    and then $g$, which makes it true again; $q$ is no longer possible. So Irrecoverability fails.
+    For BF (type $t$) let $X$ have as its extension $\{\top,\bot\}$ at arrows to $s$ and everything
+    at arrows to $r$. It is admitted, since its extension at an arrow depends only on the target.
+    Every arrow from $r$ to $s$ is $d$ after a word, and since all loops leave $d$ as it is, every
+    proposition at $r$ becomes $\top$ or $\bot$ there. So every proposition at $r$ necessarily has
+    $X$. But there are other propositions at $s$, which do not have it.

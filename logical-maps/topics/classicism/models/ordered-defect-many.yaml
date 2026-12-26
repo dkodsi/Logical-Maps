@@ -69,3 +69,26 @@ arguments:
   writeup: ordered-defect-many
   text: Bounded pins control the initial segments. Finite exceptional images leave only finitely many
     placement patterns to check in the ultrafilter calculation.
+meets:
+  one-individual: >-
+    There is a single individual at every object, by definition.
+  dead-end-arrows-everywhere: >-
+    Every object has an arrow to a sink, and nothing but its identity follows it. The
+    identification of extensions modulo the ultrafilter does not affect the sinks.
+  disjoint-persistent-propositions: >-
+    That the arrow leads to the first sink, and that it leads to the second. What is necessary
+    must be true at every sink, and at a sink a proposition is settled, so the ultrafilter plays
+    no part.
+  finitely-many-propositions-somewhere: >-
+    A sink has two propositions.
+  boundedly-many-propositions-somewhere: >-
+    A sink has two propositions, and only its identity leads out of it.
+  fewer-propositions-after: >-
+    $W$ has more than two propositions, and a sink, which sees only itself, has two.
+  finite-reachable-object: >-
+    A sink has one individual and one arrow, so finitely many entities of every type. At $W$
+    consider the propositions false at every arrow between the main objects and true at the
+    arrows to an arbitrary set of the countably many sinks. All are fixed by the symmetries, so
+    every set of $k$-tuples of them is the extension of an admitted relation, and they carry a
+    real number structure. A structure that is necessarily a real number structure would be one
+    at every sink.

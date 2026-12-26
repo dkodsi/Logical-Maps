@@ -17,8 +17,9 @@ definition: >-
   At an object $R$ these must come from a system of states with countable ordinal heights, as in
   [[ordinal-portal-3]]. Two tables give the same entity if they agree on a tree that keeps every
   switch and every move, except that at each word it may drop, for each $i$, finitely many of the
-  $H_{i,n}$. Evaluation is at the object $R$ with one individual. Σ has one constant, of type $t$,
-  denoting $\top$. It is an interpretation of the terms and not literally an [[action-model|action
+  $H_{i,n}$. Evaluation is at the object $R$ with one individual. Every
+  relational constant of Σ denotes the top element of its type, and every individual constant the
+  individual $0$. It is an interpretation of the terms and not literally an [[action-model|action
   model]].
 
 
@@ -69,6 +70,13 @@ arguments:
   holds:
   - necessary-atomlessness
   - necessary-finite-weak-inextensibility-r
+  text: >-
+    Both objects are of the kind $R$. *Atomlessness*: two resets of index at least the height of
+    a proposition leave it unchanged, together with its values after later switches, and some
+    other proposition is made necessary by one of them and impossible by the other. *Finite Weak
+    Inextensibility*: use the test of [[ordinal-portal-3]] on the moves made before the first
+    switch, and let the tester hold of everything after any switch. The same applies at each
+    object, so both principles are necessary.
 - id: case-mixed
   when:
     exits:
@@ -82,3 +90,21 @@ arguments:
   fails:
   - necessary-tame-rigidity-r
   - necessary-rigid-power-r
+  text: >-
+    At $R$ the test for Finite Weak Inextensibility is as with two objects. Now consider the
+    other two.
+
+    At $L$ use the weakly rigid property of propositions that refutes Tame Rigidity in
+    [[hidden-limit-discrete]], and let its only instance after a switch be bottom. The
+    propositions that are its instances before a switch are all bottom after one, so it is still
+    weakly rigid; and after the move $\omega$ it is still not weakly inextensible.
+
+    At $D$ take the property that holds of every individual, and the property that holds of
+    every individual on collapses and of all but the image of $2$ on injections; after a switch
+    let each hold only of the image of $0$. As in
+    [[finite-support-pair-injections-or-collapses]] both are rigid, the first is unchanged by
+    the moves within $D$, and no rigid property that entails it comes to be the second after a
+    collapse. So the property of being a rigid property that entails the first is not rigid, and
+    Rigid Power fails.
+
+    $D$ and $L$ can be reached from $R$ by a switch, so neither principle is necessary.

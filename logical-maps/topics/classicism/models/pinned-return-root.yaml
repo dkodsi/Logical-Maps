@@ -76,3 +76,61 @@ arguments:
   fails:
   - inextensible-comprehension-r
   - transversal-choice-r
+- id: leaving-the-old-stage
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when: {case: old}
+  holds:
+  - strong-actuality
+  fails:
+  - distinctness-necessary-r
+  - distinctness-necessary-t
+  - modal-b
+  - no-pure-contingency-r
+  text: >-
+    Write $j$ for the return from $E$ to the root. Let $p$ be the proposition at $E$ true at the
+    arrows from $E$ to itself and false at the arrows from $E$ to $O$ and at the return. It is
+    admitted, with the distinguished point $0$ as its pin, and it is true.
+
+
+    Strong Actuality. The arrows from $E$ to $E$, and those from $O$ to $E$, are injections fixing
+    $0$ whose images are among the old individuals. Any two such arrows from the same object,
+    restricted to a finite set, differ only by a permutation of $E$ fixing $0$, and those are
+    symmetries. So every proposition at $E$, being pinned and invariant under the symmetries, has
+    the same truth value at all the arrows from $E$ to $E$; and every proposition at $O$ has the
+    same truth value at all the arrows from $O$ to $E$. Now $p$ is transported by an arrow from $E$
+    to $E$ to $p$ itself, by one from $E$ to $O$ to the proposition true at just the arrows from $O$
+    to $E$, and by $j$ to the impossible proposition. In each case, and after further arrows of the
+    same kinds, it entails every proposition or its negation. So $p$ is a true strong atom.
+
+
+    B. The proposition $p$ is true at $E$, and after $j$ it is impossible. So $p$ is not necessarily
+    possible. Distinctness. For the same reason $p$ and the impossible proposition are distinct and
+    are sent by $j$ to the same proposition, so distinct propositions need not be necessarily
+    distinct; likewise $j$ sends every individual to $0$. No Pure Contingency. The pure sentence
+    $\exists x^e\exists y^e\,.\,x\ne y$ is true at $E$ and false at the root, where there is one
+    individual.
+meets:
+  directed-arrows-everywhere: >-
+    Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_c\circ m=j_b$, and $j_b\circ h_b=1$, so
+    any two arrows out of an object can be followed by arrows that make them equal.
+  finite-extension-properties-everywhere: >-
+    At the root every extension is admitted. At a stage the symmetries permute each domain, so the
+    family of the properties with finite extension is invariant under them, and it is the extension
+    at every ordinary arrow of an entity that needs no more than the distinguished points as its
+    pin.
+  finitely-many-individuals-somewhere: The root, with one. Every stage returns to it.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every stage has infinitely many, and the root has arrows to the stages.
+  infinitely-many-propositions-everywhere: >-
+    A proposition at the root has an independent truth value at each of infinitely many entrances,
+    and a proposition at a stage has any proposition of the root as its return coordinate.
+  crossing-persistent-propositions-somewhere: >-
+    At a stage $S$, for different nonzero $x,y,z$: the propositions $\{f:f(x)=f(y)\}$ and
+    $\{f:f(x)=f(z)\}$, both true at the return and ever after. Two individuals sent to the same one
+    stay together, so both are persistent; and the arrows from $S$ to $U$ show that neither includes
+    the other.
+  infinitely-many-individuals:
+    when: {case: old}
+    text: There are countably many at $E$.

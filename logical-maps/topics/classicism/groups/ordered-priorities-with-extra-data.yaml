@@ -92,8 +92,7 @@ parameters:
         label: Henkin exits for pure formulas, one individual
         requires:
         - delayed-priority-labels
-        sigma_scope: Any fixed set-sized nonlogical signature Σ. At the current site every individual
-          name denotes the sole individual. The exits realize pure requests.
+        sigma_scope: any Σ
         text: >-
           There is one individual. There is an exit for each pure formula that Possibility+
           (pure) demands be possible, leading to a Henkin model in which it is true. Relational
@@ -103,7 +102,7 @@ parameters:
         label: Henkin exits for one proposition, one individual
         requires:
         - delayed-priority-labels
-        sigma_scope: One propositional name and no other nonlogical names.
+        sigma_scope: Σ consisting of a single propositional constant
         text: >-
           There is one individual, and Σ has a single constant, of type $t$. There is an exit
           for each formula that Possibility+ (signature Σ) demands be possible, leading to a
@@ -113,8 +112,7 @@ parameters:
         label: a single exit to the labelled object
         requires:
         - delayed-priority-labels
-        sigma_scope: Any fixed set-sized nonlogical signature Σ. Every individual name denotes the sole
-          root individual, and every relation name denotes top.
+        sigma_scope: any Σ
         text: >-
           There are two new objects. One, the labelled object, is as described below, with a
           countably infinite set of individuals and no exits. The evaluation point is instead

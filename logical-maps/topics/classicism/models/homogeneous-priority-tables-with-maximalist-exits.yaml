@@ -54,12 +54,35 @@ definition: >-
   at most $v$ the table is unchanged by the flip at $b$. A choice between two entities
   distinguished only by such a pair of labels is therefore impossible. The bit gives an arrow of
   order two, which serves only to make Truths are 5-necessary fail.
-sigma_scope: Any fixed set-sized nonlogical signature Σ, with the individual constants interpreted distinctly
-  at the current site.
+sigma_scope: any Σ
 meets:
   delayed-priority-labels: >-
     Use this site directly with Henkin exits, or as the sole destination of a root
     without labels or symmetries.
+  finite-extension-properties-everywhere:
+    when: {construction: single-destination}
+    text: >-
+      At the evaluation object every set of tuples is an actual extension. At the labelled
+      object the set of properties with finite actual extension is fixed by all the
+      symmetries, so it is one. Singletons are actual extensions, so identity is literal.
+  infinitely-many-propositions-everywhere:
+    when: {construction: single-destination}
+    text: >-
+      Checked for tables compared in almost all columns. At both objects: for each priority,
+      one true just at the letters of that priority without a label.
+  infinitely-many-individuals-eventually-everywhere:
+    when: {construction: single-destination}
+    text: >-
+      Both objects have an arrow to the labelled object, which has infinitely many
+      individuals.
+  full-continuum-everywhere:
+    when: {construction: single-destination}
+    text: >-
+      Checked for tables compared in almost all columns. At either object let $D$ consist of
+      the propositions true just at the letters without a label whose priority is in a given
+      subset of a fixed countable set, and false at any exit. The symmetries that leave
+      alone the priorities up to some bound fix them all, and so does every exchange of
+      labels; so every set of $k$-tuples from $D$ is an actual extension.
 arguments:
 - id: construction
   when: {construction: [signature-exits, one-proposition]}
@@ -144,3 +167,17 @@ arguments:
     All current relations are available at the singleton root, so actual well-orders
     and transversals exist. The labelled exit has infinitely many individuals and no
     transversal. The omission argument works at both sites.
+- id: removable-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [boolean-completeness-t]
+  when: {construction: single-destination}
+  text: >-
+    Consider the property that holds of the propositions true at just one priority, a
+    successor ordinal, and false at the exit. Every set of propositions is an actual
+    extension, so there is such a property. An upper bound is true at every successor ordinal;
+    being constant from some priority on, it is true at all priorities from some countable
+    ordinal on, and at the identity. Make it false at one limit ordinal beyond that point. The
+    result is admitted, is still an upper bound, and is strictly below the first. So there is
+    no least upper bound.

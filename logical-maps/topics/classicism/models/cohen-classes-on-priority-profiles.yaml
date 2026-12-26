@@ -28,6 +28,20 @@ settings:
   construction: priority
 meets:
   partition-words: All four word systems use the same countable-support partition forcing.
+  one-individual:
+    when: {construction: [priority, satellite, free]}
+    text: >-
+      There is one individual at every world. This is not literally an action model, but it is a
+      necessary truth in it that there is just one individual, and the arguments using this
+      condition need no more.
+  no-atoms-anywhere: >-
+    This is not literally an action model, but at every word, and in the further models of the
+    version `frames`, the following holds with Boolean value one. Let $q$ be a possible proposition
+    supported by a countable set of labels, and choose a label $a$ outside that set. The proposition
+    $p_a$ whose Boolean value is everywhere that of the first bit of the real of $a$'s class is
+    admitted. Wherever $q$ has a nonzero value, that value can be strengthened both by $p_a$ and by
+    its negation, because a condition can place $a$ in a new class with either first bit. So $q\land
+    p_a$ and $q\land\neg p_a$ are both possible, and $q$ is not an atom.
 definition: >-
   **The Boolean values.** Every version is built in a countable transitive model $M$ of enough
   of ZFC. Let $A$ be the first uncountable ordinal of $M$; its members are called *labels*. A
@@ -59,7 +73,7 @@ purpose: >-
   Analytic Necessitisms hold vacuously. The four versions combine this with Finite Weak
   Inextensibility, with failures of □Tame Rigidity and □Rigid Power, with Distinctness
   Necessary, or with Modal Freedom(Σ).
-sigma_scope: Every set-sized signature Σ, all finite relational arities. The arithmetic counterinstances are at t.
+sigma_scope: any Σ
 arguments:
 - id: fresh-class
   by: OpenAI Codex, prompted by Daniel Kodsi

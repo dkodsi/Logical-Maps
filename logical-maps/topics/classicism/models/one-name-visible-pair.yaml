@@ -52,6 +52,24 @@ meets:
   bounded-terminal: >-
     The terminal has full tables on its two-element loop group and no further
     exits, so it has exactly four propositions throughout.
+  one-individual: >-
+    There is one individual at every object.
+  extensionally-full: >-
+    An extension that is the same at all arrows to a given object is unaffected by deleting letters.
+  codomain-intensions: >-
+    Deleting letters does not change the target.
+  finite-extension-properties-everywhere: >-
+    The entity that holds, at every arrow to the object in question, of just the entities with
+    finite extension there, and of nothing at arrows to other objects, is unaffected by deleting
+    letters.
+  infinitely-many-propositions: >-
+    “The dummy letter $d$ has occurred”, for different $d$.
+  dead-end-arrow: >-
+    $h_0$, which both loops of $l$ fix.
+  split-proposition-somewhere: >-
+    At $l$: the proposition true just at the identity.
+  recurrent-proposition: >-
+    “The arrow is a word in which $d$ occurs an even number of times”.
 sigma_scope: A single nonlogical constant of type t.
 arguments:
 - id: construction
@@ -104,3 +122,42 @@ arguments:
   text: >-
     Under an equivariant map the inverse image of a visible singleton is empty
     or a visible singleton. The terminal loops permute their singletons.
+- id: dummy-letters
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-countable-boolean-completeness-r]
+  fails: [actuality, atomicity-t, atoms-are-self-atoms-t, boolean-completeness-t]
+  text: >-
+    A proposition at $r$ that is true at some word is entailed by a stronger one that is not $\bot$:
+    add that a dummy letter outside its countable set has not occurred. So no proposition true at a
+    word is an atom, and in particular no truth entails every truth. The proposition that the arrow
+    leads to $r$ is thus entailed by no atom. The proposition true at the arrow $h_0$ alone is an
+    atom; at $h_0$ it is carried to the proposition true at both loops of $l$, which is not one. So
+    it is not a self-atom, and as nothing below it is a self-atom either, Self-Atomicity fails with
+    Atoms are self-atoms. For Boolean Completeness, let $d_\xi$, for $\xi<\omega_1$, be distinct
+    dummy letters, and let $a_\xi$ be true at just the arrows to $r$ in whose word $d_\xi$ occurs
+    exactly once and no $d_\eta$ with $\eta<\xi$ occurs. The property of being one of the $a_\xi$ is
+    given by an actual extension. Suppose $u$ were a least upper bound, unaffected by deleting dummy
+    letters outside a countable set, which meets the $d_\xi$ only in some with $\xi<\alpha$. Then
+    $u$ is true at every word without any of the $d_\eta$ for $\eta<\alpha$, since inserting
+    $d_\alpha$ once gives an occurrence of $a_\alpha$. In particular it is true at $d_\alpha
+    d_\alpha$. But the proposition like $u$ except that it is false at the words in which $d_\alpha$
+    occurs more than once and no $d_\eta$ with $\eta<\alpha$ occurs is admitted, and it is still
+    entailed by every $a_\xi$: those with $\xi<\alpha$ require $d_\xi$, those with $\xi>\alpha$
+    exclude $d_\alpha$, and $a_\alpha$ requires it just once. So $u$ was not least. Countably many
+    entities, on the other hand, are together unaffected by deleting the dummy letters outside a
+    countable set, and so is their union, which is their least upper bound. Every set of tuples is
+    an extension, so that the numerals are standard wherever there are infinitely many entities, and
+    a countable property has countably many instances. Where every intension is admitted every
+    property has a least upper bound. So □Countable Boolean Completeness holds at every type.
+- id: merged-exits
+  when: {construction: direct}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [atoms-are-strong-atoms-t]
+  text: >-
+    Some letter acts on the four arrows to $l$ by sending $h_0$ and $h_1$ both to $h_0$. The
+    proposition true at $h_0$ alone is an atom at the empty word. Carried along that letter it is
+    true at both $h_0$ and $h_1$, and so is no longer an atom, but it is not $\bot$.

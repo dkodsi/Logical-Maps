@@ -46,10 +46,19 @@ settings:
       Peano conditions at $b$; and that real number structures there have the verdict on
       CH that holds in the universe in which the model is built. $T$ has a model with
       standard arithmetic, so it leaves some true arithmetical sentence unproved; the tail
-      is chosen to deny one. Evaluation point: $a$.
-sigma_scope: Any admitted signature with individual constants assigned a fixed source individual
-  and relational constants assigned bottom. All positive schemas hold at every indicated type; the arithmetic
-  counterinstance is at σ = e.
+      is chosen to deny one. Individual constants denote one fixed individual of $a$, and
+      relational constants $\bot$. Evaluation point: $a$.
+sigma_scope: any Σ
+meets:
+  finitely-many-propositions-everywhere: >-
+    There are eight propositions at $a$, four at $b$ and two at $c$.
+  boundedly-many-propositions: >-
+    No object has more than eight propositions.
+  boundedly-many-individuals-somewhere: >-
+    There is one individual at $c$, whose only arrow is its identity.
+  fewer-propositions-after: >-
+    With $n=3$: there are eight propositions at $a$, and two at $c$, whose only arrow is its
+    identity.
 arguments:
 - id: construction
   choice: uses
@@ -70,3 +79,13 @@ arguments:
   text: The finite terminus defeats the necessary infinity hypothesis at every counting type.
     The first two sites meet the local infinity test and disagree on arithmetic. Both satisfy the same CH scheme. The inverse-image
     construction lifts rigid relations, and the scalar domains are powersets of the finite chains of observations.
+- id: any-extension-at-the-first-object
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [axiom-of-infinity-e, well-ordering-r]
+  text: >-
+    At $a$ every pair of an extension at $a$ and a relation at $b$ is admitted, so every set of
+    tuples is an extension there. The property that holds, at $a$, of just the properties of
+    individuals with finite extension shows that the infinitely many individuals have no finite
+    number; and a well-ordering of the domain of any type is the extension of a relation.

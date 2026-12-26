@@ -45,6 +45,27 @@ settings:
     everything.
 sigma_scope: Every fixed nonlogical signature Σ; interpret individual names by the unique individual
   and relational names by top.
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  dead-end-arrows-everywhere: >-
+    $W$ and $V$ have an arrow to every sink, and a sink has only its identity arrow.
+  disjoint-persistent-propositions: >-
+    Being at the sink $T_0$, and being at the sink $T_1$.
+  boundedly-many-propositions-somewhere: >-
+    A sink has two propositions, and only its identity arrow.
+  fewer-propositions-after: >-
+    With $n=3$: a sink has two propositions and leads nowhere else, and there are infinitely many at
+    $W$.
+  full-continuum-everywhere: >-
+    Every type has finitely many entities at the sinks. At $W$ and $V$ let $D$ contain, for each set
+    $A$ of natural numbers, the proposition true at just the sinks $T_n$ with $n\in A$. The
+    permutations of labels leave its members as they are, and every set of tuples of entities that
+    is invariant under the permutations fixing some countable set of labels is an extension, so
+    every relation on $D$ is.
+  finite-reachable-object: >-
+    A sink has finitely many entities of every type, and at $W$ the propositions true at just the
+    sinks $T_n$ with $n\in A$, for sets $A$ of natural numbers, carry a real number structure.
 arguments:
 - id: construction
   choice: uses

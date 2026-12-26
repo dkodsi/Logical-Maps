@@ -36,8 +36,7 @@ settings:
       Every extension with finite support is the actual extension of some admitted intension.
       Evaluation is at $1_r$. Each individual constant denotes a fixed member of $D$ and each
       relational constant the intension that is true everywhere.
-sigma_scope: C(Σ), for any fixed set-sized typed nonlogical signature Σ; Intensional Choice at every
-  admitted type and Plenitude at every admitted input and relational output type.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -49,3 +48,40 @@ arguments:
   writeup: free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet
   text: The split entrance permits literal representation of actual functions, while an inaccessible
     family of pair choices at the successor defeats necessary Intensional Choice.
+meets:
+  infinitely-many-individuals: The members of $D$.
+  infinitely-many-individuals-everywhere: The members of $D$, at both objects.
+  fixed-infinite-individuals: The members of $D$ at both objects, fixed by every arrow.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of just those properties whose extension is finite is
+    fixed by every permutation of $D$; and the property of being a given entity has the support of
+    that entity.
+  identity-singletons: $\{1_r\}$ and $\{1_w\}$ are fixed by every permutation of $D$.
+  nonidentity-arrow: $a$.
+  returning-arrow: $a$, since $b_i\circ a=1_r$.
+  noninvertible-retracted-arrow: $a$, since $b_i\circ a=1_r$ but $a\circ b_i\ne1_w$.
+  retractions: The arrows out of $r$ are $1_r$ and $a$, and $b_i\circ a=1_r$.
+  separated-retractions: >-
+    For $i\ne k$, $b_i$ and $b_k$ are left inverses of $a$. The proposition true at just $b_i$ has
+    the support $i$, and separates them.
+  directed-arrows: >-
+    The arrows out of $r$ are $1_r$ and $a$, and each follows the other, since $b_i\circ a=1_r$.
+  comparable-arrows: >-
+    The arrows out of $r$ are $1_r$ and $a$, and each follows the other, since $b_i\circ a=1_r$.
+  finitely-many-propositions: There are two arrows out of $r$, and so four propositions.
+  finitely-many-propositions-somewhere: There are two arrows out of $r$, and so four propositions.
+  infinitely-many-propositions-eventually-everywhere: >-
+    $w$ can be reached from both objects, and for each of the infinitely many $i$ there is a
+    proposition there true at just $b_i$.
+  recurrent-proposition: '$\{1_r\}$: go along $a$ and return by any $b_i$.'
+  split-proposition: >-
+    $\{1_r\}$: after any arrow one can return to $1_r$, and then go along $a$.
+  split-proposition-somewhere: $\{1_r\}$ at $r$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $w$, for $i\ne k$, the proposition true at just $b_i$ and $a\circ b_i$ and the one true at
+    just $b_k$ and $a\circ b_k$. They have supports $i$ and $k$, and whatever follows $b_i$ or
+    $a\circ b_i$ is one of these two arrows.
+  crossing-persistent-propositions-somewhere: >-
+    At $w$, for $i\ne k$, the proposition true at just $b_i$ and $a\circ b_i$ and the one true at
+    just $b_k$ and $a\circ b_k$. They have supports $i$ and $k$, and whatever follows $b_i$ or
+    $a\circ b_i$ is one of these two arrows.

@@ -16,7 +16,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: One propositional constant.
+sigma_scope: any Σ
 purpose: >-
   Replaces the one-way exit of [[ordinal-portal-3]] by switches in both directions, so that B
   (signature Σ) holds. □Finite Weak Inextensibility holds, and □Potential Infinity (type e) holds
@@ -25,4 +25,34 @@ purpose: >-
 group: ordinal-switches
 settings:
   exits: double
-arguments: []
+arguments:
+- id: one-individual-lost-and-regained
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-e
+  fails:
+  - irrecoverability
+  text: >-
+    The proposition $p$ that there is exactly one individual is true at the evaluation point.
+    Suppose it is true at some world. The proposition $q$ that no switch has been made since is
+    also true there; it is given by a table that is constant until the next switch and false
+    from then on. Now switch to the object whose individuals are the natural numbers, where $p$
+    is false, and back to the object with one individual. $p$ is true again, and $q$ is
+    impossible. So Irrecoverability fails for $p$.
+
+
+    At the object whose individuals are the natural numbers every set of tuples of entities is
+    an actual extension. So there is a property that holds of just those cardinalities that hold
+    only of properties with finitely many instances. It holds of zero and passes to successors,
+    so every finite cardinality has it, and none holds of the property of being an individual.
+    So the Axiom of Infinity (type $e$) holds there, and is possible at the evaluation point.
+meets:
+  no-atoms-anywhere:
+    when: {exits: double}
+    text: >-
+      Let $p$ be a proposition that is not bottom, at either object, and take two resets whose
+      index is at least the height of $p$. They leave $p$ unchanged, together with its values
+      after later switches. Some proposition is made necessary by one of them and impossible
+      by the other, so its conjunction with $p$ is neither $p$ nor bottom.

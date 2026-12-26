@@ -51,3 +51,43 @@ arguments:
   writeup: plenitude-and-necessary-rigid-comprehension-imply-scalar-atomicity
   text: The construction verifies □Boolean Completeness (type t), Rigid Comprehension, Gallin Extensional
     Comprehension, Atomicity (type t). It refutes Atomicity, □Rigid Comprehension.
+meets:
+  finitely-many-individuals-somewhere: $R$ has one individual.
+  infinitely-many-individuals-eventually-everywhere: >-
+    $T$ can be reached from both objects, and has infinitely many individuals.
+  finite-extension-properties-everywhere: >-
+    At $R$ the property that holds, at every arrow, of just those properties whose extension is
+    finite is fixed by every permutation of $\mathbb N$, and the property of being a given entity
+    has the support of that entity. At $T$ actual extensions are unrestricted.
+  identity-singletons: >-
+    $\{1_R\}$ is fixed by every permutation of $\mathbb N$. At $T$ actual extensions are
+    unrestricted, and $\{1_T\}$ has the transport $\bot$ along $j$.
+  finitely-many-propositions: There are two arrows out of $R$, and so four propositions.
+  finitely-many-propositions-somewhere: There are two arrows out of $R$, and so four propositions.
+  finitely-many-propositions-everywhere: >-
+    There are two arrows out of $R$ and three out of $T$, so $R$ has four propositions and $T$ at
+    most eight.
+  boundedly-many-propositions: >-
+    There are two arrows out of $R$ and three out of $T$, so $R$ has four propositions and $T$ at
+    most eight.
+  nonidentity-arrow: $h$.
+  returning-arrow: $h$, since $j\circ h=1_R$.
+  noninvertible-retracted-arrow: $h$, since $j\circ h=1_R$ but $h\circ j\ne1_T$.
+  retractions: $j\circ h=1_R$.
+  unique-retractions-everywhere: >-
+    The left inverse of $h$ is $j$, the only arrow from $T$ to $R$; and $j$ and $h\circ j$ have
+    none.
+  directed-arrows: >-
+    The arrows out of $R$ are $1_R$ and $h$, and each follows the other.
+  comparable-arrows: >-
+    The arrows out of $R$ are $1_R$ and $h$, and each follows the other.
+  directed-arrows-everywhere: >-
+    From $R$ there are $1_R$ and $h$, each of which follows the other. From $T$ there are $1_T$ and,
+    after it, $j$ and $h\circ j$, each of which follows the other.
+  comparable-arrows-everywhere: >-
+    From $R$ there are $1_R$ and $h$, each of which follows the other. From $T$ there are $1_T$ and,
+    after it, $j$ and $h\circ j$, each of which follows the other.
+  recurrent-proposition: '$\{1_R\}$: go along $h$ and return by $j$.'
+  split-proposition: >-
+    $\{1_R\}$: after either arrow one can return to $1_R$, and then go along $h$.
+  split-proposition-somewhere: $\{1_R\}$ at $R$.

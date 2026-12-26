@@ -43,9 +43,12 @@ settings:
       $F_0$, by evaluating the name at $G$; and upwards, by moving along a finite
       sequence, which adds a profile for each nonempty initial segment. A single sequence
       does not act on the classes, so upward arrows lead into ultrapowers, where the
-      number of levels may be nonstandard. Evaluation point: $R_0$.
-sigma_scope: Distinctness and Gallin comprehension at the designated base at every type; finite weak
-  rigidity necessarily at every relational signature; CH disagreement at σ=t.
+      number of levels may be nonstandard. Relational constants denote the top element of
+      their types. Evaluation point: $R_0$.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every level.
 arguments:
 - id: construction
   choice: uses
@@ -57,3 +60,23 @@ arguments:
   writeup: two-atomless-coordinates-without-new-reals
   text: Moving omissions at every level bound weakly rigid extensions by internal finiteness, while
     the retained base tags give both necessary distinctness of base entities and Gallin coextensions.
+- id: universes-at-each-level
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-t, necessary-well-ordering-r, necessity-of-arithmetic, necessity-of-analysis]
+  fails: [arithmetic-necessitism]
+  text: >-
+    Every level belongs to a set universe, which is $M$, or $M[G]$, or an iterated ultrapower of one
+    of these, and at that level the actual extensions are just the sets of tuples in that universe.
+    So a set well-ordering the domain of any type is an extension, and so is the set of properties
+    with finite extension; and there are always infinitely many propositions, given by profiles that
+    differ at sequences of different lengths. The numbers at a level, where they do not run out, are
+    those of its universe, and a real number structure at a level is isomorphic to the numbers and
+    sets of numbers of its universe. Now $M$ and $M[G]$ have the same numbers and the same sets of
+    numbers, and an ultrapower satisfies the same sentences as the universe it comes from. So
+    arithmetical sentences, and first-order analytical ones, have the same truth value at every
+    level. As the Axiom of Infinity (type $t$) is necessary, the numbers of type $t$ necessarily do
+    not run out. If Arithmetic Necessitism held the property of being such a number would then be
+    rigid, although it has infinitely many instances; but here every weakly rigid relation is
+    finite.

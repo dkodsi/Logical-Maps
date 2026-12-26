@@ -37,46 +37,206 @@ arguments:
   date: '2026-12-25'
   choice: uses
   writeup: the-anterior-site-of-the-shifting-markers
-  text: Interpolation gives joins and inextensible spellings. A pair of ordinary arrows first misses
-    and then displays the marker, defeating Tame Rigidity.
   holds:
   - necessary-boolean-completeness-r
   - necessary-inextensible-comprehension-r
   fails:
   - necessary-tame-rigidity-r
+  text: >-
+    Call the injections among $A$, $B$ and $C$ ordinary arrows. *Boolean Completeness.* Two
+    ordinary arrows with the same source and target agree on any finite set up to a symmetry of
+    the target. For each source and target choose an ordinary arrow $b$: the identity if they
+    are the same, the inclusion for $A\to B$, and one that is onto for those to $C$. If a
+    symmetry $g$ of the target fixes the images under $b$ of a finite set, containing $*$ when
+    the source is $B$, then $g\circ b=b\circ u$ for a symmetry $u$ of the source that fixes that
+    set. So for a property $X$ of relations with a given pin, the union of the extensions at $b$
+    of the instances of $X$ is unchanged by such $g$, and there is an admitted relation that has
+    these unions as its extensions. At the other arrows the images are unchanged by all
+    symmetries, and unions can be taken directly. This relation is the least upper bound of the
+    instances of $X$. *Inextensible Comprehension.* At $R$ this follows from Rigid
+    Comprehension. At $A$, $B$ or $C$, given a relation $F$, let $Y$ have the extensions of $F$
+    at the ordinary arrows from the object to itself, and be empty at all others. After such an
+    arrow $Y$ is what it becomes under some symmetry; after any other it is empty for good. So
+    it is enough that $Y$ is weakly inextensible. Let $T$ necessarily hold of every instance of
+    $Y$. Each ordinary arrow from the object to itself agrees with a symmetry on a pin of $Y$
+    and $T$ together, and at a symmetry $Y$ holds just of the images of its instances. So $Y$
+    entails $T$. *Tame Rigidity fails at $A$.* Let $Y$ hold at the ordinary arrows to $A$ and
+    $C$ of every individual, at those to $B$ of the ordinary individuals, and at the other
+    arrows of $d$ alone. It necessarily holds of each individual of $A$. If $T$ does so too,
+    take an ordinary arrow and an ordinary individual $a$ of its target; another arrow that
+    agrees with it on a pin of $T$ has $a$ as a value, so $T$ holds of $a$ there. So $Y$ is
+    weakly rigid. But consider $Y$ after the inclusion into $B$, and the property that holds, at
+    each ordinary arrow $k$ from $B$, of everything but $k(*)$, and at the other arrows of
+    everything. It necessarily holds of the ordinary individuals of $B$, and $Y$ does not entail
+    it, since at arrows to $C$ $Y$ holds of $k(*)$. So $Y$ is not rigid.
 - id: images
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: an-omitted-individual-visible-only-at-the-middle-object
-  text: Each entrance image is fixed by the target symmetries. Direct images of current fields and of
-    all their subfields therefore supply exact spellings.
   holds:
   - rigid-comprehension-r
   - weakly-rigid-power-r
+  text: >-
+    There is one arrow from $R$ to each object, and preceding any arrow by it gives again the
+    arrow from $R$, except that a return gives the identity. So every tuple of $R$ becomes at
+    $A$, $B$ and $C$ something that all the symmetries leave unchanged. *Rigid Comprehension.*
+    For a set $E$ of tuples of $R$, let $T_E$ hold, at each arrow from $R$, of just the images
+    of the members of $E$. This is unchanged by the symmetries, so it is admitted. Whatever
+    necessarily holds of the members of $E$ holds at each arrow of their images, so it is
+    entailed by $T_E$; and this remains so at every later object. So $T_E$ is rigid. *Weakly
+    Rigid Power.* Weakly rigid relations with the same instances are identical, so every weakly
+    rigid relation at $R$ is some $T_E$. The weakly rigid relations that entail $T_E$ are those
+    $T_{E'}$ with $E'$ a subset of $E$. At a later object the weakly rigid relations that entail
+    what $T_E$ has become have as instances the images of some of the members of $E$. For any
+    such set of images the relation that holds at every later arrow of just their images is
+    again admitted and rigid, so it is the only one with those instances, and it is what
+    $T_{E'}$ becomes, for $E'$ the set of the members of $E$ with images in the set. So the
+    property of being weakly rigid and entailing $T_E$ holds at each arrow of just the images of
+    its instances, and is rigid.
 - id: return
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: the-anterior-site-of-the-shifting-markers
-  text: A return makes each entrance injective on whole objects, allowing the selection of whole outputs
-    at the root.
   when:
     construction: split
   holds:
   - functional-choice-r
+  text: >-
+    With arrows back to $R$, each arrow $h$ from $R$ can be followed by one that gives the
+    identity, so different entities of $R$, of whatever type, have different images under $h$.
+    These images are unchanged by the symmetries of the target. Now suppose $R$ relates each $x$
+    to some $y$ of relational type, and choose such a $v(x)$ for each $x$. Let $f$ be the
+    function whose value for the image of $x$ under $h$ has at the target of $h$ the extension
+    that $v(x)$ has at $h$, and whose values for other arguments are empty there. As the images
+    are distinct, this is well defined, and it is unchanged by the symmetries. So $f$ is
+    admitted, and its value for each $x$ is $v(x)$.
 - id: scalars
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: an-omitted-individual-visible-only-at-the-middle-object
-  text: With just one kind of arrow per target, propositions are arbitrary bits on the reachable sites.
-    These assignments lift along every arrow.
   when:
     construction: forward
   holds:
   - necessary-actuality
   - necessary-barcan-t
+  text: >-
+    Without arrows back to $R$, two arrows with the same source and target agree on any finite
+    set up to a symmetry of the target; at $B$ this set is to contain $*$, and at $C$ an
+    injection of a finite set can be extended to a permutation. So a proposition is a truth
+    value for each object that can be seen, and every such assignment is admitted. *Barcan at
+    t.* Given an arrow from $U$ to $V$ and a proposition $q$ of $V$, let $p$ be the proposition
+    of $U$ with the truth values of $q$ at the objects seen from $V$, and false at the others.
+    It becomes $q$. So every later proposition is what a present one becomes. *Actuality.* The
+    proposition of an object that is true at that object alone is true and entails every truth.
+- id: upper-truths
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-strong-actuality
+  - necessary-truth-implies-two-hat-necessity
+  text: >-
+    Two ordinary arrows among $A$, $B$ and $C$ with the same source and target agree on any
+    finite set up to a symmetry, so a proposition is a truth value for each target and, at $A$,
+    $B$ and $C$ when there are arrows back to $R$, for each target of the arrows that send
+    everything to $d$. *Strong Actuality.* At $A$, $B$ or $C$ let $w$ be true at the ordinary
+    arrows from the object to itself. It is true and entails every truth. After such an arrow it
+    is again true at just the ordinary arrows from that object to itself; and after any other
+    arrow it is impossible, since no ordinary arrow leads backwards and no composite with an
+    arrow that sends everything to $d$ is ordinary. So it is a strong atom. At $R$ let $w$ be
+    true at the identity alone. After an arrow from $R$ it is either impossible or, when there
+    are arrows back to $R$, true at just the one arrow to $R$, and so an atom. *Two-hat
+    necessity.* At $A$, $B$ and $C$, $w$ is impossible wherever it is false, so every truth is
+    ND-necessary, and so two-hat necessary. At $R$ this is also so if there is no arrow back. If
+    there are, then at an arrow from $R$ to $A$, $B$ or $C$ let $r$ be true at the ordinary
+    arrows from that object to itself. It is true there, and impossible after the arrow back to
+    $R$, which is the only one after which $w$ is true. So $w$ is not ND-possible there, and
+    every truth of $R$ is two-hat necessary with $w$ as the witness.
 meets:
   intermediate: Ordinary arrows are injections fixing the distinguished individual. The marker is fixed
     by middle endomorphisms and omitted on entry from the first site.
+  symmetric-domains: >-
+    There is one arrow from $R$ to each object it sees, so an entity of $R$ is pinned down by
+    the empty set, and its extension at each arrow is by definition unchanged by the symmetries
+    of the target.
+  finitely-pinned-domains: >-
+    The arrows out of $R$ are told apart by their targets, so the empty set pins every entity
+    down, and every assignment of extensions unchanged by the symmetries of the targets is
+    admitted at $R$.
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty
+    pin, and it is symmetric when its values are closed under the symmetries. Identity of
+    entities is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
+    admitted at every object. Identity is literal.
+  comparable-on-finite-sets-everywhere: >-
+    Call an arrow ordinary if it is one of the injections among $A$, $B$ and $C$. Two ordinary
+    arrows with the same source and target agree on any finite set up to a symmetry of the
+    target, and there is at most one arrow of any other sort with a given source and target.
+    From $A$ or $B$ an ordinary arrow can be followed by an ordinary arrow to a later object, or
+    to the same one, agreeing on a given finite set with any other ordinary arrow to that
+    object. Any arrow can be followed by those that send everything to $d$, where there are such
+    arrows, and each of these is followed by all the others. From $R$ there is one arrow to each
+    object, and the arrows from $A$ to $B$ and from $B$ to $C$ connect their targets.
+  finitely-many-propositions-everywhere: >-
+    Call an arrow ordinary if it is one of the injections among $A$, $B$ and $C$. Two ordinary
+    arrows with the same source and target agree on any finite set up to a symmetry of the
+    target, and there is at most one arrow of any other sort with a given source and target. So
+    a proposition is a truth value for each target and, at most, one more for the arrow to that
+    target that sends everything to $d$.
+  boundedly-many-propositions: >-
+    There are four objects, and a proposition of any of them is given by at most seven truth
+    values: for each target one for the ordinary arrows and one for the arrow that sends
+    everything to $d$. So there are at most $2^7$ propositions at each.
+  finitely-many-individuals-somewhere: >-
+    $R$ has one individual.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every object sees $C$, which has infinitely many individuals.
+  moved-instances: >-
+    Let $F$ hold, at every arrow to $A$, $B$ or $C$, of the individuals other than $d$ and $*$,
+    and at the arrows to $R$ of $d$. The symmetries of $A$ leave the arrow from $R$ to $A$
+    unchanged and fix $d$, and each member of $F$ there is moved by one of them.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at each object the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation.
+  directed-arrows-everywhere:
+    when: {construction: split}
+    text: >-
+      There is one arrow from each object to $R$, so any two arrows are followed by arrows to
+      $R$ that make them equal.
+  recurrent-proposition:
+    when: {construction: split}
+    text: >-
+      The proposition that the target is $R$. It is true at the identity, and from $R$ an arrow
+      leads to $A$ and another back.
+  split-proposition:
+    when: {construction: split}
+    text: >-
+      The proposition that the target is $R$. From every object there are arrows to $R$ and
+      arrows to $C$.
+  bounded-rank-on-finite-sets-everywhere:
+    when: {construction: forward}
+    text: >-
+      Rank an arrow by the place of its target in the order $R,A,B,C$. No arrow leads backwards,
+      so a later arrow has at least the same rank; and if the rank is the same, the later arrow
+      is an injection of an object to itself that fixes $d$, and $*$ if it is present, and so
+      agrees with a symmetry on any finite set.
+  actual-world-isolated:
+    when: {construction: forward}
+    text: >-
+      The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to
+      $R$.
+  fewer-propositions-after:
+    when: {construction: forward}
+    text: >-
+      A proposition is a truth value for each object seen, so $R$ has sixteen and $C$, which
+      sees only itself, two.

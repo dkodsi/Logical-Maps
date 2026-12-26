@@ -80,3 +80,28 @@ arguments:
   holds:
   - necessary-axiom-of-infinity-e
   - necessary-axiom-of-infinity-t
+- id: no-countable-joins-in-the-components
+  by: "OpenAI Codex, prompted by Daniel Kodsi"
+  date: '2026-12-24'
+  choice: uses
+  writeup: invariant-return
+  fails:
+  - necessary-countable-boolean-completeness-t
+  text: >-
+    At a paired stage take, at the least tagged threshold and for infinitely many different ordinary
+    outputs $z_0,z_1,\dots$, the proposition concentrated on $z_k$, constant in the column and with
+    the impossible proposition as its return coordinate. The countable family of these is admitted,
+    as every countable family is. Let an upper bound of it be given. At column $n$ let $k(n)$ be the
+    greatest $k\le n$ such that the bound is true there at all of $z_0,\dots,z_k$, if there is one,
+    and delete the bound's truth at $z_{k(n)}$, keeping its return coordinate. On a large set of
+    columns $k(n)$ exceeds any given number, so the result is still an upper bound, and it is
+    strictly smaller. It is supported and invariant as the original was. So the family has no least
+    upper bound. This is the argument of [[delayed-labels]], unaffected by the return.
+meets:
+  finitely-many-propositions:
+    when: {case: one}
+    text: >-
+      Eight at the root: a truth value there and one for each of the two entrances.
+  one-individual:
+    when: {case: singleton}
+    text: There is just one, at every object.

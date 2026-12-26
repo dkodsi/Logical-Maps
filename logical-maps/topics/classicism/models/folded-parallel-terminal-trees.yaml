@@ -89,8 +89,46 @@ arguments:
   - necessary-barcan-relational
   when:
     construction: collision
+- id: one-individual-above-the-leaves
+  when: {construction: collision}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [infinity-e]
+  text: >-
+    At the root of every tree the only individual is $a$, so the sentence that there are at least
+    two individuals is false there, and so in the ultraproduct.
+- id: full-factors
+  when: {construction: naturals}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-atomicity-r, necessary-self-atomicity-r, necessary-rigid-power-r, necessary-tame-rigidity-r, necessary-boolean-completeness-r, modal-well-ordering-r, necessary-well-ordering-r, necessary-intensional-choice-r, arithmetic-necessitism, necessity-of-arithmetic, necessity-of-second-order-analysis]
+  fails: [possible-infinity-t, potential-infinity-t, self-atoms-are-atoms-t]
+  text: >-
+    Each tree is a full action model, in which every intension is admitted, and what holds in all of
+    them at a closed instance holds in the ultraproduct. In a full model any set of entities has a
+    least upper bound, given by the union of the intensions, and Rigid Power and Tame Rigidity hold
+    because the disjunction of the haecceities of any set of tuples is admitted
+    ([[full-rigid-comprehension]]). A choice, or a well-ordering, may be put at each arrow
+    separately, since every intension is admitted. The arrows form a partial order and no arrow but
+    an identity fixes another when followed after it, so the singleton of a tuple at an arrow is a
+    self-atom ([[full-self-atomicity-trivial-stabilisers]]). There are natural numbers at every
+    object and every set of tuples is an extension, so arithmetic and second-order analysis are
+    standard throughout ([[necessity-of-arithmetic-extensionally-full]],
+    [[second-order-analysis-extensionally-full]]). On the other side, finitely many arrows lead out
+    of each object of a tree, so there are finitely many propositions at every object, with a bound
+    for the whole tree, and just two at the objects $Z$; so neither the necessity nor the truth of
+    Potential Infinity (type $t$) holds in any tree, nor is it possible that there be infinitely
+    many propositions. The proposition true at the arrows to two different objects $Z$ is a
+    self-atom, since at each it is carried to the proposition true at the identity, but it is not an
+    atom.
 meets:
   leaf-diagram: The leaf maps to Y, with one common composite to Z for all arrows from Y.
+  one-individual:
+    when: {construction: singleton}
+    text: >-
+      Every factor has one individual at every object, so the ultraproduct has too.
 definition: >-
   Every intension is admitted at every object, so each tree is a [[full-action-models|full action
   model]], evaluated at its root. Any finite list of instances of Witnessed Possibility holds in a

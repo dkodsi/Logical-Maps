@@ -42,6 +42,25 @@ settings:
 meets:
   paired-return: The ordinary sites have respectively the pairs alone and the pairs with their extra
     singleton.
+  one-individual: >-
+    There is one individual at every stage.
+  finite-extension-properties-everywhere: >-
+    At the root every set of tuples is the actual extension of some entity. At $W$ and $V$ every
+    set that has a support of the kind required there is, and the symmetries fix the set of the
+    properties with finite extension. Identity is literal.
+  infinitely-many-propositions-eventually-everywhere:
+    when: {construction: [symmetric, columns]}
+    text: >-
+      From every stage one can go to $W$, by way of the root if necessary. The propositions of
+      $W$ that say of a given pair that its members have not been brought together, for the
+      different pairs, are all different.
+  infinitely-many-propositions-everywhere:
+    when: {construction: cofinite}
+    text: >-
+      At $W$ and $V$ the propositions that say of a given pair that its members have not been
+      brought together are all different. At the root, sequences of truth values are
+      identified only when they agree at all but finitely many indices, and there are
+      infinitely many such classes.
 definition: >-
   Every site has a single individual. An index has two sites, $W$ and $V$, and an entity of
   the root gives an extension for each of them at each index. The entrance at an index assigns
@@ -80,3 +99,19 @@ arguments:
   - necessary-atoms-are-strong-atoms-r
   fails:
   - intensional-choice-r
+- id: eight-propositions-at-the-root
+  when: {construction: [symmetric, columns]}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - possible-infinity-t
+  fails:
+  - infinity-t
+  text: >-
+    A proposition at the root is a truth value there, one for $W$ and one for $V$, sequences
+    being compared, if at all, by an ultrafilter. So there are eight, and it is false that there
+    are at least nine. At $W$ there are infinitely many. The set of the properties of
+    propositions with finite extension is the extension of some entity there, so no finite
+    property has every proposition as an instance, and the Axiom of Infinity for propositions is
+    true at $W$.

@@ -68,6 +68,11 @@ arguments:
   writeup: paired-terminal
   holds:
   - necessary-mckinsey
+  text: >-
+    Every object has an arrow to the sink $T$, whose only arrow is its identity. If $\Diamond p$
+    is necessary at an object, then $p$ is possible at $T$, so $p$ is true at the arrow to $T$,
+    and there it is necessary. So $\Diamond\Box p$. This holds at every object, so McKinsey is
+    necessary.
 - id: shared-construction
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-24'
@@ -93,6 +98,43 @@ arguments:
   fails:
   - five-implies-two-hat-necessity
   - two-hat-implies-nd-necessity
+  text: >-
+    *Barcan.* Suppose a property $X$ of the present object has an instance $y$ at an arrow $f$
+    to a stage. Some arrow $j$ agrees with $f$ on a countable set of blocks pinning $X$ and has
+    a section $s$, since all but finitely many of the blocks in that set go one-to-one onto
+    doublets and unused doublets can be sent onto the rest. Then $X$ has $y$ in its extension at
+    $j$, and $s\cdot y$ is an entity whose image under $j$ is $y$. At the sink and at the
+    objects just before it extensions are arbitrary, so every entity there is the image of one
+    at a stage. So whatever is possibly instantiated is possibly instantiated by the image of a
+    present entity, at every object. *Intensional Choice.* Let $P$ be necessarily instantiated,
+    with a countable pin $S$, and enlarge $S$ to a countable $T$ by infinitely many new doublets
+    from each part. At an arrow $f$ to a stage, $P$ has an instance with countable support, and
+    a symmetry fixing the points of $f[S]$ moves that support into the blocks that meet $f[T]$;
+    the result $y$ is fixed by every symmetry that fixes $f[T]$. Choose one such $f$ and $y$ in
+    each class of arrows that agree on $T$ up to a symmetry, and let $Y$ have the corresponding
+    single instance at each arrow of the class. At the later objects choose one instance for
+    each. Then $Y$ is admitted, entails $P$, and necessarily has exactly one instance.
+    *5-necessity without two-hat necessity.* Let $P$ be true everywhere except at arrows to
+    stage $1$, which has a one-point block $\{c\}$ in part $1$. Let $Y$ hold, at an arrow to
+    stage $1$, of the propositions with a countable pin that does not contain $c$, and elsewhere
+    of every proposition. At stage $1$ the proposition that $c$ is not sent into a doublet lacks
+    $Y$, so $P$ is true exactly where every proposition has $Y$. For a proposition $z$ of stage
+    $0$ with pin $N$ closed under partners, the proposition that $N$ is mapped one-to-one is
+    true, and wherever it is still possible $Yz$ is true, since $c$ is not in the image of $N$;
+    so $Yz$ is ND-necessary, and hence 5-necessary. As the Barcan formula holds for 5-necessity,
+    $P$ is 5-necessary. But at the arrow from stage $0$ to stage $1$ that is the inclusion, $P$
+    is false, while each true $q$ of stage $0$ is still ND-possible: for any $r$ true there, an
+    arrow back to stage $0$ that sends $c$ into a doublet outside a pin of $r$ and fixes the
+    other points of that pin makes $q$ true again, and a later arrow that collapses this doublet
+    makes $r$ true again. So $P$ is not two-hat necessary. *Two-hat necessity without
+    ND-necessity.* Let $D$ be true except at arrows to stage $-1$, which has no one-point block.
+    The proposition that the one-point block of stage $0$ is sent to a one-point block is true,
+    and where $D$ is false it is not ND-possible: that block has gone into a doublet, that the
+    doublet is not collapsed is true, and this cannot be true again once the first proposition
+    is. So $D$ is two-hat necessary. But for any true $q$ of stage $0$, an arrow to stage $-1$
+    that sends the one-point block into a doublet outside a pin of $q$, followed by one that
+    collapses the doublet, makes $q$ true again after $D$ has been false; so $D$ is not
+    ND-necessary.
 - id: case-invariant-cluster
   when:
     exit:
@@ -103,6 +145,21 @@ arguments:
   writeup: paired-terminal
   holds:
   - second-order-analytic-necessitism
+  text: >-
+    An entity of relational type may have any extensions at the final objects, the same for
+    whichever object one starts from. For a set $A$ of final objects let the label of $A$, at a
+    given relational type, be the relation that is universal at the arrows to members of $A$ and
+    empty at all other arrows. Labels are fixed by all symmetries, and labels of different sets
+    are different at every object, since every object sees all the final ones. So for any
+    relation in the metatheory between labels there is an entity whose extension at every arrow
+    consists of the images of the tuples so related, and no other tuples; it is rigid. Take
+    disjoint families of labels for the natural numbers and for their sets, and the relations of
+    this kind for the number structure and for membership. For each arity the property that
+    holds, at every arrow, of the images of exactly these relations on the labelled numbers and
+    sets is again an entity of the same kind; it is rigid, and it represents every relation on
+    the structure. So the consequent of Second-Order Analytic Necessitism holds at every
+    relational type. At type $e$ the antecedent is false, since there is a single individual at
+    every object.
 - id: case-invariant-cluster-invariant-terminal
   when:
     exit:
@@ -118,3 +175,19 @@ arguments:
   fails:
   - intensional-choice-r
   - necessary-five-implies-two-hat-necessity
+  text: >-
+    Evaluation is at $R$, from which there is one arrow to each other object and none back.
+    *Transversal Choice.* Every set of tuples is an actual extension at $R$, so a choice made in
+    the metatheory is the actual extension of an entity. *Vanishing Actuality.* The proposition
+    true at the identity of $R$ and at no other arrow is admitted; it is true and entails every
+    truth, and it is false after every arrow that leaves $R$. *Intensional Choice fails.* Let
+    $P$ hold, at the arrow to each stage, of the propositions that some symmetry of that stage
+    moves, and at every other object of every proposition. This is admitted, being unchanged by
+    the symmetries, and it is necessarily instantiated: at a stage the proposition that a given
+    doublet is not collapsed is moved. If $Y$ entailed $P$ and necessarily had exactly one
+    instance, its instance at a stage would be fixed by the symmetries, because the extension
+    there of an entity of $R$ is; but no instance of $P$ there is fixed. *5-necessity and
+    two-hat necessity.* At stage $0$ let $P$ be true except at arrows to stage $1$. It is
+    5-necessary and not two-hat necessary, by the argument given for the model that is evaluated
+    at stage $0$; the objects after the stages make no difference, $P$ being true there. Since
+    stage $0$ is reachable from $R$, 5-necessity does not necessarily imply two-hat necessity.

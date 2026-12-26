@@ -38,6 +38,39 @@ arguments:
   text: The term coordinate realizes every consistent instance on the available tuples. Returns and a
     moving omission bound every inextensible extension at R. The property recording all original propositions
     and their images is weakly rigid and infinite. The atom supported only at V splits there.
+- id: extensions-read-at-the-return
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - persistent-comprehension-r
+  text: >-
+    Let $E$ be the extension of a relation $X$ at $R$. Let $Y$ have extension $E$ at $R$; at
+    $U$, the set of the tuples whose return to $R$ is in $E$; at $V$, the set of the tuples
+    whose return to $U$ and then to $R$ is in $E$; and, as term, the abstract of $\top$. The
+    arrows from $R$ to $U$ and from $U$ to $V$ are undone by the returns, and every move leaves
+    unchanged what a tuple of $U$ or of $V$ returns to at $R$, until $R$ is reached. So $Y$ goes
+    on holding of whatever it holds of, including tuples first available at $U$ or $V$, and that
+    it does so is a theorem for its term. So $Y$ is persistent and has the same extension as
+    $X$.
+- id: actual-extensions-are-arbitrary
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - well-ordering-r
+  text: >-
+    Every set of tuples at $R$ is the actual extension of some relation there. A well-ordering
+    of the entities of any type is therefore the extension of a relation, and any nonempty
+    property has a least instance under it.
+- id: one-individual-at-the-evaluation-stage
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - infinity-e
+  text: >-
+    There is one individual at $R$, so it is false there that there are at least two.
 purpose: >-
   Puts in front of the two stages of [[reduced-power-retraction]] a further stage $R$ whose entities
   have only constant forecasts there, so that they look the same after every entrance. An infinite

@@ -38,8 +38,15 @@ settings:
       formula without constants, and the constants are [[gluing|glued]]: after that marker they
       denote entities of which the formula is false, if there are any. The model is this structure
       evaluated as it stands, not an [[action-model|action model]].
-sigma_scope: Every fixed signature Σ; countable Boolean completeness for every counting type; failure
-  of arithmetic necessitism at σ = t.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one stage, with one individual.
+  split-proposition: >-
+    Fix a marker $m$. Take the proposition true at a word when $m$ occurs in it an even number
+    of times, a final column making no difference. After a word $w$ it is true at $w$ or at $wm$
+    and false at the other; after a word ending in a column $z_n$, following it by $m$ erases
+    the column, and the same applies.
 arguments:
 - id: construction
   choice: uses
@@ -51,3 +58,42 @@ arguments:
   writeup: ultrafilter-trees-with-grafting
   text: The scalar algebra is a full powerset, and marker entrances realize all required counterassignments
     for Logical Necessity without preventing diagonal omission among the numbers.
+- id: the-present-is-lost-for-good
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-vanishing-actuality
+  text: >-
+    Let $a$ be the proposition true at the empty word only. It is true and it is an atom. No
+    word other than the empty one reduces to it, so $a$ is false after every move other than the
+    empty one, and cannot become true again. So whenever $a$ is possible nothing has changed,
+    and every truth holds. This argument can be repeated after any word.
+- id: one-tuple-in-one-place
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-atomicity-r
+  text: >-
+    A nonzero relation has a tuple in its extension at some word $w$ of markers, or after $wz_n$
+    for a set of $n$ that belongs to the ultrafilter. In the first case take the relation that
+    holds of that tuple at $w$ and of nothing elsewhere. In the second choose one such tuple at
+    each of these $n$, and take the relation that holds of the chosen tuple at $wz_n$ and of
+    nothing elsewhere. Since the filter is an ultrafilter, each has only itself and zero below
+    it. This holds after every word.
+- id: columns-and-markers-as-self-atoms
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - atoms-are-self-atoms-t
+  - self-atoms-are-atoms-t
+  text: >-
+    The proposition true after $z_n$ for almost all $n$, and at no other words, is an atom,
+    because the filter is an ultrafilter. After $z_n$ it is true at the empty word and after
+    every column, a column that follows a column having no effect. There it can be divided into
+    the proposition true at the empty word only and the proposition true after the columns only.
+    So it is not a self-atom. Next let $m_1$ and $m_2$ be two markers, and take the proposition
+    true at the words $m_1$ and $m_2$ only. It is not an atom. But after either of these words
+    it is true at the empty word only, and so an atom. So it is a self-atom that is not an atom.

@@ -33,6 +33,26 @@ settings:
     every actual extension is available at $R$. Relational constants of Σ denote top, individual
     constants the one individual.
 sigma_scope: any Σ
+meets:
+  infinitely-many-propositions: >-
+    The propositions true just at one arrow $t_n\circ i$; $\{n\}$ is a support.
+  finite-extension-properties-everywhere: >-
+    $S$ and $T$ are extensionally full. At $R$, permuting indices permutes the domains and
+    preserves the size of extensions, so the entity that holds, at the identity only, of the
+    relations with finite extension there is fixed by all permutations and admitted. The
+    singleton of an entity has the support of that entity, so identity is literal.
+  disjoint-persistent-propositions: >-
+    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow
+    itself comes after either.
+  crossing-persistent-propositions: >-
+    The propositions true just at $t_0\circ i$ and just at $t_1\circ i$; nothing but the arrow
+    itself comes after either.
+  maximal-partial-order: >-
+    There are no loops but identities and no arrow back to an earlier object, and at most
+    three arrows, each properly later than the one before, follow one another.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no arrow back to an earlier object, and at most
+    three arrows, each properly later than the one before, follow one another.
 arguments:
 - id: construction
   choice: uses
@@ -44,3 +64,32 @@ arguments:
   writeup: ordered-erasures-over-a-fan
   text: The construction verifies □Strong Atomicity (type t), Rigid Comprehension. It refutes □Countable
     Boolean Completeness (type t).
+- id: standard-numerals
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    Work at $R$. The numerals $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$ are denoted
+    by closed pure terms, so every permutation of the indices fixes them. So there is an
+    entity in the domain that holds, at the identity, of exactly these numerals, and of
+    nothing at other arrows. It holds of $\mathbf 0_t$ and is closed under successor, so every
+    finite cardinality at $R$ is one of them. By induction the $n$th holds only of properties
+    with exactly $n$ instances. But there are infinitely many propositions at $R$, one true
+    just at $t_n\circ i$ for each $n$. So no finite cardinality holds of the universal
+    property of propositions.
+- id: finite-sink-analysis
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - analytic-necessitism
+  text: >-
+    The instance at type $tt$ fails. At $S$ there are infinitely many propositions, and every
+    set of them is the actual extension of a property of propositions, so the sets of natural
+    numbers inject into the entities of type $tt$ there. Every actual extension is available
+    at $S$, so there is a real number structure at type $tt$ at $S$. It is therefore possible
+    at $R$ that there is one. But at $T$ the type $tt$ has finitely many entities, while a
+    real number structure has infinitely many numbers. So nothing at $R$ is necessarily a real
+    number structure at this type.

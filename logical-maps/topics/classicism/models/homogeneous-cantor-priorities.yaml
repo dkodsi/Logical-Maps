@@ -62,3 +62,86 @@ arguments:
   writeup: homogeneous-cantor-priorities
   text: Use complete scalar rows and split occupied rows along the Cantor coordinate. Further shifts
     distinguish the proposed rigid copies.
+- id: low-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [modal-dot-two]
+  text: >-
+    Suppose that $\Box p$ is possible and $\Box\neg p$ is possible. After a letter of priority
+    $i$ the table of $p$ below $i$ is unchanged, and necessity tests it. So $p$ is true
+    throughout a dense open set of points, in almost all columns, at every priority below some
+    $i$, and false in the same sense at every priority below some $i^{\prime}$. There is no
+    least priority, so some priority is below both, which is impossible. So .2 holds.
+- id: alternating-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability]
+  text: >-
+    Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$, and true at the
+    identity and at all other priorities. Take any arrow at which $p$ is true, and let $i$ be
+    the least priority of its letters, if it has any. Choose odd $m$ and even $m^{\prime}>m$
+    with $(0,-m)$ below $i$. Let $q$ be true at the identity and at the priorities above
+    $(0,-m)$ and false at the others; it is true now. A letter of priority $(0,-m)$ makes $p$
+    false, and makes $q$ impossible, since only letters of lower priority can then change
+    anything. A further letter of priority $(0,-m^{\prime})$ makes $p$ true again, while $q$
+    is still impossible. So there is no way for $p$ to be true of the kind that
+    Irrecoverability requires.
+- id: constant-tables
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [transversal-r]
+  text: >-
+    The entities whose tables have the same set at every arrow form a set fixed by all the
+    symmetries, so it is an actual extension. Every actual extension is that of exactly one of
+    them.
+- id: one-instance-on-each-patch
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds: [intensional-choice-r]
+  text: >-
+    Let $F$ be necessarily instantiated, with bound $c$. Choose one actual instance $a$ of
+    $F$, and let the set at the identity and at every priority above $c$ and above the bound
+    for $a$ be $\{a\}$. For each of the countably many priorities $i$ up to that point, choose
+    countably many disjoint clopen sets of points, with dense union, on each of which the
+    sequence of the sets of $F$ at $(i,x,0),(i,x,1),\dots$ is constant. For each of these
+    clopen sets and each $n$ for which the set is not empty, choose one member, and let the
+    new set at $(i,x,n)$ contain it alone for all $x$ in the clopen set; let all other sets be
+    empty. Only countably many choices have been made, so all the members chosen are fixed by
+    the symmetries that leave alone everything up to some priority, and the result is
+    admitted. It entails $F$ and has exactly one instance at the identity and, at each
+    priority, for $x$ in a dense open set, in almost all columns.
+meets:
+  finite-extension-properties-everywhere: >-
+    The set of properties with finite actual extension is fixed by all the symmetries, so at
+    every object it is an actual extension; singletons are actual extensions, so identity is
+    literal.
+  infinitely-many-individuals-everywhere: >-
+    There is one object, whose individuals are the natural numbers.
+  infinitely-many-propositions-everywhere: >-
+    Checked for tables compared in almost all columns: for each priority, the proposition true
+    at the letters of that priority only is not the same as any other of these.
+  no-atoms-anywhere: >-
+    Checked for tables compared at almost all columns on dense open sets. At some priority a
+    nonempty proposition is true throughout an open set of points, in almost all columns. Two
+    disjoint open subsets of it give two nonempty parts.
+  crossing-persistent-propositions: >-
+    Checked for tables compared at almost all columns on dense open sets. Fix a priority $i$
+    and disjoint nonempty clopen sets $U_1$ and $U_2$. Let $p_k$ be true at every letter of
+    priority below $i$, and at $(i,x,n)$ when $x\in U_k$, and nowhere else. A letter at which
+    it is true leaves only letters of priority below $i$ to change anything, so $p_k$ is
+    persistent; and neither includes the other.
+  split-proposition: >-
+    Checked for tables compared at almost all columns on dense open sets. Let $p$ be true at
+    the priorities $(0,-n)$ for even natural numbers $n$, and false at all others. Whatever
+    has happened, a letter of low enough priority $(0,-n)$ makes $p$ true, and another makes
+    it false.
+  full-continuum-everywhere: >-
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions
+    true just at the priorities in a subset of a fixed countable set of priorities (and false
+    at any exit). One bound serves for all of them, and the symmetries that leave alone the
+    priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual
+    extension.

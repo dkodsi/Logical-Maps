@@ -39,9 +39,17 @@ settings:
       There is a return from level $n+1$ to level $n$ for each free ultrafilter on the
       natural numbers, evaluating the last part [[reduced-returns|modulo that
       ultrafilter]]; it lands in the corresponding ultrapower. Ascending and then
-      returning leads to the diagonal image of the original entity. Evaluate at level
-      zero.
-sigma_scope: Every signature Σ, by the rooted interpretation of constants.
+      returning leads to the diagonal image of the original entity. The constants may be
+      interpreted in any way. Evaluate at level zero.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every level.
+  split-proposition: >-
+    Take the proposition of level zero that is true at the even levels as one ascends and false
+    at the odd ones. After any ascents and returns its image is, at almost all indices, that of
+    this proposition after some number of ascents, since ascending and then returning restores
+    it. So a further ascent changes its truth value, and one can always ascend.
 arguments:
 - id: construction
   choice: uses
@@ -52,6 +60,4 @@ arguments:
   fails:
   - necessary-atomicity-r
   writeup: atomic-scalar-guards-turn-self-atoms-into-atoms
-  text: The initial algebras are complete and atomic and admit weakly rigid coextensions, but diagonal
-    returns force inextensible relations to be finite everywhere and create an atomless future scalar
-    interval.
+  text: At level zero an entity is just a sequence of independent extensions, one for each level, so the algebras there are atomic and every set is the extension of a weakly rigid relation. At every level, comparing the returns up to finitely many terms makes it possible to leave out a different member of an infinite relation at each index after an ascent, so every inextensible relation is finite. At level one the sequences of propositions of level zero, compared up to finitely many terms, contain no atoms, so Atomicity fails there.

@@ -35,7 +35,182 @@ purpose: >-
   fails.
 meets:
   ordinary-terminal: All exits in the fan use one terminal domain, even before taking an ultrapower of the whole fan.
+  extensionally-full:
+    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
+    text: >-
+      At every object every set of tuples, with finite support or without, is an actual
+      extension: the conditions concern only extensions at other arrows.
+  codomain-intensions:
+    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
+    text: >-
+      An entity whose extension at an arrow depends only on the target has the same whole
+      value along all the arrows to $T$, the limit arrow included, and that value is fixed
+      by any loops at $T$; so every condition holds. (Stone catalogue: the sinks of the
+      catalogue have the same domains and only identities as loops, so count them as one
+      object with an arrow for each point; this changes no domain at the other objects. The
+      entity then has a constant family of values there.)
+  one-individual:
+    when: {limit: [single, paired, integer, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      There is one individual at each object.
+  infinitely-many-propositions:
+    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      For each number, the proposition true just at the arrows to a sink with that index,
+      with any loops after them. (With homogeneous entrances: for each copy, the proposition
+      true just at the arrows to its sink. With an internal middle: the images of the
+      propositions of the fan under the diagonal embedding.)
+  infinitely-many-propositions-everywhere:
+    when: {limit: integer}
+    text: >-
+      At $W$ and $V$, for each number, the proposition true just at the arrows to $T$ with
+      that index; at $T$, every set of integers.
+  infinitely-many-individuals:
+    when: {limit: stone}
+    text: >-
+      The individuals are the natural numbers at every object.
+  infinitely-many-individuals-everywhere:
+    when: {limit: stone}
+    text: >-
+      The individuals are the natural numbers at every object.
+  finite-extension-properties-everywhere:
+    when: {limit: [single, paired, integer, stone, homogeneous, collapsed]}
+    text: >-
+      By extensional fullness at every object: the property of having a finite extension
+      there is the actual extension of an entity, and the singleton of an entity is
+      available, so identity is literal.
+  finitely-many-propositions-somewhere:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      The sink (with an internal middle, its ultrapower) has only its identity as a loop, so
+      it has two propositions.
+  boundedly-many-propositions-somewhere:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      The sink (with an internal middle, its ultrapower) has two propositions and sees only
+      itself.
+  finite-reachable-object:
+    when: {limit: [single, paired, homogeneous, diagonal]}
+    text: >-
+      The sink has one individual, only its identity as a loop and the full hierarchy, so
+      every type is finite there; the ultrapower of a finite type is the type itself. At the
+      evaluation object every actual extension is available and there is a proposition for
+      each set of indices (of copies, with homogeneous entrances; the image under the
+      diagonal embedding, with an internal middle), so there is a real number structure of
+      propositions.
+  finitely-many-propositions-after-an-arrow:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      An arrow to a sink with two propositions; with a finite middle, the limit arrow, after
+      which only itself comes.
+  real-number-structure-of-propositions-possible:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      At an object where every actual extension is available there is a proposition for each
+      set of natural numbers. That object is $W$ or the new root $R$, with a proposition for
+      each set of indices or of copies; $T$ with a finite middle, where every set of
+      integers is a proposition; and $V$ with finite support, where every profile is
+      admitted.
+  fewer-propositions-after:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      The sink sees only itself and has two propositions; the evaluation object has
+      infinitely many.
+  maximal-partial-order:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      There are no loops but identities and no arrow back to an earlier object, and at most
+      five arrows, each properly later than the one before, follow one another.
+  maximal-partial-order-everywhere:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      There are no loops but identities and no arrow back to an earlier object, and at most
+      five arrows, each properly later than the one before, follow one another.
+  dead-end-arrows-everywhere:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support]}
+    text: >-
+      Every object has an arrow to a sink whose only loop is its identity.
+  dead-end-arrow:
+    when: {limit: [single, paired, stone, homogeneous, diagonal, support, collapsed]}
+    text: >-
+      An arrow to a sink whose only loop is its identity. With a finite middle, the limit
+      arrow: it absorbs the loops at $T$, so only itself comes after it.
+  disjoint-persistent-propositions:
+    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      The propositions true just at the arrows to a sink with index 1, with any loops after
+      them, and the same with index 2. (With homogeneous entrances: the propositions true
+      just at the arrows to a sink in the first copy, and in the second. With an internal
+      middle: the images of the two propositions under the diagonal embedding.) No other
+      arrow comes after these.
+  crossing-persistent-propositions:
+    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      The propositions true just at the arrows to a sink with index 1, with any loops after
+      them, and the same with index 2. (With homogeneous entrances: the propositions true
+      just at the arrows to a sink in the first copy, and in the second. With an internal
+      middle: the images of the two propositions under the diagonal embedding.) No other
+      arrow comes after these.
+  split-proposition:
+    when: {limit: integer}
+    text: >-
+      The proposition true just at the arrows to $T$ whose loop is an even integer, whatever
+      the index. Its whole value is the same along all of them. Every arrow has a later one
+      to $T$ with an even loop and one with an odd loop.
+  split-proposition-somewhere:
+    when: {limit: collapsed}
+    text: >-
+      At $T$, the proposition true just at the even integers.
+  recurrent-proposition:
+    when: {limit: [integer, collapsed]}
+    text: >-
+      The proposition true at the identity and at the numbered arrow of index 1 followed by
+      an even integer, and nowhere else. It is lost and regained by adding one, or by moving
+      to that arrow followed by 1 and adding one.
+  identity-singletons:
+    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      The proposition true just at the identity is admitted at each object: at all the
+      numbered arrows and at the limit it is false.
+  unique-retractions-everywhere:
+    when: {limit: [single, paired, integer, stone, homogeneous, diagonal, collapsed, support]}
+    text: >-
+      Nothing returns to an earlier object, and the loops at each object form a group or are
+      just the identity; so an arrow has a left inverse only if it is a loop, and then just
+      one.
 group: fans-with-a-limiting-observation
 settings:
   limit: single
-arguments: []
+arguments:
+- id: internal-middle-order
+  when: {limit: diagonal}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  text: >-
+    At each type, choose a well-order of the domain at each of the objects $A$, $W$, $V$ and
+    $T$. Let $Y$ be the relation at $A$ whose extension at every arrow is the chosen order of
+    the domain at its target. It is admitted, the values at the numbered arrows and at the
+    limit being the same, and it is necessarily a well-order. Its class in the ultrapower, the
+    class of the constant sequence, is an entity at the ultrapower of $A$ whose transport to
+    the ultrapower of $W$ is the image under the diagonal embedding of the transport of $Y$ to
+    $W$. So the relation at $R$ that has a well-order of the domain at $R$ as its actual
+    extension and this class as its whole value is admitted. By Łoś's theorem, that the class
+    of $Y$ is necessarily a well-order holds at the ultrapower of $A$. So the relation is
+    necessarily a well-order at $R$.
+- id: internal-middle-infinity
+  when: {limit: diagonal}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-t
+  text: >-
+    At $R$ every actual extension is available, so some property holds there of exactly the
+    numerals $\mathbf 0_t,\operatorname{Suc}_t\mathbf 0_t,\ldots$. It holds of $\mathbf 0_t$
+    and is closed under successor, so every finite cardinality at $R$ is a numeral, and holds
+    only of properties with finite extension. But $R$ has infinitely many propositions: the
+    images under the diagonal embedding of the propositions of the fan true at one numbered
+    arrow. So no finite cardinality holds of the universal property of propositions.

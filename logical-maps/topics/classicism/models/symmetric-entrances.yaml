@@ -40,6 +40,71 @@ meets:
   pin-amalgamation: >-
     Identify common images before extending the merged injection. Include the marked point in
     pins at O to distinguish permutations from old-range arrows.
+  symmetric-domains: >-
+    By definition the admitted entities at each object are symmetric and pinned down by finitely
+    many individuals, and the symmetries are themselves arrows.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    points; arrows agreeing on such a set transport the entity alike, since they still agree on
+    it after any further arrow.
+  construction-individuals: >-
+    The individuals are the points on which the arrows act.
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty
+    pin, and it is symmetric when its values are closed under the symmetries. Identity of
+    entities is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
+    admitted at every object. Identity is literal.
+  infinitely-many-individuals: >-
+    By definition.
+  infinitely-many-individuals-everywhere: >-
+    By definition, at each of the three objects.
+  infinitely-many-propositions: >-
+    At $R$ the propositions that the target is $O$ and $a$ goes to $*$, one for each individual
+    $a$.
+  finitely-many-propositions-somewhere: >-
+    At $E$ a proposition is a truth value for the arrows to $E$ and one for the arrows to $O$,
+    since two arrows from $E$ with the same target agree on any finite set up to a symmetry of
+    the target. So there are four.
+  boundedly-many-propositions-somewhere: >-
+    At $E$ there are four propositions, and at $O$, the only other object that $E$ sees, eight:
+    a truth value for the arrows to $E$, one for the permutations of $O$, and one for the other
+    arrows from $O$ to $O$. Arrows of one of these kinds agree on any finite set up to a
+    symmetry of the target.
+  fewer-propositions-after: >-
+    $R$ has infinitely many propositions; $E$ has four, and $O$, the only other object that $E$
+    sees, has eight.
+  directed-arrows-everywhere: >-
+    Every object has arrows to $E$, so it is enough to take two injections $h$ and $h'$ from an
+    object $X$ into $E$. Choose an injection $n$ of $X$ into $E$ that misses infinitely many
+    individuals. Let $m$ send $h(x)$ to $n(x)$ and $m'$ send $h'(x)$ to $n(x)$, and let both
+    send the other individuals one-to-one to individuals that $n$ misses. Then $m\circ h=m'\circ
+    h'$.
+  crossing-persistent-propositions: >-
+    For an individual $y$ of $R$ let $p_y$ be the proposition that the target is not $R$ and $y$
+    does not go to $*$. It is pinned down by $y$ and symmetric. No arrow from $E$ has $*$ as a
+    value, and an arrow from $O$ has $*$ as a value only if it is a permutation that fixes $*$;
+    and no arrow returns to $R$. So $p_y$ stays true once true. For $x\ne y$ an arrow from $R$
+    to $O$ that sends $y$ to $*$ is in $p_x$ and not in $p_y$.
+  recurrent-proposition: >-
+    The proposition that the target is $R$ or $E$. It is true at the identity, and from $R$ or
+    $E$ an arrow leads to $O$, and from there one to $E$.
+  split-proposition: >-
+    The proposition that the target is $E$. From every object there are arrows to $E$ and arrows
+    to $O$.
+  actual-world-isolated: >-
+    The proposition that the target is $R$, that is, that the arrow is a permutation of $R$. A
+    true proposition is true at every permutation, being symmetric; and no arrow leads back to
+    $R$.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at each object the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation.
 arguments:
 - id: construction
   choice: uses
@@ -52,3 +117,21 @@ arguments:
   writeup: symmetric-entrances
   text: Permutations of the original individuals and the pin on an entrance allow different extensions
     at the two targets. Check the singleton observations at the root separately.
+- id: truths-two-hat-necessary
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-truth-implies-two-hat-necessity
+  text: >-
+    A true proposition $p$ is two-hat necessary if there is a truth $q$ such that $p$ is true
+    wherever $q$ is ND-possible; and $q$ is ND-possible at a world just in case, for every $r$
+    true there, some later world has $q$ true and $r$ possible. At $R$ let $q$ be true at the
+    permutations of $R$. No arrow returns to $R$, and every truth is true at all permutations of
+    $R$. At $O$ let $q$ be true at the permutations of $O$. No arrow from $O$ that is not a
+    permutation has a permutation of $O$ as a later composite, and every truth is true at all
+    the permutations, since they are symmetries. At $E$ let $q$ be true at the arrows to $E$. A
+    truth $p$ of $E$ is true at all of them, since they agree with permutations on finite sets.
+    At an arrow to $O$ let $r$ be the proposition that the arrow is a permutation of $O$. It is
+    true there, and it is impossible after any arrow back to $E$, that is, wherever $q$ is true.
+    So $q$ is not ND-possible at any arrow to $O$.

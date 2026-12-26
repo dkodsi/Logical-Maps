@@ -24,4 +24,19 @@ purpose: >-
 group: a-stationary-floor-under-reduced-power-layers
 settings:
   extensions: supported
-arguments: []
+arguments:
+- id: cofinite-forecasts-can-be-divided
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - necessary-atomicity-t
+  text: >-
+    At depth 1 take the proposition that is false now, has a false predecessor, and has a
+    forecast true everywhere. Let $q$ be any possible proposition that entails it. Call a
+    sequence of entrances empty for $q$ when $q$ is false at almost all sequences beyond it, in
+    the sense of the trees by which forecasts are compared. If only finitely many first
+    entrances were such that $q$ is true at them or they are not empty for $q$, the forecast of
+    $q$ would be identified with the empty one. So there are infinitely many. Divide them into
+    two infinite sets and restrict $q$ to the sequences beginning in each. This gives two
+    possible propositions that exclude each other. So no atom entails the proposition chosen.

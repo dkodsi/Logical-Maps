@@ -153,8 +153,18 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [modal-well-ordering-r, necessary-grz, necessary-weak-rigid-comprehension-r]
   text: >-
-    Take direct images at the independent rows and recompute the limit rows.
-    The finite targets give the simultaneous repetition used in §3.
+    Modal Well-Ordering: choose a well-order of the domain at each object, and take the relation at $W$ whose
+    extension at every arrow is the chosen order at its target. It is admitted, since the values to be
+    compared at the limit are all the same. □Grz: there are no loops but identities and no returns, so of the
+    arrows at which a proposition is true some are latest, and at one of these it cannot be lost and
+    regained; the same holds at each object. □Weak Rigid Comprehension: at $V$ and later objects every
+    profile is admitted, and the relation whose extension at each arrow consists of the transports of the
+    given tuples is rigid. At $W$ let $Y$ have the given actual extension, exactly the transports of its
+    members at $h$ and at the arrows whose values are unrestricted, and at the limit arrows the values these
+    determine. All types are finite at the targets of the arrows compared at a limit, so each member's
+    transport there is its transport at almost all the numbered arrows; so $Y$ is weakly persistent. A relation
+    that necessarily holds of the members includes $Y$ at the arrows whose values are unrestricted, hence at
+    the limits as well; so $Y$ is weakly inextensible.
 - id: singleton-domain
   when: {limit: [single, paired, integer, homogeneous, diagonal, support, collapsed]}
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -162,7 +172,9 @@ arguments:
   choice: uses
   writeup: fans-with-limit-observations
   fails: [potential-infinity-e]
-  text: Two individuals cannot be realized at any point.
+  text: >-
+    There is one individual at every object, so at every arrow out no property has exactly two individuals
+    in its extension: it is impossible for the number two to apply to a property of individuals.
 - id: numbered-exits
   when: {limit: [single, paired, integer, stone, clock]}
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -172,10 +184,14 @@ arguments:
   holds: [axiom-of-infinity-t]
   fails: [barcan-t, modal-dot-two]
   text: >-
-    Infinitely many distinct exit propositions and full current extensions
-    give Infinity. A scalar supported at the limit alone at V cannot lift.
-    One numbered exit makes its own proposition permanent and another makes
-    it impossible.
+    For each $n$ there is the proposition at $W$ true at the $n$th numbered arrow and everything after it, and
+    false elsewhere. So $W$ has infinitely many propositions; and every set of propositions is an actual
+    extension there, so the Axiom of Infinity holds. .2 fails: the first of these propositions is necessary
+    after the first numbered arrow and impossible after the second. BF fails at type $t$: let $p$ be the
+    proposition at $V$ true at the limit arrow and everything after it, and false elsewhere. No proposition at
+    $W$ becomes $p$ along $h$, since what is true at the limit is true at almost all the numbered arrows. So
+    every proposition at $W$ necessarily has the property that holds of everything at every arrow except that
+    at $h$ it does not hold of $p$; but at $h$ not every proposition has it.
 - id: case-single
   when: {limit: [single, integer, clock]}
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -184,8 +200,13 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [necessary-strong-atomicity-r]
   text: >-
-    A singleton on an independent row remains a singleton or vanishes.
-    Distinct continuations stay distinct by cancellation.
+    At $W$, a relation other than $\bot$ holds of some tuple at an arrow other than the limit arrows, because
+    what holds at the limit holds at almost all the numbered arrows. The relation that holds of just that
+    tuple at just that arrow is admitted, its value at the limit being empty. Different arrows out of a
+    later object remain different when composed with an arrow into it, so each transport of this relation
+    is $\bot$ or again holds of one tuple at one arrow. So it is a strong atom. At the other objects every
+    profile is admitted, or is so in the structure of which the object is an ultrapower, and the same
+    argument applies.
 - id: case-paired
   when: {limit: paired}
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -194,6 +215,16 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [strong-atomicity-r, necessary-atomicity-r]
   fails: [necessary-atoms-are-strong-atoms-t]
+  text: >-
+    At $W$, a relation other than $\bot$ holds of some tuple at an arrow whose value is unrestricted, that is,
+    at one other than the limit arrows, because what holds at a limit holds at almost all the arrows it is
+    computed from. The relation that holds of just that tuple at just that arrow is admitted, its value at
+    the limits being empty. It is a strong atom: at most one arrow out of any later object leads from there
+    to the given arrow (for $v_{nm}$ because $n\ne m$), so each of its transports is $\bot$ or again holds of
+    one tuple at one arrow. At the other objects every profile is admitted, so Atomicity holds there. But at
+    $V$ the proposition true just at $t_\infty$ is an atom, and its transport along $v_\infty$ is true at both
+    $\alpha$ and $\beta$, since $\alpha v_\infty=\beta v_\infty=t_\infty$; so it neither entails nor excludes the
+    proposition true just at $\alpha$, and the atom is not strong.
 - id: missing-lift
   when: {limit: [single, integer, stone, clock]}
   by: OpenAI Codex, prompted by Daniel Kodsi
@@ -202,10 +233,27 @@ arguments:
   writeup: fans-with-limit-observations
   fails: [tame-rigidity-r, rigid-power-r, weakly-rigid-power-r]
   text: >-
-    In §2 the numbered singleton propositions have only bottom as their
-    image at infinity. Any weakly rigid copy must include top there as well.
-    Adjoining top to the field gives a rigid bound with a subrelation at V
-    admitting no weakly rigid lift.
+    For each $n\ge1$ let $e_n$ be the proposition at $W$ true at the $n$th numbered arrow and
+    everything after it, and false elsewhere; its value at the limit is $\bot$. Let $A$ be the
+    property that holds at the identity of just the $e_n$, at $h$ and at the numbered arrows
+    of just their transports, and at the limit of what these values determine. After a
+    numbered arrow the $e_n$ have become $\bot$ and $\top$, so at the limit $A$ holds of both.
+    (In the Stone setting let $A$ hold of just $\bot$ at the other sinks.) $A$ is weakly
+    rigid: the $e_n$ necessarily have it, and a property which they all necessarily have holds
+    of $\bot$ and $\top$ at every numbered arrow, hence at the limit too, and so includes $A$.
+    But at $h$ it is not weakly inextensible: at $V$ the $e_n$ are all false at the limit
+    arrow, and the property that holds of everything except $\top$ at the limit is admitted
+    there, holds necessarily of the members of $A$ and does not include it. So $A$ is not
+    rigid, and Tame Rigidity fails. For the two power principles let $F$ hold at each arrow of
+    just the transports of the $e_n$ and $\top$. It is admitted and rigid. At $V$ the property
+    $G$ that holds at each arrow of just the transports of the $e_n$ is rigid and included in
+    $F$. A weakly rigid property at $W$ whose transport along $h$ is $G$ would have just the
+    $e_n$ as actual members, since $h$ is one-to-one on the $e_n$ and $\top$; but then it
+    would hold of $\top$ at almost all numbered arrows, hence at the limit, as $G$ does not.
+    So the property of properties that holds of everything at every arrow, except that at $h$
+    it does not hold of $G$, holds necessarily of every rigid, or weakly rigid, property
+    included in $F$, but at $h$ not of all of them. So neither the property of being a rigid
+    property included in $F$ nor the weak version is weakly inextensible.
 - id: stable-labels
   when: {limit: integer}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -214,8 +262,19 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [second-order-analytic-necessitism]
   text: >-
-    Terminal translations preserve all distinctions between the labels
-    for numbers and reals. Their subset tables can be repeated at every exit.
+    At type $e$ there is one individual, so there is no real number structure. At a relational
+    type, choose at $T$ an entity for each natural number and each set of natural numbers, as
+    for example the relation that is full at the loops in a certain set of integers and empty
+    at the others, with distinct sets for distinct items. For each of these take the entity at
+    $W$ with this same value at all the arrows to $T$ and empty extensions at the identity and
+    at $h$. Distinct ones remain distinct at every arrow, since shifting by an integer is
+    one-to-one. Let the properties of being one of the numbers or one of the reals, the
+    successor and membership relations, and every relation of finitely many places among these
+    entities have at each arrow the transports of their members as extension. They are
+    admitted, their value at $T$ being the same for every index, and are rigid. The structure
+    is therefore necessarily isomorphic to what it now is. The same holds of the property of
+    being one of the relations so chosen, so at every arrow every relation on the domain of
+    the structure agrees there with one of them. The write-up gives the details.
 - id: restricted-entrance
   when: {limit: [homogeneous, diagonal]}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -224,8 +283,11 @@ arguments:
   writeup: fans-with-limit-observations
   fails: [necessary-tame-rigidity-r, necessary-rigid-power-r, necessary-weakly-rigid-power-r]
   text: >-
-    Restrict the values available from the new root as in §5. At the
-    fan or its elementary ultrapower the obstruction in §2 still applies.
+    With homogeneous entrances the original fan, with all its entities, is reached from the
+    new root. With an internal middle an ultrapower of it is reached, where by Łoś's theorem
+    the same sentences are true. By the argument under "ultrafilter limit", Tame Rigidity,
+    Rigid Power and Weakly Rigid Power are false at the object $W$ of the fan, so they are not
+    necessary at the new root.
 - id: homogeneous-images
   when: {limit: homogeneous}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -233,7 +295,12 @@ arguments:
   choice: uses
   writeup: fans-with-limit-observations
   holds: [rigid-comprehension-r]
-  text: Exact images are admissible since the terminal images agree within each copy.
+  text: >-
+    Given a set of tuples at $R$, take the relation whose extension at each arrow consists of
+    their transports. Within a copy of the fan each member has the same transport at all the
+    arrows to $T$, the limit included, so the relation has the same extension at all of them.
+    So it is admitted. It is rigid, because at every later object it holds, at every further
+    arrow, of just the transports of its members.
 - id: finite-diagonal
   when: {limit: diagonal}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -242,9 +309,25 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [necessary-strong-atomicity-r, weakly-rigid-power-r, rigid-power-r]
   text: >-
-    An internal set of diagonal tuples is externally finite. Every
-    subrelation of the resulting finite bound lifts through the entrance.
-    Strong atoms lift separately in the three coordinates.
+    □Strong Atomicity: a relation at $R$ other than $\bot$ holds of something at the identity,
+    or at the entrance, or has a value other than $\bot$ at the ultrapower of $W$.
+    Correspondingly there is below it a relation holding of one tuple at just the identity, or
+    one holding of one tuple at just the entrance, or one whose value is the image of a strong
+    atom of $W$; each is a strong atom. The other objects are treated by Łoś's theorem. For
+    the power principles let $F$ be weakly rigid at $R$, and let $L$ be its extension at the
+    arrow to the ultrapower of $W$. The extension at the entrance consists of just the
+    transports of the actual members, since a property that omits one tuple there is admitted.
+    So $L$ is an internal set (the class of a sequence of sets) all of whose members are
+    images under the diagonal embedding. Such a set is finite: if it contained the images of
+    distinct $b_1,b_2,\ldots$, take in the $i$th factor the $b_j$ with the largest $j\le i$
+    that is in the $i$th set; the class of this sequence is in $L$ and is not in the image of
+    the embedding. So the value of $F$ at the ultrapower of $W$ is just the property of being
+    one of finitely many entities, and $F$ is rigid. The same holds of every weakly rigid
+    relation included in the transport of $F$ along the entrance, whose value further on is
+    that of being one of finitely many members of $L$, and which is therefore the transport of
+    a rigid relation included in $F$. It follows, by [[internally-finite-rigid-power]] at the
+    ultrapower of $W$, that the property of being a rigid relation included in $F$ is itself
+    rigid. See §5 of the write-up.
 - id: ordinal-bound
   when: {limit: [stone, homogeneous]}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -253,8 +336,20 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [forcing-possibilism]
   text: >-
-    In §6 bound the inexact ordinal benchmark first. Full current graphs
-    then give the power-closed subfields needed to bound small algebras.
+    The proof first bounds the ordinals that Mathematical Possibilism uses as a measure of
+    size, and then finds enough entities. With homogeneous entrances, consider the entities at
+    the type of these ordinals whose value at every arrow is given by one fixed Boolean
+    function of the actual extensions of the two arguments; as there is one individual, there
+    are finitely many. Zero is among them, and successors and the limits of rigid families of
+    them are again among them, so there are finitely many ordinals. Every infinite domain has
+    a countably infinite part, whose smaller parts are finite and have finitely many subsets;
+    and every finite Boolean algebra is found below a join of finitely many atoms. In the
+    Stone setting consider in the same way the entities whose actual value depends only on the
+    actual extensions of the arguments, and whose value at the sinks of the catalogue is
+    constant. Their number is bounded independently of the catalogue, so the size below which
+    the catalogue represents all complete Boolean algebras can be chosen above this bound, and
+    then each of them is found below a proposition true just at part of the catalogue. See §6
+    of the write-up.
 - id: infinite-individuals
   when: {limit: stone}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -262,7 +357,10 @@ arguments:
   choice: uses
   writeup: fans-with-limit-observations
   holds: [necessary-axiom-of-infinity-e]
-  text: The individuals are the natural numbers at every site and current tests are unrestricted.
+  text: >-
+    The individuals are the natural numbers at every object, and every set of tuples is an
+    actual extension there. So at every object the finite cardinalities are the standard ones,
+    and none of them holds of the universal property of individuals.
 - id: supported-images
   when: {limit: support}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -275,10 +373,35 @@ arguments:
   fails: [barcan-t, modal-dot-two, intensional-choice-r, atomicity-r, rigid-power-r,
           relational-choice-r]
   text: >-
-    Direct images of a supported field are supported. Individual scalar
-    occurrences are strong atoms, but no supported choice at the middle site
-    can pick a scalar with infinitely many true and infinitely many false
-    terminal bits. The same obstruction prevents lifting a rigid part.
+    □Rigid Comprehension: the relation whose extension at each arrow consists of the
+    transports of given tuples has the same support as the given set. □Boolean Completeness: a
+    support of a family is a support of its union, taken at each arrow. □Strong Atomicity at
+    type $t$: a proposition true at one arrow only has a finite support, and its transports
+    are true at one arrow or none. □Grz: there are no loops but identities and no returns, so
+    a true proposition is true at some latest arrow. □Transversal: the relations whose
+    extensions are empty at every arrow but the identity give one representative for each
+    extension. The Axiom of Infinity holds at type $t$, there being infinitely many
+    propositions, each true at one arrow, while the numerals are the only finite
+    cardinalities. .2 and BF at type $t$ fail as for the other fans; for BF use the property
+    that at $h$ does not hold of the propositions in $C$, defined next. Let $C$ be the set of
+    propositions at $V$ that are true at infinitely many of the arrows to $T$ and false at
+    infinitely many. $C$ is fixed by all permutations, but no member of $C$ has a finite
+    support. Atomicity: the property that holds at $h$ of just the members of $C$, and
+    elsewhere of nothing, has no atom below it, since given any nonempty part of it and a
+    member $q$ of this part, exchanging two indices outside a support of the part, at one of
+    which $q$ is true and at the other false, gives another member; so the part is divided by
+    whether a proposition is true at the first of these. Intensional Choice: the property that
+    holds at $h$ of just the members of $C$, and elsewhere of everything, necessarily holds of
+    something, but nothing with a finite support picks one member of $C$. Relational Choice: a
+    relation choosing a proposition from every nonempty property of propositions has a finite
+    support; for two indices outside it, the property that holds of just the two propositions
+    at $W$ each true at one of these is fixed by exchanging them, but neither of its members
+    is. Rigid Power: let $E$ be the set of propositions at $W$ true at one arrow to $T$ only,
+    and $F$ the rigid property with these members. At $V$ there is a rigid property included
+    in $F$ that holds of just those with an even index. It has no finite support, so it is not
+    the transport of anything at $W$, and the property that holds at $h$ of just the entities
+    with a finite support, and elsewhere of everything, shows that the property of being a
+    rigid property included in $F$ is not weakly inextensible.
 - id: free-numbered-entrances
   when: {limit: [collapsed, quotient]}
   by: OpenAI Codex (New R-to-T) and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -287,10 +410,14 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [strong-atomicity-r, axiom-of-infinity-t]
   text: >-
-    A nonzero relation has a tuple in a current row or at a numbered
-    entrance. A singleton there has empty limit and remains a singleton
-    or vanishes under every projection. Distinct entrances give infinitely
-    many propositions at W.
+    Strong Atomicity: a relation at $W$ other than $\bot$ holds of some tuple at the identity,
+    at $h$, or at a numbered arrow followed perhaps by a loop, since what holds at the limit
+    holds at almost all the numbered arrows. The relation that holds of just that tuple at
+    just that arrow is admitted, its value at the limit being empty, and each of its
+    transports is $\bot$ or again holds of one tuple at one arrow; so it is a strong atom. The
+    Axiom of Infinity holds at type $t$ because every actual extension is available and there
+    are infinitely many propositions: for each $n$, the proposition true just at the $n$th
+    numbered arrow and what comes after it.
 - id: finite-middle
   when: {limit: collapsed}
   by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -300,9 +427,15 @@ arguments:
   holds: [necessary-potential-infinity-t]
   fails: [necessary-axiom-of-infinity-t, necessary-atoms-are-self-atoms-t]
   text: >-
-    V has only four propositions but all its numbers count extensions
-    at the infinite terminal. The scalar atom confined to the terminal
-    becomes top there and splits.
+    At each object every actual extension is available, so the finite cardinalities are the
+    standard numerals. At $T$ there are infinitely many propositions, and $T$ can be reached
+    from every object, so each numeral possibly holds of something: Potential Infinity at type
+    $t$ is necessary. But $V$ has only four propositions, since a proposition there is given
+    by its truth value at the identity and its value at the limit arrow, which is $\top$ or
+    $\bot$. So the number four holds of the universal property of propositions at $V$, and the
+    Axiom of Infinity fails there. The proposition at $V$ true just at the limit arrow is an
+    atom; at that arrow it has become $\top$, which at $T$ is divided by the proposition true
+    at the even integers. So this atom is not a self-atom.
 - id: internal-limit
   when: {limit: [clock, quotient]}
   by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -311,7 +444,10 @@ arguments:
   writeup: fans-with-limit-observations
   holds: [boolean-completeness-r, necessary-axiom-of-infinity-e]
   text: >-
-    The limit takes ultraproducts of the numbered values. Inclusion
-    there is automatic, so meets at W use just the independent powerset
-    rows. Individuals are infinite at the ordinary sites and the
-    terminal assertion transfers.
+    Boolean Completeness: given a set of relations at $W$, take at the identity, at $h$ and at
+    each numbered arrow, with any loops after it, the union of their extensions, and at the
+    limit the class that these determine. This is an admitted relation. It includes the given
+    ones and is included in every relation that includes them, since inclusion at all the
+    numbered arrows gives inclusion at the limit, by Łoś's theorem. The Axiom of Infinity at
+    type $e$ holds at $W$, $V$ and $T$, where the individuals are infinite in number and every
+    actual extension is available, and it holds at the ultrapower of $T$ by Łoś's theorem.

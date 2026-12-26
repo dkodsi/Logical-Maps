@@ -47,5 +47,83 @@ arguments:
   fails:
   - necessary-rigid-power-r
   writeup: decreasing-symmetries-on-an-integer-line
-  text: The construction verifies Atomlessness, .3, No Contingency (signature Σ). It refutes □Rigid
-    Power.
+  text: >-
+    *Atomlessness.* A proposition depends on finitely many digits of the label. If it is not
+    $\bot$, the question whether some other digit is $1$ divides it. *.3.* Of two arrows out of
+    an object, the one with the earlier target is followed by one that gives the other, the
+    labels being subtracted; so any two later worlds are such that one sees the other. *No
+    Contingency.* Moving every object and every $B_k$ one place up, with a one-to-one
+    correspondence between each $B_k$ and $B_{k+1}$, is an isomorphism of the model with itself
+    that takes $H_i$ to $H_{i+1}$ and preserves the values of the constants. So a closed
+    sentence has the same truth value at every object. *Rigid Power fails.* Let $U$ be the
+    universal property of individuals at $0$; it is rigid, as the individuals are the same
+    everywhere. Let $P$ be the property of being a rigid property that entails $U$. Let $E$ be
+    the property that holds, at every arrow to $j$, of the properties $Y$ of $j$ such that at
+    all sufficiently late targets, whatever the label, the set of members of $B_0$ of which $Y$
+    holds is finite or has a finite complement in $B_0$. $E$ is unchanged by the permutations,
+    and whether $Y$ has it does not change under later arrows. Every property $Y$ at $0$ has
+    $E$, necessarily: its extensions are unchanged by the permutations of $B_0$ that fix some
+    finite set. But at $1$ the members of $H_1$ fix every member of $B_0$. So for an infinite
+    subset $D$ of $B_0$ with an infinite complement there is a property at $1$ that holds of
+    just the members of $D$ at every arrow. It is rigid, so it has $P$, but it lacks $E$. So $E$
+    is necessarily true of every instance of $P$ and is not entailed by $P$. So $P$ is not
+    inextensible, and not rigid.
+- id: propositions-copied-back
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-barcan-t
+  text: >-
+    Let $f$ be the arrow from $i$ to $j$ with label $a$, and let $q$ be any proposition of $j$.
+    Let $p$ be the proposition of $i$ that is true at an arrow to $l$ with label $b$ if $l\ge j$
+    and $q$ is true at the arrow from $j$ to $l$ with label $a+b$. It depends on finitely many
+    digits, since $q$ does, and the permutations impose no condition on propositions. Following
+    $f$ by the arrow to $l$ with label $b$ gives the label $a+b$, and $a+a=0$, so the image of
+    $p$ under $f$ is $q$. So every proposition of a later object is the image of one of the
+    present object. If every proposition of $i$ necessarily has a property, then every
+    proposition has it after every arrow. So the Barcan formula holds at type $t$ at every
+    object.
+meets:
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target, and the permutations preserve finiteness; so it is admitted at
+    every object. Identity is literal.
+  comparable-arrows-everywhere: >-
+    Of two arrows with labels $a$ and $b$ the one with the earlier target is followed by the
+    arrow with label $a+b$ to the later target, which gives the other, since $a+a=0$.
+  comparable-arrows: >-
+    As at every object: follow the arrow with the earlier target by the arrow whose label is the
+    sum of the two labels.
+  infinitely-many-individuals: >-
+    By definition.
+  infinitely-many-individuals-everywhere: >-
+    By definition, at every object.
+  infinitely-many-propositions: >-
+    The propositions that the $n$th digit is $1$, for the different $n$.
+  infinitely-many-propositions-everywhere: >-
+    The propositions that the $n$th digit is $1$, for the different $n$.
+  split-proposition: >-
+    The proposition that the first digit is $1$. After any arrow there are arrows that change
+    the first digit and arrows that do not.
+  recurrent-proposition: >-
+    The proposition that the first digit is $0$. It is true at the identity, and an arrow with
+    first digit $1$, followed by itself, makes it false and then true again.
+  recurrent-arrow-colouring: >-
+    Let $c$ of an arrow to $j$ be the exponent of $2$ in $j+1$, for $j\ge0$. Every arrow is
+    followed by arrows of every value, as each occurs at arbitrarily late $j$. The propositions
+    $d_A$ depend only on the target of the arrow, and the permutations fix every proposition; so
+    the relations and properties they carry, which also depend only on the target, are unchanged
+    by all the permutations and are admitted.
+  individuals-settled-for-analysis: >-
+    Clause (a). Suppose there were a real number structure at type $e$ at an object $i$, and let
+    $F$ be a finite set of individuals such that the members of $H_i$ fixing $F$ leave its parts
+    unchanged. These permutations fix zero and so each of its successors. The set of these is
+    therefore the extension of an admitted property, so they are all the numbers; and so is
+    every subset of it. The structure would then have continuum many reals, and there are only
+    countably many individuals.
+  full-continuum-everywhere: >-
+    At $i$ take the propositions true at the arrows whose target is in a given set of integers,
+    one for each set of integers that are at least $i$. They are continuum many, and the
+    permutations fix every proposition, so every set of $k$-tuples of them is the extension of
+    an admitted relation.

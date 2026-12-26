@@ -14,7 +14,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: Appendix D, action models
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   Combines the periodic object of [[witness-tree-with-collapsed-periodic-leaves]] with a root
   whose loops are all functions on an infinite set, as in [[symmetric-infinite-classes]]. It is
@@ -61,6 +61,33 @@ arguments:
   - inextensible-comprehension-r
   when:
     diagram: collapsed
+- id: one-periodic-value
+  when: {diagram: free}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-modal-dot-two
+  text: >-
+    At the periodic object the loops form a group, so whatever is possible is necessarily
+    possible, and .2 holds. At the root, suppose a proposition $p$ is possibly necessary. If
+    it is necessary after a loop $g$, it is true at every arrow to the periodic object that
+    comes after $g$; if it is necessary after an entrance followed by an integer, it is true
+    at that entrance followed by any integer. Since the whole value of $p$ along every
+    entrance is the same, in either case it is $\top$. From every arrow the periodic object
+    can be reached, or has been, so $p$ is possible after every arrow. So .2 holds at both
+    objects.
+- id: individuals-multiply
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - pure-b-r
+  text: >-
+    The pure sentence saying that there is exactly one individual is true at the root. After
+    an entrance there are infinitely many individuals, at the periodic object and at
+    everything later, so the sentence is impossible there. So it is true but not necessarily
+    possible.
 definition: >-
   Let $I$ be a countably infinite set, which is not the set of individuals. The root has the
   functions $f:I\to I$ as loops, and one individual. There is one [[terminals|sink]], a periodic
@@ -73,3 +100,49 @@ definition: >-
   at the root.
 meets:
   growing: The root has the full transformation monoid and the exit has natural-number individuals.
+  split-proposition:
+    when: {diagram: free}
+    text: >-
+      The proposition false at every loop of the root, and true at an arrow to the periodic
+      object when its integer is even. Its whole value is the same along every entrance,
+      with period 2, and it does not depend on $f$. Every arrow has a later one to the
+      periodic object with an even integer and one with an odd integer.
+  recurrent-proposition:
+    when: {diagram: free}
+    text: >-
+      The proposition true at every loop of the root, and at an arrow to the periodic object
+      when its integer is even. From any loop one can enter the periodic object at an odd
+      integer, where it is false, and adding one makes it true again.
+  crossing-persistent-propositions: >-
+    For distinct $i,j,l\in I$: the proposition true at the loops $f$ with $f(i)=f(j)$ and at
+    every arrow to the periodic object, and the same with $l$ in place of $j$. They are
+    admitted, with pins $\{i,j\}$ and $\{i,l\}$: they are unaffected by permutations, and
+    constant along the entrances. Both persist, since a further function keeps $f(i)$ and
+    $f(j)$ equal, and neither includes the other.
+  dead-end-arrow:
+    when: {diagram: collapsed}
+    text: >-
+      Any entrance $e_f$: the loops of the periodic object fix it.
+  split-proposition-somewhere:
+    when: {diagram: collapsed}
+    text: >-
+      At the periodic object, the proposition true just at the even integers, which has
+      period 2.
+  disjoint-persistent-propositions:
+    when: {diagram: collapsed}
+    text: >-
+      For distinct $i,j\in I$: the proposition true just at the entrances $e_f$ with
+      $f(i)=f(j)$, and that true just at those with $f(i)\ne f(j)$. Each has pin $\{i,j\}$,
+      and only $e_f$ itself comes after $e_f$.
+  bounded-rank-on-finite-sets:
+    when: {diagram: collapsed}
+    text: >-
+      The points are the elements of $I$, an entrance $e_f$ acting on them as $f$ does; the
+      symmetries are the permutations of $I$ at the root, and the identity alone at the
+      periodic object. Propositions are pinned down by finite sets, a loop and an entrance
+      being told apart by their targets, and symmetric. For a finite set $N$ with $k$
+      elements let the rank of a loop $f$ be $k$ minus the number of elements of $f(N)$, and
+      the rank of every entrance $k+1$. A further loop $g$ cannot lower the rank. If the
+      rank stays the same, $g$ is one-to-one on $f(N)$, so it agrees there with a
+      permutation $\pi$, and $gf$ agrees with $\pi f$ on $N$. An entrance has a higher rank
+      than any loop, and only itself comes after it.

@@ -45,8 +45,7 @@ settings:
       There is a single individual at every object. The evaluation point is the identity
       arrow of $r$. The constants of Σ may denote any admitted entities; no recorded verdict
       depends on the choice.
-sigma_scope: Every admitted carrier type for forcing-possibilism; every relational arity, including
-  propositions, for necessary rigid rigidity. Transversal fails already at σ=t.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -59,3 +58,71 @@ arguments:
   writeup: partial-filtered-linear-isomorphisms-with-sink-exits
   text: Finite-dimensional survival gives Grzegorczyk's axiom, local sections lift rigid relations,
     and rational shears supply the smallness argument while preventing a transversal of movable cosets.
+meets:
+  finite-extension-properties-everywhere: >-
+    At $r$, the property that holds at each loop of exactly the properties with finite extension
+    has the same value at every loop and is closed under the symmetries, and any value is
+    allowed at the sinks. The haecceity of each entity is in the domain, so identity is literal.
+    The domains at a sink contain everything.
+  infinitely-many-propositions: >-
+    Any set of sinks gives a proposition false at every loop.
+  one-individual: >-
+    There is a single individual at every object.
+  dead-end-arrow: >-
+    From $r$ an arrow to a sink, and from a sink its identity.
+  dead-end-arrows-everywhere: >-
+    From $r$ an arrow to a sink, and from a sink its identity.
+  finitely-many-propositions-after-an-arrow: >-
+    A sink sees only itself, so it has two propositions.
+  finitely-many-propositions-somewhere: >-
+    A sink sees only itself, so it has two propositions.
+  boundedly-many-propositions-somewhere: >-
+    A sink sees only itself, so it has two propositions.
+  real-number-structure-of-propositions-possible: >-
+    The propositions false at every loop correspond to the sets of sinks, so they are continuum
+    many, and every symmetry fixes them. So for any set of tuples of them, the relation with
+    that extension at every loop is symmetric and pinned by the empty set, and the numbers with
+    all their sets can be copied onto them.
+  disjoint-persistent-propositions: >-
+    The proposition true only at the first sink and the one true only at the second.
+  disjoint-persistent-propositions-somewhere: >-
+    The proposition true only at the first sink and the one true only at the second.
+  crossing-persistent-propositions: >-
+    The proposition true only at the first sink and the one true only at the second.
+  bounded-rank-on-finite-sets: >-
+    The points are the vectors, and two loops agree on a set only if they are defined at the
+    same members of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a
+    loop $h$ the rank $n-\dim(\langle N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$.
+    Later loops never enlarge the domain, so ranks never fall. If $m\circ h$ has the same rank
+    as $h$, for loops $m,h$, then the same subspace of $\langle N\rangle$ survives, and $m$
+    gives an isomorphism between the images of it under $h$ and $m\circ h$ that preserves
+    membership in $W$ both ways; since it is finite-dimensional it extends to a symmetry $g$,
+    and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only by the
+    sink's identity.
+  bounded-rank-on-finite-sets-everywhere: >-
+    The points are the vectors, and two loops agree on a set only if they are defined at the
+    same members of it. For $N$ spanning a space $\langle N\rangle$ of dimension $n$, give a
+    loop $h$ the rank $n-\dim(\langle N\rangle\cap D_h)$ and an arrow to a sink the rank $n+1$.
+    Later loops never enlarge the domain, so ranks never fall. If $m\circ h$ has the same rank
+    as $h$, for loops $m,h$, then the same subspace of $\langle N\rangle$ survives, and $m$
+    gives an isomorphism between the images of it under $h$ and $m\circ h$ that preserves
+    membership in $W$ both ways; since it is finite-dimensional it extends to a symmetry $g$,
+    and $m\circ h$ agrees with $g\circ h$ on $N$. An arrow to a sink is followed only by the
+    sink's identity.
+  finitely-pinned-domains: >-
+    This is the definition of the domains at $r$, the points being the vectors. The entity at
+    each sink is unrestricted.
+  symmetric-domains: >-
+    This is the definition of the domains at $r$, the points being the vectors. The entity at
+    each sink is unrestricted.
+  moved-instances: >-
+    For $a\in V$ let $p_a$ be the proposition true at the loops whose domain contains $a$ and
+    false at the sinks; a symmetry $g$ takes $p_a$ to $p_{g(a)}$. Let $F$ hold at each loop of
+    the $p_a$ with $a\ne0$, and at each sink of $\bot$. Given a finite $N$, take a loop $h$
+    whose domain meets the span of $N$ only in $0$. No nonzero member of $N$ then has a value to
+    be fixed, and for each $a\ne0$ some symmetry takes $a$ to a vector that is not a multiple of
+    it, and so moves $p_a$.
+  retractable-means-actual-pattern: >-
+    Take $N'=N$. If some arrow after $u$ makes the composite agree with the identity on $N$,
+    then $u$ is a loop defined on the span of $N$, and its restriction there preserves
+    membership in $W$ both ways, so it extends to a symmetry.

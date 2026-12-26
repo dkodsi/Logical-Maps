@@ -28,8 +28,7 @@ settings:
   algebra: reverse-with-cohen
   individuals: natural-numbers
   signature: mixed
-sigma_scope: All admitted types and the full fixed signature Σ. Potential Infinity holds at e; the three
-  negative principles fail at σ=t, with every n≥1 for the second-order principle.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -43,3 +42,24 @@ arguments:
     atom itself. At $t$ the forcing reverses CH and adds a real. The obstruction
     to rigidity persists at every arity bound since a structure with represented
     powers would already supply a rigid continuum.
+- id: analysis-depends-on-the-universe
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  when: {universe: zfc}
+  can_hold:
+  - necessity-of-analysis
+  can_fail:
+  - necessity-of-analysis
+  text: >-
+    The record is built in an arbitrary model $V$ of ZFC, and whether Necessity of Analysis holds
+    depends on which. As in [[full-boolean-valued-atom-and-atomless]], which has the same algebra,
+    it fails when $V=L$: the forcing adds a Cohen real, so the analytical sentence that every real
+    is constructible is true at the atom and false throughout $A$ (the group's argument
+    necessity-of-analysis-constructible, which uses real number structures at type $t$). It holds
+    when $V$ has a proper class of Woodin cardinals, if there is such a model of ZFC. The value of a
+    first-order analytical sentence about a real number structure has as its coordinate at the atom
+    its truth in $V$ and as its other coordinate its value in $V^A$, at any type; by Woodin's
+    projective absoluteness every such sentence, being projective, has the same truth value in $V$
+    and in every set-generic extension, whichever algebra the case on CH chooses, so that value is
+    $\top$ or $\bot$ and each instance of the principle has value $\top$.

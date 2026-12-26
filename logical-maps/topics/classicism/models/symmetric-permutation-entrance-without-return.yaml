@@ -126,3 +126,136 @@ arguments:
 meets:
   permutations: Every entrance is fixed by all target loops. At the isolated root each later site has
     its own independently prescribed invariant extension.
+  finite-extension-properties-everywhere: >-
+    At $R$ any extension is allowed at the identity arrow. At $V$, the property that holds at
+    each arrow of exactly the properties with finite extension has the same value at every arrow
+    and is closed under the symmetries, so it is in the domain, as is the haecceity of each
+    entity.
+  actual-world-isolated: >-
+    The proposition true only at the identity arrow of the first object is in the domain, and no
+    arrow leads back to the first object.
+  invariant-codomain-intensions: >-
+    At $V$ such an intension is symmetric and pinned by the empty set. At $R$ it has an
+    arbitrary extension at the identity and an extension closed under the symmetries along $j$,
+    and all such entities are admitted. Haecceities are in the domains, so identity is literal.
+    (At the value *repeated*, the same at each $V_n$ and $R_n$, with one such extension at each
+    later object.)
+  comparable-arrows: >-
+    Out of the first object there is exactly one arrow to each object, and the objects are
+    linearly ordered.
+  finitely-many-individuals-somewhere: >-
+    The first object has one individual.
+  infinitely-many-propositions-eventually-everywhere: >-
+    An object $V$ can be reached from every object, and there the propositions that $a$ and $b$
+    are sent to members of one class, for different pairs $a,b$ of points, are infinitely many.
+  dead-end-arrow:
+    when: {construction: [permutations, functions, pins]}
+    text: >-
+      $h\circ j=j$ for every arrow $h$ from $V$ to itself.
+  maximal-partial-order:
+    when: {construction: [permutations, functions, pins]}
+    text: >-
+      The arrows out of $R$ are its identity and $j$, and $j$ is followed only by itself.
+  comparable-arrows-everywhere:
+    when: {construction: [permutations, pins, repeated]}
+    text: >-
+      The objects are linearly ordered, any two arrows from an object to a later one are
+      equal, and the arrows from an object to itself form a group.
+  infinitely-many-individuals-eventually-everywhere:
+    when: {construction: [permutations, functions, repeated]}
+    text: >-
+      An object $V$, with infinitely many individuals, can be reached from every object.
+  no-real-number-structures-at-small-types:
+    when: {construction: [permutations, functions]}
+    text: >-
+      At $R$ there are one individual, four propositions, and finitely many entities of each
+      type $e^mt$, the symmetries at $V$ having finitely many orbits on $m$-tuples of
+      individuals. At $V$ the entities are symmetric and finitely pinned; an entity fixed by
+      all the symmetries that fix a finite set $F$ pointwise is pinned by $F$, since a pin can
+      be moved off itself outside $F$, and these symmetries have finitely many orbits on
+      $m$-tuples, so only finitely many entities of each of these types are fixed (write-up
+      analytic-necessitism-instance-by-instance, Lemma 6).
+  orbit-sequences-of-propositions-within-reach:
+    when: {construction: [permutations, functions]}
+    text: >-
+      At $V$, which can be reached from both objects, let $p_n$, for $n\ge2$, be the
+      proposition that $n$ given individuals of different classes are sent to members of one
+      class. Its least pin has $n$ members, so symmetries carry no two of these to one
+      another.
+  split-proposition-somewhere:
+    when: {construction: [permutations, pins]}
+    text: >-
+      At $V$, the proposition that two given points are sent to members of one class: any
+      permutation can be followed by one that brings the two points into one class and by one
+      that puts them in different classes.
+  dead-end-arrows-everywhere:
+    when: {construction: functions}
+    text: >-
+      From $R$ the arrow $j$. From $V$ the function with constant value $0$, which every arrow
+      of $V$ leaves unchanged since $0$ is fixed.
+  directed-arrows:
+    when: {construction: functions}
+    text: >-
+      Any two arrows out of $V$ have the same composite with the function with constant value
+      $0$, and the two arrows out of $R$ can both be followed to $j$.
+  directed-arrows-everywhere:
+    when: {construction: functions}
+    text: >-
+      Any two arrows out of $V$ have the same composite with the function with constant value
+      $0$, and the two arrows out of $R$ can both be followed to $j$.
+  crossing-persistent-propositions-somewhere:
+    when: {construction: functions}
+    text: >-
+      At $V$, for four distinct individuals $a,b,c,d$ other than $0$, the propositions that
+      $f(a)=f(b)$ and that $f(c)=f(d)$: points once identified stay so.
+  one-individual:
+    when: {construction: pins}
+    text: >-
+      There is a single individual at each object.
+  real-number-structure-of-propositions-possible:
+    when: {construction: pins}
+    text: >-
+      At $V$ fix a countable set of points. Continuum many propositions are pinned by it, for
+      instance those saying which of countably many pairs are sent to members of one class.
+      For any set of tuples of these propositions, the relation whose extension at each $h$ is
+      the set of their transports along $h$ is symmetric and pinned by the same set. So the
+      numbers with all their sets can be copied onto these propositions.
+  no-real-number-structure-of-propositions:
+    when: {construction: pins}
+    text: >-
+      $R$ has four propositions.
+  infinitely-many-propositions:
+    when: {construction: repeated}
+    text: >-
+      At every object, for each $n$, the proposition that one is at the $n$th later object.
+  infinitely-many-propositions-everywhere:
+    when: {construction: repeated}
+    text: >-
+      At every object, for each $n$, the proposition that one is at the $n$th later object.
+  recurrent-arrow-colouring:
+    when: {construction: repeated}
+    text: >-
+      Number the objects $R_0,V_0,R_1,V_1,\dots$ in order, and colour an arrow by $\sigma$ of
+      the number of its target, where $\sigma$ is a function from $\mathbb N$ to $\mathbb N$
+      that takes every value infinitely often. The extensions of the entities carried by the
+      colouring depend only on the arrow's target and are sets of entities fixed by the
+      symmetries.
+  individuals-settled-for-analysis:
+    when: {construction: repeated}
+    text: >-
+      Clause (a): each $R_n$ has one individual. At $V_n$ some finite set pins the zero and
+      successor of a supposed real number structure of individuals, and the symmetries fixing
+      that set would fix its zero and all further numbers; but they fix only finitely many
+      individuals.
+  split-proposition:
+    when: {construction: repeated}
+    text: >-
+      The proposition that the number of the arrow's target is even, the objects being
+      numbered in order from $0$. It is true at the identity arrow, and every object sees
+      later ones of both kinds.
+  recurrent-proposition:
+    when: {construction: repeated}
+    text: >-
+      The proposition that the number of the arrow's target is even, the objects being
+      numbered in order from $0$. It is true at the identity arrow, and every object sees
+      later ones of both kinds.

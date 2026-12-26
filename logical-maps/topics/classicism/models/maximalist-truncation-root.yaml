@@ -26,8 +26,7 @@ purpose: >-
 group: truncation-and-agreement-at-the-limit
 settings:
   construction: loops
-sigma_scope: Every fixed signature Σ, using a conservative expansion for the auxiliary signature-definable
-  coalesced point.
+sigma_scope: any Σ
 arguments:
 - id: common
   choice: uses
@@ -57,6 +56,18 @@ arguments:
   text: The proposition supported just at the isolated root identity is a strongest truth.
   when:
     construction: sections
+- id: infinitely-many-names
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - axiom-of-infinity-e
+  text: >-
+    At the new root there are infinitely many individuals, $d_0,d_1,\ldots$ among them, and
+    every set of tuples is an actual extension. So some property holds there of exactly the
+    numerals $\mathbf 0_e,\operatorname{Suc}_e\mathbf 0_e,\ldots$. It holds of $\mathbf 0_e$
+    and is closed under successor, so every finite cardinality is a numeral, and holds only of
+    properties with finite extension. So none holds of the universal property of individuals.
 meets:
   loops: The new root has the old individual domain and an entrance acting identically on individuals
     to the signature-definable point.

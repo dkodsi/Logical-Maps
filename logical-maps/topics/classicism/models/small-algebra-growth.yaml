@@ -27,4 +27,49 @@ purpose: >-
 group: small-complete-algebras-with-exits
 settings:
   targets: growing
-arguments: []
+arguments:
+- id: two-families-of-exits
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [modal-dot-two]
+  text: >-
+    Divide $I$ into two sets neither of which is in $J$. Let $p$ be the proposition that is false in
+    the table and has the value $\top$ over the first set and $\bot$ over the second. After an exit
+    over the first set $p$ is necessary, and after one over the second it is impossible, since
+    nothing returns from an exit. So $\Diamond\Box p$ and $\Diamond\Box\neg p$ are both true, and .2
+    fails.
+- id: one-individual-at-first
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [pure-b-r]
+  text: >-
+    There is just one individual at the source. After an exit to $K$ and a move there to a larger
+    stage there are more, and at every later stage there are at least as many. So the sentence that
+    there is just one individual is true but not necessarily possible.
+- id: no-infinite-rigid-relation
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [analytic-necessitism]
+  text: >-
+    At the source there are at least as many propositions as sets of natural numbers, and every set
+    of tuples is an extension, so there is a real number structure of type $t$. If Analytic
+    Necessitism held there would be one given by rigid relations, whose numbers would be infinitely
+    many. But at the source every weakly inextensible relation is finite, and rigid relations are
+    weakly inextensible.
+- id: universes-at-each-stage
+  when: {targets: growing}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-well-ordering-r, necessity-of-arithmetic, necessity-of-second-order-analysis]
+  text: >-
+    At the source every set of tuples is an actual extension. At each stage of $K$ the actual
+    extensions are all the sets of tuples in a set universe, and that universe is an elementary
+    extension of the one in which the model is built. So a set well-ordering the domain of any type
+    is always an extension. Where the numbers of a type do not run out they are the numbers of the
+    universe in question, and a real number structure is isomorphic to its numbers and sets of
+    numbers, with second-order quantifiers ranging over all its relations on them. As all the
+    universes satisfy the same sentences, so do all these structures.

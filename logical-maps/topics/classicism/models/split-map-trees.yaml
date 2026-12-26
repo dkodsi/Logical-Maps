@@ -48,6 +48,14 @@ settings:
       disjoint subtrees. The model is a Henkin ultraproduct of these trees, as the list and
       the height grow. It is not itself an action model.
 sigma_scope: any Σ
+meets:
+  fewer-propositions-after: >-
+    Take a factor of height at least one, and $n=2^{22}+1$. At a leaf the arrows out of the $2$ fall
+    into 9 classes under the symmetry at their targets (4 to the $2$, 5 to the $3$) and those out of
+    the $3$ into 22 (8 and 14), so there are at most $2^{22}$ propositions there, and an arrow out
+    of a leaf ends at the same leaf. The arrows out of the $2$ of the root that pass through one of
+    the four further arrows already fall into more than 22 classes. As this is one sentence about a
+    fixed $n$, true in every such factor, it holds in the ultraproduct.
 arguments:
 - id: construction
   choice: uses

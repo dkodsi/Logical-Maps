@@ -33,7 +33,28 @@ arguments:
   fails: [necessary-inextensible-comprehension-r, necessary-two-hat-implies-nd-necessity]
   writeup: paired-ultra
   text: >-
-    An internal forecast containing images of infinitely many different
-    returned tuples also contains a fresh one, allowing an omission.
-    At the retract the current-only truth is two-hat necessary, but each
-    true guard is possible at the entrance, where this truth fails.
+    Let $r$ be the root of [[ultrafilter-retraction]], which can be reached from $R$. Suppose a
+    property $F$ at $r$ is inextensible and holds of every individual. After the entrance $F$ is
+    weakly inextensible, and so holds there of something returning to each individual. At each
+    index choose one such instance, returning to a larger and larger individual as the index
+    grows. The property that leaves out only these after the entrance, and nothing at $r$, is
+    necessarily had by every individual, since a given one is left out at negligibly many
+    indices. But $F$ does not entail it. So Inextensible Comprehension fails at $r$. Next let
+    $p$ be the proposition true at $r$ now and false after the entrance. It is not ND-necessary:
+    every proposition true at $r$ is possible after the entrance, since one can return, but $p$
+    is false there. Yet $p$ is two-hat necessary, with $p$ itself as the witness. For after the
+    entrance the proposition true only there is false again after the return, so its possibility
+    entails that $p$ is false, and $p$ is not ND-possible there.
+- id: omitted-late-index
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - countable-boolean-completeness-t
+  text: >-
+    For each $n$ let $p_n$ be the proposition of $R$ true just at the exit of level zero with
+    index $2n$, and at no other exit. The $p_n$ form a countable family. An upper bound $z$ is
+    true at every even index, hence at $\infty$, since the value there is the eventual value,
+    and hence at all large enough indices. Make $z$ false at one large odd index; the truth
+    values at different exits, the joint ones included, are independent apart from the limits.
+    The result is a smaller upper bound. So the family has no least upper bound.

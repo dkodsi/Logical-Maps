@@ -16,7 +16,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any Σ, with singleton individuals and all relational constants top.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -32,6 +32,31 @@ arguments:
     weakly inextensible relations to be finite and bounds inextensible relations on return. An infinite
     family with bottom forecasts nevertheless has exact images in the initial table. Every initial truth
     remains possible on return, while no truth isolates the initial point.
+- id: no-vicinity-ahead
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [necessary-vicinity]
+  text: >-
+    At $P$ let $p$ be a true proposition. It is true at all priorities above some $c$. Choose
+    $j<c^{\prime}$ above $c$, and let $q$ be true at the identity and at the priorities above
+    $c^{\prime}$, and false at the others and at every return to the cluster. After a letter
+    of priority $j$, $p$ is true. But only letters of priority below $j$, or a return, can
+    then change anything, and $q$ is false after all of these; so $q$ is impossible. So $p$
+    does not entail the possibility of the truth $q$, and no true proposition is a vicinity at
+    $P$.
+- id: exact-columns-are-atoms
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atoms-are-self-atoms-t]
+  text: >-
+    In the cluster, fix a priority $i$ and a number $n$, and let $p$ be true at the arrow to
+    $P$ given by the letter $(i,n)$ and nowhere else. It is admitted, since the symmetries
+    that leave alone everything up to $i$ fix it; and it is an atom, since tables are compared
+    exactly here. At that arrow it is true at the identity of $P$ and at every priority from
+    $i$ on. There the proposition true at the letters of priority $i$ only divides it. So $p$
+    is an atom, but it is not an atom where it is true.
 purpose: >-
   Puts a cluster of worlds in front of [[homogeneous-priority-tables]], from which the tables
   can be read exactly, column by column, and to which every arrow can return. Designed so that
@@ -68,3 +93,18 @@ settings:
       translations modulo 2, permutations of coordinates and the maps $x\mapsto x+x_\alpha v$
       with $v_\alpha=0$. The evaluation point is a world of the cluster. Relational constants
       denote top.
+meets:
+  one-individual: >-
+    Every world of the cluster, and $P$, has one individual.
+  finite-extension-properties-everywhere: >-
+    In the cluster and at $P$ the set of properties with finite actual extension is fixed by
+    all the symmetries that fix the world, so it is an actual extension; singletons are actual
+    extensions, so identity is literal.
+  infinitely-many-propositions-everywhere: >-
+    In the cluster and at $P$: for each priority, one true at that priority only.
+  full-continuum-everywhere: >-
+    Checked for supported entities, and at $P$ for tables compared in almost all columns. In
+    the cluster and at $P$ let $D$ consist of the propositions true just at the priorities in
+    a subset of a fixed countable set, in every column, and false at every world of the
+    cluster. The symmetries that leave alone everything up to some priority fix them all, so
+    every set of $k$-tuples from $D$ is an actual extension.

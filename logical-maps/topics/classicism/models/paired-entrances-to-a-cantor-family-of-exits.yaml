@@ -24,17 +24,41 @@ purpose: >-
 group: entrances-indexed-by-nonisolated-points
 settings:
   construction: >-
-    There is one individual, and $o$ is an [[terminals|extensionalist sink]] with unrestricted domains. An
-    object $v$ has an arrow $h_x$ to $o$ for each point $x$ of Cantor space $K$, and an object $w$ has one
-    arrow $b$ to $o$. The evaluation object $r$ has one arrow $a$ to $v$ and, for each $x$, two arrows $s_x$
-    and $u_x$ to $w$; following $u_x$ by $b$ is the same as following $a$ by $h_x$, and there are no other
-    identifications. Entities at $w$ are unrestricted. An entity of relational type at $v$ must be
-    [[external-support|supported]] by a partition of $K$ into finitely many clopen sets: it is invariant
-    under every homeomorphism of $K$ preserving each cell, acting on the points and the arguments together.
-    An entity at $r$ has an arbitrary actual extension and arbitrary compatible transports to $v$ and $w$,
-    except that its transports along $s_x$ and $u_x$ must be equal for all but finitely many $x$. Constants
-    of Σ are relational and denote top.
-sigma_scope: All types, with singleton individuals and top relations as names.
+    There is one individual, and $o$ is an [[terminals|extensionalist sink]] with unrestricted
+    domains. An object $v$ has an arrow $h_x$ to $o$ for each point $x$ of Cantor space $K$, and an
+    object $w$ has one arrow $b$ to $o$. The evaluation object $r$ has one arrow $a$ to $v$ and, for
+    each $x$, two arrows $s_x$ and $u_x$ to $w$; following $u_x$ by $b$ is the same as following $a$
+    by $h_x$, and there are no other identifications. Entities at $w$ are unrestricted. An entity of
+    relational type at $v$ must be [[external-support|supported]] by a partition of $K$ into
+    finitely many clopen sets: it is invariant under every homeomorphism of $K$ preserving each
+    cell, acting on the points and the arguments together. An entity at $r$ has an arbitrary actual
+    extension and arbitrary compatible transports to $v$ and $w$, except that its transports along
+    $s_x$ and $u_x$ must be equal for all but finitely many $x$. Relational constants of Σ denote
+    top, and individual constants the one individual.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  dead-end-arrows-everywhere: >-
+    Every object reaches the sink $o$.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no returns.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  disjoint-persistent-propositions: >-
+    $\{bs_x\}$ and $\{bs_y\}$ for $x\ne y$.
+  actual-world-isolated: >-
+    $\{1_r\}$.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at $o$.
+  infinitely-many-propositions: >-
+    $\{bs_x\}$ for each $x$.
 arguments:
 - id: construction
   choice: uses

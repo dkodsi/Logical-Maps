@@ -33,6 +33,38 @@ settings:
     endpoints, for some $n$. Relational constants of Σ denote top and individual constants the individual at
     $r$. Evaluate at $r$.
 sigma_scope: any Σ
+meets:
+  sigma-top: >-
+    Every relational constant denotes top. Individual constants denote the individual at $r$; the
+    argument used here needs only one relational constant denoting top.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no returns.
+  dead-end-arrows-everywhere: >-
+    Every object reaches the sink $s$.
+  comparable-arrows-everywhere: >-
+    The arrow $r\to s$ is the only one besides identities.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  unretracted-arrow: >-
+    $r\to s$.
+  boundedly-many-propositions: >-
+    Four at $r$, two at $s$.
+  finitely-many-propositions-everywhere: >-
+    Four at $r$, two at $s$.
+  finitely-many-individuals-somewhere: >-
+    One, at $r$.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every object reaches $s$, which has infinitely many individuals.
+  actual-world-isolated: >-
+    $\{1_r\}$.
+  finite-extension-properties-everywhere: >-
+    At every object an entity may have any actual extension, so in particular the property holding
+    just of the entities with a finite extension is available there.
 arguments:
 - id: construction
   choice: uses

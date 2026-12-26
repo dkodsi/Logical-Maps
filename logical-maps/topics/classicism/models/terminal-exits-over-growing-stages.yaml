@@ -36,8 +36,25 @@ settings:
       of a function giving an extension at $V(k)$ for each $k$, and a single element of
       $E$. The arrow from $W$ to $V(k)$ evaluates the germ and gives that one element of
       $E$ to every sink. The arrow from $V(k)$ to a sink reads the element belonging to
-      it. Evaluate at $W$.
+      it. Relational constants denote top. Evaluate at $W$.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every stage.
+  dead-end-arrows-everywhere: >-
+    Each sink sees only itself, and there is an arrow to a sink from $W$ and from $V(k)$.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no arrow leads back. The arrows out of $W$ are its
+    identity, one arrow to $V(k)$, and arrows to sinks, so at most three follow one another, and
+    every nonempty set of arrows has a last member.
+  fewer-propositions-after: >-
+    A proposition of $W$ is given by three truth values: at $W$, at $V(k)$, and one common to
+    all the sinks. So $W$ has eight propositions. A sink sees only itself and has two.
+  boundedly-many-propositions-somewhere: >-
+    A sink sees only itself and has two propositions. Take $n=2$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $V(k)$ the truth values at the $k$ sinks are independent. Take the propositions true at
+    just one sink, for two different sinks.
 arguments:
 - id: construction
   choice: uses
@@ -48,5 +65,80 @@ arguments:
   - possible-infinity-t
   - infinity-t
   writeup: terminal-exits-over-growing-stages
-  text: The construction verifies □Self-Atomicity, Potential Infinity (type t). It refutes Possible
-    Infinity (type t), Infinity Schema (type t).
+  text: >-
+    Below every nonzero relation there is a self-atom. At a sink, and for a tuple in the actual
+    extension at $W$ or $V(k)$, take the single tuple. If a relation of $W$ has an instance only
+    at $V(k)$, take one tuple there; the relation obtained is true of something only at $V(k)$,
+    and is an atom there. If it has an instance only at the sinks, take one tuple at every sink;
+    the relation obtained has no instance at $V(k)$, where it is not an atom, but wherever it
+    has an instance, at a sink, it is an atom. At $V(k)$ take a tuple at one sink. For the
+    numbers of propositions, $W$ has 8, $V(k)$ has $2^{k+1}$ and a sink has 2. For each standard
+    number $n$ there is a property of propositions with $n$ instances at $V(k)$, since $k$
+    exceeds every standard number, and the numbers at $W$ are the standard ones. So Potential
+    Infinity holds. But the property of being a proposition is finite at every object, in the
+    sense of its own universe of sets. So Possible Infinity fails, and at $W$ there are not nine
+    propositions.
+- id: images-at-the-sinks
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-weakly-rigid-power-r
+  text: >-
+    Let $F$ be weakly rigid at $W$, with extension $E$. Its extension at $V(k)$ contains the
+    images of the members of $E$. If it contained a tuple $y$ that is not one of these, the
+    relation that holds of everything except $y$ at $V(k)$ would necessarily hold of each member
+    of $E$ without being entailed by $F$. So the extension of $F$ at $V(k)$ is the set of images
+    of $E$, and in the same way so is its extension at every sink. A relation all of whose
+    extensions are the images of its present one is rigid. The same argument applies at $V(k)$,
+    where only the sinks are ahead, so weakly rigid relations are necessarily rigid. Now let $G$
+    be a rigid subrelation of the image of $F$ at $V(k)$, with extension $C$. The members of $C$
+    are images of members of $E$, so each has the same value at all sinks, and the extension of
+    $G$ at every sink is the same set, that of the images of $C$. Let $B$ be the set of the
+    members of $E$ whose images are in $C$. The relation of $W$ with extension $B$, extension
+    $C$ at $V(k)$ and that common set at the sinks is a rigid subrelation of $F$, and its image
+    is $G$. At a sink any subset of the extension of $F$ is likewise the image of the relation
+    holding of those members of $E$ that are sent into it, all domains there being finite. So
+    the property of being a rigid subrelation of $F$ has at every later object just the images
+    of its present instances, and is rigid. The same holds from $V(k)$ to the sinks.
+- id: same-value-at-all-sinks
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - modal-dot-three
+  text: >-
+    A proposition of $W$ has the same truth value at all the sinks. Suppose $\Box p$ is true and
+    $q$ false at one object, and $\Box q$ true and $p$ false at another. Neither is $W$, since a
+    proposition necessary at $W$ is false nowhere. If the first is $V(k)$, then $p$ is true
+    there and at every sink, and so is not false at the second. If the second is $V(k)$, then
+    likewise $q$ is not false at the first. If both are sinks, $p$ is true at one and false at
+    the other, which is impossible. So .3 holds at $W$.
+- id: finite-domains-at-the-stages
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-atomicity-r
+  - necessary-boolean-completeness-t
+  text: >-
+    Entailment is inclusion of extensions object by object. At $V(k)$ a nonzero relation has a
+    tuple in its actual extension or at some sink. The relation with just that tuple there is an
+    atom, since the actual extension and the extensions at the $k$ sinks are independent. At a
+    sink a single tuple is an atom. At $W$ take a single tuple at $W$, or at $V(k)$, or at all
+    the sinks; each is an atom. So Atomicity is necessary. At every object there are finitely
+    many propositions, in the sense of its own universe of sets, and every property of
+    propositions has its extension in that universe. So every property of propositions has a
+    least upper bound.
+- id: one-order-for-each-object
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - modal-well-ordering-r
+  text: >-
+    At each type choose a well-order of the domain at $W$, one of the domain at $V(k)$ for each
+    $k$, and one of the domain at a sink, which is finite. The relation of $W$ with the first as
+    its actual extension, the germ of the second, and the third at all sinks is necessarily a
+    well-order: at $V(k)$ every property has its extension in the universe of that object, and
+    so has a least instance if it has any.

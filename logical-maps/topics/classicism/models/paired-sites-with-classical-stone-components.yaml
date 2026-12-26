@@ -35,6 +35,23 @@ settings:
     There is no symmetry constraint. Constants of Σ may denote anything. Evaluate at $0$.
 sigma_scope: Any fixed nonlogical signature Σ of C, with arbitrary interpretations of its constants
   at the first ordinary site. The positive and negative sentences are signature-independent.
+meets:
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  infinitely-many-individuals-everywhere: >-
+    There are infinitely many blocks of individuals at $0$ and at $1$, and each sink has countably
+    many individuals.
+  infinitely-many-propositions: >-
+    The clopen sets of the infinite Stone spaces give infinitely many at $0$.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at a sink.
+  dead-end-arrows-everywhere: >-
+    Every object reaches a sink.
+  disjoint-persistent-propositions: >-
+    Two complementary clopen subsets of one Stone space.
+  recurrent-proposition: >-
+    The maps from 0 to 0 that fix a given individual, with everything else false.
 arguments:
 - id: construction
   choice: uses

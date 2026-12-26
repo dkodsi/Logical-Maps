@@ -39,3 +39,56 @@ group: returns-on-three-point-stars
 settings:
   markers: plain
 arguments: []
+meets:
+  finite-extension-properties-everywhere:
+    when: {markers: [plain, marked, cofinite, single]}
+    text: >-
+      At $r$ every set of tuples is an actual extension. At $q$ the set of properties with
+      finite actual extension is fixed by all the symmetries, so it is one. Singletons are
+      actual extensions, so identity is literal.
+  infinitely-many-individuals-everywhere:
+    when: {markers: single}
+    text: >-
+      There is one object, whose individuals are the infinitely many points.
+  infinitely-many-propositions-everywhere:
+    when: {markers: [cofinite, single]}
+    text: >-
+      Checked for the ways in which tables are compared here. At $q$: for each priority, one
+      true at that priority only. At $r$, when there is one: for each infinite and
+      coinfinite set of indices, one true at the arrows with those indices; two of these are
+      the same only if the sets differ finitely.
+  infinitely-many-individuals-eventually-everywhere:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      Both objects have an arrow to $q$, which has infinitely many individuals.
+  infinitely-many-propositions-eventually-everywhere:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      Both objects have an arrow to $q$, which has infinitely many propositions: for each
+      priority, one true at that priority only.
+  finitely-many-individuals-somewhere:
+    when: {markers: [plain, marked, cofinite]}
+    text: >-
+      There is one individual at $r$.
+  finitely-many-propositions-somewhere:
+    when: {markers: [plain, marked]}
+    text: >-
+      A proposition at $r$ has an actual truth value and a truth value at each arrow to $q$,
+      the latter compared modulo an ultrafilter; so there are four.
+  no-atoms-anywhere:
+    when: {markers: single}
+    text: >-
+      Checked for tables compared in almost all columns. Let $p$ be true at a word and a
+      function $h$, and let $z$ be an isolated point, not the least, outside a finite set of
+      points on which $p$ depends. Changing $h$ at $z$ alone, to send $z$ to itself or to
+      the least point, gives an admitted function at which $p$ is still true. So $p$ is
+      split by the proposition that $z$ is fixed.
+  full-continuum-everywhere:
+    when: {markers: [plain, marked, cofinite, single]}
+    text: >-
+      Checked for the ways in which tables are compared here. At $q$ let $D$ consist of the
+      propositions true just at the priorities in a subset of a fixed countable set,
+      whatever the function and the surviving markers, and false at $r$. All the symmetries
+      fix them, so every set of $k$-tuples from $D$ is an actual extension. At $r$ every set
+      of tuples is an actual extension, and the properties of propositions that hold after
+      every arrow to $q$ of just one member of that $D$ are continuum many.

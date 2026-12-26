@@ -26,4 +26,33 @@ purpose: >-
 group: reserve-markers
 settings:
   heads: single
-arguments: []
+arguments:
+- id: propositions-unchanged-by-a-deletion
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {heads: [single, multiple]}
+  fails:
+  - barcan-t
+  text: >-
+    Let $u$ and $v$ be markers of one block. Let $F$ hold, at a cut that contains $u$ and not
+    $v$, of the propositions that are not changed by first deleting $u$, that is, whose truth
+    value at $D\cup\{u\}$ is their value at $D$ for each cut $D$; and at every other cut let it
+    hold of every proposition. $F$ depends only on which of $u$ and $v$ have been deleted. If
+    $u$ has been deleted and $v$ has not, a permutation of the kind considered that fixes $v$
+    fixes every marker of its block, so it fixes $u$, and it leaves the extension of $F$
+    unchanged. So $F$ is admitted, with $\{u,v\}$ as its set $C$. Every proposition $p$ of the
+    evaluation point necessarily has $F$: once $u$ has been deleted, deleting it again changes
+    nothing. But after the cut $\{u\}$ the proposition that $u$ is deleted by the cuts that
+    follow does not have $F$. So the Barcan formula fails at type $t$. With many objects the
+    same holds, with $F$ the same at each.
+meets:
+  one-individual: >-
+    There is a single individual, by definition.
+  crossing-persistent-propositions: >-
+    For two markers $u$ and $v$ let $p$ be the proposition that $u$ has been deleted and $q$ the
+    proposition that $v$ has been deleted, both taken to be true after the arrow to the further
+    model where there is one. What is deleted stays deleted, whatever else happens, so each is
+    true at every later world once it is true; and a cut can delete either marker and not the
+    other. In the versions with priorities, where worlds are compared up to finitely many
+    columns, $p$ and $q$ do not depend on the priority or the column.

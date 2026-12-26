@@ -60,3 +60,44 @@ arguments:
   writeup: homogeneous-two-fixed-pins
   text: Keep the two projection coordinates full in the priority test for weak inextensibility. The
     projections retain the obstructions in their respective targets.
+- id: alternating-priorities
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [irrecoverability]
+  text: >-
+    Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$ and at the exits,
+    and true at the identity and at all other priorities. Take any arrow at which $p$ is true,
+    and let $i$ be the least priority of its letters, if it has any (there is no exit after
+    which $p$ is true). Choose odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let
+    $q$ be true at the identity and at the priorities above $(0,-m)$ and false at the others,
+    and false at the exits; it is true now. A letter of priority $(0,-m)$ makes $p$ false, and
+    makes $q$ impossible, since only letters of lower priority can then change anything. A
+    further letter of priority $(0,-m^{\prime})$ makes $p$ true again, while $q$ is still
+    impossible. So there is no way for $p$ to be true of the kind that Irrecoverability
+    requires.
+- id: constant-tables
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [transversal-r]
+  text: >-
+    The entities whose tables have the same set at every arrow, and whose components at the
+    two exits are $\bot$, form a set fixed by all the symmetries, so it is an actual
+    extension. Every actual extension is that of exactly one of them.
+- id: one-priority
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atoms-are-self-atoms-t]
+  text: >-
+    Let $p$ be true at the letters of one priority $i$ and nowhere else, the exits included.
+    It is an atom, since for a proposition below it the ultrafilter decides whether it is true
+    in almost all of these columns or false in almost all. After a letter of priority $i$ it
+    is true at the identity and at every priority from $i$ on, and is divided by the
+    proposition true at the letters of priority $i$ only. So $p$ is an atom, but it is not an
+    atom where it is true.
+meets:
+  disjoint-persistent-propositions: >-
+    One true at one exit only, at every arrow there, and one true at the other exit only.
+    Exits are single arrows, never omitted in testing necessity.

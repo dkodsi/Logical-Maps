@@ -37,7 +37,7 @@ conditions:
 - id: ultrafilter-chain
   text: Departure germs are evaluated in a chain at a single ultrafilter.
 - id: cofinite-tree
-  text: The priority rows use a branching tree with cofinite germs.
+  text: The stages form a branching tree, and germs are taken modulo finite sets of sizes. The loops have priorities.
 - id: fixed-singleton
   text: The cyclic construction has no change of individuals.
 - id: ordered
@@ -148,7 +148,7 @@ parameters:
         meets:
           cofinite-tree: Separate children witness disagreements on infinite sets of sizes.
           variable-domain: The individual transport includes the segment at a parent in that at each child.
-        brief: cofinite priority rows
+        brief: loops with priorities, compared up to finitely many columns
         text: >-
           Besides the identity, each loop has a *priority*, a countable ordinal, and a
           *column*, a positive integer. In a composite the lower priority wins, and
@@ -177,13 +177,13 @@ arguments:
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, extended to ordered loops by OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-11-27'
   text: >-
-    The scalar table has $k$ bits and its ultrafilter germ one bit, so the internal size is
-    $2^{k+1}$. For each internal $m$ repeat the test for $m$ current instances on every
-    loop and use that family of tests at variable sizes in the germ. Deletion realizes
-    successor on these whole records. Their internal collection is an admitted inductive
-    extension, and internal induction puts every record in every such extension. The germs
-    distinguish the counts at sufficiently large sizes. One number counts the entire
-    scalar domain here, yet every number here counts a property at the next stage.
+    A proposition is given by $k$ truth values, one for each loop, and one more for its
+    germ, so there are $2^{k+1}$ of them. For each internal $m$ repeat the test for $m$ current instances on every
+    loop and use that family of tests at variable sizes in the germ. Leaving out one
+    instance shows that each of these properties is the successor of the one before. The set of them
+    is the extension of an entity, and by induction in the universe of the stage every property
+    that contains zero and is closed under successor contains all of them. The germs
+    distinguish the counts at sufficiently large sizes. One number counts all the propositions here, yet every number here counts a property at the next stage.
 - id: unbounded-individual-counts
   when: {individuals: segment}
   holds: [necessary-potential-infinity-e]
@@ -193,11 +193,11 @@ arguments:
   by: OpenAI Codex, prompted by Daniel Kodsi
   date: '2026-12-24'
   text: >-
-    Repeat the count of $m$ current instances on every ordinary row and in each germ at
-    variable size. This specializes to the same count, even for word actions collapsing
-    individuals, since deletion tests the full local domain. The collection of counts
-    is an admitted inductive extension and internal induction forces every inductive
-    extension to contain it. Different counts differ at all sufficiently large sizes,
+    Let the property of having $m$ instances have the same extension at every loop, and let its
+    germ be given by the same property at each size. Later stages then give the same count, even
+    where the loops identify individuals, since every individual of the stage is considered. The
+    set of these properties is the extension of an entity, and by induction in the universe of the
+    stage it is included in every property that contains zero and is closed under successor. Different counts differ at all sufficiently large sizes,
     enough even for cofinite germs. The total is counted by $k$, and every old number
     is realized on a child. For free words both pure verdicts pass to the compactness model.
 - id: homogeneous-signature

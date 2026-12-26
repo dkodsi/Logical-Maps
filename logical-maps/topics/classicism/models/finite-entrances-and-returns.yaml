@@ -15,7 +15,7 @@ references:
 - paper: bacon-dorr-classicism
   role: background
   locator: §1.3, the definition of C
-sigma_scope: Any set-sized signature Σ.
+sigma_scope: any Σ
 purpose: >-
   A variant of [[ultrafilter-retraction]] in which the domain at the site changes with the
   index of the entrance. Any fixed entity of the root comes back unchanged from almost every
@@ -74,14 +74,32 @@ arguments:
   fails:
   - necessary-axiom-of-infinity-t
   writeup: finite-entrances-and-returns
-  text: A fresh bit splits any nonzero root scalar. A finite initial segment supports only finitely many
-    scalar values, and the return recovers each fixed observation eventually.
   when:
     construction: translations
+  text: >-
+    Below any nonzero proposition of the root there is a smaller one: require in addition a
+    value at an index on which it does not depend. At a site whose translations involve only
+    finitely many places there are only finitely many propositions, and entering a site and
+    returning leaves any given entity unchanged at almost all sites.
 meets:
-  individuals: Take a reduced product of the entrance extensions alongside the current extension. At
-    each site give an object a local extension and a permissible root value as its return tag. Evaluate
-    at the root.
+  individuals: >-
+    An entity of the root is an extension there with the germ of a sequence of extensions at the
+    sites. An entity of a site is an extension there with an entity of the root, to which the return
+    leads. The model is evaluated at the root.
+  one-individual:
+    when: {construction: [labels, translations]}
+    text: >-
+      There is one individual at every stage.
+  boundedly-many-propositions:
+    when: {construction: individuals}
+    text: >-
+      A proposition at the root is a truth value there and one at almost all sites, so there
+      are four. A proposition at a site is a truth value there and a proposition of the root,
+      so there are eight. Take $n=8$.
+  finitely-many-propositions-everywhere:
+    when: {construction: individuals}
+    text: >-
+      There are four propositions at the root and eight at each site.
 definition: >-
   There is a root $R$ and a family of sites $S_i$. At each relational type an entity $x$ of
   the root is a pair $(X,[Y])$: any extension $X$ at $R$, and the [[reduced-returns|germ]] of

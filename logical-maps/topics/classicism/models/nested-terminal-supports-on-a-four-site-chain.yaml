@@ -40,8 +40,7 @@ purpose: >-
 group: terminal-domains-with-symmetry-restrictions
 settings:
   construction: fixed
-sigma_scope: Every set-sized signature Σ; interpret relational constants by top and individual constants
-  by d.
+sigma_scope: any Σ
 arguments:
 - id: chain
   choice: uses
@@ -85,3 +84,52 @@ arguments:
 meets:
   support-chain: Read the finite chain at R or S, with the same terminal hierarchy and the same ordered
     block.
+  finite-extension-properties-everywhere: >-
+    At $R$, $S$ and $H$ the extension at the identity arrow is unrestricted. At $T$ the property
+    of having a finite extension is unchanged by all permutations, and the haecceity of an
+    entity is unchanged by the permutations that fix the entity.
+  actual-world-isolated: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no
+    effect on truth values, and no arrow leads back to an earlier object.
+  identity-singletons: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no
+    effect on truth values, and no arrow leads back to an earlier object.
+  unique-retractions-everywhere: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no
+    effect on truth values, and no arrow leads back to an earlier object.
+  dead-end-arrow: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  dead-end-arrows-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  maximal-partial-order: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  maximal-partial-order-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  comparable-arrows: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  comparable-arrows-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one,
+    ending in $T$.
+  finitely-many-propositions-everywhere: >-
+    At most four arrows lead out of any object, so it has at most sixteen propositions.
+  boundedly-many-propositions: >-
+    At most four arrows lead out of any object, so it has at most sixteen propositions.
+  infinitely-many-individuals-eventually-everywhere: >-
+    $T$ has infinitely many individuals and can be reached from every object.
+  finitely-many-individuals-somewhere:
+    when: {construction: fixed}
+    text: >-
+      $R$, the evaluation object, has one individual.
+  infinitely-many-individuals:
+    when: {construction: movable}
+    text: >-
+      Only $S$, $H$ and $T$ can be reached from $S$, and each has infinitely many individuals.
+  infinitely-many-individuals-everywhere:
+    when: {construction: movable}
+    text: >-
+      Only $S$, $H$ and $T$ can be reached from $S$, and each has infinitely many individuals.

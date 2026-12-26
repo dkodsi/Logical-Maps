@@ -45,8 +45,7 @@ definition: >-
   these interpreted models, which handles all the instances at once. It has the same pure
   theory, but it is not itself one of the models just described. The evaluation point is the
   identity arrow.
-sigma_scope: Every admissible set-sized signature Σ; the positive principles hold at all their indicated
-  types, and Transversal fails at individual properties.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -60,3 +59,73 @@ arguments:
   writeup: renewable-pins
   text: Logical Necessity, Boolean Completeness, necessary Inextensible Comprehension and necessary
     Intensional Choice hold together without even current Transversal.
+- id: atomless
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-atomlessness
+  text: >-
+    □Atomlessness is pure, and by Łoś's theorem the recorded model has the same pure theory as
+    the symmetric ideally-full models with one object from which the ultraproduct is formed. So
+    it is enough to prove it there. Let a proposition $p$ be true at an arrow $s$ and pinned
+    down by a finite set $N$, which we may take to contain the parents of its nodes. Take two
+    members $a,b$ of $A$ outside $N$. The values of $s$ on $N$ can be kept while $a$ and $b$ are
+    sent to one point, and also while they are sent to different points; both arrows are in $p$.
+    So the proposition that $a$ and $b$ are sent to the same point divides $p$, and no
+    proposition is an atom. There is one object, so this is necessary.
+- id: pure-theory
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-axiom-of-infinity-e
+  - second-order-analytic-necessitism
+  - necessary-rigid-rigidity-r
+  fails:
+  - mckinsey
+  text: >-
+    These principles are pure, and by Łoś's theorem the recorded model has the same pure theory
+    as the symmetric ideally-full models with one object from which the ultraproduct is formed.
+    So it is enough to prove them there.
+
+
+    *□Axiom of Infinity (type $e$).* The individuals are infinitely many. The property that
+    holds at every arrow of exactly the properties with finite extension is symmetric and pinned
+    down by the empty set, so the general argument necessary-axiom-of-infinity-individuals
+    applies.
+
+
+    *Second-Order Analytic Necessitism.* The general argument
+    analytic-necessitism-symmetric-few-fixed-entities applies. Every intension with the same
+    symmetric value at all arrows is in the domains. If all symmetries that fix a finite set $F$
+    pointwise fix an entity, then the entity is pinned down by the finite set $P$ of the points
+    and nodes built from the points of $A$ and $T$ involved in $F$: the rest of a pin can be
+    moved off itself, and prescriptions agreeing on $P$ can be combined. Since the arrows
+    restricted to $P$ fall into finitely many classes under the symmetries, only finitely many
+    individuals, propositions and entities of each type $e^mt$ are pinned down by $P$ and
+    symmetric. And for each $n\ge2$ there is the proposition that $n$ given members of $A$ are
+    sent to $n$ different points, whose least pin containing no nodes has $n$ members apart from
+    the markers, so symmetries take no two of these to one another.
+
+
+    *□Rigid Rigidity.* The general argument rigid-rigidity-sections applies, and with one object
+    its conclusion is necessary. Its condition is that for every arrow $k$ and finite sets $N$
+    and $Q$ there are arrows $k'$, agreeing with $k$ on $N$, and $\sigma$ such that
+    $k'\circ\sigma$ is the identity on $Q$. We may take $N$ and $Q$ to contain the parents of
+    their nodes. Choose for the members of $A$ and $T$ in $Q$ different members of $A$ and $T$
+    outside $N$, and let $\sigma$ send the former to the latter and $k'$ send the latter to the
+    former. Then deal with the nodes $c$ in $Q$, after their parents: let $\sigma(c)$ be a node
+    outside $N$ with the same $d$ as $c$ and the images under $\sigma$ of $c$'s parents as its
+    parents, and let $k'$ send $\sigma(c)$ to $c$. This is allowed, since the supply of the
+    image of a node may be any legal one, and there are infinitely many nodes with given parents
+    and given $d$. Both prescriptions extend to arrows.
+
+
+    *McKinsey.* Let $c_1$ and $c_2$ be nodes with the same parents, and with $d=1$ and $d=2$.
+    Let $p$ be the proposition that the supplies of the images of $c_1$ and $c_2$ have a member
+    of $T$ in common. It is pinned down by $\{c_1,c_2\}$, and it is symmetric, since symmetries
+    carry the supply of a node to that of its image. An arrow sends $c_1$ and $c_2$ to nodes
+    with different $d$, so to different nodes, and a further arrow may give these images whose
+    supplies have a common member of $T$, or images whose supplies do not. So $p$ and $\neg p$
+    are both possible at every world. This refutes McKinsey.

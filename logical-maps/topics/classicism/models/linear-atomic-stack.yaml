@@ -25,6 +25,12 @@ purpose: >-
 group: forecasts-and-stacks-with-returns
 meets:
   direct: Each first forecast row is free. Drop the offending first indices from a broad tree and keep the other components full.
+  split-proposition: >-
+    Take the proposition true at the stages of even depth, paired in the second component with
+    the proposition defined in the same way in the second model. A proposition is possible when
+    it is possible in the stack or its second component is not bottom. From every stage of the
+    stack a further entrance changes the parity of the depth, and the same is true, by the same
+    construction, in the second model.
 settings:
   construction: >-
     The model is the variant of [[forecast-floor-cofinite-full]] with a free ultrafilter and all
@@ -62,3 +68,29 @@ arguments:
   text: Top prefixes compare boxes. Atomic forecasts and the two omission tests work at every depth.
     Current graphs give Relational Choice, but the individual projection collapses inputs. The exit
     changes arithmetic, analysis and CH. Distinct length tests permit finite assignment for Independence.
+- id: merging-in-the-second-model
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - distinctness-necessary-t
+  text: >-
+    Two propositions that have the same second component and differ in the stack are distinct.
+    In the second model they coincide, and a proposition is necessary only if its second
+    component is top there. So it is not necessary that they are distinct.
+- id: infinite-domains-in-both-parts
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - necessary-axiom-of-infinity-e
+  - necessary-axiom-of-infinity-t
+  text: >-
+    In the stack every set of tuples is an actual extension at every stage, the individuals are
+    the natural numbers, and there are infinitely many propositions, since the entries of a
+    forecast are independent. The set of properties with finite extension is therefore itself an
+    extension, and it separates every finite property of individuals or of propositions from the
+    property of being one. So neither the individuals nor the propositions are finite in number.
+    This argument uses only ZC. It can be carried out inside the second model, about the
+    construction made there, so the Axiom of Infinity is also true in the second component at
+    both types.

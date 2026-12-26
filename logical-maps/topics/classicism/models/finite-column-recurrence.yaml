@@ -41,8 +41,17 @@ settings:
       extension at a new world consists of the tuples accepted by some condition in its
       filter. Individuals and the interpretation of $\Sigma$ are as before. Evaluation
       point: the old positive world with any generic filter.
-sigma_scope: All simple types for distinctness and the three analysis schemas; arithmetic fails at counting
-  type e.
+sigma_scope: any Σ
+meets:
+  no-atoms-anywhere: >-
+    Let $p$ be a proposition other than $\bot$, invariant under the permutations that leave the
+    columns before $m$ unchanged. At each world where some string accepts $p$, let $d$ be the least
+    length of a string that does; the definition is the same at every world, so “there is such a
+    $d$, and the bit in column $m$ at place $d$ is 1” is an admitted proposition. Its conjunction
+    with $p$ is invariant under the permutations that leave the columns up to $m$ unchanged. The
+    pair of $m$ and $d$ has a code no less than $d$, so a string of length $d$ that accepts $p$
+    leaves that bit undecided, and both its value 1 and its value 0 can be reached. So the
+    conjunction entails $p$ and is neither $p$ nor $\bot$.
 arguments:
 - id: construction
   choice: uses
@@ -55,3 +64,22 @@ arguments:
   writeup: finite-column-recurrence
   text: A symmetric expansion preserves necessary distinctness and the arithmetic disagreement but prevents
     any type at any world from carrying a real number structure.
+- id: no-real-number-structures
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [second-order-analytic-necessitism]
+  text: >-
+    There is no real number structure at any world, at any type, so the antecedent of each instance
+    is false.
+- id: successor-of-a-number
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-e]
+  text: >-
+    At every world the individuals are the numbers of a set universe, and the relation of a number
+    to its successor is admitted: it is one-one and total, but nothing has 0 as its successor. A
+    property of finite cardinality admits no such relation on its instances: by induction on its
+    cardinal number, every one-one function from it to itself is onto. So the universal property of
+    individuals has no finite cardinality at any world.

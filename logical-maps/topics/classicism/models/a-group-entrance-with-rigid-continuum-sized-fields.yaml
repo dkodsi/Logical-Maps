@@ -40,7 +40,7 @@ settings:
       The evaluation point is the identity arrow of $r$. Every relational constant of Σ
       denotes the top element of its type, and every individual constant denotes the
       individual at $r$.
-sigma_scope: Arbitrary Σ, with the real structures and Mathematical Possibilism at every applicable type.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -53,3 +53,74 @@ arguments:
   text: Invertible target shifts preserve a continuum of distinct codes. Direct images of the entire
     family of relations on these codes give the represented powers. Enlarging the individual
     domain from one to two refutes a pure B instance.
+meets:
+  full-model: >-
+    The model is a full action model.
+  full-action-model: >-
+    The model is a full action model.
+  extensionally-full: >-
+    The model is a full action model.
+  codomain-intensions: >-
+    The model is a full action model.
+  finite-extension-properties-everywhere: >-
+    The model is a full action model.
+  infinitely-many-propositions: >-
+    At both objects the propositions are all sets of arrows out, and these arrows are infinitely
+    many.
+  infinitely-many-propositions-everywhere: >-
+    At both objects the propositions are all sets of arrows out, and these arrows are infinitely
+    many.
+  boundedly-many-individuals: >-
+    There is one individual at $r$ and there are two at $s$.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at $r$ and there are two at $s$.
+  actual-world-isolated: >-
+    The proposition true only at the identity arrow of $r$ is in the domain, the model being
+    full, and no arrow leads from $s$ back to $r$.
+  actuality-contingent: >-
+    The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
+  irreversible-arrow: >-
+    The proposition true only at the identity arrow of $r$ is taken by $h_0$ to $\bot$.
+  identity-singletons: >-
+    The model is full.
+  unique-retractions-everywhere: >-
+    Nothing returns to $r$, so out of $r$ only the identity has a retraction, itself. The arrows
+    of $s$ to itself form a group.
+  retracted-arrows-invertible-everywhere: >-
+    Nothing returns to $r$, so out of $r$ only the identity has a retraction, itself. The arrows
+    of $s$ to itself form a group.
+  nonidentity-arrow: >-
+    The arrow $h_0$, from which nothing returns.
+  unretracted-arrow: >-
+    The arrow $h_0$, from which nothing returns.
+  relationally-epic-arrows: >-
+    $m\circ h_i=h_{m+i}$, so different $m$ give different composites; the same holds in the
+    integers, and for identities. (The $h_i$ are not onto on the individuals.)
+  trivial-left-stabilisers-everywhere: >-
+    $m\circ h_i=h_{m+i}$ is $h_i$ only if $m=0$, and the same holds in the integers.
+  comparable-arrows: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to
+    itself form a group.
+  comparable-arrows-everywhere: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to
+    itself form a group.
+  comparable-free-arrows: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to
+    itself form a group.
+  comparable-free-arrows-everywhere: >-
+    The identity of $r$ comes before every $h_i$, and $h_j=(j-i)\circ h_i$. The arrows of $s$ to
+    itself form a group.
+  uniquely-factored-free-arrows: >-
+    Every arrow is an epimorphism, since $m\circ h_i=h_{m+i}$ determines $m$.
+  uniquely-factored-free-arrows-everywhere: >-
+    Every arrow is an epimorphism, since $m\circ h_i=h_{m+i}$ determines $m$.
+  recurrent-arrow-colouring: >-
+    Colour $h_i$ by $\sigma(i)$, for some map $\sigma$ from the integers onto $\mathbb N$, and
+    the identity of $r$ by $0$. Every integer can be reached from any arrow, and the model is
+    full.
+  individuals-settled-for-analysis: >-
+    Clause (a): there are at most two individuals at each object.
+  split-proposition: >-
+    The proposition true at the identity of $r$ and at $h_i$ for even $i$.
+  recurrent-proposition: >-
+    The proposition true at the identity of $r$ and at $h_i$ for even $i$.

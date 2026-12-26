@@ -38,6 +38,31 @@ settings:
     transport of $x$ along $h$, for all sufficiently large $n$. The constants of Σ denote the
     top element of their types.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    The domains are full at $r$ and $s$, and at $Z$ the actual extension is arbitrary.
+  codomain-intensions: >-
+    An extension depending only on the target is the same at $j_0,j_1$ and at all $L^n$.
+  one-individual: >-
+    There is one individual at every object.
+  infinitely-many-propositions: >-
+    The proposition true just at $L^n$ after the entrance, for each $n$.
+  split-proposition: >-
+    “The arrow leads to $r$”: after any arrow there is a later arrow to $r$ and one to $s$.
+  actual-world-isolated: >-
+    The proposition true at $Z$ alone is admitted, and no arrow returns to $Z$.
+  finite-extension-properties-everywhere: >-
+    At $r$ and $s$ every intension is admitted. At $Z$ any actual extension is admitted, with $\bot$
+    as the transport along the entrance.
+  infinitely-many-propositions-eventually-everywhere: >-
+    There are infinitely many at $s$, one for each set of the loops $L^n$, and every object leads to
+    $s$.
+  finitely-many-propositions-somewhere: >-
+    There are four at $r$, whose only arrows are its identity and $h$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $s$: the proposition true at $j_0$ and $h\circ j_0$ and the one true at $j_1$ and $h\circ
+    j_1$. Each is persistent, since $j_b\circ h\circ j_0=j_0$ and $L\circ h\circ j_0=h\circ j_0$,
+    and likewise for $j_1$.
 arguments:
 - id: construction
   choice: uses

@@ -61,3 +61,85 @@ arguments:
   writeup: dense-paired-cuts
   text: Compare the cuts by their surviving initial segments. A move off a countable pin destroys a
     test required for Vicinity.
+- id: truths-and-five-necessity
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-truth-implies-five-necessity]
+  text: >-
+    At $W$, let $P$ be the proposition of the write-up that is false exactly at the arrows
+    into $V$; it is 5-necessary. Let $p$ be true at the identity of $W$, let $N$ be a
+    countable set of whole pairs that pins it, and let $q$ say that the target is $W$ and that
+    each pair in $N$ is sent to a pair. Then $q$ is true, and it is admitted. If $q$ is
+    possible after an arrow $a:W\to W$, then $a$ keeps every pair in $N$ a pair, in the same
+    order, so it agrees on $N$ with a symmetry of $W$, and $p$ is true at $a$. At arrows into
+    the chain $q$ is impossible, and at arrows into $V$, $P$ is false. So $P\to p$ is
+    ND-necessary, hence 5-necessary; since $P$ is 5-necessary, so is $p$. At $V$, let $p$ be
+    true with a pin $N$ consisting of countably many whole pairs and at least one of the extra
+    points, and let $q$ say that the target is $V$, that each pair in $N$ is sent to a pair
+    and that each extra point in $N$ is sent to an extra point. Suppose $q$ is ND-possible
+    after an arrow $a$: for every proposition $r$ true there, some later arrow makes $q$ true
+    and leaves $r$ possible. Then $a$ keeps every pair in $N$ a pair. If $a$ sent an extra
+    point in $N$ to a member of a pair, let $r$ say that this pair is sent to a pair by an
+    arrow back to the same object; a later arrow that takes that member to an extra point
+    collapses the pair, and leaves $r$ impossible. So $a$ sends the extra points in $N$ to
+    extra points, distinct ones to distinct ones; its target is $V$, it agrees on $N$ with a
+    symmetry, and $p$ is true at $a$. So $p$ is two-hat necessary, hence 5-necessary. At
+    $T_n$, the proposition true at the identity alone is impossible at every other arrow, so
+    every truth is ND-necessary.
+- id: no-atom-below-the-core
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atomicity-t]
+  text: >-
+    Let $p$ be a nonempty proposition at $W$ that is true only at arrows into $W$, with
+    countable pin $N$, and let it be true at $f$. By the choice of the order there is a pair
+    $b\notin N$ above all the pairs in $N$ that $f$ keeps distinct and below all those that it
+    collapses. By the extension property of the write-up, some arrow agrees with $f$ on $N$
+    and keeps $b$ a pair, and another agrees with $f$ on $N$ and collapses $b$. That $b$ is
+    sent to a pair is an admitted proposition, so it splits $p$. So no atom entails the
+    proposition that the target is $W$.
+- id: well-orders-appear-later
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails: [pure-b-r]
+  text: >-
+    By the argument for the failure of Well-Ordering, no relation at $W$ well-orders the
+    propositions: that is a true closed pure sentence at $W$. At each $T_n$ extensions are
+    unrestricted, so there, given choice in the metatheory, some relation well-orders the
+    propositions, and the sentence is false. Only objects $T_m$ can be reached from $T_n$, so
+    at the arrow to $T_n$ the sentence is not even possible.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin. At arrows into the chain nothing is required.
+  infinitely-many-propositions: >-
+    For each $n$, the proposition that the arrow goes to $T_n$.
+  infinitely-many-propositions-everywhere: >-
+    Every object has an arrow to $T_n$ for infinitely many $n$, and the propositions that the
+    arrow goes to $T_n$ are distinct for these $n$.
+  split-proposition: >-
+    The proposition true at exactly the arrows to $T_n$ with $n$ even: every arrow is followed
+    by one to a later $T_n$ with $n$ even and by one to a later $T_n$ with $n$ odd. At arrows
+    into the chain extensions are unrestricted.
+  recurrent-arrow-colouring: >-
+    Let $f:\mathbb N\to\mathbb N$ take each value infinitely often; colour the arrows to $T_n$
+    by $f(n)$ and all other arrows $0$. Every arrow is followed by arrows to $T_n$ for all
+    large $n$. The colour depends only on the target, so the transport of $d_A$ along an arrow
+    depends only on the target too, and is fixed by the symmetries there; so all the entities
+    required have the empty pin and are symmetric.
+  individuals-settled-for-analysis: >-
+    Case (a): there is one individual at each object.

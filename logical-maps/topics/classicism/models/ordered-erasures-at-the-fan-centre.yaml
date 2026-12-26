@@ -56,5 +56,83 @@ arguments:
     The centre is still accessible and fails countable completeness at the scalar type.
   when:
     construction: entrance
+- id: completeness-regained
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [pure-b-r]
+  when: {construction: centre}
+  text: >-
+    At $S$ some instance of Countable Boolean Completeness at type $t$ fails, so its negation
+    is a true closed pure sentence there. The object $T$ sees only itself, with the loops,
+    entities and symmetries of the plain model of [[ordered-erasures]], where every instance
+    of Countable Boolean Completeness holds. So at an arrow to $T$ the sentence is not even
+    possible.
 meets:
   centre: Only the point of evaluation changes on the same fan.
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted. It has the same whole value at every $e_n$.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin. It has the same whole value at every $e_n$, and at every $e_n\circ i$.
+  infinitely-many-propositions: >-
+    For each rational $a$, the proposition that $a$ survives, whatever the fan arrow.
+  infinitely-many-propositions-everywhere: >-
+    For each rational $a$, the proposition that $a$ survives, whatever the fan arrow.
+  symmetric-domains: >-
+    Every arrow is a pair of a fan arrow and an erasure. Besides the rational index points,
+    count one more point at $R$, one at $S$ and one for each $n$ at $T$, on which the erasures
+    do nothing, with $i$ taking the point of $R$ to that of $S$ and $e_n$ taking the point of
+    $S$ to the $n$th point of $T$. Then every entity is pinned down by a finite set of points,
+    and it is symmetric for the automorphisms of the rational order, which fix the extra
+    points.
+  bounded-rank-on-finite-sets-everywhere: >-
+    Every arrow is a pair of a fan arrow and an erasure. Besides the rational index points,
+    count one more point at $R$, one at $S$ and one for each $n$ at $T$, on which the erasures
+    do nothing, with $i$ taking the point of $R$ to that of $S$ and $e_n$ taking the point of
+    $S$ to the $n$th point of $T$. Rank $h$ by $s(h)\cdot(|N|+1)$ plus the number of points of
+    $N$ that $h$ erases, where $s(h)\in\{0,1,2\}$ is the number of the target in the order
+    $R,S,T$. A later arrow has no smaller rank. If the rank is the same, the later step $m$ is
+    a loop that erases nothing more of $N$, so on the surviving points of $h(N)$ it agrees
+    with an automorphism of the order.
+  moved-instances: >-
+    The points are the index points. Here too, with the fan arrow ignored, let $F$ be the
+    property of being, for some point $a$, the proposition that $a$ survives. Its extension
+    depends only on the target and is closed under the symmetries, and it is never empty.
+    Given $N$, let $h$ be an identity of the fan paired with an erasure of all the rationals
+    in $N$. Then every automorphism fixes $h(N)$ pointwise, and for each $a$ some automorphism
+    moves $a$, and with it the proposition that $a$ survives.
+  no-atoms-anywhere: >-
+    Any nonempty proposition splits: at an arrow $h$ in it, take a rational $a$ outside the
+    finite pin, above the points of the pin that $h$ erases and below those that survive.
+    Erasures that agree with that of $h$ on the pin can keep $a$ or erase it, with the same
+    fan arrow. The proposition that $a$ survives, whatever the fan arrow, is admitted.
+  disjoint-persistent-propositions:
+    when: {construction: centre}
+    text: >-
+      At $S$: that the arrow goes through $e_0$, and that it goes through $e_1$. Each has
+      the same whole value, empty, at all but one $e_n$, and nothing leads out of $T$.
+  disjoint-persistent-propositions-somewhere: >-
+    At $S$: that the arrow goes through $e_0$, and that it goes through $e_1$. Each has the
+    same whole value, empty, at all but one $e_n$, and nothing leads out of $T$.
+  crossing-persistent-propositions: >-
+    That $0$ is erased, whatever the fan arrow, and that the target is $T$. Neither can be
+    lost. An erasure of $0$ with an identity of the fan makes just the first true, and an
+    arrow to $T$ that erases nothing just the second.
+  common-final-types:
+    when: {construction: entrance}
+    text: >-
+      A proposition at $R$ is pinned down by finitely many rationals, its value at an arrow
+      $e_n\circ i$ with a given erasure being the same for every $n$. Given a finite set $N$
+      of rationals, consider the arrows from $R$ to $T$ that erase all of $N$. Every arrow
+      out of $R$ can be followed by one that makes the composite one of these, and any two of
+      them agree on $N$.

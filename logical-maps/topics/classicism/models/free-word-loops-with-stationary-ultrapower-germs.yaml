@@ -36,9 +36,10 @@ settings:
       and gives every word that same extension and that same germ. The constants are given
       values satisfying the required conditions after different first letters. Evaluate at
       the empty word.
-sigma_scope: At the initial point for every instance of the fixed-signature Logical Necessity and Modal
-  Freedom schemas. Scalar completeness and relational atomicity hold throughout. Arithmetic Necessitism
-  fails at σ = t.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every stage.
 arguments:
 - id: construction
   choice: uses
@@ -49,5 +50,15 @@ arguments:
   fails:
   - arithmetic-necessitism
   writeup: a-compressed-terminal-ultrapower
-  text: Independent loop cones realize all required pure-formula witnesses, and word-indexed scalar
-    germ bits give complete scalar algebras despite numerical enlargement.
+  text: Words beginning with different letters are independent, so all the witnesses that Logical Necessity requires can be put after different letters. A proposition is given by independent truth values at the words and at their germs, which gives the completeness and atomicity of the algebras of propositions. The arrows into the ultrapower lead to numbers that are not images of any earlier number, so Arithmetic Necessitism fails.
+- id: independent-truth-values-at-words
+  choice: uses
+  holds:
+  - necessary-boolean-completeness-t
+  writeup: a-compressed-terminal-ultrapower
+  text: >-
+    A proposition consists of a truth value and a germ of truth values for each word. Since
+    germs are compared by an ultrafilter, each of them amounts to one more truth value. So the
+    propositions form the algebra of all subsets of two copies of the set of words, in the sense
+    of the object at which one is. Every family that is the extension of a property of
+    propositions belongs to that object's universe of sets, and so has a least upper bound.

@@ -36,8 +36,7 @@ settings:
       blocks and [[symmetry-constraint|symmetric]] under the permutations of the labels that
       permute the blocks. Evaluation is at the identity of the main object. Individual
       constants denote the one individual and relational constants the universal relation.
-sigma_scope: Every signature Σ, with relational names interpreted by top and individual names by the
-  unique individual.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -50,3 +49,38 @@ arguments:
   writeup: countably-supported-block-surjections
   text: Countable support excludes infinite small carriers, while reversible moves into larger blocks
     separate the two modalities and unrestricted collapses defeat Vicinity.
+meets:
+  one-individual: >-
+    There is a single individual at every object, by definition.
+  pin-amalgamation: >-
+    Pins are countable unions of blocks. A symmetry fixing the common part moves the other
+    blocks of one pin off the other, since there are $\aleph_1$ blocks of each size; the two
+    prescriptions then extend together to a surjection, unused blocks supplying what is missing
+    from the image. The extensions at the sinks are arbitrary and independent of the rest.
+  dead-end-arrows-everywhere: >-
+    Every object has an arrow to a sink, and nothing but its identity follows it.
+  disjoint-persistent-propositions: >-
+    That the arrow leads to the first sink, and that it leads to the second.
+  finitely-many-propositions-somewhere: >-
+    A sink has two propositions.
+  boundedly-many-propositions-somewhere: >-
+    A sink has two propositions, and only its identity leads out of it.
+  fewer-propositions-after: >-
+    The main object has more than two propositions, and a sink, which sees only itself, has two.
+  finite-reachable-object: >-
+    A sink has one individual and one arrow, so finitely many entities of every type. At the
+    main object consider the propositions false at every arrow to the main object and true at
+    the arrows to an arbitrary set of the countably many sinks. All are fixed by the symmetries,
+    so every set of $k$-tuples of them is the extension of an admitted relation, and they carry
+    a real number structure.
+  full-continuum-everywhere: >-
+    At a sink every type is finite. At the main object take the propositions false at every
+    arrow to the main object and true at the arrows to an arbitrary set of sinks: continuum
+    many, all fixed by the symmetries, so every set of $k$-tuples of them is the extension of an
+    admitted relation.
+  infinitely-many-propositions: >-
+    Propositions about the different sinks.
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty
+    pin, and at the main object it is symmetric when its values are closed under the symmetries;
+    at a sink everything is admitted. Identity is literal.

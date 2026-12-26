@@ -54,4 +54,29 @@ arguments:
   text: The two objects see each other. Only two arrows start at the second. At the first, separate free
     generators carry the required witnesses.
 meets:
+  nonidentity-arrow: Any generator $g$.
+  unretracted-arrow: 'Any generator $g$: no composite with $g$ first is $1_A$.'
+  actual-world-isolated: >-
+    $1_A$ is not a composite of other arrows, so it never comes after a different arrow. The
+    proposition true at it alone is in the domain, the model being full.
+  trivial-isomorphisms-everywhere: 'Only the identities are invertible: $uv=1_B$, but $vu\ne1_A$.'
+  undirected-arrows: >-
+    Two different generators $g,g^{\prime}$. In normal form an arrow after $g$ is $wg$, $uwg$ or
+    $vuwg$ for a word $w$, and so ends in a different letter from any arrow after $g^{\prime}$.
+  incomparable-arrows: Two different generators, neither of which comes after the other.
+  incomparable-free-arrows: >-
+    Two different generators. Neither comes after the other, and by the normal forms only $1_A$
+    fixes either.
+  nonepic-arrow: '$vu$: $g\circ vu=vu=1_A\circ vu$ for each generator $g$.'
+  fixed-arrow: $vu$, fixed by every generator.
+  free-nonepic-composite: >-
+    Let $h=vu$, $j=u$ and $j^{\prime}=ug$ for a generator $g$. Then $j\circ h=uvu=u$ and
+    $j^{\prime}\circ h=ugvu=uvu=u$, while $u\ne ug$. The only arrow from $B$ to $B$ is $1_B$, so $u$
+    is fixed only by the identity.
+  finitely-many-propositions-after-an-arrow: $u$, since $B$ has only four propositions.
+  finitely-many-propositions-somewhere: $B$, whose only outgoing arrows are $1_B$ and $v$.
+  infinitely-many-propositions-eventually-everywhere: $A$ has infinitely many, and each object has an arrow to $A$.
+  real-number-structure-of-propositions-possible: >-
+    At $A$, where the model is extensionally full and there are infinitely many arrows, so that the
+    sets of natural numbers inject into the propositions.
   infinitely-many-propositions: Take the singletons of the free generators.

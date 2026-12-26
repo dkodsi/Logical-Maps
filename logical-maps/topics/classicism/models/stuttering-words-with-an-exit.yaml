@@ -37,6 +37,48 @@ settings:
     at $r$ or $d$ has a letter of its own at $r$, along which the constants take the values of a
     chosen witness, whatever designated letters came before. Evaluate at $r$.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    An entity with the same extension at every arrow to a given object is admitted, since its
+    transport along every designated letter is itself; so every set of tuples is an actual
+    extension.
+  codomain-intensions: >-
+    If the extension of an entity depends only on the target of the arrow, its transport along
+    every designated letter is itself; so it is admitted.
+  infinitely-many-propositions: >-
+    For each $n$, the proposition that no $H_n$ has been traversed. After any word, only the
+    letter $H_n$ can change it.
+  infinitely-many-propositions-everywhere: >-
+    For each $n$, the proposition that no $H_n$ has been traversed. After any word, only the
+    letter $H_n$ can change it.
+  infinitely-many-individuals: >-
+    The infinite set $I$ at both objects.
+  infinitely-many-individuals-everywhere: >-
+    The infinite set $I$ at both objects.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  disjoint-persistent-propositions: >-
+    For two letters $x,y$ at $r$ that are not designated: the propositions that the first such
+    letter traversed is $x$, and that it is $y$, whatever follows. Designated letters do not
+    affect them.
+  crossing-persistent-propositions: >-
+    For two letters $x,y$ at $r$ that are not designated: the propositions that the first such
+    letter traversed is $x$, and that it is $y$, whatever follows. Designated letters do not
+    affect them.
+  split-proposition: >-
+    The number of letters $H_0$ traversed, at both objects together, is even. The letters
+    $H_n$ with $n\ge1$ do not affect it, and one more $H_0$ changes its truth value.
+  recurrent-proposition: >-
+    The number of letters $H_0$ traversed, at both objects together, is even. It is true at
+    the identity, false after one $H_0$ and true after another.
+  no-atoms-anywhere: >-
+    Let $p$ be true at an arrow $k$. For all but finitely many $n$ the transport of $p$ along
+    $H_n$ is $p$ itself, so $p$ is also true at $H_n$ followed by $k$. Choose such an $n$ with
+    $H_n$ not occurring in $k$. The proposition that $H_n$ has been traversed is admitted,
+    true at one of these two arrows and false at the other; so it divides $p$ into two
+    nonempty parts.
 arguments:
 - id: construction
   choice: uses
@@ -49,3 +91,18 @@ arguments:
   writeup: cantor-families-of-priority-profiles
   text: The construction verifies Possibly Witnessed Possibility, □Atomlessness, Analytic Necessitism.
     It refutes B for pure sentences.
+- id: merging-letter
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - barcan-r
+  text: >-
+    BF fails at type $e$. Let $m$ be the letter that sends the spare pair to a single
+    individual and fixes the others, so that some individual $b$ of the pair is not in its
+    image. Let $X$ be the property that holds of every individual at every arrow, except that
+    it does not hold of $b$ at the words at $r$ that contain $m$ exactly once and otherwise
+    only designated letters. It is admitted: after any arrow, a further designated letter
+    leaves its transport unchanged. Every individual necessarily has $X$, since at such a word
+    each individual at the start has been sent to one other than $b$. But not every individual
+    has $X$ at those words.

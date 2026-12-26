@@ -155,3 +155,16 @@ arguments:
     induction the numerals belong to every inductive field and count exactly the current
     extensions of the corresponding finite sizes. Finite sets of the lifts witness these sizes,
     so the numerals are distinct. This gives the required injection for $\sigma=t$.
+meets:
+  one-individual: >-
+    There is one object, with one individual.
+  disjoint-persistent-propositions: >-
+    Checked for tables compared on broad trees. Ignore the markers, and reduce a word by
+    cancelling matched entrances and returns; of the unmatched $R_0$ and $R_1$, the first to
+    occur, if any, makes one of the two propositions true for good. (After an unmatched
+    entrance $H_{i,n}$, letters of priority above $i$ are ignored until it is matched.)
+    Returns are never omitted from a broad tree, so each proposition is nonempty and
+    persistent.
+  no-atoms-anywhere: >-
+    Checked for tables compared on broad trees. A nonempty proposition is split by whether a
+    marker survives, for a marker outside the finite set on which the proposition depends.

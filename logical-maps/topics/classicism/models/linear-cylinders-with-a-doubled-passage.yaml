@@ -40,6 +40,23 @@ settings:
       denote any admitted entities.
 sigma_scope: Every set-sized signature Σ, with arbitrary interpretations of its constants; all relational
   types and all finite represented-power arities simultaneously.
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  finite-extension-properties-everywhere: >-
+    The linear changes carry entities with finite extension to entities with finite extension, and
+    so do the loops. So the entity that holds of just these at every arrow to the object in
+    question, and of nothing at arrows to other objects, is admitted with no coordinates fixed.
+  infinitely-many-propositions: >-
+    “Coordinate $n$ of the label is 0”, for each $n$.
+  infinitely-many-propositions-everywhere: >-
+    “Coordinate $n$ of the label is 0”, for each $n$.
+  split-proposition: >-
+    “Coordinate 0 of the label is 0”.
+  recurrent-proposition: >-
+    “Coordinate 0 of the label is 0”.
+  disjoint-persistent-propositions-somewhere: >-
+    At $b$: “at $l$ with mark 0” and “at $l$ with mark 1”.
 arguments:
 - id: construction
   choice: uses
@@ -53,3 +70,15 @@ arguments:
   text: The root sees linearly comparable arrows and atomless cylinder propositions, while invariant
     families of cylinders provide persistent rigid codes for analysis at every type capable of carrying
     a real structure.
+- id: objects-in-order
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-irrecoverability, necessary-vicinity]
+  text: >-
+    The loops of each object are invertible, any arrow to an object from the same object is a loop,
+    and nothing returns from $b$ to $r$ or from $l$ to $b$. The proposition that the present object
+    has not been left is admitted, and wherever it is true every truth is still possible, since a
+    loop can be undone; so it is a vicinity. For Irrecoverability, given a true $p$ go to an
+    occurrence of $p$ in the last of $r,b,l$ where it occurs. If from there $p$ is lost and
+    regained, one is still at that object, and every truth is possible.

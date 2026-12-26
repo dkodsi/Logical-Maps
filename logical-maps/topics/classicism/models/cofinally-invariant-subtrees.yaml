@@ -38,6 +38,39 @@ settings:
     and matching list of constants with a falsifying tuple has a letter $(f,j)$ of its own,
     along which the constants take those values. Evaluate at the identity.
 sigma_scope: any Σ
+meets:
+  one-object-action-model: >-
+    There is one object. An entity assigns an extension to each word, and entities are
+    compared exactly.
+  extensionally-full: >-
+    An entity with any actual extension and empty extensions at all other words is admitted,
+    since its transport along any letter is empty and so fixed by $h$.
+  infinitely-many-propositions: >-
+    For each word, the proposition true at that word only. Its transports along almost all the
+    letters $b_n$, after any word, are empty.
+  infinitely-many-propositions-everywhere: >-
+    For each word, the proposition true at that word only. Its transports along almost all the
+    letters $b_n$, after any word, are empty.
+  infinitely-many-individuals: >-
+    The infinite set $D$.
+  infinitely-many-individuals-everywhere: >-
+    The infinite set $D$.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  split-proposition: >-
+    The arrow is a word of even length. It is admitted, since $h$ only replaces letters
+    $(f,j)$ by others and so preserves length; and one more letter changes its truth value.
+  recurrent-proposition: >-
+    The arrow is a word of even length. It is admitted, since $h$ only replaces letters
+    $(f,j)$ by others and so preserves length. It is true at the identity, false after one
+    more letter and true after another.
+  identity-singletons: >-
+    The proposition true at the empty word only is admitted, its transport along any letter
+    being empty.
+  unique-retractions-everywhere: >-
+    The arrows form a free monoid, so only the identity has a left inverse.
 arguments:
 - id: construction
   choice: uses
@@ -50,3 +83,16 @@ arguments:
   writeup: cofinally-invariant-subtrees
   text: The construction verifies Logical Necessity, Relational Choice, Strong Atomicity. It refutes
     Intensional Choice.
+- id: collapsing-letter
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - barcan-r
+  text: >-
+    BF fails at type $e$. Let $X$ be the property that holds of every individual at every
+    word, except that at the one-letter word $b_0$ it holds of $0$ only. It is admitted: its
+    transport along $b_0$ is exceptional, but that is one letter, and its transports along any
+    word and then $b_n$, except along $b_0$ itself, hold of everything at every word and are
+    fixed by $h$. Every individual necessarily has $X$, since $b_0$ sends it to $0$. But at
+    $b_0$ not every individual has it.

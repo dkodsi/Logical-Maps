@@ -26,4 +26,83 @@ purpose: >-
 group: switched-pairs-on-a-reverse-sequence
 settings:
   end: line
-arguments: []
+arguments:
+- id: every-set-of-worlds-is-a-proposition
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-boolean-completeness-t
+  text: >-
+    At every world a proposition is a truth value for each world seen. The permutations and
+    exchanges move only individuals, so they impose no condition on propositions, and neither
+    does the condition imposed at $U$. So every set of worlds seen is a proposition, and any
+    class of propositions has its union as least upper bound and its intersection as greatest
+    lower bound.
+- id: worlds-of-the-cluster
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  when: {end: cluster}
+  fails:
+  - everything-entails-its-nd-necessity
+  text: >-
+    Let $p$ be the proposition of $U$ true at one world $w$ of the cluster and nowhere else. It
+    is true at $w$. But any $q$ true at $w$ is possible at every other world of the cluster,
+    since $w$ is seen from there, and $p$ is false there. So $p$ is not ND-necessary at $w$, and
+    $p$ does not entail its own ND-necessity.
+meets:
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every world, of the properties with finite extension there is
+    unchanged by all the permutations and exchanges, so its extensions have empty supports and
+    it is admitted at every world. Identity is literal.
+  comparable-arrows-everywhere: >-
+    There is one arrow from a world to each world it sees, and of any two worlds one sees the
+    other.
+  actual-world-isolated: >-
+    The proposition true at $U$ alone is admitted, and no other world sees $U$.
+  full-continuum-everywhere: >-
+    At every world take the members of $A$, which are continuum many individuals. All the
+    permutations and exchanges fix them, and so do the arrows, so any set of $k$-tuples of them
+    is the extension at that world of an admitted relation, one that is empty at the other
+    worlds.
+  finitely-many-propositions-somewhere:
+    when: {end: line}
+    text: >-
+      $T_0$, which sees only itself, has two propositions.
+  boundedly-many-propositions-somewhere:
+    when: {end: line}
+    text: >-
+      $T_0$ has two propositions and sees only itself.
+  finitely-many-propositions-after-an-arrow:
+    when: {end: line}
+    text: >-
+      The arrow to $T_0$, which has two propositions.
+  real-number-structure-of-propositions-possible:
+    when: {end: line}
+    text: >-
+      At $U$ every set of worlds seen is a proposition, so there are continuum many, and every
+      set of $k$-tuples of them is the extension at $U$ of an admitted relation.
+  dead-end-arrows-everywhere:
+    when: {end: line}
+    text: >-
+      The arrow to $T_0$, which sees only itself.
+  fewer-propositions-after:
+    when: {end: line}
+    text: >-
+      $U$ has infinitely many propositions, and $T_0$, which sees only itself, has two.
+  infinitely-many-propositions-everywhere:
+    when: {end: cluster}
+    text: >-
+      Every set of worlds seen is a proposition, and every world sees the infinitely many worlds
+      of the cluster.
+  split-proposition:
+    when: {end: cluster}
+    text: >-
+      The proposition true at one given world of the cluster and nowhere else. Every world sees
+      that world and the others of the cluster.
+  recurrent-proposition:
+    when: {end: cluster}
+    text: >-
+      The proposition true at $U$ and at one given world $w$ of the cluster. From $U$ and from
+      $w$ one can go to another world of the cluster and from there to $w$.

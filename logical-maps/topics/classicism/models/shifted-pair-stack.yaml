@@ -28,3 +28,17 @@ group: shifted-pairs
 settings:
   entrance: lower
 arguments: []
+meets:
+  one-individual:
+    when: {entrance: glued}
+    text: >-
+      There is one object, with one individual.
+  disjoint-persistent-propositions:
+    when: {entrance: [lower, glued]}
+    text: >-
+      Checked for tables compared on broad trees. Ignore moves and sentence letters, and
+      reduce the rest of the path by cancelling matched entrances and returns; of the
+      unmatched $R_0$ and $R_1$, the first to occur, if any, makes one of the two
+      propositions true for good. (After an unmatched entrance $H_{i,n}$, letters of
+      priority above $i$ are ignored until it is matched.) Returns are never omitted from a
+      broad tree, so each proposition is nonempty and persistent.

@@ -27,3 +27,26 @@ group: well-ordered-priorities
 settings:
   columns: cofinite-full
 arguments: []
+meets:
+  finite-extension-properties-everywhere: >-
+    The set of properties with finite actual extension is fixed by all the symmetries, so at
+    every object it is an actual extension; singletons are actual extensions, so identity is
+    literal.
+  infinitely-many-individuals-everywhere: >-
+    There is one object, with infinitely many individuals.
+  infinitely-many-propositions-everywhere: >-
+    Checked for tables compared in almost all columns: for each priority, the proposition true
+    at the letters of that priority only is not the same as any other of these.
+  full-continuum-everywhere: >-
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions
+    true just at the priorities in a subset of a fixed countable set of priorities (and false
+    at any exit). One bound serves for all of them, and the symmetries that leave alone the
+    priorities up to it fix them all; so every set of $k$-tuples from $D$ is an actual
+    extension.
+  no-atoms-anywhere:
+    when: {columns: [cofinite-full, cofinite-supported, markers]}
+    text: >-
+      Checked for tables compared in cofinitely many columns. A nonempty proposition is true
+      at infinitely many columns of some priority, its actual truth value being repeated at
+      high priorities. Splitting those columns into two infinite sets gives two nonempty
+      parts, compared in the same way.

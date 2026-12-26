@@ -25,6 +25,37 @@ parameters:
           admitted entities, since the recorded verdicts do not concern them.
         requires:
         - source
+        meets:
+          retractions: >-
+            At $0$, an arrow with undecorated form $1_0$ or $s$ is undone by the arrow with the same
+            decoration and undecorated form $1_0$ or $r_0$.
+          returning-arrow: >-
+            The arrow $s$ with empty decoration, which is undone by $r_0$ with empty decoration.
+          separated-retractions: >-
+            The arrow $s$ with empty decoration has the left inverses $r_0$ and $r_1$ with empty
+            decorations. The proposition at $1$ true at every decoration of $r_0$ separates them.
+          directed-arrows: >-
+            Every arrow out of $0$ can be followed by one that gives the identity of $0$, and so by
+            one that gives any other arrow.
+          comparable-arrows: >-
+            Every arrow out of $0$ can be followed by one that gives the identity of $0$, and so by
+            one that gives any other arrow.
+          recurrent-proposition: >-
+            At $0$, true at every decoration of $1_0$: go along $s$ and return by $r_0$.
+          split-proposition: >-
+            At $0$, true at every decoration of $1_0$: after any arrow one can go to $0$, and then
+            to $1$.
+          split-proposition-somewhere: >-
+            At $0$, true at every decoration of $1_0$: after any arrow one can go to $0$, and then
+            to $1$.
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
       branch:
         label: evaluated at the second object
         text: >-
@@ -39,6 +70,29 @@ parameters:
           since the recorded verdicts do not concern them.
         requires:
         - source
+        meets:
+          disjoint-persistent-propositions: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
+          crossing-persistent-propositions: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
+          recurrent-proposition: >-
+            At $1$, true at the arrows into $1$: go along $r_0$ and return by $s$.
+          split-proposition: >-
+            At $1$, true at the arrows into $1$: after any arrow one can go to $1$, and to $0$.
+          split-proposition-somewhere: >-
+            At $1$, true at the arrows into $1$: after any arrow one can go to $1$, and to $0$.
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
       predecessor:
         label: evaluated at an added predecessor
         text: >-
@@ -56,6 +110,30 @@ parameters:
           admitted entities, since the recorded verdicts do not concern them.
         requires:
         - source
+        meets:
+          directed-arrows: >-
+            From $R$, every arrow can be followed by one that gives an arrow into $0$, and any two
+            arrows from $R$ to $0$ lead to each other, because the decorations of $1_0$ form a
+            group.
+          crossing-persistent-propositions: >-
+            At $R$, the proposition true at every arrow to $0$ or $1$ and at those arrows to $R$
+            whose set contains $0$, and the one obtained by putting the number $1$ for the number
+            $0$ in the set. Both are persistent, since sets are composed by union and an arrow that
+            leaves $R$ never returns.
+          recurrent-proposition: >-
+            At $R$, true at the arrows to $R$ and to $0$: go to $1$, and from there to $0$.
+          split-proposition: >-
+            At $R$, true at the arrows to $0$: after any arrow one can go to $0$, and then to $1$.
+          split-proposition-somewhere: >-
+            At $R$, true at the arrows to $0$: after any arrow one can go to $0$, and then to $1$.
+          disjoint-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
+          crossing-persistent-propositions-somewhere: >-
+            At $1$, true at every decoration of $r_0$ and $s\circ r_0$, and true at every decoration
+            of $r_1$ and $s\circ r_1$. What follows an arrow of one of these kinds is of the same
+            kind, since $r_b\circ s=1_0$.
 order:
 - decorated-retractions-at-the-source
 - cantor-sections-with-unique-retraction
@@ -67,5 +145,5 @@ order:
 arguments: []
 conditions:
 - id: source
-  text: Above the optional predecessor every base arrow of the two-retraction diagram carries the finite-flip
-    decoration.
+  text: The arrows between the objects $0$ and $1$ are those of the category generated by $s$, $r_0$ and
+    $r_1$, each with a finite set of natural numbers as its decoration.

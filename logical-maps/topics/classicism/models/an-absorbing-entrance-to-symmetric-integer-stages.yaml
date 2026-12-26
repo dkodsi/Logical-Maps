@@ -39,14 +39,63 @@ settings:
     $\zeta_{am}$ and $\zeta_{an}$ must correspond under translation by $n-m$. Evaluate at $s$. The
     individual constants denote $*$, and the relational constants denote the bottom elements of
     their types.
-sigma_scope: Every fixed set-sized signature Σ of individual and relational constants, including propositional
-  constants; all individual constants denote the distinguished individual and all relational constants
-  have empty extensions throughout.
+sigma_scope: any Σ
 meets:
   pin-amalgamation: >-
     Separate doublets as at the integer stages, fixing $*$. The entrance has only the identity
     as ordinary arrow. On absorbing arrows both symmetries and translations act by bijections at
     all tuple types.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target, and both the symmetries and the translations preserve
+    finiteness; so it is admitted at every object. Identity is literal.
+  comparable-arrows: >-
+    The arrows out of $s$ are its identity and one arrow $\zeta_{sa}$ to each object $a$, and
+    $\zeta_{sb}=\zeta_{ab}\circ\zeta_{sa}$.
+  directed-arrows-everywhere: >-
+    Any two arrows out of an object $a$ are followed by the arrows $\zeta$ from their targets to
+    $s$, and both composites are $\zeta_{as}$.
+  recurrent-proposition: >-
+    The proposition that the target is $s$. It is true at the identity, and from $s$ an arrow
+    leads to a stage and another back. It has the same truth value at all arrows $\zeta$ to
+    stages, as is required.
+  split-proposition: >-
+    The proposition that the target is $s$. From every object there are arrows to $s$ and arrows
+    to the stages.
+  crossing-persistent-propositions-somewhere: >-
+    At a stage: for two pairs, the proposition that the members of the one are sent to one
+    individual, and that the members of the other are, both true at every $\zeta$. Each stays
+    true once true, and an ordinary arrow can identify the members of either pair and not those
+    of the other.
+  finitely-many-individuals-somewhere: >-
+    $s$ has one individual.
+  finitely-many-propositions-somewhere: >-
+    $s$ has eight propositions: a truth value for $1_s$, one for $\zeta_{ss}$, and one for all
+    the arrows to stages together.
+  infinitely-many-individuals-eventually-everywhere: >-
+    Every object sees the stages, which have infinitely many individuals.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Every object sees the stages, where the propositions that the target of an ordinary arrow is
+    $n$ are infinitely many.
+  actual-world-isolated: >-
+    The proposition true at $1_s$ alone is admitted. No composite containing a $\zeta$ is $1_s$,
+    so no arrow leads back to a world where it is true.
+  no-real-number-structure-of-propositions: >-
+    $s$ has eight propositions.
+  real-number-structure-of-propositions-possible: >-
+    At stage $0$ let $p_A$ be true at the ordinary arrows to stages in $A$ and at no others, for
+    each set $A$ of natural numbers. These are continuum many propositions, with empty pins, and
+    the symmetries fix each of them; so every set of $k$-tuples of them is the extension of an
+    admitted relation, which may be empty at every $\zeta$. With the $p_{\{n\}}$ as numbers and
+    all the $p_A$ as reals this is a real number structure.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at each object the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation. The translations fix the
+    $p_S$ too, since they preserve the number of instances.
 arguments:
 - id: construction
   choice: uses
@@ -60,3 +109,17 @@ arguments:
   writeup: an-absorbing-entrance-to-symmetric-integer-stages
   text: Translation symmetry on the absorbing arrows makes every proposition from the entrance ND-necessary
     wherever true, while ordinary integer arrows retain the separation of 5-necessity from two-hat necessity.
+- id: no-instance-fixed-by-the-symmetries
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - intensional-choice-r
+  text: >-
+    Let $F$ be the property of individuals at $s$ that holds, at the arrows to the stages, of
+    the individuals that have a partner, and at the arrows to $s$ of $*$. The symmetries and the
+    translations preserve it, so it is admitted, and it is necessarily instantiated. Suppose $Y$
+    entails $F$ and necessarily has exactly one instance, and let $y$ be its instance at
+    $\zeta_{s0}$. For every symmetry $\pi$ of stage $0$, $\pi\circ\zeta_{s0}=\zeta_{s0}$, so the
+    extension of $Y$ there is unchanged by $\pi$, and $\pi$ fixes $y$. But the symmetry that
+    exchanges $y$ with its partner moves it. So Intensional Choice fails.

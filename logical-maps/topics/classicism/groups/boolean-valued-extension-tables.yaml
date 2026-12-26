@@ -23,32 +23,30 @@ parameters:
         label: two atomless coordinates with changing analysis
         requires: [full-product]
         text: >-
-          Work in Gödel's $L$, with $\omega_2$ individuals. Let $B$ be the product of two
-          complete Boolean algebras. The first belongs to the forcing that adds $\aleph_2$ Cohen
-          reals. The second belongs to the forcing whose conditions are the countable partial
-          functions from $\omega_1$ to $\{0,1\}$, which adds no reals. Each type has a single
-          domain. The propositions are the elements of $B$, and at every other type the domain
-          contains all functions of the appropriate kind. Quantifiers are interpreted by joins
-          and meets in $B$, identities have the value top or bottom, and $\Box p$ is top if $p$
-          is top, and bottom otherwise. Pass to a countable elementary substructure, and
-          evaluate at an ultrafilter on its algebra that contains, with each existential
-          statement, some instance of it. The two factors disagree both about CH and about
-          whether every real is constructible.
+          Work in Gödel's $L$, with $\omega_2$ individuals. Let $B$ be the product of two complete
+          Boolean algebras. The first belongs to the forcing that adds $\aleph_2$ Cohen reals. The
+          second belongs to the forcing whose conditions are the countable partial functions from
+          $\omega_1$ to $\{0,1\}$, which adds no reals. Each type has a single domain. The
+          propositions are the elements of $B$, and at every other type the domain contains all
+          functions of the appropriate kind. Quantifiers are interpreted by joins and meets in $B$,
+          identities have the value top or bottom, and $\Box p$ is top if $p$ is top, and bottom
+          otherwise. Pass to a countable elementary substructure, and evaluate at an ultrafilter on
+          its algebra that contains, with each existential statement, some instance of it. Constants
+          of Σ may denote any entities of the substructure. The two factors disagree both about CH
+          and about whether every real is constructible.
       isolated:
         label: a Cohen extension and infinitely many atoms
         requires: [full-product]
-        sigma_scope: >-
-          All admitted types and standing signatures, with constants assigned
-          retained values. Analysis and CH disagree at $t$.
+        sigma_scope: any Σ
         text: >-
-          Work in Gödel's $L$, with one individual. Let $B$ be the product of two complete
-          Boolean algebras: that of the forcing that adds $\aleph_2$ Cohen reals, and the
-          algebra of all sets of natural numbers. Each type has a single domain. The
-          propositions are the elements of $B$, and at every other type the domain contains all
-          functions of the appropriate kind. Quantifiers are interpreted by joins and meets in
-          $B$, identities have the value top or bottom, and $\Box p$ is top if $p$ is top, and
-          bottom otherwise. Pass to a countable elementary substructure. A proposition is true
-          if it lies above a chosen atom $\{n\}$ of the second factor.
+          Work in Gödel's $L$, with one individual. Let $B$ be the product of two complete Boolean
+          algebras: that of the forcing that adds $\aleph_2$ Cohen reals, and the algebra of all
+          sets of natural numbers. Each type has a single domain. The propositions are the elements
+          of $B$, and at every other type the domain contains all functions of the appropriate kind.
+          Quantifiers are interpreted by joins and meets in $B$, identities have the value top or
+          bottom, and $\Box p$ is top if $p$ is top, and bottom otherwise. Pass to a countable
+          elementary substructure. A proposition is true if it lies above a chosen atom $\{n\}$ of
+          the second factor. Constants of Σ may denote any entities of the substructure.
       common-endpoint:
         label: common finite sink
         requires: [chain-tables]

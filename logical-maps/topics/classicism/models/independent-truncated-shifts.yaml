@@ -32,7 +32,61 @@ settings:
       that is zero at all but finitely many arguments. A relation is admitted when for some
       cap $s$ its extension at $a$ depends only on the pointwise minimum of $a$ and $s$. The
       constants of Σ have arbitrary fixed values. Evaluate at the identity, the zero function.
-sigma_scope: Every fixed signature Σ, with designated interpretations at the evaluation site.
+sigma_scope: any Σ
+meets:
+  one-object-action-model: >-
+    There is one object. An entity assigns an extension to each arrow, and entities are
+    compared exactly.
+  extensionally-full: >-
+    An entity with the same extension at every arrow is admitted, with the zero function as
+    cap; so every set of tuples is an actual extension.
+  codomain-intensions: >-
+    There is one object, so these are the entities with the same extension at every arrow.
+    They are admitted, with the zero function as cap.
+  infinitely-many-propositions: >-
+    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at
+    $0$ serves.
+  infinitely-many-propositions-everywhere: >-
+    For each $n$, the proposition true at $a$ just when $a(0)=n$. A cap with value $n+1$ at
+    $0$ serves.
+  infinitely-many-individuals: >-
+    The pairs of natural numbers.
+  infinitely-many-individuals-everywhere: >-
+    The pairs of natural numbers.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there
+    is the actual extension of an entity, and the singleton of an entity is available, so
+    identity is literal.
+  directed-arrows: >-
+    There is one object, and addition commutes: $a+b=b+a$ comes after both $a$ and $b$.
+  directed-arrows-everywhere: >-
+    There is one object, and addition commutes: $a+b=b+a$ comes after both $a$ and $b$.
+  crossing-persistent-propositions: >-
+    The propositions true at $a$ just when $a(0)\ge1$, and just when $a(1)\ge1$. Further
+    shifts keep them true, and neither includes the other.
+  bounded-rank-on-finite-sets: >-
+    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many
+    individuals $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to
+    $(i,s(i)-\min(a(i),s(i)))$. For a finite set $N$ of individuals let $s(i)$ be the greatest
+    $j$ with $(i,j)\in N$, or zero, and let the rank of $a$ be $\sum_i\min(a(i),s(i))$. It is
+    at most $\sum_is(i)$, a further shift cannot lower it, and if it stays the same then no
+    $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are no symmetries.
+  bounded-rank-on-finite-sets-everywhere: >-
+    The points are the individuals. An entity with cap $s$ is pinned down by the finitely many
+    individuals $(i,s(i))$ with $s(i)>0$, since $a$ sends $(i,s(i))$ to
+    $(i,s(i)-\min(a(i),s(i)))$. For a finite set $N$ of individuals let $s(i)$ be the greatest
+    $j$ with $(i,j)\in N$, or zero, and let the rank of $a$ be $\sum_i\min(a(i),s(i))$. It is
+    at most $\sum_is(i)$, a further shift cannot lower it, and if it stays the same then no
+    $\min(a(i),s(i))$ has changed, and the two arrows agree on $N$. There are no symmetries.
+  countably-many-propositions-everywhere: >-
+    A proposition is given by a cap and one of finitely many functions on the arrows below the
+    cap; both can be coded by natural numbers. There are infinitely many.
+  countably-many-individuals-everywhere: >-
+    The pairs of natural numbers.
+  no-atoms-anywhere: >-
+    Let $p$ be a proposition with cap $s$, true at $a$, and choose $i$ with $s(i)=0$. Then $p$
+    is true at the arrows that differ from $a$ only at $i$, so $p$ is divided into two
+    nonempty parts by whether $a(i)=0$.
 arguments:
 - id: construction
   choice: uses

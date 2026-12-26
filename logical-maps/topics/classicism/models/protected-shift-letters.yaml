@@ -58,8 +58,28 @@ arguments:
   text: A further clopen split divides every occupied piece. The absorbing points test McKinsey.
   when:
     construction: cantor
+- id: two-letters-as-a-self-atom
+  when: {construction: letters}
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - self-atoms-are-atoms-t
+  text: >-
+    Let $p$ and $p^{\prime}$ be two of the free letters. The proposition true at the words $p$
+    and $p^{\prime}$ only is not an atom. Nothing cancels against a free letter, so after either
+    word it is true at the empty word only, and is then an atom. So it is a self-atom that is
+    not an atom.
 meets:
   letters: The member uses this construction throughout its variants.
+  one-individual: >-
+    There is one individual, and only one stage.
+  split-proposition:
+    when: {construction: letters}
+    text: >-
+      Fix a free letter $p_l$. Nothing cancels against it, so the number of its occurrences in
+      a reduced word is well defined. The proposition true at the words in which that number
+      is even can always be made true and always be made false by a further use of $p_l$.
 purpose: >-
   Varies [[free-returns]] and [[reduced-power-stack]] so that an entrance is not quite undone by the
   return, and adds a shift which is. An infinite property can then be weakly rigid, refuting Tame

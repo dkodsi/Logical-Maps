@@ -37,9 +37,7 @@ settings:
       $e_{a,c,i}$ equal its transport along $h_{m,c}\circ a$ for all sufficiently large $i$. Actual
       extensions are unrestricted. Relational constants denote the intension that is true
       everywhere.
-sigma_scope: C, at every relational type and every admitted carrier type for Mathematical Possibilism.
-  Arbitrary signature Σ, interpreting individual constants by the unique individual and relational constants
-  by top.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -56,3 +54,81 @@ arguments:
   writeup: an-atomic-entrance-to-a-tower-of-split-retractions
   text: The entrance is self-atomic and satisfies Mathematical Possibilism, while the tower gives necessary
     self-atomicity of atoms, Tame Rigidity, .2 and potential infinity without necessary Strong Actuality.
+meets:
+  one-individual: By construction.
+  finitely-many-individuals-everywhere: Every object has one individual.
+  codomain-intensions: >-
+    The conditions compare the transports of an intension along arrows with the same target. If its
+    extension at an arrow depends only on the arrow's target, its transports along any two arrows
+    with the same target are equal, so it is admitted.
+  finite-extension-properties-everywhere: >-
+    The conditions compare the transports of an intension along arrows with the same target. If its
+    extension at an arrow depends only on the arrow's target, its transports along any two arrows
+    with the same target are equal, so it is admitted.
+  extensionally-full: >-
+    An intension with any given extension at an identity and empty extensions elsewhere is admitted.
+    Nothing leads back to $Z$. An arrow $h_{m,c}\circ a$ is followed by the identity of a level $n$
+    only by going back down first, which gives the same result for every $c$.
+  identity-singletons: >-
+    Nothing leads back to $Z$, so $\{1_Z\}$ has the transport $\bot$ along every other arrow. An
+    arrow $h_{m,c}\circ a$ is followed by the identity of a level $n$ only by going back down first,
+    which gives the same result for every $c$; so $\{1_n\}$ is admitted. The domains at $d$ are
+    full.
+  nonidentity-arrow: $w$.
+  infinitely-many-propositions: >-
+    From every object there are arrows to $d$ with infinitely many indices $k$, and for each $k$ the
+    proposition true at just the arrow of index $k$ into $d$ is admitted, since arrows compared by
+    the conditions are followed by arrows into $d$ of the same indices.
+  infinitely-many-propositions-everywhere: >-
+    From every object there are arrows to $d$ with infinitely many indices $k$, and for each $k$ the
+    proposition true at just the arrow of index $k$ into $d$ is admitted, since arrows compared by
+    the conditions are followed by arrows into $d$ of the same indices.
+  directed-arrows: >-
+    Every arrow can be followed by one that gives an arrow into $d$, and any two arrows into $d$
+    from one object lead to each other, because the arrows from $d$ to itself are the integers under
+    addition.
+  directed-arrows-everywhere: >-
+    Every arrow can be followed by one that gives an arrow into $d$, and any two arrows into $d$
+    from one object lead to each other, because the arrows from $d$ to itself are the integers under
+    addition.
+  recurrent-arrow-colouring: >-
+    Give the arrow of index $k$ into $d$ the colour $\nu_2(\lvert k\rvert+1)$, the exponent of $2$
+    in $\lvert k\rvert+1$, and every other arrow the colour $0$. Every arrow is followed by the
+    arrows into $d$ of every index. The entities carried by the colouring are admitted: arrows that
+    the conditions compare have the same target and are followed by arrows into $d$ of the same
+    indices, so they carry these entities to the same entities.
+  individuals-settled-for-analysis: 'Case (a): there is one individual at every object.'
+  recurrent-proposition: >-
+    At $Z$, true at $1_Z$ and at the arrows of even index into $d$: from $1_Z$ go along $w$ and then
+    to $d$; from an arrow of even index go to one of odd index and back.
+  split-proposition: >-
+    At $Z$, true at the arrows of even index into $d$: every arrow is followed by arrows into $d$ of
+    every index.
+  split-proposition-somewhere: >-
+    At $Z$, true at the arrows of even index into $d$: every arrow is followed by arrows into $d$ of
+    every index.
+  crossing-persistent-propositions: >-
+    The arrows from $Z$ to the tower form a tree: the successors of $a:Z\to n$ are the arrows
+    $h_{n,c}\circ a$ and $e_{a,c,i}$, and $j_{n,b}$ leads from a successor of $a$ back to $a$. For
+    an arrow $e=e_{a,c,i}$ let $p_e$ be true at every arrow except $1_Z$, $e$ and the arrows above
+    $e$ in the tree. An arrow of the tower leads from a point of the tree to the point below it or
+    to a successor $h_{n,c}\circ a$, so nothing leads to $e$ or to a point above it from elsewhere
+    in the tree; and nothing leads back from $d$. So $p_e$ is persistent. It is admitted: its
+    transport along an arrow of the tree that is neither $e$ nor above $e$ is $\top$; its transports
+    along two successors of $e$, or of a point above $e$, are equal; and of the arrows
+    $e_{a,c,i^{\prime}}$ only that with $i^{\prime}=i$ is $e$. If $e^{\prime}$ is another arrow
+    $e_{a,c,i^{\prime}}$, then $p_e$ is true at $e^{\prime}$ and false at $e$, and $p_{e^{\prime}}$
+    the reverse.
+  crossing-persistent-propositions-somewhere: >-
+    The arrows from $Z$ to the tower form a tree: the successors of $a:Z\to n$ are the arrows
+    $h_{n,c}\circ a$ and $e_{a,c,i}$, and $j_{n,b}$ leads from a successor of $a$ back to $a$. For
+    an arrow $e=e_{a,c,i}$ let $p_e$ be true at every arrow except $1_Z$, $e$ and the arrows above
+    $e$ in the tree. An arrow of the tower leads from a point of the tree to the point below it or
+    to a successor $h_{n,c}\circ a$, so nothing leads to $e$ or to a point above it from elsewhere
+    in the tree; and nothing leads back from $d$. So $p_e$ is persistent. It is admitted: its
+    transport along an arrow of the tree that is neither $e$ nor above $e$ is $\top$; its transports
+    along two successors of $e$, or of a point above $e$, are equal; and of the arrows
+    $e_{a,c,i^{\prime}}$ only that with $i^{\prime}=i$ is $e$. If $e^{\prime}$ is another arrow
+    $e_{a,c,i^{\prime}}$, then $p_e$ is true at $e^{\prime}$ and false at $e$, and $p_{e^{\prime}}$
+    the reverse.
+  actual-world-isolated: $\{1_Z\}$ is admitted, and no arrow leads back to $Z$.

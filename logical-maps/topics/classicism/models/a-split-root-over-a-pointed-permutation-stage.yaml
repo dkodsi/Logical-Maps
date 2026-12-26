@@ -35,9 +35,7 @@ settings:
     text: >-
       There is just one individual at every object. The permutations therefore act on
       propositions and other relations but not on individuals.
-sigma_scope: All relational types, including propositions; arbitrary signature Σ with relational constants
-  interpreted as top and individual constants, if present, as the unique individual. Evaluation at
-  the root.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -51,3 +49,133 @@ arguments:
   text: The cosets of a point stabilizer give strong atoms at the stage, while the permutation action
     on those atoms obstructs transversals; the single split return preserves strong actuality at the
     root and admits whole-entity functional choices there.
+- id: choice-at-the-stage
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-rigid-comprehension-r
+  - necessary-tame-rigidity-r
+  - necessary-rigid-power-r
+  - necessary-weakly-rigid-power-r
+  text: >-
+    The unboxed principles hold at the root by the group's argument for exact images at the
+    entrance; this is the argument for the stage. Write $h$ for the entrance, $j$ for the return and
+    $K$ for the group of permutations fixing $0$. Let $E$ be the extension of a relation at the
+    stage, with pin $D$ containing $0$. So $E$ is invariant under the permutations fixing every
+    member of $D$. Let $Q_E$ have the extension $g[E]$ at each loop $g$, and as its return
+    coordinate the root relation with extension $j[E]$ at the root and $hj[E]$ at the entrance. It
+    has the pin $D$, it is invariant under $K$, and the entrance sends everything at the root to
+    something that all loops fix, so it is admitted. After every arrow its instances are exactly the
+    transports of its instances now. Hence it is rigid, which gives Rigid Comprehension. If $R$ is
+    weakly rigid with extension $E$, then $R$ still holds of the transports of the members of $E$
+    after every arrow, so $Q_E\le R$; and since $Q_E$ necessarily holds of each member of $E$, weak
+    inextensibility gives $R\le Q_E$. So $R=Q_E$, which gives Tame Rigidity and shows that the rigid
+    relations at the stage, and likewise the weakly rigid ones, are just the relations $Q_E$. For
+    the powers, it is enough that after every arrow the rigid relations entailing the transport of
+    $Q_E$ are exactly the transports of the $Q_{E^{\prime}}$ with $E^{\prime}\subseteq E$ an
+    admitted extension: then the power property too has just the transports of its instances now,
+    and so is rigid. This is clear after a loop, which is invertible. After $j$, a rigid relation
+    entailing the transport of $Q_E$ is determined by its extension $C\subseteq j[E]$. The set
+    $E^{\prime}=\{x\in E:j(x)\in C\}$ is an admitted extension, invariant under the same
+    permutations as $E$ because $jg=j$ for every loop $g$, and $j[E^{\prime}]=C$, so the relation is
+    the transport of $Q_{E^{\prime}}$. After $hj$ the extension is $h[C]$ for some such $C$, and the
+    same $E^{\prime}$ serves.
+- id: atoms-at-the-stage
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-atomicity-r
+  - necessary-self-atoms-are-strong-atoms-r
+  fails:
+  - necessary-truth-implies-five-necessity
+  text: >-
+    Write $h$ for the entrance, $j$ for the return and $K$ for the group of permutations fixing $0$.
+    An entity at the root is a set of tuples there together with a $K$-invariant set of tuples at
+    the stage; the atoms are a single tuple at the root, or a single $K$-orbit at the stage, with
+    the other part empty. An entity at the stage is a $K$-invariant set of pairs $(g,x)$ of a loop
+    and a tuple, having a finite pin, together with an entity of the root as its return coordinate.
+
+
+    Atomicity. This is clear at the root. At the stage, if the first part is empty take an atom
+    below the return coordinate. If it contains $(g,x)$, consider the orbit $\{(kg,kx):k\in K\}$
+    with empty return coordinate. If $x$ is fixed by the permutations fixing every member of the
+    finite set $S$, the orbit has the pin $g^{-1}[S\cup\{0\}]$: for $u$ fixing that pin, $gug^{-1}$
+    is in $K$ and fixes $x$. So it is admitted, and as every admitted entity is $K$-invariant it is
+    an atom.
+
+
+    Self-atoms. At the root, an entity with a nonempty part at the stage is transported by $h$ to
+    one which has an instance, and which has both a nonempty first part and a nonempty return
+    coordinate, so is not an atom. So a self-atom is a single tuple at the root. Every entity of its
+    type holds of that tuple or does not, and its transport by $h$ is only the same atom as a return
+    coordinate; so it is a strong atom. At the stage, let $X$ be a self-atom. If its first part
+    contains $(g,x)$, then after $g$ it has an instance and so is an atom; hence its return
+    coordinate is empty and its first part is a single orbit, which stays a single orbit after every
+    loop and is empty after $j$. So it is a strong atom. If its first part is empty, its return
+    coordinate is a self-atom of the root, and so a strong atom.
+
+
+    Truths need not be 5-necessary. At the stage let $p$ be true at the loops in $K$ and false
+    elsewhere: it is true, invariant and has the pin $\{0\}$. Consider the operator that holds at
+    the stage, after any loop, of exactly the propositions true at every loop, and that at the root
+    and after a return holds of exactly the truths. It is invariant and has the empty pin, and it is
+    an S5 operator, since the loops form a group and the operator that holds of the truths is S5 at
+    the root. It does not hold of $p$. So $p$ is not 5-necessary.
+- id: analysis
+  by: "Claude Opus 5.6 (Anthropic), prompted by Cian Dorr"
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - second-order-analytic-necessitism
+  text: >-
+    At type $e$, there being one individual, no real number structure is possible. Nor is one at
+    type $t$, or at a type all of whose arguments are individuals, which behaves in the same way.
+    There are four propositions at the root. At the stage, a proposition is given by a finite or
+    cofinite set of natural numbers, those $n$ with $g^{-1}(0)=n$ for some loop $g$ at which it is
+    true, and by a proposition of the root. The relations of a real number structure there would
+    have a common finite pin $D$, and the permutations fixing $0$ and every member of $D$ would fix
+    its zero and hence, one after another, all its standard numbers. But they fix only finitely many
+    propositions. At every other relational type $\sigma$ there are at least as many entities at the
+    root as sets of natural numbers, because some argument type is relational, and the tuples at the
+    stage then fall into infinitely many orbits under the permutations fixing $0$. (There are
+    infinitely many orbits of propositions, one for each finite size, and each proposition gives an
+    entity of any relational type, holding of every tuple where the proposition is true and of none
+    elsewhere.) Any union of these orbits is the extension at the stage of some entity of the root.
+    So choose different entities of type $\sigma$ at the root, one for each natural number and one
+    for each set of natural numbers. The entrance $h$ keeps them different, being undone by the
+    return, and the ordinary arrows of the stage fix their images. For any set $H$ of $k$-tuples of
+    the chosen entities let $K_H$ be the relation at the root with extension $H$ there and $h[H]$ at
+    the stage, which is admitted since the symmetries of the stage fix every member of $h[H]$. After
+    every arrow the instances of $K_H$ are exactly the transports of the members of $H$, so it is
+    rigid. Give the chosen entities the structure of the natural numbers and their sets, using for
+    each part of the structure the relation $K_H$ with the right $H$. Whatever properties an object
+    has, each picks out some set of the numbers, which is one of the reals; so this is a real number
+    structure at both objects, and it is rigid. For each $k$, the relations $K_H$ with $H$ a set of
+    $k$-tuples of its numbers and reals are themselves entities at the root, and the property of
+    being one of them can be given in the same way by its instances at the root and their images; it
+    is rigid, and at each object every $k$-ary relation agrees on the numbers and reals with one of
+    its instances. So all the represented powers exist.
+meets:
+  one-individual: There is just one, at both objects.
+  comparable-arrows-everywhere: >-
+    Write $h$ for the entrance and $j$ for the return. The only arrows out of the root are $1$ and
+    $h$. At the stage a loop $g$ is invertible, so any loop comes after any other; $j=j\circ g$ and
+    $hj=hj\circ g$ come after every loop, and $j=j\circ hj$ and $hj$ come after each other.
+  pin-amalgamation: >-
+    Enlarge every pin to contain $0$. If two loops $f,k$ agree on such a pin $S$, then $\pi=f^{-1}k$
+    fixes every member of $S$, and in particular $0$, so it is one of the designated symmetries.
+    Take $a=f$: then $a\pi=k$. An extension at the root, and the return coordinate of an entity of
+    the stage, are independent of the extensions at the loops, and any union or intersection of them
+    is admitted.
+  finite-extension-properties-everywhere: >-
+    At the root every extension is admitted. At the stage the designated symmetries permute each
+    domain, so the family of the properties with finite extension is invariant under them, and it is
+    the extension at every loop of an entity with empty pin.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Both objects have an arrow to the stage, where the propositions $\{f:f(n)=0\}$ for different $n$
+    are different. Each has the pin $\{n\}$, and is invariant since the designated symmetries fix
+    $0$.
+  finitely-many-propositions: 'Four at the root: a truth value there and one for the entrance.'
+  finitely-many-propositions-somewhere: The root, with four.

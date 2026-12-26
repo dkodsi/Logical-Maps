@@ -27,6 +27,16 @@ purpose: >-
 group: forecasts-and-stacks-with-returns
 meets:
   direct: Omit in the initial row of each forced forecast. Every shift preserves the old return and the other rows stay full.
+  finite-extension-properties-everywhere: >-
+    At $A$ every set in $L$ of tuples is the actual extension of some entity, and at $B$ every
+    set of tuples in the Cohen extension. Identity is literal, and whether a set is finite does
+    not depend on which of the two universes it is considered in.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are the natural numbers at every stage.
+  infinitely-many-propositions-everywhere: >-
+    At $B$ the entries at sequences of returns are independent of each other. At $A$ a forecast
+    may have at every index the same table, and different tables of $B$ named in $L$ give
+    different forecasts.
 settings:
   construction: >-
     Work in $L$, with a free ultrafilter $U$ on the natural numbers, and consider the extension by
@@ -73,3 +83,32 @@ arguments:
     test now works for these fields as well as for weakly rigid ones,
     in the ground and on the stack. The real structures at $et$ disagree
     on whether every real is constructible.
+- id: atoms-with-zero-forecast
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  holds:
+  - atoms-are-strong-atoms-r
+  text: >-
+    An atom at $A$, of any relational type, consists of a single tuple in the actual extension
+    with forecast zero. For if a forecast is not zero, then for $U$-almost all $n$ some
+    condition forces the $n$th name not to be zero; choose in $L$ two incompatible conditions
+    $c_n$ and $c_n'$ below it, and replace the $n$th table by zero when $c_n$ is not in the
+    generic filter. The new forecast is not zero and is smaller, since $c_n'$ forces a
+    difference. The image of such an atom $P$ after the entrance at $n$ has table zero and $P$
+    as its $A$-component, and no move of the stack changes that component. For any entity $Q$ of
+    $B$ the $A$-component of $Q$ holds of the single tuple or does not, and in the first case
+    the image of $P$ entails $Q$, in the second its negation. So atoms at $A$ are strong atoms.
+- id: one-entrance-atom
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - necessary-atoms-are-self-atoms-t
+  text: >-
+    At $B$ take the proposition true exactly at the sequences consisting of one entrance, with
+    $A$-component bottom. It is an atom, because the filter on the indices of the entrances is
+    an ultrafilter. After an entrance $H_n$ it is true at once, and also after every return
+    followed by one further entrance, since the return undoes $H_n$. There it can be divided
+    according to whether any move has been made, so it is not an atom. So an atom at $B$ is
+    possibly true without being an atom, and it is not a self-atom.

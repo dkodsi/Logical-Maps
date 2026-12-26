@@ -34,6 +34,39 @@ settings:
     extensions to the arrows out of its object that is locally constant on $G$ and on each copy of $K$.
     Constants of Σ denote the individual and top relations. Evaluate at $R$.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  codomain-intensions: >-
+    An assignment of extensions depending only on the target of the arrow is constant on every
+    indexed family, so it satisfies the condition on that family.
+  directed-arrows-everywhere: >-
+    Any two arrows followed by suitable noninvertible arrows to $R$ give the same zero.
+  recurrent-proposition: >-
+    Half of $G$, with everything else false.
+  split-proposition: >-
+    A clopen neighbourhood of 0 among the noninvertible loops at $R$, and nothing among the arrows
+    to $D$.
+  crossing-persistent-propositions: >-
+    Clopen neighbourhoods of two different points of $K$, each with neighbourhoods of the zeros
+    added.
+  finitely-many-propositions-somewhere: >-
+    Eight at $D$, which has three arrows out.
+  infinitely-many-propositions: >-
+    For each clopen subset of the group of invertible loops there is a proposition true just at the
+    loops in it.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Every object has an arrow to $R$, where the clopen sets of loops give infinitely many.
+  finite-extension-properties-everywhere: >-
+    At every object an entity may have any actual extension, so in particular the property holding
+    just of the entities with a finite extension is available there.
 arguments:
 - id: construction
   choice: uses

@@ -52,8 +52,7 @@ settings:
     and ignore cuts beyond some countable bound. At the arrows into $T$ they must be invariant
     under permutations of $A$ too, and at $T$ they are constant from some index on. Relational
     constants denote top.
-sigma_scope: All simple types and relational arities, including propositions; both analytic schemas
-  at every sigma, with every finite represented-power bound.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -75,3 +74,19 @@ arguments:
     The two cuts above all the tuple bounds give the stronger finiteness
     test on the full local domains at W, V and the exit. At V both cuts
     must send the tail to the singleton to preserve a pin containing it.
+- id: undecided-value-at-the-exit
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [necessary-mckinsey]
+  text: >-
+    At $T$, fix a label $i\in A$ and let $p$ be the proposition whose extension at every arrow
+    is the Boolean value that the first bit of $c_{\pi(i)}$ is $1$. It is supported by $i$ and
+    invariant under the permutations of $J$, so it is admitted, and its value is neither zero
+    nor one. A proposition is necessary with value one if it is $\top$, and with value zero
+    otherwise. Every arrow out of $T$ sends $p$ to itself, so $\Box p$ and $\Box\neg p$ have
+    value zero at every arrow; hence $\Box\Diamond p$ has value one and $\Diamond\Box p$ value
+    zero, and McKinsey fails at $T$. So □McKinsey fails at $W$.
+meets:
+  one-individual: >-
+    There is one individual at each object, and identity is literal, with values zero and one.

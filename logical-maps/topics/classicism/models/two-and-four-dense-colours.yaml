@@ -40,8 +40,7 @@ definition: >-
 
   The evaluation point is the identity arrow of $A$. Every relational constant of Σ denotes the
   empty intension of its type, and every individual constant denotes one fixed rational.
-sigma_scope: The fixed relational signature Σ; necessary distinctness at every type and necessary completeness
-  and atomlessness at type t.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -54,3 +53,64 @@ arguments:
   writeup: settled-representatives-by-modal-regularization
   text: Finite partial inverses give necessary distinctness, while colour symmetry supplies bounds for
     every admitted family of propositions and distinguishes the two pure theories.
+meets:
+  finite-extension-properties-everywhere: >-
+    The property of properties that holds, at each arrow, of exactly those with finite extension
+    at its target depends only on the target and is closed under the symmetries, so it is in the
+    domain; and the haecceity of each entity is in the domain, so identity is literal at the
+    identity arrow.
+  infinitely-many-individuals: >-
+    The rational numbers, at both objects.
+  infinitely-many-individuals-everywhere: >-
+    The rational numbers, at both objects.
+  infinitely-many-propositions: >-
+    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the
+    first colour of the target.
+  infinitely-many-propositions-everywhere: >-
+    At either object, for each rational $x$, the proposition that $x$ is sent to a member of the
+    first colour of the target.
+  invariant-codomain-intensions: >-
+    An intension whose value at an arrow depends only on the arrow's target, and is closed under
+    the symmetries there, is symmetric and pinned by the empty set. The haecceity of each entity
+    is in the domain, so identity is literal.
+  symmetric-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    rationals, which are the individuals.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    rationals, which are the individuals.
+  no-atoms-anywhere: >-
+    If a proposition pinned by the finite set $N$ contains $k$, and $x\notin N$, some increasing
+    maps to the same target agree with $k$ on $N$ and send $x$ to members of different colours,
+    each colour being dense. So the colour given to $x$ divides the proposition.
+  moved-instances: >-
+    Let $F$ hold at each arrow of the individuals of the first colour of the target. Given a
+    finite $N$, some increasing $h$ from $A$ to itself sends every member of $N$ to the other
+    colour. Each individual $y$ of the first colour is then outside $h(N)$, and some increasing
+    bijection preserving the colours fixes $h(N)$ and moves $y$.
+  split-proposition: >-
+    The proposition that $0$ is sent to a member of the first colour of the target, or its
+    negation, whichever is true at the identity arrow. After any arrow, a later one can give the
+    image of $0$ any colour.
+  recurrent-proposition: >-
+    The proposition that $0$ is sent to a member of the first colour of the target, or its
+    negation, whichever is true at the identity arrow. After any arrow, a later one can give the
+    image of $0$ any colour.
+  comparable-on-finite-sets: >-
+    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to
+    $h'(x)$ for $x\in N$ is increasing, so it extends to an increasing map $m$ from the target
+    of $h$ to that of $h'$, and $m\circ h$ agrees with $h'$ on $N$.
+  comparable-on-finite-sets-everywhere: >-
+    Given arrows $h,h'$ out of one object and a finite set $N$, the map sending $h(x)$ to
+    $h'(x)$ for $x\in N$ is increasing, so it extends to an increasing map $m$ from the target
+    of $h$ to that of $h'$, and $m\circ h$ agrees with $h'$ on $N$.
+  no-real-number-structures-at-small-types: >-
+    The entities are symmetric and finitely pinned. An entity fixed by all the symmetries that
+    fix a finite set $F$ pointwise is pinned by $F$, since a pin can be moved off itself outside
+    $F$; and the symmetries of an object that fix finitely many rationals have finitely many
+    orbits on $m$-tuples. So only finitely many entities of each of these types are fixed
+    (write-up analytic-necessitism-instance-by-instance, Lemma 6).
+  orbit-sequences-of-propositions-within-reach: >-
+    At each object let $p_n$ be the proposition that $n$ given rationals are all sent to members
+    of the first colour of the target. Its least pin has $n$ members, so symmetries carry no two
+    of these to one another.

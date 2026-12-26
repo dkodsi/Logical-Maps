@@ -26,4 +26,106 @@ purpose: >-
 group: old-and-new-individuals-with-a-terminal
 settings:
   site: root
-arguments: []
+arguments:
+- id: truths-two-hat-necessary
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds:
+  - necessary-truth-implies-two-hat-necessity
+  text: >-
+    A true proposition $p$ is two-hat necessary if there is a truth $q$ such that $p$ is true
+    wherever $q$ is ND-possible; and $q$ is ND-possible at a world just in case, for every $r$
+    true there, some later world has $q$ true and $r$ possible. At $R$ let $q$ be true at the
+    identity alone; no arrow returns to it. At $T$ every truth is necessary. At $O$ let $q$ be
+    true at the permutations of $O$. An arrow from $O$ that is not a permutation is never
+    followed by one making a permutation, and every truth is true at all the permutations, since
+    they are symmetries. At $E$ let $q$ be true at the arrows to $E$. A truth $p$ of $E$ is true
+    at all of them, since they agree with permutations on finite sets. After the arrow to $T$,
+    $q$ is impossible. At an arrow to $O$ let $r$ be the proposition that the arrow is a
+    permutation of $O$; it is true there, and it is impossible wherever $q$ is true, after an
+    arrow back to $E$. So $q$ is not ND-possible there.
+meets:
+  symmetric-domains: >-
+    By definition the admitted entities at each object are symmetric and pinned down by finitely
+    many individuals, and the symmetries are themselves arrows. From $R$ there is one arrow to
+    each object, so entities of $R$ are pinned down by the empty set.
+  finitely-pinned-domains: >-
+    By definition the domains hold exactly the symmetric entities pinned down by a finite set of
+    points; arrows agreeing on such a set transport the entity alike, since they still agree on
+    it after any further arrow. At $R$, which has one arrow to each object, the empty set is a
+    pin.
+  invariant-codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty
+    pin, and it is symmetric when its values are closed under the symmetries. Identity of
+    entities is literal.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there
+    depends only on the target of the arrow, and the symmetries preserve finiteness; so it is
+    admitted at every object. Identity is literal.
+  dead-end-arrows-everywhere: >-
+    The arrow to the sink $T$.
+  directed-arrows-everywhere: >-
+    Any two arrows are followed by the one arrow to $T$.
+  finite-reachable-object: >-
+    The sink $T$ has one individual and one arrow, so finitely many entities of every type. For
+    a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at $R$ and $E$ the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation. So they carry a real number
+    structure at the evaluation object.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that
+    holds, at every arrow to an object with infinitely many individuals, of those with exactly
+    $n$ instances for some $n$ in $S$, and at other arrows of nothing. Every finite set of
+    individuals is the extension of an admitted property, so at $R$, $E$ and $O$ the $p_S$ are
+    continuum many. Each depends only on the target and is fixed by the symmetries, so every set
+    of $k$-tuples of them is the extension of an admitted relation. At $T$ every type has
+    finitely many entities.
+  comparable-on-finite-sets-everywhere: >-
+    Let $N$ be a finite set of points. An arrow into $E$ or an arrow into $O$ that does not have
+    $*$ as a value can be followed by an injection of $E$, or by one into the old part of $O$,
+    that makes it agree on $N$ with any other arrow into $E$, or into $O$ without the value $*$.
+    A permutation of $O$ can be followed by an arrow agreeing on $N$ with any arrow from $O$.
+    Any arrow can be followed by the one to $T$, and the arrows from $T$ are trivially
+    comparable. From $R$ there is one arrow to each object, and $E$ and $O$ see each other.
+  recurrent-proposition: >-
+    The proposition that the target is $R$ or $E$. It is true at the identity, and from $R$ or
+    $E$ an arrow leads to $O$, and from there one to $E$.
+  fewer-propositions-after: >-
+    The evaluation object has more than two propositions; $T$, which sees only itself, has two.
+  finitely-many-propositions-everywhere: >-
+    Two arrows with the same target agree on any finite set up to a symmetry of the target,
+    except that at $O$ the permutations have to be distinguished from the other arrows to $O$.
+    So a proposition is a truth value for each kind of arrow, and $R$ and $O$ have sixteen
+    propositions, $E$ has eight, and $T$ two.
+  boundedly-many-propositions: >-
+    At most sixteen at each object: a truth value for each kind of arrow out of it, by target,
+    and at $O$ also by whether the arrow is a permutation.
+  finitely-many-individuals-somewhere: >-
+    $T$ has one individual.
+  boundedly-many-individuals-somewhere: >-
+    $T$ has one individual and sees only itself.
+  comparable-arrows:
+    when: {site: root}
+    text: >-
+      There is one arrow from $R$ to each object, each of $E$ and $O$ sees the other, and both
+      see $T$.
+  actual-world-isolated:
+    when: {site: root}
+    text: >-
+      The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to
+      $R$.
+  moved-instances:
+    when: {site: root}
+    text: >-
+      Let $F$ be the property that holds, at the arrows to $E$ and to $O$, of the individuals
+      other than $d$ and $*$, and at the other arrows of $d$. At the arrow $h$ to $E$, which
+      every symmetry of $E$ leaves unchanged and which sends $d$ to $d$, each member of $F$ is
+      moved by a permutation fixing $d$.
+  infinitely-many-individuals:
+    when: {site: old}
+    text: >-
+      By definition of $E$.

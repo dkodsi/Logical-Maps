@@ -40,8 +40,7 @@ settings:
 
     There is a single individual at each object. The evaluation point is the identity arrow of
     $o$, and every constant of Σ is relational and denotes the top element of its type.
-sigma_scope: Every structure carrier type and every finite represented-power arity in second-order-analytic-necessitism;
-  singleton individual domains; interpret the relational signature by top relations.
+sigma_scope: any Σ all of whose constants are relational
 arguments:
 - id: construction
   choice: uses
@@ -53,3 +52,64 @@ arguments:
   writeup: transformation-tables-with-constant-level
   text: The entrance has vanishing actuality and rigid represented powers built from integer-coordinate
     codes, but its accessible transformation site has no transversal.
+meets:
+  finite-extension-properties-everywhere: >-
+    At $o$ the extension at the identity arrow is arbitrary. At $v$, the property that holds, at
+    each arrow, of exactly the properties with finite extension at its target has the same value
+    at every arrow and is closed under the symmetries, so it is in the domain, as is the
+    haecceity of each entity.
+  one-individual: >-
+    There is a single individual at each object.
+  sigma-top: >-
+    Every constant of Σ is relational and denotes the top element of its type.
+  invariant-codomain-intensions: >-
+    At $v$ such an intension is symmetric and pinned by the empty set. At $o$ it consists of an
+    arbitrary extension at the identity arrow and, as its transport along $i$, such an intension
+    at $v$. Haecceities are in the domains, so identity is literal.
+  infinitely-many-propositions: >-
+    At $v$, any set of integers gives the proposition that the arrow's integer is in it; at $o$,
+    take the propositions with these as transports along $i$.
+  infinitely-many-propositions-everywhere: >-
+    At $v$, any set of integers gives the proposition that the arrow's integer is in it; at $o$,
+    take the propositions with these as transports along $i$.
+  full-continuum-everywhere: >-
+    At $o$ every set of tuples is an extension at the identity arrow, and there are at least
+    continuum many propositions. At $v$ take the propositions $x_D$ that the arrow's integer is
+    in $D$, for $D$ a set of integers: the symmetries fix them all, so every relation among them
+    is the extension of an entity with that extension at every arrow.
+  recurrent-arrow-colouring: >-
+    Colour $u\circ i$ by $\sigma$ of the integer of $u$, for some map $\sigma$ from the integers
+    onto $\mathbb N$, and the identity of $o$ by $0$. Any integer can be reached from any arrow.
+    At $v$ the extensions of the entities carried by the colouring depend only on the integer
+    and are fixed by the symmetries; at the identity arrow of $o$ any extension is allowed.
+  individuals-settled-for-analysis: >-
+    Clause (a): there is a single individual at each object.
+  split-proposition: >-
+    The proposition true at the identity arrow of $o$, and at $u\circ i$ when the integer of $u$
+    is even. Later arrows can always change it.
+  recurrent-proposition: >-
+    The proposition true at the identity arrow of $o$, and at $u\circ i$ when the integer of $u$
+    is even. Later arrows can always change it.
+  split-proposition-somewhere: >-
+    At $v$, the proposition that the arrow's integer is even.
+  directed-arrows: >-
+    Any two arrows out of $v$ can be followed by arrows whose functions have the same constant
+    value and whose integers make the totals equal, so that the composites are the same. Two
+    arrows out of $o$ can first be taken to $v$.
+  directed-arrows-everywhere: >-
+    Any two arrows out of $v$ can be followed by arrows whose functions have the same constant
+    value and whose integers make the totals equal, so that the composites are the same. Two
+    arrows out of $o$ can first be taken to $v$.
+  crossing-persistent-propositions: >-
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that
+    $f(c)=f(e)$, where $f$ is the function of the arrow $u$ or $u\circ i$; both are false at the
+    identity arrow of $o$. Points once identified stay so, and neither proposition includes the
+    other.
+  crossing-persistent-propositions-somewhere: >-
+    For four distinct members $a,b,c,e$ of $A$, the propositions that $f(a)=f(b)$ and that
+    $f(c)=f(e)$, where $f$ is the function of the arrow $u$ or $u\circ i$; both are false at the
+    identity arrow of $o$. Points once identified stay so, and neither proposition includes the
+    other.
+  actual-world-isolated: >-
+    The proposition true only at the identity arrow of $o$ has the arbitrary extension at that
+    arrow and transport $\bot$ along $i$. No arrow leads back to $o$.

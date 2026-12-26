@@ -50,6 +50,12 @@ meets:
     propositional domain has four elements at every continuation. The pure
     sentence asserting a possible point with that necessary upper bound holds
     before taking the Henkin ultraproduct and transfers by Łoś's theorem.
+  one-individual: >-
+    There is one individual at every object of each factor, so also in the ultraproduct.
+  dead-end-arrow: >-
+    Any arrow from $r$ to $l$: the loops of $l$ leave its function unchanged.
+  split-proposition-somewhere: >-
+    At $l$: the proposition true just at the identity.
 sigma_scope: Every set-sized signature Σ; all relational types simultaneously.
 arguments:
 - id: construction
@@ -65,3 +71,17 @@ arguments:
   writeup: possible-witnessing-and-strong-self-atoms
   text: Fresh indices give atomlessness and regularized joins, while invisible exit labels prevent any
     root self-atom despite the existence of split self-atoms at an exit.
+- id: finite-pins
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [grz]
+  text: >-
+    Let $p$ be a true proposition at $r$, depending on the values of an arrow at a finite set $N$ of
+    members of $J$. By symmetry its truth at an arrow to $r$ depends only on which members of $N$
+    are identified with one another and which are sent to $0$ or to $1$. Each of these, once so,
+    stays so at later arrows to $r$, so along any path through $r$ they change only finitely often.
+    An arrow to $b$ or $l$ has only the values $0$ and $1$, which later arrows leave as they are, so
+    after it the transport of $p$ depends only on whether one is at $b$ or $l$; there it changes at
+    most once more. So there is an occurrence of $p$ after which, if it is lost, it is never
+    regained: this is Grz. It holds in every factor, and so in the ultraproduct.

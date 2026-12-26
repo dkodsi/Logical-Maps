@@ -25,16 +25,52 @@ purpose: >-
 group: cantor-entrances-and-symmetries
 settings:
   construction: >-
-    There are four objects. The evaluation object $R$ has one arrow to $S$; $S$ has one arrow $h_z$ to $H$
-    for each point $z$ of Cantor space, regarded as the group of infinite binary sequences; and $H$ has one
-    arrow to $T$, an [[terminals|extensionalist sink]]. There is one individual, and no loops besides
-    identities. Entities at $H$ and $T$ are unrestricted. An entity of relational type at $S$ has an
-    arbitrary actual extension and an arbitrary extension at each $h_z$, but its extension at the arrow to
-    $T$ through $h_z$ must be a locally constant function of $z$. An entity at $R$ consists of an arbitrary
-    actual extension and an entity at $S$ that is unchanged by every translation of Cantor space. So its
-    extensions at $H$ and $T$ do not depend on $z$, and from $R$ there is in effect one arrow to each
-    object. Relational constants of Σ denote top.
+    There are four objects. The evaluation object $R$ has one arrow to $S$; $S$ has one arrow $h_z$
+    to $H$ for each point $z$ of Cantor space, regarded as the group of infinite binary sequences;
+    and $H$ has one arrow to $T$, an [[terminals|extensionalist sink]]. There is one individual, and
+    no loops besides identities. Entities at $H$ and $T$ are unrestricted. An entity of relational
+    type at $S$ has an arbitrary actual extension and an arbitrary extension at each $h_z$, but its
+    extension at the arrow to $T$ through $h_z$ must be a locally constant function of $z$. An
+    entity at $R$ consists of an arbitrary actual extension and an entity at $S$ that is unchanged
+    by every translation of Cantor space. So its extensions at $H$ and $T$ do not depend on $z$. All
+    the composites of the arrow from $R$ to $S$ with the arrows $h_z$ therefore count as one arrow
+    from $R$ to $H$, and likewise there is one arrow from $R$ to $T$. Relational constants of Σ
+    denote top, and individual constants the one individual.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no returns.
+  dead-end-arrows-everywhere: >-
+    Every object reaches the sink $T$.
+  comparable-arrows: >-
+    From $R$ there is in effect one arrow to each of $S$, $H$ and $T$, and each of these can be
+    continued to the later ones.
+  crossing-persistent-propositions-somewhere: >-
+    At $S$: true at the arrows to $T$ with index in a clopen set; the same with its complement.
+  disjoint-persistent-propositions-somewhere: >-
+    At $S$: the propositions true just at the arrows to $T$ with index in a clopen set, and just at
+    those with index in its complement.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  actual-world-isolated: >-
+    $\{1_R\}$.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at $T$.
+  finitely-many-propositions: >-
+    There are sixteen at $R$, one for each assignment of truth values to $R$, $S$, $H$ and $T$.
+  finitely-many-propositions-somewhere: >-
+    There are two propositions at $T$.
 arguments:
 - id: construction
   choice: uses

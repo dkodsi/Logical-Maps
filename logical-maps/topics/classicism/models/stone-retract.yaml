@@ -31,6 +31,35 @@ definition: >-
   at $R$ and $S$, and its extension at $T$ must be a continuous (locally constant) function of the point of
   $W$ or $Z$. Constants of Σ denote the individual and top relations. Evaluate at $R$.
 sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top: >-
+    Every relational constant denotes top. An individual constant, if Σ has one, can only denote the
+    one individual, so a sentence it occurs in is equivalent at every world to its universal
+    generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  codomain-intensions: >-
+    An assignment of extensions depending only on the target of the arrow is constant on every
+    indexed family, so it satisfies the condition on that family.
+  maximal-partial-order-everywhere: >-
+    There are no loops but identities and no returns.
+  dead-end-arrows-everywhere: >-
+    Every object reaches the sink $T$.
+  disjoint-persistent-propositions: >-
+    The exits at two different principal ultrafilters on $I$.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on every indexed family, so it is admitted.
+  unique-retractions-everywhere: >-
+    Only identities have retractions.
+  actual-world-isolated: >-
+    $\{1_R\}$.
+  boundedly-many-propositions-somewhere: >-
+    There are just two propositions at $T$.
+  infinitely-many-propositions: >-
+    The clopen sets give infinitely many.
 arguments:
 - id: construction
   choice: uses

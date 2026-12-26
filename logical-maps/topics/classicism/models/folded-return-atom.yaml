@@ -24,6 +24,16 @@ purpose: >-
 group: forecasts-and-stacks-with-returns
 meets:
   direct: Omit in the S rows alone. The K rows and the entire R return stay full, so cofinite success suffices.
+  finite-extension-properties-everywhere: >-
+    At every stage every set of tuples is the actual extension of some entity, and identity is
+    literal.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are the natural numbers at every stage.
+  infinitely-many-propositions-everywhere: >-
+    At $K$ the members of the sequence are independent. At $S$ and at $R$ the forecast, or the
+    entity of $R$ that is returned to, already provides infinitely many propositions: at $R$,
+    infinitely many sequences of truth values no two of which agree at all but finitely many
+    places.
 settings:
   construction:
     text: >-
@@ -59,3 +69,21 @@ arguments:
   writeup: folded-return-atom
   text: Follow a singleton observation through the folding map. Its image at the shift object admits
     a new splitting test.
+- id: properties-merged-at-the-shift-stage
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails:
+  - necessary-finite-rigidity-r
+  text: >-
+    At $S$, for each number $n$, let $b_n$ be the property of individuals whose extension at $S$
+    is $\{n\}$, whose extension at $K$ is empty, and which returns to a fixed property $a$ of
+    $R$. Let $F$ be the property at $S$ whose extension there is the set of all $b_n$, whose
+    extension at $K$ is the singleton of the common image of the $b_n$, and which returns to the
+    haecceity of $a$. Moving from $S$ to $K$ sends every $b_n$ to the one member $F$ has there,
+    the shifts at $K$ leave both unchanged, and returning sends every $b_n$ to $a$. So $F$ is
+    persistent, and it entails every property that necessarily holds of each $b_n$: at $S$ this
+    is a matter of the extensions, and after any other move the only member of $F$ is the image
+    of $b_0$, except that after a return the haecceity of $a$ is rigid. These facts are
+    preserved by every move, so $F$ is rigid. It has infinitely many instances, so it is not
+    necessary that every rigid relation is finite.

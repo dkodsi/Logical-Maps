@@ -51,3 +51,51 @@ arguments:
   writeup: dense-pivot-cuts-with-class-labels
   text: The construction verifies □Atomicity, □Boolean Completeness (type t), □Countable Boolean Completeness,
     □.3. It refutes Transversal.
+meets:
+  one-object-action-model: >-
+    There is one object, and entities are tables of extensions at its arrows, compared
+    exactly.
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  comparable-arrows-everywhere: >-
+    The arrows are the $g\circ c_b$ and the $g$, for $g\in G$, and each $c_b$ is the identity
+    on a final segment. If $c_b$ erases at least as much as $c_d$, then $g\circ c_b=(g\circ
+    c_b\circ g^{\prime-1})\circ(g^\prime\circ c_d)$, and the first factor is
+    $gg^{\prime-1}\circ c_{g^\prime(b)}$, an arrow.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, and symmetries
+    preserve finiteness, so it is admitted.
+  invariant-codomain-intensions: >-
+    Entities are tables compared exactly, pinned and symmetric. An assignment that depends
+    only on the target, with values closed under the symmetries there, is symmetric and has
+    the empty pin.
+  infinitely-many-propositions: >-
+    For each index point $a$, the proposition that $a$ survives; for any two points some $c_b$ erases the lower and keeps the upper.
+  infinitely-many-propositions-everywhere: >-
+    For each index point $a$, the proposition that $a$ survives; for any two points some $c_b$ erases the lower and keeps the upper.
+  symmetric-domains: >-
+    The points are the index points, not individuals. The group is that of the automorphisms
+    of the structure, which are arrows, and entities are required to be symmetric for it and
+    to have a finite pin.
+  retractable-means-actual-pattern: >-
+    Take $N^\prime:=N$. If $x\circ u$ is the identity on $N$, then every point of $N$ survives
+    $u$, and $u$ is the restriction of an automorphism.
+  settling-arrows: >-
+    Given a finite set $N$ of index points, let $h$ erase all of $N$. Every later arrow erases
+    it too, and so agrees with $h$ on $N$.
+  bounded-rank-on-finite-sets-everywhere: >-
+    The rank $r_N(h)\in\{0,\dots,|N|\}$ is the number of points of $N$ that $h$ erases. Later
+    arrows erase no fewer. If $m\circ h$ erases no more, then $m$ is defined on all the
+    surviving points of $h(N)$ and is the restriction of an automorphism $g$ to a final
+    segment, so it agrees on them with $g$, and $m\circ h$ agrees with $g\circ h$ on $N$.
+  moved-instances: >-
+    The points are the index points. Let $F$ be the property of being, for some point $a$, the
+    proposition that $a$ survives. Its extension depends only on the target and is closed
+    under the symmetries, and it is never empty. Given $N$, let $h$ erase all of $N$. Then
+    every automorphism fixes $h(N)=\varnothing$ pointwise, and for each $a$ some automorphism
+    moves $a$, and with it the proposition that $a$ survives.

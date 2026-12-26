@@ -40,8 +40,16 @@ settings:
       The constants are interpreted all at once: below the letter assigned to a condition,
       they take the values of an interpretation that satisfies it. Evaluate at the initial
       object.
-sigma_scope: Every standing set-sized signature Σ. The arithmetic failure is at σ = t; the rigidity
-  and Barcan assertions hold at all their indicated types.
+sigma_scope: any Σ
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  split-proposition: >-
+    Take the proposition that is true at the initial object and, along every letter, has the
+    germ of the constant sequence whose terms are the proposition false there and true one step
+    later, and so on alternately. At every object the image of this proposition is the class of
+    a sequence of copies of it or of its negation, and so, by the ultrafilter, is one or the
+    other. One further step changes its truth value.
 arguments:
 - id: construction
   choice: uses

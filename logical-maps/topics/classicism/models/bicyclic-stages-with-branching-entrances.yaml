@@ -33,8 +33,7 @@ settings:
     satisfy one condition: for each integer $n$ and sequence $v$, the entrances $(n,kv)$ for
     $k=0,1,2,\dots$, which differ only in their first term, have the same whole value as
     $(n,0v)$ from some $k$ on. Relational constants may be taken to denote top.
-sigma_scope: Any set-sized signature Σ; all relational types, including t; Second-Order Analytic Necessitism
-  at every type and every finite arity bound.
+sigma_scope: any Σ
 arguments:
 - id: construction
   choice: uses
@@ -47,3 +46,86 @@ arguments:
   writeup: bicyclic-stages-with-branching-entrances
   text: Dense entrances with unique factorizations yield strong atoms, while a proper split monomorphism
     at the second object separates 5-necessity from ND-necessity.
+- id: vanishing-actuality-lost
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [pure-b-r]
+  text: >-
+    At $R$ the proposition true at the identity alone is true, entails every truth, and is
+    impossible at every other arrow, since none has a left inverse. So
+    [[vanishing-actuality]], a closed pure sentence, holds at $R$. At $B$ it fails: everything
+    is admitted there, so the only truth that entails every truth is the one true at the
+    identity alone, and it is false but possible at $a$, since $b\circ a=1$. Only $B$ can be
+    reached from $B$, so at any entrance Vanishing Actuality is impossible, and Pure B fails
+    for it.
+- id: truths-at-both-objects
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-truth-implies-two-hat-necessity]
+  text: >-
+    At $R$ the proposition true at the identity alone is true, and impossible at every other
+    arrow, since none has a left inverse; so every truth is ND-necessary. At $B$ let $q$ be
+    true at the identity alone. If $q$ is ND-possible at a loop $g$, then, taking for $r$ the
+    proposition true at the identity alone there, some $k$ has $k\circ g=1$ and itself has a
+    left inverse. In the bicyclic monoid the elements with a left inverse are the $a^i$, and a
+    left inverse of $a^i$ is $b^i$; so $i=0$ and $g=1$. So every truth at $B$ is true wherever
+    $q$ is ND-possible, and is two-hat necessary.
+- id: no-join-of-siblings
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    For $k\ge1$ let $q_k$ be true at just the entrance with integer $0$ and sequence
+    $k,0,0,0,\dots$. By the write-up a proposition true at a single entrance whose sequence
+    does not begin with $0$ is admitted. Actual extensions are arbitrary at $R$, so there is a
+    property whose instances are the $q_k$ with $k$ even, and it is countable. Let $u$ be an
+    upper bound. Its whole value at the entrance with sequence $k,0,0,\dots$ is the same for
+    all large $k$, so $u$ is true at all these entrances from some $k$ on. Remove $q_k$ from
+    $u$ for one large odd $k$. The result is an upper bound strictly below $u$. So there is no
+    least upper bound.
+- id: atomicity-at-both-objects
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  holds: [necessary-atomicity-r]
+  text: >-
+    By the write-up every entity at $R$ other than $\bot$ has a strong atom below it. At $B$
+    every assignment of extensions is admitted, so an entity other than $\bot$ has below it
+    one with a single tuple at a single arrow, which is an atom.
+meets:
+  one-individual: >-
+    There is one individual at each object.
+  finitely-many-individuals-everywhere: >-
+    There is one individual at each object.
+  boundedly-many-individuals: >-
+    One individual at each object, so the bound is 1.
+  codomain-intensions: >-
+    Such an assignment has the same whole value at every entrance, so it meets the condition
+    on entrances.
+  extensionally-full: >-
+    A root entity may have any actual extension, and at $B$ everything is admitted.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, so it is admitted.
+  infinitely-many-propositions: >-
+    For each integer $n$, the proposition that the arrow is an entrance with integer $n$.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, for each integer $n$, that the arrow is an entrance with integer $n$; at $B$ every
+    set of loops is a proposition.
+  split-proposition: >-
+    That the arrow is an entrance with an even integer. Its whole value at an entrance depends
+    only on the integer. The loops $a$ and $b$ change the integer by one.
+  disjoint-persistent-propositions: >-
+    That the sequence of the entrance is eventually $0$, and that it is eventually $1$. The
+    loops at $B$ add or remove only terms at the front, so neither can be lost; the first term
+    does not matter to either, so both are admitted.
+  recurrent-arrow-colouring: >-
+    Let $f:\mathbb Z\to\mathbb N$ be onto; colour an entrance by $f$ of its integer and every
+    other arrow $0$. After any arrow there are entrances of every integer. The colour depends
+    only on the integer, and so does the transport of $d_A$ along an entrance; so all the
+    entities required are admitted.
+  individuals-settled-for-analysis: >-
+    Case (a): there is one individual at each object.

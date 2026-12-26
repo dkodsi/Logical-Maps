@@ -56,6 +56,27 @@ arguments:
   - necessary-finite-weak-inextensibility-r
   - necessary-grz
   - possibly-witnessed-possibility-r
+  text: >-
+    *Finite Weak Inextensibility.* At the source use the test of [[ordinal-resets]], with top at
+    every exit. The target has finitely many entities of each type, so the principle holds there
+    too.
+
+    *Grz.* In the target it holds: after $a$ every proposition is settled, and at the identity a
+    truth is either necessary or, once lost, lost for good. For the source write $T(p)$ for
+    $p\land\Box(\neg p\to\Box\neg p)$, and show by induction on the height of its state that a
+    true $p$ has $T(p)$ possible. Suppose not. Then there is a tree of the kind used for
+    necessity throughout which $T(p)$ is false, and is impossible at almost all the exits. At
+    each of those exits $p$ itself must be impossible, since by Grz in the target $T(p)$ would
+    otherwise be possible there. As $T(p)$ is false at the start though $p$ is true, $p$ can be
+    lost and then regained; not at one of those exits or beyond it, so within the source, at
+    words of the tree. Its state has then changed, so its height has gone down, and by the
+    induction hypothesis $T(p)$ is possible at the later word, against the choice of the tree.
+    So Grz holds at the source and at the target, and therefore necessarily.
+
+    *Possibly Witnessed Possibility.* If a pure condition on the constants is possible for some
+    entities, it is satisfied by some either at the source or in the target. In the first case a
+    reset $J_{i,B}$ with $i>0$ gives the constants such values at the source, and in the second
+    a reset $J_{0,B}$ gives them such values at every exit.
 - id: shared-construction
   by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   date: '2026-12-24'
@@ -102,3 +123,22 @@ arguments:
   - necessary-irrecoverability
   - necessary-finite-rigidity-r
   - necessary-five-implies-two-hat-necessity
+  text: >-
+    *At the source.* The test for Finite Weak Inextensibility and the resets are those of
+    [[ordinal-resets]], with top at every exit for the first. For Grz argue by induction on the
+    height as in the finite case; the values at the other two targets that a proposition of the
+    source can have are settled there, being constant.
+
+    *At the second target*, the additive monoid of natural numbers with infinitely many fixed
+    individuals, the proposition that is true at the even numbers refutes McKinsey, Grz and
+    Irrecoverability, and the property of being an individual is rigid and infinite. So none of
+    these principles is necessary, nor is Finite Rigidity.
+
+    *At the third target* the proposition that the stage is below $1$ is 5-necessary but not
+    two-hat necessary, as in [[integer-stages-paired-individuals-glued-constants]].
+
+    *Possibly Witnessed Possibility.* Let $p$ be the universal closure of a relational constant.
+    At the second target some entity makes the following true: $p$, and necessarily if $p$ then
+    possibly $p$ is false and possibly true again. No entity makes it true at the source, by
+    Grz, or at the first target; and the constant itself has a settled value at the other two.
+    So the condition is possible for some entity, but not possible for the constant.

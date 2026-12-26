@@ -25,4 +25,33 @@ purpose: >-
 group: returning-fans-over-cantor-space
 settings:
   names: top
+meets:
+  one-individual: >-
+    There is one individual at every object.
+  sigma-top:
+    when: {names: top}
+    text: >-
+      Every relational constant denotes top. An individual constant, if Σ has one, can only denote
+      the one individual, so a sentence it occurs in is equivalent at every world to its universal
+      generalization, and the arguments using this condition are unaffected.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other
+    arrows are constrained.
+  codomain-intensions: >-
+    An assignment of extensions depending only on the target of the arrow is constant on every
+    indexed family, so it satisfies the condition on that family.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, the proposition true just at $f_{r,n}$, for each $r$ and $n$. At $S$, for each clopen
+    set of indices, the proposition true just at the loops $z_r$ with $r$ in it.
+  identity-singletons: >-
+    The proposition true at the identity alone is false on all the arrows that the two conditions
+    concern, so it is admitted.
+  unique-retractions-everywhere: >-
+    By the normal forms, no composite containing a return or a free loop is an identity.
+  recurrent-proposition: >-
+    The arrows with an even number of returns.
+  split-proposition: >-
+    The arrows with an even number of returns.
+  disjoint-persistent-propositions: >-
+    The arrows whose first step is one free loop, and those whose first step is another.
 arguments: []

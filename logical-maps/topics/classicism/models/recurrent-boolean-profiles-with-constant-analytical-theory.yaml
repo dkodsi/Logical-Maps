@@ -105,3 +105,32 @@ arguments:
   text: >-
     Zero profiles are preserved by restriction. The finite decisions
     for B therefore apply to lists of closed signature sentences.
+- id: every-relation-of-the-extension
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  holds: [necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t, necessary-well-ordering-r]
+  text: >-
+    At a node $v$ consider the entities of a type in the extension by the forcing of $v$, two of
+    them being the same if their identity has a value in the generic filter. Every relation on them
+    in that extension is given by a function to $\mathbb B_v$, which with the value zero at later
+    nodes is admitted. So there is a relation well-ordering them, and one holding of just the
+    properties with finite extension; and there are infinitely many propositions, and individuals,
+    at every node, since those with value one at just one of the stationary children are pairwise
+    distinct. All this has value one at every node, so is necessary.
+- id: too-few-old-reals
+  when: {construction: own}
+  choice: uses
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [analytic-necessitism]
+  text: >-
+    There are real number structures with value one. Suppose one were given by rigid relations at a
+    node $v$, and were a real number structure at every later node. A rigid relation has the same
+    members at every later node as at $v$, up to identities that come to hold there: the property of
+    being identical with one of them is admitted and holds necessarily of each. So at a later node
+    there are at most as many reals in the structure as at $v$. If the stage of $v$ adds $\lambda_n$
+    Cohen reals, there are at most $2^{\lambda_n}$ of them, counted in the ground universe. But some
+    later node is at a stage that adds $\lambda_{n+1}=(2^{\lambda_n})^+$ Cohen reals and at which
+    $\lambda_{n+1}$ remains a cardinal, the next stage at which the Continuum Hypothesis fails. So
+    the structure there has too few reals to contain all the sets of numbers.

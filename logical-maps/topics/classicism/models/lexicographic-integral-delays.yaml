@@ -54,3 +54,63 @@ arguments:
   writeup: lexicographic-integral-delays
   text: Use the delay bound of a given truth to choose a guard. Outside it a finite prefix reduces the
     test to the terminal calculation.
+- id: the-exit-is-an-atom
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [atomlessness]
+  text: >-
+    The proposition true at the arrow to $o$ alone is admitted, since the extension there is
+    unrestricted, and it is an atom, being true at a single arrow.
+- id: no-join-of-shrinking-cosets
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: free
+  fails: [countable-boolean-completeness-t]
+  text: >-
+    For $n\ge1$ let $x_n\in H$ have first term $1/(n+1)$ and all other terms $0$. The $x_n$
+    lie in different cosets of $K_0$. Let $q_n$ be true at the delays in $x_n+K_n$, which are
+    all positive, and false at the arrow to $o$. Every set of propositions is an actual
+    extension, so there is a property whose instances are the $q_n$, and it is countable. Let
+    $u$ be an upper bound. For some $k\ge1$, $u$ has the same truth value at any two delays
+    whose difference lies in $K_k$. For $n>k$, then, $u$ is true throughout $x_n+K_k$, which
+    properly includes $x_n+K_n$. Remove from $u$ the delays in $x_n+K_k$ that are not in
+    $x_n+K_n$, for one such $n$. The result has the same value at delays that differ by a
+    member of $K_n$, so it is admitted; it is still an upper bound, since the other $q_j$ lie
+    in other cosets of $K_0$; and it is strictly below $u$. So there is no least upper bound.
+meets:
+  codomain-intensions: >-
+    Such an assignment is constant on the loops at $w$, and the extension at the arrow to $o$
+    is unrestricted.
+  extensionally-full: >-
+    Any set of tuples at $w$ is the actual extension of an entity that has it at every loop;
+    at $o$ everything is admitted.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the
+    ones with finite extension at the target depends only on the target, so it is admitted.
+  fixed-infinite-individuals: >-
+    The individuals are the same countably infinite set at both objects, fixed by all arrows.
+  infinitely-many-individuals: >-
+    The individuals are countably infinite.
+  infinitely-many-individuals-everywhere: >-
+    The individuals are countably infinite at both objects.
+  dead-end-arrow: >-
+    The arrow to the sink $o$.
+  dead-end-arrows-everywhere: >-
+    From $w$, the arrow to the sink $o$; from $o$, its identity.
+  comparable-arrows-everywhere: >-
+    The delays are linearly ordered, and of two the greater is the smaller followed by their
+    difference. The arrow to $o$ factors through every arrow.
+  finitely-many-propositions-somewhere: >-
+    There are two propositions at $o$.
+  boundedly-many-propositions-somewhere: >-
+    At $o$, which sees only itself, there are two propositions.
+  fewer-propositions-after: >-
+    There are infinitely many propositions at $w$, and two at $o$, which sees only itself.
+  finitely-many-propositions-after-an-arrow: >-
+    The target $o$ of the exit has two propositions.
+  infinitely-many-propositions: >-
+    Each set of cosets of $K_0$ gives a proposition, true at the delays in those cosets.
+  real-number-structure-of-propositions-possible: >-
+    At $w$ itself: actual extensions are arbitrary, and each set of the infinitely many cosets
+    of $K_0$ gives a proposition.

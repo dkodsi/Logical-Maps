@@ -69,3 +69,20 @@ arguments:
   writeup: atomic-cohen-cuts
   text: The ordered atomic observations preserve the disagreement on arithmetic. No real-number structure
     is available for the analytical condition.
+- id: every-point-moves
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  choice: uses
+  fails:
+  - intensional-choice-r
+  text: >-
+    Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition true at the loops
+    that do not delete $a$ and false at the sink. Let $F$ hold at each loop of just the propositions
+    $L_a$, for all the index points $a$, and at the sink of the necessary proposition alone. It is
+    admitted, with empty pin, and necessarily has instances. Suppose that $G$ entails $F$ and
+    necessarily has exactly one instance. Let the finite set $N$ pin $G$, and let $h$ be a loop that
+    deletes every member of $N$. After $h$ the pin of $G$ is empty, so its extension is unchanged by
+    the colour-preserving permutations of the index points that belong to the loops. The one
+    instance of $G$ after $h$ is some $L_a$. But one of these permutations moves $a$ to another
+    point $b$ of the same run, by a translation, so $L_b$ is an instance of $G$ too, and it is
+    distinct from $L_a$, because some loop deletes one of the two points and not the other.

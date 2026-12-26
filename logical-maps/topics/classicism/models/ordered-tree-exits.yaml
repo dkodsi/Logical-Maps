@@ -45,6 +45,26 @@ definition: >-
   many dividers and marks ([[pinning]]). The model is evaluated at $W$. Relational constants
   denote the top element of their types, and individual constants denote any individuals.
 sigma_scope: any Σ
+meets:
+  extensionally-full: >-
+    An entity with the same extension at every arrow to a given object needs no pin.
+  codomain-intensions: >-
+    Such an entity needs no pin.
+  fixed-infinite-individuals: >-
+    The same countably infinite set at every object, fixed by every arrow.
+  infinitely-many-individuals: >-
+    The same countably infinite set at every object.
+  infinitely-many-individuals-everywhere: >-
+    The same countably infinite set at every object.
+  infinitely-many-propositions: >-
+    For each of infinitely many marks, the proposition that the arrow fixes it.
+  finitely-many-propositions-somewhere: >-
+    There are two at $o$.
+  boundedly-many-propositions-somewhere: >-
+    There are two at $o$, whose only loop is its identity.
+  fewer-propositions-after: >-
+    With $n=3$: there are two propositions at $o$, which leads nowhere else, and infinitely many at
+    the evaluation object.
 arguments:
 - id: construction
   choice: uses
@@ -60,3 +80,11 @@ arguments:
   text: Compare witnesses along the dense classes of marked exits. The order of the exits permits the
     necessary Barcan and McKinsey arguments while the marks defeat one of the necessity comparisons
     at the entrance.
+- id: arrow-to-the-sink
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-26'
+  fails: [atomlessness]
+  text: >-
+    The proposition true at the arrow from $W$ to $o$ and at no other is admitted, since the
+    extension at that arrow is arbitrary. It is an atom.

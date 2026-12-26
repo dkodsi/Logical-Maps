@@ -27,12 +27,20 @@ group: settling-words
 settings:
   construction:
     text: >-
-      Here an arrow is a pair $(b,u)$ of a coefficient $b\in\{0,1\}$ and a word $u$ over a
-      countably infinite alphabet; words are concatenated and the coefficient of a composite
+      Here an arrow is a pair $(b,u)$ of a coefficient $b\in\{0,1\}$ and a word $u$ over an
+      infinite alphabet that has a letter for each sentence, and is countable if Σ is; words
+      are concatenated and the coefficient of a composite
       is the smaller of the two. Settling is required separately for each coefficient: along
       every infinite sequence of letters there is a finite word after which the extension
       depends only on the coefficient.
-sigma_scope: Σ consisting of a single propositional constant
+sigma_scope: any Σ
+meets:
+  identity-singletons: >-
+    The proposition true at $(1,\text{empty word})$ only is false after any letter, at both
+    coefficients, so it settles.
+  unique-retractions-everywhere: >-
+    Lengths of words add, and a composite has coefficient $1$ only if both factors do. So only
+    the identity has a left inverse, namely itself.
 arguments:
 - id: construction
   choice: uses
