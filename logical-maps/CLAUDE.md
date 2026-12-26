@@ -61,8 +61,11 @@ and reports unless it is asked for by name.
   `data.json`, write-ups, and downloadable topic files. The viewer's payload (the page and
   `build/<topic>/data.json`) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
-  change the two together. The bundle's `data.json` is not encoded. When the encoded payload
-  would still exceed `VIEWER_PAYLOAD_TARGET` (20 MiB), `truncate_rankings` cuts the stored
+  change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
+  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python). The
+  bundle's `data.json` is not encoded, but gives a shared argument's text only on the argument
+  itself, as `MAP.md` does. When the encoded payload
+  would still exceed the target, `truncate_rankings` cuts the stored
   rankings first, every report to one common rank: whole above it, and below it only the core
   questions, model checks, recorded conjectures and the first thirty rows among each category's
   and each named view's principles. A cut report is marked `truncated`; a list in the viewer

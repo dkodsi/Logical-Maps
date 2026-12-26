@@ -2190,6 +2190,7 @@ def published_items(payload: dict):
     date in its list, an argument of a model's own the n-th with its date and verdicts. It reads
     the payload as the viewer receives it or before its encoding, of any age."""
     import hashlib
+    payload = restore_repeats(payload)
     shared = payload.get("shared_arguments") or []
 
     def nth(seen: dict, key: str) -> str:
@@ -3648,9 +3649,23 @@ def paper_references_md(item: dict, data: dict, prefix: str = "") -> str:
 
 
 def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid}]({wid}.html)",
-                prefix: str = "../") -> list[str]:
+                prefix: str = "../", given: dict | None = None) -> list[str]:
     """Markdown for a model in the argument format: its construction's standing, then each argument
-    with the verdicts it settles and its reasons. A companion shows its conjectured arguments."""
+    with the verdicts it settles and its reasons. A companion shows its conjectured arguments.
+    `given` maps each long text already printed in the document to the place that gives it: such
+    a text is cited, not repeated, and those printed here are added to it."""
+    def once(text: str, here: str) -> str:
+        if given is None or len(text) < 200:
+            return text
+        if text in given:
+            return f"[As given under {given[text]}.]"
+        given[text] = here
+        return text
+    def conditions(a: dict) -> list[str]:
+        flat = lambda x: " ".join(str(x or "").split())
+        return [f"It requires that {once(flat(c.get('text')), 'the same condition of ' + chr(96) + item['id'] + chr(96))} "
+                f"Here: {once(flat(c.get('reason')), chr(96) + item['id'] + chr(96))}" for c in a.get("conditions") or []]
+
     names = {FALSE: "⊥", **{p["id"]: p["name"] for p in data["principles"]}}
     papers = {p["id"]: p for p in data.get("papers", [])}
     out = []
@@ -3674,7 +3689,7 @@ def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid
             w = a["withdrawn"]
             out += [f"*Withdrawn {w.get('date', '')}" + (f" by {w['by']}" if w.get("by") else "") + f": {w.get('reason', '')}*", ""]
         if (a.get("text") or "").strip():
-            out += [a["text"].strip(), ""]
+            out += [once(a["text"].strip(), f"`{item['id']}`"), ""]
         reasons = []
         if isinstance(a.get("source"), dict):
             paper = papers.get(a["source"].get("paper"), {})
@@ -3695,13 +3710,11 @@ def argument_md(item: dict, data: dict, level: int = 3, link=lambda wid: f"[{wid
             reasons.append(f"Provenance: `provenance/{a['provenance']}.yaml`.")
         if a.get("general"):
             reasons.append(f"General argument `arguments/{a['general']}`.")
-            reasons += [f"It requires that {' '.join(str(c.get('text', '')).split())} Here: {' '.join(str(c.get('reason') or '').split())}"
-                        for c in a.get("conditions") or []]
+            reasons += conditions(a)
         elif a.get("group"):
             group = next((g for g in data.get("groups", []) if g.get("id") == a["group"]), {})
             reasons.append(f"From the group *{group.get('name', a['group'])}*, shared argument `{a['group']}#{a.get('id')}`.")
-            reasons += [f"It requires that {' '.join(str(c.get('text', '')).split())} Here: {' '.join(str(c.get('reason') or '').split())}"
-                        for c in a.get("conditions") or []]
+            reasons += conditions(a)
         elif a.get("id"):
             reasons.append(f"Address: `{item.get('companion_of') or item['id']}#{a['id']}`.")
         reasons.append(f"By {_with_date(by, date)}." if by else f"{date}.")
@@ -4059,6 +4072,66 @@ def compact_viewer_payload(payload: dict) -> dict:
     return out
 
 
+# The parts of the viewer payload in which `share_repeats` stores a repeated value once.
+SHARED_VALUE_PARTS = ("models", "shared_arguments", "general_arguments", "groups", "conditions", "results", "principles")
+
+
+def share_repeats(payload: dict, shortest: int = 60) -> dict:
+    """The compact viewer payload with every string, list and object of SHARED_VALUE_PARTS that
+    occurs more than once, and is not shorter than `shortest` characters of JSON, stored once in
+    `shared_values` and cited as `{"$v": i}`. A stored value may cite only earlier ones.
+    `restore_repeats`, and `decodePayload` in viewer/template.html, undo it exactly. The input is
+    not modified."""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    parts = [k for k in SHARED_VALUE_PARTS if k in payload]
+    seen: dict[str, int] = {}
+
+    def count(x, top=False):
+        if not isinstance(x, (str, list, dict)):
+            return
+        if not top and len(k := dump(x)) >= shortest:
+            seen[k] = seen.get(k, 0) + 1
+            if seen[k] > 1:
+                return
+        for v in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            count(v)
+    for part in parts:
+        count(payload[part], top=True)
+    at: dict[str, int] = {}
+    values: list = []
+
+    def inside(x):
+        return {k: share(v) for k, v in x.items()} if isinstance(x, dict) else [share(v) for v in x] if isinstance(x, list) else x
+
+    def share(x):
+        if not isinstance(x, (str, list, dict)):
+            return x
+        if len(k := dump(x)) >= shortest and seen.get(k, 0) > 1:
+            if k not in at:
+                value = inside(x)   # its own parts first, so that it cites only earlier values
+                at[k] = len(values)
+                values.append(value)
+            return {"$v": at[k]}
+        return inside(x)
+    out = {**payload, **{part: inside(payload[part]) for part in parts}}
+    return {**out, "shared_values": values} if values else payload
+
+
+def restore_repeats(payload: dict) -> dict:
+    """`payload` as it was before `share_repeats`; any other payload is returned as it is."""
+    if "shared_values" not in payload:
+        return payload
+    values: list = []
+
+    def back(x):
+        if isinstance(x, dict):
+            return values[x["$v"]] if "$v" in x else {k: back(v) for k, v in x.items()}
+        return [back(v) for v in x] if isinstance(x, list) else x
+    for v in payload["shared_values"]:
+        values.append(back(v))
+    return {k: back(v) if k in SHARED_VALUE_PARTS else v for k, v in payload.items() if k != "shared_values"}
+
+
 def _lean_url_base(payload: dict) -> str | None:
     """The commit-pinned prefix of the payload's Lean links: the topic's `lean.source_url`
     template up to `{file}`, with the commit the links carry."""
@@ -4187,7 +4260,12 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
     lp = payload.get("lynchpins")
     if not (isinstance(lp, dict) and lp.get("reports")):
         return payload
-    size = lambda p: len(json.dumps(compact_viewer_payload(p), ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    length = lambda p: len(json.dumps(p, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if length(compact_viewer_payload(payload)) <= target:
+        return payload
+    # Everything but the rankings is the same at every cut, and is measured once.
+    rest = length(share_repeats(compact_viewer_payload({k: v for k, v in payload.items() if k != "lynchpins"})))
+    size = lambda p: rest + len(',"lynchpins":') + length(compact_viewer_payload({"lynchpins": p["lynchpins"]})["lynchpins"])
     if size(payload) <= target:
         return payload
     selections = _ranking_selections(payload)
@@ -4333,6 +4411,8 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     # Compact: the website host serves no file over 25 MiB, and indentation alone added half again.
     # The rankings of open questions are cut first when the page would still come too near it.
     viewer_payload = compact_viewer_payload(truncate_rankings(payload))
+    if len(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > VIEWER_PAYLOAD_TARGET:
+        viewer_payload = share_repeats(viewer_payload)
     (outdir / "data.json").write_text(_viewer_json(viewer_payload), encoding="utf-8")
     bundle_topic(topic_id, data=data, an=an, base=base)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
@@ -5406,6 +5486,19 @@ def bundle_map_md(topic_id: str, data: dict, an: dict) -> str:
     o += ["## 5. Models", "",
           "A model witnesses consistency, and so refutes every implication from what it satisfies "
           "to what it violates. Independence is never recorded directly; the model is the record.", ""]
+    given: dict[str, str] = {}   # each long text printed so far, and where: later uses cite it
+    shared = [(f"arguments/{a['id']}", "", a) for a in data.get("general_arguments", [])] \
+        + [(f"{g['id']}#{a.get('id')}", f" (group *{g.get('name', g['id'])}*)", a)
+           for g in data.get("groups", []) for a in g.get("arguments") or [] if (a.get("text") or "").strip()]
+    if shared:
+        o += ["### Shared arguments", "",
+              "Each is given to every model that meets its conditions. A model below that has one names it, "
+              "with the reason why each condition is met there.", ""]
+        for ref, whose, a in shared:
+            verdicts = [f"holds: {', '.join(label(x) for x in a['holds'])}"] if a.get("holds") else []
+            verdicts += [f"fails: {', '.join(label(x) for x in a['fails'])}"] if a.get("fails") else []
+            o += [f"#### `{ref}`{whose}", "", "; ".join(verdicts).capitalize() + ".", "", a["text"].strip(), ""]
+            given.setdefault(a["text"].strip(), f"`{ref}` in *Shared arguments*")
     for m in data["models"]:
         o += [f"### {m['name']} — `{m['id']}`", ""]
         if m.get("companion_of"):
@@ -5428,7 +5521,7 @@ def bundle_map_md(topic_id: str, data: dict, an: dict) -> str:
         if (m.get("definition") or "").strip():
             o += ["Definition.", "", m["definition"].strip(), ""]
         if "arguments" in m:
-            o += ["Arguments:", ""] + argument_md(m, data, 4, link=lambda wid: f"`writeups/{wid}.md`", prefix=f"topics/{topic_id}/")
+            o += ["Arguments:", ""] + argument_md(m, data, 4, link=lambda wid: f"`writeups/{wid}.md`", prefix=f"topics/{topic_id}/", given=given)
         if m.get("checks"):
             o += ["Executable checks: " + ", ".join(f"`{c}`" for c in m["checks"]) + ".", ""]
         if (m.get("notes") or "").strip() and not m.get("companion_of"):
@@ -5653,7 +5746,8 @@ def bundle_readme_md(topic_id: str, data: dict, an: dict) -> str:
          f"3. **`topics/{topic_id}/extraction.md`** — how the records were read out of the sources, "
          "which transcription decisions were made, and what was deliberately left out.",
          f"4. **`topics/{topic_id}/sources/`** — the original papers.", "",
-         "`data.json` holds the same records structured, if you would rather compute over them than "
+         "`data.json` holds the same records structured (a shared argument's text once, under `general_arguments` "
+         "or its group, and not on each model that has it), if you would rather compute over them than "
          "read them; `scripts.pmap.Engine` recomputes the derived verdicts.", "",
          "## Layout", "", "```",
          f"MAP.md OPEN-QUESTIONS.md      the map as prose",
@@ -5872,6 +5966,23 @@ def bundle_agents_md(topic_id: str, data: dict) -> str:
     ]) + "\n"
 
 
+def cite_shared_arguments(payload: dict) -> dict:
+    """The bundle's records, with the text and revisions of a shared argument given only on the
+    argument itself, under `general_arguments` or its group. A model's copy that differs keeps its
+    own; every copy keeps its verdicts, its conditions' reasons, and the ids that lead to the text."""
+    source = {("general", a["id"]): a for a in payload.get("general_arguments") or []}
+    source |= {(g["id"], a.get("id")): a for g in payload.get("groups") or [] for a in g.get("arguments") or [] if isinstance(a, dict)}
+    for m in payload.get("models") or []:
+        for i, a in enumerate(m.get("arguments") or []):
+            if not isinstance(a, dict):
+                continue
+            of = source.get(("general", a["general"]) if a.get("general") else (a.get("group"), a.get("id")))
+            if of is None or of is a:
+                continue
+            m["arguments"][i] = {k: v for k, v in a.items() if not (k in ("text", "revisions", "notes") and v and v == of.get(k))}
+    return payload
+
+
 def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = None, base: dict | None = None) -> Path:
     """Write build/<topic>/<topic>-map.zip — a self-contained working copy. A build passes its data,
     analysis and export so that nothing is analysed or ranked a second time."""
@@ -5912,7 +6023,7 @@ def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = N
         (root / "MAP.md").write_text(bundle_map_md(topic_id, data, an), encoding="utf-8")
         (root / "OPEN-QUESTIONS.md").write_text(bundle_open_md(topic_id, data, an, lynch), encoding="utf-8")
         (root / "data.json").write_text(json.dumps(
-            enriched_payload(topic_id, {"json": "data.json"}, base=base),
+            cite_shared_arguments(enriched_payload(topic_id, {"json": "data.json"}, base=base)),
             indent=1, ensure_ascii=False), encoding="utf-8")
         (root / "Makefile").write_text(
             "PY ?= python3\n.PHONY: validate status build checks lean\n"
@@ -6753,6 +6864,13 @@ def selftest():
     assert len(kept) < n and [r["rank"] for r in rep["rows"]] == sorted(kept) and [r["auto_rank"] for r in rep["auto"]] == sorted(r["auto_rank"] for r in rep["rows"])
     assert "auto" not in compact_viewer_payload(small)["lynchpins"]["reports"][0], "the cut rows still rebuild the automatic conjectures"
     assert len(synth) == n and "truncated" not in big["lynchpins"]["reports"][0], "the input is not modified"
+    # Repeated values are stored once and restored exactly, nested ones included.
+    long = "A reason long enough to be worth storing once, however many models it is given for."
+    rep = {"text": long, "conditions": [{"reason": long, "n": 1}]}
+    twice = {"topic": {"id": "t"}, "models": [{"id": "m", "a": [rep]}, {"id": "n", "a": [rep, long]}, {"id": "o", "a": None}], "progress": [long, long]}
+    once = share_repeats(twice)
+    assert json.dumps(once).count(long) == 3 and restore_repeats(once) == twice, "stored once, outside the parts not shared"
+    assert share_repeats(big) is big and restore_repeats(big) is big, "nothing repeated, nothing changed"
     # What the Changes tab dates has a key that names it across builds, encoded or not, and gets the
     # day the publication ledger first saw it, or the build's day when the ledger has not seen it.
     own = {"holds": ["p"], "date": "2026-01-02", "text": "T", "revisions": [{"date": "2026-01-03", "note": "n"}]}

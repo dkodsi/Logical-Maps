@@ -1124,8 +1124,25 @@ function restoreLeanUrls(D) {
   };
   walk(D);
 }
+// A value that occurs more than once is stored once in `shared_values`, where it may cite only
+// earlier ones, and cited as {"$v": i}. Each use gets its own copy, as if it had been written out.
+function restoreRepeats(D) {
+  const stored = D.shared_values;
+  if (!stored) return;
+  const back = x => {
+    if (!x || typeof x !== 'object') return x;
+    if (x.$v !== undefined) return back(stored[x.$v]);
+    if (Array.isArray(x)) return x.map(back);
+    const out = {};
+    for (const k in x) out[k] = back(x[k]);
+    return out;
+  };
+  for (const k in D) if (k !== 'shared_values' && D[k] && typeof D[k] === 'object') D[k] = back(D[k]);
+  delete D.shared_values;
+}
 (function decodePayload(D) {
   if (!D) return;
+  restoreRepeats(D);
   decodeLynchpins(D.lynchpins);
   restoreLeanUrls(D);
   delete D.lean_url_base;
