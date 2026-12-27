@@ -84,20 +84,17 @@ meets:
   countable-parts-of-infinite-extensions: >-
     No symmetry is imposed, so the entity with the same extension at every arrow to $W$ is admitted, and
     every set of tuples is an actual extension.
+  comparable-cuts: >-
+    The cut at $n\le m$ with output $z$ is the cut at $m$ followed by the cut at $n$ with output $z$.
+  pins-recovered-at-w: Pins are finite, and there is a cut at every number.
 arguments:
   - id: cuts
     choice: uses
     holds:
-      - necessary-modal-dot-three
       - necessary-mckinsey
-    fails:
-      - five-implies-two-hat-necessity
     writeup: paired-prefix-cuts
     text: >-
-      Any two arrows from one source are comparable by factorization. Every arrow can be followed by a
-      visit to the terminal. At the inclusion the singleton can defeat two hats. Every pinned proposition
-      of the source can still be recognized by a test excluding dependence on that singleton. Apply Barcan
-      for 5-necessity to this test.
+      Every arrow can be followed by the arrow to the sink, where every proposition is settled.
   - id: rigidity-at-the-idempotent-cut
     by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'

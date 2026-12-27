@@ -89,6 +89,14 @@ parameters:
           every relational entity has a further independent component, an entity of the model [[stone-retract]]
           at its root, which no entrance or return changes. A proposition is necessary when it is necessary
           in the retraction and its component is top.
+      complete:
+        label: complete atomless algebra
+        text: >-
+          Nothing is added to the retraction, but there is one individual at each stage, and the ultrafilter is
+          replaced by a filter. Let $L$ be the algebra of regular open subsets of Cantor space, or any complete
+          Boolean algebra without atoms, and take as entrance indices the points of its Stone space. Some homomorphism
+          from the algebra of all sets of indices onto $L$ exists; the sets that it takes to the top element of $L$ form the
+          filter.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -111,6 +119,8 @@ sources:
     OpenAI Codex, prompted by Daniel Kodsi, Symmetries of the stack and retraction, 25 December 2026.
   - >-
     OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Inverse images on the stack, 26 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Retraction with a complete atomless quotient, 26 December 2026.
+  - Roman Sikorski, homomorphism extension theorem, Annales de la Société Polonaise de Mathématique 21 (1948), 332–335.
 source_names:
   - Codex via Kodsi, 24 Dec
   - Codex via Kodsi, 26 Nov
@@ -119,6 +129,8 @@ source_names:
   - Astra via Kodsi, 25 Dec
   - Codex via Kodsi, 25 Dec
   - New R-to-T via Kodsi, 26 Dec
+  - Astra via Kodsi, 26 Dec
+  - Sikorski
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -129,7 +141,8 @@ purpose: >-
   and Finite Weak Rigidity necessary. The return recovers every root entity, so functions can be represented
   even where, as in the variants with symmetries, no choice of values can be. With reversible moves distinctness
   is also necessary, though no transversal for coextensive properties exists. The variant attached to
-  [[stone-retract]] tests Rigid Power.
+  [[stone-retract]] tests Rigid Power. With a suitable filter in place of the ultrafilter Boolean
+  Completeness is still necessary at type $t$, but Atomicity fails there.
 sigma_scope: any Σ
 definition: >-
   {{construction}}
@@ -145,8 +158,9 @@ meets:
       construction:
         - reversible
         - stone-exit
+        - complete
     text: >-
-      In these two versions there is one individual at each stage; in the version with a Stone exit this
+      In these versions there is one individual at each stage; in the version with a Stone exit this
       includes the stages of [[stone-retract]].
   dead-end-arrows-everywhere:
     when:
@@ -178,30 +192,37 @@ meets:
       construction:
         - swaps
         - reversible
+        - complete
     text: >-
       At every stage every set of tuples that has a finite support, or in the reversible version the kind
       of support required there, is the actual extension of some entity, and identity is literal. The
       set of the properties with finite extension is fixed by every symmetry, so some entity has it as
       its extension.
+      In the version with a complete atomless algebra: every set of tuples is an actual extension, and identity is literal.
   infinitely-many-individuals-everywhere:
     when:
       construction: swaps
     text: The individuals at both stages are one unpaired point and infinitely many pairs.
   infinitely-many-propositions-everywhere:
     when:
-      construction: reversible
+      construction:
+        - reversible
+        - complete
     text: >-
       At the later stage the extensions after the finite sequences of moves $H_j$ and $J$ are independent,
       up to the filter, so for example the propositions true exactly after $k$ returns $J$, for different
       $k$, are different. At the root, fix a block $b$. For each place $c$ in the order of its loops there
       is a proposition false at present that some loops at places below $c$ make true and that every loop
       at $c$ or above leaves unchanged. These are different for different $c$.
+      In the version with a complete atomless algebra: the propositions at the root
+      form the product of the two-element algebra and $L$, which is infinite, and at the site there are more.
   full-actual-extensions-everywhere:
     when:
       construction:
         - plain
         - fixed
         - growing
+        - complete
     text: >-
       The extensions at the root and at the later stage are arbitrary sets of tuples (in a growing construction,
       of the domains of the size in question).
@@ -211,6 +232,7 @@ meets:
         - plain
         - fixed
         - growing
+        - complete
     text: >-
       For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
       target.
@@ -232,11 +254,33 @@ meets:
       at the $n$th site and $T$ omits $x$ after the return. When there is a Stone exit both are top there.
   recovering-returns:
     when:
-      construction: plain
+      construction:
+        - plain
+        - complete
     text: >-
       The root is that of [[reduced-power-retraction]] with a free ultrafilter in place of the filter
       of cofinite sets. Any extensions are admitted, and nothing but the return leads from a site.
+      In the version with a complete atomless algebra: only the filter differs.
   pure-named-constant: Every relational constant denotes the top element of its type.
+  pure-names:
+    when:
+      construction: complete
+    text: Every relational constant denotes the top element of its type, and there is one individual.
+  actual-world-regained-at-a-loss-everywhere:
+    when:
+      construction: complete
+    text: >-
+      At the root let $a$ be true there and false after every entrance. After an entrance the proposition true
+      there, with $\bot$ as its return coordinate, is impossible once the return has made $a$ true again. At the
+      site the proposition true there with $\bot$ as its return coordinate is false for good once it is false.
+  infinite-rigid-relation-somewhere:
+    when:
+      construction: complete
+    text: >-
+      At the site there are infinitely many properties of propositions with different extensions there and with
+      one and the same return coordinate $a$. Let $F$ hold of them at the site, and have as its return coordinate
+      the haecceity of $a$. Every move away from the site begins with the return, which takes each of its instances to
+      $a$. Every set of tuples at the site is an actual extension, among them the set of properties with a finite extension.
   countable-family-without-join-somewhere:
     when:
       construction:
@@ -262,11 +306,13 @@ meets:
         - fixed
         - growing
         - swaps
+        - complete
     text: >-
       The exact worlds are the stage itself and, at the later stage, the root reached by the return; with
       further moves $H_j$ and $J$ the same holds, the exact worlds being those reached by returns, with
       the root last. An entrance from the root is undone by the return to it. In the version `swaps`,
       an entity with one tuple at one exact world has the support of that tuple.
+      In the version with a complete atomless algebra: as in the plain version; the reason does not depend on the filter.
   supported-extensions-in-agreeing-universes:
     when:
       construction:
@@ -274,6 +320,7 @@ meets:
         - fixed
         - growing
         - swaps
+        - complete
     text: >-
       All entities of the described kind are admitted, so at both stages every set of tuples is an actual
       extension, and the group is trivial; in the setting with exchanged pairs the group is that of the
@@ -294,12 +341,32 @@ meets:
         - growing
         - swaps
         - reversible
+        - complete
     text: >-
       From the root every world seen can return, and any loops at the root are invertible. At the later
       stage a world after $m$ unmatched returns $J$ (if there are any) sees almost all worlds after at
       least $m$ of them, and every world there sees the root and what lies beyond it; two worlds beyond
       the root see each other's futures by returning to it.
+      In the version with a complete atomless algebra: a proposition of the root that is necessary at the site
+      after a set of entrances that is not negligible is necessary after the return, and so is the top element.
 arguments:
+  - id: complete
+    when:
+      construction: complete
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-boolean-completeness-t
+    fails:
+      - atomicity-t
+    writeup: ultrafilter-stack
+    text: >-
+      Functional Choice is proved as in the plain version: the return recovers each input, and the filter laws
+      suffice. A proposition of the root is given by a truth value there and the member of $L$ to which the set of entrances
+      after which it is true is taken; so the propositions form the product of the two-element algebra and $L$. At the site
+      there is one more truth value. These algebras are complete, and the one at the root has no atom among the propositions false at the root.
   - id: return
     when:
       construction:

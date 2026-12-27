@@ -74,6 +74,15 @@ parameters:
           is taken modulo a free ultrafilter on the length of $F$. There is a site for each $F$. An entity
           there is any extension with a root value that is unchanged by translations vanishing on $F$.
           Extensions at the root are read at the zero sequence.
+      constant-tail:
+        label: labels with a constant tail
+        text: >-
+          There is one individual, and there is a site $S_n$ for each positive integer $n$. The labels are the natural numbers, and an entity
+          of the root is any extension there together with an extension $Y_{a,n}$ at $S_n$ for each label $a<n$. For some $k$, which may depend on the
+          entity but not on $n$, the extensions $Y_{a,n}$ for $k\le a<n$ must all be the same. Two such arrays are identified when, for each $a$, they agree for
+          almost all $n$ according to a free ultrafilter; so there is an entrance to $S_n$ for each $a<n$, and it is for each label separately that necessity
+          is tested at almost all $n$. An entity of $S_n$ is any extension there with a root entity
+          for which some $k\le n$ will serve.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
@@ -84,8 +93,10 @@ sources:
   - >-
     OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Finite entrances and returns, Possibility+ with
     restricted rigidity and comprehension, and Rigidity under returns, 26 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite scalar entrances with unrestricted extensions, 26 December 2026.
 source_names:
   - New R-to-T via Kodsi, 26 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -97,7 +108,8 @@ purpose: >-
   at the root is also possible after an entrance; but each site has only finitely many entities of one
   chosen type, so the Axiom of Infinity holds at the root and is not necessary. With finite sets of individuals
   the root also has Functional Choice; with finite sets of labels the failure moves to type $t$; with
-  translations the root is moreover atomless.
+  translations the root is moreover atomless. With labels whose tail is constant Mathematical Possibilism holds
+  as well, and Plenitude fails.
 definition: >-
   {{construction}}
 meets:
@@ -106,7 +118,9 @@ meets:
       construction:
         - labels
         - translations
-    text: There is one individual at every stage.
+        - constant-tail
+    text: >-
+      There is one individual at every stage.
   boundedly-many-propositions:
     when:
       construction: individuals
@@ -120,7 +134,9 @@ meets:
     text: There are four propositions at the root and eight at each site.
   actual-world-regained-at-a-loss-everywhere:
     when:
-      construction: individuals
+      construction:
+        - individuals
+        - constant-tail
     text: >-
       At the root let $a$ be true there and empty at every site. At a site let $v$ be true in every part
       that belongs to the site and empty in the part that is an entity of the root. The return is the
@@ -128,7 +144,9 @@ meets:
       true there and empty in the part that is an entity of the root; once false, it stays false.
   undivided-actual-world-everywhere:
     when:
-      construction: individuals
+      construction:
+        - individuals
+        - constant-tail
     text: >-
       At the root let $a$ be true there and empty at every site. After an entrance it is true again only
       after a return, and every return gives back the same root entity, so no proposition is true after
@@ -139,6 +157,7 @@ meets:
       construction:
         - individuals
         - translations
+        - constant-tail
     text: >-
       The extensions at the root and at the sites are arbitrary sets of tuples. (In the version with translations,
       let the extension not depend on the binary sequence.)
@@ -147,9 +166,11 @@ meets:
       construction:
         - individuals
         - translations
+        - constant-tail
     text: >-
       For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
       target. It is the same after every translation.
+      (With constant tails, the same at every label.)
   omission-with-returns-here:
     when:
       construction: individuals
@@ -177,6 +198,18 @@ meets:
       of loops is trivial. Transport along the return is not one-to-one or onto in general, and need not
       be.
   pure-named-constant: Every relational constant denotes the top element of its type.
+  pure-names:
+    when:
+      construction: constant-tail
+    text: Every relational constant denotes the top element of its type, and there is one individual.
+  infinitely-many-propositions:
+    when:
+      construction: constant-tail
+    text: For each label $a$, the proposition true after just the entrances with label $a$.
+  finite-extension-properties-at-evaluation:
+    when:
+      construction: constant-tail
+    text: Every set of tuples is an actual extension, and identity is literal.
   finite-propositions-boolean:
     when:
       construction: individuals
@@ -193,9 +226,9 @@ meets:
   supported-extensions-in-agreeing-universes: >-
     Take the universe at the root and at the sites, and an ultrapower of it, which has the same analytical
     truths, at the ultrapowers to which entrances lead. An entity of a site has any extension there, so
-    the group is trivial at the sites. At the root it is trivial also in the first and third settings,
-    where every set of tuples is an actual extension (in the third the table may have it at every sequence).
-    In the setting with labels it is, at the root, the group of permutations of $A$, with the subgroups
+    the group is trivial at the sites. At the root it is trivial also with finite individuals, with translations and with a constant tail,
+    where every set of tuples is an actual extension (with translations the table may have it at every sequence).
+    In the setting `labels` it is, at the root, the group of permutations of $A$, with the subgroups
     fixing finitely many labels: a set with such a support is an actual extension.
   nested-futures-everywhere: >-
     From the root every world seen can return. From a site one sees the site itself and, by the return,
@@ -205,6 +238,29 @@ meets:
     The relation holds there, and after any loop, of the entities of the site with root value $x$; at
     the root and beyond, of the images of $x$ alone. Extensions at the site are arbitrary.
 arguments:
+  - id: constant-tail
+    when:
+      construction: constant-tail
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - distinctness-necessary-r
+      - forcing-possibilism
+      - gallin-extensional-comprehension-r
+      - necessary-atomicity-r
+    fails:
+      - necessary-axiom-of-infinity-t
+    writeup: finite-label-rows
+    text: >-
+      The return restores every root entity, so distinct ones remain distinct. *Gallin's comprehension principle*: given an extension $X$ at
+      the root, let a relation hold at each site of the tuples whose return belongs to $X$; the array is the same for all
+      labels. *Mathematical Possibilism*: with one individual, and with every set of tuples an actual extension at the root, every small
+      complete Boolean algebra is finite. One with $d$ atoms is represented by the propositions false except after entrances
+      with the first $d$ labels. *Atomicity*: entailment at the root is inclusion at the root and, for
+      each label, at almost all sites; so an entity with one tuple, either at the root or at almost all sites for one label, is an atom, and
+      every other entity has one of these below it. At a site there is one more extension. *The Axiom of Infinity at $t$* is false at $S_n$: a proposition
+      there is a truth value with a proposition of the root for which $n$ will serve, and that is given by $n+2$ truth values.
   - id: individuals
     when:
       construction: individuals

@@ -59,12 +59,14 @@ meets:
     are identified. The symmetries and the restrictions on tables do not affect these propositions, so
     the property that holds of just the $p$'s, and the pairing with numerals, continued unchanged wherever
     those restrictions require, are admitted.
+  two-index-test: By the construction; one marker lists the supports of all the $b_n$.
+  two-index-test-everywhere: There is only one object.
+  markers-and-cuts: By definition. There are no exits.
 arguments:
   - id: construction
     choice: uses
     holds:
       - necessary-grz
-      - necessary-finite-weak-inextensibility-r
       - necessary-axiom-of-infinity-t
       - necessary-axiom-of-infinity-e
       - necessity-of-second-order-analysis
@@ -72,15 +74,8 @@ arguments:
       - necessary-atoms-are-strong-atoms-r
       - logical-necessity-r
       - necessary-atomlessness
-    fails:
-      - relational-choice-r
-      - analytic-necessitism
-      - countable-boolean-completeness-t
-      - modal-dot-two
-      - transversal-r
-      - intensional-choice-r
     writeup: ordinal-resets
     text: >-
       Each effective move lowers a state height or changes the finite marker information. The resulting
-      settlement test gives Grz. A common bound for a countable collection of heights permits the two-priority
-      omission test. Independent marker translations obstruct choice.
+      settlement test gives Grz. For Logical Necessity, a reset realizes, all at once, an assignment that makes a given
+      satisfiable sentence true.

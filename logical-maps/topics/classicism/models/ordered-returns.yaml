@@ -1,6 +1,6 @@
 id: ordered-returns
 name: Exact returns with a linearly ordered future
-group: suffixes-and-returns
+group: forests-returning-to-a-root
 settings:
   blocks: iterated
 parameters:
@@ -110,6 +110,8 @@ meets:
       if a class has each member below it from some index on, then it has them all below it from the supremum
       of these countably many indices on. Actual extensions are arbitrary, so the numerals are the extension
       of a property.
+  exact-lifts: >-
+    Extensions at an initial part of the line can be added to any later part of a table, and any sequence of extensions that represents an entity of $H$ can be used as part of a table. With repeated blocks, use the required part at the time in question, and before that entries that do not matter.
 arguments:
   - id: construction
     when:
@@ -245,9 +247,8 @@ arguments:
     choice: uses
     writeup: ordered-returns
     text: >-
-      Any prescribed suffix or forecast lifts at the evaluation point. In a single block compare observations
+      In a single block compare observations
       by the suffix order, and across blocks by parent returns. Repeat a fixed well-order for each target.
     holds:
-      - barcan-r
       - necessary-modal-dot-three
       - modal-well-ordering-r

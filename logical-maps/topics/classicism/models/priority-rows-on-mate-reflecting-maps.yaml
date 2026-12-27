@@ -49,6 +49,23 @@ parameters:
           $\gamma\circ h$ must be the image under $\gamma$ of the set at that word and $h$. The set $D$
           is countable. The individuals are its points, and an arrow moves them by its function. Relational
           constants denote top, and individual constants denote $s$.
+      directed:
+        label: directed edges, with a second object
+        text: >-
+          The pairs singled out are ordered: they are the edges of a directed graph on the points, and a function may send
+          two points to the ends of an edge only if there was an edge from the first to the second. No edge
+          begins or ends at $s$. The main object is $W$, where the other points form the countable random
+          directed graph: given finitely many of them, another can be found with any desired edges to and
+          from each. There is a second object $V$, whose points are those of $W$ and infinitely many
+          *dead ends*, from which no edge begins; given finitely many points of $V$, there is again another from which there
+          are edges to any desired ones among them, and which has any desired edges from those that are not dead ends. The
+          functions from $W$ to $V$, from $V$ to $W$, and from each to itself are all those that obey the rule on
+          edges and fix $s$. The individuals at each object are its points, and an arrow moves them by its function. The letters $(i,n)$ have
+          countable ordinals $i$ as priorities; a word has the effect of its first letter of least priority;
+          a table is constant above some priority; and two tables give the same entity when they agree
+          at the empty word and, for each $i$, at $(i,n)$ for almost all $n$ according to an ultrafilter,
+          in each case for all functions at once. There is no other restriction. Relational constants
+          denote top, and individual constants denote $s$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -71,11 +88,15 @@ sources:
   - >-
     OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Terminal exits on paired priorities, 25 December
     2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite inextensibility with directed graphs and priority rows,
+    26 December 2026.
 source_names:
   - Codex via Kodsi, 25 Dec
   - Codex via Kodsi, 24 Dec
   - Astra via Kodsi, 13 Dec
   - Codex (New R-to-T) via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -85,11 +106,13 @@ purpose: >-
   move paired and unpaired points. Designed to show that □Finite Weak Rigidity does not imply Finite Inextensibility,
   here together with □Boolean Completeness (type t). The variant with Henkin exits has Possibility+ (signature
   Σ) as well, and the one with finite sinks has Arithmetic Necessitism and Mathematical Possibilism.
+  The variant with directed edges separates the other way round: there □Finite Inextensibility holds, and two-hat
+  necessity implies ND-necessity, while Finite Weak Rigidity and Tame Rigidity fail.
 sigma_scope: any Σ
 definition: >-
-  The points form a set $D$ that consists of infinitely many *unpaired* points and infinitely many disjoint
-  pairs; these are the pairs singled out. One of the unpaired points is called $s$, and every function
-  $h\colon D\to D$ must satisfy $h(s)=s$.
+  Except in the version with directed edges, the points form a set $D$ that consists of infinitely many *unpaired* points and infinitely many disjoint
+  pairs; these are the pairs singled out. In every version one of the unpaired points is called $s$, and every function
+  $h$ must satisfy $h(s)=s$.
 
 
   {{construction}}
@@ -97,6 +120,16 @@ definition: >-
 
   The evaluation point is the identity at the main object.
 meets:
+  full-actual-extensions-everywhere:
+    when: {construction: directed}
+    text: >-
+      Any set of tuples at an object is the actual extension of an entity: one with the same extension at
+      every arrow to that object.
+  uniform-well-orders:
+    when: {construction: directed}
+    text: >-
+      Choose a well-order of the entities of each of the two objects. The table that assigns to each arrow
+      the one chosen for its target is pinned by the empty set.
   one-individual:
     when:
       construction: terminals
@@ -114,21 +147,23 @@ meets:
       The main object has an exit to a full one-world model, which sees only itself, and at that model
       the identity is such an arrow. The exits are never omitted in testing necessity.
   finite-extension-properties-everywhere:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       The set of properties with finite actual extension is fixed by all the symmetries, so at every object
       it is an actual extension; singletons are actual extensions, so identity is literal.
+      With directed edges: every set of tuples is an actual extension at both objects, and identity is
+      literal.
   infinitely-many-individuals-everywhere:
-    when:
-      construction: homogeneous
-    text: There is one object, whose individuals are the points of the infinite set $D$.
+    when: {construction: [homogeneous, directed]}
+    text: >-
+      There is one object, whose individuals are the points of the infinite set $D$.
+      With directed edges: each of the two objects has infinitely many points.
   infinitely-many-propositions-everywhere:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       Checked for tables compared in almost all columns: for each priority, the proposition true at the
       letters of that priority only is not the same as any other of these.
+      With directed edges: the same propositions.
   no-atoms-anywhere:
     when:
       construction: homogeneous
@@ -139,12 +174,13 @@ meets:
       at which $p$ is still true. So $p$ is split by the proposition that $z$ goes to $s$, which every
       permutation of $D$ in question respects, since it fixes $s$.
   split-proposition:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       Checked for tables compared in almost all columns. Let $p$ be true at the priorities $(0,-n)$ for
       even natural numbers $n$, and false at all others, whatever the function. Whatever has happened,
       a letter of low enough priority $(0,-n)$ makes $p$ true, and another makes it false.
+      With directed edges: take the proposition true at the arrows to $V$; there are arrows
+      from each object to both.
   full-continuum-everywhere:
     when:
       construction:
@@ -176,10 +212,7 @@ meets:
       different from $s$: a permutation of the kind the tables must respect. It exchanges the propositions
       that $a$, or $b$, is sent to $s$.
   pure-named-constant:
-    when:
-      construction:
-        - homogeneous
-        - terminals
+    when: {construction: [homogeneous, terminals, directed]}
     text: Every relational constant denotes the top element of its type.
   countable-family-without-join:
     when:
@@ -204,10 +237,7 @@ meets:
       Take the arrows to two of the exits. Each leads to an extensionalist sink, whose only arrow is its
       identity, and an entity has an arbitrary component at each sink.
   supported-extensions-in-agreeing-universes:
-    when:
-      construction:
-        - homogeneous
-        - terminals
+    when: {construction: [homogeneous, terminals, directed]}
     text: >-
       Take the universe itself at each object. In the setting with sinks no symmetry is imposed, so a
       table with the same entry everywhere is admitted, and the sinks are full; the group is trivial.
@@ -216,33 +246,32 @@ meets:
       the priorities up to some bound and finitely many points. A set $E$ fixed by the subgroup for a
       bound and a finite $N$ is the actual extension of the table whose entry at a word and a function
       $h$ is $\gamma E$ when $h$ agrees on $N$ with such a permutation $\gamma$, and is empty otherwise.
+      With directed edges: the group is trivial, every set of tuples being an actual extension.
   finite-types-somewhere:
     when:
       construction: terminals
     text: >-
       The exits lead to copies of the full one-world model on one individual, where every type is finite.
   finite-extension-properties-at-evaluation:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       Identity is literal, and the actual extensions at the evaluation object are the sets of tuples with
       a support of the kind described; the symmetries preserve finiteness, so the set of properties with
       finite actual extension is one of them.
+      With directed edges: every set of tuples is an actual extension.
   infinitely-many-individuals:
-    when:
-      construction: homogeneous
-    text: The individuals are the points of the infinite set $D$.
+    when: {construction: [homogeneous, directed]}
+    text: >-
+      The individuals are the points of the infinite set $D$.
+      With directed edges: the points of $W$.
   infinitely-many-propositions:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       For each finite set of priorities there is the proposition true at the letters of just those priorities;
       it is fixed by the order automorphisms that leave alone everything up to the greatest of them.
+      With directed edges: the same propositions.
   real-number-structure-with-finite-rigidity:
-    when:
-      construction:
-        - homogeneous
-        - terminals
+    when: {construction: [homogeneous, terminals, directed]}
     text: >-
       The type is $t$. In the first setting take, for each set $A$ of natural numbers, the proposition
       true at the words with the effect of a letter of priority $(0,n)$ for some $n\in A$; it does not
@@ -251,17 +280,22 @@ meets:
       at just the sinks numbered by members of $A$. Every set of tuples of these propositions is an actual
       extension. Finite Rigidity follows from [[necessary-finite-weak-rigidity-r]], which is proved separately
       for this model.
+      With directed edges: take the propositions true at the words with the effect of a letter of priority
+      $n$ for some $n\in A$; every set of tuples of them is an actual extension. Finite Rigidity follows from
+      [[necessary-finite-inextensibility-r]].
   pure-truths-recur:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       There is only one object, and a closed pure sentence has the same truth value at every arrow.
+      With directed edges: from both objects there is an arrow to $W$.
   compatible-futures-everywhere:
-    when:
-      construction: homogeneous
+    when: {construction: [homogeneous, directed]}
     text: >-
       Any two arrows can be continued by the function sending every point to $s$ and the same letter of
       priority below both of theirs, and then have the same effect.
+      With directed edges: let $r$ send every point to the point $s$ of $W$. After any
+      word that counts for necessity, a letter of priority $0$ gives $p$ the value that it has at $(0,n)$ and $r$ for
+      almost all $n$ according to the ultrafilter; so at any two worlds the same one of $p$ and $\neg p$ is possible.
   truth-regained-after-losses:
     when:
       construction:
@@ -285,6 +319,35 @@ meets:
       The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The proposition true
       at one exit and false at another.
 arguments:
+  - id: directed
+    when: {construction: directed}
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-finite-inextensibility-r
+      - two-hat-implies-nd-necessity
+    fails:
+      - finite-weak-rigidity-r
+      - tame-rigidity-r
+    writeup: directed-sinks-and-priorities
+    text: >-
+      *Finite Inextensibility.* Let $F$ be weakly inextensible at $V$, with a finite pin $S$, and let
+      $b$ be a point outside $S$. Some point $a$ has an edge to $b$ and none to or from $S$. Take a dead
+      end $z$ outside $S$, and let $X$ hold of everything, except that at a function to $V$ that sends $z$ to $a$
+      it holds only of the tuples unchanged by sending $b$ to $s$. A function that sends $z$ to $a$ cannot send any point to
+      $b$ unless there was an edge from $z$ to that point, and there is none; so it takes every tuple to one of these, and $X$ necessarily holds of
+      everything. Since some such function fixes $S$, all the instances of $F$ depend on $S$ alone. A second relation, which
+      omits a different instance after each letter of some high priority, then shows that they are finite in number. If $F$
+      is inextensible at $W$ it is weakly inextensible at $V$, hence finite there, and some function back
+      to $W$ restores it. *Finite Weak Rigidity and Tame Rigidity fail*: at $W$ any $X$ that necessarily
+      holds of every individual holds of everything, because some point has edges both ways with every point of a pin of $X$ other than $s$
+      and so can be sent anywhere without changing $X$. So the property of being self-identical is weakly
+      rigid; it is infinite, and it is not rigid, since at $V$ it is not inextensible. *Two hats*: let $q$ be a
+      true proposition with pin $S$. Let $u$ say that some function back to $W$ would restore $S$ and
+      that no letter has occurred that affects $q$. Any finite part of the graph at $V$ can be copied at $W$;
+      so wherever $u$ is possible, $q$ is ND-possible, and whatever $q$ witnesses to be two-hat necessary,
+      $u$ witnesses to be ND-necessary.
   - id: universal-coordinates
     when:
       construction: henkin

@@ -81,6 +81,18 @@ meets:
     forgets the tag and leaves $b_n$ as it is. $X$ is top at the exit, and there the argument is that
     of [[ordinal-priority-cofinite-full]].
   pure-named-constant: Every relational constant denotes the top element of its type.
+  comparable-cuts: >-
+    Of two cuts the one of lesser index, or the plain one if the indices are the same, is the other followed by a copy of itself. When both are tagged and have the same index,
+    almost all tags are common to the two sets concerned; at such a tag either cut is the other followed by one with the output and target required.
+  pins-recovered-at-w:
+    when:
+      setting:
+        - paired
+        - full
+        - no-exit
+    text: >-
+      Pins are finite and bounds countable, and there is a plain cut at every countable ordinal; a table is not allowed to ignore a plain cut. Include in each pin the pair at the bound: an arrow that
+      keeps it distinct is a cut beyond the bound, or no cut. Nothing leads back from the exit, if there is one.
 arguments:
   - id: shared-construction
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -104,9 +116,8 @@ arguments:
       - self-atomicity-t
       - irrecoverability
     text: >-
-      Finite pins distinguish the singleton at the inclusion. The filtered copies allow omissions at two
-      sufficiently high thresholds, preserving Finite Weak Inextensibility. The plain ranks and the tagged
-      ranks give the comparison of possible continuations.
+      The tagged copies allow a different omission at each tag of a high cut, and a plain cut slightly lower forgets the tag; so
+      Finite Weak Inextensibility holds. For □.3 compare the plain and the tagged cuts by index.
   - id: case-paired-full-singleton
     when:
       setting:
@@ -188,33 +199,6 @@ arguments:
       after the first cut. So $q$ does not witness that $p$ is ND-necessary. *Later failure.* Every arrow
       out of $V$ can be followed by a plain cut to $W$, where by the argument for the settings evaluated
       at $W$ some 5-necessary proposition is not two-hat necessary.
-  - id: case-paired-full-no-exit
-    when:
-      setting:
-        - paired
-        - full
-        - no-exit
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-    date: '2026-12-24'
-    choice: uses
-    writeup: tagged-prefix-cuts
-    fails:
-      - five-implies-two-hat-necessity
-    text: >-
-      At $W$ let $Y$ be the property of propositions that holds of every proposition at $W$ and at the
-      exit, if there is one, and at $V$ holds of exactly the propositions that are determined without
-      reference to $*$. Not every proposition at $V$ has it: that $*$ goes to $*$ does not. So the proposition
-      $P$ that every proposition has $Y$ is false exactly at the arrows to $V$. *$P$ is 5-necessary.*
-      Let $z$ be a proposition at $W$, choose finitely many pairs that include its pin and a pair at or
-      above its bound, and let $q$ say that the arrow goes to $W$ or $V$ and fixes them. Then $q$ is true.
-      If $q$ is possible after an arrow, that arrow fixes those pairs, so the pin of the transported proposition
-      does not contain $*$, and it has $Y$. So $Yz$ is ND-necessary, and hence 5-necessary, for every
-      $z$; and the Barcan principle holds for 5-necessity. *$P$ is not two-hat necessary.* Let $q$ be
-      a true proposition at $W$, let $h:W\to V$ be the inclusion, and let $r$ be true at $V$. Choose $i$
-      above the pins and bounds of both. Follow $h$ by the plain cut at $i$ to $W$ with output $b_i$:
-      the composite agrees with the identity on the pin of $q$, so $q$ is true there. Following that by
-      the plain cut at $i$ to $V$ with output $*$ makes $r$ true again. So $q$ is ND-possible at $h$,
-      where $P$ is false.
   - id: case-paired-no-exit-singleton
     when:
       setting:
