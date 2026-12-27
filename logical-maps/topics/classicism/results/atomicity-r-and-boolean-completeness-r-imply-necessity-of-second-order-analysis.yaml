@@ -1,7 +1,7 @@
-id: atomicity-r-and-weak-rigid-comprehension-r-imply-necessity-of-second-order-analysis
+id: atomicity-r-and-boolean-completeness-r-imply-necessity-of-second-order-analysis
 premises:
 - atomicity-r
-- weak-rigid-comprehension-r
+- boolean-completeness-r
 conclusion: necessity-of-second-order-analysis
 status: proved
 certificate:
@@ -23,11 +23,15 @@ references:
     assumptions.
 proof: >-
   As for [[atomicity-r-and-countable-boolean-completeness-r-imply-necessity-of-analysis]], in whose write-up
-  this is proved too. Weak Rigid Comprehension supplies the least upper bounds used there for relations as
-  well as for properties of numbers: a weakly rigid relation is the least upper bound of the haecceities of
-  its instances.
+  this is proved too. Second-order sentences also quantify over relations of numbers and properties of
+  numbers. Boolean Completeness supplies the least upper bounds of haecceities that represent these.
 changes:
 - date: '2026-12-25'
   by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
   summary: >-
     Restated the proof in the object language, with no substantive change to the argument.
+- date: '2026-12-27'
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  summary: >-
+    Weakened the second premise from Weak Rigid Comprehension to Boolean Completeness, as Cian Dorr
+    suggested. The argument uses only the least upper bounds.

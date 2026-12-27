@@ -79,9 +79,6 @@ new choice function, because it need only give the right output for each input a
 of indices, which may depend on the input. There are only finitely many propositions at
 each object, although both analysis and CH change.
 
-See [[proofs|Proofs to read together]] for the complementary arguments, which derive
-one principle from another.
-
 ## Action models
 
 ::: definition {#action-model}

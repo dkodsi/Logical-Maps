@@ -1,10 +1,11 @@
 # Necessity of Analysis from Atomicity and joins of haecceities
 
 * Atomicity and Countable Boolean Completeness imply the Necessity of Analysis.
-* Atomicity, with either Boolean Completeness or Weak Rigid Comprehension, implies the Necessity of
-  Second-Order Analysis.
+* Atomicity and Boolean Completeness imply the Necessity of Second-Order Analysis.
 
-Bacon's proof uses Atomicity and □Rigid Comprehension. Here the second premise is not necessitated.
+Bacon's proof of the second uses Atomicity and □Rigid Comprehension. Here the second premise is not
+necessitated, and it is only [[weak-rigid-comprehension-r-implies-boolean-completeness-r|a consequence]]
+of Rigid Comprehension.
 
 **Strategy.** Fix a type $\sigma$ and put $N=\mathbb N_\sigma$ and $\nu=\nu_\sigma$. Each analytical sentence $A$
 has a translation $A^N$ about $N$ and properties of numbers. We show that if an atom $p$ entails
@@ -57,9 +58,7 @@ and $I^*_\sigma$ hold ([[potential-infinity-forms]]). Let $m,n$ range over numbe
 ## Reals
 
 For a property $X$ of numbers let $\hat X$ be the least upper bound of the haecceities of the numbers
-that have $X$. It exists by Countable Boolean Completeness. It also exists under Weak Rigid
-Comprehension: a weakly rigid property coextensive with $\lambda n\, .\,Nn\land Xn$ is an upper bound by
-weak persistence, and entails every upper bound by weak inextensibility. Least upper bounds are unique, so
+that have $X$. It exists by Countable Boolean Completeness. Least upper bounds are unique, so
 $\hat X$ is definable from $X$, and $\hat X=\hat Y$ if $X\equiv_N Y$.
 
 * (d) If $Xn$ then $p\le\hat Xn$, and if $\neg Xn$ then $p\le\neg\hat Xn$, for every number $n$. The first
@@ -99,8 +98,7 @@ For a sentence, (2) says that $A^N\leftrightarrow p\le A^N$, which is what we ne
 Let $u,v$ range over tuples of numbers and properties, of the sorts of a given relation variable. Write
 $u\equiv v$ when their numbers are identical and their properties agree on $N$, and $\hat u$ for $u$ with
 each property $X$ replaced by $\hat X$. For an invariant $R$ let $J_R$ be the least upper bound of the
-haecceities of the tuples $\hat v$ with $Rv$. It exists by Boolean Completeness, or by Weak Rigid
-Comprehension as before. Put
+haecceities of the tuples $\hat v$ with $Rv$. It exists by Boolean Completeness. Put
 $$
 \hat R:=\lambda u\, .\,\exists v\, .\,v\equiv u\land J_Rv ,
 $$

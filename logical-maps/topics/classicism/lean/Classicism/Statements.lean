@@ -1037,6 +1037,15 @@ def atomicity_r_and_atoms_are_strong_atoms_r_imply_strong_atomicity_r : Prop :=
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.AtomsAreStrongAtoms.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.StrongAtomicity.schemaIn
 
+/-- `atomicity-r-and-boolean-completeness-r-imply-necessity-of-second-order-analysis`
+
+Atomicity ∧ Boolean Completeness ⇒ Necessity of Second-Order Analysis -/
+def atomicity_r_and_boolean_completeness_r_imply_necessity_of_second_order_analysis : Prop :=
+  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Atomicity.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BooleanCompleteness.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfSecondOrderAnalysis)
+
 /-- `atomicity-r-and-countable-boolean-completeness-r-imply-necessity-of-analysis`
 
 Atomicity ∧ Countable Boolean Completeness ⇒ Necessity of Analysis -/
@@ -1045,15 +1054,6 @@ def atomicity_r_and_countable_boolean_completeness_r_imply_necessity_of_analysis
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Atomicity.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.CountableBooleanCompleteness.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfAnalysis)
-
-/-- `atomicity-r-and-weak-rigid-comprehension-r-imply-necessity-of-second-order-analysis`
-
-Atomicity ∧ Weak Rigid Comprehension ⇒ Necessity of Second-Order Analysis -/
-def atomicity_r_and_weak_rigid_comprehension_r_imply_necessity_of_second_order_analysis : Prop :=
-  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Atomicity.schemaIn →
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.WeakRigidComprehension.schemaIn →
-    Classicism.Meta.AxiomSet.Entails Ax (Classicism.Meta.AxiomSet.ofPure Classicism.Meta.AxiomSet.necessityOfSecondOrderAnalysis)
 
 /-- `atomicity-r-implies-atomicity-t`
 
