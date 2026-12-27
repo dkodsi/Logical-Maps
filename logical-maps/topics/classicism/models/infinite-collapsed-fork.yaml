@@ -89,7 +89,13 @@ arguments:
       - necessary-boolean-completeness-r
     fails:
       - infinity-t
-    writeup: potential-infinity-t-and-atoms-are-strong-atoms-t-imply-axiom-of-infinity-t
     text: >-
-      At the root there are just eight propositions. At the next point the distinct parallel arrows provide
-      arbitrarily large finite families. The strict order of the objects preserves self-atoms.
+      *Self-Atomicity* is necessary. As the domains are full, an atom of a relational type is true of a single
+      tuple at a single arrow and of nothing elsewhere. If, taken along an arrow $k$, it has an instance at the
+      target of $k$, then $k$ is that arrow. It is still an atom there, since an arrow that gives $k$ when it
+      follows $k$ is an identity, the arrows other than identities always leading to a later object. *Grz* is
+      necessary, because no arrow returns and every chain of arrows is finite. The *Axiom of Infinity* at $e$ and
+      *Boolean Completeness* are necessary because there are infinitely many individuals and the domains are full.
+      There are three arrows from $W$, hence eight propositions there, and the *Infinity Schema* at $t$ fails. There
+      are infinitely many arrows from $V$, hence infinitely many propositions there; so *Possible Infinity* at $t$
+      holds at $W$.
