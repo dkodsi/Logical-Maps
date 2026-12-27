@@ -19,40 +19,58 @@ about: >-
   ultrapower for each letter, which gives Logical Necessity with a single individual.
 
 
-  These three are [[action-model|action models]]. [[reset-columns-with-independent-marker-entrances]] is
+  These three are [[action-model|action models]]. As it stands, [[reset-columns-with-independent-marker-entrances]] is
   not. It keeps only the comparison of one step: its numbered moves, the *columns*, are not repeated, a
   letter erases the column before it, and an entity's extensions at the columns count only for almost all
-  of them. There Arithmetic Necessitism fails because a property can omit a different number at each column
+  of them. [[free-word-loops-with-stationary-ultrapower-germs]] has the same entities at its starting point, but there
+  a letter after a column has no effect, and of several columns only the last counts; it can be described as an action model with loops and with one arrow
+  into an ultrapower after each word. In both, Arithmetic Necessitism fails because a property can omit a different number at each column
   and still hold necessarily of every number; and Logical Necessity holds, by means of the letters. Compare
-  [[witnessed-diagonal-ultrapowers]], where a single ultrapower is taken, and
-  [[free-word-loops-with-stationary-ultrapower-germs]], where there are loops as well.
+  [[witnessed-diagonal-ultrapowers]], where a single ultrapower is taken.
 parameters: {}
 order:
   - iterated-ultrafilter-fronts
   - ultrapower-fronts-with-unrestricted-residual-trees
   - ultrapower-branches-with-signature-gluing
   - reset-columns-with-independent-marker-entrances
+  - free-word-loops-with-stationary-ultrapower-germs
 arguments:
   - id: numerical-diagonal
-    members:
-      - iterated-ultrafilter-fronts
-      - ultrapower-fronts-with-unrestricted-residual-trees
     by: >-
-      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026, with the branching-only
-      application by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+      OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November 2026, with the applications to the other
+      models by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
     date: '2026-11-26'
     choice: uses
     writeup: iterated-ultrafilter-fronts
     fails:
       - arithmetic-necessitism
     text: >-
-      With labelled steps use the individuals, and with branching alone the propositions: those true exactly
-      at the paths of a given length are infinitely many different ones. In either case every finite number
-      counts some property at the trivial front, and the set of these numerals is the extension of an
-      entity, so the numbers there are exactly the standard ones $\mathbf 0,\mathbf 1,\dots$. By the theorem
-      of Łoś, the element of the first branching front given by the function sending each $i$ to $\mathbf
-      i$ is a number there. Consider the property that holds of everything, except that after the step
-      to child $i$ of the first branching node it does not hold of $\mathbf i$. Each numeral necessarily
-      has it, since a single child is negligible. The new number at the first branching front does not
-      have it. So it is not necessary that every number has a property which every number necessarily
+      Count individuals in [[iterated-ultrafilter-fronts]], and propositions in the other models, which have a single individual but
+      infinitely many propositions: for instance, those true exactly
+      at the paths of a given length, or at a given word of letters. In every case every finite number
+      counts some property at the starting point, and the set of these numerals is the extension of an
+      entity, so the numbers there are exactly the standard ones $\mathbf 0,\mathbf 1,\dots$. Consider the property that holds of everything, except that after the first branching step, if it leads
+      to child $i$ (or after the first column, if it is $z_i$), it does not hold of $\mathbf i$. Each numeral necessarily
+      has it, since a single child or column is negligible. By the theorem
+      of Łoś, in the ultrapower to which a first branching leads the class of the sequence $\mathbf 0,\mathbf 1,\dots$ is a number, and it does not
+      have the property. In [[reset-columns-with-independent-marker-entrances]], where there is no ultrapower, the property fails of some number after every first column. So it is not necessary that every number has a property which every number necessarily
       has.
+  - id: column-tests
+    members:
+      - reset-columns-with-independent-marker-entrances
+      - free-word-loops-with-stationary-ultrapower-germs
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+    date: '2026-12-25'
+    choice: uses
+    writeup: ultrafilter-trees-with-grafting
+    holds:
+      - logical-necessity-r
+      - boolean-completeness-t
+      - necessary-atomicity-r
+    text: >-
+      *Logical Necessity.* The words that begin with a given letter form a copy of the set of all words, and the copies for different letters are disjoint. So
+      after its own letter each condition on the constants can be given values that satisfy it, if there are any. *Boolean Completeness.* A
+      proposition is given by one truth value for each word $w$ of letters and, since the filter is an ultrafilter, one more for the columns after $w$. These are independent, so
+      the propositions form the algebra of all subsets of a set. *Atomicity.* If a relation has a tuple in its extension at $w$, the relation that holds of that tuple at $w$ and of
+      nothing elsewhere is an atom that entails it. If it has one at $wz_n$ for almost all $n$, choose one for each of these $n$, and take the relation that
+      holds at $wz_n$ of just the one chosen. The same argument applies at every world.

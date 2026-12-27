@@ -1,17 +1,8 @@
 id: free-word-loops-with-stationary-ultrapower-germs
 name: Free-word loops with stationary ultrapower germs
-group: growing-domains-along-elementary-extensions
-settings:
-  objects:
-    text: >-
-      There is one individual. The loops of each object are the words of a free monoid with infinitely many
-      letters. At a relational type an entity assigns to each word an extension and a
-      [[reduced-returns|germ]]: the class of a sequence of extensions modulo a free ultrafilter on the
-      natural numbers. The extension of the entity is its entry at the empty word, and the loop for a word
-      $w$ replaces the entry at $v$ by the entry at $wv$. After each word $w$ there is also an arrow into
-      the ultrapower of the whole construction. It takes the germ at $w$, reads it as an extension there,
-      and gives every word that same extension and that same germ. The constants are given values
-      satisfying the required conditions after different first letters. Evaluate at the empty word.
+# Until 27 December 2026 this was a member of the group `growing-domains-along-elementary-extensions`.
+group: ultrafilters-on-well-founded-fronts
+settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -36,6 +27,21 @@ purpose: >-
   Each word also has its own ultrapower, in which there are new numbers of propositions, so Arithmetic
   Necessitism fails; joins of countably many propositions still exist.
 sigma_scope: any Σ
+definition: >-
+  There is one individual. The loops of each object are the words of a free monoid with infinitely many
+  letters. At a relational type an entity assigns to each word an extension and a
+  [[reduced-returns|germ]]: the class of a sequence of extensions modulo a free ultrafilter on the
+  natural numbers. The extension of the entity is its entry at the empty word, and the loop for a word
+  $w$ replaces the entry at $v$ by the entry at $wv$. After each word $w$ there is also an arrow into
+  the ultrapower of the whole construction. It takes the germ at $w$, reads it as an extension there,
+  and gives every word that same extension and that same germ. The constants are given values
+  satisfying the required conditions after different first letters. Evaluate at the empty word.
+
+
+  Put differently, there are letters $a$ and columns $z_n$, and an entity assigns an extension to every word, subject to
+  $z_nz_m=z_m$ and $z_na=z_n$: a letter after a column has no effect, and only the last column counts. The
+  germ at $w$ is that of the extensions at $wz_0,wz_1,\dots$. In [[reset-columns-with-independent-marker-entrances]] the equations are $z_nz_m=z_n$ and $z_na=a$, and the tables
+  of the entities at the starting point are the same.
 meets:
   one-individual: There is one individual at every stage.
   actual-world-isolated-everywhere: >-
@@ -66,15 +72,11 @@ arguments:
       - logical-necessity-r
       - necessary-countable-boolean-completeness-t
       - necessary-atomicity-r
-    fails:
-      - arithmetic-necessitism
     writeup: a-compressed-terminal-ultrapower
     text: >-
       Words beginning with different letters are independent, so all the witnesses that Logical Necessity
       requires can be put after different letters. A proposition is given by independent truth values
       at the words and at their germs, which gives the completeness and atomicity of the algebras of propositions.
-      The arrows into the ultrapower lead to numbers that are not images of any earlier number, so Arithmetic
-      Necessitism fails.
   - id: independent-truth-values-at-words
     choice: uses
     holds:
