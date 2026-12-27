@@ -37,6 +37,7 @@ order:
 - symmetric-qualitative-contrast-at-w1
 - symmetric-collapse-pair-and-point
 - symmetric-two-object-all-maps
+- a-pointed-singleton-with-an-infinite-retracting-extension
 - symmetric-finite-image-target
 - symmetric-infinite-classes
 - symmetric-permutations-infinite-classes
@@ -50,33 +51,12 @@ order:
 - injective-entrances-to-old-and-new-individuals
 - symmetric-paired-sites-at-v
 - symmetric-paired-sites-at-w
+- a-zero-object-entrance-to-paired-sites
+- shifted-ordinal-cuts
 - symmetric-surjections-free-words-glued
 - symmetric-surjections-free-words-glued-monoid-words-idempotent
 - symmetric-infinite-classes-glued-constants
 - fixed-traces-before-symmetric-surjections
-- decreasing-pair-labels
-- coloured-pair-labels-with-uniform-names
-- dense-colours-and-linearly-ordered-ultrametric-collapses
-- surjective-column-actions-with-spare-isomorphic-preimages
-- permuted-blocks-with-finite-losses
-- renewable-pins
-- transformation-tables-with-constant-level
-- uniform-infinite-blocks-with-finite-bottlenecks
-- countably-supported-block-surjections
-- overlapping-block-maps
-- two-and-four-dense-colours
-- a-pointed-singleton-with-an-infinite-retracting-extension
-- symmetric-entrances
-- isolated-singleton-entrance
-- invariant-old-new-r
-- counted-random-graph-returns
-- split-entrances-and-an-intermediate-marker
-- moving-marker
-- marked-tail-shifts-with-universal-exits
-- a-predecessor-blind-to-marked-tail-shifts
-- the-anterior-site-of-the-shifting-markers
-- a-zero-object-entrance-to-paired-sites
-- witnessed-entrances-with-a-terminal-detector
 
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): the group for the method of Dorr's
 # draft, pinning plus symmetry. It absorbed symmetric-surjection-products (GPT-6 Astra's κ-pinned
@@ -105,6 +85,11 @@ order:
 # other-settings-considered. The slot `construction` was renamed `category`, since several members have a
 # parameter of their own called `construction`. What the group says of invariant intensions is said of the
 # members that are literally symmetric ideally-full action models.
+# Revised 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): 21 members left for three groups of
+# their own, individuals-that-earlier-arrows-miss, maps-on-a-set-divided-into-classes and
+# points-with-labels-or-colours, none of them using a shared argument of this group; shifted-ordinal-cuts
+# joined from letters-undone-by-returns. The paragraphs on partial maps and on actual extensions follow
+# Daniel Kodsi's submission (GPT-6.3 Astra).
 about: >-
   The models of Dorr's draft *Boolean Completeness does not imply Rigid Comprehension* restrict the
   domains of a full action model in two ways at once. Each object carries a group of arrows to itself, its
@@ -117,45 +102,43 @@ about: >-
   pinning.
 
 
+  *Which sets are actual extensions.* A set $E$ of tuples at an object is the actual extension of an
+  admitted entity just in case some pinning set $S$ is such that every symmetry that fixes each point of
+  $S$ carries $E$ to itself. If $E$ is the actual extension of an entity pinned down by $S$, such a
+  symmetry agrees with the identity on $S$, so $E$ is unchanged by it. Conversely, given $E$ and $S$, let an
+  entity have the extension $\pi E$ at each arrow from the object to itself that agrees on $S$ with a
+  symmetry $\pi$, and the empty extension at all other arrows; it does not matter which $\pi$ is chosen, and
+  the entity is symmetric and pinned down by $S$. This holds at every type, whether or not the points are
+  the individuals.
+
+
+  *Partial maps.* An arrow that loses some of the points can be treated as a map as well: add one point to
+  each object, fixed by every arrow, and send every lost point there. To agree on a pinning set is then to
+  agree also about which of its points are lost. In this way the models of [[erasures]] and
+  [[initial-segment-arrows-with-endpoint]] fall under the definition too.
+
+
   *One object.* In the first members the arrows are surjections, collapses or the maps of a qualitative
-  structure, and the symmetries are all permutations or the automorphisms of a partition. In others the
-  arrows must respect more structure: a number on each pair of points that can only decrease
-  ([[decreasing-pair-labels]], and with colours that can only be lost
-  [[coloured-pair-labels-with-uniform-names]]), a distance that is rescaled uniformly
-  ([[dense-colours-and-linearly-ordered-ultrametric-collapses]]), an arrangement in columns, some of them
-  made of pairs ([[surjective-column-actions-with-spare-isomorphic-preimages]]), or blocks that are only
-  permuted while finitely many points are lost ([[permuted-blocks-with-finite-losses]]). In
-  [[renewable-pins]] some points carry fresh supplies of others. The products of GPT-6 Astra pin by sets
-  of at most $\kappa$ points of a base of size $\kappa^+$, with a free-word coordinate along which the
-  constants of Σ are [[gluing|glued]], and one model puts an isolated [[roots-and-entrances|root]] in
-  front of such a product; [[transformation-tables-with-constant-level]] has all functions as arrows, with
-  countable pinning sets and two further coordinates.
+  structure, and the symmetries are all permutations or the automorphisms of a partition. The products of
+  GPT-6 Astra pin by sets of at most $\kappa$ points of a base of size $\kappa^+$, with a free-word
+  coordinate along which the constants of Σ are [[gluing|glued]], and one model puts an isolated
+  [[roots-and-entrances|root]] in front of such a product.
 
 
-  *Several objects.* In some members the objects differ in their blocks, their colours or the number of
-  their points: [[uniform-infinite-blocks-with-finite-bottlenecks]],
-  [[countably-supported-block-surjections]], [[overlapping-block-maps]], [[two-and-four-dense-colours]],
-  [[a-pointed-singleton-with-an-infinite-retracting-extension]], and
-  [[a-zero-object-entrance-to-paired-sites]]. In others, beginning with [[symmetric-old-new-individuals]]
-  and [[one-new-individual-upper-point]], an object has one or more marked individuals that certain arrows
-  into it miss, while later arrows send them to ordinary ones. Entities at the source of the first arrow
-  cannot tell the difference. This refutes Inextensible Comprehension there or, when the marked individual
-  becomes ordinary only at a third object, Tame Rigidity. These members differ in what comes before and
-  after the marked individual: a root ([[injective-entrances-to-old-and-new-individuals]],
-  [[symmetric-entrances]], [[isolated-singleton-entrance]]), a sink ([[invariant-old-new-r]]), a third
-  object where it is ordinary ([[split-entrances-and-an-intermediate-marker]], [[moving-marker]]), a graph
-  on the individuals ([[counted-random-graph-returns]]), a whole sequence of marked individuals that can
-  be shifted ([[marked-tail-shifts-with-universal-exits]], [[a-predecessor-blind-to-marked-tail-shifts]],
-  [[the-anterior-site-of-the-shifting-markers]]), or words that glue the constants
-  ([[witnessed-entrances-with-a-terminal-detector]]).
+  *Several objects.* In some members the objects differ in their classes, their colours or the number of
+  their points, as in [[a-pointed-singleton-with-an-infinite-retracting-extension]] and
+  [[a-zero-object-entrance-to-paired-sites]]. In [[symmetric-old-new-individuals]],
+  [[one-new-individual-upper-point]] and [[injective-entrances-to-old-and-new-individuals]] an object has
+  marked individuals that arrows from an earlier object miss, which refutes Inextensible Comprehension.
+  [[shifted-ordinal-cuts]] has countable pinning sets and a root from which every departure can be undone;
+  its first version imposes no symmetry condition.
 
 
-  Four records go beyond the definition. [[marked-tail-shifts-with-universal-exits]] has arrows into term
-  models, and [[renewable-pins]] and one version of [[coloured-pair-labels-with-uniform-names]] are
-  obtained from symmetric ideally-full models by an ultraproduct or by compactness. One version of
-  [[overlapping-block-maps]] keeps the pinning sets and gives up the symmetry. For many of the
-  members there is also a variant with a single individual, and, where Actuality is contingent, one
-  with Σ denoting the true atom.
+  Three groups develop particular ideas. Those of [[individuals-that-earlier-arrows-miss]] vary the last
+  three models with marked individuals. In [[maps-on-a-set-divided-into-classes]] the points fall into
+  classes, as they do in [[symmetric-infinite-classes]], and in [[points-with-labels-or-colours]] they carry
+  numbers, distances or colours. For many of the members of the present group there is also a variant with a
+  single individual, and, where Actuality is contingent, one with Σ denoting the true atom.
 
 definition: >-
   {{frame}}

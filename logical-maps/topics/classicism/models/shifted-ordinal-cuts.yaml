@@ -1,7 +1,31 @@
 id: shifted-ordinal-cuts
 name: Entrances to shifted ordinal cuts
-group: letters-undone-by-returns
+group: symmetric-ideally-full
 settings:
+  frame:
+    text: >-
+      The arrows act on two kinds of points, described next: places in $\omega_1$ and index points. An
+      entity of relational type assigns an extension to each outgoing arrow, and must be
+      [[pinning|pinned down]] by countably many places and, for the loops at $v$ that do not count as zero,
+      countably many index points. Whether a [[symmetry-constraint|symmetry condition]] is imposed as well
+      depends on the version.
+  category: >-
+    There is a root $W_0$, further objects $W_1,W_2,\dots$, and an object $v$. Let $G$ be the additive group
+    of all functions from $\omega_1$ to $\{0,1\}$. Between any two of these objects, in either direction,
+    there is an arrow for each member of $G$, and these labels are added under composition.
+
+
+    At $v$ there are further loops. They act on [[words-and-coefficients|index points]] arranged in
+    integer-numbered columns: each column has pairs indexed by the countable ordinals, and each positive
+    column has one extra point. A *full shift* moves every column forward by some $s\ge0$. A *cut* at
+    $\alpha<\omega_1$ moves every column by some integer $s$, preserving the pairs below $\alpha$, and in
+    each column sends all other points to a single point, the extra one or one in a pair at or above
+    $\alpha$. A loop at $v$ is a full shift, a cut or a zero element, together with a member of $G$. Every
+    arrow that starts or ends at some $W_i$ counts as zero, and a composite with a zero factor is zero.
+  individuals:
+    text: There is one individual at each object.
+  sigma:
+    text: Relational constants denote the top element of their type.
   entrance: unrestricted
 parameters:
   entrance:
@@ -43,23 +67,10 @@ purpose: >-
   and to do so both with [[necessary-atomlessness]] and, when a symmetry constraint is added, with [[necessary-atoms-are-strong-atoms-r]]
   and [[plenitude-r]].
 definition: >-
-  There is a root $W_0$, further objects $W_1,W_2,\dots$, and an object $v$. Let $G$ be the additive group
-  of all functions from $\omega_1$ to $\{0,1\}$. Between any two of these objects, in either direction,
-  there is an arrow for each member of $G$, and these labels are added under composition.
+  {{entrance}}
 
 
-  At $v$ there are further loops. They act on [[words-and-coefficients|index points]] arranged in integer-numbered
-  columns: each column has pairs indexed by the countable ordinals, and each positive column has one extra
-  point. A *full shift* moves every column forward by some $s\ge0$. A *cut* at $\alpha<\omega_1$ moves
-  every column by some integer $s$, preserving the pairs below $\alpha$, and in each column sends all
-  other points to a single point, the extra one or one in a pair at or above $\alpha$. A loop at $v$ is
-  a full shift, a cut or a zero element, together with a member of $G$. Every arrow that starts or ends
-  at some $W_i$ counts as zero, and a composite with a zero factor is zero.
-
-
-  There is one individual at each object. An entity of relational type assigns an extension to each outgoing
-  arrow. It must have a countable [[pinning|pin]] consisting of coordinates in $\omega_1$ and, for nonzero
-  loops at $v$, index points. {{entrance}} Evaluate at $W_0$. Relational constants denote top.
+  Evaluate at $W_0$.
 meets:
   one-individual: There is one individual at each object.
   finitely-many-individuals-everywhere: There is one individual at each object.

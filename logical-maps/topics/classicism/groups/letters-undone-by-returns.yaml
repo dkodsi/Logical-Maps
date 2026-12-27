@@ -7,7 +7,7 @@ about: >-
   priority cancels all that came before it. A relation is given by a table, which assigns an extension
   to each word. It ignores letters of high enough priority, and two tables give the same relation if they
   agree throughout a *broad tree* of words, which at each of its words may leave out finitely many columns
-  of each priority and nothing else. Except for [[shifted-ordinal-cuts]], none of these is literally an
+  of each priority and nothing else. None of these is literally an
   [[action-model|action model]].
 
 
@@ -26,9 +26,8 @@ about: >-
   proposition. In [[return-settled-priority]] and [[return-settled-unpaired]] every proposition can be
   settled for good, which gives □McKinsey. [[reversible-markers]] has entrances $H_n$ without priorities
   and a single return, together with permutations, which can always be undone and so give □Vicinity. [[cohen-classes-on-priority-profiles]]
-  replaces truth values by those of a forcing algebra, so that no world has a real number structure. [[shifted-ordinal-cuts]]
-  has none of these letters: it modifies the pairs of [[shifted-pair-stack]], and is an ordinary action
-  model with a root from which every departure can be undone.
+  replaces truth values by those of a forcing algebra, so that no world has a real number structure. Compare
+  [[shifted-ordinal-cuts]], an ordinary action model that modifies the pairs of [[shifted-pair-stack]].
 parameters: {}
 order:
   - priority-profiles
@@ -43,7 +42,6 @@ order:
   - cohen-classes-on-priority-profiles
   - shifted-pair-stack
   - small-algebra-growth
-  - shifted-ordinal-cuts
 arguments:
   - id: stack-omissions
     members:
