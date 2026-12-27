@@ -21,7 +21,8 @@ purpose: >-
   constants witness every possible existential claim. The second object has only two arrows out
   of it, and so only four propositions, but it leads back to the first. This makes the
   [[axiom-of-infinity-t]] true but not necessary, together with [[pure-b-r]],
-  [[possibly-witnessed-possibility-r]] and necessary Boolean Completeness.
+  [[possibly-witnessed-possibility-r]] and necessary Boolean Completeness. With Σ top instead, B holds for
+  the whole signature.
 group: glued-free-monoid
 settings:
   construction:
@@ -47,14 +48,24 @@ arguments:
   holds:
   - axiom-of-infinity-t
   - pure-b-r
-  - possibly-witnessed-possibility-r
   - necessary-boolean-completeness-r
   fails:
   - necessary-axiom-of-infinity-t
   writeup: symmetric-maps-to-a-doubleton
-  text: The two objects see each other. Only two arrows start at the second. At the first, separate free
-    generators carry the required witnesses.
+  text: The two objects see each other. Only two arrows start at the second.
+- id: independent-names
+  when: {sigma: glued}
+  choice: uses
+  holds: [possibly-witnessed-possibility-r]
+  writeup: symmetric-maps-to-a-doubleton
+  text: At the first object separate free generators carry the required witnesses.
 meets:
+  pure-reduct-top-recorded: The variant is recorded.
+  arrows-back-fixing-names:
+    when: {sigma: top}
+    text: >-
+      After an arrow to $B$ go back by $v$, and after an arrow to $A$ stay. A constant that denotes the top
+      element is carried to the top element by every arrow.
   nonidentity-arrow: Any generator $g$.
   unretracted-arrow: 'Any generator $g$: no composite with $g$ first is $1_A$.'
   actual-world-isolated: >-
@@ -91,10 +102,12 @@ meets:
   separated-retractions-somewhere: >-
     At $B$, the arrow $v$ has the retractions $u$ and $u\circ g$ for each loop $g$ at $A$, since
     $g\circ v=v$. They are distinct and the model is full.
-  later-witnesses-glued: >-
-    Each pure formula true of some entities at either object, with a list of constants, has a
-    free generator of its own at the first object, along which the constants are carried to such
-    entities.
+  later-witnesses-glued:
+    when: {sigma: glued}
+    text: >-
+      Each pure formula true of some entities at either object, with a list of constants, has a
+      free generator of its own at the first object, along which the constants are carried to such
+      entities.
   one-individual: >-
     There is a single individual at every object.
   finitely-many-individuals-everywhere: >-

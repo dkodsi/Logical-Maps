@@ -7,18 +7,35 @@ settings:
       There is one object, and the pinning sets are the countable sets of points. The evaluation
       point is the identity arrow.
   category: >-
-    The arrows are the functions from the first uncountable ordinal $\omega_1$ to $\{0,1\}$,
-    composed by adding values modulo 2, so that each arrow is its own inverse. The points are the
-    pairs $(i,b)$, with $i\in\omega_1$ and $b\in\{0,1\}$, and an arrow $g$ sends $(i,b)$ to
+    Let $I$ be a set of the size of the continuum that includes the first uncountable ordinal
+    $\omega_1$. The arrows are the functions from $I$ to $\{0,1\}$, composed by adding values modulo 2,
+    so that each arrow is its own inverse. The points are the pairs $(i,b)$, with $i\in I$ and $b\in\{0,1\}$, and an arrow $g$ sends $(i,b)$ to
     $(i,b+g(i))$. So an entity of relational type may have any family of extensions at the arrows
     $g$ that depends on only countably many of the values $g(i)$. A proposition is thus a set of
     functions $g$ in which membership is settled by countably many coordinates.
-  individuals: singleton
+  individuals:
+    text: What the individuals are depends on the version, as stated below.
   sigma:
     text: >-
       The constants of Σ may denote any admitted entities; the write-up fixes no interpretation,
       and no recorded verdict depends on one.
     sigma_scope: any Σ
+  points-as-individuals: one
+parameters:
+  points-as-individuals:
+    text: Whether the points are individuals.
+    generate: true
+    values:
+      one:
+        label: one individual
+        text: There is a single individual, fixed by every arrow, and the points serve only for pinning.
+      pairs:
+        label: the points as individuals
+        text: >-
+          The individuals are the points, moved by the arrows as described, and one further individual that
+          every arrow fixes.
+definition: >-
+  {{points-as-individuals}}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -31,8 +48,12 @@ sources:
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating Boolean completeness across sites and
     types, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Moving pairs on a countably pinned shift group, 26
+    December 2026.
 source_names:
   - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -41,8 +62,21 @@ purpose: >-
   Uses pinning by countable sets, as in [[countable-pins-right-zeros]], but over a group of arrows instead
   of irreversible ones, so that distinctness and □BF hold. Countable joins exist, while the join of an
   uncountable family of propositions would need uncountably many pins: □Countable Boolean Completeness
-  holds and Boolean Completeness fails at type $t$.
+  holds and Boolean Completeness fails at type $t$. With the points as individuals, Analytic Necessitism
+  fails at type $e$: there are continuum many individuals, but no rigid property holds of so many.
 meets:
+  one-individual:
+    when:
+      points-as-individuals: one
+    text: There is a single individual, at the one object.
+  infinitely-many-individuals:
+    when:
+      points-as-individuals: pairs
+    text: The points are individuals.
+  infinitely-many-individuals-everywhere:
+    when:
+      points-as-individuals: pairs
+    text: The points are individuals, and there is one object.
   one-object-action-model: There is one object, and the model is ideally full.
   codomain-intensions: >-
     With one object such an intension has the same value at every arrow, so it is pinned by the empty
@@ -68,7 +102,10 @@ meets:
     Colour $g$ by the least $n<\omega$ with $g(n)=1$, and by $0$ if there is none. From any arrow every
     other can be reached. The colour depends only on the coordinates below $\omega$, and so do the extensions
     of all the entities carried by the colouring, so they are pinned by a countable set.
-  individuals-settled-for-analysis: 'Clause (a): there is a single individual.'
+  individuals-settled-for-analysis:
+    when:
+      points-as-individuals: one
+    text: 'Clause (a): there is a single individual.'
   family-without-join: >-
     For each countable limit ordinal $\alpha$ let $p_\alpha$ be true at the arrows whose first coordinate
     with value $1$ is number $\alpha$, and let $F$ contain them all. A proposition $z$ entailed by them
@@ -96,3 +133,20 @@ arguments:
     text: >-
       The construction verifies Countable Boolean Completeness (type t), □ND. It refutes Boolean Completeness
       (type t).
+  - id: moving-individuals
+    when:
+      points-as-individuals: pairs
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - analytic-necessitism
+    writeup: countable-pins-pairs
+    text: >-
+      At type $e$. There are continuum many individuals, and every set of tuples of individuals is an actual
+      extension, so there is a real number structure on them. Suppose there were a rigid one. Its four
+      relations have a common countable pin $S$. An arrow whose values on $S$ are all $0$ fixes these
+      relations and, since rigid relations persist and the arrow is its own inverse, maps their extensions
+      onto themselves. So it fixes zero, then each number in turn, and then each real, a real being determined by
+      the numbers that belong to it. But if all these arrows fix the individual $(i,b)$ then $i\in S$; so
+      they fix only countably many individuals.
