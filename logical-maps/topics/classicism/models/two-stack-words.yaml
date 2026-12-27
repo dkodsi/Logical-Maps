@@ -89,8 +89,8 @@ definition: >-
 
 
   Start from the models $M$ of the valid sentences in [[realizability-two-stack-bottoms]], with a few more program
-  constants. A world is such an $M$ together with one of the two atoms of its four-element Boolean algebra. Write $\Box_0$ for necessity
-  there given this choice. A *word* is a finite sequence of letters. A letter consists of a countable
+  constants. A world is such an $M$. Just one of the two atoms of its four-element Boolean algebra has a certain definable property, given in the write-up; call
+  it $o$. Let $\Box_0A$ say that it is necessary, in the sense used there, that if $o$ has this property then $A$. A *word* is a finite sequence of letters. A letter consists of a countable
   ordinal, its *level*; a number; a code for one of the bounded sets used there; and a condition, which
   is a truth test of $M$. A letter may be added at the end of a word only if its condition is true when
   it is added.
@@ -98,9 +98,10 @@ definition: >-
 
   An entity of relational type is a table giving a truth test for each word and each tuple of arguments;
   an individual is a table for each word and each code. In either case there must be a countable ordinal
-  such that adding a letter of higher level makes no difference to the table, then or later. Say
-  that something holds *throughout* if, $\Box_0$-necessarily, it holds at the empty word and goes on holding
-  whenever a letter is added whose condition is then true. Two tables give the same
+  such that adding a letter of higher level makes no difference to the table, then or later; and the table must always treat arguments that are the same
+  entity alike. (Words, tables and ordinals here are elements of $M$.) Say that $P$ holds *throughout* if there is a condition $Q$ on words,
+  given by an element of $M$, that is $\Box_0$-necessarily true of the empty word and is such that, $\Box_0$-necessarily, whenever $Q$ is true of a
+  word, so is $P$, $Q$ is $\Box_0$-necessarily true of it, and $Q$ is true of every word got from it by adding a letter whose condition is true. Two tables give the same
   entity if, throughout, they agree on related arguments.
 
 

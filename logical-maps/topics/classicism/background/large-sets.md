@@ -147,6 +147,7 @@ title: realizability models as action models
 credit: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 27 December 2026
 writeup: realizability-models-as-action-models
 ---
-[[realizability-two-stack-bottoms]], [[two-stack-words]] and [[two-stack-henkin-exits]] are action models. Their worlds are the models $M$ of the sentences that some program realizes; the arrows from $M$ to $N$ are the functions
-that turn the truth of $\Box A$ into the truth of $A$. In the second an arrow also has a word, and in the third there are further arrows, to arbitrary models of C.
+[[realizability-two-stack-bottoms]], [[two-stack-words]] and [[two-stack-henkin-exits]] are action models. In the first the worlds are the models $M$ of the sentences that some standard program realizes, and the arrows from $M$ to $N$ are the functions
+that turn the truth of $\Box A$ into the truth of $A$. In the second an arrow consists of a function and a word $k$ of $N$, and turns what holds *throughout*, at the empty word and as enabled letters are added, into what holds at $k$. In
+the third a world is a model $M$ with an element of its four-element algebra, and there are further arrows, to arbitrary models of C.
 :::
