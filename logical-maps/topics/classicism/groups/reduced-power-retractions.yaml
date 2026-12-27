@@ -46,7 +46,7 @@ name: Reduced-power retractions
 # none of the shared arguments that name `ground: universe` applies to them.
 about: >-
   These models have two kinds of [[core-and-stages|stage]], roots and sites, and a domain of each type for
-  each kind; two of them have a third kind besides. Take the basic member, [[reduced-power-retraction]],
+  each kind; a few of them have further kinds. Take the basic member, [[reduced-power-retraction]],
   whose *entrance indices* are the natural numbers. A root entity of relational type is a pair: its actual
   extension, which may be any set of tuples, and a forecast of its extension at a site, one set of site
   tuples for each index, counted only up to changes at finitely many indices (the [[reduced-returns|germ]]
@@ -104,12 +104,13 @@ about: >-
   choice function at the root is new.
 
 
-  Six further models keep the scheme and change the sites or the way back. [[ultrafilter-retraction]] uses
+  Seven further models keep the scheme and change the sites or the way back. [[ultrafilter-retraction]] uses
   one free ultrafilter in place of the ideal of finite sets, which gives Atomicity; its versions give the
   site a stack of further entrances and returns, add symmetries, or attach a model with a Stone exit. In
   [[finite-entrances-and-returns]] the site itself changes with the entrance, and each site is finite in
   some respect. [[cocountable-entrances-with-ultrapower-return]] ignores countable sets of entrances and
-  returns through an ultrapower. Two members have a third kind of stage: in [[binary-string-returns]] it
+  returns through an ultrapower. In [[recurrent-fork]] there are three kinds of site, one of which sees the other two, while these do not see each other; so
+  .3 holds at the root but is not necessary. Two members have a third kind of stage: in [[binary-string-returns]] it
   lies on the way back, reached from the site by one arrow for each finite binary string; in
   [[folded-return-atom]] it lies after the site, and an atom of the site can be split there. In
   [[ground-forecasts-with-frozen-stack-returns]] the root is in $L$ and the site is a
@@ -429,6 +430,7 @@ order:
 - reverse-cohen-entrances
 - ultrafilter-retraction
 - finite-entrances-and-returns
+- recurrent-fork
 - cocountable-entrances-with-ultrapower-return
 - binary-string-returns
 - folded-return-atom

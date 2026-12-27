@@ -1,7 +1,47 @@
 id: recurrent-fork
 name: A recurrent fork with cofinite agreement
-group: forks-and-split-returns
-settings: {}
+# Until 27 December 2026 this was a member of the group `forks-and-split-returns`.
+group: reduced-power-retractions
+settings:
+  ground:
+    text: >-
+      Work in the universe of sets.
+  stages:
+    text: >-
+      There are four kinds of stage: a root $R$, and sites $F_0$, $F_u$ and $F_v$, of which the first
+      sees the other two and these do not see each other.
+  bound:
+    text: >-
+      The entrance indices are the natural numbers, and the negligible sets are the finite ones.
+  coordinates:
+    text: >-
+      An entity of relational
+      type at $R$ consists of an extension there and, for each $j\in\{0,u,v\}$, the [[reduced-returns|germ]] of a sequence of extensions at
+      $F_j$: sequences that agree from some point on are identified.
+  loops:
+    text: >-
+      The root has no loops.
+  return:
+    text: >-
+      An entity at $F_i$ consists of
+      an entity of $R$, its *label*, and one extension for each $F_j$ that $F_i$ sees, itself included. There are arrows from each $F_i$ to the $F_j$ it sees, and a [[loops-and-returns|return]]
+      to $R$ that reads the label.
+  entrances:
+    text: >-
+      An entity of $R$ gives, for each $n$, an entity of $F_i$: its label is the given entity and its extensions
+      are the $n$th terms of the sequences. So each free ultrafilter on $\mathbb N$ gives an arrow from $R$
+      to an ultrapower of $F_i$. After an entrance all of this takes place in the ultrapower, and further
+      entrances form further ultrapowers; the objects are the finite histories of such steps. Hence a proposition
+      is necessary at $R$ iff it is true there and, for each $j$, true at $F_j$ for all but finitely many
+      $n$.
+  excursion: none
+  terminals: none
+  individuals:
+    text: >-
+      There is one individual.
+  names:
+    text: >-
+      Relational constants denote the intension that is empty everywhere.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,19 +66,6 @@ purpose: >-
   Combines the ultrapower entrances of [[reduced-power-retraction]] with a tree on which two worlds are
   incomparable. At the evaluation point .3 holds, with Functional Choice, Gallin Extensional Comprehension
   and □Atoms are strong atoms; □.3 and □Self-atoms are atoms (type t) fail.
-definition: >-
-  There are four kinds of world: a ground world $R$, and worlds $F_0$, $F_u$ and $F_v$, of which the first
-  sees the other two and these do not see each other. There is one individual. An entity of relational
-  type at $R$ consists of an extension there and, for each $j\in\{0,u,v\}$, a sequence of extensions at
-  $F_j$, where sequences that agree from some point on are identified. An entity at $F_i$ consists of
-  an entity of $R$, its *label*, and one extension for each $F_j$ that $F_i$ sees, itself included. An
-  entity of $R$ then gives, for each $n$, an entity of $F_i$: its label is the given entity and its extensions
-  are the $n$th terms of the sequences. So each free ultrafilter on $\mathbb N$ gives an arrow from $R$
-  to an ultrapower of $F_i$. There are also arrows from each $F_i$ to the $F_j$ it sees, and a return
-  to $R$ that reads the label. After an entrance all of this takes place in the ultrapower, and further
-  entrances form further ultrapowers; the objects are the finite histories of such steps. Hence a proposition
-  is necessary at $R$ iff it is true there and, for each $j$, true at $F_j$ for all but finitely many
-  $n$. Evaluation is at the initial $R$. Relational constants denote the intension that is empty everywhere.
 meets:
   one-individual: By construction.
   finitely-many-individuals-everywhere: Every object has one individual.
@@ -54,6 +81,15 @@ meets:
     Each free ultrafilter gives an arrow to an ultrapower of $F_0$, $F_u$ or $F_v$, where every set of
     tuples in the ultrapower of the universe is an actual extension; ultrapowers of the universe have
     the same analytical truths.
+  omission-with-returns-here: >-
+    Take the entrances into $F_0$, one for each $n$, with the filter of the cofinite sets. Each entity of $R$ is the label of its image. For (2), $X$ omits $b_n$ in the $n$th term of its sequence at $F_0$, and is full
+    at $R$, $F_u$ and $F_v$: the image of a tuple of $R$ is $b_n$ for only finitely many $n$, since $b_n$ returns to that tuple for only finitely many. For (3), $T$ has full extensions at $F_0$, $F_u$ and $F_v$,
+    and as its label the entity whose extension at $R$ omits just $x$ and whose sequences are full.
+  infinite-rigid-relation-somewhere: >-
+    At $F_u$ there are infinitely many properties of propositions with different extensions there and with
+    one and the same label $a$. Let $F$ hold of just these at $F_u$, and have as its label
+    the haecceity of $a$. Every move away from $F_u$ begins with the return, which takes each of its instances to
+    $a$. Every set of tuples at $F_u$ is an actual extension, among them the set of properties with a finite extension.
 arguments:
   - id: construction
     choice: uses
