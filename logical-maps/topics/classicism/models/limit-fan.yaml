@@ -72,16 +72,43 @@ parameters:
           by permuting the arrows to $T$ and hence the tuples in extensions. At $W$ admit an entity when
           it is fixed by all permutations that fix pointwise some finite set of indices; this restricts
           actual extensions too. Evaluate at $W$.
+      clock:
+        label: additive clock
+        text: >-
+          The individuals are the natural numbers, and the loops at $T$ are the natural numbers under
+          addition, fixing the individuals; every profile is admitted there. The limit arrow leads instead
+          to a separate object $T^*$, the [[reduced-returns|ultrapower]] of $T$ by a free ultrafilter,
+          whose individuals, loops and entities are the classes of sequences of those of $T$. Individuals
+          are sent to $T^*$ by the diagonal embedding. At $W$ the whole value at the limit is the class
+          of the sequence of whole values at the numbered arrows. Evaluate at $W$.
+      quotient:
+        label: quotient on individuals
+        text: >-
+          The numbered arrows start directly at $W$. The object $T$ has only its identity, with the full
+          hierarchy over the natural numbers. The limit arrow leads from $V$ to $T^*$, the [[reduced-returns|ultrapower]]
+          of $T$ by a free ultrafilter. The individuals of $W$ are the sequences of natural numbers, and
+          those of $V$ and $T^*$ their classes in the ultrapower; the $n$th numbered arrow takes a sequence
+          to its $n$th term, $h$ takes it to its class, and the arrow from $V$ to $T^*$ fixes individuals.
+          At $W$ the whole value at the limit is the class of the sequence of values at the numbered arrows.
+          Individual constants denote the constant sequence of zeros. Evaluate at $W$.
 certificate:
   source_id: misc
   produced_by: >-
     OpenAI Codex, prompted by Daniel Kodsi, for the single and paired settings. OpenAI Codex (New R-to-T),
-    prompted by Daniel Kodsi, for the four extensions, finite support and the finite middle.
+    prompted by Daniel Kodsi, for the four extensions, finite support and the finite middle. OpenAI Codex,
+    prompted by Daniel Kodsi, for the additive clock. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+    for the quotient on individuals.
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
     - >-
       OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the single and paired
       cases, 24 December 2026
+    - >-
+      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the original signs of
+      the additive clock, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the quotient
+      setting, 25 December 2026
   date: '2026-12-24'
 sources:
   - >-
@@ -98,12 +125,25 @@ sources:
   - >-
     OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, A finite layer before an infinite terminal, 25
     December 2026.
+  - OpenAI Codex, prompted by Daniel Kodsi, Limit fans with ultrapowers, 24 December 2026.
+  - >-
+    OpenAI Codex, prompted by Daniel Kodsi, Common power obstruction for limit fans, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, An ultrapower limit behind an intermediate site,
+    25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two ultrapower constructions separating arithmetic
+    necessitism, 25 December 2026.
 source_names:
   - OpenAI via Kodsi, 24 Dec
   - New R-to-T via Kodsi, 25 Dec
   - Astra via Kodsi, 26 Nov
   - New R-to-T via Kodsi, 25 Dec
   - New R-to-T via Kodsi, 25 Dec
+  - OpenAI via Kodsi, 24 Dec
+  - Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -115,7 +155,11 @@ purpose: >-
   □Weak Rigid Comprehension and □Strong Atomicity with the failure of Tame Rigidity, Rigid Power and Weakly
   Rigid Power. The variants change the sink so that Second-Order Analytic Necessitism or Mathematical
   Possibilism holds, or add a root at which Rigid Comprehension or both power principles hold while □Tame
-  Rigidity still fails.
+  Rigidity still fails. In two more the numbered arrows lead to one sink and the limit arrow to its ultrapower.
+  With an additive clock, Boolean Completeness holds at the evaluation object while □Countable Boolean Completeness
+  (type t) fails: at $V$, any upper bound of the propositions true at one standard loop of the ultrapower
+  also contains a nonstandard loop, which can be removed. With a quotient on individuals, which has the
+  shape of [[ultralimit-fork]], □BF holds and Arithmetic Necessitism fails.
 definition: >-
   {{limit}}
 meets:
@@ -196,6 +240,7 @@ meets:
         - homogeneous
         - diagonal
         - support
+        - quotient
     text: >-
       The sink (with an internal middle, its ultrapower) has only its identity as a loop, so it has two
       propositions.
@@ -208,6 +253,7 @@ meets:
         - homogeneous
         - diagonal
         - support
+        - quotient
     text: >-
       The sink (with an internal middle, its ultrapower) has two propositions and sees only itself.
   finite-reachable-object:
@@ -233,6 +279,7 @@ meets:
         - diagonal
         - collapsed
         - support
+        - quotient
     text: >-
       An arrow to a sink with two propositions; with a finite middle, the limit arrow, after which only
       itself comes.
@@ -246,6 +293,7 @@ meets:
         - diagonal
         - collapsed
         - support
+        - quotient
     text: >-
       At an object where every actual extension is available there is a proposition for each set of natural
       numbers. That object is $W$ or the new root $R$, with a proposition for each set of indices or of
@@ -260,6 +308,7 @@ meets:
         - homogeneous
         - diagonal
         - support
+        - quotient
     text: >-
       The sink sees only itself and has two propositions; the evaluation object has infinitely many.
   maximal-partial-order:
@@ -321,11 +370,16 @@ meets:
     under the diagonal embedding.) No other arrow comes after these.
   split-proposition:
     when:
-      limit: integer
+      limit:
+        - integer
+        - clock
     text: >-
       The proposition true just at the arrows to $T$ whose loop is an even integer, whatever the index.
       Its whole value is the same along all of them. Every arrow has a later one to $T$ with an even loop
       and one with an odd loop.
+      (With an additive clock: the proposition true just at the arrows to $T$ whose loop is an even number,
+      and at those to $T^*$ whose loop is even in the ultrapower, where adding one again changes the truth
+      value.)
   split-proposition-somewhere:
     when:
       limit: collapsed
@@ -335,16 +389,22 @@ meets:
       limit:
         - integer
         - collapsed
+        - clock
     text: >-
       The proposition true at the identity and at the numbered arrow of index 1 followed by an even integer,
       and nowhere else. It is lost and regained by adding one, or by moving to that arrow followed by
-      1 and adding one.
+      1 and adding one. (With an additive clock: the proposition described under split-proposition, made
+      true at the identity as well.)
   identity-singletons: >-
     The proposition true just at the identity is admitted at each object: at all the numbered arrows and
     at the limit it is false.
+    At $T^*$, with an additive clock or a quotient on individuals, it is the class of the sequence of
+    such propositions at $T$.
   unique-retractions-everywhere: >-
     Nothing returns to an earlier object, and the loops at each object form a group or are just the identity;
     so an arrow has a left inverse only if it is a loop, and then just one.
+    (With an additive clock the loops at $T$ and $T^*$ are natural numbers, or elements of their ultrapower,
+    under addition, of which only the identity has a left inverse.)
   actual-world-isolated:
     when:
       limit:
@@ -501,6 +561,15 @@ meets:
       At $W$ in the first copy, the property of having the same truth value at all the arrows to $T$.
       Every transport from $R$ has it; a proposition true at one numbered arrow only lacks it. The property
       holds of everything at the other arrows.
+  single-occurrences-everywhere:
+    when:
+      limit: quotient
+    text: >-
+      At $W$ a relation that holds of something at the limit holds of something at almost all numbered
+      arrows, since its value there is the class of the sequence of values at the numbered arrows. A relation
+      holding of one tuple at one numbered arrow, or at the identity or $h$, and of nothing elsewhere
+      is admitted, its value at the limit being empty. At $V$, $T$ and $T^*$ every such relation is admitted.
+      There are no loops, and no arrow is reached from another in two ways.
 arguments:
   - id: internal-middle-order
     when:
@@ -587,6 +656,7 @@ arguments:
         - paired
         - integer
         - stone
+        - clock
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -611,6 +681,7 @@ arguments:
       limit:
         - single
         - integer
+        - clock
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -653,6 +724,7 @@ arguments:
         - single
         - integer
         - stone
+        - clock
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -855,7 +927,9 @@ arguments:
       included in $F$ is not weakly inextensible.
   - id: free-numbered-entrances
     when:
-      limit: collapsed
+      limit:
+        - collapsed
+        - quotient
     by: OpenAI Codex (New R-to-T) and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -892,3 +966,97 @@ arguments:
       property of propositions at $V$, and the Axiom of Infinity fails there. The proposition at $V$ true
       just at the limit arrow is an atom; at that arrow it has become $\top$, which at $T$ is divided
       by the proposition true at the even integers. So this atom is not a self-atom.
+  - id: clock-construction
+    when:
+      limit: clock
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-t
+      - modal-well-ordering-r
+      - necessary-truths-are-nd-necessary
+    fails:
+      - necessary-countable-boolean-completeness-t
+    writeup: ultrapower-clock-fan
+    text: >-
+      At the limit an extension is read in the ultrapower. The write-up treats the arrows between the objects
+      and the additive loops separately.
+  - id: quotient
+    when:
+      limit: quotient
+    choice: uses
+    holds:
+      - necessary-barcan-r
+      - grz
+      - weak-rigid-comprehension-r
+    fails:
+      - arithmetic-necessitism
+    writeup: an-ultrapower-limit-behind-an-intermediate-site
+    text: >-
+      The limit constraint gives weak rigid comprehension and a complete root Boolean algebra without
+      preventing a new inextensibility test at the intermediate site; all transports are onto and the
+      frame has finite height. Arithmetic Necessitism fails in the instance at type $e$.
+  - id: rigid-lifts
+    when:
+      limit: quotient
+    choice: uses
+    holds:
+      - necessary-rigid-rigidity-r
+    writeup: an-ultrapower-limit-behind-an-intermediate-site
+    text: >-
+      The independent root coordinates give Boolean Completeness. For Rigid Rigidity, lift a rigid relation
+      at the intermediate site by realizing the tuples of which it actually holds and their
+      representatives simultaneously. Changing one coordinate leaves the quotient unchanged, giving exact
+      images at the ends of the numbered arrows too.
+  - id: nonstandard-numerals
+    when:
+      limit: clock
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - arithmetic-necessitism
+    text: >-
+      The instance at type $e$ fails. At every object there are infinitely many individuals, and the numbers
+      satisfy the Peano conditions: at $W$, $V$ and $T$ because every actual extension is available, so
+      that the numbers are exactly the numerals; and at $T^*$ by Łoś's theorem. So the antecedent holds.
+      But the number property $\mathbb N_e$ is not rigid. At $V$ the numbers are the numerals $\bar n$.
+      At $T^*$ the class $d$ of the sequence of numerals $\bar 1,\bar 2,\bar 3,\ldots$ at $T$ is also
+      a number, and it differs from every $\bar n$. Let $X$ be the entity at $V$ whose extension is everything
+      at every arrow, except that it does not hold of $d$ at the limit arrow or that arrow followed by
+      any loop. This is admitted: it is internal at $T^*$, and the values at $V$ are unrestricted. Every
+      number at $V$ necessarily has $X$, but the number property does not entail $X$. So its transport
+      to $V$ is not weakly inextensible.
+  - id: order-in-the-ultrapower
+    when:
+      limit: quotient
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      At each type, choose a well-order of the domain at each of $W$, $V$ and $T$. Take the relation at
+      $W$ whose extension is the chosen order at the identity, at $h$ and at every numbered arrow. Its
+      value at the limit is then the class of the constant sequence of the order at $T$. By Łoś's theorem
+      it satisfies at $T^*$ the condition for being a well-order, the properties considered there being
+      the internal ones. So the relation is necessarily a well-order.
+  - id: internal-limit
+    when:
+      limit:
+        - clock
+        - quotient
+    by: OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: fans-with-limit-observations
+    holds:
+      - boolean-completeness-r
+      - necessary-axiom-of-infinity-e
+    text: >-
+      Boolean Completeness: given a set of relations at $W$, take at the identity, at $h$ and at each
+      numbered arrow, with any loops after it, the union of their extensions, and at the limit the class
+      that these determine. This is an admitted relation. It includes the given ones and is included in
+      every relation that includes them, since inclusion at all the numbered arrows gives inclusion at
+      the limit, by Łoś's theorem. The Axiom of Infinity at type $e$ holds at $W$, $V$ and $T$, where
+      the individuals are infinite in number and every actual extension is available, and it holds at
+      the ultrapower of $T$ by Łoś's theorem.

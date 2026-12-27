@@ -1,0 +1,237 @@
+id: reflecting-surjections-with-words
+name: 'Class-reflecting surjections with free words'
+group: symmetric-ideally-full
+settings:
+  frame:
+    text: >-
+      A symmetric ideally-full model with finite pinning sets over one object $K$, or a root in front of
+      it, whose arrows are those of a product of a monoid of surjections with free words. The constants
+      of Σ are interpreted by compactness.
+  category:
+    text: >-
+      Let $U$ be a countable set divided by an equivalence relation $E$ into infinitely many infinite classes.
+      An arrow of the one object $K$ is a pair $(u,h)$ of a finite word $u$ in two letters and a surjection
+      $h$ of $U$ onto itself that reflects $E$: points sent into one class were in one class. Following
+      $(u,h)$ by $(w,k)$ gives $(uw,kh)$. The symmetries of $K$ are the pairs of the empty word and an automorphism
+      of $E$. So these are the arrows of [[symmetric-class-reflecting-surjections]] together with a word that
+      each arrow lengthens.
+  individuals:
+    text: >-
+      An individual of $K$ is a function $x$ from finite words to $U$ with finitely many values; the arrow
+      $(u,h)$ takes it to the function whose value at $w$ is $h(x(uw))$. An entity of relational type has
+      an extension at each arrow. The extension at $(w,k)$ depends, for all $w$ alike, only on $w$ and on
+      what $k$ does to some fixed finite set of points; and when $k$ is followed by a symmetry the extension
+      is moved by that symmetry.
+  sigma:
+    text: >-
+      For any finite number of the sentences to be witnessed, constants can be given values at $K$ that
+      are put together from the witnesses, each on the arrows whose word begins in its own way; at $R$,
+      constants denote the entities with these values and empty actual extension. The model is obtained
+      from these by compactness, with both objects kept.
+  construction: target
+parameters:
+  construction:
+    text: Whether there is a root before $K$, and the evaluation point.
+    generate: true
+    values:
+      target:
+        label: at the target
+        sigma_scope: any set-sized Σ
+        text: Evaluate at $K$.
+      source:
+        label: at a root before it
+        sigma_scope: any set-sized Σ
+        text: >-
+          Put a new object $R$ before $K$. Its only loop is its identity, and it has one [[roots-and-entrances|entrance]]
+          $j:R\to K$, which can be followed by all arrows of $K$. Let $F$ be a finite set of at least two
+          points of $U$, large enough for the values given to the constants. The individuals of $R$ are the
+          individuals of $K$ whose values are in $F$, and $j$ leaves them as they are. An entity of relational
+          type at $R$ consists of an arbitrary extension there and an entity of $K$ whose extension at
+          $(w,k)$ depends only on $w$ and on what $k$ does to $F$, its transport along $j$. Evaluate at
+          $R$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Class-reflecting surjections with free words and
+    a common pin, 26 December 2026.
+  - >-
+    Cian Dorr, class-reflecting surjections of infinitely many infinite classes, 16 October 2026, with Claude
+    Opus 5.5 (Anthropic), prompted by Cian Dorr.
+source_names:
+  - Astra via Kodsi, 26 Dec
+  - Dorr, class-reflecting surjections
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+  - paper: dorr-bc-not-rc
+    role: background
+    locator: §3, Definitions 15–18 and Proposition 20
+purpose: >-
+  Adds free words to the arrows of [[symmetric-class-reflecting-surjections]], so that Logical Necessity
+  holds together with □Boolean Completeness (type t), while Weakly Inextensible Comprehension fails. With
+  a root before it, Rigid Comprehension holds at the root, since the images of everything there depend on
+  the same finite set of points, and □Weakly Inextensible Comprehension fails.
+definition: '{{construction}}'
+sees:
+  - when:
+      construction: source
+    model: reflecting-surjections-with-words
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    text: >-
+      The entrance $j$ leads from $R$ to $K$, whose entities are all kept.
+meets:
+  split-proposition: >-
+    In each of the models from which this is obtained by compactness, the proposition that the word of
+    an arrow (out of $R$, of what follows $j$) has even length; it is false at the identity of $R$. Every
+    arrow has later ones with words of either parity.
+  recurrent-proposition: >-
+    In each of the models from which this is obtained by compactness, the proposition that the word of
+    an arrow (out of $R$, of what follows $j$) has even length; count it true at the identity of $R$. One
+    more letter makes it false and a second true again.
+  disjoint-persistent-propositions: >-
+    In each of the models from which this is obtained by compactness, the propositions that the word of
+    an arrow (out of $R$, of what follows $j$) begins with the first letter, and with the second. Later
+    arrows lengthen the word at its end.
+  crossing-persistent-propositions: >-
+    In each of the models from which this is obtained by compactness, the propositions that the word of
+    an arrow (out of $R$, of what follows $j$) begins with the first letter, and with the second. Later
+    arrows lengthen the word at its end.
+  infinitely-many-propositions: >-
+    For each $n$, the proposition that the word of an arrow has length $n$; it depends on no point.
+  infinitely-many-propositions-everywhere: >-
+    For each $n$, the proposition that the word of an arrow has length $n$; it depends on no point.
+  infinitely-many-individuals: >-
+    The functions with values in a set of two points, which may be taken in $F$.
+  infinitely-many-individuals-everywhere: >-
+    The functions with values in a set of two points, which may be taken in $F$.
+  finite-extension-properties-everywhere: >-
+    In each of the models from which this is obtained by compactness, the property that holds at every
+    arrow of the properties with finite extension there depends on no point and is preserved by the symmetries.
+    Identity is literal, since the property that holds at each arrow just of the image of a given entity
+    is admitted.
+  supported-extensions-in-agreeing-universes: >-
+    In each of the models from which this is obtained by compactness, take the universe itself at both objects.
+    At $R$ every set of tuples is an actual extension, and the group is trivial. At $K$ take the symmetries,
+    with the subgroups that fix some finite set of points. An individual is fixed by the symmetries that
+    fix its values. A set $D$ of tuples fixed by the symmetries that fix a finite set $N$ is the actual
+    extension of the entity with extension $gD$ at an arrow whose word is empty and whose map agrees on $N$
+    with a symmetry $g$, and empty extension at every other arrow.
+  isolated-free-root:
+    when:
+      construction: source
+    text: >-
+      In each of the models from which this is obtained by compactness, nothing returns to $R$, whose only
+      loop is its identity. The extension at $R$ is arbitrary, and the entity of $K$ with every extension
+      empty depends on no point.
+  nonidentity-arrow:
+    when:
+      construction: source
+    text: The entrance $j$.
+  actual-world-isolated:
+    when:
+      construction: source
+    text: The proposition true just at the identity of $R$ is admitted, and nothing returns to $R$.
+  full-actual-extensions:
+    when:
+      construction: source
+    text: >-
+      In each of the models from which this is obtained by compactness, the extension at $R$ is arbitrary.
+  pure-truth-lost-for-good:
+    when:
+      construction: source
+    text: >-
+      Relational Choice is true at $R$ and false at $K$, which has arrows only to itself.
+arguments:
+  - id: scalar-meets
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+    writeup: reflecting-surjections-with-words
+    text: >-
+      At $K$, let a property of propositions depend only on a finite set $N$ of points. The greatest lower
+      bound of its instances is the proposition true at $(w,h)$ when all of them are true at $(w,k)$ for every
+      $k$ that agrees with $h$ on $N$. It is admitted. To see that every lower bound entails it, move the
+      points on which the lower bound depends off those on which a given instance depends, except for points
+      of $N$; one reflecting surjection can then do what is prescribed on both. At $R$ every proposition depends
+      only on $F$, so the conjunction of any set of propositions, arrow by arrow, is admitted.
+  - id: witnesses-and-classes
+    when:
+      construction: target
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - logical-necessity-r
+    fails:
+      - weakly-inextensible-comprehension-r
+      - relational-choice-r
+    writeup: reflecting-surjections-with-words
+    text: >-
+      *Logical Necessity*: give each of finitely many existential sentences a word of its own, none of them
+      the beginning of another, and let the constants take the values required by its witness on the arrows
+      whose word begins with that word. *Weakly Inextensible Comprehension*: fix a point $n$, and let $X$
+      consist of the individuals whose value at the empty word is not in the class of $n$. Suppose a weakly
+      inextensible property has extension $X$ and depends only on the finite set $N$. Take a point $m$ in the
+      class of $n$ outside $N$, and an arrow with empty word that fixes $N$ and sends $m$ into a class $D$
+      that has no member in $N$. The members of $X$ necessarily have the property of having, at the empty
+      word, a value outside the classes of the images of $n$ and of $m$. But after this arrow the given
+      property still has extension $X$, to which the function with one constant value in $D$ belongs. *Relational
+      Choice*: ask for each individual $x$ for one whose value at the empty word is another point of the
+      same class. For an individual with a constant value outside a given finite set, a symmetry that fixes
+      that set and the individual moves any choice.
+  - id: rigid-images
+    when:
+      construction: source
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+      - relational-choice-r
+    fails:
+      - necessary-weakly-inextensible-comprehension-r
+      - necessary-relational-choice-r
+      - necessary-transversal-choice-r
+    writeup: reflecting-surjections-with-words
+    text: >-
+      *Rigid Comprehension*: given a set of tuples at $R$, take the relation that holds at each later arrow
+      of just their images. All of them depend only on $F$, so this relation does too, and it is rigid. *Relational
+      Choice* holds because every extension is available at $R$. The other three fail because Weakly Inextensible
+      Comprehension, Relational Choice and Transversal Choice fail at $K$, the last for the division of individuals
+      according to the class of their value at the empty word.
+  - id: truths-with-their-words
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    choice: free
+    holds:
+      - necessary-truths-are-nd-necessary
+    text: >-
+      At $R$ the proposition true just at the identity is true, entails every truth, and is impossible if
+      false. At $K$ let $p$ be a truth that depends only on the finite set $N$. Let $\delta$ be true at the
+      arrows with empty word whose map $h$ is one-to-one on $N$ and preserves $E$ there. Such a map agrees on
+      $N$ with an automorphism of $E$, so $\delta$ entails $p$. And if a later arrow is in $\delta$ so was the
+      earlier one: its word was empty, and if $kh$ is one-to-one on $N$ and preserves $E$ there, so does $h$,
+      because $k$ reflects $E$. So $\delta$ is true, and whatever makes it possible makes $p$ true.
+  - id: no-atoms
+    when:
+      construction: target
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    choice: free
+    holds:
+      - necessary-atomlessness
+    text: >-
+      Let $p$ be a proposition true at $(w,h)$ that depends only on the finite set $N$. Take two points $a$
+      and $b$ of a class that has no member in $N$. There are reflecting surjections that agree with $h$ on
+      $N$ and send $a$ and $b$ to the same point, and others that send them to different points. So $p$ neither
+      entails nor excludes the proposition that $a$ and $b$ are sent to the same point, which is admitted. The
+      same holds after every arrow, there being only one object.

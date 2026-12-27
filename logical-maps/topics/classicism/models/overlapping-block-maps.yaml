@@ -4,10 +4,8 @@ group: maps-on-a-set-divided-into-classes
 settings:
   frame:
     text: >-
-      The arrows act on points, and entities are [[pinning|pinned down]] by countable sets of points. In
-      the version with exits the entities must also be [[symmetry-constraint|symmetric]]; the version with
-      finite approximations has no symmetry condition, and lets the extensions at some of the arrows vary
-      freely.
+      The arrows act on points, and entities are [[pinning|pinned down]] by countable sets of points and
+      must also be [[symmetry-constraint|symmetric]].
   category: >-
     There are two main objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks with two points),
     and $V$ consists of $\aleph_1$ doublets and $\aleph_1$ one-point blocks. The arrows within and between
@@ -19,34 +17,6 @@ settings:
   sigma:
     text: >-
       Individual constants denote the one individual and relational constants the universal relation.
-  construction: chain
-parameters:
-  construction:
-    text: The objects and arrows, the entities admitted, and the evaluation point.
-    generate: true
-    values:
-      chain:
-        label: with exits
-        text: >-
-          The arrows within and between $W$ and $V$ are all these functions. Beyond $W$ and $V$ there is
-          a chain of further objects $0\to1\to2\to\cdots$, with one arrow from each of $W$ and $V$ to each
-          of them, and one from each of them to every later one. A relational entity at $W$ or $V$ assigns
-          to each arrow to $W$ or $V$ an extension, the whole pinned down by countably many blocks and symmetric
-          under the permutations that permute the blocks, and assigns an arbitrary extension to each object
-          of the chain. Evaluation is at $W$.
-        sigma_scope: any Σ
-      ranks:
-        label: finite approximations
-        text: >-
-          There are no other objects. An arrow is a pair $(f,m)$, where $f$ is one of these functions and
-          the *rank* $m$ is a natural number or $\infty$. If $m$ is finite, $f$ must have a countable image.
-          Functions are composed, and a composite has the smaller of the two ranks. A relational entity assigns
-          an extension to each arrow, subject to two conditions: its extensions at arrows of rank $\infty$
-          are pinned down by countably many points, and there is an $n$ such that for every finite $m\ge n$
-          its extension at $(f,m)$ is the same as at $(f,\infty)$. Its extensions at small finite ranks are
-          thus arbitrary, which provides atoms, and there is no symmetry condition. Evaluation is at the
-          identity of $W$, with rank $\infty$.
-        sigma_scope: any Σ
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -54,9 +24,6 @@ certificate:
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
-    - >-
-      Original construction (Finite-rank block maps). GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
-      independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
   - >-
@@ -73,101 +40,60 @@ purpose: >-
   doublets to overlapping places. Its purpose is to have two-hat necessities all ND-necessary while some
   5-necessity is neither: any arrow can be undone on finitely or countably many doublets, but an extra
   single point at the second object defeats the test for ND-necessity. With sinks in a chain and symmetric
-  domains the model also has Mathematical Possibilism and □Weakly Rigid Weak Rigidity; with finite approximations
-  in their place it has □Atomicity instead.
-definition: '{{construction}}'
+  domains the model also has Mathematical Possibilism and □Weakly Rigid Weak Rigidity. In [[overlapping-block-maps-construction-ranks]]
+  finite approximations take their place, and □Atomicity holds instead.
+sigma_scope: any Σ
+definition: >-
+  The arrows within and between $W$ and $V$ are all these functions. Beyond $W$ and $V$ there is a chain
+  of further objects $0\to1\to2\to\cdots$, with one arrow from each of $W$ and $V$ to each of them, and
+  one from each of them to every later one. A relational entity at $W$ or $V$ assigns to each arrow to
+  $W$ or $V$ an extension, the whole pinned down by countably many blocks and symmetric under the
+  permutations that permute the blocks, and assigns an arbitrary extension to each object of the chain.
+  Evaluation is at $W$.
 meets:
-  ideally-full-action-model:
-    when:
-      construction: chain
-    text: >-
-      By definition of this version; at the objects of the chain, which have no symmetries but the
-      identity, every entity is admitted.
+  ideally-full-action-model: >-
+    By definition; at the objects of the chain, which have no symmetries but the identity, every
+    entity is admitted.
   one-individual: There is a single individual at every object, by definition.
   infinitely-many-propositions-everywhere: >-
-    In the first model, propositions about which object of the chain an arrow leads to; in the second,
-    for a point $a$, the propositions "$a$ is sent to $b$" for the different points $b$.
+    The propositions about which object of the chain an arrow leads to.
   finite-extension-properties-everywhere: >-
     The property that holds, at every arrow, of the properties with finite extension there depends only
-    on the target of the arrow (so it is the same at all ranks), and symmetries, where there are any,
-    preserve finiteness; so it is admitted. Identity is literal.
+    on the target of the arrow, and symmetries preserve finiteness; so it is admitted. Identity is literal.
   recurrent-arrow-colouring: >-
-    In the first model: let $c$ of an arrow into the object $n$ of the chain be the exponent of $2$ in
+    Let $c$ of an arrow into the object $n$ of the chain be the exponent of $2$ in
     $n+1$, and let $c$ of any other arrow be $0$. Every arrow is followed by arrows of every value, as
     the exponent takes each value at arbitrarily late $n$. The propositions $d_A$ and the relations and
     properties they carry depend only on the target of the arrow, and their values are fixed by the symmetries,
-    so they are admitted. In the second: colour the points of both objects with the natural numbers so
-    that every colour is used at each object. Fix a point $a$ of $W$, and let $c$ of an arrow be the colour
-    of the image of $a$. The image of $a$ under any arrow can be sent on to a point of any colour, and
-    after an arrow of finite rank the composite still has a countable image. The propositions $d_A$ and
-    the relations and properties they carry have the same extensions at all ranks, and depend on an arrow
-    only through the image of $a$, so they are admitted.
-  codomain-intensions:
-    when:
-      construction: ranks
-    text: >-
-      An intension whose extension at an arrow depends only on the arrow's target has an empty pin and
-      the same extension at all ranks, and no symmetry is required.
-  extensionally-full:
-    when:
-      construction: ranks
-    text: >-
-      Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
-      only on the arrow's target, and every such entity is admitted.
-  full-continuum-everywhere:
-    when:
-      construction: chain
-    text: >-
-      Take the propositions false at every arrow between $W$ and $V$ and true at the arrows to an arbitrary
-      set of objects of the chain, or, at an object of the chain, true at the arrows to an arbitrary set
-      of later ones. They are continuum many and are fixed by the symmetries, so every set of $k$-tuples
-      of them is the extension of an admitted relation.
+    so they are admitted.
+  full-continuum-everywhere: >-
+    Take the propositions false at every arrow between $W$ and $V$ and true at the arrows to an arbitrary
+    set of objects of the chain, or, at an object of the chain, true at the arrows to an arbitrary set
+    of later ones. They are continuum many and are fixed by the symmetries, so every set of $k$-tuples
+    of them is the extension of an admitted relation.
   individuals-settled-for-analysis: 'Clause (a): there is one individual at every object.'
-  pin-amalgamation:
-    when:
-      construction: chain
-    text: >-
-      Pins are countable unions of blocks. A symmetry fixing the common part $S$ moves the other blocks
-      of one pin off the other, since there are $\aleph_1$ blocks of each kind. Arrows are arbitrary functions
-      sending blocks into blocks, so the two prescriptions, which agree on $S$, extend together to an
-      arrow, whether or not their images overlap. The extensions at the objects of the chain are arbitrary
-      and independent of the rest.
-  directed-arrows-everywhere:
-    when:
-      construction: chain
-    text: Two arrows are both followed by the one arrow to a later object of the chain.
-  split-proposition:
-    when:
-      construction: chain
-    text: >-
-      The proposition true at the arrows to objects of the chain with an even number, and at no others.
-      After every arrow there are later arrows to both even and odd objects.
+  pin-amalgamation: >-
+    Pins are countable unions of blocks. A symmetry fixing the common part $S$ moves the other blocks
+    of one pin off the other, since there are $\aleph_1$ blocks of each kind. Arrows are arbitrary functions
+    sending blocks into blocks, so the two prescriptions, which agree on $S$, extend together to an
+    arrow, whether or not their images overlap. The extensions at the objects of the chain are arbitrary
+    and independent of the rest.
+  directed-arrows-everywhere: Two arrows are both followed by the one arrow to a later object of the chain.
+  split-proposition: >-
+    The proposition true at the arrows to objects of the chain with an even number, and at no others.
+    After every arrow there are later arrows to both even and odd objects.
   infinitely-many-propositions: As at every object.
-  moved-instances:
-    when:
-      construction: chain
-    text: >-
-      Fix a point $a$. At an arrow $h$ to $W$ or $V$ let $F$ hold of the propositions that $h(a)$ and
-      $y$ have the same image, for $y$ outside the block of $h(a)$; at the objects of the chain let it
-      hold of everything. Given countably many blocks, let $h:W\to W$ send them and $a$ to one point $p$.
-      Every $y$ outside the block of $p$ is moved by a permutation of the other blocks, and the propositions
-      for different $y$ differ.
+  moved-instances: >-
+    Fix a point $a$. At an arrow $h$ to $W$ or $V$ let $F$ hold of the propositions that $h(a)$ and
+    $y$ have the same image, for $y$ outside the block of $h(a)$; at the objects of the chain let it
+    hold of everything. Given countably many blocks, let $h:W\to W$ send them and $a$ to one point $p$.
+    Every $y$ outside the block of $p$ is moved by a permutation of the other blocks, and the propositions
+    for different $y$ differ.
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top element.
   crossing-persistent-propositions: >-
-    In the version `chain`: For two doublets of $W$, the propositions that the one and that the other
-    has been collapsed, both true at every object of the chain. In the version `ranks`: For two doublets
-    of $W$, the propositions that the one and that the other has been collapsed.
-  compatible-futures-everywhere:
-    when:
-      construction: ranks
-    text: >-
-      Any two arrows out of the same object can be followed by arrows of rank 0 with the same constant
-      value, and then become the same arrow.
-  pure-truths-recur:
-    when:
-      construction: ranks
-    text: There are arrows in both directions between $W$ and $V$.
+    For two doublets of $W$, the propositions that the one and that the other has been collapsed, both
+    true at every object of the chain.
 arguments:
   - id: pair-recovery
     by: OpenAI Codex, prompted by Daniel Kodsi
@@ -182,8 +108,6 @@ arguments:
     fails:
       - five-implies-nd-necessity
   - id: movable-pins
-    when:
-      construction: chain
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
@@ -195,15 +119,3 @@ arguments:
       - weakly-inextensible-comprehension-r
       - necessary-weakly-rigid-weak-rigidity-r
       - forcing-possibilism
-  - id: isolated-rows
-    when:
-      construction: ranks
-    by: OpenAI Codex, prompted by Daniel Kodsi
-    date: '2026-12-25'
-    choice: uses
-    writeup: overlapping-block-maps
-    text: >-
-      Every occupied limiting extension is reproduced at finite rank, where one can keep just a single tuple
-      on that arrow.
-    holds:
-      - necessary-atomicity-r

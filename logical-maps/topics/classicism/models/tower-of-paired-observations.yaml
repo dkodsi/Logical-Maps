@@ -34,11 +34,22 @@ parameters:
           the same. The root $R$ has an arrow to $S$ and further isolated exits: copies dense around the
           exits of $S$, at which the values over $H_0$ may be any sequences, and exits comparing each
           added index with the index of $S$ near which it lies. Evaluate at $R$.
+      two-returns:
+        label: two returns at the bottom
+        text: >-
+          There is one individual. The object $H_0$ has two [[loops-and-returns|returns]] to a further object
+          $r$, from which one arrow $h$ leads to $H_0$; $h$ followed by either return is the identity of
+          $r$, there are no other arrows out of $r$ or $H_0$ but identities and composites, and at both every
+          intension is admitted. The exits from $S$ at each level are indexed as in the version having
+          convergent sequences, with the same left and right indices. All exits to $H_0$ followed by either
+          return give one arrow $c$ from $S$ to $r$, and $c$ followed by $h$ is the exit to $H_0$ of index
+          $\infty$. Evaluate at $S$.
 certificate:
   source_id: misc
   produced_by: >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for the sequence and predecessor. OpenAI Codex,
-    prompted by Daniel Kodsi, for the Cantor version.
+    prompted by Daniel Kodsi, for the Cantor version. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+    for the version with two returns.
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
     - >-
@@ -54,9 +65,13 @@ sources:
     December 2026.
   - >-
     OpenAI Codex, prompted by Daniel Kodsi, Paired observations over a Cantor set, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired observations with two returns, 26 December
+    2026.
 source_names:
   - Astra via Kodsi, 24 Dec
   - OpenAI via Kodsi, 24 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -66,7 +81,9 @@ purpose: >-
   type $t$ at $S$, without disturbing Weakly Rigid Power. In the version evaluated one step earlier, at
   $R$, independent copies of the exits restore the Barcan Formula, so that it holds without being necessary.
   In the version over Cantor space the root still has Strong Atomicity, but at $S$ there is an interval
-  of propositions without atoms.
+  of propositions without atoms. In the version with two returns □Weakly Rigid Power still holds, and every
+  relation other than $\bot$ is entailed by a self-atom at $S$, though Strong Actuality fails at the object
+  $r$ beyond the exits.
 sigma_scope: any Σ
 definition: >-
   The source is called $S$. {{construction}}
@@ -93,21 +110,33 @@ meets:
       construction:
         - sequence
         - predecessor
+        - two-returns
     text: >-
       The object $H_0$ sees only itself and has two propositions. At $S$ and $R$ there are infinitely
       many, since a proposition may be true at any finite set of the exits with finite index and false
       elsewhere.
+      With two returns, take $H_0$ itself, which has 32 propositions, and $r$, which has four; nothing
+      else can be reached from them.
   boundedly-many-propositions-somewhere:
     when:
       construction:
         - sequence
         - predecessor
-    text: The object $H_0$ sees only itself and has two propositions. Take $n=2$.
-  disjoint-persistent-propositions: >-
-    Take two of the isolated exits to $H_0$ (in the version over Cantor space, two of those added at $R$),
-    and for each the proposition true just after it and after whatever follows it. Being true at a single
-    isolated index, it is continuous. In the version over Cantor space its value there is the sequence
-    that is constantly true, and shifts leave this unchanged; in the others $H_0$ sees only itself.
+        - two-returns
+    text: >-
+      The object $H_0$ sees only itself and has two propositions. Take $n=2$.
+      With two returns, $H_0$ sees only itself and $r$, which have 32 and four. Take $n=32$.
+  disjoint-persistent-propositions:
+    when:
+      construction:
+        - sequence
+        - predecessor
+        - cantor
+    text: >-
+      Take two of the isolated exits to $H_0$ (in the version over Cantor space, two of those added at $R$),
+      and for each the proposition true just after it and after whatever follows it. Being true at a single
+      isolated index, it is continuous. In the version over Cantor space its value there is the sequence
+      that is constantly true, and shifts leave this unchanged; in the others $H_0$ sees only itself.
   split-proposition-somewhere:
     when:
       construction: cantor
@@ -126,12 +155,23 @@ meets:
       At $H_0$ the propositions are all sequences of truth values. Every other object has an independent
       choice for each arrow to a copy of $H_0$, or, at $S$, for the infinitely many open and closed parts
       of Cantor space.
+  tuples-stay-single:
+    when:
+      construction:
+        - sequence
+        - predecessor
+        - cantor
+    text: >-
+      Of the left and right indices of an isolated exit at most one is isolated, and nothing returns to an
+      earlier object. In the version over Cantor space the relation can be chosen at one of the exits added
+      at $R$, to hold at one place of a sequence only, and a shift moves that place or drops it.
   pure-named-constant: Every relational constant denotes the top element of its type.
   countable-family-without-join:
     when:
       construction:
         - sequence
         - predecessor
+        - two-returns
     text: >-
       Let $p_n$ be true only at the exit from the evaluation object to $H_0$ of index $2n$ (in the second
       version, of index $2n$ in one of the sequences of new exits). The value of an admitted entity at
@@ -145,9 +185,11 @@ meets:
       construction:
         - sequence
         - predecessor
+        - two-returns
     text: >-
       Take the exits from the evaluation object to the sink $H_0$ of two different finite indices; the
       value there may be chosen without affecting the value at the limit.
+      (With two returns, what follows either of them is the arrow $c$ or the exit of index $\infty$.)
   supported-extensions-in-agreeing-universes: >-
     At every object the actual extension of an entity may be any set of tuples, whatever its values at
     the exits; where $H_0$ has shifts, a constant sequence is an entity there. Take the universe itself,
@@ -157,13 +199,20 @@ meets:
       construction:
         - sequence
         - predecessor
-    text: $H_0$ is an extensionalist sink with one individual, so every type is finite there.
+        - two-returns
+    text: >-
+      $H_0$ is an extensionalist sink with one individual, so every type is finite there.
+      With two returns, $H_0$ sees only itself and $r$, with finitely many arrows and one individual,
+      and every type is again finite.
   pure-truth-lost-for-good:
     when:
       construction:
         - sequence
         - predecessor
-    text: There are infinitely many propositions; at the sink $H_0$ there are two.
+        - two-returns
+    text: >-
+      There are infinitely many propositions; at the sink $H_0$ there are two.
+      With two returns there are 32 at $H_0$ and four at $r$, and nothing else can be reached from them.
   truth-settles-on-paths-everywhere:
     when:
       construction:
@@ -179,7 +228,81 @@ meets:
       At $H_0$ take the proposition true at the even positions. After a shift to a later odd position
       the truth that the position was no later than it was is lost for good, and one more step makes the
       proposition true again.
+  finite-reachable-object:
+    when:
+      construction:
+        - sequence
+        - predecessor
+        - two-returns
+    text: >-
+      Every type is finite at $H_0$, as under finite-types-somewhere. At $S$ and $R$ any set of tuples
+      may be an actual extension, and for each set of natural numbers there is a proposition true at the
+      exits of index 1 to $H_{j+1}$ for just the $j$ in the set, and at no other exits. So there is a real
+      number structure of propositions there.
+  isolated-free-root:
+    when:
+      construction: two-returns
+    text: >-
+      Nothing returns to $S$, whose only loop is its identity. An actual extension may be combined with
+      empty extensions at every exit and at $c$.
+  nonidentity-arrow:
+    when:
+      construction: two-returns
+    text: The arrow $c$.
+  full-actual-extensions:
+    when:
+      construction: two-returns
+    text: The actual extension at $S$ is arbitrary, whatever the values at the exits.
+  full-actual-extensions-everywhere:
+    when:
+      construction: two-returns
+    text: >-
+      The actual extension is arbitrary at $S$ and at each $H_{j+1}$, and at $H_0$ and $r$ every intension
+      is admitted.
+  directed-arrows:
+    when:
+      construction: two-returns
+    text: >-
+      Every arrow out of $S$ can be followed by one that makes it $c$: go down to $H_0$, and take a return.
+  uniform-well-orders:
+    when:
+      construction: two-returns
+    text: >-
+      Choose one well-order of the domain of each object and use it whenever that object is reached. The values
+      at different exits to the same object are then equal, so all the conditions on entities of $S$ hold.
+  recurrent-proposition:
+    when:
+      construction: two-returns
+    text: >-
+      The proposition true at the identity and at $c$ only. It is lost by moving on from $c$ to $H_0$ and
+      regained by either return; from the identity it is lost at any exit.
+  split-proposition:
+    when:
+      construction: two-returns
+    text: >-
+      The proposition true at $c$ only. Every arrow out of $S$ can be followed by one that makes it $c$, and
+      $c$ by $h$, after which it is false.
 arguments:
+  - id: two-returns
+    when:
+      construction: two-returns
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-weakly-rigid-power-r
+      - self-atomicity-r
+    fails:
+      - necessary-strong-actuality
+    writeup: paired-tower-two-returns
+    text: >-
+      *□Weakly Rigid Power*: the argument is that of comparisons, below, the returns giving no further
+      condition, because the value of an entity of $S$ at $c$ is the same whichever exit and return led there.
+      *Self-Atomicity*: every relation at $S$ other than $\bot$ is entailed by one that holds of a single tuple
+      at one arrow: the identity, an exit of finite index, or $c$. Whenever such a relation holds of anything,
+      it holds of a single tuple at the identity and of nothing later, so it is a self-atom. *□Strong
+      Actuality* fails at $r$: the only true atom is the proposition true at the identity alone, and at
+      $H_0$ it is true after either return, and is divided by the proposition true after the first.
   - id: finite-trees
     when:
       construction:
@@ -268,6 +391,7 @@ arguments:
       construction:
         - sequence
         - predecessor
+        - two-returns
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
     date: '2026-12-26'
     choice: free
@@ -303,6 +427,11 @@ arguments:
       returns, the added exits from which two others can be reached are used to show that these subsets
       have images in the ultrapower.
   - id: ordinary-lifts
+    when:
+      construction:
+        - sequence
+        - predecessor
+        - cantor
     choice: uses
     holds:
       - necessary-inextensible-comprehension-r
@@ -325,6 +454,7 @@ arguments:
       construction:
         - sequence
         - cantor
+        - two-returns
     choice: uses
     fails:
       - barcan-t

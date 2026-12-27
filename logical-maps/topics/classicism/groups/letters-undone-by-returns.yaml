@@ -13,7 +13,7 @@ about: >-
 
   Given infinitely many tuples, a property can use an entrance of a fresh priority to omit the $n$-th
   of them in column $n$, until the matching return. A fixed tuple meets its omission in only a few columns,
-  so it necessarily has the property. Hence in most of these models no infinite relation is weakly inextensible.
+  so it necessarily has the property. Hence in most of these models no infinite relation is weakly inextensible, and in some of the others none is weakly rigid.
 
 
   [[priority-profiles]] is the basic model. [[priority-profiles-glued-constants]] adds letters after which
@@ -24,10 +24,13 @@ about: >-
   that shift paired points along the integers. Both separate kinds of intermediate necessity. [[small-algebra-growth]]
   adds to shifted pairs a family of exits that realizes every small complete Boolean algebra below one
   proposition. In [[return-settled-priority]] and [[return-settled-unpaired]] every proposition can be
-  settled for good, which gives □McKinsey. [[reversible-markers]] has entrances $H_n$ without priorities
-  and a single return, together with permutations, which can always be undone and so give □Vicinity. [[cohen-classes-on-priority-profiles]]
-  replaces truth values by those of a forcing algebra, so that no world has a real number structure. Compare
-  [[shifted-ordinal-cuts]], an ordinary action model that modifies the pairs of [[shifted-pair-stack]].
+  settled for good, which gives □McKinsey. Three models have entrances $H_n$ without priorities and a single return $R$. In [[finite-matchings]] these
+  are combined with maps between sites that have finitely many pairs of individuals, so that every weakly
+  rigid relation is finite although an inextensible one need not be. In [[equivariant-pairs-with-cancellable-entrances]]
+  they are loops at an object attached to a model on paired points. [[reversible-markers]] combines them with
+  permutations, which can always be undone and so give □Vicinity. [[cohen-classes-on-priority-profiles]]
+  replaces truth values by those of a forcing algebra, so that no world has a real number structure.
+  Compare [[shifted-ordinal-cuts]], an ordinary action model that modifies the pairs of [[shifted-pair-stack]].
 parameters: {}
 order:
   - priority-profiles
@@ -38,11 +41,39 @@ order:
   - marked-paired-priority
   - return-settled-priority
   - return-settled-unpaired
+  - finite-matchings
+  - equivariant-pairs-with-cancellable-entrances
   - reversible-markers
   - cohen-classes-on-priority-profiles
   - shifted-pair-stack
   - small-algebra-growth
+conditions:
+  - id: common-pin
+    text: >-
+      There are entrances $H_i$, for each natural number $i$, and a return $R$ that undoes them, and they commute
+      with the other moves. At every object, every weakly rigid relation with infinitely many instances
+      has infinitely many that all depend on one set of the kind on which entities are required to depend.
 arguments:
+  - id: cancellable-omissions
+    requires:
+      - common-pin
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-finite-weak-rigidity-r
+    writeup: finite-matchings
+    text: >-
+      Suppose $F$ is weakly rigid and has infinitely many instances. Let $b_0,b_1,\ldots$ be distinct ones
+      that all depend on one admitted set $S$. As $F$ necessarily holds of $b_i$, there are different numbers
+      $n_i$ such that after $H_{n_i}$ $F$ holds of what $b_i$ has become; call this $c_i$. The letter $R$ takes
+      $c_i$ back to $b_i$. Let $T$ hold of everything, except that after $H_{n_i}$ and moves that act on $S$
+      as a symmetry $g$ does, it does not hold of $g\cdot c_i$. $T$ depends on $S$ alone and respects the
+      symmetries, so it is admitted. Let $a$ be any instance of $F$. If $T$ fails of $a$ after $H_{n_i}$ and
+      such moves, then after $H_{n_i}$ alone $a$ has become $c_i$, and $R$ shows that $a$ is $b_i$. So there
+      is at most one $i$ for which this happens. $T$ therefore necessarily holds of $a$, since a tree may
+      leave out one $H_n$ wherever it could occur. But $F$ does not entail $T$, which fails of $c_i$ after $H_{n_i}$
+      for every $i$. So $F$ is not weakly inextensible, a contradiction.
   - id: stack-omissions
     members:
       - priority-profiles

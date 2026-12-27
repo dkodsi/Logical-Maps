@@ -47,6 +47,9 @@ meets:
     at the limit exit of level zero is the image of this entity of $r$. At each level the same internal
     well-orders are used at every index, so the values at $n$ equal the value at the limit, and at each
     added exit any internal well-order. All returns are the diagonal image of the entity of $r$.
+  tuples-stay-single: >-
+    The argument isolated-atoms gives the reason: an object shared by several others is counted once, and
+    a tuple in the actual extension at $r$ is still a single tuple after the entrance followed by the return.
   pure-named-constant: Every relational constant denotes the top element of its type.
   supported-extensions-in-agreeing-universes: >-
     At every object the actual extension of an entity may be any set of tuples, in the universe or, after
