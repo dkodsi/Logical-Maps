@@ -47,16 +47,16 @@ parameters:
 certificate:
   source_id: misc
   produced_by: >-
-    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for the sequence and predecessor. OpenAI Codex,
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for the sequence and predecessor. GPT-6.3 Astra (OpenAI),
     prompted by Daniel Kodsi, for the Cantor version. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
     for the version with two returns.
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the sequence
       and predecessor, 24 December 2026
     - >-
-      OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the Cantor version, 24
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the Cantor version, 24
       December 2026
   date: '2026-12-24'
 sources:
@@ -64,7 +64,7 @@ sources:
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired observations and restoration of Barcan, 24
     December 2026.
   - >-
-    OpenAI Codex, prompted by Daniel Kodsi, Paired observations over a Cantor set, 24 December 2026.
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired observations over a Cantor set, 24 December 2026.
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired observations with two returns, 26 December
     2026.
@@ -237,7 +237,7 @@ meets:
     text: >-
       Every type is finite at $H_0$, as under finite-types-somewhere. At $S$ and $R$ any set of tuples
       may be an actual extension, and for each set of natural numbers there is a proposition true at the
-      exits of index 1 to $H_{j+1}$ for just the $j$ in the set, and at no other exits. So there is a real
+      exits of index 1 to $H_{j+1}$ for just the $j$ in the set, and at no other exits (except, at $R$, at the new exits that approximate these). So there is a real
       number structure of propositions there.
   isolated-free-root:
     when:
@@ -410,7 +410,7 @@ arguments:
     choice: uses
     holds:
       - necessary-weakly-rigid-power-r
-    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
     date: '2026-12-25'
     writeup: tower-of-paired-observations
     text: >-
@@ -437,7 +437,7 @@ arguments:
       - necessary-inextensible-comprehension-r
       - necessary-vanishing-actuality
       - modal-well-ordering-r
-    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
     date: '2026-12-25'
     writeup: tower-of-paired-observations
     text: >-
@@ -458,7 +458,7 @@ arguments:
     choice: uses
     fails:
       - barcan-t
-    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
     date: '2026-12-25'
     writeup: tower-of-paired-observations
     text: >-

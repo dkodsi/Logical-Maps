@@ -63,6 +63,12 @@ meets:
     when:
       construction: discrete
     text: Every relational constant denotes the top element of its type.
+  pins-recovered-at-w:
+    when:
+      construction: discrete
+    text: >-
+      As in [[tagged-prefix-cuts]]: pins are finite and bounds countable, there is a plain cut at every countable ordinal, and nothing leads back from the exits. Truth values in $B$ make no difference: the
+      propositions $u_z$ have value zero or one at each arrow, and a proposition with a value other than zero is possible with value one.
 arguments:
 - id: fresh-label
   by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi

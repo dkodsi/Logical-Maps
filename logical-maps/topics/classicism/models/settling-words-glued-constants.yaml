@@ -9,16 +9,16 @@ settings:
   settlement: letters
 certificate:
   source_id: misc
-  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
   date: '2026-12-24'
 sources:
   - >-
-    OpenAI Codex, prompted by Daniel Kodsi, Settling words with glued constants, 24 December 2026.
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Settling words with glued constants, 24 December 2026.
 source_names:
-  - Codex via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -97,7 +97,7 @@ arguments:
       The proposition true exactly at the empty word settles to false after the first letter of every
       branch. It is true now, and every current truth holds wherever it holds.
   - id: single-entries
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     holds:
@@ -110,7 +110,7 @@ arguments:
       or none. A bit true at exactly two one-letter words splits, yet its residual at each true word is
       the empty-word atom.
   - id: fixed-numerals
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     holds:
@@ -122,7 +122,7 @@ arguments:
       All current extensions are available, so the numbers are exactly the finite iterates of successor
       on zero. Each is fixed under every shift, making their constant predicate rigid. There is one individual.
   - id: even-powers
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     fails:
@@ -132,7 +132,7 @@ arguments:
       The singleton propositions at even powers of one letter are countable relative to $t$. Their join
       would have to alternate forever along the branch repeating that letter.
   - id: settling-numbers
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     fails:
@@ -143,7 +143,7 @@ arguments:
       any three propositions have only two possible residuals at a common settling prefix, so two coincide
       there.
   - id: lifting-rigid-relations
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     holds:
@@ -154,7 +154,7 @@ arguments:
       lifts through any shift by lifting its members on the corresponding cone and using empty tables
       outside. Thus every shift maps the weakly rigid relations onto themselves.
   - id: incompatible-projections
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: free
     fails:
@@ -165,7 +165,7 @@ arguments:
       one specified rigid subrelation through the first would force the second projection to have an extension
       whose images never settle.
   - id: finite-intervals
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: uses
     holds:

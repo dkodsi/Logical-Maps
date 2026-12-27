@@ -47,7 +47,7 @@ settings:
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
@@ -57,10 +57,10 @@ sources:
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Ground forecasts with frozen stack returns, 24 December
     2026.
   - >-
-    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, Reusing the analysis models, 25 December 2026.
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Reusing the analysis models, 25 December 2026.
 source_names:
   - Astra via Kodsi, 24 Dec
-  - Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -131,7 +131,7 @@ arguments:
       entire output. The two layers disagree on CH and the omission tests bound every rigid extension.
   - id: finite-at-both-layers
     choice: uses
-    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-26'
     writeup: ground-forecasts-with-frozen-stack-returns
     holds:

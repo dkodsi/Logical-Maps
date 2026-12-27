@@ -32,21 +32,21 @@ parameters:
           of $I$ ([[external-support]]). Individual constants denote one fixed individual and relational constants top.
 certificate:
   source_id: misc
-  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the version with values in a
       Boolean algebra, 25 December 2026
   date: '2026-12-24'
 sources:
-  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A partition-valued stationary floor, 25 December
     2026.
 source_names:
-  - Codex via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
   - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
@@ -136,7 +136,7 @@ arguments:
       chosen.
   - id: stationary-floor
     when: {extensions: [supported, full]}
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: stationary-floor-stack
@@ -157,7 +157,7 @@ arguments:
   - id: case-full
     when:
       extensions: full
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: stationary-floor-stack
@@ -170,7 +170,7 @@ arguments:
   - id: case-supported
     when:
       extensions: supported
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: stationary-floor-stack

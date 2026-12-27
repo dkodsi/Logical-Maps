@@ -38,7 +38,7 @@ parameters:
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
@@ -48,11 +48,11 @@ sources:
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Permuted infinite blocks with finite losses, 25
     December 2026.
   - >-
-    OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, An unrestricted predecessor for the finite-loss
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, An unrestricted predecessor for the finite-loss
     action, 25 December 2026.
 source_names:
   - Astra via Kodsi, 25 Dec
-  - Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -209,7 +209,7 @@ meets:
       $*$, and there a proposition pinned down by them has the same value whatever came before.
 arguments:
   - id: shared
-    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     writeup: permuted-blocks-with-finite-losses
@@ -225,7 +225,7 @@ arguments:
   - id: local
     when:
       construction: site
-    by: GPT-6.3 Astra (OpenAI) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     writeup: permuted-blocks-with-finite-losses
@@ -238,7 +238,7 @@ arguments:
   - id: predecessor
     when:
       construction: entrance
-    by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     writeup: permuted-blocks-with-finite-losses
@@ -312,7 +312,7 @@ arguments:
       a contradiction.
   - id: extensions-on-a-pinning-set
     by: >-
-      OpenAI Codex, prompted by Daniel Kodsi, for related models; this formulation, Claude Opus 5.6 (Anthropic),
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, for related models; this formulation, Claude Opus 5.6 (Anthropic),
       prompted by Cian Dorr
     date: '2026-12-26'
     choice: free

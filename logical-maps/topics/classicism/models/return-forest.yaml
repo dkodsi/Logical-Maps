@@ -89,22 +89,22 @@ parameters:
           Relational constants denote top.
 certificate:
   source_id: misc
-  produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
   checked_by:
-    - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
     - >-
-      OpenAI Codex, prompted by Daniel Kodsi, independent checks of the order and exit variants, 25 December
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent checks of the order and exit variants, 25 December
       2026
   date: '2026-12-24'
 sources:
-  - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
   - >-
-    OpenAI Codex, prompted by Daniel Kodsi, countable joins and return forests with exits, 25 December
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, countable joins and return forests with exits, 25 December
     2026.
 source_names:
-  - Codex via Kodsi, 24 Dec
-  - Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -456,7 +456,7 @@ arguments:
       domains:
         - full
         - symmetric
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: return-forest
@@ -486,7 +486,7 @@ arguments:
   - id: case-full
     when:
       domains: full
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: return-forest
@@ -502,7 +502,7 @@ arguments:
   - id: case-symmetric
     when:
       domains: symmetric
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: return-forest
@@ -533,7 +533,7 @@ arguments:
   - id: countable-joins
     when:
       domains: saturated-order
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     holds:
@@ -559,7 +559,7 @@ arguments:
       The approximating arrows give Barcan and the return test forces Finite Inextensibility. A two-hat
       witness for each fixed proposition can stop when approximation fails on that proposition. The ordinary
       inclusion still prevents a single witness for the universal.
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
   - id: exit-unpaired
     when:
@@ -576,7 +576,7 @@ arguments:
       of a rigid relation have one common finite pin, so the omission test bounds that relation. One fresh
       unpaired point can reach every unpaired point without affecting a given tester, giving an infinite
       inextensible property.
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
   - id: exit-new-parts
     when:
@@ -592,7 +592,7 @@ arguments:
       The converging copies force local Barcan by catching any failure of a universal at an old successor.
       Rigid Power fails to have top value at the first old node. Local Finite Inextensibility at the forest
       root uses only forest tests.
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
   - id: exit-arithmetic
     when:
@@ -611,5 +611,5 @@ arguments:
       The arithmetic component has Barcan locally. Any argument missing at the finite entrance can be
       lifted at a sufficiently late direct projection. The original return and varying omission tests
       still force every inextensible field to be finite, including at the positive levels.
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'

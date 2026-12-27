@@ -60,7 +60,7 @@ about: >-
 # construction in ZFC, and its variant carried out inside Gödel's L is generated. Each member keeps
 # its own file, id and arguments; the member's definition is its setting for `construction`, its
 # text unchanged.
-# Revised 25 December 2026 (OpenAI Codex, prompted by Daniel Kodsi). The members
+# Revised 25 December 2026 (GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi). The members
 # now specify the algebra, the individuals and the signature separately. The
 # universe parameter still generates exactly the earlier variants. The two new
 # members use the same designated atom and full domains at all types.
@@ -278,7 +278,7 @@ arguments:
 - id: crisp-identity-and-barcan
   holds: [necessary-distinctness-necessary-r, necessary-barcan-r]
   choice: free
-  by: OpenAI Codex, prompted by Daniel Kodsi, combining the Boolean calculations in the members
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, combining the Boolean calculations in the members
   date: '2026-12-25'
   text: >-
     At any type $\sigma$, the value of $x\ne y$ is $\bot$ or $\top$ and is therefore fixed
@@ -307,7 +307,7 @@ arguments:
   when: {evaluation: atom}
   holds: [functional-choice-r]
   choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi, after the specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, after the specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel Kodsi
   date: '2026-12-25'
   text: >-
     Projection $\pi$ onto the first coordinate preserves arbitrary meets and joins. If
@@ -332,7 +332,7 @@ arguments:
     Choice holds necessarily.
   revisions:
   - date: '2026-12-25'
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     note: >-
       Transferred from full-boolean-valued-atom-and-atomless. The argument uses only
       complete Boolean values, full domains, crisp equality and a ground well-order.
@@ -360,7 +360,7 @@ arguments:
     The closed implication therefore has value $\top$, as does its box.
   revisions:
   - date: '2026-12-25'
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     note: >-
       Transferred the least-member argument from full-boolean-valued-atom-and-atomless
       and included the well-order calculation used by the two countably closed members.
@@ -391,7 +391,7 @@ arguments:
     which the calculation excludes.
   revisions:
   - date: '2026-12-25'
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     note: >-
       Transferred from full-boolean-valued-atom-and-atomless, including its atomicity
       calculation by OpenAI Codex (GPT-6), prompted by Zachary Goodsell. The argument
@@ -435,7 +435,7 @@ arguments:
       Analysis), in place of complete ordered fields. The verdict is unchanged. The new real is a set of
       the structure's numbers with no real for it, where it was a cut with no least upper bound.
   - date: '2026-12-25'
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     note: >-
       Moved from full-boolean-valued-atom-and-atomless. The ground labels come from
       subjoins of a countable antichain and the obstruction needs only a nonzero
@@ -446,7 +446,7 @@ arguments:
   requires: [real-carrier]
   fails: [non-contingency-of-ch]
   choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi, adapting ch-contingent by Cian Dorr with Claude Opus 5.5 (Anthropic), after Bacon’s §B.2
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, adapting ch-contingent by Cian Dorr with Claude Opus 5.5 (Anthropic), after Bacon’s §B.2
   date: '2026-12-25'
   text: >-
     If CH holds, adding $\aleph_2$ Cohen reals preserves cardinals by the countable chain

@@ -148,7 +148,7 @@ arguments:
 - id: cantor-lifts
   when: {old: [cantor-pinned, interpretations]}
   choice: uses
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   holds: [barcan-r]
   writeup: paired-sites-with-barcan
@@ -157,7 +157,7 @@ arguments:
 - id: cantor-gap
   when: {old: [cantor-pinned, interpretations]}
   choice: free
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   fails: [boolean-completeness-t]
   writeup: paired-sites-with-barcan
@@ -166,7 +166,7 @@ arguments:
 - id: cantor-splitting
   when: {old: [cantor-pinned, interpretations], stone: none}
   choice: free
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   holds: [atomlessness]
   writeup: paired-sites-with-barcan

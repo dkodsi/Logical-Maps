@@ -11,11 +11,11 @@ certificate:
 sources:
 - OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, finite binary subtrees realizing the signature witnesses under a Henkin ultraproduct, 26 November 2026.
 - The map's ultraproduct-finite-full-s5 model supplies the earlier Henkin ultraproduct separation of the Infinity Schema from the Axiom of Infinity.
-- OpenAI Codex, prompted by Daniel Kodsi, Finite trees with a periodic or a hyperfinite exit, 25 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite trees with a periodic or a hyperfinite exit, 25 December 2026.
 source_names:
 - Kodsi and Codex, 26 Nov
 - Finite S5 ultraproduct
-- Codex via Kodsi, 25 Dec
+- Astra via Kodsi, 25 Dec
 references:
 - paper: bacon-dorr-classicism
   role: background
@@ -217,7 +217,7 @@ arguments:
 - id: terminal-witnesses
   when: {exits: [periodic, hyperfinite]}
   holds: [possibly-witnessed-possibility-r]
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: witness-trees-with-group-exits
@@ -230,7 +230,7 @@ arguments:
   when: {exits: periodic}
   holds: [necessary-potential-infinity-t, possible-infinity-t, boolean-completeness-t]
   fails: [axiom-of-infinity-t]
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: witness-trees-with-group-exits
@@ -242,7 +242,7 @@ arguments:
   when: {exits: hyperfinite}
   holds: [potential-infinity-t, necessary-boolean-completeness-t]
   fails: [possible-infinity-t, necessary-potential-infinity-t]
-  by: OpenAI Codex, prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: witness-trees-with-group-exits

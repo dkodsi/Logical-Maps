@@ -29,7 +29,7 @@ parameters:
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the version with an
@@ -43,13 +43,13 @@ sources:
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired cuts with hidden real coordinates, 25 December
     2026.
   - >-
-    OpenAI Codex, prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two hats and finite inextensibility, 25 December 2026.
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Hidden real coordinates and combined terminal settings,
     26 December 2026.
 source_names:
   - Astra via Kodsi, 25 Dec
-  - Codex via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
   - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
@@ -88,6 +88,9 @@ meets:
   one-individual: There is one individual at each object, and identity is literal, with values zero and
     one.
   pure-named-constant: Every relational constant denotes the top element of its type.
+  pins-recovered-at-w: >-
+    As in [[tagged-prefix-cuts]]: pins are finite and bounds countable, there is a plain cut at every countable ordinal, and nothing leads back from the exits. Truth values in $B$ make no difference: the
+    propositions $u_z$ have value zero or one at each arrow, and a proposition with a value other than zero is possible with value one.
 arguments:
   - id: no-real-structures
     when:
@@ -162,7 +165,7 @@ arguments:
   - id: omissions-at-every-site
     when:
       exit: line
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     holds:

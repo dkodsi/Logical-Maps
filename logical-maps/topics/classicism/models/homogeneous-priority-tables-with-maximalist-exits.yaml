@@ -43,7 +43,7 @@ parameters:
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
-  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the unlabelled
@@ -53,12 +53,12 @@ sources:
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice, maximalist exits and tagged returns,
     25 December 2026.
-  - OpenAI Codex, prompted by Daniel Kodsi, A splitting priority atom, 25 December 2026.
-  - OpenAI Codex, prompted by Daniel Kodsi, delayed labels on priority rows, 25 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A splitting priority atom, 25 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, delayed labels on priority rows, 25 December 2026.
 source_names:
   - Astra via Kodsi, 25 Dec
-  - Codex via Kodsi, 25 Dec
-  - Codex via Kodsi, 25 Dec (labels)
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec (labels)
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -189,7 +189,7 @@ arguments:
         - signature-exits
         - one-proposition
     choice: uses
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     fails:
       - forcing-possibilism
@@ -204,7 +204,7 @@ arguments:
         - pure-exits
         - one-proposition
     choice: uses
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     holds:
       - possibility-plus-r
@@ -238,7 +238,7 @@ arguments:
       symmetries fixing the input can move every output. This works already without labels.
   - id: split
     choice: uses
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     fails:
       - atoms-are-self-atoms-t
@@ -252,7 +252,7 @@ arguments:
         - signature-exits
         - pure-exits
         - one-proposition
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     fails:
@@ -266,7 +266,7 @@ arguments:
   - id: single-destination
     when:
       construction: single-destination
-    by: OpenAI Codex, prompted by Daniel Kodsi
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
     date: '2026-12-25'
     choice: uses
     holds:
