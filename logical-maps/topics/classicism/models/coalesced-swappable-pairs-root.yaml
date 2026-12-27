@@ -24,7 +24,8 @@ references:
   note: The coalesced sum, here of a single one-world component.
 purpose: >-
   Separates Relational Choice with Intensional Choice from Modalized Relational Choice: choice
-  holds at the free root while the choice-free component refutes it.
+  holds at the free root while the choice-free component refutes it. The labels, which no swap
+  changes, also give rigid real number structures.
 group: coalesced-sums
 settings:
   root-arrows: distinguished
@@ -216,6 +217,26 @@ arguments:
       Analysis), in place of complete ordered fields. The swaps act trivially on a structure because
       each fixes its zero and preserves its successor and membership; the argument had been that each is
       an automorphism of a complete ordered field. The verdict is unchanged.
+- id: represented-powers
+  holds: [second-order-analytic-necessitism]
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  text: >-
+    A real number structure at either object has continuum many reals (second-order-analysis). So there is
+    none at type $e$, there being countably many individuals, and none at the types built from $t$ alone,
+    which are finite. Let $\tau$ be any other type; it is relational and involves $e$. By induction on such
+    types, $H$ has continuum many entities of type $\tau$ fixed by the whole group: one of the argument types
+    is $e$ or again of this kind, so it has infinitely many entities fixed by the group, the $L_i$ if it is
+    $e$; and every set of tuples of fixed entities is a fixed extension, so different sets of entities in that
+    argument place, with fixed entities in the others, give different fixed entities of type $\tau$. At the
+    root take the entities with empty actual extension and these as components. Choose some of them to serve
+    as the numbers and the reals of a structure. Let the properties of being one of its numbers and one of its
+    reals, its successor and membership relations, and every relation of any number of places among them,
+    have at each object the images of their members as extension. In $H$ these extensions consist of fixed
+    tuples, so they are admitted. Such relations are rigid: they are persistent, and whatever necessarily
+    holds of the members holds of their images. The property of being one of the relations of a given number
+    of places so obtained is of the same form, and represents every relation on the structure at both objects.
 notes: >-
   Recorded for the separation of Relational Choice with Intensional Choice from Modalized Relational
   Choice: Relational Choice holds at the root by choice in the metatheory (the group's argument

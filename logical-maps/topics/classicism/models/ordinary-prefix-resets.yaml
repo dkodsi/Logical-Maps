@@ -1,0 +1,111 @@
+id: ordinary-prefix-resets
+name: Binary paths with resets
+group: finite-witness-trees
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Binary paths with resets, 26 December 2026.
+source_names:
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Shows that Pure B and Witnessed Possibility do not yield Potential Infinity (type t), as Pure B and Possibly
+  Witnessed Possibility do. A reset makes every object reachable from every other, but the path taken before
+  the first reset is remembered, so that the constants can still have different witnesses on different paths.
+sigma_scope: any Σ
+definition: >-
+  The objects are the numbers $0,1,\dots,L$. Two *steps* lead from each $i>0$ to $i-1$, and from any object
+  there is a *reset* to any object. An arrow is a sequence of steps and resets, but once a reset has been
+  made only the steps made before the first reset and the object one has reached count: sequences that agree
+  in these are the same arrow. So there are finitely many arrows. There is one individual, and every intension
+  of relational type is admitted, so this is a [[full-action-models|full action model]].
+
+
+  Any finite list of instances of Witnessed Possibility holds in such a model, for large $L$, under a suitable
+  interpretation of Σ: evaluate at the upper of two objects, far enough apart, at which the same of the pure
+  antecedents in the list are true, and let the constants have on different paths to the lower one the witnesses
+  found there. The model is a Henkin ultraproduct of these models, as the list grows. Like any ultraproduct
+  of action models, it is an action model.
+meets:
+  one-individual: Every factor has one individual at every object, so the ultraproduct has too.
+  disjoint-persistent-propositions: >-
+    In a factor evaluated at $h>0$, the propositions that the first move was the one step from $h$, and that
+    it was the other. No later move changes this.
+  crossing-persistent-propositions: The two propositions given under disjoint-persistent-propositions.
+  split-proposition: >-
+    In a factor, the proposition that one has reached the object $0$. After any arrow a reset leads to $0$
+    and another to $1$.
+  recurrent-proposition: >-
+    In a factor evaluated at $h>0$, the proposition that one is at $h$. After any arrow a reset leads to
+    $0$, and another from there to $h$.
+  untransported-proposition: >-
+    In a factor evaluated at $h>0$, make a reset to $h$. After it, whatever proposition one started from,
+    its truth value after further moves depends only on the object reached. But some propositions at $h$
+    differ between the two steps to $h-1$. Every intension being admitted, there is a property that holds
+    of everything except that, after this reset, it holds of just those propositions whose truth value
+    depends only on the object reached.
+  supported-extensions-in-agreeing-universes: >-
+    The model is an ultraproduct of full action models. For $M_v$ take, at every object, the ultrapower of
+    the universe: every set of tuples in it is an actual extension, and the group is trivial.
+arguments:
+  - id: remembered-prefix
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - pure-b-r
+      - witnessed-possibility-r
+    fails:
+      - potential-infinity-t
+    writeup: ordinary-prefix-resets
+    text: >-
+      *Pure B.* After any arrow a reset leads back to the object one started from, and there the same closed
+      pure sentences are true. *Potential Infinity fails.* There are finitely many propositions at each of
+      the finitely many objects of a factor, so some number applies to no property of propositions at any of
+      them. *Witnessed Possibility.* For $r$ instances let $2^d\ge r$ and $L>d2^r$. Of the objects $0,d,2d,\dots$
+      two, $h>k$, agree about the truth of the $r$ pure antecedents. Evaluate at $h$. For each antecedent
+      that is true choose witnesses at $k$ and a path of $h-k$ steps from $h$ to $k$, different ones for different
+      antecedents. The arrows that continue one of these paths are different from those that continue another,
+      and different continuations of one path give different arrows, as the steps before the first reset
+      are remembered. So the constants can be interpreted so that at the end of each path they denote the
+      witnesses chosen for it. This does not affect the truth of the antecedents, which are pure.
+  - id: finite-factors
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    choice: uses
+    holds:
+      - finitude-r
+      - necessary-rigid-comprehension-r
+      - necessary-weakly-rigid-power-r
+      - necessary-rigid-power-r
+      - necessary-intensional-choice-r
+      - modal-well-ordering-r
+      - necessary-atomicity-r
+      - necessary-boolean-completeness-r
+      - necessary-strong-actuality
+      - second-order-analytic-necessitism
+    text: >-
+      Each factor is a full action model with finitely many arrows and one individual, so every type is finite
+      at every object; what follows is true in every factor, and so in the ultraproduct. Every extension is
+      finite, which gives Finitude, and there is no real number structure, which gives Second-Order Analytic
+      Necessitism. An intension that holds at one arrow of one tuple is an atom, and every other intension
+      except $\bot$ is entailed by one; the least upper bound of a set of intensions is the one that holds
+      at each arrow of what any of them holds of there. The relation that holds at each arrow of just the
+      images of given tuples is rigid, and every weakly rigid relation is of this form, since one that omits
+      a single tuple at a single arrow is admitted. If $F$ is of this form and $G$ is a rigid relation, at
+      a later object, that entails what $F$ has become, let $E$ consist of the instances of $F$ whose images
+      are instances of $G$: $G$ is what the rigid relation with extension $E$ has become. So the property
+      of being a rigid relation that entails $F$ is itself of this form. Choosing at each arrow one instance
+      of a necessarily instantiated property gives Intensional Choice, and choosing a well-order of each domain
+      gives Modal Well-Ordering. Only an identity arrow can be undone, because after a step or a reset no
+      further move gives back the arrow with none. So the proposition true at the identity alone is true,
+      and wherever it has become false it is $\bot$; so it is a strong atom.

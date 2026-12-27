@@ -1,0 +1,95 @@
+id: overlapping-block-maps-construction-ranks
+name: Overlapping block maps with finite approximations
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex, prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Separating 5-necessity, two hats and distinctness-preserving
+    necessity, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Has the doublets, the extra single points and the block maps of [[overlapping-block-maps]], and like it
+  makes every two-hat necessity ND-necessary while some 5-necessity is neither. Instead of sinks in a chain
+  and symmetric domains, each map comes with finite approximations at which extensions are free, and so □Atomicity
+  holds.
+sigma_scope: any Σ
+# Until 27 December 2026 a version of overlapping-block-maps; a record of its own because its entities are
+# subject to no symmetry condition, so that it does not belong to that model's group.
+definition: >-
+  There are two objects, $W$ and $V$. $W$ is a set of $\aleph_1$ doublets (blocks with two points), and $V$
+  consists of $\aleph_1$ doublets and $\aleph_1$ one-point blocks. An arrow within or between them is a pair
+  $(f,m)$, where $f$ is a function that sends each block into a block, the images of different blocks being
+  allowed to overlap, and the *rank* $m$ is a natural number or $\infty$. If $m$ is finite, $f$ must have a
+  countable image. Functions are composed, and a composite has the smaller of the two ranks.
+
+
+  There is a single individual at each object; the points are not individuals. An entity of relational
+  type assigns an extension to each arrow, subject to two conditions: its extensions at arrows of rank
+  $\infty$ are [[pinning|pinned down]] by countably many points, and there is an $n$ such that for every finite
+  $m\ge n$ its extension at $(f,m)$ is the same as at $(f,\infty)$. Its extensions at small finite ranks are
+  thus arbitrary. Evaluation is at the identity of $W$, with rank $\infty$. Individual constants denote the
+  one individual and relational constants the universal relation.
+meets:
+  extensionally-full: >-
+    Every set of tuples is the extension at the identity of an entity whose extension at an arrow depends
+    only on the arrow's target, and every such entity is admitted.
+  codomain-intensions: >-
+    An intension whose extension at an arrow depends only on the arrow's target has an empty pin and
+    the same extension at all ranks, and no symmetry is required.
+  one-individual: There is a single individual at each object, by definition.
+  individuals-settled-for-analysis: 'Clause (a): there is one individual at every object.'
+  infinitely-many-propositions: As at every object.
+  infinitely-many-propositions-everywhere: >-
+    For a point $a$, the propositions "$a$ is sent to $b$" for the different points $b$.
+  finite-extension-properties-everywhere: >-
+    The property that holds, at every arrow, of the properties with finite extension there depends only
+    on the target of the arrow, so it is the same at all ranks, and it is admitted. Identity is literal.
+  recurrent-arrow-colouring: >-
+    Colour the points of both objects with the natural numbers so
+    that every colour is used at each object. Fix a point $a$ of $W$, and let $c$ of an arrow be the colour
+    of the image of $a$. The image of $a$ under any arrow can be sent on to a point of any colour, and
+    after an arrow of finite rank the composite still has a countable image. The propositions $d_A$ and
+    the relations and properties they carry have the same extensions at all ranks, and depend on an arrow
+    only through the image of $a$, so they are admitted.
+  compatible-futures-everywhere: >-
+    Any two arrows out of the same object can be followed by arrows of rank 0 with the same constant
+    value, and then become the same arrow.
+  pure-truths-recur: There are arrows in both directions between $W$ and $V$.
+  crossing-persistent-propositions: >-
+    For two doublets of $W$, the propositions that the one and that the other has been collapsed.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+arguments:
+  - id: pair-recovery
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: overlapping-block-maps
+    text: >-
+      Pin survival allows an embedding with a left inverse that restores a proposed witness. At the inclusion
+      a fresh singleton still escapes the universal test.
+    holds:
+      - two-hat-implies-nd-necessity
+    fails:
+      - five-implies-nd-necessity
+  - id: isolated-rows
+    by: OpenAI Codex, prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    writeup: overlapping-block-maps
+    text: >-
+      Every occupied limiting extension is reproduced at finite rank, where one can keep just a single tuple
+      on that arrow.
+    holds:
+      - necessary-atomicity-r

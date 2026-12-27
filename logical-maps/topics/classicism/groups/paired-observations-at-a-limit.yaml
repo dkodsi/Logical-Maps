@@ -16,7 +16,7 @@ about: >-
 
 
   [[tower-of-paired-observations]] is the basic model. Its versions add an object before the source, or
-  index the exits by Cantor space. [[paired-ultra]] gives the source an arrow to the root of
+  index the exits by Cantor space, or let two returns follow the exits. [[paired-ultra]] gives the source an arrow to the root of
   [[ultrafilter-retraction]] as well, and gives the exits a return; Weakly Rigid Power is still necessary,
   while Inextensible Comprehension fails at the root of the retraction. All are [[action-model|action
   models]].
@@ -34,11 +34,19 @@ definition: >-
   each case there are isolated indices whose left and right indices differ, and others for which they are
   the same. Relational constants denote top.
 parameters: {}
+conditions:
+  - id: tuples-stay-single
+    text: >-
+      A relation that holds of one tuple at the evaluation object, at the source, or at an isolated exit,
+      and of nothing elsewhere, becomes after any arrow a relation that holds of one tuple at one arrow,
+      or of nothing.
 order:
   - tower-of-paired-observations
   - paired-ultra
 arguments:
   - id: isolated-atoms
+    requires:
+      - tuples-stay-single
     choice: uses
     holds:
       - strong-atomicity-r

@@ -1,0 +1,288 @@
+id: finite-matchings
+name: Finitely many pairs with cancellable entrances
+group: letters-undone-by-returns
+settings:
+  site: restricted
+parameters:
+  site:
+    text: The sites, the maps between them, and the evaluation point.
+    generate: true
+    values:
+      restricted:
+        label: only sites with pairs
+        text: >-
+          These are the only sites and maps. Evaluate at $B_0$, at the empty sequence of moves.
+      free:
+        label: unrestricted infinite site
+        text: >-
+          There are two more sites: $A$ consists of infinitely many unpaired individuals, $s$ among them,
+          and $C$ of $s$ alone. Every function between two sites that fixes $s$ gives a further, *free*,
+          map. A free map counts as different from a map of the first kind even when the functions are the
+          same, and a composite is free if either of its factors is. There is also a second *level*: each
+          site has a copy at which there are all the maps but none of the letters. A move $j$ leads from
+          each copy to the site itself and a move $r$ leads back; both leave the individuals as they are
+          and commute with maps. Here $j$ followed by $r$ is no move at all, and $j$ followed by any $H_i$
+          or by $R$ is $j$. Evaluate at the copy of $A$.
+      singleton:
+        label: unrestricted singleton
+        text: >-
+          There are two more sites: $A$ consists of infinitely many unpaired individuals, $s$ among them,
+          and $C$ of $s$ alone. Every function between two sites that fixes $s$ gives a further, *free*,
+          map. A free map counts as different from a map of the first kind even when the functions are the
+          same, and a composite is free if either of its factors is. There is also a second *level*: each
+          site has a copy at which there are all the maps but none of the letters. A move $j$ leads from
+          each copy to the site itself and a move $r$ leads back; both leave the individuals as they are
+          and commute with maps. Here $j$ followed by $r$ is no move at all, and $j$ followed by any $H_i$
+          or by $R$ is $j$. Evaluate at the copy of $C$, where there is one individual.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite matchings, 26 December 2026.
+source_names:
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Shows that □Weakly Inextensible Comprehension and □Finite Weak Rigidity do not together yield Finite
+  Inextensibility. As in [[return-settled-unpaired]], the property of being unpaired is infinite and inextensible
+  while no infinite relation is weakly rigid; here each site has only finitely many pairs, and this gives
+  every relation a weakly inextensible coextension. The two versions with unrestricted sites add Boolean
+  Completeness, and the second also Weak Rigid Comprehension.
+sigma_scope: any Σ
+definition: >-
+  For each natural number $n$ there is a *site* $B_n$, whose individuals are $n$ disjoint pairs and infinitely
+  many unpaired individuals, one of them called $s$. A *map* between sites is a function that fixes $s$
+  and sends two individuals to the members of a pair only if they form a pair. There are also letters
+  $H_i$, for each natural number $i$, and $R$, which leave the individuals as they are and commute with
+  the maps; $H_i$ followed by $R$ is no move at all. An entity of relational type at a site is given by
+  a table that assigns an extension to every finite sequence of moves out of it. The table must depend
+  only on what remains of the letters after cancellation and on the values of the composite map at some
+  finite set of individuals; and following a sequence by a permutation of the last site that fixes $s$
+  and preserves the pairs must permute the extension accordingly. Two tables give the same entity, and
+  a proposition is necessary, if they agree, or it is true, throughout some tree of sequences of moves
+  in which each member can be continued by every map and every letter apart from finitely many of the
+  $H_i$. So this is not literally an [[action-model|action model]]. Relational constants denote the top
+  elements and individual constants $s$.
+
+
+  {{site}}
+meets:
+  common-pin:
+    when:
+      site: restricted
+    text: >-
+      Let $F$ be weakly rigid at $B_n$ and depend on the finite set $S$, which we take to include $s$ and
+      all the pairs. Each instance $a$ of $F$ depends on $S$ alone. For let $x$ be an individual outside
+      $S$. Map $B_n$ to $B_{n+1}$ by keeping everything fixed except that $x$ goes to a member $b$ of the
+      new pair $\{b,b'\}$. Take another individual $z$ outside $S$ and the relation $X$ that fails of a
+      tuple just where $z$ has been sent to a member of a pair and the tuple would change if the other
+      member of that pair were sent to $s$. No map can send an individual to that other member once $z$
+      is where it is, so $X$ necessarily holds of the instances of $F$, and $F$ entails it. Compare the
+      map just described with one that agrees with it on $S$ and sends $z$ to $b'$ and everything else
+      to $s$: $F$ has the same extension after both, so after the first what $a$ has become is unchanged
+      when $b$ is sent to $s$. Return to $B_n$ by sending $b$ to $x$ and $b'$ to $s$: $a$ is unchanged
+      when $x$ is sent to $s$. Doing this for each of the finitely many individuals outside $S$ on which
+      $a$ depended, one finds that $a$ depends on $S$ alone.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  split-proposition: >-
+    In the first version, the proposition that, once every letter $R$ has cancelled the $H_i$ it undoes,
+    there is a last $H_i$ left and its number is even: any sequence of moves can be continued by an $H_i$
+    with $i$ even and by one with $i$ odd, and every tree that defines necessity contains such continuations.
+    In the others, the proposition that one is at the site $A$ or its copy.
+  recurrent-proposition: >-
+    In the first version, the proposition that no $H_i$ is left uncancelled, or the last one left has even
+    number. In the others, the proposition that one is at the site at which the model is evaluated, or
+    its copy. In each case one can always leave it and come back.
+  pure-truths-recur: >-
+    From every object a map leads to the site of evaluation: in the first version the one that sends every
+    individual to $s$, in the others any free map, after a move $r$ if one is not already at the level
+    of the copies.
+  directed-arrows: >-
+    Any two sequences of moves out of the evaluation object can be continued so as to come to the same.
+    In the first version, send every individual to $s$ in $B_0$; then cancel every $H_i$ that is left by
+    a letter $R$, and add letters $R$ until the number of those left over is the same. In the others, go
+    to the level of the copies and send every individual to $s$ in $C$. All these moves belong to every
+    tree that defines necessity.
+  directed-arrows-everywhere:
+    when:
+      site: restricted
+    text: >-
+      From any object, as from the evaluation object: send every individual to $s$ in $B_0$, cancel every
+      $H_i$ that is left by a letter $R$, and add letters $R$ until the number of those left over is the
+      same.
+  every-move-undone:
+    when:
+      site: singleton
+    text: >-
+      From the copy of $C$ there is just one move to each object, as $j$ absorbs the letters and $C$ has
+      one individual. Go to the level of the copies if one is not there already, and take the only map
+      to $C$: the composite is the identity.
+  disjoint-persistent-propositions-somewhere:
+    when:
+      site: [free, singleton]
+    text: >-
+      At any object that has the letters, reached by $j$: the propositions that the move $r$ has been made
+      and that, when it was first made, no letter was left uncancelled; and that it has been made and the
+      letters then left were a single $R$. What was left before the first $r$ is a feature of a sequence
+      of moves that no continuation changes.
+  infinitely-many-individuals:
+    when:
+      site: [restricted, free]
+    text: The unpaired individuals of the site at which the model is evaluated are infinitely many.
+  infinitely-many-individuals-everywhere:
+    when:
+      site: restricted
+    text: Every site $B_n$ has infinitely many unpaired individuals.
+  finite-extension-properties-at-evaluation:
+    when:
+      site: free
+    text: As at every object (see finite-extension-properties-everywhere).
+  finitely-many-actual-individuals:
+    when:
+      site: singleton
+    text: $C$ has one individual, and every set of tuples is an actual extension at its copy.
+  full-actual-extensions:
+    when:
+      site: singleton
+    text: >-
+      At the copy of $C$ entities have no symmetries to respect but the identity: any set of tuples is
+      the actual extension of the relation that is empty after every move that leads to another object.
+      (No other move leads back to the copy of $C$ without being the identity.)
+  finitely-many-individuals-somewhere:
+    when:
+      site: free
+    text: The site $C$ has one individual.
+  infinitely-many-individuals-somewhere:
+    when:
+      site: singleton
+    text: >-
+      The site $A$ has infinitely many individuals. The properties with finite extension there are permuted
+      among themselves by the permutations of $A$ that fix $s$, so some entity has just these as its actual
+      extension, and identity is literal.
+  crossing-persistent-propositions:
+    when:
+      site: [restricted, free]
+    text: >-
+      For two pairs of unpaired individuals, the propositions that the members of the one, and of the other,
+      have been sent to the same individual. They can never be separated again.
+  infinitely-many-propositions-everywhere: >-
+    In the first version, for each $k$ the proposition that, once every $R$ has cancelled the $H_i$ it
+    undoes, the last $H_i$ left is $H_k$. In the others, for each $k$ the proposition that one is at $B_k$
+    or its copy: one can always go there.
+  finite-extension-properties-everywhere: >-
+    A set of tuples of entities of a site is an actual extension if it is unchanged by the permutations
+    that fix some finite set of individuals, $s$ and the pairs. The set of the properties with finite extension
+    is such a set, and so is the singleton of any entity, so identity is literal.
+  supported-extensions-in-agreeing-universes: >-
+    For each object take the universe itself, the group of the permutations of the site that fix $s$ and
+    preserve the pairs, and its subgroups fixing a finite set of individuals. These permutations are moves
+    that belong to every tree, so they act on the entities and preserve application. Each entity depends
+    on a finite set of individuals, and any set of tuples fixed by one of the subgroups is an actual extension.
+  real-number-structure-with-finite-rigidity: >-
+    At $B_0$ (in the other versions reached by $j$), at the type $t$. For each set $M$ of natural numbers
+    let the proposition $p_M$ be true after a sequence of moves in which $r$ does not occur just when, once
+    each $R$ has cancelled the $H_i$ it undoes, the last $H_i$ left is one with number in $M$. When $M$
+    and $N$ differ infinitely, $p_M\ne p_N$. Number the pairs $(n,u)$ with $u\subseteq\{0,\dots,n-1\}$,
+    and for each set $K$ of natural numbers let $M_K$ be the set of numbers of the pairs $(n,K\cap\{0,\dots,n-1\})$;
+    for different $K$ these differ infinitely, so the $p_{M_K}$ are different, one for each set of natural
+    numbers. They are unchanged by every permutation, so every set of tuples of them is an actual extension.
+    Finite Rigidity is proved separately.
+arguments:
+  - id: paired-part
+    choice: uses
+    holds:
+      - necessary-weakly-inextensible-comprehension-r
+    writeup: finite-matchings
+    text: >-
+      Let $U$ be the actual extension of a relation at some site, and let $S$ be a finite set of individuals
+      on which the relation depends, which we take to include $s$ and all the pairs of the site. Let $Y$
+      have the extension $g[U]$ where the individuals in $S$ have been moved as by a permutation $g$ of
+      the site, before any letter, and be empty elsewhere. Suppose $X$ necessarily holds of each member
+      of $U$, and take a map $f$ after which $Y$ holds of $ga$, with $a$ in $U$. The individuals on which
+      $a$ depends, other than those in $S$, are unpaired, so some permutation $h$ fixing $S$ moves them
+      away from all those on which $X$ depends; $ha$ is again in $U$. Now there is a map that agrees with
+      $f$ on what $X$ depends on and takes $ha$ to $ga$: the individuals it newly prescribes go to unpaired
+      ones, so it makes no new pair. $X$ holds of $ha$ after this map, so it holds of $ga$ after $f$. So
+      $Y$ entails $X$. The same holds after any moves, so $Y$ is weakly inextensible.
+  - id: unpaired
+    choice: uses
+    when:
+      site: [restricted, free]
+    fails:
+      - finite-inextensibility-r
+    writeup: finite-matchings
+    text: >-
+      Fix an individual $u\ne s$ and let $P$ hold of just the unpaired individuals until $u$ has been
+      sent to $s$, and of nothing after that. Suppose $X$ necessarily holds of every instance of $P$, and
+      take an instance $x$ other than $s$ and $u$ on which $X$ does not depend. Consider any sequence of
+      moves in a tree that shows that $X$ necessarily holds of $x$, after which $P$ still has instances,
+      and let $f$ be its composite map. For any unpaired $y$ the map that differs from $f$ only in sending
+      $x$ to $y$ is again allowed, because $y$ is unpaired. $X$ has the same extension after either, so
+      it holds of $y$. So $P$ entails $X$. The same holds after any moves, so $P$ is inextensible; and it
+      has infinitely many instances.
+  - id: free-images
+    choice: uses
+    when:
+      site: [free, singleton]
+    holds:
+      - necessary-finite-rigidity-r
+    writeup: finite-matchings
+    text: >-
+      From every object there is a move $a$ to a site $B_n$ with its letters that can be undone by a move
+      $r'$: a free map can embed the individuals of $A$ or $C$ among the unpaired ones of $B_0$, and has
+      a free left inverse. If $F$ is rigid, what it becomes after $a$ is rigid too, and so has finitely
+      many instances, by the argument for the version that has only the sites $B_n$. As it is weakly inextensible
+      there, all its instances, now and later, are among what these become; and after $r'$ one is back at
+      $F$. So $F$ has finitely many instances. This holds at every object.
+  - id: free-joins
+    choice: uses
+    when:
+      site: free
+    holds:
+      - boolean-completeness-r
+    writeup: finite-matchings
+    text: >-
+      Let the set $U$ of relations at the copy of $A$ be the extension of a property that depends on the
+      finite set $S$ of individuals, $s$ included. Let $Y$ hold after a map $f$, at either level, of everything
+      of which some member of $U$ holds after some map that agrees with $f$ on $S$. It is admitted and entailed
+      by every member of $U$. Let $Z$ be another relation that they entail, and let $a$ in $U$ hold of $\bar
+      y$ after $g$, which agrees with $f$ on $S$. A permutation $h$ fixing $S$ moves the individuals on which
+      $a$ depends, other than those in $S$, away from those on which $Z$ depends, and $ha$ is in $U$. A free
+      map can agree with $f$ on what $Z$ depends on and also do to $ha$ what $g$ does to $a$, whether or not
+      this makes new pairs. $ha$ holds of $\bar y$ after this map, so $Z$ does, and so $Z$ holds of $\bar
+      y$ after $f$. So $Y$ is the least upper bound of $U$. No tree can leave out any of these moves.
+  - id: single-map
+    choice: uses
+    when:
+      site: singleton
+    holds:
+      - weak-rigid-comprehension-r
+    fails:
+      - necessary-finite-inextensibility-r
+    writeup: finite-matchings
+    text: >-
+      From the copy of $C$ there is exactly one move to each object. Given a relation with actual extension
+      $U$, let $Y$ hold after each move of just what the members of $U$ have then become. This is unchanged
+      by the permutations of the site reached, so $Y$ is admitted. Each member of $U$ necessarily has $Y$;
+      and whatever necessarily holds of each of them holds, after each move, of what they have then become,
+      as no tree leaves out any of these moves. So $Y$ is weakly rigid. The copy of $A$ can be reached, and
+      there Finite Inextensibility fails.
+  - id: names-fixed
+    choice: free
+    when:
+      site: [restricted, free]
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    holds:
+      - signature-b-r
+    text: >-
+      Every move takes $s$ to $s$ and the top elements to the top elements. After any sequence of moves some
+      map, in the version with two levels preceded if need be by $r$, leads back to the site of evaluation
+      (its copy), and no tree leaves it out. What has become of the constants there is what they denote
+      now, so a closed sentence of Σ that is true now is true there. So it is necessarily possible.

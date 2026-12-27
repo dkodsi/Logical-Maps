@@ -1,7 +1,5 @@
 id: central-entrance
 name: An entrance that settles along a central element
-group: later-objects-seen-only-up-to-symmetry
-settings: {}
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
@@ -25,24 +23,30 @@ purpose: >-
   that also has two free letters. Along the entrance the possibilities are still linearly ordered, so
   .3 holds there with □Strong Atomicity, while at the target the two letters lead to incompatible futures,
   so □.2 fails.
-sigma_scope: any Σ
-definition: >-
-  There are two objects, $r$ and $s$. An arrow from $s$ to itself is a pair $(z,w)$ of an integer $z$
-  and a finite word $w$ in two letters $a,b$, where $z$ must be nonnegative if $w$ is empty; pairs compose
-  by adding the integers and concatenating the words. Write $c$ for the pair of $1$ and the empty word:
-  it commutes with every arrow. There is one arrow $h_m:r\to s$ for each arrow $m$ of $s$, with $k\circ
-  h_m=h_{km}$. The only arrow from $r$ to itself is the identity, and nothing leads back to $r$.
+# Revised 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): a member of coalesced-sums, beside
+# stationary-entrance-successor, which it varies. The definition is unchanged, divided between the settings.
+group: coalesced-sums
+settings:
+  construction: >-
+    The component is a full one-object action model $s$, the target, and the root is a new object $r$; there
+    is a single individual at both objects. Evaluation point: $1_r$.
 
 
-  At $s$ the domains are full: every intension is admitted. An entity of relational type at $r$ consists
-  of an arbitrary extension at the identity and an entity $B$ at $s$, its transport along $h_1$, with
-  the restriction that for some $N$ the transport of $B$ along $c^N$ is fixed by every arrow of $s$. So
-  its extensions along $h_1,h_c,h_{c^2},\dots$ are eventually constant, and its extension at every $h_m$
-  with a nonempty word is that eventual value.
+    An arrow from $s$ to itself is a pair $(z,w)$ of an integer $z$ and a finite word $w$ in two letters $a,b$,
+    where $z$ must be nonnegative if $w$ is empty; pairs compose by adding the integers and concatenating
+    the words. Write $c$ for the pair of $1$ and the empty word: it commutes with every arrow. There is one
+    entrance $h_m:r\to s$ for each arrow $m$ of $s$, with $k\circ h_m=h_{km}$; those at the powers of $c$,
+    $h_1,h_c,h_{c^2},\dots$, are the sequence along which entities are eventually constant. The only arrow
+    from $r$ to itself is the identity.
 
 
-  There is a single individual at each object. The evaluation point is the identity arrow of $r$, and
-  every constant of Σ is relational and denotes the top element of its type.
+    An entity of relational type at $r$ consists of an arbitrary extension at the identity and an entity
+    $B$ at $s$, its transport along $h_1$, with the restriction that for some $N$ the transport of $B$ along
+    $c^N$ is fixed by every arrow of $s$. So its extensions along $h_1,h_c,h_{c^2},\dots$ are eventually constant,
+    and its extension at every $h_m$ with a nonempty word is that eventual value.
+  root-arrows: countable-entrances
+  domains: eventually-constant
+  sigma: top
 meets:
   extensionally-full: At both objects the extension at the identity arrow is unrestricted.
   codomain-intensions: >-
