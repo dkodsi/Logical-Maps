@@ -16,6 +16,8 @@ sources:
 source_names:
 - Astra via Kodsi, 24 Dec
 references: []
-proof: Apply Potential Infinity to each standard numeral separately. The statement that the numeral
-  is realized is a closed pure sentence, so its possibility gives actual realization. See [[potential-infinity-t-and-atoms-are-strong-atoms-t-imply-axiom-of-infinity-t|the
-  shared proof]].
+proof: >-
+  Fix a standard numeral $n$, and let $S_n$ be the sentence that some property of propositions has exactly $n$
+  instances. By Potential Infinity $\Diamond S_n$. Since $S_n$ is a closed sentence with no non-logical constants,
+  No Pure Contingency says that its negation is necessary if true. So $S_n$ is true, and there are at least $n$
+  propositions. The Infinity Schema says this for each $n$.
