@@ -1,0 +1,96 @@
+id: principal-entrances-with-lifted-returns
+name: Principal entrances with lifted return values
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent checks of the finite mixtures and their rigidity
+    bound, the Cohen interpretation, packing and change of analysis, and the independent-coordinate power and
+    choice arguments, 26 December 2026
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, Finite mixtures, Cohen readings and independent returns, 26 December 2026.
+source_names: ["Astra via Kodsi, 26 Dec"]
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: Appendices D and E, action models and intensional extensionality.
+group: principal-entrances
+settings:
+  stages: roots-and-sites
+  return: lifted
+  setting: mixtures
+  ground:
+    text: >-
+      There is only this one root and this one site, and nothing is iterated. Work in a ground universe of sets and evaluate at the root. With
+      mixtures or a Cohen real this is not literally an [[action-model|action model]].
+purpose: >-
+  Combines Functional Choice and Modal Well-Ordering with failure of Rigid Power, while every family of propositions necessarily has a join.
+  With independent ultrafilters the propositions are necessarily atomic as well, but Intensional Choice fails. With a Cohen real,
+  Countable Boolean Completeness is necessary at every relational type, while the truths of analysis are contingent.
+meets:
+  full-actual-extensions-everywhere: >-
+    At the root and at the site the actual extension may be any set of tuples there, in the ground and in its forcing extension respectively. A closed
+    sentence true at both is necessary at the root, since operations are lifted on return.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the natural numbers, unchanged by the entrance, and at the root and the site some relation has as
+    its extension the successor function. On return one has its constant copy.
+  pure-named-constant: Relational constants denote top.
+arguments:
+- id: lifted-operations
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  holds: [functional-choice-r, boolean-completeness-r, distinctness-necessary-r, weak-rigid-comprehension-r, necessary-weakly-inextensible-comprehension-r]
+  choice: uses
+  writeup: principal-entrances-with-lifted-returns
+  text: >-
+    Different inputs at the root have different constant return values. So for each input one can prescribe both extensions of the
+    output, at the input and at its image at the site. Taking unions, or images under the entrance, at the root and at the site gives joins and weakly rigid
+    relations; the names used are invariant where they must be.
+- id: free-second-extension
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  when: {setting: [mixtures, readings]}
+  holds: [modal-well-ordering-r]
+  choice: uses
+  writeup: principal-entrances-with-lifted-returns
+  text: Choose well-orders of the domains at the root and at the site independently, using a name for the second.
+- id: missed-power
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  when: {setting: [mixtures, independent]}
+  holds: [necessary-boolean-completeness-t]
+  fails: [rigid-power-r, weakly-rigid-power-r, tame-rigidity-r, inextensible-comprehension-r, barcan-t]
+  choice: uses
+  writeup: countable-exceptions-on-return
+  text: >-
+    The property of being a natural number is rigid. At the site every weakly rigid relation that entails it comes from
+    a ground set of numbers. A property at the site can leave out on return a different one of these for each countable ordinal, and it still
+    necessarily holds of each of them. The site's propositions are complete because one can mix, or can choose bits
+    independently.
+- id: atomic-factors
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  when: {setting: independent}
+  holds: [necessary-atomicity-t]
+  fails: [intensional-choice-r]
+  choice: uses
+  writeup: countable-exceptions-on-return
+  text: >-
+    A bit invariant under permutations is forced to be constant, and on return every family of pairs of bits is allowed. So at both the root and the site the propositions
+    form a powerset algebra. There is a property that holds at the site of the propositions supported at just one ultrafilter, and no
+    invariant name chooses one of these.
+- id: reading-a-new-list
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  when: {setting: readings}
+  holds: [necessary-countable-boolean-completeness-r]
+  fails: [necessity-of-analysis]
+  choice: uses
+  writeup: cohen-return-with-countable-readings
+  text: >-
+    One function in the ground gives all the terms of a new sequence of return values. So the comparisons that show
+    the join of the terms to be least form a countable list in the ground. The sentence that every real is constructible is true
+    at the root, and the Cohen real makes it false at the site.
