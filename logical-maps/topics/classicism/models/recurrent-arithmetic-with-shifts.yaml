@@ -1,0 +1,99 @@
+id: recurrent-arithmetic-with-shifts
+name: Recurrent arithmetic with shifts
+group: recurrent-worlds-with-changing-arithmetic
+settings:
+  construction: translations
+parameters:
+  construction:
+    text: The monoid of shifts, the evaluation point and the interpretation of Σ.
+    generate: true
+    values:
+      translations:
+        label: integers, evaluated at the positive world
+        text: >-
+          The monoid is the group of integers under addition. Relational constants denote the relations true of everything. Evaluation point: positive.
+      words:
+        label: finite words, evaluated at the negative world
+        text: >-
+          The monoid is that of finite words of zeros and ones. Evaluation point: negative. For each pure condition that some entities could satisfy, the
+          constants of Σ are interpreted so that after some shift, or some shift at a positive world, they satisfy it: different
+          conditions are assigned incompatible words, and a constant is what it should be at the words extending the word for a condition. For infinitely many conditions
+          the compactness theorem is used, so that the model is then not itself the one described but one that satisfies the same requirements.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with shifts, 26 December 2026.
+source_names:
+- Astra via Kodsi, 26 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Gives the worlds of [[recurrent-worlds-with-disagreeing-arithmetic]] shifts of their own, with arithmetic still
+  contingent. With integers as shifts, B for sentences of Σ holds with Necessary Distinctness, Gallin Extensional Comprehension
+  and Mathematical Possibilism. With words, B for pure sentences holds with Possibly Witnessed Possibility.
+sigma_scope: any Σ
+definition: >-
+  There is one individual at every world. The universes of the basic model are used, with the return folded onto the positive universe. Each
+  universe has its own version of a certain monoid, coded by numbers, and at each world the arrows to itself are the
+  *shifts* by its members. A relation at a world has an extension there for each shift. At the negative world it also has a
+  return part, and at the positive world a program that computes its extensions at the negative world. Shifting by $u$ takes the relation
+  whose extension at each $v$ is $X_v$ to the one whose extension at $v$ is $X_{uv}$, and shifts the return part by the image of $u$. The actual extension
+  is that for the identity of the monoid. {{construction}}
+meets:
+  one-individual: There is one individual at every world.
+  pure-named-constant:
+    when:
+      construction: translations
+    text: Every relational constant denotes the universal relation of its type, which is the top element.
+  full-actual-extensions:
+    when:
+      construction: translations
+    text: >-
+      At the positive world every set of tuples of entities, in the sense of $A$, is an extension, combined for instance with empty extensions
+      at the other shifts and at the negative world.
+arguments:
+- id: numerical-shifts
+  choice: uses
+  holds: [pure-b-r]
+  fails: [necessity-of-arithmetic]
+  writeup: recurrent-arithmetic-with-shifts
+  text: >-
+    From any world one can return to either world. At each world the propositions true after just one shift, one for each number, with zero and successor,
+    satisfy the Peano axioms. So arithmetic at type $t$ is that of $A$ at the positive world and that of $B$ at the negative
+    one, and these disagree.
+- id: inverse-shifts
+  when: {construction: translations}
+  choice: uses
+  holds: [forcing-possibilism, gallin-extensional-comprehension-r, signature-b-r]
+  writeup: recurrent-arithmetic-with-shifts
+  text: >-
+    Given an extension at the positive world, let a relation hold after a shift of the tuples that, when shifted back, are in it,
+    and at the negative world of the tuples whose return parts, shifted back, are in its image. It and its negation are
+    persistent. The constants are unaffected by arrows, so what is true at a world of a sentence of Σ can be made true again. With one individual only finite Boolean
+    algebras need be represented for Mathematical Possibilism. For one with $k$ atoms take a proposition true after just $k$ of the shifts at
+    the positive world, and never at the negative one: the propositions entailing it correspond to the sets of these shifts.
+- id: propositions-true-after-one-shift
+  when: {construction: translations}
+  choice: free
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+  holds: [necessary-axiom-of-infinity-t]
+  writeup: recurrent-arithmetic-with-shifts
+  text: >-
+    At every world, successor on the propositions used to represent the numbers is a one-one relation in the domain, and nothing has the
+    representative of 0 as its successor. No property of finite cardinality admits such a relation on its instances, so
+    there are not finitely many propositions.
+- id: disjoint-prefixes
+  when: {construction: words}
+  choice: uses
+  holds: [possibly-witnessed-possibility-r]
+  writeup: recurrent-arithmetic-with-shifts
+  text: >-
+    A pure sentence, or condition, is possible at either world if it holds of some entities at either. If it holds of some entities at the negative world, the constants are what
+    these entities are after the shift by the word assigned to the condition; if at the positive world, after going there and shifting by such a word.

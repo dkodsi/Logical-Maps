@@ -4,16 +4,32 @@ group: recurrent-worlds-with-changing-arithmetic
 settings:
   theory: original
   site: positive
+  visits: plain
 parameters:
   theory:
     generate: true
-    text: The theory used in the consistency sentence and at the negative world.
+    text: >-
+      The theory used in the consistency sentence and at the negative world, and which extensions a relation may have
+      there.
     values:
       original:
-        text: Use $S$ itself.
+        text: >-
+          Use $S$ itself. The universe $B$ regards $T$ as countably saturated, and after an elementary enlargement
+          of the whole diagram, $T$ is folded onto $A$ by an isomorphism, so that there are just two worlds, one of
+          each kind. A relation at the positive world has, besides its extension there, a program for testing arguments
+          at the negative world; a table in the return part supplies the numerical answers the program uses.
       opposite:
         label: opposite continua
-        text: Use $S+\chi$, where $\chi$ is the opposite of the CH verdict in $H_\lambda$.
+        text: >-
+          Use $S+\chi$, where $\chi$ is the opposite of the CH verdict in $H_\lambda$, and $S$ also says that certain
+          further ranks exist. The universe $B$ regards $T$ as countable, and as
+          so homogeneous that any two finite sequences which satisfy the same formulas with parameters of bounded rank are
+          exchanged by an automorphism that fixes everything of a somewhat lower rank. A relation at
+          the negative world may have any set of tuples in $B$ as its extension there. A relation at the positive world has an
+          extension there and a label for its extension at the negative world. The extensions that have labels are those
+          definable in $B$ from members of the image of $A$ in a way that respects the automorphisms, and the
+          automorphisms ensure that there are few enough of them for a set of labels in $A$. There is no
+          fold, but by elementarity what is true at every world is as if $T$ were $A$.
         meets:
           opposite-continua: >-
             The negative universe satisfies $\chi$ and the positive return satisfies the theory of $H_\lambda$.
@@ -24,11 +40,31 @@ parameters:
       positive:
         label: positive
         text: Evaluate at the positive world.
+        meets:
+          positive-start: This is the world of evaluation.
       negative:
         label: negative
         requires:
           - opposite-continua
         text: Evaluate at the negative world.
+  visits:
+    generate: true
+    text: How many extensions a relation has at the negative world.
+    values:
+      plain:
+        label: one extension
+        text: A relation at the negative world has a single extension.
+      stack:
+        label: stack at the negative world
+        requires:
+          - opposite-continua
+          - positive-start
+        text: >-
+          A relation at the negative world has an extension for each number $m$ and finite sequence $s$ of numbers of $B$;
+          its actual one is that for $0$ and the empty sequence. Moves at the negative world delete layers or go up a
+          sequence, as in [[reduced-power-stack]], and two relations are the same if their return parts are, and
+          for each $m$ their extensions agree along a tree of sequences that omits only finitely many branches at each
+          node. A relation that comes from the positive world has the same extension for every $m$ and $s$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
@@ -40,6 +76,9 @@ certificate:
     - >-
       OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the opposite-continua
       setting, 24 December 2026.
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent checks of the homogeneous diagram, term
+      operations, local orders, arithmetic, enumeration obstruction and stack extension, 26 December 2026.
   date: '2026-11-28'
   lean: stated
 sources:
@@ -48,9 +87,13 @@ sources:
     and independent mathematical review, 27–28 November 2026.
   - >-
     OpenAI Codex, prompted by Daniel Kodsi, Recurrent arithmetic with opposite continua, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI) in New R-to-T and API Caller, prompted by Daniel Kodsi, homogeneous arithmetic
+    returns and the negative stack, 26 December 2026.
 source_names:
   - Codex via Kodsi, 27–28 Nov
   - OpenAI via Kodsi, 24 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -62,25 +105,25 @@ sigma_scope: any Σ
 purpose: >-
   Built to show that Necessity of Arithmetic can fail at a point where Gallin Extensional Comprehension,
   local Well-Ordering and Necessary Distinctness hold, with B for pure and signature sentences: the two
-  worlds see each other, so either arithmetic verdict stays reachable. The stronger negative theory makes
-  CH change in the same excursion. Starting at the negative point exposes a truth that can recur after
-  its actual-world atom vanishes.
+  worlds see each other, so either arithmetic verdict stays reachable. The versions with the stronger negative theory make
+  CH change in the same excursion, and make Well-Ordering, Relational Choice and Transversal Choice necessary though Intensional
+  Choice fails. Starting at the negative point exposes a truth that can recur after
+  its actual-world atom vanishes. The stack at the negative world makes Finite Weak Rigidity and Finite Inextensibility necessary.
 definition: >-
-  Start with $H_\lambda$, for a sufficiently large regular $\lambda$, as the set universe $A$, and with the
-  recursive theory $S$ of the arithmetic excursion. {{theory}} Let $\theta$ assert the consistency of the
+  Start with $H_\lambda$, for a sufficiently large regular $\lambda$, as the set universe $A$ (or an elementary substructure of
+  it), and with the
+  recursive theory $S$ of the arithmetic excursion. Let $\theta$ assert the consistency of the
   chosen theory with all true universal arithmetic sentences with recursive tests. This is the sentence
   about which the worlds disagree: $B$ satisfies the chosen theory and those arithmetic sentences, and
-  denies $\theta$. The universe $T$, which $B$ presents and regards as countably saturated, is required to
-  satisfy the theory of $H_\lambda$. After an elementary enlargement of the whole diagram, $T$ is folded
-  onto $A$ by an isomorphism, so that there are just two worlds, one of each kind. A relation at the
-  positive world has, besides its extension there, a program for testing arguments at the negative world; a
-  table in the return part supplies the numerical answers the program uses. {{site}}
+  denies $\theta$. The universe $T$, which $B$ presents, is required to
+  satisfy the theory of $H_\lambda$. {{theory}} {{visits}} {{site}}
 meets:
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top element.
 arguments:
   - id: gallin-at-the-positive-world
     when:
+      theory: original
       site: positive
     holds:
       - gallin-extensional-comprehension-r
@@ -104,6 +147,7 @@ arguments:
       type $e$. Both guards hold, and either verdict on $\theta$ remains reachable after every move.
   - id: well-ordering-at-the-positive-world
     when:
+      theory: original
       site: positive
     by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
     date: '2026-11-28'
@@ -117,6 +161,7 @@ arguments:
       false outgoing program. Every inhabited admitted extension has a least member.
   - id: no-operation-for-the-truth-tests
     when:
+      theory: original
       site: positive
     by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
     date: '2026-11-28'
@@ -130,6 +175,8 @@ arguments:
       graph would uniformly evaluate these tests from a single program and a real parameter. Diagonal
       substitution contradicts its value at that real.
   - id: alternating-bits
+    when:
+      visits: plain
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-24'
     choice: uses
@@ -167,6 +214,7 @@ arguments:
       in each universe, so the CH disagreement survives.
   - id: case-positive
     when:
+      visits: plain
       site: positive
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-24'
@@ -191,3 +239,89 @@ arguments:
     text: >-
       Every negative extension has a copy with empty positive return. A proposition true precisely on
       the negative visits recurs, but each new initial atom there disappears permanently.
+  - id: orders-at-both-worlds
+    when:
+      theory: opposite
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    writeup: homogeneous-arithmetic-returns
+    holds:
+      - necessary-well-ordering-r
+    text: >-
+      At each of the two worlds every set of tuples that belongs to the world's own universe is an extension. So a
+      well-ordering, in that universe, of the domain of any type is an extension there. For the version with a stack at the negative
+      world, see the section on the stack in the write-up [Rigidity in the recurrent arithmetic
+      model](recurrent-arithmetic-with-a-negative-stack.html#a-stack-at-the-negative-point).
+  - id: projected-extensions
+    when:
+      theory: opposite
+      site: positive
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    writeup: homogeneous-arithmetic-returns
+    holds:
+      - gallin-extensional-comprehension-r
+      - signature-b-r
+    text: >-
+      Given an extension at the positive world, let a relation have it there, and hold at the negative world of the
+      tuples whose return parts are in its image. It and its negation are persistent. A closed sentence true at either world is
+      possible at both. For the version with a stack at the negative
+      world, see the section on the stack in the write-up [Rigidity in the recurrent arithmetic
+      model](recurrent-arithmetic-with-a-negative-stack.html#a-stack-at-the-negative-point).
+  - id: countable-return
+    when:
+      theory: opposite
+      site: positive
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    writeup: homogeneous-arithmetic-returns
+    fails:
+      - intensional-choice-r
+      - modal-well-ordering-r
+      - plenitude-r
+    text: >-
+      Let $q$ be the arithmetical sentence, true at the positive world and false at the negative one. At the negative world a
+      property entailing $q$ is determined by its return part, so there are only countably many. If Intensional Choice
+      held, one enumeration of them could be chosen, necessarily an enumeration wherever there is one, and it would
+      map the properties of a type at the positive world one-to-one into the type, against Cantor's theorem. Modal Well-Ordering
+      would let us choose the least enumeration. Plenitude would give an operation taking each conjunction of $q$ with the property of being identical to $Y$
+      to $Y$, but at the negative world there are uncountably many $Y$ to be reached, one for each countable order type. For the version with a stack at the negative
+      world, see the section on the stack in the write-up [Rigidity in the recurrent arithmetic
+      model](recurrent-arithmetic-with-a-negative-stack.html#a-stack-at-the-negative-point).
+  - id: two-finiteness-bounds
+    when:
+      visits: stack
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    writeup: recurrent-arithmetic-with-a-negative-stack
+    holds:
+      - necessary-finite-weak-rigidity-r
+      - necessary-finite-inextensibility-r
+      - necessary-axiom-of-infinity-e
+    text: >-
+      Suppose a relation has infinitely many instances. If the world is positive, there is a property that each of
+      them necessarily has, but which fails, at the negative world, of an instance picked out by means of the first
+      number for which the arithmetical sentence fails there. If the world is negative, there is a property that each
+      of its instances has along all but finitely many branches, but which fails of some instance or other on
+      almost every branch. So the relation is neither weakly rigid nor inextensible.
+  - id: projected-rigidity
+    when:
+      site: positive
+      visits: plain
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    writeup: recurrent-arithmetic-with-a-negative-stack
+    holds:
+      - finite-weak-rigidity-r
+      - finite-inextensibility-r
+      - necessary-tame-rigidity-r
+      - necessary-rigid-power-r
+    text: >-
+      At the positive world weakly rigid and inextensible relations are finite, for the reason just given. At the negative
+      world, a weakly rigid relation has a weakly rigid, and so rigid, return part, and all that happens after leaving is
+      settled by it. Each rigid relation that entails the return part comes from a rigid one that entails the relation itself.

@@ -24,6 +24,19 @@ parameters:
           Relational constants denote top.
         sigma_scope: Any set-sized signature. Both transversal principles fail at propositional argument
           type.
+      arithmetic:
+        label: projection with another arithmetic
+        text: >-
+          The projection of a relational entity is an entity of a single model of C, given by the completeness
+          theorem, in which there is one individual, Modalized Relational Choice and the Axiom of Infinity
+          (type $t$) hold necessarily, no real number structure is possible at any type, and some arithmetical
+          sentence is false that is true in the realizability model. There is one individual. Relational
+          constants denote top. In the realizability model there are further program constants, by which an
+          ordinal that is searched for is given a number, and the bounded sets are sets of ordinals below
+          $\omega_2$. For this version, two projections must be equal, and not only agree at one atom, for two
+          entities to be the same.
+        sigma_scope: Any set-sized signature. Both transversal principles and Necessity of Arithmetic fail
+          at type $t$.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -36,9 +49,16 @@ sources:
   - >-
     OpenAI Codex, prompted by Daniel Kodsi, Mathematical Possibilism at a singleton individual domain,
     26 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Ordinal tickets and an arithmetic projection, 26 December 2026.
+  - >-
+    Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), the two-stack
+    construction and the argument for Modalized Relational Choice, 23 December 2026.
 source_names:
   - Codex via Kodsi, 25 Dec
   - Codex via Kodsi, 26 Dec
+  - Astra via Kodsi, 26 Dec
+  - Fitelson, 23 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -46,12 +66,17 @@ references:
   - paper: fitelson-rc-without-tc
     role: proof
     locator: Theorem 1
+  - paper: fitelson-mrc-without-tc
+    role: background
+    locator: Theorem 2
 sigma_scope: any Σ
 purpose: >-
   Adds to [[realizability-two-stack-bottoms]] a coordinate valued in [[coalesced-pinned-interpretations-root]],
   which gives Possibility+ (signature Σ) while Relational Choice holds and Transversal Choice and Transversal
   fail. With values in a sequence of one-world models instead, □Relational Choice, Modalized Relational
-  Choice and Mathematical Possibilism hold and □Axiom of Infinity (type t) fails.
+  Choice and Mathematical Possibilism hold and □Axiom of Infinity (type t) fails. With values in one model
+  that has a different arithmetic, □Modalized Relational Choice and □Axiom of Infinity (type t) hold while
+  Transversal Choice and Necessity of Arithmetic fail, and no real number structure is possible.
 definition: >-
   Start from [[realizability-two-stack-bottoms]]. A relational entity now has two parts: a table of truth
   tests, as there, and a further coordinate, its *projection*. {{construction}}
@@ -70,7 +95,9 @@ meets:
       provide projections.
   pure-named-constant:
     when:
-      construction: finite
+      construction:
+        - finite
+        - arithmetic
     text: Every relational constant denotes the top element of its type.
   pure-truth-lost-for-good:
     when:
@@ -90,6 +117,10 @@ meets:
     text: A proposition is necessary or impossible at each one-world model of its projection.
 arguments:
   - id: comparison
+    when:
+      construction:
+        - henkin
+        - finite
     choice: uses
     by: OpenAI Codex, prompted by Daniel Kodsi
     date: '2026-12-25'
@@ -131,6 +162,40 @@ arguments:
       - forcing-possibilism
     fails:
       - necessary-axiom-of-infinity-t
+  - id: arithmetic
+    when:
+      construction: arithmetic
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    text: >-
+      The selector of [[realizability-two-stack-bottoms]] serves for the tables, and a selector of the other
+      model for the projections, so Modalized Relational Choice holds necessarily. There are infinitely many
+      propositions, necessarily, in both parts. The equivalence relation without a transversal used there can
+      still be defined at type $t$. A real number structure would code enough partial maps to give a
+      one-to-one map from one of the two copies of $\omega_2$ in the realizability model into the other,
+      and there is none; so no real number structure is possible at any type. The arithmetical sentence on
+      which the realizability model and the other model disagree says that a certain theory is consistent.
+      It is true, but not necessary.
+    writeup: two-stack-arithmetic
+    holds:
+      - necessary-modalized-relational-choice-r
+      - necessary-axiom-of-infinity-t
+      - second-order-analytic-necessitism
+    fails:
+      - necessity-of-arithmetic
+      - transversal-choice-r
+  - id: one-individual-now
+    when:
+      construction: arithmetic
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    text: >-
+      There is one individual. So the number one, which is a finite cardinality, holds of the
+      property of being self-identical, and there are finitely many individuals.
+    fails:
+      - axiom-of-infinity-e
   - id: two-coordinates
     when:
       construction: finite

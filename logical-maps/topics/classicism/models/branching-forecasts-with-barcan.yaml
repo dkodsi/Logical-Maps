@@ -1,5 +1,5 @@
 id: branching-forecasts-with-barcan
-name: Recurrent arithmetic on branching trees, with Barcan
+name: Recurrent arithmetic with branching returns, with Barcan
 group: recurrent-worlds-with-changing-arithmetic
 settings: {}
 certificate:
@@ -8,59 +8,87 @@ certificate:
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi
   checked_by:
     - >-
-      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent review of the arithmetic diagram, 24 December 2026
   date: '2026-12-24'
 sources:
   - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, single return and rigidity, 26 December 2026.
+  - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Branching forecasts with Barcan, 24 December 2026.
 source_names:
+  - Astra via Kodsi, 26 Dec
   - Astra via Kodsi, 24 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
     locator: §1.3, the definition of C
 purpose: >-
-  Based on [[recurrent-discrete]], with labelled trees in place of linear arrays and a single individual.
-  An unused argument place in the labels can supply a witness without affecting the property being tested,
-  and this gives necessary Barcan at every type, although worlds that see each other disagree about arithmetic.
+  Shows that necessary Weakly Rigid Weak Rigidity, and with it necessary Barcan, is compatible with worlds
+  that see each other and disagree about arithmetic. A positive relation chooses one of its branches on
+  the way back from a negative world, so that every property available at the later world comes from one
+  at the earlier.
 sigma_scope: any Σ
 definition: >-
-  There is one individual at every world. A negative relation has one extension and a return part. A
-  positive relation is a labelled tree. Each node carries an arbitrary extension at the positive world, a
-  natural number $k$, and a code for an extension at the negative world that depends on $k$ natural-number
-  parameters; the children of the node are indexed by the $k$-tuples of natural numbers.
+  There is one individual at every world. A negative relation has one extension, from $B$, and a return
+  part. A positive relation is a tree, with a node for each finite sequence of natural numbers. Each node
+  carries an arbitrary extension at the positive world, a code for an extension at the negative world,
+  and a code for a number of $T$, its *index*.
 
 
-  The loops at the positive world move to later nodes: a loop is given by sequences of natural numbers, one
-  for each step, and at a node of arity $k$ the first $k$ members of the sequence choose the child. The
-  same sequences are used for every relation. An arrow to the negative world also carries such a sequence,
-  whose first $k$ members fill the parameters of the extension there. A relation that uses only the first
-  $k$ members ignores the later ones, which can therefore be used to select a witness. The return part is
-  the image of the whole tree. Evaluation point: positive.
+  On the arrow to the negative world the relation has there the extension coded at the root. For the return
+  part, consider the function that takes each number $n$ to the tree above the $n$th node next to the root:
+  the return part is the value of the image of this function in $T$, at the index. An arrow back to the
+  positive world yields the return part. So from each world there is just one way to go on. Two positive
+  relations are the same if they are related by some relation in $A$ with the following property: whenever
+  it holds between two trees, their extensions at the root and at the negative world agree, and its image
+  in $T$ holds between their return parts. Relational constants denote the relations true of everything.
+  Evaluation point: positive.
 meets:
   one-individual: There is one individual at every world.
   full-actual-extensions: >-
-    The empty node of a positive relation carries an arbitrary extension at the positive world.
+    The root of a positive relation carries an arbitrary extension at the positive world.
   pure-named-constant: >-
     Every relational constant denotes the universal relation of its type, which is the top element.
   truth-regained-after-losses: >-
-    Take $p$ to be true at the positive worlds and false at the negative ones. After a loop to a later
-    node the proposition true at the first node only becomes $\bot$, and so its truth is lost for good;
-    go on to a negative world, and back, and $p$ is true again.
-  disjoint-persistent-propositions: >-
-    The propositions $\Box p$ and $\Box\neg p$, for the following proposition $p$. The first node has
-    arity 1; the tree above its first child, with the codes there, has the value true throughout, and
-    the trees above the others the value false.
+    Take $p$ to be true at the positive worlds and false at the negative ones: every node carries the value
+    true at the positive world and false at the negative world. The proposition true only at the present
+    positive world is impossible at the next, negative, world, where $p$ is false; go on to the positive
+    world after it, and $p$ is true again.
 arguments:
-  - id: construction
+  - id: sampled-return
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
     choice: uses
     holds:
-      - necessary-barcan-r
+      - necessary-weakly-rigid-weak-rigidity-r
       - signature-b-r
+      - necessary-barcan-r
     fails:
       - necessity-of-arithmetic
     writeup: branching-forecasts-with-barcan
-    text: The construction verifies □BF, B for sentences of Σ. It refutes Necessity of Arithmetic.
+    text: >-
+      If at the next world some entity lacks a property that comes from this one, then some entity that
+      comes from this world lacks it there. So □BF holds. Any property at the next world is likewise what
+      some property with a full extension at this world becomes; so if a relation is weakly rigid, it is
+      still so at the next world. And each weakly rigid relation at the next world is what some weakly rigid
+      relation at this world becomes. So a property that necessarily has each weakly rigid relation as an
+      instance goes on having each such relation, and weak rigidity is weakly rigid. The two worlds agree
+      on what closed sentences are possible, but not on arithmetic.
+  - id: one-way-to-go-on
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-27'
+    choice: free
+    holds:
+      - necessary-modal-dot-three
+    writeup: branching-forecasts-with-barcan
+    text: >-
+      From each world there is just one next one, and a proposition is necessary at a world if and only if
+      it is true there and necessary at the next. Suppose that $\Box(\Box p\to q)$ and $\Box(\Box q\to p)$ are
+      both false at a world. Then $\Box p$ is false there, since otherwise $p$ would be necessarily necessary
+      and the second would be true; and so is $\Box q$. So $\Box p\to q$ and $\Box q\to p$ are true there, and
+      hence $\Box(\Box p\to q)$ and $\Box(\Box q\to p)$ are both false at the next world. Hence the condition that
+      both are false passes from each world to the next, and wherever it holds $\Box p\to q$ is true. By the
+      test for necessity in the write-up, $\Box(\Box p\to q)$ is then true after all.
   - id: numbers-as-propositions
     choice: free
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
@@ -68,9 +96,9 @@ arguments:
     holds:
       - necessary-axiom-of-infinity-t
     text: >-
-      At the positive world, for each number $n$ there is a proposition true just at depth $n$, with false
-      readings at the negative world; at the negative world there are the propositions false there with
-      these as their return parts. In each case the operation from numbers to propositions is one-one
+      At the positive world, for each number $n$ there is a proposition whose nodes have the value true for
+      the positive world just at depth $n$, the value false for the negative world, and index 0; at the
+      negative world there are the propositions false there with these as their return parts. In each case the operation from numbers to propositions is one-one
       and available in the world's own set universe, and every property admitted at the world, restricted
       to its values, is a set of that universe, for which induction holds. So at every world the numbers
       at type $t$ do not run out, and there is no finite number of propositions.

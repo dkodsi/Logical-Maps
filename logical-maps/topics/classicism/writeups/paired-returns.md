@@ -15,7 +15,7 @@ relational names by top. The pairs below are auxiliary points.
   block permutations. Use either the principal filter $U$ on a singleton $I$ or the cofinite filter on $I=\mathbb N$.
 * For **paired cuts** use $W,V$ in
   [Paired cuts with hidden real coordinates](paired-cuts-with-hidden-real-coordinates.html)
-  without $T$, with two truth values and trivial groups. Pairs are indexed
+  without the exits, with two truth values and trivial groups. Pairs are indexed
   by countable ordinals. Besides identities and inclusion, a cut fixes the
   pairs below its index and sends everything else to any allowed point
   at or above it, possibly $*$ at $V$. Each index has a plain rank followed

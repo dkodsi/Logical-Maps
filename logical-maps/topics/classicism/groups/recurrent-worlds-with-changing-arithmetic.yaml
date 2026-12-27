@@ -8,20 +8,22 @@ about: >-
   the arithmetical truths can vary even among worlds each of which is possible from the other.
 
 
-  [[recurrent-worlds-with-disagreeing-arithmetic]] is the basic model, with one world of each kind; in one
-  version the two also disagree about CH. The others keep the way it combines three set universes, and
+  [[recurrent-worlds-with-disagreeing-arithmetic]] is the basic model, with one world of each kind; in some
+  versions the two also disagree about CH, and in one a relation at the negative world has an array of
+  extensions. The others keep the way it combines three set universes, and
   change what a relation at one kind of world may be and which arrows each kind of world has to itself. In
-  [[recurrent-discrete]] and [[recurrent-priorities]] a positive relation has many extensions, arranged in
-  an array or by ordinal priorities, so that positive worlds have loops of their own; this decides which
-  truths are strong atoms and which forms of choice are necessary. In [[branching-forecasts-with-barcan]]
-  the extensions form a tree, and the Barcan Formula is necessary. In [[duplicated-generic-rows]] and
-  [[finite-column-recurrence]] the relations come from a forcing construction with symmetries. There no
+  [[recurrent-discrete]], [[recurrent-priorities]] and [[recurrent-arithmetic-with-shifts]] a relation has many extensions, arranged in
+  an array, by ordinal priorities, or by words or integers, so that worlds have loops of their own; this decides which
+  truths are strong atoms and which forms of choice are necessary, and lets possibilities be witnessed. In [[branching-forecasts-with-barcan]]
+  a relation has a tree of extensions, one branch of which is chosen on the way back, and the Barcan Formula and Weakly Rigid Weak Rigidity are necessary. In [[duplicated-generic-rows]] and
+  [[recurrent-labelled-partitions]] the relations come from a forcing construction with symmetries. There no
   type has real number structures at worlds of both kinds, so that the worlds cannot disagree about
   analysis or about CH.
 
 
   All are [[action-model|action models]] except [[recurrent-priorities]], where a single move does not act
-  on the priority tables, which are compared only up to finitely many columns.
+  on the priority tables, which are compared only up to finitely many columns, and the version of
+  [[recurrent-worlds-with-disagreeing-arithmetic]] with arrays, for the same sort of reason.
 definition: >-
   The basic construction, which each member uses or modifies as described below, is this. There are two
   kinds of world, positive and negative, and each can see the other. $A$ is a set universe; $B$ is another,
@@ -38,14 +40,17 @@ definition: >-
 parameters: {}
 order:
   - recurrent-worlds-with-disagreeing-arithmetic
+  - recurrent-arithmetic-with-shifts
   - recurrent-discrete
   - recurrent-priorities
   - duplicated-generic-rows
-  - finite-column-recurrence
+  - recurrent-labelled-partitions
   - branching-forecasts-with-barcan
 conditions:
   - id: opposite-continua
     text: The two set universes give opposite answers to the continuum hypothesis.
+  - id: positive-start
+    text: The world of evaluation is positive.
   - id: mixed-return
     text: >-
       The opposite-CH excursion has numerical individuals, unrestricted positive current extensions and

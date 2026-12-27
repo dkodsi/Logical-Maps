@@ -1,5 +1,5 @@
 id: principal-entrances
-name: Principal entrances with ultrapower returns
+name: Principal entrances with reduced returns
 
 # Formed 1 December 2026 by Claude Opus 5.5, prompted by Cian Dorr, by merging the one-member groups
 # principal-entrances-with-generic-returns, principal-entrances-with-an-ultrafilter-return and
@@ -21,17 +21,19 @@ name: Principal entrances with ultrapower returns
 # and ascending-tables-with-cofinite-returns. The fixed sentences on the stages and on the ground became values
 # of the new parameters `stages` and `ground`; the earlier members' definitions are unchanged. The new members'
 # `return` is prose of their own, so that no shared argument applies to them.
+# 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): from Daniel Kodsi's rewritten PR 38, the name, the
+# `return` value `lifted` with its three settings, and principal-entrances-with-lifted-returns.
 about: >-
   Like the [[reduced-power-retractions]], these models alternate two kinds of [[core-and-stages|stage]],
   roots and sites, but they move the [[reduced-returns|reduced power]] from the entrances to the returns.
   A root entity has its actual extension and one independent extension for each of one or countably many
   *principal* [[roots-and-entrances|entrances]]: each entrance reads off its own extension exactly, with
   no ideal involved. A site reached in this way (an *ordinary site*) remembers the entire root entity it
-  came from (all its coordinates, not just an extension), as the germ of a constant sequence of root
+  came from (all its coordinates, not just an extension). In most of the models it does so as the germ of a constant sequence of root
   entities modulo an ideal or ultrafilter, and its [[loops-and-returns|returns]] are ultrapowers taken at
   that germ: every generic ultrapower for the finite ideal on the naturals, the single ultrapower by one
   fixed ultrafilter, or every generic ultrapower for the ideal of sets of size at most $\lambda$ on
-  $\lambda^+$. Except in the last two members everything is computed in a countable ground with standard
+  $\lambda^+$. In these models, apart from the last two members, everything is computed in a countable ground with standard
   natural numbers, and the stages iterate along finite histories.
 
 
@@ -39,15 +41,22 @@ about: >-
   generic ultrapower with principal entrances. Besides the return, the members vary, as the generated
   parameter `setting`, the number of principal entrances, the individuals and signature, the cardinal
   $\lambda$, and an optional forcing entrance adding Cohen reals or collapsing the continuum. These
-  settings are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi. The variant by OpenAI Codex (New
-  R-to-T), prompted by Daniel Kodsi, keeps one principal entrance and uses Cantor rotations at roots and
+  settings are by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi. The variant by GPT-6.3 Astra (OpenAI) in New
+  R-to-T, prompted by Daniel Kodsi, keeps one principal entrance and uses Cantor rotations at roots and
   sites to split every scalar without affecting the obstruction at the countable cutoff. With a single
   ultrafilter, adding [[free-returns|forecast trees]] above the sites makes Finite Inextensibility
   necessary. The root still observes each entrance exactly.
 
 
+  In [[principal-entrances-with-lifted-returns]], by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, there is one root and one
+  site, and no ultrapower is entered on return. The site keeps a *return value*, for instance a sequence of root entities, and
+  the operations on root entities are applied to such values term by term. How return values are compared decides
+  which joins exist at the site, and which rigid subrelations can be recognized there. This gives Functional Choice without Rigid Power,
+  together with completeness of the propositions at the site.
+
+
   Two further members are built in the universe of sets, where the returns can use actual free
-  ultrafilters on the naturals. [[principal-return-with-a-separate-branch]], by OpenAI Codex (New R-to-T),
+  ultrafilters on the naturals. [[principal-return-with-a-separate-branch]], by GPT-6.3 Astra (OpenAI) in New R-to-T,
   prompted by Daniel Kodsi, has one principal entrance and the return of
   [[principal-entrances-with-an-ultrafilter-return]], and adds to the root a separate branch into an old
   model: into [[coalesced-definable-root-signature]], which gives Possibility+, or into one of the
@@ -64,8 +73,8 @@ about: >-
   as in [[maps-on-a-set-divided-into-classes]]. Transversal then fails at the root.
 definition: >-
   {{stages}} {{return}}
-  An ordinary entrance remembers the entire root entity as the constant
-  [[reduced-returns|germ]] at the bottom return. {{setting}} {{ground}}
+  An ordinary entrance remembers the entire root entity in the return coordinate, by a constant
+  [[reduced-returns|germ]] or a constant value. {{setting}} {{ground}}
 parameters:
   stages:
     text: >-
@@ -111,6 +120,14 @@ parameters:
         brief: generic ultrapowers over the ideal of sets of size at most λ on λ⁺
         meets:
           cardinal-ideal-returns: Return germs are indexed by $\lambda^+$ modulo sets of size at most $\lambda$.
+      lifted:
+        text: >-
+          There is one entrance. A site relation has an arbitrary actual extension and a *return value*, and the value of an entity that comes from the root is the constant
+          copy of the entire root entity. A term is evaluated on return by applying its operation on root entities to the
+          return values.
+        brief: one principal entrance, with the operations of the root lifted to return values
+        meets:
+          lifted-returns: The operations of the root act on return values by acting on their representatives.
   setting:
     text: The principal entrances, individual domain, signature, the cardinal $\lambda$ where there is one, and the optional forcing excursion.
     generate: true
@@ -188,6 +205,32 @@ parameters:
           some representative of the sequence. Rotate all those entries together.
         label: countable ideal with Cantor rotations
         requires: [cardinal-ideal-returns]
+      mixtures:
+        sigma_scope: Any signature Σ, with individual constants zero and relational constants top.
+        label: finite Boolean mixtures
+        requires: [lifted-returns]
+        text: >-
+          The individuals are the natural numbers, and the root's extension at the site is any set of tuples. Let $B$ be the completion of the Boolean algebra of sets
+          of countable ordinals modulo countable sets. A return value assigns to each cell of a finite partition of one in $B$ a sequence
+          of root entities indexed by $\omega_1$. Two of them are the same if on each common cell the two sequences agree
+          at a set of indices whose class includes the cell.
+      readings:
+        sigma_scope: Any signature Σ, with individual constants zero and relational constants top.
+        label: a Cohen real
+        requires: [lifted-returns]
+        text: >-
+          The individuals are the natural numbers. The site lies in the extension of a constructible ground by one Cohen real, and the root has
+          names for its extensions there. A return value is a function in the ground from Cantor space to root entities. Two of them are the same if
+          the set where they agree is comeager in some basic neighbourhood of the Cohen real.
+      independent:
+        sigma_scope: Any signature Σ, with individual constants zero and relational constants top.
+        label: independent ultrafilters
+        requires: [lifted-returns]
+        text: >-
+          The individuals are the natural numbers. The site lies in the extension of the ground that adds countably many independent generic ultrafilters on the ground
+          algebra of sets of countable ordinals modulo countable sets, by conditions with finite support. The root has those names for extensions
+          there that are invariant under permutations of the ultrafilters. A return value is any family that has, for each of these ultrafilters, the class of
+          one ground sequence of root entities indexed by $\omega_1$.
   ground:
     text: >-
       Where the construction is carried out, how it is repeated, and the evaluation point.
@@ -205,6 +248,8 @@ conditions:
   text: Return germs are indexed by the natural numbers.
 - id: cardinal-ideal-returns
   text: Return germs are indexed by $\lambda^+$ modulo the ideal of sets of size at most $\lambda$.
+- id: lifted-returns
+  text: The site has return values, to which all finitary operations of the ground are lifted by acting on representatives.
 
 # Ordered 1 December 2026: none is from the literature. The generic finite-ideal returns first, the
 # construction the other two write-ups start from; then its specialization to one ultrafilter; then
@@ -213,6 +258,7 @@ order:
 - principal-entrances-with-generic-returns
 - principal-entrances-with-an-ultrafilter-return
 - principal-entrances-over-cardinal-ideals
+- principal-entrances-with-lifted-returns
 - principal-return-with-a-separate-branch
 - ascending-tables-with-cofinite-returns
 - returning-sites-over-class-symmetries
@@ -364,7 +410,7 @@ arguments:
   when: {return: cardinal-ideal}
   holds: [modal-well-ordering-r, distinctness-necessary-r]
   fails: [rigid-power-r, weakly-rigid-power-r, tame-rigidity-r, inextensible-comprehension-r, barcan-t]
-  by: OpenAI Codex (GPT-6.2 Astra) and OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+  by: OpenAI Codex (GPT-6.2 Astra) and GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: principal-entrances-over-cardinal-ideals
@@ -372,11 +418,11 @@ arguments:
     Entrances are injective and completed excursions from a root preserve distinctions and
     well-orders. A variable return tag refutes Barcan. For a field fixed pointwise under any
     rotations the cutoff argument applies unchanged. Above the cutoff an omitted tuple
-    prevents inextensibility. At the cutoff a new subset gives a missed rigid subrelation.
+    prevents inextensibility. At the cutoff the tester excludes a different rigid subrelation at each index.
 - id: rotating-scalars
   when: {return: cardinal-ideal, setting: rotations}
   holds: [necessary-atomlessness]
-  by: OpenAI Codex (New R-to-T), prompted by Daniel Kodsi
+  by: GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi
   date: '2026-12-25'
   choice: uses
   writeup: principal-entrances-over-cardinal-ideals

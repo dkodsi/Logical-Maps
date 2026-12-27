@@ -1,0 +1,124 @@
+id: hidden-real-coordinates
+name: Hidden real coordinates
+group: cuts-with-a-fresh-point
+settings:
+  points:
+    text: >-
+      The construction uses the Boolean algebra of [[paired-cuts-with-hidden-real-coordinates]]. Extensions have
+      values in the complete Boolean algebra $B$ of the forcing that adds a map $\pi$ from a set $A$ of labels to a set $J$ and
+      a real $c_j$ for each $j\in J$, both sets having size $\aleph_1$. An entity must be invariant under all
+      permutations of $J$, and have a countable [[external-support|support]] in $A$. There is one individual at every world.
+  construction: discrete
+parameters:
+  construction:
+    text: The arrows, and the interpretation of Σ.
+    generate: true
+    values:
+      discrete:
+        label: paired cuts with a sequence of finite exits
+        text: >-
+          The objects $W$ and $V$, their arrows and the comparison of entities are as in
+          [[paired-cuts-with-hidden-real-coordinates]]. The exit part of an entity consists of one entity of the model $K$ described
+          there, which has a different arithmetic, and an arbitrary infinite sequence of entities of the full one-world model with one individual.
+          Relational constants denote top. Evaluate at $W$.
+      words:
+        label: words
+        text: >-
+          There is one object. Its arrows are the finite words over a large alphabet, which compose by concatenation, and the pairs $(w,a_n)$ of a word and a
+          natural number; prefixing a word acts on the word, and $(w,a_n)$ followed by $(v,a_m)$ or by $v$ is
+          $(wv,a_n)$. An entity has an extension at each arrow, and at the arrows $(w,a_n)$ it must be invariant under
+          all permutations of $A$ too. Two entities are the same if they agree at every word and, for almost all $n$ in the sense of a
+          fixed free ultrafilter, at all the arrows $(w,a_n)$. For each pure condition on the constants of Σ that some entities could
+          satisfy, one letter is chosen, and at the words that begin with it the constants are what some such entities are at the rest of the word.
+          Evaluate at the empty word.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical check of the paired terminal
+    settings, including support, the finite and arithmetic tests and the two-hat calculation, 26 December 2026
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Hidden real coordinates, 26 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired cuts with hidden real coordinates, 25 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Combined terminal settings, 26 December 2026.
+source_names:
+- Astra via Kodsi, 26 Dec
+- Astra via Kodsi, 25 Dec
+- Astra via Kodsi, 26 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Combines Mathematical Possibilism with Second-Order Analytic Necessitism, which holds vacuously as no real number structure is possible. With cuts,
+  Necessity of Arithmetic fails as well. With words, Logical Necessity holds although Arithmetic Necessitism fails.
+sigma_scope: Any signature Σ, every type and finite represented-power bound.
+definition: >-
+  {{construction}} This is not literally an [[action-model|action model]].
+meets:
+  one-individual: There is one individual at each world, and identity is literal, with values zero and one.
+  pure-named-constant:
+    when:
+      construction: discrete
+    text: Every relational constant denotes the top element of its type.
+arguments:
+- id: fresh-label
+  by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [second-order-analytic-necessitism]
+  writeup: hidden-real-coordinates
+  text: >-
+    Suppose there is a real number structure. Swapping labels that $\pi$ sends to the same places does not affect its numbers and
+    reals, so they all have the support of the structure. But a label outside that support gives a set of
+    numbers that no entity with that support can represent. Nor is a real number structure possible at the exits.
+- id: finite-intervals
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  holds: [forcing-possibilism]
+  writeup: hidden-real-coordinates
+  text: >-
+    As there is one individual, there are only finitely many inexact ordinals. Every infinite property has a countably infinite one
+    entailing it, by the swaps of labels, so only finite Boolean algebras can be small. There are infinitely
+    many atoms, one for each finite exit or one for each word $w$, true at the arrows $(w,a_n)$ only. So each finite Boolean algebra
+    is represented by the propositions that entail some proposition.
+- id: paired-cuts
+  when: {construction: discrete}
+  by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [mckinsey, necessary-finite-weak-inextensibility-r]
+  fails: [five-implies-two-hat-necessity]
+  writeup: paired-cuts-with-hidden-real-coordinates
+  text: >-
+    Two successive cuts can restore whatever a finite pin records without going through the extra point at $V$, and this gives
+    a proposition that is 5-necessary but not two-hat necessary. If a relation has infinitely many instances, a property can fail
+    of a different one of them after each tagged copy of a cut; each instance has it after almost all copies, since a lower
+    plain cut would bring the copies together. Each proposition is settled at any one of the finite exits.
+- id: two-exits
+  when: {construction: discrete}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [arithmetic-necessitism]
+  fails: [necessity-of-arithmetic, necessary-potential-infinity-t]
+  writeup: paired-cuts-with-hidden-real-coordinates
+  text: >-
+    At a finite exit every type is finite, so at no type is it necessary that the numbers do not run out. In $K$ the numbers of type $t$
+    do not run out, and an arithmetical sentence is false that is true at $W$.
+- id: obligatory-words
+  when: {construction: words}
+  choice: uses
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  holds: [logical-necessity-r]
+  fails: [arithmetic-necessitism]
+  writeup: hidden-real-coordinates
+  text: >-
+    Each pure condition that the constants could satisfy is satisfied by them at the words that begin with its own letter. The numbers of type
+    $t$ necessarily do not run out. The property that holds of everything except the $n$th number at $a_n$ necessarily holds of each
+    number, since only one $n$ is an exception; but it is not entailed by the property of being a number. So that property is not
+    rigid.
