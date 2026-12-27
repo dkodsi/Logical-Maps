@@ -3895,10 +3895,12 @@ function contributionDays() {
       add(liveDate(m, m.certificate.date), 'models');
       for (const h of m.history || []) if ((h.satisfies || []).length || (h.violates || []).length) add(liveDate(h, String(h.date || '')), 'verdicts');
     }
+    const on = byMid.get(m.variant_of) || m, live = liveDate(on, on.certificate.date);
     const since = [m.certificate.date || '', ...(m.history || []).map(h => String(h.date || ''))].sort().pop();
     (m.arguments || []).forEach((a, i) => {
       const date = String(a.date || m.certificate.date || ''), key = SHARED_ARGUMENT.has(a) ? SHARED_ARGUMENT.get(a) : `${m.id}#${i}`;
       if (date <= since || a.standing === 'conjectured' || a.withdrawn || !(a.holds || []).length && !(a.fails || []).length || seen.has(key)) return;
+      if (liveDate(a, date) <= live) return;   // it went live with the model, which counts already
       seen.add(key); add(liveDate(a, date), 'verdicts');
     });
   }
