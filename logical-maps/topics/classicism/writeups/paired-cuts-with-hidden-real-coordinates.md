@@ -131,6 +131,7 @@ equal the identity row. Use the same column comparison and project into
 constant tables invariant under both groups. Their scalar values are
 zero or one, so McKinsey follows. The same two-cut proof applies there
 without output points. This alternative needs no arithmetic disagreement.
+The [original proof](paired-cuts-with-an-exit-to-a-line.html) gives the details.
 
 GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, original paired construction,
 25 December 2026. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, two-cut finiteness
