@@ -1350,10 +1350,10 @@ def barcan_and_axiom_of_infinity_t_incompatible_with_finite_weak_rigidity : Prop
 
 /-- `barcan-and-intensional-choice-imply-necessary-intensional-choice`
 
-BF ∧ Intensional Choice ⇒ □Intensional Choice -/
+BF (relational types) ∧ Intensional Choice ⇒ □Intensional Choice -/
 def barcan_and_intensional_choice_imply_necessary_intensional_choice : Prop :=
   ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Barcan.schemaIn →
+    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BarcanRelational.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.IntensionalChoice.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecIntensionalChoice.schemaIn
 
@@ -1416,15 +1416,6 @@ def barcan_r_implies_functionality_r : Prop :=
   ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Barcan.schemaIn →
     Classicism.Meta.AxiomSet.Entails Ax Classicism.P.Functionality.schemaIn
-
-/-- `barcan-relational-and-intensional-choice-r-imply-necessary-intensional-choice-r`
-
-BF (relational types) ∧ Intensional Choice ⇒ □Intensional Choice -/
-def barcan_relational_and_intensional_choice_r_imply_necessary_intensional_choice_r : Prop :=
-  ∀ {Sig : Classicism.Meta.Signature} (_ : Sig.Admitted) (Ax : Classicism.Meta.AxiomSet Sig),
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.BarcanRelational.schemaIn →
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.IntensionalChoice.schemaIn →
-    Classicism.Meta.AxiomSet.Entails Ax Classicism.P.NecIntensionalChoice.schemaIn
 
 /-- `barcan-relational-and-self-atomicity-t-imply-self-atomicity-r`
 
