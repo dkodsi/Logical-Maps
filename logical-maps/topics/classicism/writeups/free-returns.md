@@ -1,6 +1,6 @@
 # A reduced-power stack with freely branching returns
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Starting from the [reduced-power stack](reduced-power-stack.html), we combine Logical Necessity with necessary Finite Inextensibility, Finite Weak Rigidity, Atomicity, Actuality and Intensional Choice. At $t$ the implications from atoms to self-atoms, self-atoms to atoms and self-atoms to strong atoms all fail. One version satisfies Mathematical Possibilism and Modal Well-Ordering. Another has infinitely many individuals and refutes Relational Choice.
 
@@ -29,11 +29,11 @@ There are only countably many pure patterns after renaming the distinct constant
 
 ## Finite bounds
 
-Finiteness agrees with finite actual extension by the deletion and successor argument and the admitted standard numerals. For an inextensible $F$ with current extension $E$, consider its immediate forecast $G(n)$. For a large set of $n$, $h_nF$ is weakly inextensible. Then $E\subseteq j_l[G(n)]$ at a fixed return letter $l$. Otherwise omit a missed tuple at the one return word $l$ in a tester which is full everywhere else. All current $h_nF$ instances necessarily pass, whereas $j_lh_n F=F$ violates the inclusion.
+Finiteness agrees with finite actual extension by the deletion and successor argument and the admitted standard numerals. Apply [the two finite bounds](return-series-forecasts.html#the-two-finite-bounds), choosing just one return letter $l$. The round trip $j_lh_n$ is the identity on every tuple and every relation. At an entered point the tester can omit a single tuple just at the return word $l$, leaving its forecasts and all other rows full. The other first returns, even when they would give the same predecessor, impose no equality on this new tester.
 
-If $E$ were infinite, take distinct $\bar a_n\in E$ at these good indices, lifted to $\bar b_n\in G(n)$ with $j_l\bar b_n=\bar a_n$. Take a tester full except at the empty return word's forecast. At $ns$ for good $n$ exclude all tuples returning to $\bar b_n$ by $|s|$ successive $l$-returns, including $s=\epsilon$. A fixed original tuple can fail only along the one first letter for which it is $\bar a_n$. It therefore passes necessarily while inclusion fails, contrary to weak inextensibility of $F$.
+At the original point make the selected omissions only in the length-one forecasts of the empty return word. The union of the omitted tuples' supports is countable, so this is an admitted table. For a fixed tuple one can discard a negligible set of first indices by retaining the broad tree with all remaining first letters and all their continuations. These checks give both bounds, including in the symmetric version. They hold necessarily since the pure sentences are constant on this one site.
 
-For weakly rigid $F$ with infinite $E$ take distinct $\bar a_k$ in $E$. For each $k$, $h_n\bar a_k\in G(n)$ on a large set by persistence. On a large set choose the greatest $k(n)\le n$ through which the first $k(n)$ such comparisons all hold at $n$. Then $k(n)$ exceeds each fixed number on a large set. Use the same tester with $\bar b_n=h_n\bar a_{k(n)}$. Each fixed tuple can be hit only on a null set of first letters, so the contradiction remains. The testers need at most countably many supports. This proves both necessary finite bounds. The current number domains are standard whenever present since their successor orbits are admitted. There is a copy of the reals in $t$ by varying the bits at countably many return words (take $L$ countably infinite or larger). A support of any real structure fixes all its numbers and then all reals by extensionality. Arbitrary finite-arity relations on these fields are admitted. This proves Necessity of Second-Order Analysis. The finite rigidity bound precludes Analytic Necessitism.
+The current number domains are standard whenever present since their successor orbits are admitted. There is a copy of the reals in $t$ by varying the bits at countably many return words (take $L$ countably infinite or larger). A support of any real structure fixes all its numbers and then all reals by extensionality. Arbitrary finite-arity relations on these fields are admitted. This proves Necessity of Second-Order Analysis. The finite rigidity bound precludes Analytic Necessitism.
 
 ## Atoms and modal principles
 

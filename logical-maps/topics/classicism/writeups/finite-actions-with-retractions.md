@@ -23,9 +23,15 @@ Take one object with the identity and four further arrows (i,j) for i,j in {0,1}
 
 One column is necessary after an arrow in that column and impossible after an arrow in the other. This refutes .2. Let p be the two nonidentity arrows with first coordinate zero. It is possible after every arrow and necessary after none, refuting McKinsey. Adjoin the identity to p. At every occurrence take q to be the fresh identity singleton. Following (1,0) then (0,0) loses and regains the enlarged p while making q impossible. This refutes Irrecoverability, and the same calculation without q refutes Grz.
 
+## The modal test for a collapsed entrance
+
+In a full action model order the arrows out of a point by postcomposition, $a\preceq b$ if $b=ha$ for some $h$. Grz holds there exactly when this is a partial order with no infinite strictly increasing sequence (working in ZFC). Indeed, take a maximal occurrence of a true proposition. Once lost beyond it, the proposition cannot recur. Conversely, if two distinct arrows reach each other, choose one distinct from the identity and take as true only the identity and the other arrow. From either truth one can visit the omitted arrow and return to the other. For a strictly increasing infinite sequence use the identity together with alternate terms of the sequence, omitting any initial identity before numbering the terms. Fullness makes each of these tests available.
+
+Adjoin a point $R$ with only its identity, no returns to it, and one arrow to each old object. All continuations of an entrance now depend just on their destination. The order at $R$ is the old reachability relation on objects with a new least point. For a finite category Grz therefore holds at $R$ exactly when distinct old objects never reach one another in both directions. The identity singleton vanishes after every entrance. If every old object has a nonidentity loop, that loop stabilizes the entrance, so the second test above gives strong self-atoms at $R$ at all relational types. At old objects nothing changes, including any failure of Irrecoverability.
+
 ## 3. A collapsed entrance
 
-Use the full subcategory on W and V from construction 1. In particular e survives as an endomorphism of W. Add a new root R with a unique arrow to each of W and V, no returns, and just the identity at R. Evaluate at R. Each exit has a nonidentity post-stabilizer, respectively e and ij₀. The second test applies, and the identity singleton vanishes at both exits, so Strong Actuality and Vanishing Actuality hold.
+Use the full subcategory on W and V from construction 1. In particular e survives as an endomorphism of W. Add a new root R with a unique arrow to each of W and V, no returns, and just the identity at R. Evaluate at R. Each exit has a nonidentity post-stabilizer, respectively e and ij₀. The entrance test gives Vanishing Actuality and strong self-atoms, but $W$ and $V$ reach each other, so Grz fails. At $W$ use the earlier Irrecoverability test with the path $i$ followed by $ej_0$ in place of $l$ followed by $k$. The composite is again $e$, and the intermediate arrow ends at $V$, outside the chosen proposition.
 
 At W the preceding two-return argument still applies, since no arrows between W and V were removed. This defeats necessary Strong Actuality and both necessary comparison implications. At V the proposition {j₀,j₁} is a self-atom but not an atom. Indeed each occurrence jₐ has target W and the only continuation taking it into that pair is 1_W, since ejₐ has longer reduced form. Thus the proposition becomes the identity singleton at each occurrence. This refutes necessary Self-atoms are atoms.
 
@@ -41,4 +47,4 @@ Full action models in [[models|the model semantics]], the ND and two-hat formula
 
 At W, all arrows are comparable by postcomposition. The identity and i factor through each other. The arrows l, kl and ikl factor through each other and through i, and the terminal exit factors through every arrow. This gives local .3.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

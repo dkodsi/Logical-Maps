@@ -17,7 +17,7 @@ Individuals are the natural numbers with trivial action and identity shifts. At 
 
 Require current equality and, separately at each $i$, equality of entire extensions for $U$-almost all $n$ at each $x$ on some dense open set. The large set may depend on $x$. This is an equivalence by finite intersection. Use its classes as the domain, with the current extension as indicated. Act by $(gP)(gw)=g[P(w)]$ on extensions. The conditions and equality are preserved and the classes are supported by the displayed bound, since below it letters are fixed and above it all entries equal the current one. All supported current subsets are available by constant tables.
 
-Shift by prepending a word. A shift by $(i,x,n)$ replaces the current entry and all rows of priority at least $i$ by the chosen entry, leaving earlier rows unchanged. The shifted table satisfies both conditions. Equivalent representatives give equal shifted **classes** for $x$ in a dense open set at each priority and $U$-almost all $n$ there. Indeed one needs only equality of the chosen extensions since the earlier rows already agree in class. A shift above a table's bound leaves its raw table unchanged.
+At each priority take the filter on $C\times\omega$ requiring $U$-large sections on a dense open set. This is a proper filter by finite intersection. [Comparison of residuals](ordinal-priority.html#comparing-residuals) now applies directly. The selected row replaces every row of equal or higher priority by a constant, preserving both restrictions.
 
 ## Term calculation
 
@@ -49,4 +49,4 @@ can hold for at most one index $n$ even allowing different Cantor points. Indeed
 
 Take the tester full everywhere except for omitting $b_n$ at $(j,x,n)$ for every $x$. It satisfies both conditions with bound $j$. Each fixed tuple passes necessarily since at most one column is lost. But $F$ repeats its current extension throughout row $j$, so inclusion fails there. This proves Finite Weak Inextensibility at all types. All the claimed pure signs hold necessarily by the closed-sentence observation.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

@@ -15,4 +15,4 @@ by 4. Therefore each F necessarily has such a witness by existential
 generalization inside the box. Barcan at σt puts the F quantifier
 inside the box, as required. No use of Barcan at e occurs.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

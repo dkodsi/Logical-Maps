@@ -55,4 +55,4 @@ At negative fix in B an injection from the first block to the B-reals. At every 
 
 A necessarily singleton subproperty succeeds on a large set of columns at each priority, hence at some column for every label x. On the canonical raw outputs its one future table gives a single B-real trace per r independent of row and column. At any successful column the selected r is isolated among all T-reals by this trace, since otherwise the identical local data and trace select a second output. By countable saturation inside B, some B-finite initial trace segment already isolates r. A numerical code of that segment determines r and thus x. The least such code over successful columns gives a B-internal injection of the first block into the numbers, impossible. All arguments are on the diagram before folding and the fixed-type assertions transfer. Hence necessary Intensional Choice fails in both versions.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

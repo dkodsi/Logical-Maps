@@ -1,6 +1,6 @@
 # Priority profiles with glued constants
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Work in ZFC with any set-sized signature $\Sigma$. We extend the [priority profiles](priority-profiles.html) by allowing a new kind of letter. This permits one interpretation of all the names witnessing Logical Necessity.
 

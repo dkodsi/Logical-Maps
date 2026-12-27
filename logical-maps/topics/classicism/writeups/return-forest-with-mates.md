@@ -1,6 +1,6 @@
 # A return forest with mates and converging entrances
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 We combine the exact observations of the [return forest](return-forest.html)
 with the individual maps of [paired and unpaired priorities](paired-and-unpaired-priorities.html).

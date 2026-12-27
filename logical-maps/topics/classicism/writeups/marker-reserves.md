@@ -12,7 +12,7 @@ These constraints are closed under composition. Add a final object o with one in
 
 At o the relations are tables of extensions on all current argument tuples indexed by G, depending on finitely many bit positions uniformly over the whole rows. Transport shifts by addition. At W,V use tables of extensions at all core arrows, plus a whole o value at e_0. Each table on core arrows has a finite pin of source individuals such that agreement there at fixed target gives identical rows. Transport by a core function precomposes the table and leaves the o value unchanged. Transport at e_g gives the o value shifted by g. Nullary rows are bits.
 
-An image of a pin is a pin. Core arrows to the same target agreeing on the pin transport the whole entity identically, by comparison after all continuations. Individuals have singleton pins. Thus evaluation with transported parameters including all bound arguments gives an admitted table for each abstract by taking common parameter pins. The corresponding o calculation uses a common finite bit set, and agrees with shifted calculations by composition. This proves the term clauses including substitution, beta and eta. Current quantifiers are unrestricted on their type domains, current extensions are all available by tables depending only on target, and singleton tests separate whole entities. Thus H holds, and provable equivalence agrees at all rows, giving Logical Equivalence and C. Necessity tests all outgoing arrows. Give individual names b₀ and its final image, and relation names top.
+Realize the bit tests by two points at each position, exchanged by its bit. Core arrows preserve the pairs and exits and final arrows act on them by their labels. Take these points alongside the individuals at each object. The domain rule is then exactly finite pinning. Core images use the original individual pins, while every exit collapses the individuals. Thus Proposition D.4 applies. Give individual names b₀ and its final image, and relation names top.
 
 ## Barcan and modal signs
 
@@ -26,4 +26,4 @@ At W take F with the ordinary individuals at each core arrow and the full indivi
 
 Apply the [missing-marker lemma](one-new-individual-upper-point.html#missing-marker-lemma) along $W\to V\to W$ to F itself. The first test F allows only ordinary individuals at V. The second, pinned by the marker, excludes its image on core rows and has top at the final site. Joint injectivity on ordinary individuals and the marker suffices despite collisions with reserve points. F contains the ordinary marker image on return, so it is not rigid.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

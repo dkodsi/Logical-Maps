@@ -1,6 +1,6 @@
 # Constant entrances to priority models
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026. Work in ZFC.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. Work in ZFC.
 
 At the root of [least-priority tables](homogeneous-priority-tables.html)
 each priority contributes a single scalar bit. Add two further bits.

@@ -87,4 +87,4 @@ For the changes to the negative singleton test with invertible actions see [the 
 
 If a selector existed, evaluate its actual row on these raw canonical inputs and outputs. The local input depends on x only and the local output component is fixed. Its future test table gives, for each r, a single real of B independent of x, by reading on all j-images with the fixed input future data. Thus any selected r is the only T-real with that trace, or another output would also be selected for that x. Some B-finite initial trace segment already determines r uniquely. Otherwise inside B impose those bits at every index and inequality to r on a second T-real. Every B-finite part is satisfiable, contrary to countable saturation. Encode the determining segment by its length and bits in one B-number. Inside B choose the least such code for each x at its selected r. This injects all B-reals into the numbers, contradicting Cantor. In particular the positive point cannot have necessary Relational Choice.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

@@ -23,13 +23,12 @@ Inductively, an entity $X$ of relational type $\bar\sigma t$ is a table assignin
 
 Call such a $D$ a dependence set. Transport is $(T_uX)_s=X_{su}$; the current extension is $X_1$. The transport has dependence set $f[D]$ if $u=(f,d,j)$, and satisfies the first requirement by associativity. Thus the induction defines actions, and on the subgroup $G$ these are permutation actions. Every entity with dependence set $D$ is fixed by $G_D$. In particular the current extension of a relational entity is supported by a countable pointwise stabilizer.
 
-Conversely, every tuple set $S$ invariant under $G_D$ for countable $D$ is a current extension. At level $1$, integer $0$, put $gS$ at maps whose restriction to $D$ is $g|D$ for some $g\in G$, and put the empty set elsewhere, including the other levels and integers. This is well-defined and satisfies both requirements. This observation concerns extensions, not identities of tables.
-
-## Closure and interpretation
-
-Use the typed action semantics of Classicism. The domain conditions give closure under the term operations as follows. For a formula with parameters $\bar a$, form the table whose entry at $u$ is its extension in the free argument variables at $v$ with parameters $T_u\bar a$. The union of dependence sets of the parameters is a dependence set for this table: agreement there gives literally identical transported parameters. Equivariance holds because every $g\in G$ is an automorphism of the current interpretation. In detail it preserves current application by condition 1, preserves equality by bijectivity, and permutes each whole quantifier domain. For the modal clause, the arrows following $g$ range over the whole monoid, since right multiplication by $g$ is bijective. These observations give the formula induction, including arbitrary higher quantifiers. The same construction with the argument variables abstracted gives lambda closure, with the transport law following from composition. Partial applications have entries obtained by supplying the transported arguments to the corresponding table, so satisfy the same conditions.
-
-Identity at a relational type is equality of the entire tables, exactly agreement of extensions along every arrow. Relational entailment is entrywise inclusion. Thus these are extensional action domains in the required intensional sense, not a quotient by current agreement. All relational signature names can be interpreted by the everywhere full tables, which are preserved by transport.
+Use the [ordinary rows lemma](class-symmetries.html#ordinary-rows)
+with countable pins and indices $(d,j)$. It supplies all current
+extensions invariant under a countable pointwise stabilizer and the
+term and identity checks. All exit data are absent. Agreement on a pin
+survives postcomposition even at level zero, since composition there
+uses the same map law. Use full relations for signature names.
 
 ## Necessary Boolean Completeness
 
@@ -55,13 +54,11 @@ At each integer $j$ the proposition true precisely at level zero and integer $j$
 
 ## Failure of Transversal
 
-For distinct $a,b\in A$ let $p_{ab}$ be the proposition testing $f(a)=f(b)$ at $(f,d,j)$. These are admitted and their identities distinguish unordered pairs, since at level one all transformations are available. Moreover $T_gp_{ab}=p_{g(a)g(b)}$.
-
-For an equivalence class $K$ put $S_K=\{p_{ab}:a,b\in K,\ a\ne b\}$. This is an admitted current extension of a property of propositions, being supported by fixing any one element of $K$.
-
-Suppose a transversal has current extension $F$ supported by $G_D$, with $D$ nonempty countable. Choose $K$ disjoint from $D$, and let $Y\in F$ be the unique representative with extension $S_K$. Every member of $G_D$ preserving $K$ setwise fixes $Y$ by uniqueness. If $C$ is a countable dependence set of $Y$, choose such a permutation $g$ moving $C\setminus D$ off $C\cup D$, within equivalence classes. Then $C$ and $gC$ are both dependence sets of $Y$.
-
-It follows that $D$ is a dependence set: for two level-one maps agreeing on $D$, amalgamate the first on $C$ and the second on $gC$ and compare the three entries. At level zero agreement on $D$ already gives equality. Thus every member of $G_D$ fixes $Y$. But some such permutation exchanges $K$ with another class disjoint from $D$, changing $S_K$. This contradicts equivariance of current extension. Transversal fails already for properties of propositions.
+At level one all permutations occur. Apply the
+[fresh class argument](class-symmetries.html#failure-of-transversal)
+at index $(1,0)$. Countable pins miss entire classes and can be moved
+apart within classes. The maps used in the contradiction are all at
+level one, so the constant level poses no extra condition.
 
 ## An entrance with represented powers
 

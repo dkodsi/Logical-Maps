@@ -60,4 +60,4 @@ Both failures at $r$ refute the corresponding necessary claims at $Z$, because t
 
 At r any nonzero forecast contains the class of one tuple singleton per occupied column, an atom by the ultrafilter. At s use a single finite row or a return atom. Together with Z this proves necessary Atomicity. Current-only extensions give weak inextensibility by T at each point because other coordinates are bottom. The true current singleton at r remains an atom of the return factor at s. At s and Z the identity singleton vanishes on any proper shift. This gives necessary Strong Actuality. The individuals are infinite and the scalar sort at r is finite.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

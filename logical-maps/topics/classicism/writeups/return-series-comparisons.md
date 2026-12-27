@@ -1,10 +1,10 @@
 # Countable pins and sparse injections
 
-OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, 24 December 2026.
 
 In ZFC, for an arbitrary set signature, the first model evaluated at W satisfies necessary .3, necessary McKinsey, necessary Atomlessness, necessary Countable Boolean Completeness at every relational type, necessary Relational Choice, Modal Well-Ordering and the local implication from two hats to ND. It refutes the local implication from 5 to two hats.
 
-We use [paired prefix cuts](paired-prefix-cuts.html), [varieties of necessity](../index.html#background/varieties) and [the countability definition](../index.html#background/arithmetic). The two C facts used below are that two-hat necessity implies 5-necessity and that 5-necessity satisfies Barcan at t. A true guard q witnesses ND-necessity of p when p holds wherever q remains possible. For two hats one tests instead where q remains ND-possible, meaning that for each locally true test r there is a continuation realizing q where r is still possible.
+For the counting convention see [arithmetic](../index.html#background/arithmetic). We use [the hat identities and Barcan for 5](../index.html#background/varieties).
 
 ## Order and arrows
 
@@ -31,11 +31,7 @@ At every object arbitrary current extensions give Relational Choice. Choosing a 
 
 ## The two comparisons at W
 
-Let P hold except at arrows to V. Let Y accept every proposition except at V, where it accepts exactly propositions possessing a core pin omitting ∗. This is a target-dependent table. The V-test that ∗ goes to ∗ at target V has no such pin, by comparing the identity with a cut beyond the proposed ordinary pin with ordinary output. Thus $P=\forall z\,Yz$.
-
-Fix a W-proposition z. Complete its pin to a countable union F of whole pairs and let q require a W-endomorphism fixing F. Wherever q is possible, the arrow remains in the core and is injective on F, hence fixes F. Its transport of z passes Y. This suffices for two-hat necessity of Yz since ND-possibility implies possibility. The map's comparison of two hats with 5 and Barcan for 5 give 5-necessity of P. At h, P is false but every true W-guard is ND-possible. For any true local V-test, cut beyond both ordinary pins to an ordinary site at that index in W, then cut there to ∗ in V. The return restores the guard, and the round trip restores the V-test. This refutes two-hat necessity of P.
-
-Finally let a true W-guard q witness two-hat necessity of p. Form F from the ordinary pin of q and let r require a W-endomorphism fixing F. At any arrow where r is possible, the arrow fixes F. For every locally true test s, cut beyond F and the ordinary pin of s back to W. This restores q, and s is still possible, using the return to ∗ just described if at V. Thus q is ND-possible there, so p holds. Hence r witnesses ND-necessity of p. This last conclusion is local to W.
+Apply [the pin recovery argument](paired-prefix-cuts.html). Every countable pin extends to countably many whole pairs with a strict upper bound in $I$. Core tests have false tail rows for the guards, and the test $Y$ accepts everything on the tail. This gives the failure of 5 implying two hats and the implication from two hats to ND at $W$.
 
 ## One object with sparse injections
 

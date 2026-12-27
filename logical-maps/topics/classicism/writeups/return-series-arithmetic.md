@@ -1,6 +1,6 @@
 # Arithmetic exits with and without real structures at the source
 
-OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, 24 December 2026.
 
 ## One consistency test, two ways of attaching an exit
 

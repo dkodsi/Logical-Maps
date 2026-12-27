@@ -16,4 +16,4 @@ At E both Potential Infinity and the Axiom of Infinity at t fail by finiteness a
 
 Above, the relation splitting argument works at every relational type, so both implications on atoms hold vacuously. Infinitely many priority indicators witness infinity at t as in Cantor priorities. The scalar with no upper occupancy projecting constantly to the union of the E and F arrows is itself a self-atom. Its only true occurrences are terminal. Its two exit pieces are nonzero and disjoint.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

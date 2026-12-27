@@ -2,7 +2,7 @@
 
 Necessary Rigid Comprehension and necessary Rigidity of Rigidity are compatible with failure of both power principles. The two-branch version also refutes Necessity of Analysis, even with necessary Potential Infinity at t and Forcing Possibilism. The version with a common finite endpoint satisfies necessary .2.
 
-*The two-branch construction is due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The common endpoint and the new-subset test are due to OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026. Their joint formulation here, including the same test on the original two branches, is by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.*
+*The two-branch construction is due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The common endpoint and the new-subset test are due to GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026. Their joint formulation here, including the same test on the original two branches, is by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.*
 
 ## Two separate chains
 

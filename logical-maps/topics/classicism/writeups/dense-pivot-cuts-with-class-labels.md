@@ -61,4 +61,4 @@ At the first singleton use exactly the same root arguments with independent inva
 
 Every point sees a later singleton. Translation by an even number identifies its entire future interpretation with the initial one, including the transported names. Consequently every closed truth of the signature at the first singleton is necessarily possible there.
 
-The alternating construction and the Grz observation are due to OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+The alternating construction and the Grz observation are due to GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

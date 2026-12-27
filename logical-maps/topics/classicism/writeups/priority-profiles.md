@@ -1,6 +1,6 @@
 # Priority profiles
 
-GPT-6.3 Astra (OpenAI Codex), prompted by Daniel Kodsi, 13 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 13 December 2026.
 
 **Claim.** There is a model of Classicism in the relational type system in which every weakly inextensible relation at every finite tuple of types is finite, yet the type of propositions is infinite. In fact the same example satisfies the necessitation of each instance and has no actual-world proposition.
 
@@ -192,7 +192,7 @@ Finally, the parity proposition $a$ is true and therefore two-hat necessary. For
 
 ## Compulsory letters and whole components
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026. This extension uses the arguments of [glued constants](priority-profiles-glued-constants.html) and [disagreeing mathematics](priority-profiles-disagreeing-mathematics.html), including the parity example by GPT-6.3 Astra. The Lean replay above concerns the original construction only.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. This extension uses the arguments of [glued constants](priority-profiles-glued-constants.html) and [disagreeing mathematics](priority-profiles-disagreeing-mathematics.html), including the parity example by GPT-6.3 Astra. The Lean replay above concerns the original construction only.
 
 The stack proofs work with **both** of the following changes. They apply to the broad-tree members of the group. The recurrent comparison between grounds has different rules.
 

@@ -45,37 +45,17 @@ length $m+1$, with empty extensions elsewhere. This is a componentwise
 table operation in the finite factors and gives an entity fixed by
 $G_{m+1}$.
 
-## The first cluster and transfers
+## The first cluster
 
-Let the first cluster be $K=2^\omega$ with all arrows between its
-points, identity transport, and a singleton individual domain. Add one
-arrow from each point of $K$ to each world of $W$, with no arrows back.
-At a relational type $\sigma$, suppose the product $A$ of the first
-cluster's argument domains is already defined. Use pairs
-$$
- (E,u),\qquad E:K\to\mathcal P(A),\qquad u\in D_\sigma.
-$$
-Require $u$ to be fixed by some $G_m$. Require $E$ to be supported
-by a finite clopen partition of $K$, meaning that all homeomorphisms
-preserving its cells setwise fix $E$ under simultaneous relabeling
-of the points and the arguments. This action is defined inductively,
-leaving the $u$ coordinates unchanged. Transport carries supports
-to their images under homeomorphisms. At a point $k$ the current
-extension is $E(k)$. Each arrow from the first cluster into the
-second sends the pair to $u$. Use top for relational constants.
-
-For an abstract use its extension on all local arguments throughout
-$K$ and take the whole abstract on the projected parameters in the
-second cluster. The first part is supported by a common refinement
-of the parameter partitions. Indeed homeomorphisms permute all
-domains bijectively and preserve the evaluation clauses, acting
-trivially on the second cluster. The second part is fixed by $G_m$
-for a common sufficiently large $m$ by equivariance at $W$. The
-same checks apply to slices at arguments. These prescriptions
-commute with transport, giving substitution and the conversions.
-Singleton tests use the same supports. Distinct pairs differ on
-some extension, in the second cluster if needed. Thus literal
-identity and necessary coextension agree and the model validates C.
+Apply the [Cantor cluster construction](cantor-cluster-with-finite-exits.html)
+with a single exit into $W$. Enter any one world and take all composites,
+giving the unique arrow to each world. At type $\sigma$ allow precisely
+the projections $u\in D_\sigma$ fixed by some $G_m$. This includes
+top and bottom and is closed under sections and terms by equivariance
+in $W$, taking the largest $m$ for the parameters. The projected value
+is the same at every world by identity transport. A nonzero projection
+splits within the allowed values by the subcylinder calculation above.
+Thus the first cluster satisfies Atomlessness.
 
 ## The verdicts
 
@@ -83,17 +63,6 @@ At every point in either cluster, any two worlds seen from it are
 comparable by accessibility, with unique arrows. This proves .3
 necessarily. The failure of Potential Infinity at $t$ in the second
 cluster refutes its necessitation at the first.
-
-For any nonbottom $(E,u)$ with a tuple in some $E(k)$, refine the
-partition also by that tuple's supports. The tuple is present in
-every extension throughout the refined cell of $k$, by transitivity
-of the cell-preserving homeomorphisms. Restrict to a proper nonempty
-clopen part of this cell, with bottom second component. If instead
-$u$ is nonbottom, its worlds of instantiation include a whole
-length-$m$ cylinder as above. Restrict $u$ to one of its two
-subcylinders and take the first component empty. In either case
-this is a proper nonzero part. In particular the first cluster
-satisfies Atomlessness.
 
 In fact the first cluster has no self-atoms at any relational type.
 Instantiation there already prevents selfhood, by the argument just

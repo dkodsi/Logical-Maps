@@ -42,4 +42,4 @@ Return here to the cyclic setting. At each stage a proposition $p$ is ND-necessa
 
 The operator that tests every loop has N and K, and satisfies B because every loop can be inverted. The characterization holds at all stages, so ND-necessity is an S5 operator in the map's sense. By its definition 5-necessity implies necessity under this particular operator. Together with the general inequalities $\Box_{\ne}\le\hat{\hat\Box}\le\Box_5$ this proves that all three coincide necessarily. In the original generic-start model the identity-only proposition is true and fails the loop test, since the first cyclic group already has more than one member. Thus there is a truth that fails 5-necessity.
 
-The extension to ordered loops and varying individual domains is by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+The extension to ordered loops and varying individual domains is by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

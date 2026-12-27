@@ -1,6 +1,6 @@
 # Short consequences of counting
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 ## Standard finite sizes
 
@@ -122,7 +122,3 @@ number $Sk$.
 This contradiction proves the Axiom of Infinity at $t$. For the boxed
 version, necessitate the closed implication and apply K to the two
 boxed hypotheses.
-
-## Possible Infinity without the Infinity schema
-
-For the converse test use the full action model on a chain W→V→Z with countably infinitely many parallel arrows V→Z, just one W→V and one W→Z, all composites forced. Fix natural individuals. All relational atoms are single tuples at single arrows. Whenever one is instantiated after a transport it is still an atom, since a continuation preserving that arrow is necessarily the identity by strict object order. Thus there is necessary Self-Atomicity at all relational types. Z is terminal and all arrow orders have finite height, giving necessary Grz, McKinsey and Irrecoverability. Full current extensions yield the necessary individual Axiom of Infinity and necessary Boolean Completeness at every type. At W there are eight propositions. At V the scalar sort is infinite by the parallel arrows, with the standard finite counts by full current extensions. Thus Possible Infinity at t holds at W but its Infinity schema fails.

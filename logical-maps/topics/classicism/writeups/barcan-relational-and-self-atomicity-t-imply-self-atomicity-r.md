@@ -22,4 +22,4 @@ Necessitating each closed instance of this implication and applying K proves the
 
 This adapts [[atomicity-t-and-bf-imply-atomicity|Dorr’s proof for full Barcan]]. The singleton need only be uniquely instantiated on w, so no Barcan instance at e is required.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

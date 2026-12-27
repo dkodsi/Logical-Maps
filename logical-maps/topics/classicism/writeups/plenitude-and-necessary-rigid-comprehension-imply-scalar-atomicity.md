@@ -2,9 +2,10 @@
 
 The [[modal-b-and-necessary-rigid-comprehension-imply-atomicity|transfer argument]]
 gives Atomicity at every relational type from B and Rigid Comprehension here,
-with only Weak Rigid Comprehension required necessarily. Necessary Rigid
-Comprehension supplies both comprehension premises. For the scalar case use
-$\rho=t$. The description of an instance in that proof then takes the simple form $\lambda p.\, Fp\land p$.
+with Boolean Completeness necessarily. Necessary Rigid Comprehension
+supplies both premises concerning relations. For the scalar case use
+$\rho=t$. At the point of instantiation take the join at $tt$ of the
+singletons of the true propositions in $F$.
 
 Each of Gallin Extensional Comprehension, Plenitude and Functional Choice supplies
 B via ND. One can also obtain the classifier of current truth directly. Apply
@@ -36,14 +37,16 @@ For any supported current field A the R object (A,h[A]) has exact direct images 
 
 Now the R individual property (∅,L) is non-bottom. Every non-bottom part has form (∅,B) with nonempty supported B⊆L. Choose b∈B and coordinates m∈b, n∉b outside a finite support of B. Transposing m,n keeps the resulting subset in B. The admitted test for membership of m splits B properly, so there is no atom below this property.
 
-In fact Weak Rigid Comprehension already fails at $T$. Let $a_m$ be the
+At $T$ one can see precisely which join is missing. Let $a_m$ be the
 $R$ individual property with empty current field and $T$ field
-$\{b\in L:m\in b\}$. For any $b_0\in L$, take at $T$ the current field
-$\{h(a_m):m\in b_0\}$. A weakly rigid copy would have to have exactly
-$\{a_m:m\in b_0\}$ as its parent current field. Weak persistence forces
-inclusion along $j$. To exclude any extra parent member, use a tester full
-at $T$ and at $hj$, omitting just that member at $j$. Such a tester is
-admitted because each $R$ object is supported. It necessarily accepts all
-the current members, so weak inextensibility gives the exclusion.
-The required parent field has no finite support, since transposing a fresh
-coordinate in $b_0$ with one outside it changes the field.
+$\{b\in L:m\in b\}$. For any $b_0\in L$, take at $T$ the admitted
+family of singleton predicates of $h(a_m)$ for $m\in b_0$. An upper
+bound must contain all $a_m$ for $m\in b_0$ in its parent current
+field, since $jh$ is the identity. For each other parent member there
+is an upper bound full at $T$ and at $hj$, omitting just that member
+at $j$. This is admitted since each $R$ object is supported. Thus a
+least upper bound would have parent field exactly
+$\{a_m:m\in b_0\}$. This has no finite support, since transposing a
+fresh coordinate in $b_0$ with one outside it changes the field.
+The same upper bounds rule out a weakly rigid copy of the current field
+$\{h(a_m):m\in b_0\}$ by weak persistence and weak inextensibility.

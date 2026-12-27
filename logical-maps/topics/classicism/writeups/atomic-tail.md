@@ -28,4 +28,4 @@ At $Z$ every nonzero relation contains a singleton tuple either at the identity 
 
 At $M$ the scalar supported just on $E_0$ is an atom by the threshold $1$. Its transport there is true on every finite row and at $E_0$, so is instantiated and split by the identity-only bit. This atom is not a self-atom. Also, the scalar supported on all $E_x$ with $x\ge1$ has no atom below it. If a nonzero part holds at $E_x$, increase $x$ strictly without reaching $2$ or passing or meeting any of the finitely many higher thresholds of the part. A new threshold distinguishes the two occupied positions and splits the part. Thus ordinary Atomicity fails at $t$ at $M$, as do Atoms are self-atoms and Atoms are strong atoms. These local failures at $M$ refute the corresponding necessitated claims at $Z$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

@@ -70,11 +70,11 @@ The signature variants below use [glued constants](priority-profiles-glued-const
 2. At the lower point alone use a singleton individual and include a mandatory $G_A$ for every sentence $A$ of the prescribed set signature. Before any such letter, the name states have empty pin, cutoff zero, ignore all other letters, and use default outputs. At the first $G_A$ they enter representatives of a fixed actual assignment realizing $A$ if there is one, and defaults otherwise. These states are legal, including matching push and return. The assignments are chosen in the already built pure domains. For a pure matrix with distinct name slots every realized current instance can therefore be witnessed at the corresponding mandatory letter. Conversely a possible instance holds on some path, and its shifted values witness the pure matrix in the same current domains. This gives Logical Necessity. The proof of the modal gaps and FWI already allows the extra letters.
 3. Take the upper point with the lower point below. Preserve the pure theory and impose Independence for any set signature. Every relational sort at the upper point is infinite by lifting bits to whole extensions. For $m$ excluded equations allow $m+1$ possible denotations per relational constant, with individual constants fixed arbitrarily. Each equation forbids at most $1/(m+1)$ of these assignments as its left symbol is absent on the right. Finite consistency follows by replacing constants by fresh parameters in finite proofs, including H proofs for Logical Equivalence. Use Henkin compactness. The pure signs are preserved, including the failure of the boxed comparisons. This last step makes no claim of retaining the original table presentation.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 ## Shifted paired sites beneath a root
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. The paired-site construction is based on [[paired-individuals-two-object|Paired individuals]] by Cian Dorr and Claude Fable 5.1, 14 October 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The paired-site construction is based on [[paired-individuals-two-object|Paired individuals]] by Cian Dorr and Claude Fable 5.1, 14 October 2026.
 
 Grz constrains the later behaviour of each proposition available at the root. The boxed comparison of 5-necessity with two hats also tests propositions **new** at a later point. We realize this difference in ZFC.
 

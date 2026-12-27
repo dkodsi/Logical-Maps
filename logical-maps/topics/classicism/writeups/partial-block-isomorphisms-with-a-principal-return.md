@@ -47,4 +47,4 @@ Apply the [two return tests](descending-star-returns.html) to both versions. The
 
 In the free version both finite bounds apply too. To test a missing lift at $V$, take a full ordinary table with return full except at its present row, omitting the missed tuple there. At $R$ the whole-fibre omission is invariant because $J$ ignores the relabelling. The ultrafilter contains the cofinite filter, as needed for the diagonal. Hence the extension of any weakly rigid or inextensible relation at $R$ is externally finite, so native Finite holds by finite successive adjunction as in [moving terminal returns](small-algebras-with-growing-targets.html#a-return-with-moving-terminal-symbols). Rigidity includes inextensibility.
 
-Common tests applied by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+Common tests applied by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

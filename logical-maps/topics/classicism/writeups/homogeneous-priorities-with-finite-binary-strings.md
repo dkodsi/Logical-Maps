@@ -1,6 +1,6 @@
 # Homogeneous priorities with finite binary strings
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 In ZFC, for every signature, necessary Atomicity at $t$ and necessary
 Finite Weak Inextensibility at all finite argument tuples can hold

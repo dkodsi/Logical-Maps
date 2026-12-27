@@ -1,6 +1,8 @@
 # Ultrafilter columns and the canonical numbers
 
-Two one-site constructions separate arithmetic necessitism from, respectively, necessary Barcan with signature constancy and scalar Boolean completeness with Logical Necessity. The common device is to allow a different finite cardinality to be omitted in each of a family of ultrafilter columns. Agreement of whole extensions, rather than agreement separately at each fixed argument, makes the omission visible.
+Two kinds of one-site construction separate arithmetic necessitism from, respectively, necessary Barcan with signature constancy and scalar Boolean completeness with Logical Necessity. The common device is to allow a different finite cardinality to be omitted in each of a family of ultrafilter columns. Agreement of whole extensions, rather than agreement separately at each fixed argument, makes the omission visible.
+
+These are the local tables of the [front construction](iterated-ultrafilter-fronts.html#path-equations-and-labelled-branching), with either unrestricted branching or one of two equations for paths with markers. Here is a direct verification on those tables.
 
 Fix a nonprincipal ultrafilter $U$ on $\omega$. All constructions are in ZFC.
 
@@ -19,11 +21,7 @@ $$[P]=[Q]\quad\Longrightarrow\quad
 
 Shifting is performed on representatives; it need not be a well-defined operation on classes at every individual word.
 
-For clarity, compute a term with raw representatives of its finitely many parameters, including its nonlogical constants. Its extension at $s$ is obtained by the current interpretation with these parameters shifted to their classes $[P_s]$. Current application reads the appropriate slice of the operator extension, and abstraction computes the body on every tuple of bound values. Quantifiers range over the entire corresponding domains of classes. Truth operations are classical on current bits, and identity is equality of classes. Singletons are available as current predicates, so this is also Leibniz identity.
-
-These rules give a term interpretation by induction. In the abstraction step, (1) supplies a common large set on which the shifted outer parameters agree in class. On this set the resulting extensions agree on **all** bound tuples at once: the bound domain is unchanged and the same bound values can be used on both sides. This requires no infinite intersection of large sets. The same argument applies to current application and quantification. Thus changing representatives does not change the output class. With coherent representatives, shifting a computed table amounts to computing with shifted parameters, since $(P_s)_v=P_{sv}$. This gives substitution, including beneath binders, and the row calculations give beta and eta. The current interpretation validates H; H-equivalent bodies agree at every shifted assignment on every bound tuple, giving identical abstracts as required by C.
-
-In particular $\Box p$ holds just when the truth set of a representative of $p$ is large, by identity with top. Relational inclusion compares entire extensions by the same largeness test. Every closed pure sentence has a constant truth table. Hence a true such sentence is necessary, and Pure B holds as well.
+By the [front interpretation](iterated-ultrafilter-fronts.html#comprehension-and-truth-at-each-object), abstraction on the profile at $s$ takes all tuples satisfying the formula with shifted parameter classes there. Condition (1) provides one comparison for the parameters that works for every bound tuple. Thus $\Box p$ holds when the truth set of a representative is large, and inclusion compares whole extensions by the same test. Pure sentences are constant. In the unrestricted branching case the broad-tree comparison coincides with front comparison. Indeed, mark bad nodes where a comparison fails, and repeatedly mark a parent if $U$-many children are marked, taking unions at limits. Each marked node admits a well-founded front witnessing failure, by grafting at the step of marking. Unmarked nodes admit broad subtrees of agreement by always retaining the unmarked children. This proves the equivalence.
 
 ## Ultrafilter trees
 
@@ -45,13 +43,14 @@ For a relational argument type choose a representative of each $b_s$ and graft i
 
 ## Reset columns
 
-For the second construction take an infinite set $J$ of markers, large enough to assign a different marker to each syntactic instance of Logical Necessity for the fixed signature. This choice depends only on syntax. Write $W=J^{<\omega}$. Adjoin letters $z_n$ for $n\in\omega$, with reductions
+Take a set $J$ of markers with a distinct marker for every syntactic instance of Logical Necessity for the fixed signature and infinitely many spare markers. Write $W=J^{<\omega}$. Adjoin columns $z_n$ for $n\in\omega$. Use either of the following multiplication laws, for $a\in J$.
 
-$$z_nz_m=z_n,\qquad z_nj=j\quad(j\in J).$$
+* **Reset.** $z_nz_m=z_n$ and $z_n a=a$. Retain all markers and the first column of the final block of columns, if any.
+* **Stationary.** $z_nz_m=z_m$ and $z_n a=z_n$. Retain the markers preceding the first column and the last column, if any.
 
-The normal forms are $w$ and $wz_n$ for $w\in W$. Indeed reduction retains all markers and, if there is a nonempty final block of column letters, its first letter. This description is unchanged by reducing any subword first, so multiplication of normal forms is associative.
+In both cases the normal forms are $w$ and $wz_n$ for $w\in W$. Reducing any subword first leaves the described output unchanged, so multiplication is associative. A large set contains all $w$ and, for each $w$, contains $wz_n$ for $U$-almost every $n$.
 
-A large set contains every $w\in W$ and, separately for each $w$, contains $wz_n$ for $U$-almost every $n$. This is a proper filter. Equivalent tables have equivalent shifts at every $w$. At $wz_n$, their shifts agree in class whenever their extensions at $wz_n$ agree: continuation by columns alone repeats that extension, whereas a continuation containing a marker erases the chosen column and uses the corresponding continuation after $w$. This proves (1) also here.
+Equivalent tables have equivalent shifts at every $w$. At $wz_n$ the same holds whenever their extensions at this particular entry agree. In the reset case any further column repeats the entry until a marker erases the column and resumes at $w$. In the stationary case all further markers are absorbed. Each further column $m$ reads $wz_m$, where agreement holds for a large set of $m$. This proves (1) in both cases. In the latter case the residual has a constant table of ordinary rows and one unchanged germ at every word. This also gives the [ultrapower presentation](a-compressed-terminal-ultrapower.html#free-word-loops-and-stationary-germs).
 
 At scalar type a class is specified exactly by its bit at each $w$ and its $U$-large bit in the columns after each $w$. All such specifications occur, using constant columns for the second bits. Moreover inclusion is precisely coordinatewise inclusion, since $U$ decides every set of columns. Thus the scalar algebra is
 
@@ -59,26 +58,10 @@ $$\mathcal P(W\times\{0,1\}).$$
 
 Every current family of scalars has its meet and join in this algebra. This proves Boolean Completeness at $t$ and, without restrictions on the counting type, Countable Boolean Completeness at $t$.
 
-It remains to interpret the constants. For each instance $\Box P[\bar c/\bar x]\leftrightarrow\forall\bar x\,P$ whose right side is false, choose a falsifying assignment in the domains just constructed. This is independent of the interpretation of constants since $P$ is pure. At the marker $j$ reserved for this instance, prescribe the entire shifted representative of each displayed relational constant to be a representative of its assigned value. Equivalently, fill its table on $jM$ by that representative, removing the initial $j$ from the index. The map $v\mapsto jv$ is injective, and these cones for different markers are disjoint. Distinctness of the displayed constants prevents conflicts inside a cone. Individual assignments are automatic. Fill unused entries arbitrarily.
+For Atomicity at every relational type, any nonzero record has either an occupied ordinary row or a column occupied on a large set of indices. In that coordinate alone choose one tuple per occupied entry and use empty rows everywhere else. This gives an atom. Indeed, intersect any proposed part with this table. The ultrafilter decides whether it retains the chosen singleton or discards it, and a single ordinary singleton needs no decision. This proves necessary Atomicity by purity.
 
-If the universal closure is true, every shifted assignment satisfies the pure body, so the indicated box holds. If it is false, the assigned marker gives a false entry at an ordinary word, which every large set must contain. The box therefore fails. This verifies the full Logical Necessity schema. Converse Witnessed Possibility follows by applying it to negations.
+For Logical Necessity use the [signature argument](iterated-ultrafilter-fronts.html#logical-necessity) with the singleton individual. A first marker $a$ identifies a copy of all normal forms by prefixing and the copies are disjoint. Each can therefore carry its own falsifying assignment for a failed universal closure. This also gives Converse Witnessed Possibility.
 
 ## Failure of rigidity in both constructions
 
-The scalar domain is infinite in both cases. In the tree model the indicators of the separate word lengths give distinct classes, since every admissible tree reaches every finite level. In the reset model use the ordinary-word coordinates.
-
-At $\sigma=t$ let $a_k$ be the constant table whose extension consists of exactly the properties of propositions with current extension of size $k$. The canonical zero has this form for $k=0$. The successor calculation by deletion of one member gives $a_{k+1}$ from $a_k$: at every word the predecessor parameter is unchanged, and the calculation on an arbitrary local property counts its current extension. The $a_k$ are distinct, since all current finite subsets of the infinite scalar domain are available.
-
-The current extension of the canonical numerical predicate is exactly $\{a_k:k\in\omega\}$. Every inductive property contains all these iterates, and the set of iterates itself is an admitted current extension of an inductive property. Thus zero is not a successor on the numbers and successor is injective there. The Peano infinity sentence is pure, so $\Box I_t^*$ holds. Likewise the canonical numerical predicate has the same extension at every word, being a closed pure term.
-
-Now form a predicate $F$ on the type of the $a_k$. Its table is full except at the following words: in the tree model at the one-letter word $n$, and in the reset model at $z_n$, omit exactly $a_n$.
-
-For each fixed $k$, the truth set of $Fa_k$ is large. In the tree model take the tree excluding the first-letter branch $k$; in the reset model only one column at the empty marker word is lost. Hence
-
-$$\forall x\,(\mathbb N_t x\to\Box Fx).$$
-
-But the extension of the numerical predicate is not included in that of $F$ at any of the indicated one-letter words. In the tree model no admissible tree avoids all of them, and in the reset model the inclusion fails on every column at the empty marker word. Consequently
-
-$$\neg\Box\forall x\,(\mathbb N_t x\to Fx).$$
-
-This is a failure of the inextensibility required for rigidity, witnessed by a single admitted predicate. It is not a failure of stability of any individual numeral. Together with $\Box I_t^*$ it refutes arithmetic necessitism in each construction.
+Apply the [front omission test](iterated-ultrafilter-fronts.html#the-numerical-counterexample) at counting type $t$. In the tree model place the omission at each one-letter word $i$, in either column model at $z_i$. Each fixed numeral passes necessarily but inclusion fails on every first column.

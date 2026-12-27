@@ -11,12 +11,9 @@ At every relational type the identity row is arbitrary and the $r_d$ rows depend
 countable set of coordinates of $d$. A single movable point distinguishes the identity.
 Translation by $r_d$ gives a constant profile.
 
-The actual standard successor orbit of zero is itself admitted as a property with constant
-rows. Hence the induction test for finite cardinalities admits no extraneous numbers, and each
-such number counts a genuinely finite extension by induction using deletion of one member.
-An internally countable family thus has at most countably many actual members, by the
-numerical indexing in the definition. Their pointwise union uses the union of their pins
-and gives the least upper bound by inclusion at every row. For Grz, if a true proposition
+Countable unions of countable pins are countable, so the
+[shared countable join argument](countably-pinned-one-hot-sections.html#countable-joins) applies.
+For Grz, if a true proposition
 holds at some $r_d$, it is permanent there. Otherwise it can never return after becoming
 false. Both arguments apply at the unique object, so both conclusions hold necessarily.
 

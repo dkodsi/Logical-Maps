@@ -39,4 +39,4 @@ At negative let the local row indexed by the B-real x require precisely the cano
 
 Negative translations in this third variant leave future data fixed, and every positive projection is constant under them. At positive, invertibility and the elementary return thus still give 5 and Necessary Distinctness. The tester at negative used to force a tail hit has all its local rows full. The tester at positive used to refute weak inextensibility has a different forecast at index zero. At every negative translate this forecast omits exactly the tuples whose tails equal $e(x)(j(d))$ in the quotient. This condition is unchanged by negative translation, since it depends only on the tails. Thus both testers work as before, giving Finite Inextensibility and Finite Weak Rigidity at positive. In the Gallin witness the forecast reads only the projected tail on fresh negative arguments. Hence it is unchanged by the larger translation group, and the same inverse-translation calculation gives Gallin Extensional Comprehension.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

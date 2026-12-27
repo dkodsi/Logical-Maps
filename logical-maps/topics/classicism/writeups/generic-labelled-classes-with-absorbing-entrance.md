@@ -10,7 +10,12 @@ The two-component verification applies coordinate by coordinate. The generic rea
 
 ## Absence of real structures
 
-The [common finite-support argument](symmetric-cohen-classes-with-new-numbers.html) applies with either one fixed coordinate or none. The standard successor orbit is admitted by a ground join. If the parameters have support $F$, induction and extensionality make every number and every real code fixed by the permutations preserving the generic while fixing $F$. A swap with a fresh classmate rules out any extra label in a least support. Locality of the forcing then puts every code's membership trace in the extension restricted to $F$. The bits of a class disjoint from $F$ give an admitted property outside that extension. An independent old coordinate leaves the calculation unchanged, since one may always use bottom there when admitting a current property.
+Use the [trace argument for permutation loops](symmetric-cohen-classes-with-new-numbers.html#no-real-number-structure-at-either-point).
+The independent coordinate can be set to bottom when admitting a current
+row and is fixed by all permutations. The same argument works without
+that coordinate. With [cofinite](cohen-cuts.html) or
+[ordered cuts](atomic-cohen-cuts.html) one instead uses erasures to bound
+the pins required for a trace.
 
 ## Choosing the arithmetic of the exit
 

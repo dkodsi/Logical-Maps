@@ -10,4 +10,4 @@ For Finite Weak Rigidity fix a weakly rigid P at any generic and let U be its cu
 
 For the last step use the [common column argument](three-point-stars-ordinal-priority.html) with a ground sequence of S-pinned tuples whose current entries are nonzero. One need not choose a ground sequence inside U. The lower-priority comparison gives necessary acceptance of each actual member, while a nonzero omitted entry suffices to defeat Boolean-one inclusion in each column. This proves Finite Weak Rigidity at every generic, hence necessarily since each pure sentence has constant row value.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

@@ -29,3 +29,9 @@ Every loop transport is bijective. Across any arrow with label g, any desired re
 At either object, every possible proposition has a nonempty truth table with a finite pin. Split it according to a fresh label coordinate. Both halves are admitted and nonempty, since changing that coordinate preserves truth and target. Either half is strictly below the proposition. This establishes necessary-atomlessness.
 
 Finally the R-property of individuals full on loops and with extension {0} on crossing arrows has empty pin. Every current individual necessarily satisfies it, but the individual 1 at S does not. Thus Barcan fails at $e$, refuting the all-types schema. The use of a fresh coordinate does not compromise the relational lift: translation changes no finiteness-of-pin requirement.
+
+## Free translates at a periodic exit
+
+Sections A and B are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The binary example was independently checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, on the same date. The periodic construction is due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
+
+The same lifting argument applies to the [free periodic entrances](periodic-entrances-and-individual-growth.html). Both constructions have invertible terminal loops, and a single terminal table, translated back along the specified loop, is allowed at every basic entrance. This lifts every relational argument there. At a base loop it suffices that each row of the testing predicate be attained at a loop with a right inverse. Indeed transport along that loop is onto, and the row then contains every argument. Binary shifts are already invertible. In the periodic example extend the loop's restriction to the finite pin to a surjection with a section. In both cases the individual test accepting only zero on crossing rows and everyone on ordinary rows refutes unrestricted Barcan.

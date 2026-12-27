@@ -1,6 +1,11 @@
 # Realizability: two stack bottoms with word parameters
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
+
+The [version with conditional instructions](two-stack-paths.html) uses the
+machine and the universal test below. It gives all the following conclusions
+and necessary Weakly Rigid Weak Rigidity together, with the same two
+alternative interpretations of the signature. This proof treats the simpler unrestricted words.
 
 **Theorem.** In one model of C, [[necessary-barcan-r|□BF]],
 [[necessary-relational-choice-r|□Relational Choice]] and

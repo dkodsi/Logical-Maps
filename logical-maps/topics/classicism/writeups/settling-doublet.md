@@ -1,6 +1,6 @@
 # Branchwise settlement with two coefficients
 
-Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Use one propositional name. The settlement argument yields Logical Necessity and Irrecoverability even though an atom can fail to be strong.
 

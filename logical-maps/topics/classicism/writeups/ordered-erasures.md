@@ -51,4 +51,4 @@ There is such an automorphism $g$ sending every point of $S\cap(-\infty,a)$ belo
 
 Take a cut above the copied lower part and below all of $S$ and an arrow $h$ for that cut fixing $S$. Then $Y(h)=Y(1)$ by the first pin. All surviving points of the second pin are at or above $a$. An automorphism $\pi$ fixing these points can send $c$ to a different $E_a$-class. Insert a fresh predecessor below $a$ in a different class there, keeping the equivalence relations of $c$ to the retained upper points at every higher pivot, then extend the partial isomorphism. Thus $\pi h$ agrees with $h$ on the second pin. This forces $Y(\pi h)=Y(h)$, although equivariance gives the different field $\{p_z:z\in\pi[C]\}$. Distinct sites have distinct liveness bits by choosing a separating cut. The contradiction refutes Transversal.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

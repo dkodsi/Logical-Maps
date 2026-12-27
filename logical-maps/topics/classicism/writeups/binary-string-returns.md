@@ -1,6 +1,6 @@
 # A return through sites indexed by binary strings
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 In ZFC there is a model of C with Mathematical Possibilism, Gallin
 Extensional Comprehension and necessary Atomicity at $t$, in which
@@ -106,15 +106,11 @@ intensional identity and Logical Equivalence.
 
 ## Gallin comprehension and atoms
 
-For any current root field $A$ take a relation with that extension
-and constant pairs $(j_s^{-1}A,j_v^{-1}A)$ at every $\ell,n$, using
-the projections on tuples. The first entry of each pair is invariant
-since $j_s$ ignores the site action. The three projection equations
-give preservation and reflection of membership on every step for
-all local tuples, including those newly quantified at a site.
-Completed excursions reproduce the root relation diagonally.
-Thus both the relation and its pointwise negation are persistent,
-as required for Gallin Extensional Comprehension.
+Use the [inverse images along returns](paired-returns.html#what-the-root-recovers)
+with $j_s,j_v$. At each label the sequence has empty support since
+$j_s$ ignores all flips. Completed excursions give diagonal copies of
+the root relation, so the same membership and nonmembership tests work
+in every ultrapower by Łoś. This proves Gallin Extensional Comprehension.
 
 The root scalar algebra is the full powerset of one current point
 and two points per $\ell$, since a pair of bits has one value modulo

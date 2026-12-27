@@ -128,4 +128,4 @@ Inextensible Comprehension. Every point has a terminal continuation
 and all strict paths have length at most two, giving necessary McKinsey
 and Grz. Separating two principal exits refutes .2 at R.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

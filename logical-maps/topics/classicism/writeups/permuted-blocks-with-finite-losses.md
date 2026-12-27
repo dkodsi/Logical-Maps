@@ -106,4 +106,4 @@ For any weakly rigid $X$ at $R$ let $E$ be the image of its current members unde
 
 Conversely, for weakly rigid $Y$ at $S$ pair $Y$ with the full inverse image of its current field. This is persistent. A tester necessarily accepting the inverse image projects to one necessarily accepting all current members of $Y$ by surjectivity. Thus the lift is weakly rigid. Consequently the property of weak rigidity persists from $R$ by the first direction and persistence at $S$. A tester accepting all its current members necessarily projects to one necessarily accepting all weakly rigid objects of $S$ by the converse direction. Weak inextensibility of the property there gives the required inclusion. This proves necessary Weakly Rigid Weak Rigidity.
 
-Predecessor calculation by OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+Predecessor calculation by GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

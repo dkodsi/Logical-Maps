@@ -40,4 +40,4 @@ At every kind there is Modal Well-Ordering, by placing an external well-order of
 
 Apply the [first-entrance omission argument](return-series-forecasts.html#the-two-finite-bounds) with cofinite comparison. At R one may vary the S readings independently of the K readings. At S one may delete an original tuple solely at the current row of its R factor. Every S tuple has the same return after the exit and all K shifts. Thus both deletion tests are available and all unchanged components can be full. This proves Finite Weak Rigidity and Finite Inextensibility at R, since externally finite extensions are internally finite by finite adjunction. In contrast, infinite current-only extensions show that Finite Weak Inextensibility fails at R.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

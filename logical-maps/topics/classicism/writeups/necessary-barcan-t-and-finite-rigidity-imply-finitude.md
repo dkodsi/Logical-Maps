@@ -1,6 +1,6 @@
 # Necessary BF at type $t$ and Finite Rigidity imply Finitude
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Let $T=\lambda p^t.\top$. Weak inextensibility of $T$ is exactly BF at
 $t$, and persistence is automatic. Hence necessary BF at $t$ makes $T$

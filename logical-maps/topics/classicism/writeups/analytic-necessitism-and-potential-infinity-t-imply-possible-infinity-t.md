@@ -111,4 +111,4 @@ required necessary Potential Infinity. The same argument works at any
 type built from $t$ alone by using the product of the argument bounds
 for each tuple.
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

@@ -18,6 +18,10 @@ $$
 $$
 for all $x,y$. They form a monoid under composition, with $kh$ meaning $k$ after $h$. Every finite prescription obeying the inequality extends to an arrow. For a new input use a fresh output in a new class at distance one from every previous output. To supply a missing output add a fresh input in a new class at sufficiently large odd distances from all previous inputs. Alternating these steps gives the desired total surjection.
 
+## Adding colours
+
+For the [versions with shrinking colours](coloured-pair-labels-with-uniform-names.html) independently give each point a nonempty finite subset of $\mathbb N$. Realize each one-point extension in every colour. Equivalently the plain version uses just one fixed singleton colour. Use colour-preserving isometries throughout, and require $C(hx)\subseteq C(x)$. Both steps extending a map still work. For a fresh input use an output of any singleton subcolour, and for a missing output take a fresh input of that same colour. In every isometric copy below retain the colours, even when changing the cross labels. This proves the shared assertions on both versions through the rigidity comparison. The assertions under **Other signs** and **Failure of Rigid Power** use the plain setting.
+
 ## Interpretation
 
 Use one object with individuals $A$, transported by the arrows just specified. At a relational type take all tables $P$ with a row $P(h)$ of whole local argument tuples at each arrow, including the empty tuple case. Require a finite pin $S$ so that equal restrictions to $S$ give equal rows, and require $P(\pi h)=\pi[P(h)]$ for every $\pi\in G$. Use precomposition $(hP)(k)=P(kh)$ and the row at the identity for the current extension. This works by induction on types. The shifted table has pin $h[S]$, and agreement on a pin gives equality of the entire transported values by postcomposition. Every entity is fixed by permutations fixing a finite pin and every current extension is invariant under such fixers. Conversely any set $E$ of tuples invariant under fixers of $S$ occurs as a current extension. Call its following spelling $L_E$. At $h$ isometric on $S$ give it row $\pi[E]$ for a permutation extending that restriction, and use the empty set elsewhere. This is well-defined by invariance, pinned by $S$ and equivariant. In particular singletons are available.
@@ -26,7 +30,7 @@ This is the symmetric ideally-full interpretation. Application takes a section a
 
 ## Grz
 
-For a truth $p$ with pin $S$, choose an arrow $h$ where $p$ holds minimizing the sum of the labels on all pairs in $h$'s restriction to $S$, counting each unordered input pair once. With a further move the sum cannot increase. If unchanged, the entire labelled pattern including coincidences is unchanged, so the restriction differs by a permutation in $G$. Pinning and equivariance keep $p$ true. Thus if $p$ ever becomes false after $h$ the sum has strictly decreased and $p$ can never hold again. This gives $\Diamond(p\land\Box(\neg p\to\Box\neg p))$.
+For a truth $p$ with pin $S$, choose an arrow $h$ where $p$ holds minimizing the sum of the labels on all pairs in $h$'s restriction to $S$, counting each unordered input pair once and adding $\sum_{s\in S}|C(hs)|$. With a further move the sum cannot increase. If unchanged, the entire labelled pattern including coincidences is unchanged, so the restriction differs by a permutation in $G$. Pinning and equivariance keep $p$ true. Thus if $p$ ever becomes false after $h$ the sum has strictly decreased and $p$ can never hold again. This gives $\Diamond(p\land\Box(\neg p\to\Box\neg p))$.
 
 ## Amalgamation, joins and inextensibility
 
@@ -40,7 +44,7 @@ This is the [amalgamation condition for Boolean Completeness](symmetric-integer-
 with finite pins. It gives joins and meets at every relational type. The same
 amalgam controls the following inextensibility test.
 
-The spelling $L_E$ is weakly inextensible. Suppose a tester $Z$ necessarily accepts each member of $E$. To cover an occupied row at $h$, let $k\in G$ agree with $h$ on $S$, and take $kz\in L_E(h)$ with $z\in E$. Use $T$ pinning $Z$ and $U$ pinning $z$, enlarged to include $S$. Amalgamate to obtain $kz=a(\pi z)\in Z(a)=Z(h)$ since $\pi z\in E$. Thus $L_E\le Z$. After a shift isometric on $S$ the whole table becomes an automorphism translate of $L_E$. After any other shift it is empty throughout by nonincrease of labels. It is therefore inextensible, proving Inextensible Comprehension.
+The spelling $L_E$ is weakly inextensible. Suppose a tester $Z$ necessarily accepts each member of $E$. To cover an occupied row at $h$, let $k\in G$ agree with $h$ on $S$, and take $kz\in L_E(h)$ with $z\in E$. Use $T$ pinning $Z$ and $U$ pinning $z$, enlarged to include $S$. Amalgamate to obtain $kz=a(\pi z)\in Z(a)=Z(h)$ since $\pi z\in E$. Thus $L_E\le Z$. After a shift isometric on $S$ the whole table becomes an automorphism translate of $L_E$. After any other shift it is empty throughout by nonincrease of labels and inclusion of colours. It is therefore inextensible, proving Inextensible Comprehension.
 
 ## Failure of Transversal
 
@@ -48,7 +52,7 @@ Suppose a selector of coextension representatives for predicates of individuals 
 
 Choose a pin $S$ of $Y$ containing $P$ and a point $c\in C$. Make a copy of $S$ over $P$, disjoint from $S$ off $P$ and in the same classes as the corresponding original points. This is possible by keeping the internal labels of the copy and prescribing cross labels of the required parities. The copy map extends to $g\in G$ fixing $P$ and preserving $C$. Thus $S'=g[S]$ also pins $Y$.
 
-Take $h$ fixing $S$ and sending the points of $S'-P$ to fresh points in mutually different fresh classes, each at distance one from every point of $S$ and from every other new point. These prescriptions are nonincreasing, so extend to an arrow. Now $h[S']$ misses $C$. There is $\pi\in G$ fixing $h[S']$ and moving $C$ to a different class. Just copy $c$ over $h[S']$ in a fresh class, with the same odd labels, and extend the partial isometry. By the first pin $Y(h)=C$, and by the second $Y(\pi h)=Y(h)$. Yet equivariance gives $Y(\pi h)=\pi[C]\ne C$, a contradiction.
+Take $h$ fixing $S$ and sending the points of $S'-P$ to fresh points in mutually different fresh classes, each at distance one from every point of $S$ and from every other new point. Give each fresh point the colour of its preimage. These prescriptions are nonincreasing, so extend to an arrow. Now $h[S']$ misses $C$. There is $\pi\in G$ fixing $h[S']$ and moving $C$ to a different class. Just copy $c$ over $h[S']$ in a fresh class, with the same odd labels, and extend the partial isometry. By the first pin $Y(h)=C$, and by the second $Y(\pi h)=Y(h)$. Yet equivariance gives $Y(\pi h)=\pi[C]\ne C$, a contradiction.
 
 ## Barcan and rigidity
 
@@ -58,9 +62,9 @@ Tame Rigidity and Weakly Rigid Power both fail. Fix $b,c$ with $d(b,c)=4$. Use t
 $$
  F(h)=\{z: d(z,hb)\le2,\quad d(z,hc)\le2\}.
 $$
-It is admissible and persistent by nonincrease. For weak inextensibility take a tester $Z$ necessarily accepting all current members, and a finite pin $T$ of $Z$ containing $b,c$. For $z\in F(h)$ choose a fresh $y$ at distance two from both $b,c$ and at sufficiently large distances of the required parities from every other point of $T$, at least $d(z,ht)$ for $t\in T-\{b,c\}$. It is in their class, so this is possible. Extend $h|T$ by sending $y$ to $z$, then to a whole arrow. Since $y\in F(1)$, this gives $z\in Z(h)$.
+It is admissible and persistent by nonincrease. For weak inextensibility take a tester $Z$ necessarily accepting all current members, and a finite pin $T$ of $Z$ containing $b,c$. For $z\in F(h)$ choose a fresh $y$ of the colour of $z$ at distance two from both $b,c$ and at sufficiently large distances of the required parities from every other point of $T$, at least $d(z,ht)$ for $t\in T-\{b,c\}$. It is in their class, so this is possible. Extend $h|T$ by sending $y$ to $z$, then to a whole arrow. Since $y\in F(1)$, this gives $z\in Z(h)$.
 
-But choose $h$ taking $b,c$ to points at distance three. No current member of $hF$ has both distances two, since $hb,hc$ now belong to different classes. The test requiring at least one distance at most one, measured from the subsequent images of $hb,hc$, is therefore necessary on every current member. It is not above $hF$. A further arrow can move these two points to distance two, and a third point at distance two from both witnesses failure there. Thus $hF$ is not weakly rigid. In particular $F$ is weakly rigid but not rigid. Moreover the property of weakly rigid subrelations of $F$ has $F$ as a current member and loses it after $h$, failing weak persistence.
+But choose $h$ taking $b,c$ to points at distance three, preserving their colours here and on the next move. No current member of $hF$ has both distances two, since $hb,hc$ now belong to different classes. The test requiring at least one distance at most one, measured from the subsequent images of $hb,hc$, is therefore necessary on every current member. It is not above $hF$. A further arrow can move these two points to distance two, and a third point at distance two from both witnesses failure there. Thus $hF$ is not weakly rigid. The property of being weakly rigid loses a current member after $h$, so is itself not weakly rigid. In particular $F$ is weakly rigid but not rigid. Moreover the property of weakly rigid subrelations of $F$ has $F$ as a current member and loses it after $h$, failing weak persistence.
 
 Rigid Rigidity, by contrast, holds. The property of being rigid is persistent by its definition with leading boxes. For a tester $Z$ necessarily accepting each rigid relation, take any $h$ and any rigid relation $B$ at its target. Let $S$ pin $Z$ and $N$ pin $B$. Put a fresh isometric copy of $N$ in classes disjoint from those of $S$ with sufficiently large odd labels to all points of $S$. An automorphism $\pi$ maps $N$ to this copy. Require $k|S=h|S$ and $k(\pi n)=n$ for $n\in N$. The cross labels can be chosen at least $d(hs,n)$ for the corresponding inputs $s\in S,\pi n$. Thus $k$ exists. Now $\pi B$ is rigid, so $B=k\pi B\in Z(k)=Z(h)$. This is weak inextensibility. The only object consequently satisfies rigidity of the property of being rigid. The property of being weakly rigid fails even weak persistence by the preceding example.
 
@@ -100,4 +104,4 @@ by agreement on $T$ and $a'q=q$. But $(z,z)$ for $d(z,q)=2$ fails the tester at 
 
 Finally use the tester on relations that is full except at moves merging $b,c$, where it omits exactly the literal $D_{kb}$. It is equivariant and pinned by $b,c$. The preceding argument shows that every original rigid subrelation passes necessarily. Yet the rigid power itself fails inclusion at every such merge. Hence it is not even weakly inextensible.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

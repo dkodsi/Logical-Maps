@@ -26,4 +26,4 @@ whole signature, retaining the individual bounds.
 Use one nonlogical symbol of type $t$, as allowed by [[signatures|the signature conventions]].
 Any possible pure existential is true at the root or at L, since both the loops at the root and the lower sites preserve pure sentences within their regions. For every such test with the one free position of type t, allocate a different letter. For a root witness put its entire table after that first letter. For an L witness put it as the whole L entry at that letter. These requests are disjoint and jointly specify an allowed interpretation of the symbol, filling gaps arbitrarily. Thus Possibly Witnessed Possibility holds, including closed instances. This gives a counterexample for the allowed signature with one propositional constant. With infinitely many individual constants the conclusion concerning arbitrary finite sizes at the root need not follow from this construction.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

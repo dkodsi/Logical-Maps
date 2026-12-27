@@ -1,6 +1,6 @@
 # Least-priority tables with homogeneous tails
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. The argument
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The argument
 against Relational Choice is by GPT-6.3 Astra (OpenAI), prompted by
 Daniel Kodsi, 24 December 2026.
 
@@ -81,18 +81,7 @@ entry is fixed too. Hence every object of every domain is supported.
 In particular singleton extensions and singletons of tuples are
 admissible.
 
-The residual $p_w(v)=p(wv)$ at $H_{i,n}$ has current entry $p(i,n)$,
-the original rows of indices $j<i$, and the constant entry $p(i,n)$
-at every $j\ge i$. It is an admissible raw profile. On individuals use
-the identity. If $p,p'$ represent the same object, then at each $i$
-$$
- [p_{H_{i,n}}]=[p'_{H_{i,n}}]\quad\text{for }U\text{-almost every }n.
-$$
-Indeed one needs only $p(i,n)=p'(i,n)$ in addition to their existing
-agreement row by row below $i$. No single entrance is assumed to give
-a map on classes. For finitely many parameters intersect their large
-sets at each $i$. If $i$ is beyond every parameter cutoff, the raw
-shifts themselves equal the original profiles for every $n$.
+Apply [the residual calculation](ordinal-priority.html#comparing-residuals) with filter $U$. The lower rows keep their original supports and the repeated row has its own support. Thus residuals are admitted. At each $i$ equivalent representatives give equal residual classes for $U$-almost every column. This needs no least element of an infinite set of priorities.
 
 ## The interpretation of C
 

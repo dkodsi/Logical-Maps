@@ -53,7 +53,7 @@ Thus, for any fully rigid bound $F$, each representative extension of its canoni
 
 ## One pin for all the represented powers
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 At any type label distinct entities by the disjoint union $L=\mathbb N\sqcup\mathcal P(\mathbb N)$ so that they have one common pin and stay distinct along every arrow. For individuals take ordinary points in one pool, pinned together since $\kappa\ge 2^{\aleph_0}$. At a relational type use distinct binary sequences, repeating each bit at infinitely many positions by a pairing of naturals. At word length $m$ take the full or empty extension according to bit $m$. These profiles have empty pin, and after any arrow a further word can reach a differing bit. The auxiliary maps do not affect either construction.
 Transport the standard numbers, zero, successor, reals and membership on the labels by direct image at every arrow. Likewise for every $H\subseteq L^k$ form the direct-image relation on the labelled tuples, and collect all these relations in a property by direct image again. All tables are equivariant and use the same pin. Agreement on the pin at a common target and word preserves the whole transported labels after every continuation, hence also the whole transported relations when forming the collecting property. Exact direct images give persistence and inextensibility at every stage, since a tester necessarily accepting the current tuples covers all their images.

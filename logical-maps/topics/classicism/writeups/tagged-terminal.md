@@ -1,6 +1,6 @@
 # Adding one finite terminal to disagreeing priority models
 
-Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Start with [priority profiles with disagreeing mathematics](priority-profiles-disagreeing-mathematics.html), with the same set-theoretic grounds and the same reading of arithmetic and analysis. Add one constant of type $t$ interpreted by the closed pure top. Substitution of this term for the added symbol preserves the interpretation and H-equivalence, and refutes Independence.
 

@@ -20,48 +20,33 @@ Composition is ordinary composition of maps. These classes contain all identitie
 
 The symmetry groups are trivial at $L$, the full permutation group at $E$, and the permutations fixing $d$ at $O$. We use the symmetric finite-source-pin semantics described in *One new individual at the upper point*.
 
-Explicitly, at a source $W$ an entity $F$ of relational type with argument types $\bar\sigma$ has, at each arrow $f:W\to V$, an extension $F_f$ of tuples of entities of the indicated types at $V$. Require
-$$
-F_{gf}=gF_f
-$$
-for target symmetries $g$, and require a finite set $S\subseteq W$ such that arrows into the same target agreeing on $S$ have identical extensions. Take all such profiles. A proposition uses the empty tuple. Individual transport is the given injection, and relational transport is precomposition:
-$$
-(fF)_h=F_{hf}.
-$$
-These clauses recursively specify the domains by type. We evaluate at $1_L$ and may interpret all nonlogical relational symbols by top.
-
-For clarity, transport takes a pin $S$ to the pin $fS$, since agreement on $fS$ gives agreement of the composites on $S$. Identity transport and composition are literal identities of the resulting entities. A source symmetry fixing a pin of an entity fixes that entity, not merely its current extension. The same assertions hold for individuals with singleton pins and for finite tuples by taking unions.
-
-The domains satisfy the abstraction requirement. At $f$ evaluate the abstracted matrix at the target on the transported parameters, allowing all target entities as values of the bound arguments. Agreement on the union of the parameter pins gives the same transported parameters: for a relational parameter this follows by postcomposing both arrows with an arbitrary continuation. Thus the whole extension of the abstraction agrees, uniformly in its bound arguments. Target symmetries preserve evaluation, by induction, since they act bijectively on all the type domains and reindex continuations by composition with an invertible arrow. This gives equivariance, including for matrices with higher quantification and modality. The same reasoning applies to partial application. Equality is identity of entities; current coextension need not be identity. This is a symmetric action model of C.
+The pinning rule at $L$ allows any current row and any equivariant
+family of rows at the entrances. Indeed the single point $a$ determines
+the whole arrow once its target is given. Use $1_L$ for evaluation and
+top for each nonlogical relation.
 
 ## Weakly rigid representatives at all objects
 
-Here is a direct construction of the requisite representatives. At a source $W$, divide its arrows into kinds according to target, distinguishing also the permutations of $O$ from the old-range endomorphisms of $O$. For $E$ take representatives $1_E$ and the inclusion into $O$. For $O$ take $1_O$, a bijection onto $E$, and a bijection onto the old part of $O$. For $L$ take its identity and one injection to each of the other objects.
+Use the representatives and the two interpolation facts of
+[Boolean Completeness at both objects](one-new-individual-upper-point.html),
+including $d$ in pins at $O$. At $L$ use the identity and one entrance
+to each other site, with pin $\{a\}$. Every other entrance of its kind
+differs by a target symmetry, since the ordinary points form one orbit.
+A symmetry fixing the image of $a$ fixes the representative itself.
 
-Enlarge pins at $O$ to include $d$. Two elementary properties of these representatives will be used.
+For any source let $A$ be a current tuple extension with pin $S$.
+Use the same prescription as for joins, this time with representative
+rows $F_b=b[A]$. A target symmetry $v$ fixing $bS$ satisfies $vb=bu$
+for a source symmetry $u$ fixing $S$. Thus $vF_b=F_b$, and setting
+$F_f=gF_b$ whenever $gb$ agrees with $f$ on $S$ gives a well-defined
+admitted table. Its identity row is $A$.
 
-1. For an arrow $f$ of the kind represented by $b$ and a finite source set $S$, enlarged as above, some target symmetry $g$ satisfies $gb|_S=f|_S$. This is extension of a finite partial bijection on ordinary points, with the marker condition fixed by the kind.
-2. If a target symmetry $v$ fixes $bS$ pointwise, then $vb=bu$ for a source symmetry $u$ fixing $S$ pointwise. For the bijective representatives conjugate on the range, which is invariant under target symmetries. In the case of a marked source, inclusion of $d$ in $S$ ensures the conjugate fixes the marker. For the inclusion from $E$ restrict the symmetry to the old part. For the singleton representatives include $a$ in $S$, so that $vb=b$.
-
-Let $A=X_{1_W}$ be the current extension of any admitted relation $X$, and choose its finite pin $S$ with these enlargements. In particular $A$ is invariant under the source stabilizer of $S$. For each representative $b$ set
-$$
-F_b=b[A]=\{b\bar x:\bar x\in A\},
-$$
-using actual transport of the typed tuples. By property 2 this set is invariant under the target stabilizer of $bS$. Consequently the prescription
-$$
-F_f=gF_b\quad\text{when }gb|_S=f|_S
-$$
-is independent of the witness $g$. It is equivariant and $S$-pinned, since the pin distinguishes the two endomorphism kinds at $O$. Thus it defines an admitted profile, whose current extension is $A$.
-
-For weak persistence, suppose $\bar x\in A$ and let $f$ be arbitrary. Apply property 1 with the union of $S$ and pins of the entries of $\bar x$. The resulting symmetry satisfies $f\bar x=gb\bar x$, so $f\bar x\in F_f$.
-
-For weak inextensibility, let an admitted tester $T$ necessarily accept every tuple in $A$. In particular $b[A]\subseteq T_b$ at each representative. For any $f$ interpolate by property 1 on the union of $S$ and a pin of $T$. We obtain
-$$
-F_f=gF_b\subseteq gT_b=T_f.
-$$
-Hence $F\le T$, as required. Notice that the argument tests against admitted profiles and establishes inclusion at every arrow, not just at the current extension.
-
-The construction works equally for empty tuples and for tuples of arbitrarily high types. It applies at each of the three sources, proving necessary Weak Rigid Comprehension.
+For $x\in A$ interpolate on $S$ enlarged by a pin for $x$. This gives
+$f x=gbx\in F_f$. If an admitted tester $T$ necessarily accepts every
+member of $A$, then $F_b\subseteq T_b$ at every representative.
+Interpolating instead on $S$ enlarged by a pin for $T$ gives
+$F_f=gF_b\subseteq gT_b=T_f$. This proves weak persistence and weak
+inextensibility at every site and every type.
 
 ## The obstruction at the unmarked object
 

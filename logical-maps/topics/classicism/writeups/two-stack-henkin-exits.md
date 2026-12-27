@@ -6,6 +6,11 @@ with a common singleton individual domain to the interpretation. The projected v
 sorts before applying the choice argument, which therefore covers
 relations defined using the new coordinate too.
 
+The [arithmetic projection](two-stack-arithmetic.html) uses the same
+comparison with $a=1$ and an extra instruction for ordinal search. It
+preserves necessary Modalized Relational Choice while allowing two
+arithmetics to disagree.
+
 ## The comparison
 
 Write $L_\sigma$ for the ground domain at the additional interpretation, or the product of the corresponding domains in the family case. In that case perform all term operations coordinate by coordinate, quantifying at each coordinate over its own domain. The product simply stores values. No claim that the product itself is a pointed model is needed.

@@ -1,6 +1,6 @@
 # When infinity of propositions persists
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 26 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 26 December 2026.
 
 In C, **Functional Choice and the Axiom of Infinity at t imply the necessary Axiom of Infinity at t**. In particular Mathematical Possibilism with Functional Choice has the same consequence by [[forcing-possibilism-implies-axiom-of-infinity-t|the finite algebra argument]].
 

@@ -16,4 +16,4 @@ The identity-only truth is a strong atom vanishing on all proper moves, giving n
 
 All types are necessarily atomic by the single-loop and singleton-germ witnesses in the source. Scalar completeness holds by internal finiteness. A self-atom can have no germ occupancy, since at the next stage any occupied germ gives a repeated extension on multiple loops. Likewise occupancy at any positive loop repeats on that loop and loop zero after shifting there. Such an instantiated relation splits. Thus every self-atom is a single tuple at zero with empty germ and is strong. Conversely the all-germ scalar atom with no loop occupancy becomes top on a strict entrance, failing to be a self-atom. Finally, for Modal Well-Ordering take a uniform internal family of well-orders of the current type domains indexed by y, using the order for k at every loop and the family in the germ. Every target extension is an internal well-order and every current predicate has an internal current extension.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

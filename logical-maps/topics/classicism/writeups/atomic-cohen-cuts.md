@@ -78,10 +78,9 @@ No onto assumption is needed.
 
 ## No real structures
 
-For a proposed structure fix a joint finite pin F. The usual ground
-join of the standard finite path tests gives the number orbit.
-Induction exhausts the numbers and extensionality fixes each real
-representative under every actual symmetry fixing F.
+For the [common trace argument](symmetric-cohen-classes-with-new-numbers.html#no-real-number-structure-at-either-point)
+let F pin the structure. Consider any representative fixed under all
+actual symmetries fixing F.
 
 Choose a level i strictly below every level of F, or any i if F is
 empty. Every representative has a ground name using only sites
@@ -98,15 +97,10 @@ Each resulting name is ground since each shift was determined by
 a finite prescription. The argument also covers individuals with
 empty pin.
 
-Consequently for each proposed representative its membership real
-is read by a ground sequence with one finite pin wholly above i, via
-the same joins of successor path and membership tests as in
-[coloured cuts](cohen-cuts.html). It lies in the subextension omitting the entire forcing
-factor at i. But the real of a selected run at i lies outside that
-subextension by product genericity and the Cohen projection at one
-run. Its bits jointly define an admitted property of the numbers by
-the source's path construction. Fullness fails. The proof uses one i
-for the entire structure and no simultaneous choice of names.
+Thus all the pins needed for any one trace lie above i. Locality places
+every trace in the same subextension omitting the entire forcing factor
+at i. A run at i supplies the missing real by product genericity and the
+Cohen projection to that run.
 
 ## Atomicity and the modal laws
 
@@ -152,4 +146,4 @@ But some K number fails there. This refutes weak inextensibility of
 the Frege numbers at t and so refutes Arithmetic Necessitism. The
 same argument applies to the cofinite construction.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

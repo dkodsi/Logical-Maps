@@ -40,6 +40,18 @@ set $D$. If $D$ has a bottom, the pointwise order on $C_K(D)$ has no
 atoms. Around any nonbottom value there is a clopen cylinder of constancy.
 Restrict to a proper nonempty subcylinder, setting all other values to bottom.
 
+## Atoms of the finite tables
+
+A singleton tuple at one finite arrow, with all other coordinates
+bottom, is an atom. It is instantiated after transport only when
+that arrow has been reached. Its transport there is a current-only
+singleton since no nonidentity continuation fixes that arrow.
+Thus such atoms are self-atoms. But the scalar singleton at $h$
+splits at $L$ into the entries $a,b$, so it is not strong.
+This applies to the bare diagram, as used in the
+[cluster construction](cantor-cluster-with-finite-exits.html),
+and to the finite coordinates in the following two products.
+
 ## The auxiliary cones
 
 For clarity, the canonical cones used here and in
@@ -101,13 +113,8 @@ holds at its assigned entrance, proving Possibility+ for the signature.
 
 The order at $U$ is the product order. By atomlessness of the section
 factors every atom consists of a singleton tuple at a single finite arrow,
-bottom elsewhere. It becomes bottom in all cones. If instantiated after
-transport within the diagram, the supporting arrow has been reached. No
-further nonidentity arrow fixes that arrow, so the transport is a
-current-only singleton, an atom. This proves selfhood at every relational
-type. But the scalar atom supported on $h$ has at $L$ exactly the two
-entries $a,b$. The proposition supported on $a$ alone separates them.
-Thus the atom at $U$ is not strong.
+bottom elsewhere. It becomes bottom in all cones, so the finite table argument gives
+selfhood at every relational type and failure of strength at $t$.
 
 ## A merger with a common return
 

@@ -1,6 +1,6 @@
 # .3 and Finite Rigidity imply Finite Inextensibility
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 Assume **local** .3 and **local** Finite Rigidity. Fix an inextensible
 relation $X$, writing $x,y$ for tuples of its argument types. The empty
@@ -70,11 +70,10 @@ and taking binary meets. For distinct current members $x,y$ of $X$,
 the true member $L(x,y)$ of $H$ entails $x\ne y$ by Necessity of
 Identity. Thus $s$ decides equality for all current pairs in $X$.
 
-Apply the [common condition deciding equality](vicinity-and-finite-rigidity-imply-finite-inextensibility.html#a-common-condition-deciding-equality)
-to this $s$ and $X$. It supplies the second rigid field $R$, consisting
-of the empty relation and the labels $\lambda y.\,s\land Xx\land y=x$
-for members $x$ of $X$. These labels distinguish the current members,
-so finiteness of $R$ gives finiteness of $X$.
+Apply the [[vicinity-and-finite-rigidity-imply-finite-inextensibility|common condition deciding equality]]
+to this $s$ and $X$. Finite Rigidity for the property $R$ of labels
+in that argument gives $s\le\operatorname{Finite}(X)$. Since $s$ is true,
+$X$ is finite.
 
 For each tuple type the proof uses only .3 and the Finite Rigidity
 instances for $H$ and $R$. Necessitating the discharged implication

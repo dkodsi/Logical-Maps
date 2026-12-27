@@ -40,4 +40,4 @@ Both e and t are infinite. Use the distinct equality tests on pairs of fresh poi
 
 For the existential sentence this comparison applies to every lower real structure by the map's nonmodal categoricity theorem. Directly, a common pin of its parameters fixes each numeral by recursion. The standard orbit is therefore supported and induction exhausts the numbers. Extensionality fixes each real label under that same stabilizer. All relations from the local universe on these labels are supported as well, giving the local CH verdict.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

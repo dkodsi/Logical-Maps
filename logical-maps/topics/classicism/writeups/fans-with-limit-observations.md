@@ -6,6 +6,12 @@ that extra member in isolation. This separates the two notions of
 rigidity and obstructs both power laws. Two further variants put an
 entrance in front of the same fan.
 
+## Agreement on whole values
+
+Here is the common calculation for the [direct fan with pair switches](pair-switching-fan.html) and the fans with an intermediate site. For a finite list of parameters, including the names in the term, suppose that each has a fixed eventual value at copies of one terminal interpretation. The agreement sets have a common cofinite intersection. Thus an application, a quantifier or an abstract has the indicated eventual value as well. For abstraction this is equality of the **whole** extension on every terminal argument, since once the parameters agree the domain quantified over is the same. The proof works for any filter whenever the specified limits exist.
+
+In the direct fan the eventual value need not be observed separately. With a prescribed limit it must be the value at the distinguished exit. In either case a change at one numbered exit is free for a nonprincipal ultrafilter or the cofinite filter. This explains why every numbered projection is onto, although a simultaneous lift of a whole family of prescribed values can fail.
+
 ## 1. A free middle row and a prescribed limit
 
 Use $h:W\to V$ and arrows $t_n:V\to T$ for $n=1,2,\ldots,\infty$.
@@ -36,10 +42,8 @@ Transport uses precomposition. Use a fixed individual and top for names.
   by $U$. Its loops and tables are internal. See
   [[ultrapower-clock-fan|the clock]] for its countable join test.
 
-In the first three settings the whole exit values of a finite list of
-parameters agree simultaneously with those at infinity on a large set
-of indices, cofinite in the last two. Thus each term does too, including
-its extension on all bound arguments. For the clock, Łoś's theorem gives
+In the first three settings apply the agreement calculation above,
+using the ultrafilter in the first and the cofinite filter in the other two. For the clock, Łoś's theorem gives
 the required class for each term, with the full internal range of its
 quantifiers. This checks the limit restriction on abstraction and
 application. The other rows are unrestricted within the fan. Evaluation
@@ -49,14 +53,15 @@ Equality of extensions at every observation on all local tuples gives
 equality of tables, so H-equivalent bodies give identical abstractions
 as required by C. The extra Stone coordinate is checked in §6.
 
-At $W$ one can ignore the limit in testing order, by monotonicity
-of its calculation. A nonzero fan coordinate therefore contains a
+At $W$ one can ignore a prescribed limit in testing order, by monotonicity
+of its calculation. In the direct fan the distinguished observation is
+instead an independent coordinate. A nonzero fan coordinate therefore contains a
 singleton tuple at one independent row, with every other independent
 row empty. Its limit is empty. It remains a singleton or vanishes
 under transport since distinct continuations have distinct composites,
 by cancellation of loop labels. The same applies at $V$ and the exits,
 using internal singletons and transfer at the ultrapower. This proves
-necessary Strong Atomicity in the single, integer and clock cases.
+necessary Strong Atomicity in the direct, single, integer and clock cases.
 No atom claim is made here for the extra Stone coordinate.
 
 At $V$ the scalar true exactly on the extra exit, including all its
@@ -261,55 +266,28 @@ There are infinitely many scalar atoms, one at the current row of
 each copy of $K$ with empty later extensions. Any finite Boolean
 algebra occurs as the interval below a finite join of these atoms.
 
-For the Stone setting use the
-[Stone construction for infinitely many individuals](stone-terminals-infinite-individuals.html).
-Fix the full classical hierarchy $F$ over $\mathbb N$. For a strong
-limit $\mu$ chosen below, take the Boolean product of representatives
-of all nontrivial complete Boolean algebras of size below $\mu$, with
-Stone space $X$. At each point of $X$ put a sink with the same $F$
-and identity individual entrance from $W$. Add to each $W$ relation
-of type $\tau$ an independent continuous map $X\to F_\tau$ with
-discrete codomain. Local constancy of finitely many parameters ensures
-local constancy of each term, including its values on all arguments
-of an abstraction. There are no arrows from $V$ to these sinks.
+As in the [represented-power argument](stone-terminal-maximalist.html),
+any carrier of size at least $\mu$ has a power-closed subcollection
+of size $\mu>|H|$. Here a countably infinite subcollection suffices,
+since each of its finite subsets has a finite powerset and current
+fullness admits the coding graph. Thus the finite intervals suffice.
 
-Take the current property of $\rho$ objects whose current application
-depends only on the order and field extensions and whose Stone value
-is constant. Put no restriction on the $V$ value. Zero and successor
-preserve both conditions by the extensional order and initial segment
-calculation. For a rigid family of such objects let $S$ be the set of
-their constant Stone values. The tester full on the fan and constantly
-$S$ on the sinks is admitted by fullness of $F$. Weak inextensibility
-and persistence force the family's extension at every sink to be
-exactly $S$. Its limit therefore has a constant Stone value and its
-current application again depends only on the extensions. Thus by
-induction, writing $V_\rho$ for the domain at $V$,
-$$
- |H|\le 2^{|\mathcal P(\mathbb N^2)\times\mathcal P(\mathbb N)|}
-              |V_\rho|\,|F_\rho|.
-$$
-Choose $\mu$ above this bound, which is independent of $X$ since
-the entire $V$ value determines all the fan exits. A nontrivial
-complete algebra of size below $\mu$ is represented by the interval
-supported just at its factor's unit clopen in $X$. The trivial algebra
-uses bottom. At every site the full current extensions give exactly
+The direct fan uses one-individual sinks as in the [switching calculation](pair-switching-fan.html#adding-the-stone-component). For the Stone setting with a middle site apply the [independent Stone sink construction](stone-terminal-maximalist.html)
+with the [full classical hierarchy over $\mathbb N$](stone-terminals-infinite-individuals.html)
+and identity individual entrances from $W$. Only $W$ has these new
+exits. The old record is the whole $V$ value subject to the limit
+condition of §1. This includes top and bottom and is closed under
+term evaluation by §1. Thus $|V_\rho|$ bounds the old factor before
+the catalogue is chosen, and the common proof gives Mathematical
+Possibilism. At every site the full current extensions give exactly
 the standard Frege numerals by induction and the current predicate
 of the standard numeral orbit. Thus individual Infinity holds
 necessarily.
 
-In both settings every carrier of size at least $\mu$ has a
-power-closed subcollection of size $\mu>|H|$. Every strictly smaller
-subset has fewer than $\mu$ subsets, by the strong limit inequality.
-Code them by distinct points of the subcollection, using one code for
-all names of a given extension. Current fullness admits this graph.
-Thus all small algebras are covered by the intervals above, with
-their current isomorphisms.
-
-The single and paired fans and the clock are by OpenAI Codex,
+The single and paired fans and the clock are by GPT-6.3 Astra (OpenAI),
 prompted by Daniel Kodsi, 24 December 2026. The integer and Stone
-settings and the two entrances are by OpenAI Codex (New R-to-T),
-prompted by Daniel Kodsi, 25 December 2026. Common proof by OpenAI
-Codex, prompted by Daniel Kodsi, 25 December 2026.
+settings and the two entrances are by GPT-6.3 Astra (OpenAI) in New R-to-T,
+prompted by Daniel Kodsi, 25 December 2026. Common proof by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 ## 7. Finite support instead of a prescribed limit
 
@@ -326,7 +304,7 @@ Rigid Power also fails. Let $E$ be all those single-index W scalars, and $F$ the
 
 Use the same Barcan test as in §1, omitting $C$ instead of the scalar concentrated at infinity. This is invariant. All images are accepted since finite support forces the set of true terminal bits to be finite or cofinite. Opposite permanent verdicts at distinct exits refute .2. Finite height gives Grz everywhere by taking a last true occurrence. At every site the property of having all proper future rows empty is admitted by invariance and picks one spelling of each current field. This gives necessary Transversal. At W the invariant field of standard Frege numerals is admitted. None counts all the infinitely many exit propositions, by finite adjunction, giving the Axiom of Infinity at $t$.
 
-Finite-support construction by OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026. Additional tests by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+Finite-support construction by GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026. Additional tests by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 ## 8. Only the limit route passes through the middle
 
@@ -341,4 +319,4 @@ In either case any nonzero record has an occupied independent row at W, at V or 
 
 For the quotient and the additive clock of §1 the order at W is a product of powersets of the independent rows. Terminal inclusion in the ultrapower follows from numbered inclusion. In the clock setting every numbered terminal is itself a full product of rows over the natural shifts. Intersections of independent rows therefore prove Boolean Completeness at W in both cases. All ordinary sites in these two settings have infinitely many individuals and full current tests. The terminal Axiom of Infinity at $e$ transfers to the ultrapower. For the different Barcan and rigidity tests see the [quotient proof](an-ultrapower-limit-behind-an-intermediate-site.html) and [the clock](ultrapower-clock-fan.html).
 
-The finite middle is due to OpenAI Codex (New R-to-T), the quotient to GPT-6.3 Astra (OpenAI), both prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. New R-to-T supplied the finite middle and a separate session supplied the quotient.

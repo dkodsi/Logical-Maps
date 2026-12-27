@@ -1,6 +1,6 @@
 # The Frege numbers fail weak inextensibility in Fitelson’s models
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Section numbers without “of this note” refer to [Realizability with two stack bottoms](realizability-two-stack-bottoms.html), by Branden Fitelson with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI). The argument uses the necessary infinity result in section 12 there.
 

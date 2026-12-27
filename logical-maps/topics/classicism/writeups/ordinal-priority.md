@@ -1,6 +1,6 @@
 # Well-ordered priorities with a free row filter
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 The construction uses the comparison of [least-priority tables with homogeneous tails](homogeneous-priority-tables.html). Here the priorities themselves are well-ordered and the group acts separately.
 
@@ -16,7 +16,15 @@ By induction at a relational type, including $t$, take tables $P$ with supported
 $$P(i,n)=P(\epsilon)\qquad(i>c,\ n\in\mathbb N)$$
 for some $c<\omega_1$. A table represents an object, and two represent the same object if they agree currently and, separately at each $i$, on a large set of columns in **whole extensions**. The action descends. Each table is supported since it uses countably many distinct entries. Every supported current extension has a constant name. Use any fixed individual and top relations for the signature.
 
-Shift raw tables by prepending a word. After $(i,n)$ the current row is $P(i,n)$ and is repeated at all $j\ge i$, with earlier rows unchanged. This gives admissible tables. If representatives are equivalent, the respective shifted classes agree at a large set of columns for each $i$: earlier rows already agree in class and only the new current row must be checked. Above a cutoff the shifts fix the entire raw table. In particular a finite tuple of raw assignments gives one class of shifted tuples independent of representatives up to these same comparisons.
+### Comparing residuals
+
+The order need only be linear. At each rank choose a set of columns with a proper filter. An entry may itself be a whole function on ordinary arrows. Compare current entries and any fixed exits exactly, and compare whole entries on a large set of columns separately at each rank.
+
+Shifting by $(i,n)$ makes $P(i,n)$ current and repeats it at ranks at least $i$, leaving earlier rows unchanged. For equivalent inputs the shifted classes therefore agree precisely where the selected entries agree. Necessity uses the new current entry, sufficiency the original comparisons at lower ranks. Above the cutoff each shift fixes the raw table.
+
+Equivalently require agreement on a prefix tree containing the root and retaining a large set of children at each rank at every node. Its first level gives the separate comparisons. Conversely retain the original agreement sets at every node. Each retained word selects one of its letters, so gives equal entries. With resets between blocks, require comparison anew after each compulsory reset. Then agreement at the first level alone no longer suffices.
+
+Thus for finitely many parameters, intersect their large sets at each rank **before** varying any bound argument. The same columns work for the entire output extension, even for quantification over fresh arguments. Each variant must separately verify the support and cutoff conditions, and the rules on any exits.
 
 For clarity on C, a current equivariant rule on a finite tuple of parameters yields a table by applying the rule at their shifted classes, with a common bound for their cutoffs. Its extension at each row is supported by equivariance. Equivalent raw assignments agree on enough rows for the entire resulting sets to agree in class, even when the rule considers all bound arguments. Variables use the given representatives. Signature names are parameters with constant tables. Logical operations test current truth, identity and quantification over whole domains. Current singletons are available, hence also Leibniz separation. Application slices the current extension of the operator at the argument value under each shifted assignment. Abstraction takes the extension of the body for all bound values under that assignment. Equivariance and the rule for these tables follow by induction on the term. Shifting and evaluation with shifted representatives coincide by associativity of reduction. This proves substitution under binders and beta and eta rowwise, giving H. An H-equivalence holds at each shifted assignment and every bound tuple. Thus its abstracts have identical rows, giving Logical Equivalence and C.
 

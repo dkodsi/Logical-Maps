@@ -20,11 +20,23 @@ We use two elementary random-graph facts: every finite partial isomorphism exten
 
 ## Interpretation of C
 
-Recursively at each relational type use tables indexed by outgoing arrows, with rows arbitrary subsets of the full target argument product (bits at t), subject to finite pinning and target equivariance. Pinning means that same-target, same-label arrows agreeing on a finite source set give equal rows. Postcomposition by a designated symmetry acts by direct image. Transport is precomposition.
+For model L put a disjoint copy of $\mathbb N\times\mathbb Z$ among
+the pinning points at each site. An arrow translates these points by its
+label, so a pin containing zero detects the label. Conversely the label
+determines the action on every such point. Hence the ordinary symmetric
+finite-pin rule on the enlarged base is exactly dependence on destination,
+label and a finite vertex restriction, with rows equivariant under target
+symmetries. The other two models need only the graph points.
 
-The image of a pin pins the residual. Agreement on a pin with equal target and label gives identical transported objects, by considering all postcompositions. In particular current extensions are invariant under the stabilizer of a finite pin. Conversely every such invariant extension A is available. At E, on zero-label E endomorphisms f use πA for any automorphism π agreeing with f on the pin, and empty rows elsewhere. Finite completion gives existence and stabilizer invariance gives independence. At the other sites propagate on the designated group alone, using the additional pin $\ast$ at O to distinguish the old-range arrows.
-
-Compute terms by current classical clauses on transported assignments at every arrow, using sections for application and the entire local argument table for abstraction. The union of parameter pins suffices because transported assignments agree literally. Equivariance follows by bijective relabelling, including quantified arguments. Composition gives transport and substitution, and slicing and reassembly give both conversions. Current singletons separate objects. Classical current evaluation gives H, and H-equivalences yield equal abstract tables at every transported assignment, giving C. Use fixed individuals and top relations as signature values. Necessity tests all arrows and entailment is rowwise inclusion.
+As in [the finite-pin construction](one-new-individual-upper-point.html),
+agreement on a pin gives identical transports since agreement persists under
+postcomposition. This gives pinning of abstractions by their parameter
+pins, and symmetry follows by bijective relabelling of all target tuples.
+For a current set $A$ invariant under fixers of a pin $S$, put $\pi A$ at
+arrows agreeing on $S$ with a source symmetry $\pi$, and the empty row elsewhere.
+This is well-defined by invariance and gives every such current extension,
+including singletons after enlarging the pin. Take fixed individuals and
+top relations as signature values.
 
 ## The amalgamation calculation
 
@@ -38,7 +50,10 @@ Suppose L necessarily accepts every current member. Enlarge its pin D and a cont
 
 Thus kx=a(πx)∈L(a)=L(f), proving weak inextensibility. This works at every site and every type. The graph structure is decisive: unlike an arbitrary colouring it permits the cross-edges of the two finite restrictions to be copied back at the source.
 
-The identical calculation gives Boolean joins. For a current family A of relations use J(f)=⋃{P(k):P∈A, k matches f as above}. This is an admitted upper bound. For any upper bound L apply the calculation with U a pin of P; then P(k)=(πP)(a)⊆L(a)=L(f). Complementation gives meets.
+The same amalgam gives [joins by amalgamation on pins](symmetric-integer-paired-stages.html).
+For a current family of relations union the contributing rows at $k$
+instead of taking $kx$. A pin for the contributor replaces the pin for $x$
+and a pin for the proposed upper bound replaces the tester pin.
 
 ## Scalar atoms everywhere
 

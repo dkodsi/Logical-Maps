@@ -28,7 +28,7 @@ On individuals $h$ is identity and $\ell$ is diagonal. Include all substitutions
 
 For abstraction, form the local table of extensions obtained by evaluating on the substituted parameters at each $m$. Finite dependence follows from the union of parameter supports, including the ground supports for middle tags. Equivariance follows because a colour-preserving permutation is invertible, preserves current applications under simultaneous transport, and leaves the accessible cone unchanged up to precomposition. This proves the table conditions by induction, including for quantified and modal formulas.
 
-At $b$ the abstraction tag is the terminal abstraction on the returned parameters, computed on representatives by Łoś. Its support is contained in the union of their terminal supports. At $a$ use the initial table, the middle table computed on the entrance parameters, and the terminal abstraction in $M$ on the ground terminal parameters. Elementarity identifies the image of the latter with the entire required terminal abstraction, including its values on new arguments. These are internal evaluators: boxes quantify over the substitution monoids at the relevant stages, using Łoś for terminal truth. The table shift law and entrance prescriptions prove transport of whole abstractions, also for partial application. Disagreements are observed at the appropriate stage and substitution, using injectivity of $j$ on ground terminal values. This verifies C.
+At $b$ compute the terminal abstraction on representatives of the returned parameters by Łoś. The union of their diagonal finite support bounds still suffices, since the terminal operation is equivariant. Thus the tag is admitted and evaluation commutes with $\ell$. Apply the [diagonal restriction](three-object-diagonal-ultrapower.html#the-diagonal-restriction) to the projection $\ell$ to get closure at $a$. These are internal evaluators, using the substitution monoid at each stage and the ultrapower test for terminal truth. The shift law gives substitution, also for partial application. Distinct entries are detected at a stage and substitution, using injectivity of $j$ on ground terminal values. This proves C.
 
 ### Initial completeness
 
@@ -50,6 +50,8 @@ In the substitution version consider a nonzero scalar coordinate. Its truth tabl
 
 ## Free-word loops and stationary germs
 
+This is the action presentation of the [stationary column rule](ultrafilter-trees-with-grafting.html#reset-columns). The ordinary rows of the residual at $vz_i$ all read the $i$th row of the chosen representative at $v$. Its column at any word is the germ at $v$ again. Thus the local specializations below are exactly the raw shifts of that construction.
+
 Let $L$ be the free monoid on an infinite alphabet large enough to index all the signature instances below. At each set structure $K$ take singleton individuals and relational records
 
 $$ (A,B)\in\mathcal P(A_\tau)^L\times\big(\mathcal P(A_\tau)^\omega/U\big)^L.$$
@@ -60,7 +62,7 @@ Here are details ensuring closure even for iterated entrances. In $K$, specializ
 
 The whole order is coordinatewise. Each scalar germ is just a bit, so the scalar algebra is internally the powerset of two copies of $L$. Every admitted family has its meet and join, necessarily. In particular every instance of necessary Countable Boolean Completeness holds. A nonzero relational entry has a singleton part, using internal ultrapower singletons in germ entries, giving necessary Atomicity.
 
-For each pure formula and matching tuple of distinct signature constants for which the universal closure is false in $M$, choose a falsifying tuple and reserve a separate first letter. On that letter's cone give each indicated constant the two tables of its chosen witness, by prefix splicing. Fill unused entries arbitrarily. This is a simultaneous internal specification, since the signature and all choices fit in $M$. At the reserved loop the transported tuple literally equals the witness tuple. Conversely a true pure universal closure remains true at every stage by uniformity of the evaluator and elementarity, hence holds on the transported constants. This proves Logical Necessity. For disjoint tuples, individually possible pure substitutions have individually satisfiable open formulas in $M$ by the same equivalence. Combine their witnesses and apply the equivalence to the joint formula. This gives Modal Freedom.
+The [first-marker argument](ultrafilter-trees-with-grafting.html#reset-columns) supplies Logical Necessity, since the specializations give exactly the same box test. All required witnesses fit in $M$ by the chosen rank bound. For disjoint tuples, individually possible pure substitutions have individually satisfiable open formulas in $M$. Combine their witnesses and apply Logical Necessity to the joint formula. This gives Modal Freedom.
 
 ## Surjective stopping-tree transport
 

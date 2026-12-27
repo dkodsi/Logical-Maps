@@ -1,6 +1,6 @@
 # A single extension for witnesses to possibilities
 
-OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, 24 December 2026.
 
 We start with either the [ordinal-priority models](return-series-priorities.html) or [Fitelson’s original two-stack model](realizability-two-stack-bottoms.html). We add Possibly Witnessed Possibility in both cases. In the application to Fitelson’s model the construction also preserves necessary Modalized Relational Choice.
 
@@ -16,9 +16,11 @@ The exit value of every term at each copy is its whole target interpretation on 
 
 For a closed pure sentence, the core table at a positive level is constant. Its possibility therefore comes from current truth at this level or a nonbottom projection. In the latter case the sentence is possible at that target. Descent through the finite levels ends at actual truth somewhere in the hierarchy, provided the bases include a point of actual truth whenever the sentence is possible at a base. Both choices of bases below have this property.
 
-For finitely many instances of Possibly Witnessed Possibility, take their pure existential antecedent sentences without the possibility operator. For each one **realized anywhere in the hierarchy**, take a point with an actual witness tuple. Now choose one positive level strictly higher than all those witnesses. At each used target assign mutually disjoint nonempty clopen patches to its demands. Give the corresponding distinct constants, including individual constants, the witnessing values there, filling unused places arbitrarily. This is locally constant. Reuse of a symbol across demands creates no conflict. The pure existential sentences do not depend on those assignments. A realized demand has a true instance at a projected copy, so the desired instance is possible at the top. A demand nowhere realized has false antecedent there by descent.
+Fix a **complete pure theory** before interpreting the constants. Enumerate the sentences of the pure language. Starting with all positive levels, retain at each step an unbounded subset agreeing on the next sentence. Keep the true side if unbounded and otherwise the false side. Every finite part of the resulting theory occurs at arbitrarily high levels. In particular it includes all the common pure verdicts and the designated negative instances. No single level need realize it all.
 
-Thus each finite fragment is consistent with the pure sentences proved at **every** positive level below, including fixed negated instances for failures. Use [fresh parameters in finite derivations](return-series-priorities.html#a-common-signature-argument) followed by Henkin compactness. The height may grow with the fragment. Only the resulting compactness model is required to satisfy the full, unboxed signature scheme.
+For a finite list of instances of Possibly Witnessed Possibility take their pure existential demands. For each one realized anywhere in the hierarchy choose a point with an actual witness tuple. Choose a level strictly higher than all these witnesses and satisfying the requested finite part of the fixed theory. At each used target assign disjoint nonempty clopen patches to its demands. On each patch give the indicated distinct constants, including individual constants, the witness values there. Fill unused places arbitrarily. These sections are locally constant. Reuse of a symbol across demands creates no conflict. A realized demand has a true instance at a projected copy, while a demand nowhere realized has false antecedent by descent.
+
+Apply [fresh parameters in finite derivations](return-series-priorities.html#a-common-signature-argument) and Henkin compactness. This realizes the entire unboxed signature scheme while preserving the chosen complete pure theory. The conclusion concerns the limit theory of the positive levels, which may differ from the theory of any one base.
 
 ## Fitelson bases
 
@@ -47,7 +49,7 @@ At the two bases use the subset codes and singleton number labels at et from [th
 
 ## A free predecessor of the two-stack model
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 For a single exit, take the two-stack model of Branden Fitelson, with Claude Opus 5.6 and GPT-6.3 Astra, 23 December 2026. This gives a model of C in ZFC with **necessary Modalized Relational Choice** and **current Well-Ordering** at every type, where **necessary Transversal Choice fails at every type**. Thus even a full supply of current well-orders together with necessary modalized choices does not give a modal well-order.
 

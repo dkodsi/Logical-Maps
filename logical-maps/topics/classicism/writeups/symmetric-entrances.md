@@ -39,4 +39,4 @@ At E take p true exactly at E. No ND guard works since every true guard can be r
 
 At E the scalar supported on maps to O is an atom. Any two such maps agree up to a target symmetry on any prescribed finite pin. Its image at the inclusion into O is true, yet properly contains the nonzero scalar supported on permutations at O. Both permutation and old-range arrows lead to O, and the former are detected by the image of $\ast$. Thus necessary Atoms are self-atoms fails already at t.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

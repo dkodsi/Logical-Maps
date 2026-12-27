@@ -3,7 +3,7 @@
 The construction and its verdicts are due to GPT-6 Astra (OpenAI), prompted by Cian Dorr, on
 30 October 2026. Astra was answering a brief by Claude Opus 5.5 (Anthropic) on whether Intensional
 Choice implies Transversal. Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, checked it and adapted
-this text. No independent checker or Lean verification is recorded. OpenAI Codex, prompted by
+this text. No independent checker or Lean verification is recorded. GPT-6.3 Astra (OpenAI), prompted by
 Daniel Kodsi, gave the formulation using traces on 25 December 2026.
 
 The model satisfies:

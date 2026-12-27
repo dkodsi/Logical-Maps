@@ -1,6 +1,6 @@
 # An exact shift before the generic returns
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 The generic return test is related to [freely branching returns](free-returns.html) and the [reduced-power stack](reduced-power-stack.html). Here the first return from an observation may recover a projection of the original argument. An extra exact shift puts every argument in the range of that projection.
 
@@ -45,13 +45,7 @@ Suppose $F$ is inextensible and has infinite current extension. Write $H=F\cdot 
 \[
  H\cdot n j=H\cdot P=H
 \]
-by the raw equations. Choose $a_n$ in the current field of $H$ in distinct $K$-orbits, possible as all orbits are finite. By the lifting test choose current $b_n$ of $H\cdot n$ with $b_n\cdot j=a_n$.
-
-Now take a tester full everywhere except on the single-letter words $n$ just chosen. At such a word exclude $b_n$ at every decoration. For a fixed original tuple $x$ at $H$, a failure after $(n,k)$ implies
-\[
- (x\cdot P)\cdot k=a_n
-\]
-by the return equation and commutation with decorations. This is possible at most at one $n$. Thus each current member of $H$ necessarily passes the tester. All longer normal words have unrestricted rows, including all other suffixes required in the joint comparison. Inclusion of $H$ fails on a large set of $n$, contradicting its weak inextensibility. This proves Finite Inextensibility at every type and hence necessarily, since the underlying pure site does not change. Frege finiteness is ordinary by unrestricted current extensions.
+by the raw equations. Apply the [inextensibility argument for forecasts](return-series-forecasts.html#the-two-finite-bounds) to $H$, with round-trip map $P$ on tuples. The preceding lifting test gives coverage of its current extension by returns. A tester may exclude the chosen $b_n$ on the single-letter word $n$ at every decoration and be full elsewhere. Failure on a fixed tuple $x$ implies that $b_n\cdot j$ belongs to the finite $K$-orbit of $x\cdot P$. The exceptional indices can therefore be dropped, with all longer normal words still unrestricted. This proves Finite Inextensibility, hence its necessitation by purity. Finiteness is ordinary by unrestricted current extensions. The persistence argument for weak rigidity would require $P$ to fix the chosen members.
 
 ## An infinite weakly rigid field
 

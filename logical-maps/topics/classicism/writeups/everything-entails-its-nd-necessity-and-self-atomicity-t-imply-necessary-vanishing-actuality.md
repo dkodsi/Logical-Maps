@@ -10,4 +10,4 @@ If $\neg V$ were possible, Self-Atomicity at $t$ would supply a self-atom below 
 
 The premises are unboxed. This argument only uses the ND hypothesis on each current self-atom separately.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

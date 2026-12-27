@@ -53,7 +53,12 @@ Now let $P$ be inextensible at $D$ with extension $U$. For cofinitely many $n$, 
 $$U\subseteq s[\operatorname{ext}(P_{H_n})].$$
 If $U$ is infinite choose, at these entrances, members $b_n$ of the indicated extensions with pairwise distinct return images. Use another reduced-word counter, outputting full except at reduced word $H_n$ for these indices, where it omits $b_n$. After exit output permanently full.
 
-For any fixed raw tuple, at each node of reduced word empty discard the entrance children at which the transported tuple hits the designated omission. There is at most one, since a hit forces its return image to equal the current tuple class. Keep all other children. Every word reducing to a single $H_n$ consists of a cancelled prefix, that entrance, and a cancelled suffix, so the tuple passes throughout the resulting broad tree. Thus the tester necessarily contains each member of $U$. Yet row inclusion fails at cofinitely many direct entrances, contradicting weak inextensibility of $P$ itself.
+Apply the [cancellable entrance test](finite-matchings.html#finiteness).
+Before exit, rejection at a reduced $H_n$ gives $s(b_n)$ equal to the
+original tuple, by applying the mandatory return to the equality there.
+After exit there is no rejection. Thus $P$ would fail weak inextensibility.
+Here the supply of distinct return images came from inextensibility
+alone, without any persistence hypothesis.
 
 At either ordinary site choose a mandatory path into $D$ with a mandatory left inverse in travel order: at $A$ use $j,r$; at $B$ first embed its blocks into distinct pairs of $A$, with a paired retraction. Inextensibility persists down mandatory paths by restriction of a witnessing tree. The residual in $D$ therefore has finite extension $F$. The finite disjunction of tuple identities to members of $F$ necessarily contains each of them. Weak inextensibility bounds the residual by this disjunction, whose extension on the inverse path has at most $|F|$ members. The original relation is therefore finite. Empty disjunctions and zero argument tuples are included. The schema holds at all sites, hence necessarily.
 

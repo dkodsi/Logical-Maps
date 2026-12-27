@@ -1,6 +1,6 @@
 # Settling words with glued constants
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Work in ZFC with any set-sized signature $\Sigma$. There is one object with one individual. Its arrows are finite words with one letter for each sentence of $\mathcal L(\Sigma)$. Write $wu$ for $w$ followed by $u$, and use the empty word for evaluation.
 
@@ -84,7 +84,7 @@ Take any current proposition $q$ with $q(\varepsilon)=1$. At every word $w$, if 
 
 ## Further verdicts
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Let $W$ be the word monoid and $D$ the proposition domain. Choose two distinct letters $A,B$ in the given alphabet. There are infinitely many syntactically distinct closed sentences. Write $s_w(x)=x_w$ for transport, applied componentwise to tuples, and $\delta_w$ for the bit true only at $w$. Every table empty outside finitely many words settles. Closed pure terms are fixed under transport.
 

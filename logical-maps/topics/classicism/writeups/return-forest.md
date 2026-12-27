@@ -1,10 +1,45 @@
 # Exact forests returning to a root
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 This is a model of Barcan at every type, necessary Finite Inextensibility and the Axiom of Infinity at $t$, all at the same root. In particular even necessary Finite Rigidity together with local BF fails to give Finitude.
 
 The two ingredients are the exact sequence cover of the reduced-power retraction and the broad forecasts of the map's *Reduced-power stack*. Each finite forecast history is exposed as a separate exact coordinate at the new root. A return from that exact coordinate need not be the identity. Instead, for each entity separately, cocountably many of the immediate returns fix it.
+
+## Exact observations
+
+Here and in [ordered returns](ordered-returns.html) take at the root
+an exact current row $E(w)$ at every word $w$, and an exact block of
+rows $U(w,i,-)$ for the step from $w$ to $wi$. Prefix words for
+transport, writing $x_w$ for the result. The first forecast in that
+block has parent $x_{wi}$. At every $w$ require
+$$
+ x_{wi}=x_w\quad\text{for all sufficiently high letters }i.
+$$
+The equality is of entire residual tables. This passes to terms since
+their free parameters satisfy it simultaneously on a final segment,
+independently of the bound arguments.
+
+In the forest concatenate freely and take a tree of numerical
+addresses for each block. On the line erase the larger final letters
+before appending $i$ and index the block by the **resulting** word.
+The addresses are one forecast and the suffixes of one sequence.
+In either case the root keeps the actual rows even at addresses ignored
+by a forecast comparison.
+
+Two facts explain this choice. First, if every exact observation maps
+onto the local domain, Barcan holds at the root. Indeed any argument at
+that observation lifts, so necessary acceptance of every original
+argument gives the universal there. This test also works for one exact
+block without a parent. Second, if every inextensible field at a first
+forecast is finite, so is every inextensible root field $F$. Pick $i$
+fixing $F$. Its first forecast is inextensible, since its observations
+are among the root tests and $\Box\operatorname{WI}(F)$ persists.
+By weak inextensibility the forecast is contained in the finite
+disjunction of its members' haecceities, also on return. Its return is
+$F$, now bounded by the images of those finitely many tuples. This
+second fact does not require surjectivity. Nor does it give a bound
+at the exact suffixes on a line.
 
 ## Carriers
 
@@ -59,13 +94,16 @@ All root observations are onto the full domains at their targets. For $g_i$ spec
 
 To prescribe $a_{i,s}x$, prescribe its root ancestor as $x_i$ by the preceding construction. Prescribe the **one** tree $U^x(\epsilon,i,-)$ to give the exact current extensions and the specified forecast classes along the prefixes of $s$. At the empty prefix start with a representative of its required forecast. At each next letter replace the entire subtree there, using the required current extension and a representative of the next forecast. This changes each earlier forecast only in the subtree of a single immediate child, which does not change that class. Continue down the finite path. Use those same root data until the exceptional ordinal letter $i$ occurs, as above. This proves surjectivity, including on nongeneric numerical paths. Products of these maps are onto. Hence so are all $a_{i,s}x_w$.
 
-If every original argument necessarily passes a predicate, then at every one of the root observations every target argument passes, by that observation's surjectivity. These are all coordinates of the proposition asserting the universal, so it is necessary. This proves full local Barcan. In particular we are not assuming that the generic entrances at positive sites are onto.
+This verifies the exact lifting condition above, with no surjectivity
+assumption on entrances at positive heights.
 
 ## Necessary Finite Inextensibility
 
 At a positive height use the [two return tests](descending-star-returns.html) for the cofinite filter on first letters. On coherent representatives $jh_nF=F$ and the same holds for all argument tuples. For a missing lift, take the child tester full except at the parent's current row, where it omits the missed tuple. All current members upstairs necessarily pass, as the projected tuple is different at that row and every other tested row is full. In the parent tester omit the chosen child tuple only in its direct first-letter row, with all deeper rows and all lower data full. Each original tuple passes on a broad tree obtained by deleting just the exceptional first letters for that tuple. All required omissions are admissible even under countable support, since one can take the union of the supports of the countable list. This proves Finite Inextensibility and Finite Weak Rigidity at positive heights. The latter bound need not pass to the root.
 
-At the root let $F$ be inextensible. Choose a single $i$ with $g_iF=F$. At $a_{i,\epsilon}$ the image is inextensible, since all its observations are included among the original tests. More explicitly, the formula $\Box\operatorname{WI}(F)$ transports exactly, and $\Box\operatorname{WI}(F)$ implies its own necessity by S4, or directly by inclusion of all descendants in the root observations. Hence $a_{i,\epsilon}F$ is finite by the preceding paragraph. Being weakly inextensible, it is contained in the finite disjunction of the tuple haecceities of its actual members. On return that finite disjunction is still a finite disjunction of haecceities, even if some tuples coalesce. It contains $j a_{i,\epsilon}F=g_iF=F$. This proves Finite Inextensibility at the root. Since it holds at every site, it is necessary.
+Apply the second observation above. Every first forecast has
+positive height, so the finite bound transfers to the root. Hence
+Finite Inextensibility holds necessarily.
 
 The scalar domain is infinite, for instance by varying just the first exact tree at the root and repeating this record at every ordinal word. All positive sites project onto it as well. Thus Finitude fails. At the root the full scalar property is weakly rigid by BF, so Finite Weak Rigidity fails. At positive sites the same property is inextensible if BF is necessary there, so necessary BF at the root cannot follow from the construction.
 

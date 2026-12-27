@@ -24,4 +24,4 @@ The root is modally 5 since the return coordinate sees every root possibility fr
 
 At $V$ let $F$ have both individual extensions full and root coordinate the whole haecceity of zero. This is weakly persistent. Any tester necessarily accepting every current member has both ordinary entries full and root coordinate necessarily accepting zero, which entails inclusion of its haecceity. Thus $F$ is weakly rigid. At $S$ test $HF$ by the relation with full current extension, top root coordinate and germ pair both of whose entries omit only $k$ at index $k$. Every fixed individual passes necessarily, since only one index could fail. Yet $HF$ is not below this tester. So $HF$ fails weak inextensibility. Consequently $F$ is not rigid. This refutes Tame Rigidity at $V$ and thus its necessity at $W$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

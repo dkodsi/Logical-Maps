@@ -129,4 +129,4 @@ by exact transport, and represents every restriction at every point.
 This uses the full-continuum argument of [symmetric paired stages](symmetric-integer-paired-stages.html),
 with the cluster replacing the stage labels.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

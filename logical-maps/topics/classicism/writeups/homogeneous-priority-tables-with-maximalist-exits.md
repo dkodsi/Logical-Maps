@@ -64,7 +64,7 @@ $a_i$ as a proper nonzero part. This refutes the self-atom condition.
 
 ## 1A. Delayed labels on the same priority rows
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 The unlabelled construction above suffices for signature Possibility+,
 Finite Weak Inextensibility, failure of Relational Choice and a splitting

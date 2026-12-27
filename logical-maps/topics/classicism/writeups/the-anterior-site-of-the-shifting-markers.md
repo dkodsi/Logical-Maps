@@ -38,11 +38,43 @@ Adjoin $R=\{d\}$ with its identity and the unique entrance into $S$, and no retu
 
 For each upper kind choose $b$ mapping $D\sqcup\{c_i:i<m\}$ bijectively onto $D$, fixing $d$, and having the prescribed tail. The marker pin distinguishes the kinds. Interpolation requires only a finite partial permutation on $D$: the entire marker tail already agrees. If $g$ fixes $bN$, its restriction to $D$ conjugates along the displayed bijection to a permutation fixing every deleted marker and the pinned ordinary individuals. Extending by the identity on the remaining markers gives the required $u$. The unique anterior arrows satisfy the criterion immediately. Thus Boolean completeness holds necessarily.
 
-The upper proposition of kind $(0,0)$ alone is admitted and true. Every truth contains that kind by interpolation with symmetries. Hence actuality holds at $S$. At $R$ the identity-only proposition witnesses vanishing actuality. In particular actuality is necessary.
+### The two tail shifts
+
+The following argument also covers [the model with separate slots](marked-tail-shifts-with-universal-exits.html#marked-tail-shifts).
+Use the kind $(m,n)$ when exactly the first $m$ markers become ordinary
+and the tail maps onto the markers from $n$ onwards. A second kind
+$(u,v)$ gives composite kind
+$$
+(m+\max(u-n,0),\ v+\max(n-u,0)).
+$$
+This follows by counting further deletions or the remaining gap.
+A return to kind $(0,0)$ is therefore impossible for $m>0$ and
+otherwise requires exactly $(n,0)$.
+
+Suppose each kind interpolates by target symmetries on every allowed
+pin. Then all propositions are constant on each kind. Suppose further
+that the event $w$ of kind $(0,0)$ alone, false at any exits, is
+admitted. Every transport of $w$ is bottom or a single kind,
+since exits cannot return. Thus $w$ is a true strong atom.
+
+In both versions the shift $h$ of kind $(0,1)$ misses the first marker.
+For the [missing-marker lemma](one-new-individual-upper-point.html#missing-marker-lemma)
+use a tester excluding this marker at $h$ while accepting all images.
+The second tester excludes the image of the first marker under each
+core arrow. By injectivity it accepts every other individual. Give both
+testers full exit rows. A return of kind $(1,0)$ after $h$ yields kind
+$(0,0)$, hence agrees with a symmetry on any pin. Whenever these tests
+are admitted, Inextensible Comprehension fails at the shift site.
+
+Here the pin of all markers allows $w$, the first test allowing just
+ordinary individuals and the marker tail in the image, and the second
+test as stated. Interpolation was proved above. At $R$ the identity
+event becomes impossible on entry. Thus we obtain necessary Strong
+Actuality and Vanishing Actuality at $R$, with failure of necessary
+Inextensible Comprehension. The application to Strong Actuality here
+is by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.
 
 Every anterior proposition transports to a constant proposition at $S$, since every composite entrance is the same entrance. For a current anterior truth the identity-only proposition witnesses ND-necessity: it is impossible after entering $S$. For a truth transported to $S$, top witnesses ND-necessity there. This proves the entailment schema at $R$. A current truth at $R$ is either identity-only or top; in either case the identity itself witnesses the Grzegorczyk requirement.
-
-At $S$ apply the [missing-marker lemma](one-new-individual-upper-point.html#missing-marker-lemma) to all individuals. At $f$ the first test allows $D$ and the marker tail in the image. It is pinned by the markers and accepts all individuals. A shift $h$ of kind $(0,1)$ therefore misses $c_0$. The second test $x\ne c_0$ accepts the remaining individuals by injectivity. A return $k$ of kind $(1,0)$ gives $kh$ of kind $(0,0)$, which agrees with a symmetry on any allowed pin. Hence Inextensible Comprehension fails at $S$ and its necessity fails at $R$.
 
 ## Marker-detecting entrances and permanent codes
 

@@ -88,7 +88,7 @@ In each case the indicated infinity sentence holds at $R$ and fails the entrance
 
 In models 1 and 2 let $X$ be a given current root extension. Keep $X$ and give it the entrance rows $J^{-1}X$. In model 2 these are jointly supported by any support of $X$. For each fixed root tuple the bit persists on the required entrances by recovery. At a site every tuple, even a fresh one, has exactly the bit of its return, which in turn persists at the root. This works for both signs. Thus the predicate and its pointwise negation are persistent, giving Gallin Extensional Comprehension.
 
-For Functional Choice in model 1, choose an allowed whole relational output $f(x)$ for each current input and a representative of each output. Use the current extension of $f(x)$ as section at $x$. In row $i$, at local input $b$, use the $i$th row of the representative of $f(Jb)$ as section. For each fixed $x$ this recovers $f(x)$ as a whole object by eventual recovery of $x$. This also proves Plenitude.
+For Functional Choice in model 1 apply the [return calculation](reduced-power-retraction.html#functional-choice) with decoder $J$. A fixed tuple returns correctly for all sufficiently large $i$, and the rows are unrestricted. This also proves Plenitude.
 
 For Plenitude in model 2, a total single-valued current relation gives a function $f$ equivariant over some finite support $P$. The same section construction, now at $(a,F)$, works provided the representatives of $f(x)$ can be chosen equivariantly over $P$. We finish by proving this.
 

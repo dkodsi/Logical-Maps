@@ -1,70 +1,68 @@
-# A Cantor cluster with finite exits
+# Cantor clusters with finite or hyperfinite exits
 
-We attach a family of finite diagrams to an atomless cluster. Partition
-symmetry ensures that the cluster itself introduces no atoms, while
-preserving countable joins even at higher types. The construction uses
-either of the [finite diagrams](mergers-and-cantor-entrances.html) without
-any canonical cones.
+A cluster has no atoms when we can split every occupied region
+both inside the cluster and on exit. We can split between copies of
+a diagram or [inside a single successor](cantor-cluster-with-a-hyperfinite-successor.html).
 
 ## Sites and symmetry
 
-Take two copies $K,Z$ of Cantor space. Use one site per $k\in K$, with
-one arrow between any two. For each $z\in Z$ attach a separate copy of
-one fixed diagram, with one entrance from each $k$ to its initial site
-and all resulting composites. All paths inside the cluster before an
-entrance give the same entrance from their starting point. Use one
-individual at each cluster site and initially in each diagram. Choose
-one of the following finite parts.
+Use one site per point of Cantor space $K$, with a unique arrow between
+any two sites and identity transport. Use one individual and top
+relational names. From each point enter a copy of the same diagram
+for each $z\in Z$, where $Z$ is Cantor space or a singleton. Earlier
+cluster moves have no effect on entry. Include all composites in the
+diagram, with no return.
 
-- The merger has arrows $d:U\to L$, $a,b:L\to V$ with $ad=bd=h$ and
-  $a\ne b$. All individual domains are singletons and all relational
-  tables are full.
-- The other diagram has one arrow $U\to F$, sending the individual to
-  $0$ in a full classical terminal model on $0,1,2$. At $U$ take an
-  unrestricted current extension and a terminal extension invariant
-  under interchange of $1$ and $2$ acting recursively on all arguments.
-
-Use identical domains across the cluster with identity transports.
-At a relational type write $A$ for the product of the previously
-constructed cluster argument domains. Write $D_U$ for the domain at
-the initial finite site at this type. A cluster relation consists of
+Write $A$ for the product of the previously constructed cluster argument
+domains and $D$ for the allowed whole values at the diagram entrance.
+These must include top and bottom and be closed under sections and
+evaluation of terms on projected parameters, using all local arguments
+at binders. A cluster relation consists of
 $$
- E:K\to\mathcal P(A),\qquad T:Z\to D_U.
+ E:K\to\mathcal P(A),\qquad T:Z\to D.
 $$
-Its current extension at $k$ is $E(k)$ and its image at entrance $z$
-is $T(z)$. Impose one support condition. Act by independent
-homeomorphisms of $K$ and $Z$, relabeling the arguments of $E$ by the
-same action at lower types and leaving the diagram values themselves
-unchanged. Require that some finite clopen partitions of $K,Z$ support
-the relation, meaning that all homeomorphisms preserving each cell
-setwise fix it. The domains are stable under these actions, since
-partitions can be transported. Use top for all relational constants
-and the unique starting individual for individual constants.
+It has extension $E(k)$ at $k$ and projects to $T(z)$ in copy $z$.
+Act by independent homeomorphisms of $K,Z$, relabelling the arguments
+of $E$ recursively and leaving the diagram values themselves unchanged.
+Require the pair to be fixed by the stabilizer of some finite clopen
+partitions of $K,Z$, preserving each cell setwise. Homeomorphisms
+transport supports and therefore permute the domains.
 
-At every arrow form extensions of an abstract by evaluating its body on
-the transported parameters and arbitrary target arguments. In each
-diagram take the whole resulting abstract for the $T$ coordinate.
-On the cluster a common refinement of the parameter supports suffices.
-Indeed the homeomorphisms permute the sites and diagram copies, carrying
-the full local domains bijectively, respecting application and reindexing
-the continuations. Formula evaluation is thus equivariant by induction,
-including for quantified bodies. Slicing uses the same argument. The
-finite restrictions are preserved by equivariance at the terminal model.
-These operations commute with transport. Singleton tests are admitted
-by the same support argument. All extensions are inspected by arrows,
-so equality is literal, necessarily coextensive abstracts coincide, and
-the relation order is inclusion throughout. This verifies the action
-interpretation of C.
+For an abstract take its current extension at each cluster site and
+the whole abstract in each copy on the transported parameters. A
+common refinement of the parameter supports suffices. Indeed the
+homeomorphisms permute the sites, continuations and local domains,
+preserving application. Evaluation is therefore equivariant by
+induction, including the quantifiers. Sections work the same way.
+These prescriptions commute with transport. Singleton tests use
+the tuple's support. Every extension is inspected by an arrow, so
+necessary coextension is literal identity and order is inclusion
+throughout. This verifies the action interpretation of C.
 
-## Atomlessness, vicinity and finite targets
+## Splitting
 
-If $E(k)$ contains a tuple, refine by that tuple's support. The tuple
-is present throughout the cell of $k$, since homeomorphisms of each
-nonempty clopen cell are transitive. Restrict $E$ to a nonempty proper
-clopen part of this cell and empty all exits to obtain a nonzero proper
-part. If instead $T(z)$ is nonbottom, it is constant throughout its
-cell. Restrict to a proper nonempty clopen part and empty the cluster
-component. Thus there are no cluster atoms at any relational type.
+If $E(k)$ contains a tuple, refine by the tuple's support. It is
+present throughout the refined cell of $k$ by transitivity within
+the cell. Restrict to a proper nonempty clopen part and empty the
+exits. If $T(z)$ is nonbottom and $Z$ is Cantor space, split
+its cell instead, since $T$ is constant there. For singleton $Z$
+it suffices that each nonzero allowed value has a nonzero proper
+part in $D$. Each operation gives a supported proper nonzero part,
+so there are no atoms at the cluster at any relational type.
+
+## A Cantor family of finite diagrams
+
+Take $Z$ Cantor and $D$ the whole entrance domain. Each diagram
+starts with a single individual.
+
+* Use the [full merger](mergers-and-cantor-entrances.html)
+  $d:U\to L$, $a,b:L\to V$, $a\ne b$, $ad=bd=h$, with singleton
+  individuals throughout.
+* Or take a single arrow $U\to F$ carrying the individual to $0$
+  in a full classical terminal on $0,1,2$. At $U$ use any current
+  extension and a terminal extension invariant under interchange of
+  $1,2$ acting recursively on arguments. Equivariance at $F$ preserves
+  this restriction for sections and abstracts.
 
 The proposition selecting the cluster witnesses Vicinity there, since
 the cluster sites see each other. A proposition supported only at the
@@ -73,7 +71,7 @@ site the third successor of zero at counting type $t$ is a finite
 cardinality with no possible instance, since there are only two
 propositions there. This refutes necessary Potential Infinity at $t$.
 
-## Countable joins
+### Countable joins in the finite settings
 
 At the finite sites arbitrary unions of extensions are admitted,
 including in the invariant terminal coordinates. In the cluster fix
@@ -104,13 +102,11 @@ original common support. Its exit entries are joins in the finite
 diagrams. This is an admitted least upper bound, for every counting
 type and every relational type at every site.
 
-## The two cases
+### Atoms in the two finite settings
 
-In the merger, every atom at a finite site is supported by one tuple
-at one arrow. When its transport is instantiated, it is a current-only
-singleton because no nonidentity continuation fixes that arrow.
-This gives necessary selfhood at all types. The scalar atom of $h$
-at $U$ splits between $a,b$ at $L$, refuting necessary strength.
+For the merger the [finite table argument](mergers-and-cantor-entrances.html)
+gives selfhood at every finite site. Thus selfhood holds necessarily.
+The atom on $h$ splits at $L$, refuting necessary strength at $t$.
 
 In the second diagram every arrow is onto on propositions. For an
 entrance use a constant exit assignment, and at $U$ both terminal truth

@@ -80,7 +80,7 @@ At the ground point, at **every** relational type, the order is inclusion of the
 
 For the constructible setting perform the same construction inside $L$, using the first forcing in Section 1. By [the constructibility test](ground-with-terminal-cohen-extensions.html#analysis-and-the-return-edges) the two real structures of Section 5 disagree on the first-order analytical sentence that every real is constructible. Thus Necessity of Analysis also fails at $e$. The split domains, the cardinal bound on $K$ and the signature interpretation are unchanged.
 
-The additional argument is due to OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+The additional argument is due to GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.
 
 ## 6. The crisp-identity variant
 

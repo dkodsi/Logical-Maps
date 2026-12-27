@@ -70,4 +70,4 @@ At R, however, b is surjective at every type: extend any S object using its pres
 
 Suppose an R predicate X necessarily accepts every current argument. At every surjective observation its row must be full. For each composite through S ending at sⱼᵢ, the transported predicate sⱼᵢ(bX) equals aⱼᵢₖX for sufficiently large k. Hence its current row too is full, even where argument transport through S is not surjective. These exhaust the observations. Thus Barcan holds at R at every type. Nevertheless necessary Barcan at t fails there because b reaches S. Both counterexamples are therefore realized simultaneously in this one interpretation.
 
-Tower and predecessor by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Common comparison argument adapted by OpenAI Codex, prompted by Daniel Kodsi, from the three constructions of 24 December 2026.
+Tower and predecessor by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Common comparison argument adapted by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, from the three constructions of 24 December 2026.

@@ -1,6 +1,6 @@
 # Finite trees of split maps
 
-OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Fix any set-sized signature. We take a Henkin ultraproduct of finite factors. All the factors satisfy Finitude. We arrange at the same time that each standard lower bound on the size of the individual and proposition domains holds on a large set of factors.
 

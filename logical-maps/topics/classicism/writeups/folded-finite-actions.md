@@ -4,7 +4,7 @@ In each finite factor use full action domains with singleton individuals, and th
 
 ## A folded band
 
-Take the rectangular band of [the finite action models](finite-actions-with-retractions.html) §2 and add an evaluation point R with a unique arrow into its object, no reverse arrow, and only the identity at R. Every loop on the band fixes the entrance. Thus the root frame for propositions is a two-point chain. Grz holds for every truth there. If the truth also holds at the exit, it holds everywhere. Otherwise once it fails it can never return. At the band itself Irrecoverability still fails by the same two-step calculation in §2. This disproves necessary Irrecoverability.
+Apply the [collapsed entrance test](finite-actions-with-retractions.html#the-modal-test-for-a-collapsed-entrance) to the rectangular band of §2 there. There is just one old object, so the root sees a two-point chain and satisfies Grz. The band has nonidentity loops and refutes Irrecoverability. Thus the new root has strong self-atoms and Vanishing Actuality but fails necessary Irrecoverability.
 
 ## Freedom with one varying constant
 
@@ -28,4 +28,4 @@ At every tree vertex the first conjunct fails using the identity singleton, sinc
 
 The [base construction](finite-fork-over-unique-return.html) proves Functional Choice for the finite and infinite versions together. For the infinite version take the disjoint union of the ordinary fork with countably many isolated objects before adding the base B. This gives precisely the additional arrows through B and the same two-element self-atom as in the finite version.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

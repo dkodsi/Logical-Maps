@@ -31,16 +31,17 @@ Translation of the integer indices by one, accompanied by a bijection B_k → B_
 
 ## Failure of Rigid Power
 
-Recall the no-extension test in rigidity: if every current F-instance necessarily satisfies a test G, then F must entail G. In the necessitated check this condition is tested at every reached site. In particular a relation whose extensions at all rows are exactly the transported current instances passes the no-extension check, and also passes persistence.
+Apply the [released block test](integer-stages-with-decreasing-subgroups.html#a-missing-rigid-subrelation)
+at $0$. Take $L$ to be the full permutation group of $B_0$. The tester
+uses no bits and no individual support. Indeed $H_0$ normalizes $L$
+and carries finite supports in $B_0$ to finite supports there. Any
+original property $Y$ with support $S$ is fixed by all permutations
+of $B_0$ fixing $S\cap B_0$. Since the external action commutes with
+every transport, this still holds at stage $1$.
 
-Work at 0. The universal individual property U is rigid: its rows are the same individual domain with identity transport. Put P = λX.(Rigid(X) ∧ X ≤ U), with X of type et.
-
-Here is an admitted test E of type (et)t at 0. Its row at (j,a) contains precisely the local Y of type et for which, from some integer m ≥ j onward, at every target l ≥ m and every label b, the intersection Y(l,b) ∩ B₀ is finite or cofinite in B₀. This definition is independent of a and invariant under H₀, so the table has empty pins of both kinds. Moreover its truth on a transported argument is unchanged by transport: discarding a bounded initial segment does not change eventuality, and translation permutes all bit labels.
-
-Every current Y at 0 necessarily satisfies E. Indeed a finite individual support S for Y implies that each of its rows is invariant under every permutation of B₀ fixing S ∩ B₀. Each row on B₀ is consequently finite or cofinite. This argument applies simultaneously to all future rows of Y and hence to all its residuals.
-
-At 1, however, choose an infinite coinfinite subset D of B₀. The et-table V with constant extension D at every row is admitted with empty supports, since H₁ fixes B₀ pointwise. It is rigid: all instances persist and every instance at every later row is the transport of a current instance, also at every reached site. Thus V satisfies the transported P but fails the transported E.
-
-Consequently every current P-instance necessarily satisfies E, yet P does not entail E. This is a failure of the no-extension clause, witnessed by an actual admitted test rather than by the external observation that V has no lift. Equivalently P ∧ ¬E is possibly instantiated although no current argument can possibly instantiate it. The same test refutes relational Barcan. Rigid Power fails at 0 and, by reflexivity, so does Necessary Rigid Power.
-
-The distinction between the two symmetry mechanisms is essential: the bit labels give comparable arrows and splitting, while the decreasing support groups release genuinely new individual subsets. The latter change is detectable with a parameterized higher-type test despite being invisible to every closed signature sentence.
+Choose an infinite coinfinite subset of $B_0$. Its constant table at $1$
+is admitted with empty supports since $H_1$ fixes $B_0$ pointwise.
+Identity transport on individuals gives exact images. But no finite
+subset of $B_0$ supports that table under $L$, since one may exchange
+a point in the subset chosen with a point outside it, avoiding any
+finite pin. Thus Rigid Power fails already at $0$.

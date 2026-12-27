@@ -57,4 +57,4 @@ At $V_n$ no vicinity exists. For a proposed true guard choose a higher priority 
 
 Every weakly inextensible relation at $V_n$ has finite extension. For distinct current tuples $b_m$ in an infinite extension choose priorities $k<i$ above the countably many relevant cutoffs of these tuples and the relation. Omit $b_m$ only at column $m$ of row $i$, with all other entries and the return coordinate full. A fixed raw tuple can shift at that row to $b_m$ for at most one $m$. A further shift at $k$ makes its result independent of $m$ and leaves all $b_m$ unchanged, comparing on a common large set of columns at $k$. Thus every fixed tuple passes necessarily but the inclusion fails. In particular no weakly inextensible spelling of the whole infinite scalar domain exists. Since these failures hold at every entrance, necessary Vicinity, Actuality and Weakly Inextensible Comprehension fail at $W$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

@@ -14,4 +14,4 @@ For the comparison use the propositions as the infinite base. At positive code n
 
 In particular the scalar codes themselves carry a Peano presentation at each main site. At negative the graphs of the displayed labels are mixed tests with local numerical variables. All local numerical graphs therefore transfer to them, and induction holds for every admitted predicate by B separation. Apply [the local Frege comparison](recurrent-worlds-with-disagreeing-arithmetic.html#comparing-the-peano-presentation-with-frege-arithmetic) with counting type t. This gives the local guard and both different arithmetic answers, refuting Necessity of Arithmetic. The Axiom of Infinity at t holds at positive.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

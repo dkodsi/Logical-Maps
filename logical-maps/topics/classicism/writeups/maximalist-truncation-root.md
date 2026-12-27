@@ -26,11 +26,9 @@ Put $g_n(d_j)=d_{\min(n,j)}$, fixing all remaining individuals, and put $g_\inft
 
 Recursively, a relational entity consists of a root extension table $U_n$ and a sequence $v_n$ of whole old entities of the same type. Each sequence is eventually equal to its value at $\infty$. Loop transport precomposes both indices by minimum; entrance transport selects $v_n$. Give original relational names constant loop tables and constant old coordinates.
 
-These domains satisfy the composition equations literally. Each fixed parameter transported by $g_n$ is eventually its original entity, and its entrance values eventually equal its $i_\infty$ value. For abstraction a finite assignment therefore stabilizes before the bound arguments are supplied, giving one stabilization bound for the entire extension. At entrances use the old term on the transported assignment. Application slices the loop table at the transported argument and uses old application in the old coordinate. These operations commute with reindexing by the composition equations. This verifies typed closure, including partial applications and quantification over the full target domains.
+Use the [minimum loop argument](return-series-clock.html#clock-construction) with the old column. The maps on individuals eventually fix each point, and the two stabilized columns ensure the same for every relational parameter. Loop rows are unrestricted apart from stabilization. Thus slicing, abstraction and quantification are closed, and the final-interval test gives ND-necessity of every truth.
 
-Every true proposition $p$ contains a final segment of loop indices including $\infty$. Take $q$ supported just on this segment, with bottom old coordinates. Its possibility region is exactly that segment: composition can only decrease the index, and old exits cannot return. Thus $q\land\Box(\Diamond q\to p)$ holds. Every truth is ND-necessary.
-
-Any coextension $Y$ of the universal individual property has $U_n=D$ at all sufficiently large finite indices. At one such $n$ take a test universal everywhere except for extension $g_nD$ at that loop. This is an admitted table containing every transported current individual. It omits $d_{n+1}$ there, so even $M(Y)$ fails.
+The same obstruction applies here to individuals. At each finite $n$, $g_n$ misses $d_{n+1}$ and a test omitting just that point at loop $n$ is eventually full with constant top old column. Hence even $M(Y)$ fails for every coextension of the universal individual property.
 
 ### Converging sections
 
@@ -40,9 +38,11 @@ Individuals are $D$ at $W$ and $D\times\{0,1\}$ at $V$. The map $k$ forgets the 
 
 A relational $W$-entity comprises an arbitrary current extension, an eventually constant sequence of $V$-extensions, and a whole old coordinate. A $V$-entity comprises an arbitrary current extension and a whole $W$-entity. Transport by $k$ projects to the latter; $h_n$ pairs the $n$th extension with the original $W$-entity. The old entrance projects to the old coordinate. Form the domains in order of argument types, taking $W$ before $V$ at each new type.
 
-Each fixed $W$-parameter has eventually identical $h_n$ images. The preceding uniform abstraction and slicing argument applies at $W$; at $V$ use the unrestricted current extension and the term on the $k$-transported assignment. The equations $kh_n=1_W$ verify reindexing, including the composites $h_nk$. Original relational names may have constant section tables; original individual names have bit zero on every section.
+Each fixed $W$-parameter has eventually identical $h_n$ images. The same stabilization argument applies at $W$. At $V$ use the unrestricted current extension and the term on the $k$-transported assignment. The equations $kh_n=1_W$ verify reindexing, including the composites $h_nk$. Original relational names may have constant section tables; original individual names have bit zero on every section.
 
-The proposition supported just on $1_W$ is a strongest truth. Suppose that $Y$ were an inextensible coextension of the universal individual property at $W$. A test universal except for extension $h_nD$ at section $n$ forces $U=E_{h_n}(Y)\subseteq h_nD$.
+The proposition $p$ supported just on $1_W$ is a strongest truth. In fact it gives Strong Actuality. The only arrow out of $V$ whose composite with $h_n$ is $1_W$ is $k$. Thus $h_np$ is supported just on $k$ and decides every proposition there. Transport through the old entrance gives bottom. This exhausts the arrows out of $W$ and proves the boxed condition on $p$. This strengthening is by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.
+
+Suppose that $Y$ were an inextensible coextension of the universal individual property at $W$. A test universal except for extension $h_nD$ at section $n$ forces $U=E_{h_n}(Y)\subseteq h_nD$.
 
 Now apply the successor matrix to $h_nY$ at $V$. Take a test with universal current extension and with $W$ coordinate universal except for current extension $kU$ at $W$. It contains every transport of $U$, including those along $h_mk$ and the old exits. The matrix forces $D\subseteq kU$. Since $k$ restricts to a bijection on $h_nD$, it follows that $U=h_nD$. These images do not eventually stabilize, a contradiction.
 

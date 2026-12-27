@@ -45,4 +45,4 @@ Now if Z is any rigid property with actual extension S at the selected generic, 
 
 Each failure at an exit refutes its corresponding necessitation at the source.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

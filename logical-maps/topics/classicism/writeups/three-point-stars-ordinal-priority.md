@@ -42,7 +42,7 @@ For a fixed priority, suppose inclusion fails on a large set of columns. In each
 
 Let P have weak rigidity and current extension U. Enlarge its finite pin S to contain s and close it under entire four-element blocks. For every ordinary map fixing S, its pointwise action carries U into U by weak persistence. We show e_v y=y for each tuple y in U and each v outside S.
 
-If v has a neighbour w, choose an isolated z above w outside S. If h(z)=w, v is absent from the image of h. Thus all tuples transported by such h, even after any priority move, are fixed by e_v. If y is not fixed, the tester omitting just y whenever h(z)=w accepts every transported tuple. But some such h fixes S, by sending all remaining unspecified points to s. There P still contains y. This contradicts weak inextensibility.
+For v with a neighbour w use the [edge test](paired-and-unpaired-priorities.html#the-edge-test). Choose an isolated z above w outside S. The map fixing S, sending z to w and all remaining points to s is descending and reflects edges since S is closed under blocks. Trigger the single-tuple omission on h(z)=w, a test pinned by z. This proves the assertion for v.
 
 If x outside S is isolated, use the star d,b,u of its own four-element block, which is disjoint from S. Choose an isolated z above u outside S. Call h eligible when it fixes S, sends z to d, and sends no point of the block of x to x or d. Eligibility has a finite pin. Inputs below x cannot go to x or d by descent, so only inputs above u can go to either. It is attained by fixing S, sending z to d and all other unspecified inputs to s. For any eligible h form f by changing every output x to b and every output d to u. Neither tip was in the original image, all altered inputs exceed u, and the new tips have no adjacent output because d has disappeared. Thus f is allowed and fixes S. The map j sending b to x, u to d, d to s and otherwise acting identically is also allowed. Its image omits both tips. We have
 
@@ -60,4 +60,4 @@ If U were infinite choose distinct tuples y(n) in it with such representatives. 
 
 For the two single-site cases this proves necessity as well. In the return constructions the isolated field and its failure of finiteness at the star site refute necessary Finite Inextensibility at the base. For necessary Finite Weak Rigidity the [separate diagonal at the base](descending-star-returns.html) supplies the remaining local assertion. These transfers use that the pure assertion at the star site has the same current truth at each entrance, independently of its index. This remains true for a cofinite entrance filter.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Common form for the different star sites by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Common form for the different star sites by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

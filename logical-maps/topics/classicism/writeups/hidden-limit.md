@@ -1,6 +1,6 @@
 # An endpoint seen differently after a shift
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 The use of singleton positions to test exact images is related to the [stationary entrance](stationary-entrance-successor.html) and [central chain entrance](central-entrance.html). Here there is only one site and all closed truths are necessary.
 
@@ -30,7 +30,7 @@ These conditions concern whole extensions. The first tail value can differ from 
 
 Transport preserves the conditions. At a finite-grade shift it translates the finite grades and leaves the $\omega+n$ grades and endpoint alone, apart from the stated min action on suffix grade zero. At $\omega+i$ it takes the finite suffixes to $\omega+i+n$, and all infinite suffixes to the endpoint. The endpoint gives a constant table. Moreover $a\mapsto aX$ satisfies the three conditions with values in **whole entities**. Within a grade, only suffix grade zero sees the starting decoration, by minimum with the suffix decoration, so the original finite partition there works. At large finite grades the entire finite suffix has the first tail value, and higher suffixes are independent of the starting grade. At sufficiently late $\omega+n$ every suffix gives $X(\Omega)$.
 
-Consequently the ordinary current clauses on shifted assignments give admissible term tables. This uses only the common finite partition and common two tail bounds of the free parameters, even when abstraction takes extensions over all local argument values. Current extensions are unrestricted, since constant tables work, so current singletons separate objects. Associativity gives the shift law for evaluation, then substitution, beta and eta. The classical clauses give H and an H-equivalence gives pointwise equality of the abstracted tables at every arrow, proving C. A box tests every arrow. Since the signature is fixed all closed truths are necessary.
+This verifies [pinning by observations](countably-pinned-one-hot-sections.html#pinning-by-observations). A test specifies the two bounds and the finite cuts on the earlier grades. Agreement persists under a common suffix, and fixing a prefix leaves another such test sufficient by the shift calculation. The tests separate parallel arrows, including the endpoint from any given earlier grade. Thus Appendix D applies, a box tests all arrows, and since the signature is fixed all closed truths are necessary.
 
 ## Failure of Tame Rigidity
 

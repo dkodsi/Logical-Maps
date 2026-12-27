@@ -1,6 +1,6 @@
 # Inextensibility and finiteness when 5-necessities are ND-necessary
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Assume locally that every 5-necessity is ND-necessary. We prove that every
 weakly inextensible relation has an inextensible coextension. This yields

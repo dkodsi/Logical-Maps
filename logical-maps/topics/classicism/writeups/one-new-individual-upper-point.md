@@ -24,7 +24,7 @@ The two arrow kinds out of $E$ and the three out of $O$ are the propositional at
 
 ## Missing-marker lemma {#missing-marker-lemma}
 
-*Common formulation by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026. The individual case is the [corrected old-and-new argument](symmetric-old-new-individuals.html). The section case below is the argument of [Sections and projection](finite-support-sections-and-projection.html).*
+*Common formulation by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. The individual case is the [corrected old-and-new argument](symmetric-old-new-individuals.html). The section case below is the argument of [Sections and projection](finite-support-sections-and-projection.html).*
 
 Suppose $V\xrightarrow{i}W\xrightarrow{m}D$ are arrows in a table model where transport precomposes rows and entailment is rowwise inclusion. Say that a tester $T$ **accepts** a set $A$ of tuples at $V$ if $f[A]\subseteq T_f$ at every arrow out of $V$.
 

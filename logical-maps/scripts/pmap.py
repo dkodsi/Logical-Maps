@@ -3899,6 +3899,13 @@ def _writeup_xrefs(md: str, data: dict, bg: dict) -> str:
     return _CROSS_REF_TEXT.sub(link, md)
 
 
+def _argument_writeups(data: dict) -> dict:
+    """Include member arguments that apply only in a generated variant."""
+    return {a["writeup"]: {"id": a["writeup"]}
+            for key in ("model_sources", "groups", "models") for rec in data.get(key, [])
+            for _, a in _arguments(rec) if isinstance(a, dict) and a.get("writeup")}
+
+
 def render_writeups(topic_id: str, data: dict, outdir: Path) -> dict:
     """Write build/<topic>/writeups/<id>.{md,html}; return {id: {md, html, handwritten}}."""
     from html import escape
@@ -3907,8 +3914,7 @@ def render_writeups(topic_id: str, data: dict, outdir: Path) -> dict:
     src = TOPICS / topic_id / "writeups"
     files = {}
     # A write-up an argument names need not belong to a record of its own; it is published too.
-    named = {a["writeup"]: {"id": a["writeup"]} for s in data.get("model_sources", []) + data.get("groups", []) for _, a in _arguments(s)
-             if isinstance(a, dict) and a.get("writeup")}
+    named = _argument_writeups(data)
     # So is one a Background item links to.
     bg = load_background(TOPICS / topic_id, data["topic"])
     for i in bg["items"]:
@@ -4213,7 +4219,7 @@ def _viewer_json(viewer_payload: dict) -> str:
             row[:] = [row[i] for i in order]
             while row and row[-1] is None:
                 row.pop()
-    # Generated variants often repeat long condition proofs and change histories.
+    # Generated variants often repeat condition proofs, histories and notes.
     # Copy on write: compact_viewer_payload can still share the original records.
     models = list(viewer_payload.get("models") or [])
     bases = {m["id"]: m for m in models if not m.get("variant_of")}
@@ -4221,7 +4227,7 @@ def _viewer_json(viewer_payload: dict) -> str:
         base = bases.get(model.get("variant_of"))
         if base is None:
             continue
-        fields = [k for k in ("meets", "history") if model.get(k) and model[k] == base.get(k)]
+        fields = [k for k in ("meets", "history", "notes") if model.get(k) and model[k] == base.get(k)]
         if fields:
             variant = dict(model, inherited_fields=fields)
             for k in fields:
@@ -6423,6 +6429,12 @@ def _selftest_groups():
     assert variant_label(gen, mem, vs[2]) == ("sigma-atom-size-one", "Σ atom; one thing")
     v = expand_member(mem, {"g": gen}, vs[0])
     assert v["definition"] == "Arrows: the truncations. One. Σ is top." and [a.get("id") for a in v["arguments"]] == ["always", "top", "either", "perturbed"]
+    # A proof can be named only by a member argument at a nondefault size.
+    special = {**mem, "arguments": [{"text": "Small case.", "writeup": "small-case", "when": {"size": "one"}}]}
+    source = expand_member(special, {"g": gen})
+    variant = expand_member(special, {"g": gen}, vs[0])
+    assert "small-case" not in _argument_writeups({"model_sources": [source]})
+    assert "small-case" in _argument_writeups({"model_sources": [source], "models": [source, variant]})
     prose = {**mem, "settings": {"monoid": "x", "sigma": {"text": "Σ is mine."}}}
     assert [a.get("text") for a in expand_member(prose, {"g": gen})["arguments"]][:2] == ["Own.", "Own prose."]
     assert len(member_variants(prose, gen)) == 5, "the member's own prose stays one of its choices"

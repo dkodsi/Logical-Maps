@@ -12,13 +12,15 @@ Use the **external** Stone space $X=\operatorname{Ult}(L)$. The group acts on ul
 
 ## The action model
 
-Adjoin a root with its identity as sole loop, one entrance to $K$, and one entrance to a full one-world, single-individual hierarchy for each $x\in X$. The old entrance is the identity on individuals $J$; every sink entrance maps individuals to its one individual. All proper arrows include their old postcomposites. At a root relational type take three independent coordinates:
+The [version with infinite terminals](supported-infinite-stone-terminals.html) uses the same construction. There is one optional old component $K$. Fix the root individuals $J$ with their labels and pairs before forming $L$. Use the full hierarchy at each terminal, the same everywhere, and send the root individuals to a single distinguished individual there.
+
+Adjoin a root with its identity as sole loop, one entrance to $K$ if present, and one to each terminal $x\in X$. In the descriptor example the entrance to $K$ is the identity on $J$ and the terminals have one individual. All proper arrows include their old postcomposites. At a root relational type choose independently:
 
 - any finitely supported actual tuple extension;
-- any whole entity at $K$;
+- any whole entity at $K$ if present;
 - any locally constant map $X\to D^{\rm leaf}_\tau$.
 
-Each fixed sink type is finite. A section into it therefore has finitely many clopen fibres, whose union of supports supports the whole section. The group action on old values is inherited from $K$, and on the sink family it permutes the sink objects. Thus all root entities have finite support. Give the public names their old coordinates, invariant actual extensions and homogeneous sink values. Term closure at the current identity follows by equivariance. At the old entrance use full old evaluation. At a sink all parameters are constant on a common clopen neighbourhood, so the whole resulting section is locally constant even for abstraction and quantification. The construction is a C action model. The entrance preserving individuals transfers signature Possibility+ by composition.
+A locally constant section on the compact space $X$ has finite image even for an infinite discrete codomain. Its finitely many clopen fibres have a common finite support, which supports the section. The group action on old values is inherited from $K$, and on the sink family it permutes the sink objects. Thus all root entities have finite support. Give the public names their old coordinates, invariant actual extensions and homogeneous sink values. Term closure at the current identity follows by equivariance. At the old entrance use full old evaluation. At a sink all parameters are constant on a common clopen neighbourhood, so the whole resulting section is locally constant even for abstraction and quantification. The construction is a C action model. When $K$ is present, its entrance preserves individuals and transfers signature Possibility+ by composition.
 
 ## The ordinal bound and revised smallness
 
@@ -26,13 +28,15 @@ Let $\rho=(eet)(et)t$ be the type of the inexact ordinal entities and $H$ the ro
 $$
  |H|\le 2^{|\mathcal P(J^2)\times\mathcal P(J)|}\cdot |D_\rho(K)|\cdot |D^{\rm leaf}_\rho|.
 $$
-All factors were fixed before choosing $\mu$.
+All factors were fixed before choosing $\mu$. Omit the old factor here and in the proposition order when $K$ is absent.
 
 Every member of $H$ is also fixed by all of $G$. The collection of globally fixed ordinal-type entities is an invariant actual extension. Zero is fixed and successor sends a fixed input to a fixed output. If $Y$ is rigid and each current member is fixed, $gY$ and $Y$ are weakly rigid and currently coextensive for every $g$. Two such relations are equal: by weak persistence the second necessarily contains every current member of the first, so weak inextensibility entails inclusion, and conversely. Thus $Y$ is fixed, and so is its limit. Ordinal induction gives the assertion. This fixedness matters because the injection in the smallness definition must be an available graph.
 
 The root is fixed, all supported current relations are admitted, and the ordinal benchmark is pointwise fixed and smaller than $\mu$. The proposition order is $\mathbf 2\times D_t(K)\times L$. Thus the [supported interval argument](diagonal-tails-with-maximalist-exits.html#supported-boolean-intervals) gives Mathematical Possibilism at every carrier type, including for algebras complete only for supported families.
 
 ## Rigidity, powers and choice
+
+Here we use the descriptor component and singleton terminals.
 
 For a weakly rigid outer bound $E$ with current tuple set $U$, its old coordinate $f$ is weakly rigid at $K$ and $f$ has exactly the projected extension $\pi(U)$. Indeed this image has finite support, so the old tester with precisely that actual extension and top old trace is available at $K$. In the outer model use this old tester with top elsewhere. Weak persistence of $E$ gives $\pi(U)\subseteq f_{\rm cur}$ and weak inextensibility gives the reverse. For any old tester necessary on $f_{\rm cur}$, give an outer tester that old value and top elsewhere; the original weak inextensibility forces $f$ below it. Weak persistence survives to the old entrance because a weakly rigid bound is necessarily weakly persistent (apply inextensibility to the test $a\mapsto\Box E(a)$). At $K$ weakly rigid bounds are fully rigid, with both powers fully rigid. All the leaves are extensionalist sinks. Hence $E$ is fully rigid.
 

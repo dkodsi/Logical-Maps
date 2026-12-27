@@ -6,7 +6,7 @@ In ZFC, let H be the abelian group of finite-support rational sequences indexed 
 
 Take the same countably infinite individual set at both objects, with identity transport. At o take the ordinary full type hierarchy. At w a relation of type σ₁…σ_d t has a table of extensions on the whole w argument domains, one row at each delay, plus an independent extension on the o argument domains. Require that for some n the delay table depends only on the coset modulo K_n. This is one n for the whole table. For d=0 extensions are bits. Loops shift rows by addition, preserving the exit row. The exit takes the o extension. Nonlogical names may be chosen constant, with relation names top.
 
-At w delays congruent modulo a common K_n for given parameters transport the entire parameters identically, including all continuation rows. Thus an abstract has an allowed table when computed using the transported parameters with all local arguments, and similarly for residual arguments in an application. The exit uses the corresponding terminal calculation. Composition gives substitution, beta and eta row by row. Truth reads the identity row and quantifiers range over all local objects. All current extensions occur by constant tables, so identity tests separate entire entities. This gives H, and a provable equivalence agrees at every row with every tuple of arguments, giving C by Logical Equivalence. Box tests every arrow.
+These are [pins](countably-pinned-one-hot-sections.html#pinning-by-observations). The coset tests refine by increasing $n$ and separate delays since $\bigcap_n K_n=\{0\}$. Adding the same delay preserves agreement on either side. The terminal is distinguished by its destination. Thus Appendix D applies and a box tests all arrows.
 
 ## Verdicts
 
@@ -16,4 +16,4 @@ At w let p be any truth of bound n. Use as its two-hat guard q the proposition o
 
 In contrast let p test K_0, again false at the exit. For any true r take its bound m and the m-th unit vector e_m. At e_m/2 the proposition p fails while another such delay gives r, since e_m belongs to K_m. So p is not ND-necessary.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

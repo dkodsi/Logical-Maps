@@ -9,11 +9,11 @@ In both evaluate at the singleton R. Use the signature with one constant at t in
 
 ## Paths
 
-At R use the ordinal state systems of [the ordinal descent construction](ordinal-descent-over-exits.html) without exits. At D and L use the ordinary (two-valued) finite-pin and discrete hidden-limit actions described in [the construction with two Boolean exits](cohen-priority-two-ordinary-frames.html). Each ordered pair of distinct sites has a mandatory switch, sending every individual to the distinguished zero of the destination. Between switches take arbitrary finite local paths with the usual local word laws. At R the two laws are conditions on states, with no universal reduction of words assumed. Every finite string of switches is allowed.
+At R use the ordinal state systems of [descending ordinal states](ordinal-resets.html) without markers or terminal exits. At D and L use the ordinary (two-valued) finite-pin and discrete hidden-limit actions described in [the construction with two Boolean exits](cohen-priority-two-ordinary-frames.html). Each ordered pair of distinct sites has a mandatory switch, sending every individual to the distinguished zero of the destination. Between switches take arbitrary finite local paths with the usual local word laws. At R the two laws are conditions on states, with no universal reduction of words assumed. Every finite string of switches is allowed.
 
 At each relation type a raw table assigns an arbitrary current extension on the destination tuple domains to each finite path. Apply a local condition starting at the empty path and just after each switch. The output to which the local condition applies consists of the extension **and the whole raw continuation table after each possible next switch**.
 
-1. At R this decorated output must be produced on local words by a deterministic system satisfying the two countable-ordinal state laws of [the ordinal descent construction](ordinal-descent-over-exits.html).
+1. At R this decorated output must be produced on local words by a deterministic system satisfying laws 2 and 3 of [descending ordinal states](ordinal-resets.html), with empty cores and identity cut.
 2. At D the output at local arrow h depends only on h restricted to a fixed finite pin. At L the output is eventually constant along the finite grades and eventually equal to the endpoint on the ω+j grades. Local words at these sites act by their composites.
 
 This is a condition on functions on finite paths, with no circular domain definition. The continuation tables are restrictions of the same function. The conditions are preserved by restarting at any local word. In particular the *whole residual table* after a local arrow is constant over its pin class in D, and has the two required eventually constant tails in L. For L this follows by separately inspecting the possible grades of the suffix, as in [hidden limit](hidden-limit.html). At R one restarts the witnessing state system.
@@ -26,7 +26,7 @@ At each path compute ordinary current application and abstraction on the paramet
 
 Every closed sentence with the fixed top constant has current truth depending only on destination. From every destination there is a mandatory return to the original site if needed, so signature B holds. Choose a well-order separately at each site at any given type and display it by destination. This gives Modal Well-Ordering. Finiteness is ordinary at every site by unrestricted current extensions. All Frege numbers are standard by the inductive predicate of the standard numeral orbit. Each site can reach the natural individual carrier by a mandatory switch or identity, and each standard numeral is closed and hence still the same numeral there. Thus necessary Potential Infinity at e holds, although even the two-individual instance fails currently.
 
-At every R site the diagonal proof of Finite Weak Inextensibility in [the ordinal descent construction](ordinal-descent-over-exits.html) applies verbatim. After a first switch the tester is permanently full. For an infinite current relation choose all the needed heights at the initial R segment only. Two hits still contradict the lower H comparison for the two whole suffix classes, and the first omissions still witness noninclusion. Every R site has Atomlessness by the two mandatory fresh J moves above the initial height. They leave all switch continuations unchanged. The separating scalar makes the two results permanently true and false respectively, including after every switch. In the two-R version these same two pure laws hold necessarily.
+At every R site §5 of [descending ordinal states](ordinal-resets.html) gives Finite Weak Inextensibility and Atomlessness. Only the initial R segment needs a height bound. After a switch the omission test is permanently full. In the two-R version both pure laws therefore hold necessarily.
 
 ## The D and L failures
 
@@ -38,4 +38,4 @@ In particular F is infinite rigid locally. Moreover every local D arrow leaves t
 
 The switch always collapses the old infinite rigid field before it returns to R. This is essential for compatibility with Finite Weak Inextensibility at R.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

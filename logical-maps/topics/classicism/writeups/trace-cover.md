@@ -1,10 +1,33 @@
 # A cover by isolated observations of a settling component
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Both versions satisfy Strong Atomicity at every relational type, necessary Grz, Second-Order Analytic Necessitism, Arithmetic Necessitism, Modal Well-Ordering and necessary Inextensible Comprehension. Nevertheless Atomicity and BF at $t$ each fail at an accessible site. The first version has Barcan locally at every type and the second refutes even local BF at $t$.
 
-The source technique is the map's *Sequence covers of a pair and a fork*. Here the component reached at a non-isolated position may have many nonconstant scalar profiles, yet the designated observations admit only constant images there. This produces non-selfhood for scalar atoms as well as for higher types.
+## Sequence covers
+
+The [periodic entrance](sequence-cover-of-periodic-integer-entrance.html) and [pair and fork](sequence-covers-of-a-pair-and-a-fork.html) freely copy an old observation. The same construction allows the observation to vary with the index, the copies to be related by an action, and paths to return to the source.
+
+Write $kh$ for $h$ followed by $k$. For each family of parallel observations $b_n,a_n$ require
+$$
+ b_n h X = a_n h X\qquad\text{for all sufficiently large }n
+$$
+at every prescribed history $h$ reaching their source. Here $X$ is one entity. Equality is of **whole target values**. In a free cover $a_n$ is a fixed old projection following the first entrance. In the model below $a_n$ samples a locally constant family. In a returning fan we impose the rule after every history, so precomposing a table preserves the rule.
+
+**Closure.** Once the target clauses for terms commute with transport, this rule is preserved by term formation. For fixed $h$ take the union of the exceptional sets of the finitely many parameters, including names. The resulting assignments agree even at every continuation. Thus an abstraction agrees on all local tuples, including fresh arguments. No common bound for the exceptions of those arguments is needed.
+
+**Isolating a row.** Suppose a limit step $a$ in a path can be replaced by $b_n$ without changing the transported value up to and including that step. It suffices that $a_n h X=a h X$ for arbitrarily late $n$. The remaining path then gives exactly the old row. If each replacement reduces the number of limit steps, every occupied row can be reproduced on a path $w$ with none. To obtain Strong Atomicity check two facts for these paths.
+
+* A single tuple in that one row, empty elsewhere, is admitted.
+* For each prefix $h$ there is at most one arrow $k$ with $kh=w$.
+
+Indeed every transport of the singleton has at most one occupied row and one tuple there. It therefore entails any given relation or its complement. For independent copies with symmetries one can instead install a strong atom of the target in a single free coordinate. The coordinate order gives an atom at the root, and further images are bottom or images of that target atom.
+
+**Barcan.** For a tester missing a tuple at a limit, apply replacement to the tester itself. If at the resulting observation every argument lifts, an original tuple already fails somewhere. This proves Barcan when it covers every possible miss. The singleton check alone does not give this lifting, as the gap version shows.
+
+## The settling component
+
+Here the comparison values are constant sequences, although the target also admits nonconstant ones.
 
 ## Sites and profiles
 
@@ -20,13 +43,11 @@ Use the same individual domain $D$ of cardinality continuum throughout and ident
 Use the corresponding arrows to $S$ and separately to $K$ at every $n$. Include postcomposites and identities. For example, following the $n$th arrow to $K$ by a shift takes the suffix of the actual sequence $Y_n$, even at exceptional $n$.
 * In the **gap version** add a site $A$ with an arbitrary actual extension and a single unrestricted $K$ value as the exit. Add an arrow $R\to A$ and require for root values that the indicated $A$ exit be a constant $\widehat B$. Add to the root data another sequence of whole $K$ values $Z_n$, with arrows to them, requiring $Z_n=\widehat B$ except at finitely many $n$. The $A$ actual extension and $B$ are arbitrary, independently of the $S$ data.
 
-Take uniform names, for example one fixed individual and top relations. At $K$ assign to a term the extension obtained by the ordinary current clauses on each shifted assignment. After the finite list of parameters stabilizes under suffixes, all the computations agree, including on entire extensions of abstractions. On constant parameters the term likewise has constant value. At $S$ this makes all the $K$ images constant with the required locally constant dependence, by a common finite clopen partition for the parameters. At $R$ use the same construction with whole $S$ and $K$ terms. Outside the finite union of exceptions the parameters coincide in whole value on the two required $K$ observations, so the term does as well. The $A$ entrance in the gap version is handled in the same way. Thus terms, including application and abstraction on all local bound arguments, are admitted and commute with transport. Substitution, beta and eta follow rowwise. Current extensions are unrestricted and singleton predicates separate distinct objects. Distinct entities differ on an observed extension. The usual local classical clauses give H and H-equivalences at every observed assignment give Logical Equivalence, proving C.
+Take uniform names, for example one fixed individual and top relations. At $K$ assign to a term the extension obtained by the ordinary current clauses on each shifted assignment. After the finite list of parameters stabilizes under suffixes, all the computations agree, including on entire extensions of abstractions. On constant parameters the term likewise has constant value. At $S$ this makes all the $K$ images constant with the required locally constant dependence, by a common finite clopen partition for the parameters. At $R$ use the same construction with whole $S$ and $K$ terms. The sequence rule above applies at both sets of $K$ observations. The $A$ entrance in the gap version is handled in the same way. Thus terms, including application and abstraction on all local bound arguments, are admitted and commute with transport. Substitution, beta and eta follow rowwise. Current extensions are unrestricted and singleton predicates separate distinct objects. Distinct entities differ on an observed extension. The usual local classical clauses give H and H-equivalences at every observed assignment give Logical Equivalence, proving C.
 
 ## Strong Atomicity at the root
 
-Necessary inclusion is inclusion at every displayed extension coordinate. In particular a singleton tuple confined to the current root is strong. A singleton confined to the actual row of $S$, or to the actual row of $A$ when present, is strong too, since after its one entrance it is current-only and then vanishes. Another strong atom is a singleton tuple confined to one time in just one $Y_n$ or $Z_n$. This is an allowed finite exception. Once observed, its suffixes are bottom or singletons at one time, which are atoms by the full freedom at a specified time at $K$.
-
-These atoms are dense. The only remaining data of a nonzero relation could be an occupied row in $f_X$ or in $B$. In the first case infinitely many $d_n$ encounter that row by local constancy, and in the second case the row repeats along the second sequence. Either gives an occupied exact coordinate where a singleton can be put below the given relation. This proves Strong Atomicity at every relational type.
+The rows to isolate are the actual rows at $R,S$ and, when present, $A$, and each time in each separate $Y_n$ or $Z_n$. Singletons there are allowed by current freedom or one finite exception. A remainder is unique because the separate entrances are independent and the remaining time is determined by subtraction. For an occupied row via $S$, local constancy gives the same whole $K$ value at arbitrarily late $d_n$. Via $A$ the comparison value is always $\widehat B$. Thus the sequence-cover argument gives Strong Atomicity throughout the root types.
 
 At $S$ the scalar with only the $*$ bit true is an atom. At the corresponding entrance to $K$ it becomes the top sequence, which is currently true and not an atom. Thus this atom is not a self-atom. The nonzero scalar supported on the Cantor component has no atom below, since every nonempty clopen subset there splits. This gives the two required failures at the same $S$.
 

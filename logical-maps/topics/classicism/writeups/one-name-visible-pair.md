@@ -145,4 +145,4 @@ self-atoms are strong. At $l$ all propositional self-atoms are singletons
 and remain so under translation. This proves the necessary scalar principle,
 and [[necessary-self-atoms-are-strong-atoms-t-implies-necessary-self-atoms-are-strong-atoms-r|its relational form]] follows.
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

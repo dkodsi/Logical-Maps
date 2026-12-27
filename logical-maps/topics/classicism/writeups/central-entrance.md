@@ -1,6 +1,6 @@
 # An entrance along a central chain
 
-Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+Construction and initial argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. Further arguments and exposition by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 This adapts the [stationary entrance](stationary-entrance-successor.html) of GPT-6 Astra (OpenAI), prompted by Daniel Kodsi. The test with even singleton positions adapts the Rigid Power argument there by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr.
 
@@ -14,7 +14,9 @@ At the terminal object $s$ a relation has arbitrary extensions at all $k\in M$ o
 
 ### Terms, order and modal tests
 
-Each tuple of free parameters at $r$ has a common settling bound $N$. At $h_{c^N}$ its entire image is fixed by every subsequent arrow. Applying the ordinary current term clauses to shifted parameters therefore produces a permitted table, including for an abstraction over all local arguments. At $s$ the tables are unrestricted. Composition gives transport and substitution, and slicing and assembling rows give beta and eta. Current singletons distinguish entities, and agreement of extensions at every observation is literal identity. Thus H-equivalent bodies yield equal abstractions, verifying C.
+The [projection lemma](indistinguishable-pairs-at-an-exit.html#restricting-a-projection)
+applies. Any larger settling bound still works since the value at the
+given bound is fixed under every subsequent move.
 
 For source propositions it suffices to compare the current bit and the bits at $h_{c^n}$. The ideal repeats the eventual bit. These positions are linearly ordered by reachability, and an ideal observation is reachable from every power. In particular incompatible future possibilities cannot arise by branching into the ideal, since every source bit is then fixed. This gives .3 at $r$. At $s$ the two left ideals $Mu$ and $Mv$ are disjoint. The proposition supported on the first can settle either way, refuting necessary .2 at $r$.
 

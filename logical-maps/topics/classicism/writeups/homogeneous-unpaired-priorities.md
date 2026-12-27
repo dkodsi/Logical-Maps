@@ -1,6 +1,6 @@
 # Homogeneous priorities with paired and unpaired individuals
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 In ZFC there is one model of C with necessary Boolean Completeness at
 $t$, necessary Finite Weak Rigidity at every relational type, and an
@@ -161,15 +161,7 @@ $U$ by weak persistence. We show that such maps actually fix each
 member, adapting Section 4 of *Paired and unpaired priorities*.
 
 Write $d_b$ for deletion of $b$ to $s$, fixing all other points.
-For paired $b\notin S$ choose $z\in E\setminus S$. Use the tester
-which, when $h(z)$ is paired with $m$, accepts just the tuples fixed
-by $d_m$, and otherwise accepts everything. This is independent of
-priority, pinned by $z$ and target equivariant since the deletions
-conjugate under permutations. All transported tuples pass because
-$d_m h=h$ in the tested case. Hence $P$ is included in the tester.
-Use the map fixing $S$ and sending $z$ to the mate of $b$, with all
-other points outside $S$ sent to $s$. At the empty row this shows
-$d_b y=y$ for every $y\in U$.
+Use the equivariant form of the [edge test](paired-and-unpaired-priorities.html#the-edge-test). For $z\in E\setminus S$ and $h(z)$ paired with $m$, accept exactly the tuples fixed by $d_m$. Accept all tuples otherwise. This tester has pin $\{z\}$ and respects target permutations since the deletions conjugate under permutations. To obtain $m=b$ for any paired $b\notin S$, fix $S$, send $z$ to the mate of $b$ and the remaining points outside $S$ to $s$.
 
 For unpaired $x\notin S$ take a pin of $y$ enlarged by $S,x$. Send
 $x$ to a fresh paired $b$, fix the remaining pin and send all other

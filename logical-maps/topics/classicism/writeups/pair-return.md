@@ -24,4 +24,4 @@ The R property full in the current and S rows with the extra pair in every K row
 
 The finiteness signs at R are local. At K take the property of unary relations on individuals with return bottom. Use the returning predicate expressing equality to bottom. This is infinite since the local extension of the unary relation can vary freely. Its image at every later row is precisely the singleton of bottom. The resulting table is rigid by the exact image test. Hence the four necessary finiteness bounds fail.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

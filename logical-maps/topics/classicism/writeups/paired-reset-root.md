@@ -24,4 +24,4 @@ At V let the proposition fail just on ordinary moves to W. Fixation of the singl
 
 An independent check covered the reset interpretation, guards and modal failures, rigid copies and analysis, and the ordinary-to-reset step and lifting through noninjective resets for the two power principles.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

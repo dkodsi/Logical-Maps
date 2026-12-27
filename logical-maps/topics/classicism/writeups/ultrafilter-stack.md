@@ -11,6 +11,10 @@ The change that gives atoms is to use one fixed free ultrafilter $U$ on
 $\omega$ instead of cofinite agreement. We give the direct interpretation of
 C, including how to use representatives at an entrance.
 
+The retraction also has a [complete atomless quotient](#a-complete-atomless-quotient).
+The interpretation and Functional Choice use only the filter laws.
+The proofs of atomicity and the two finite bounds use the free ultrafilter.
+
 ## Raw tables
 
 In the stack there is one kind of point. Symbols $H_n$ for $n\in\omega$
@@ -155,58 +159,39 @@ at all types is necessary.
 
 ## Finiteness at a point with entrances
 
-Work at the unique kind of the stack or at $r$ in the retraction.
-Let $F$ have infinite current extension $E$ and write $G_n=F(H_n)$,
-using a raw representative. Choose distinct tuples $x_k\in E$ for
-$k\in\omega$. In either of the following cases, for every fixed $k$,
-$$
- C_k=\{n:x_k\in j[G_n]\}\in U.
-$$
-
-* If $F$ is weakly persistent, $\Box F[x_k]$ places the shift of $x_k$
-  in $G_n$ for $U$-many $n$, and it returns to $x_k$.
-* If $F$ is inextensible, $[F_{H_n}]$ is weakly inextensible for
-  $U$-many $n$. For each such $n$, necessarily $E\subseteq j[G_n]$
-  in the metatheoretic sense. Indeed, if $y\in E$ is missing from
-  that image, take at the entrance kind a tester full except for
-  omitting $y$ at the reduced word $R$. Every tuple in $G_n$ passes
-  necessarily, since its shift at every word reducing to $R$ is its
-  return. But after $R$ the shifted $F$ is the original $F$, which
-  contains $y$, so the required necessary inclusion fails.
-
-For $n\in C_0$ put $k(n)=\max\{k\le n:n\in C_k\}$. This tends to
-infinity modulo $U$, since $C_0\cap C_k\cap\{n:n\ge k\}$ is large
-for each fixed $k$. Choose $b_n\in G_n$ returning to $x_{k(n)}$.
-The tester $Y$ from the starting kind is full except at reduced
-words $H_n$ for $n\in C_0$, where it omits just $b_n$. Every fixed
-current tuple $a$ passes necessarily. In fact a failure at such a
-word implies $a=x_{k(n)}$ by returning, and these indices form a
-$U$-small set. In the stack discard those first entrances in layer
-zero and use the broad tree construction above. In the retraction
-exclude those indices on every entrance from $r$. This handles
-words with cancellations as well.
-
-But $F\le Y$ fails already at the first entrance on a $U$-large set,
-since there $b_n$ witnesses failure. Thus in either case $F$ is not
-weakly inextensible. No infinite $E$ can belong to an inextensible
-or a weakly rigid $F$. This proves both finiteness principles at
-the starting kind. In the stack they are necessary since there is
+Apply the [two finite bounds](return-series-forecasts.html#the-two-finite-bounds) at the unique kind of the stack or at $r$ in the retraction. The first entrances $H_n$ give $P=1$, since $H_n R$ cancels. The required tester on return can omit a tuple at exactly the reduced word $R$. Every path reducing to this word acts on tuples just by return. The other tester omits one tuple at each selected reduced word $H_n$ and is full elsewhere. In the stack discard the negligible set of offending first indices in layer zero and use the broad tree construction above. In the retraction exclude those indices on every entrance from $r$. This covers words with cancellations. Thus both finite bounds apply here. In the stack they are necessary since there is
 only one kind. The retraction argument for these principles is local
 at $r$. Finitude fails in the stack by the propositions, and in the
 retraction by the individuals.
 
 ## Functional Choice at the root of the retraction
 
-Select one whole output for each actual input tuple of a serial relation
-and fix representatives of the inputs and outputs. Give the operation
-the chosen current sections. At $H_n$ prescribe, on the shifted input,
-the corresponding entrance extension of its chosen output. The return
-recovers the original input at every $n$, so these prescriptions never
-conflict. Use empty sections on the remaining inputs. The words
-$\epsilon,H_n$ exhaust the root normal forms, so applying the operation
-recovers each chosen output as a whole entity. We used the representatives
-only to construct the operation. The interpretation of application itself
-is independent of that choice.
+Use the [section argument](reduced-power-retraction.html#functional-choice) with the return as decoder. The root normal forms are $\epsilon,H_i$. The return recovers each fixed input at every index on representatives, and the required rows are unrestricted. The filter laws suffice.
+
+### A complete atomless quotient
+
+For the plain retraction take a common singleton domain of individuals
+and replace $U$ by **any proper filter** on a nonempty set $I$.
+Agreement on a broad tree is still preserved by finite intersections and passage
+to the continuations of a retained word. These are the only filter
+steps in the interpretation above. The same prescription by sections
+gives Functional Choice, since each individual input is recovered
+exactly by the return. Use the sole individual and the top relations for names.
+
+Let $L$ be any nontrivial complete Boolean algebra. By the
+[Boolean quotient construction](universal-boolean-retraction.html#the-boolean-quotient)
+take a surjective Boolean homomorphism $\pi:\mathcal P(I)\to L$,
+where $I$ is its Stone space. Take $\pi^{-1}(1)$ as the filter. For
+propositions, equality on a large set now means equality of the
+$\pi$-images of the sets of true entrance indices. The root has its own
+bit and this quotient. The site has one more bit and the entire root
+value on return. Thus their orders are respectively
+$\mathbf 2\times L$ and $\mathbf 2\times\mathbf 2\times L$.
+Both admit all joins, so propositional Boolean Completeness is necessary.
+Taking $L$ to be the regular opens of Cantor space gives a nonzero
+interval below $(0,1)$ with no atoms at the root.
+
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.
 
 ## An infinite rigid property at the site of the retraction
 
@@ -313,7 +298,7 @@ since $H_jR=JR=R$, and the next return tests exactly $X$. Thus
 membership and its complement both persist, including after repeated
 excursions.
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 26 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 26 December 2026.
 
 ## Symmetries of the two-level construction
 

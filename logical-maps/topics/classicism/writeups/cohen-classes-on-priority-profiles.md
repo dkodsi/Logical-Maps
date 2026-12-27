@@ -1,6 +1,6 @@
 # Cohen classes on profiles with returns
 
-OpenAI Codex, prompted by Daniel Kodsi, combining the priority and exit constructions of OpenAI Codex and the arithmetic omissions of GPT-6.3 Astra (OpenAI), 24–25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24–25 December 2026. This combines the priority and exit constructions with the arithmetic omissions.
 
 We vary the return rules over a single labelled partition. A new class escapes the support of any proposed real structure. Thus both Analytic Necessitisms hold at all types in every version. At $t$ the full number field survives but its rigidity can fail. The priority versions give a test against **every** infinite relation. A compulsory return to the original entity suffices instead for necessary distinctions, and free exits let the names realize witness diagrams.
 

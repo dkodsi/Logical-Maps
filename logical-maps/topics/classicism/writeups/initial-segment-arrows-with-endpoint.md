@@ -1,49 +1,207 @@
-# Initial-segment arrows and Boolean Completeness
+# Initial segments and the marked point
 
-With an extra endpoint at the second object, countable lists can be merged in the order of their target images. This gives completeness for relational types and separates 5-necessity from two hats under necessary .3.
+A point beyond a finite list can protect every member of the list without
+protecting all points at once. We use this twice, with two different ways
+of seeing where an initial segment ends.
 
-Work in ZFC. Take I as in [symmetric paired sites with dense cuts](dense-paired-cuts.html): countable strictly separated cuts (including one-sided cuts) are realized, and countable partial order isomorphisms extend to automorphisms. The construction of I there requires no additional set-theoretic hypothesis.
+| What a move records | What this gives at both objects |
+|---|---|
+| Images on an initial domain | Boolean Completeness and Weakly Inextensible Comprehension at all relational types |
+| A bijection and a cutoff | Atomicity at all relational types and Boolean Completeness at $t$ |
 
-## Sites and arrows
+Both give necessary .3. At $W$ two hats imply ND-necessity, but 5-necessity
+exceeds two hats and Inextensible Comprehension fails. The difference in
+the range of Boolean Completeness is essential.
 
-Use two objects W and V with site orders I and I+{m}, respectively, where m is greatest. An arrow is a partial strictly increasing map whose domain is an initial segment, possibly empty or full. Compose partial maps ordinarily. These arrows compose because the inverse image of an initial segment under an increasing map is initial in its domain. Symmetries are all order automorphisms.
+## Moves
 
-A countable prescription extends to an arrow provided the prescribed defined inputs precede the prescribed undefined inputs and the defined matches are strictly increasing. Indeed, take the downward closure of the prescribed defined inputs as domain. For ordinary-to-ordinary matches use homogeneity of I. If the last match involves an endpoint, handle it separately: extend the lower matches by an automorphism on I, adding an ordinary cut match above the lower matches and below the last match on both sides where applicable, and restrict the resulting map below that cut. Fill any remaining interval below the last input by an increasing embedding into the remaining target interval. More simply, for the endpoint case insert a fresh ordinary surrogate for each endpoint involved, above all the other prescribed positions on its side. Extend the ordinary matches including the surrogate match by homogeneity. If the source endpoint itself is prescribed defined, embed its entire ordinary predecessor order into the target segment below its prescribed image, respecting the lower matches: choose an ordinary source cut above all lower matches, match it to a target cut below that image, and embed the remaining source tail into the intervening target interval. For this last embedding one may take I to be interval-universal, as justified next.
+Use two objects $W,V$ and rational positions. $W$ has no mark. A symmetry
+is an order automorphism fixing the mark if present. Work in ZFC.
 
-In fact the extension argument only needs the following strengthening of the construction of I. Require an increasing embedding of I into every nonempty ordinary open interval. In the same ω₁-stage construction track, in addition to the partial automorphisms, an increasing embedding into each interval with endpoints already present. At each successor extend each tracked embedding to contain the preceding order in its domain, inserting fresh images in the required cuts inside its interval. This is exactly the forward half of the order extension construction, with the two interval endpoints as permanent bounds. There are at most continuum many tasks per stage. Unions give the required embeddings, without affecting the other requirements. This proves the prescription lemma, including the case of a greatest source input and bounded target image.
+**Partial maps.** Add a greatest point $m$ at $V$. A move is a strictly
+increasing partial map on an initial segment, possibly empty or full.
+Compose partial maps as usual. A finite pin observes each of its images
+or its deletion. A finite prescription is possible whenever the defined
+inputs come first and their images increase strictly. End the domain at
+the last defined input, or use the empty domain if none is defined.
+Fill the intervals between matches and below the first by order
+isomorphisms. These open intervals are countable dense orders without
+endpoints, even when a last match uses $m$.
 
-## Interpretation
+**Bijections with a cutoff.** Here $m=0$ at $V$. Write $a_W=+\infty$
+and $a_V=0$. A move $f:A\to B$ carries an order automorphism $\phi_f$
+of the rationals. A symmetry has cutoff $c_f=a_A$. Every other move
+has a rational cutoff with
+$$
+c_f<a_A,\qquad \phi_f(c_f)<a_B .
+$$
+Compose the bijections and set
+$c_{gf}=\min(c_f,\phi_f^{-1}(c_g))$, fixing infinity in the order maps.
+These minima associate. If both factors are nonsymmetries the result
+is one too, since its cutoff is at most the first cutoff and its final
+image at most the image of the second. Symmetries preserve endpoints.
 
-Use one individual and the countably pinned equivariant tables of [symmetric paired sites with dense cuts](dense-paired-cuts.html) at every relational type, now on these arrows. Agreement on a pin includes agreement about undefinedness. Rows are subsets of the full target tuple domains, bits at arity zero. Transport is precomposition. The defined image of a pin pins the transport. Agreement on a pin implies equality of whole transports, by considering every continuation. Target symmetries act bijectively at every type. A current extension invariant under the pointwise stabilizer of a countable pin is admitted: on endomorphisms agreeing there with a symmetry use its translate of the extension, and elsewhere use empty rows.
+A finite pin observes all its images. Only positions $x<a_A$ also
+observe their comparison with $c_f$, including equality. In particular
+a pin at $m$ observes just its image. To calculate the observations
+after another move, use the observations on the image pin. Indeed for
+$x<a_A$ above the cutoff the sign is settled, and for $x\le c_f$
+with $x<a_A$ we have $\phi_f(x)<a_B$.
 
-The interpretation argument of the dense cut construction applies unchanged: abstractions evaluate on transported parameters and all local arguments, with the union of parameter pins sufficient. Equivariance follows by relabelling, including under quantifiers. Composition gives substitution and the conversions. Equality compares whole tables, and application uses current rows. Interpret relational names by top and individual names by the sole individual. Theoremhood equivalence gives identical abstract rows at all arrows and tuples, validating Logical Equivalence and hence C. Necessity tests every arrow and order is rowwise inclusion.
+## Tables and .3
 
-## The .3 axiom
+Use a single individual. At each relational type a table $X$ has a row
+$X(f)$ of tuples of target objects for each move out of the source,
+a bit at arity zero. Require one finite pin determining rows at each
+target and $X(\pi f)=\pi[X(f)]$ for target symmetries $\pi$. Transport
+by $(fX)(g)=X(gf)$. The images of the pin, omitting undefined images,
+suffice for this transport. Matching observations give equal whole
+transports by considering all continuations.
 
-Of arrows f,g from the same object suppose dom(g)⊆dom(f). On any countable pin, g can be matched by a postcomposite of f: prescribe the corresponding matches on defined f-images and deletion on the remaining defined images. Apply the prescription lemma. Consequently f cannot settle p while falsifying q if g settles q while falsifying p: match g on the pin of p. Domains are comparable, proving necessary .3.
+Application uses the identity row, equality compares whole objects,
+and quantifiers range over the local domains. Use the sole individual
+and top for names. Every current extension invariant under the pointwise
+stabilizer of a finite pin is available. On endomorphisms matching a
+symmetry on the pin take its translate of that extension, elsewhere
+take the empty row. Stabilizer invariance makes this well defined.
 
-## Boolean Completeness
+Abstraction evaluates the matrix at transported parameters and all local
+arguments. The union of the parameter pins suffices, and relabelling
+gives equivariance, also at quantifiers. Composition gives substitution
+and the conversions. Theoremhood equivalence gives equal rows at every
+move and tuple, validating Logical Equivalence. Thus we have C with
+necessity testing all moves and order given by row inclusion.
 
-Let E be the current extension of an admitted property of tables of any relational type. Enlarge its pin S to include m at V. Set J(f) equal to the union of x(k) over x∈E and arrows k with the same target agreeing with f on S. This is an equivariant S-pinned upper bound.
+For .3, compare two moves $f,g$ from one source. In the partial case
+suppose $\operatorname{dom}(f)\subseteq\operatorname{dom}(g)$. On any
+given pin, match $f$ by a continuation of $g$ using the finite
+prescription above. In the cutoff case suppose $c_f\le c_g$. Then $f$
+factors through $g$. For two nonsymmetries take the quotient bijection
+$\phi_f\phi_g^{-1}$ with cutoff $\phi_g(c_f)$, which is strictly below
+the intermediate endpoint and has image below the final endpoint.
+For a symmetry $g$ use its inverse. These comparisons suffice for .3
+at both objects, since a proposition settled at $g$ holds at $f$.
 
-For an upper bound b pinned by P and a contributor x(k) with x pinned by L, enlarge P,L to include S. There is a source symmetry σ fixing S pointwise such that f on P and kσ⁻¹ on σ[L] extend together. To see this, merge their defined input lists in the order of their actual target images, identifying exactly equal images. This respects both input orders and the common defined S. Merge the undefined lists over their common S, keeping other positions distinct, and put this merged list after all defined inputs. The resulting countable order respects all common positions. At V the endpoint belongs to S, so no ordinary position is identified with it or placed above it. Realize the merged order keeping P fixed, by successive countable cut realization, and implement the placement of L by homogeneity. Apply the prescription lemma to obtain the joint arrow a.
+## A common return argument
 
-Now σx∈E, and x(k)=(σx)(a)⊆b(a)=b(f). Crucially no target symmetry occurs. Thus J is least, for arbitrary argument types. Complementation gives the required GLBs at both objects.
+At $W$ call a position $d$ live if the move is defined there in the
+partial case, or if $d<c_f$ in the cutoff case. Write $p_d$ for this
+true proposition. Liveness can only be lost.
 
-## Weak inextensibility
+Let $q$ be any truth at $W$ and choose $d$ strictly above its pin.
+At any $h:W\to B$ keeping $d$ live, $q$ is ND-possible. Indeed, given
+any local truth $r$ at $B$, we need $f:B\to W$ and $g:W\to B$ with
+$q$ true at $fh$ and $r$ true at $gf$.
 
-For a current extension E pinned by N, including the endpoint if present, let Y(f) consist of ta for a∈E and arrows t agreeing with f on N and defined throughout some countable pin C of a containing N. This is equivariant and N-pinned. At identity the relevant restriction of t extends to a source symmetry fixing N, so the current extension is exactly E.
+* For partial maps take the images of the pin of $q$ together with
+  the pin of $r$. Map this finite list increasingly into $W$ by $f$
+  and back by $g$.
+* For cutoffs use identity bijections for $f,g$ with a common rational
+  cutoff below $a_B$ but above $\phi_h(d)$ and all positions of the
+  pin of $r$ strictly below $a_B$.
 
-Suppose Z necessarily accepts every current member of Y, and pin Z by P⊇N. For ta∈Y(g) we need an endomorphism u fixing N and an arrow v agreeing with g on P such that vu agrees with t on C. Merge the defined positions of g on P with the positions of C in the order of their g- and t-images, identifying equal images. Append the undefined positions of P. Realize this order keeping P fixed, as above. At V, m∈N and t is defined there, so g(m)=t(m) bounds the entire merged defined list. Thus the placement of C extends to a symmetry u fixing N. The joint prescription gives v. Hence ua∈E and ta=v(ua)∈Z(v)=Z(g). This proves weak inextensibility at each object, not merely at W.
+In each case $fh$ matches a symmetry on the pin of $q$, and $gf$
+matches the identity on that of $r$. Thus if $q$ witnesses two-hat
+necessity, $p_d$ witnesses ND-necessity of the same proposition.
 
-## Separation
+Now take the empty-pin property $F$ of propositions accepting all at
+$W$ and precisely those admitting a pin strictly below $m$ at $V$.
+At $V$ one proposition outside this field tests whether the move goes
+to $V$ and sends $m$ to $m$. No pin below $m$ suffices. In the partial
+case delete just $m$. In the cutoff case keep the same negative cutoff
+and move $0$ slightly while fixing the pin and the cutoff.
 
-At W define an empty-pinned property F accepting all propositions at W and exactly those admitting an ordinary-only pin at V. The V proposition testing definedness at m has no ordinary-only pin. Thus A=∀z Fz fails at the inclusion h:W→V.
+For each $z$ at $W$, liveness above its pin guarantees that all pin
+images are below the mark on entering $V$. Thus $Fz$ is ND-necessary,
+hence 5-necessary. The Barcan formula for 5-necessity in C gives
+$\Box_5\forall z\,Fz$. Yet for any proposed witness $q$ we can enter
+$V$ keeping $d$ live, by inclusion or by translating a cutoff above
+$d$ to a negative position. There $q$ is ND-possible by the return
+argument and $\forall z\,Fz$ is false.
 
-For each z at W choose an ordinary point d above its pin. The true guard requiring definedness at d witnesses two-hat necessity of Fz: wherever that guard is distinctness-preservingly possible it is possible, hence d survives and all pin images are strictly below its image, thus ordinary. By the C results used in [symmetric paired sites with dense cuts](dense-paired-cuts.html) (two hats imply 5-necessity and 5-Barcan at t), A is 5-necessary.
+The same moves rule out an inextensible coextension $Y$ of the
+universal property of propositions at $W$. Take $d$ above a pin of
+$Y$ and such an entrance $h$. At $V$ let $Z(v)$ consist of all
+transports of propositions along moves to the same target matching
+$v$ on the single pin $m$. This equivariant table necessarily accepts
+every present proposition. Take the return $f$ above with the mark
+included in the local pin. Then $Y(fh)$ is universal, but $Z(f)$
+misses $p_x$ for $x>f(m)$. Indeed, every move matching $f$ there is
+unchanged by postcomposition with the identity truncated at $f(m)$,
+using that position as the cutoff in the bijective case. This leaves
+all those transports fixed and makes $p_x$ false. Thus $hY\not\le Z$.
 
-At h every true W guard q is distinctness-preservingly possible. Given any true V test r, choose d above both ordinary pins. Return by f:V→W fixing those ordinary pins and sending m to d. Follow by g:W→V fixing the same pins and sending d to m. The prescription lemma applies. Then fh realizes q and gf realizes r, exactly the return test. Thus A is not two-hat necessary. Reflexivity also refutes the boxed comparison.
+## Partial maps give joins
 
-## Failure of necessary Inextensible Comprehension
+Let $E$ be the current extension of an admitted property of tables of
+any relational type. Enlarge its pin $S$ to include $m$ at $V$. Put
+$$
+J(f)=\bigcup\{X(k):X\in E,\ k\text{ matches }f\text{ on }S\}
+$$
+using the same target throughout. This is an equivariant $S$-pinned
+upper bound. For any upper bound $b$ pinned by $P$ and contributor
+$X(k)$ with $X$ pinned by $L$, enlarge $P,L$ to include $S$.
 
-If Y at W were an inextensible coextension of the universal property of propositions, pin it by N and take h the inclusion. At V let Z(v) consist of all transports of V propositions along arrows agreeing with v on {m}. This is an admitted endpoint-pinned table necessarily accepting every current proposition. Choose f:V→W fixing N and sending m to d above N. Then Y(fh) is universal, whereas every member of Z(f) has a pin bounded by d. The W test of definedness at a point above d has no such pin, contradicting hY≤Z. Thus Inextensible Comprehension fails at W and so cannot hold necessarily there.
+Move $L$ by a source symmetry fixing $S$ so that the two prescriptions
+on $P$ and the moved $L$ can be realized together. Merge the defined
+positions in the order of their target images, identifying equal
+images. Append the undefined lists merged over their common positions
+in $S$. At $V$ the mark belongs to $S$, so it stays last and never
+merges with an ordinary position. The resulting finite order can be
+realized keeping $P$ fixed by density. The placement of $L$ extends to
+a symmetry $\sigma$ fixing $S$. Take the joint arrow $a$ matching
+$f$ on $P$ and $k\sigma^{-1}$ on $\sigma[L]$. Then $\sigma X\in E$
+and
+$$
+X(k)=(\sigma X)(a)\subseteq b(a)=b(f).
+$$
+Thus $J$ is least. Complementation gives meets.
+
+For Weakly Inextensible Comprehension use the same merging argument
+on tuples. For a current field $E$ pinned by $S$ as above, let $Y(f)$
+consist of $ta$ for $a\in E$ and $t$ matching $f$ on $S$ and defined
+throughout some finite pin $L$ of $a$ containing $S$. This equivariant
+table has current extension $E$, since at identity the relevant part
+of $t$ extends to a symmetry fixing $S$. Suppose $Z$ necessarily
+accepts each member of $E$. Merge $f$ on a pin of $Z$ enlarged by $S$
+with $t$ on $L$ as before. The joint move $v$ and symmetry $\sigma$
+give $ta=v(\sigma a)\in Z(v)=Z(f)$, as required.
+
+## Cutoffs give atoms
+
+Every occupied row can be witnessed at a nonsymmetry. Approximate
+any symmetry on the given pin by lowering its cutoff just below the
+endpoint, still above all pin positions strictly below it.
+
+The orbit of a nonsymmetry under target symmetries is determined by
+its target, $c_f$, and for target $V$ also $d_f=\phi_f^{-1}(0)>c_f$.
+Indeed the quotient bijection of matching maps fixes the target
+endpoint. Pin $c_f$ and, where applicable, $d_f$ to isolate the
+orbit. For $z\in X(f)$ put just $\pi z$ at $\pi f$ and nothing off
+this orbit. The symmetry $\pi$ is unique. Adding the inverse images
+of the tuple pins under $\phi_f$ makes this a table. Equivariance
+makes it an atom below $X$.
+
+For a current family of propositions take a pin $S$ including the
+source mark if present. Union their bits at nonsymmetries. Invariance
+under source symmetries fixing $S$ means that only the order of
+$c_f,d_f$ relative to $S$ matters at each target, by homogeneity
+and $c_f<d_f$ when the second position occurs. These comparisons
+are visible. Positions at or above the source mark exceed the
+cutoff, and comparing images to $0$ detects their order relative to
+$d_f$. At symmetries use any matching nonsymmetry on $S$. This is
+an admitted least upper bound since inclusion can be tested on
+nonsymmetries by approximating on the union of two pins.
+
+The restriction to propositions matters. At $W$ take for each rational
+$x$ a unary table accepting just $p_{\phi_f(x)}$ on moves back to
+$W$ with cutoff $x$, empty elsewhere. Each uses pin $x$ and the
+family is invariant. A least upper bound would have to agree exactly
+on each such orbit, since one can put top everywhere else. But
+identity bijections with two different cutoffs in one gap of a finite
+pin would then have different rows. Hence Boolean Completeness fails
+already for properties of propositions.
+
+Partial-map argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+24 December 2026. Finite-pin formulation, cutoff construction and common
+return argument by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.

@@ -126,5 +126,5 @@ is true but strictly above $(1,\bot_U)$, as $ri p=p\ne\bot_R$. Thus $p$ is
 not a self-atom.
 
 GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. Signature
-expansion, finite inextensibility and atom instance by OpenAI Codex, prompted
+expansion, finite inextensibility and atom instance by GPT-6.3 Astra (OpenAI), prompted
 by Daniel Kodsi, on the same date.

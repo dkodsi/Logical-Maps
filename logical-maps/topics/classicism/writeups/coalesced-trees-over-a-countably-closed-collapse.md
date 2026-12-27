@@ -34,7 +34,7 @@ Give N, S, X and E the actual extensions of the ordinary labeled number-and-subs
 
 ## Adding Witnessed Possibility
 
-Use the [first-height argument](barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r.html).
+Use the [first-height argument](witnesses-on-independent-branches.html).
 For $k$ requests start with the two-terminal tree above and give each
 successive root $k$ disjoint copies of the preceding tree as children.
 Use a height above all marked heights. The product construction lets

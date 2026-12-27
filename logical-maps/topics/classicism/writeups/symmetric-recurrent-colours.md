@@ -161,7 +161,7 @@ so weak persistence gives $a$ in $G$'s extension, which is false.
 
 ## Failure of necessary Inextensible Comprehension
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Work at $A=W_\infty$, reachable from $W_1$. For each finite $D\subseteq E_A$ of size at least two let $P_D$ be the proposition that the arrow is injective on $D$. It is symmetric and pinned by $D$. At type $tt$ let $X$ list all these propositions at arrows to $A$, and none elsewhere. Its rows are invariant and it has empty pin. Suppose $Y$ is inextensible with this current extension. Take a finite pin $S$ of $Y$ and a positive $m\ge |S\cap E_A|$. There are arrows $h:A\to W_m$ and $k:W_m\to A$ with $kh$ fixing $S$. Map the pinned points injectively to points of the same colour status and prescribe the inverse there. Unused uncoloured points suffice for surjectivity.
 

@@ -1,6 +1,6 @@
 # Universal Henkin coordinates with paired and unpaired individuals
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 In ZFC, for every fixed set-sized signature, Possibility+ for that
 signature and local Finite Weak Rigidity hold together with failure

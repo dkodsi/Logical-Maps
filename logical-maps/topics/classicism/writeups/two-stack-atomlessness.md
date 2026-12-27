@@ -1,6 +1,6 @@
 # The original two-stack model is atomless
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Use the original machine, the standard programs and the notation of §§1–7 of [Fitelson’s two-stack construction](realizability-two-stack-bottoms.html). Work in ZFC.
 

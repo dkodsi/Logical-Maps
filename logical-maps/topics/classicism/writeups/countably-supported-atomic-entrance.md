@@ -36,4 +36,4 @@ At Z the union on the core is eventually constant by transitivity above the supp
 
 At Z higher Boolean Completeness fails. For each core shift a let pₐ at M be the scalar singleton at a, and let Rₐ at Z have exactly pₐ at the entrance row a and no other entries. The family of all Rₐ is invariant and has a current-only name. A least upper bound would have exactly pₐ at every such row since any single different entry can be deleted from top, preserving admission and upper boundedness. This contradicts the eventual constancy condition.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

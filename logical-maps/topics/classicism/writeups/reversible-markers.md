@@ -55,13 +55,11 @@ At every word where $p$ holds, a string of compulsory returns cancels all remain
 
 ## 4. Finite Weak Rigidity
 
-Use the two requirements of weak rigidity: actual members are necessarily members, and weak inextensibility excludes a relation necessarily accepting each original tuple separately but failing to include the given relation. The latter is the weak-inextensibility test used in **public ordinal-resets**, §5. Here the member-preservation requirement allows a single entrance priority.
-
-Suppose $F$ is weakly rigid with infinite current extension. Choose distinct current member tuples $b_i$, with raw representatives, and a representative of $F$. Since $\Box F b_i$, choose pairwise distinct indices $n_i$ such that at the direct entrance $H_{n_i}$ the shifted $F$ contains the shifted tuple
-
-$$ c_i=[(b_i)_{H_{n_i}}]. $$
-
-There are cofinitely many eligible indices for each $i$. The compulsory return sends $c_i$ to $b_i$.
+Apply the [cancellable entrance test](finite-matchings.html#finiteness).
+If a weakly rigid $F$ has infinitely many current members, weak
+persistence gives distinct entrances $H_{n_i}$ and tuples $c_i$ in
+the corresponding entrance rows whose returns $b_i$ are distinct
+original members.
 
 Choose a countable set $E$ of markers supporting all the $c_i$ under $W$. Construct a tester $T$ displaying the full extension except in the following circumstances. Before any reset, with reduced stack word exactly $H_{n_i}$ and permutation component $w$ agreeing on $E$ with some $g\in G$, omit just $gc_i$.
 
@@ -71,9 +69,9 @@ Fix any raw tuple $a$. If it encounters an omission, the word equations and the 
 
 $$ w[a_{H_{n_i}}]=gc_i. $$
 
-Since $g^{-1}w$ fixes $E$, this implies $[a_{H_{n_i}}]=c_i$. Applying the compulsory return gives $[a]=b_i$. There is at most one such $i$. Prune that one entrance index, if any, everywhere on the tree. No reduced word on the retained tree can expose the offending entrance. Consequently $\Box Ta$ holds for every original tuple separately.
-
-Nevertheless at every direct $H_{n_i}$ the shifted $F$ contains $c_i$ and the tester omits it. Infinitely many direct children witness failure, so $F\not\le T$. This contradicts weak inextensibility.
+Since $g^{-1}w$ fixes $E$, this implies $[a_{H_{n_i}}]=c_i$. Applying the compulsory return gives $[a]=b_i$. Hence rejection requires precisely the return image specified
+by the test. The resulting contradiction to weak inextensibility
+proves the finite bound.
 
 The argument applies at every positive arity; propositions already have finite extensions. The schemas are pure, giving necessary Finite Weak Rigidity and hence also local Finite Weak Rigidity and Finite Rigidity.
 

@@ -53,4 +53,4 @@ Thus the same root satisfies Functional Choice and necessary Weak Rigid Comprehe
 
 At R even Infinity at e (the external scheme) fails for two individuals. Yet Possible Infinity at e holds by U, where all current extensions are available and the countably infinite domain has no finite cardinality.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

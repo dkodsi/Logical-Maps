@@ -26,4 +26,4 @@ Apply the [missing-marker lemma](one-new-individual-upper-point.html#missing-mar
 
 For failure of relational Barcan let M at V be the haecceity of $*$, including the singleton of its transported image in each U row. Take a tester on individual properties at W full except at arrows to V where it omits exactly M. Equivariance holds since M is fixed by the undecorated V loops. If h:W→V transported a property to M, an image of a W pin would pin M, with finitely many bits. But two arrows V→U with identical decorations and identical maps on all ordinary individuals may send $*$ to different points, by leaving two spare points outside the common range. This contradicts any pin not containing $*$. So the tester necessarily accepts each current property and fails inclusion at V.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

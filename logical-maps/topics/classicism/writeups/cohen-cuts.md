@@ -1,6 +1,6 @@
 # Coloured cofinite cuts and arithmetic exits
 
-OpenAI Codex and GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24–25 December 2026.
+GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi, 24–25 December 2026.
 
 The same construction gives all three possible patterns here. With an infinite individual domain a single exit adds a number at counting type $t$. It can agree or disagree on arithmetic sentences. With one individual and an extra finite exit, disagreement remains while Arithmetic Necessitism holds. Grz holds necessarily and there are no possible real structures in any of the three cases.
 
@@ -8,9 +8,13 @@ Combine [Generic labelled classes and a successor with new Frege numbers](symmet
 
 ## Coloured cuts
 
-Use a countable transitive collapse M of an elementary substructure of a sufficiently large regular H(κ), as in the generic-classes construction. All the required ground operations, including finite-type constructions and ground countable sequences, exist there. Give the set A of sites a countably infinite underlying set without further structure. Force with finite labelled partitions as in that construction. A condition specifies a partition of finitely many sites, with a finite partial binary real per block. Extension preserves equivalence and inequivalence of assigned sites and extends their block bits. Write B for the ground Boolean completion, H for an M-generic ultrafilter. There are infinitely many classes, all infinite, with distinct real labels. This follows by extending a condition, for infinitude adjoining fresh sites to an already mentioned class. Call a site's label its colour.
-
-Let G be the ground permutations, acting also on B. Each Boolean value supported by a finite F (fixed by its pointwise fixers) belongs to the complete subalgebra for the generic restricted to F. Conditions on opposite sides whose restrictions were compatible could be amalgamated after moving the private sites of one off those of the other by a permutation fixing F. Merge the classes linked by F and retain both compatible bit requirements. Restriction to F is a complete projection by the same extension argument. Thus the join of the projections of positive deciding conditions containing F is the desired value in the small algebra. A ground sequence supported termwise by F yields a real in M[H|F]. A class not meeting F has its real outside M[H|F], by the finite product of Cohen forcings upon specifying the partition on F and one extra site.
+Use the countable transitive ground M and [finite labelled-partition forcing](symmetric-cohen-classes-with-new-numbers.html)
+on a countably infinite set A of sites. Call the real of a site's class its colour.
+Write B for the ground Boolean completion and H for the generic ultrafilter.
+Let G be all ground permutations, acting also on B. The locality argument
+there applies since G includes all finite permutations. Thus a ground
+sequence supported termwise by a finite F reads a real in M[H|F], and a
+colour from a class missing F is outside that extension.
 
 Let L be the ground monoid of bijections onto A from cofinite subsets of A. Use partial composition with the later arrow on the left. Products again have this form. Restrictions to finite sets are exactly deletion of any part followed by an injection on the rest. For the **actual** monoid use such maps externally but require them to preserve colours at every live site. The finite prescriptions are as before with the same-colour requirement on surviving sites, by back-and-forth using infinitude of each class. In particular they are ground finite prescriptions, although an actual map generally is not in M. Two actual arrows have a common continuation. Take an actual arrow with domain the intersection of their domains. It factors through both by the relative partial bijections. This yields .2.
 
@@ -50,19 +54,15 @@ No assertion is used that an arbitrary ground arrow preserves equality at a fixe
 
 ## Why there are no real structures
 
-Suppose there were a real number structure in the map's membership presentation, with names for its parameters jointly pinned by F. For each standard i the predicate of being reached from zero by i successor steps has an equivariant ground Boolean computation $T_i$ with those parameters. Their join over i is an admitted current row, respects equality and gives exactly the standard orbit by genericity. Induction in the structure therefore gives precisely those numbers. All actual colour-preserving permutations fixing F fix each number individually. By extensionality they also fix each real representative in the structure.
-
-Every such fixed object has a ground name **pinned by F**. Take a name with pin S containing F. By an actual permutation fixing F move the private sites to fresh sites of the same colours. The shifted name is equal at H to the original. Now erase exactly the copied private sites, fixing S, by an actual cofinite bijection. Equality persists, the first name is unchanged, and the shifted name after erasure has pin F. This is where it matters that we can erase labels and that equality sees later moves.
-
-For any representative x use such a name. Its membership real is read from the ground sequence
-$$
- c_i(x)=\bigvee_z(T_i(z)\land J(z,x)),
-$$
-with J the Boolean computation for membership and z ranging over the relevant ground names. Every coordinate is supported by F. Hence the real belongs to M[H|F]. On the other hand choose a site a in a fresh class and write $b_{a,i}$ for its ith colour bit in B. The current row
-$$
- z\longmapsto\bigvee_{i<\omega}(T_i(z)\land b_{a,i})
-$$
-respects equality and has support $F\cup\{a\}$. Its trace on the numbers is that fresh real, contradiction. The argument uses no simultaneous choice of supported names. For the conditional validity of the displayed rows one may always use "reached by a path of length i" on the raw structure parameters, including at other generics where they need not form a structure.
+Apply the [trace argument for generic labelled classes](symmetric-cohen-classes-with-new-numbers.html#no-real-number-structure-at-either-point)
+to the current rows just constructed. For structure pins F take M[H|F] and
+a fresh class colour. An object fixed by the actual permutations fixing F
+has a ground name pinned by F itself. Indeed take a name with pin S containing
+F. Move the private pins to fresh sites of the same colours by such a permutation.
+The shifted name is equal at H to the original. Now erase exactly the copied
+private sites, fixing S, by an actual cofinite bijection. Equality persists.
+The original name is unchanged, and the shifted name after erasure has pin F.
+This verifies the trace bound without taking a least support in a quotient.
 
 ## Grz and arithmetic at the source
 

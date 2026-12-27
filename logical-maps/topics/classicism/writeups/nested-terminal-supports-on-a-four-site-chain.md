@@ -45,13 +45,11 @@ match extends by back-and-forth using density.
 
 Transport drops earlier rows. The restrictions are nested and the
 individual images respect them. Interpret individual names by $d$
-and relational names by top. Term evaluation at $T$ is equivariant,
-including abstraction and quantification since the whole bound domain
-is permuted. Hence the subgroup fixing the parameters fixes the
-resulting row. At each earlier site take the union of the finitely
-many blocks and red pins used by the parameters. This checks closure
-for the terminal row and completes the verification by the table
-semantics above. All scalar tables are allowed. Single-site bits are
+and relational names by top. Apply the [projection lemma](indistinguishable-pairs-at-an-exit.html#restricting-a-projection)
+successively, starting with the predecessor of $T$. At each site compare
+the projection to $T$ with its translates under the displayed subgroup.
+Combine finitely many conditions by adjoining all their blocks and red
+pins. All scalar tables are allowed. Single-site bits are
 strong atoms throughout the chain and every later proposition lifts
 by filling earlier bits. Thus Strong Atomicity and Barcan at $t$ hold
 necessarily, as does .3 by linearity.

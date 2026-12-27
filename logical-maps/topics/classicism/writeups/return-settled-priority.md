@@ -1,6 +1,6 @@
 # Settling by returns with necessary Finite Weak Inextensibility
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Specialize [paired sites with marker cuts](marked-paired-priority.html) to a single site with no ordinary pins. A sufficiently long sequence of zero returns followed by the empty cut now forces settlement.
 
@@ -12,7 +12,7 @@ Use just one site with identity ordinary move, taking every ordinary pin empty. 
 
 > From every state, after some string $R_0^m S_\varnothing$ the state is fixed by all letters, including all resets and cuts.
 
-The state need not have the same output as the initial state. The restriction is inherited by restarting and by relabelling. For a finite product take the maximum of the component lengths. The empty cut commutes with priority returns, so any longer string of the indicated form also works. In particular the product proof of admission of every equivariant term rule still applies, simultaneously for the full extension over all bound arguments. Closed pure terms have constant rows. The evaluation of H, class equality, substitution, conversion, C, broad-tree boxes and finite cardinalities are precisely as in the companion proof. For a supported current extension the marker test used there still works, since after the empty cut the output can be permanently empty. Every invariant set has a constant profile. A constant bit table at $e$ is admitted.
+The state need not have the same output as the initial state. The restriction is inherited by restarting and by relabelling. Use the [product test for returns](marked-paired-priority.html#the-product-test-for-returns). The empty cut commutes with priority returns, so any longer string of the indicated form also works. In particular the product proof of admission of every equivariant term rule still applies, simultaneously for the full extension over all bound arguments. Closed pure terms have constant rows. The evaluation of H, class equality, substitution, conversion, C, broad-tree boxes and finite cardinalities are precisely as in the companion proof. For a supported current extension the marker test used there still works, since after the empty cut the output can be permanently empty. Every invariant set has a constant profile. A constant bit table at $e$ is admitted.
 
 From the new restriction every proposition has a compulsory descendant permanently true or permanently false. Hence if $\Box\Diamond p$ holds the latter alternative is impossible, and $\Diamond\Box p$ holds. This proves McKinsey and its necessity.
 

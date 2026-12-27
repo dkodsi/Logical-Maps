@@ -2,7 +2,7 @@
 
 ## From choice to a well-order of the propositions
 
-The [[relational-choice-and-countable-boolean-completeness-t-imply-transversal-choice|common construction with countable Boolean completeness]], using its second finish, gives [[transversal-choice-r|Transversal Choice]] from Relational Choice and weakly inextensible comprehension. For the argument below we need only the well-order of the propositions that follows by [[transversal-choice-r-implies-zorn-r|Zorn]] and [[zorn-r-implies-well-ordering-r|well-ordering]]. These are current conclusions. In particular we have no need of a well-order that agrees with its transports.
+The [[relational-choice-and-countable-boolean-completeness-t-imply-transversal-choice|tail filter argument]], using a weakly inextensible name of the losses, gives [[transversal-choice-r|Transversal Choice]] from Relational Choice and weakly inextensible comprehension. For the argument below we need only the well-order of the propositions that follows by [[transversal-choice-r-implies-zorn-r|Zorn]] and [[zorn-r-implies-well-ordering-r|well-ordering]]. These are current conclusions. In particular we have no need of a well-order that agrees with its transports.
 
 ## The remaining two instances
 
@@ -55,4 +55,4 @@ Thus $A$ is pairwise disjoint and consists of nonzero false elements. Every nonz
 
 The argument uses only the well-order and unary comprehension instances displayed above. Discharging them, necessitating the resulting theorem and applying K gives the boxed version.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

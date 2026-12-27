@@ -172,4 +172,4 @@ representatives at the limit observations is used.
 
 For a related use of pairs of observations with internal rather than continuous rows, see [paired observations over an ultrafilter retraction](paired-ultra.html).
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

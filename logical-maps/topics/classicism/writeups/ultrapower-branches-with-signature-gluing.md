@@ -2,6 +2,8 @@
 
 The construction separates two features of a modal hierarchy. Its future cones can agree with it on every pure sentence, even though the image of its standard numeral orbit does not exhaust the numeral predicate in those cones. The essential point is to use well-founded construction for the addresses and coinductive construction for the relations. Neither construction requires a nonstandard model of set theory.
 
+The [labelled branching construction](iterated-ultrafilter-fronts.html#path-equations-and-labelled-branching) gives the same profile domains. It is useful to describe the addresses explicitly here, since the lifting argument needs an omission at just one address.
+
 ## Addresses and entities
 
 Fix a free ultrafilter $U$ on $\omega$, and write $J A=A^\omega/U$. Let $L$ be a nonempty set of letters. Products indexed by $L$ below are unrestricted.
@@ -60,11 +62,7 @@ The lifting assertion transfers to every cone. Rigidity persists under projectio
 
 ## The canonical numbers
 
-Use counting type $t$. Its root domain is infinite: already the truth labels along successive constant-index successors of one fixed letter can encode arbitrarily many different binary streams. All current subsets and all current graphs on the relevant domains are available as root labels.
-
-We recall the standard-orbit argument of **Entrance to one nonstandard classical arithmetic**. At a full current extension site with infinitely many objects of the counting type, the successive pure numeral terms have the usual finite-cardinality extensions: zero tests emptiness, and the successor step is the one-element deletion calculation. Finite bijections and the required subsets are available by the arbitrary current extensions. Thus the numerals are pairwise distinct, zero is not a successor on this orbit, and successor is injective there. The property with current extension exactly the external orbit is available and inductive; conversely every inductive property contains every standard iterate. The canonical number predicate consequently has exactly this orbit as its current extension. This argument uses the iterates themselves as entities, not an identification of entities having equal current extensions.
-
-In particular $I^*_t$ holds at the root and hence throughout the hierarchy by cone transfer. But at $a[o]$ the number predicate contains the class $[\underline i]$ of the sequence of successive root numerals, by Łoś. Every root number projects to a constant numeral class, since the numerals are closed pure terms and their interpretations commute with projection. Freeness of $U$ separates $[\underline i]$ from every such class. The number predicate is not exact, so is not rigid. This refutes arithmetic necessitism with its antecedent necessary.
+Use counting type $t$. Its root domain is infinite, since the truth labels along successive constant-index successors of one fixed letter can encode arbitrarily many different binary streams. All current subsets are available. Thus the [front calculation](iterated-ultrafilter-fronts.html#the-numerical-counterexample) gives $I^*_t$ throughout. At $a[o]$ the numeral predicate contains the class $[\underline i]$ of the successive numerals, while each old numeral projects to a constant class. So the number predicate is not exact. This refutes Arithmetic Necessitism.
 
 ## Two interpretations of the signature
 

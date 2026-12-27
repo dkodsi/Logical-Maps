@@ -34,4 +34,4 @@ exits and its class at the extra one, to obtain Modal Well-Ordering.
 
 At V take the family of scalars supported just at the extra exit, there each supported on a single standard loop n. The family is admitted and countable by the standard e numerals at V and full current extensions. Any upper bound contains an internal set of loops covering the standard naturals at that exit. Such a set contains a nonstandard loop by overspill, or by taking in each component the largest initial segment through a bound capped by its component index. Removing one nonstandard singleton strictly decreases the bound. Hence no least upper bound exists.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

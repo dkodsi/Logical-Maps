@@ -87,4 +87,4 @@ Apply the [stage-0 comparison](paired-terminal.html) before any terminal is adde
 
 At 0 collapse a doublet outside any proposed vicinity witness's pin. This preserves the witness but permanently loses the initially true scalar testing injectivity on that doublet, with empty forecasts if present. So Vicinity fails as well. These failures are local at 0 and refute the corresponding necessities at either added predecessor.
 
-Supported predecessor by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Fixed pins, branching excursions and common comparisons by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+Supported predecessor by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Fixed pins, branching excursions and common comparisons by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

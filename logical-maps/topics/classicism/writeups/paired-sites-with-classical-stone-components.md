@@ -31,25 +31,24 @@ At terminal sites the same fullness is classical. The inductive finite-cardinali
 
 ## Bounding the inexact ordinal benchmark
 
-We give the size check because the number of terminal components must not be used as a bound on the benchmark. There can be extremely many different profiles of a single individual property with the same current extension.
+Here and for [a recurrent site with Stone letters](free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet.html) the number of observations could be too large to bound the ordinal benchmark. The following argument counts tests instead.
 
-Call an entity of type $\rho=(e\to e\to t)\to(e\to t)\to t$ uniform extensional if its ordinary extension depends only on the ordinary target, its terminal extension is the same at every terminal point, and at each target its test on an order and a field depends only on their current extensions. Thus it is specified by three ordinary set-theoretic tests on pairs consisting of a binary relation and a subset of a countable domain, one test for each of the two ordinary structures and one for the common classical structure.
+Group the observations by target, identifying copies of the same classical terminal. Write $I_j$ for the individual domain of target kind $j$. Assume all current subsets and graphs are available at each target. At $\rho=(e e t)(e t)t$ use the current test whose members are tables specified by one truth function per kind, applied only to the local extensions of the order and field. Require one further property. For **every** collection $E$ of such tables at the source, admit the relation with extension
+$$
+\{T_h Z:Z\in E\}
+$$
+at each observation $h$. This condition concerns a single simultaneous table.
 
-The uniform extensional entities form an admitted current family at each ordinary site. We check that this is an induction test for the inexact ordinal construction. Zero has this form. In the successor clause, taking the restricted initial-segment relation and its field gives, in current extension, the ordinary restriction of the input relation and field. Applying a uniform extensional predecessor to these arguments uses only that restriction, irrespective of the continuation profiles of the input arguments. The individual quantifications and order tests in the successor clause are likewise current tests. The resulting three tests have the required form.
+Zero passes the test. Successor preserves it since well-orderhood and restriction to the segment below a point use only the local extensions and the predecessor test. For a rigid family with current members $E$ passing the test, persistence includes the displayed set in its extension at $h$. The simultaneous table necessarily accepts each current member, so weak inextensibility gives the reverse inclusion. Thus at a limit the tests for coverage and realization on initial segments use just the truth functions for that kind, even if some transported tables coincide. Induction puts the inexact ordinals $H$ inside the test, giving
+$$
+ |H|\le \prod_j 2^{|\mathcal P(I_j^2)\times\mathcal P(I_j)|}.
+$$
 
-For the limit clause there is an additional point concerning rigidity. Let $A$ be a rigid subcollection of the test family and $E$ its current extension. The relation with extension at each arrow $h$ equal to
-
-$$\{hZ:Z\in E\}$$
-
-is admitted. Indeed, each $Z\in E$ has empty pin, so its whole ordinary transport depends only on the target, and its terminal transport is independent of the terminal point. These facts hold simultaneously for the entire displayed set, without taking a union of possibly unbounded pins. Persistence of $A$ gives inclusion of this image in its extension at $h$. Conversely the displayed profile necessarily accepts each current member of $A$, so weak inextensibility of $A$ gives the reverse inclusion. Thus the transported collection in the limit clause is exactly the collection of transported tests. Testing initial segments against that collection, in both the coverage and realization conditions of the inexact limit, depends only on the current order and field. It is the same test at all terminal points and depends only on the target at ordinary arrows. This verifies closure under the rigid-subcollection limit, not merely under limits of externally enumerated sequences.
-
-Induction now puts $H$ inside the uniform extensional family. On a countable domain there are at most $2^{\aleph_0}$ pairs of input extensions, so the number of triples of tests is at most $2^{2^{\aleph_0}}$. In particular $|H|<L$. The estimate uses the inexact order tests; it does not identify coextensive arbitrary order profiles.
+For the two ordinary sites and their common terminal kind the simultaneous table has empty pin. Indeed the whole transport of each of its members depends only on the target, and is identical at all the terminals. The three countable individual domains give $|H|\le 2^{2^{\aleph_0}}<L$.
 
 ## Realizing the small algebras
 
-At $0$ let $S$ be an admitted carrier of any of the types in Mathematical Possibilism. If its current extension has size at least $L$, take a subset $Y$ of size $L$. It is admitted in current extension and $H<Y$. For every current $A\subseteq Y$ with $A<Y$, choose $C\subseteq Y$ of size $2^{|A|}<L$. Code the external subsets of $A$ bijectively by $C$, relating a code to every admitted subcollection having its corresponding extension. The coding relation is admitted by current fullness. In particular it assigns the same code to coextensive subcollections and covers nonrigid subcollections too. This witnesses the stipulated power condition. Hence $Y$ is power-closed, contradicting smallness.
-
-Consequently a small carrier has external size below $L$. Current fullness also means that the completeness condition on a Boolean algebra on that carrier tests every external subset. Its current ordered algebra is therefore an ordinary complete Boolean algebra of size below $L$.
+By [smallness with full current graphs](stone-terminal-maximalist.html#smallness-and-representing-algebras), every small algebra has size below the strong limit $L$ and is externally complete. The required power coding is by current subextensions and includes every spelling of each one.
 
 For each nontrivial representative $B$, let $p_B$ be false at every ordinary arrow and true precisely on its own terminal component $K_B$. This is an admitted proposition. A proposition entailing $p_B$ must be false everywhere else; on $K_B$ it is exactly the characteristic function of a clopen set. Conversely every such characteristic function, extended by false, is admitted. Agreement on these clopens is literal proposition identity, and necessary implication is exactly inclusion of clopens. Stone representation thus identifies $D_{p_B}$ with $B$ in its given order. The one-element algebra is realized by the ideal below falsity. For a small algebra on any admitted carrier, the graph of the resulting current order isomorphism is an admitted relation by current fullness. This proves Mathematical Possibilism at $0$, simultaneously for all the specified carrier types.
 

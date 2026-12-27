@@ -1,6 +1,6 @@
 # Witness trees with group exits
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 In the [finite binary trees](ultraproduct-finite-binary-trees.html), keep the ordinary
 vertices but add the same finite list of terminal sites below each leaf. The root can

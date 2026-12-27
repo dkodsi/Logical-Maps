@@ -84,4 +84,4 @@ The $p_a$ are distinct, by erasing just one point. Suppose a Transversal for pro
 
 Take a countable pin $S$ of $Y$ containing $P$. Move its part outside $B$ to a disjoint copy within the same classes by such a permutation. The resulting set is another pin of $Y$ at the empty word, since equality in the quotient implies actual equality of all ordinary rows there. Erase the copied part by a move $k$ fixing $S$. By the first pin the row at $k$ is $E$. By the second pin, postcomposing $k$ with a permutation exchanging $C$ with a further class outside $B$ and fixing all remaining classes pointwise cannot change this row, since all surviving pin entries are in $B$. But equivariance sends $E$ to the distinct field indexed by the other class. This contradiction refutes Transversal.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

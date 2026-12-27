@@ -1,6 +1,6 @@
 # Priority profiles with disagreeing mathematics
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 **Claim.** In ZFC there is one model of C satisfying necessary Finite Weak Inextensibility at all types but failing Necessity of Arithmetic, Necessity of Analysis, Necessity of Second-Order Analysis and Non-contingency of CH. The arithmetic disagreement is at $e$. The analytical and CH disagreements are at $et$. This construction uses the map's priority profiles and the three set-theoretic grounds of *Stone terminals with infinite individuals*, section “Components that disagree”.
 

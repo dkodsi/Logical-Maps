@@ -1,8 +1,20 @@
 # Delayed site copies and the rigidity of rigidity
 
+## Represented powers
+
+In the [shrinking-colour model](coloured-pair-labels-with-uniform-names.html#analytic-necessitism) only the non-nullary relational types need witnesses. At each such type let $C$ be the union of the number and real labels of the displayed structure. Every arrow fixes each label. For each $k\ge1$ and $A\subseteq C^k$, form the relation with extension $A$ on every arrow. This table is admitted with empty pin and is rigid. Its extension at each arrow is exactly the image of its current members. Now take the property listing precisely these tables for all $A\subseteq C^k$, again with the same extension at every arrow. Each listed table is itself fixed, so the property is admitted and rigid by the same argument. At any observation restrict the current extension of a proposed relation to $C^k$ to get its representative on the list. This gives every finite list of represented powers simultaneously. The assertions are pure sentences, so they also hold in the compactness construction with glued names.
+
+This application to shrinking colours is by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.
+
+## An alternative with one individual
+
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
+
+Here the labels can move. It suffices that every arrow acts injectively on them and that the images of each chosen subset of tuples can be prescribed by the grade alone. The example also separates necessary Rigid Rigidity from Tame Rigidity by allowing the copies used to lift rigid relations to appear after a delay.
+
 The construction uses the pinned-profile semantics of *Graded maps collapsing a large part into a pair [one individual]*, but changes both the coefficient monoid and its observations. The important feature is a supply of delayed copies of **every** site sort. They allow lifting rigid relations without requiring lifts of arbitrary relations to be rigid.
 
-## The two sites
+## Delays on the auxiliary sites
 
 Take disjoint countably infinite fibres $I_{A,r}$, for $A\in\{L,B,D\}$ and $r\in\mathbb N$, and let $I$ be their union. Write $I_A=I_{A,0}$. For a site in $I_{A,r}$ the permitted outputs of a grade $n$ map are as follows:
 

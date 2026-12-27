@@ -75,4 +75,4 @@ zero, contrary to [[finite-subrelations-and-minimal-instances|Dedekind finitenes
 Only the finitely many Finite Rigidity instances used for this type are
 needed under the box.
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

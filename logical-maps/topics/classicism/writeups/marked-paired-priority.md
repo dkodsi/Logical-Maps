@@ -1,6 +1,6 @@
 # Paired sites with supported assignments and infinite individuals
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Work in ZFC with any permitted set-sized signature. Evaluate at $W$.
 
@@ -34,6 +34,12 @@ A raw table is the output on finite paths of a deterministic system with an init
 Thus each raw table has a countable support. Using $G_E$ on the raw suffix is important. Merely fixing the output at that state would not give the same argument. The specified tables form a set by separation on all tables. One can restrict a witnessing system to its reachable states. Relabelling states, cores, cut indices and outputs by $g$ gives a system for $gP$; condition 4 is preserved by conjugation. All suffixes are admitted by restarting.
 
 Take classes by agreement of outputs on some broad tree, including at $e$. The action descends since it permutes broad trees. For a path on a witnessing tree, the two residual classes agree by the continuation tree. Mandatory moves therefore act on classes. At a fixed priority the entrance classes of equivalent representatives agree eventually. No single entrance need act on classes.
+
+## The product test for returns
+
+The same test covers [fixed markers](marked-priority-profiles.html) and [settlement](return-settled-priority.html), with or without [ordinary maps on individuals](return-settled-unpaired.html). Keep a state for each free parameter. Their product uses the union of pins, union of marker cores and maximum cutoff. Ordinary images preserve the union bound. A push needs only the *same* permitted additional points for every factor, and the matching return restores each factor. A marker cut intersects each core. When settlement is imposed take the maximum of the settling lengths, since further returns of index zero commute with the empty cut and preserve a settled state.
+
+At any retained path the subtree witnesses equality of residual classes before varying the bound tuple. Thus one tree works for the whole body extension. When comparison is simultaneous over all insertions of ordinary arrows, intersect the finitely many trees of skeletons first. Choosing trees separately after each insertion would be weaker.
 
 ## Verification of C
 
@@ -109,7 +115,7 @@ For these tests take simple stacks ignoring ordinary moves except for updates of
 
 ## A pure sentence separating the sites
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Write $T$ for two-hat necessity. Consider the pure sentence $B=\forall Y^{tt}((\forall z^t\,T(Yz))\to T(\forall z^t\,Yz))$. The predicate in the comparison of five with two hats already refutes $B$ at $W$. Each $Yz$ is two-hat necessary but their universal quantification is not. We show $B$ at $V$, so the mandatory inclusion witnesses contingency of $\neg B$.
 Take $Y$ satisfying the antecedent at $V$. Enlarge its initial pin to $S$ containing $*$ and whole pairs. Use the same stack with the cutoff of $Y$, tracking the ordinary map on $S$ at the base and separately recording survival through cuts of every marker in the initial core of $Y$. A pop never restores lost markers. Let $q$ hold at a live base at $V$ with all markers surviving and map identity on $S$. This is admitted by the stack construction, intersecting the finite core at each cut. At a live base with all markers surviving and arbitrary map, the stack invariant gives the original $Y$ acted on by the base map, since cuts retaining the core leave it unchanged.

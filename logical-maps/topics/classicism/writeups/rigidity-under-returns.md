@@ -1,12 +1,12 @@
 # Rigidity under returns
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 26 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 26 December 2026.
 
 Use one individual throughout and top relations as names. In the first construction the return enters an ultrapower. In the other two it returns to the original point. The difference matters to the omission test.
 
 ## A complete root with a failure of Rigid Power ahead
 
-Use the [principal return of the second Possibility+ construction](maximalist-entrances-and-returns.html), with its separate branch $K$ now the single setting of [Fans with a limiting observation](fans-with-limit-observations.html), §1, taken at $W$. Neither the verification of C nor the proof of Finite Inextensibility uses any special property of the branch. In detail, the entrance row of an inextensible relation with actual extension $E$ is contained in $h[E]$ by testing with that row and top elsewhere. At the site omit a different member of $E$ at each return index, in the first root row only. Every fixed entrance member passes necessarily because at most one index is exceptional. The sequence of omitted tuples belongs to the returned relation but misses the tester. Hence $E$ is finite.
+Use the [principal entrance with an independent branch](maximalist-entrances-and-returns.html#a-return-that-detects-infinite-extensions), taking $K$ to be the single setting of [Fans with a limiting observation](fans-with-limit-observations.html), §1, at $W$. The fan supplies one individual, whole transported values and term operations. The shared finite bound applies since both omission tests can be top on the independent branch.
 
 The root order is coordinatewise. The first two rows are powersets. In the branch take unions on all independent rows and then recompute the limit. Monotonicity of the limit calculation makes this the least upper bound, giving Boolean Completeness. For Weak Rigid Comprehension keep $E$, take its direct image under $h$ and put the weakly rigid copy of its projected set on the branch. To form that copy use all direct images on the independent rows and take their prescribed limit. Every projected member persists also at the limit by the finite-terminal ultrafilter calculation. Any tester necessarily true on these members contains all those images and hence also the limit. The same minimum property on the two root rows proves weak rigidity. Rigid Power fails in the separate branch by §2 of the fan proof, so its necessitation fails here.
 

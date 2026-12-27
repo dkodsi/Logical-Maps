@@ -50,9 +50,17 @@ For a field A closed under source endomaps fixing a pin P, the row of $B_P(A)$ a
 
 ### The modal comparisons at 0
 
-Let P hold exactly at arrows to stages below 1. Let Y be a property accepting all propositions there and at 1 accepting just those admitting a pin omitting its coordinate-1 singleton. This is a target-only equivariant table. At 1 the test of an endomap sending that singleton to itself has no pin omitting it, by changing that one input. Hence P is the universal closure of Y. For each proposition z at 0 close its pin N under partners. The guard of endomaps injective on N is true. Wherever it remains possible the current map is injective on N and therefore carries the pin off the coordinate-1 singleton if present. Thus Yz is ND necessary, hence 5-necessary. Barcan for 5 gives 5-necessity of P. Yet the inclusion from 0 to 1 falsifies P. For any true guard at 0 and true test at 1, return by sending the new singleton into a doublet outside the test pin and fixing the rest. The composite restores the guard exactly. Collapsing that doublet to the new singleton on a further move restores the test, since the resulting loop fixes its pin. This proves ND possibility of each true guard at the inclusion, refuting two-hat necessity of P.
-
-Let D hold at stages with the coordinate-0 singleton. The true guard on endomorphisms of 0 fixing that singleton witnesses two-hat necessity. At an arrow to −1 its image is in a doublet. Requiring that doublet remain separated is a true test which cannot remain possible after a move restoring the guard. Thus D is two-hat necessary. However any true proposed ND guard can be restored after visiting −1 by sending the singleton into a doublet outside the guard pin and collapsing that doublet back to the singleton. This refutes ND necessity of D.
+Use the [two-coordinate argument](stone-terminals-paired-sites.html#the-two-strict-implications)
+with coordinate 1 first and coordinate 0 second, and write D for its
+second conclusion. Thus P says the stage is below 1, while D says
+the stage has the coordinate-0 singleton. Countable pins leave fresh
+pairs. The inclusion, the return sending a singleton into a fresh
+pair and the collapse back to the singleton each affect at most one
+block per coordinate. The tests of injectivity on a pin, separation
+of a pair and fixation of the unique singleton respect all target
+symmetries. So does admitting a pin omitting the singleton, since
+symmetries carry pins to their images. These checks give both strict
+comparisons here.
 
 All positive assertions above hold at every stage, so their necessitations hold there too.
 
@@ -252,7 +260,7 @@ number and set structure. For each arity the property listing precisely
 all these tables on numbers and reals also has exact images, hence is
 rigid and necessarily represents every relation on the structure.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 
 For the invariant predecessor with one terminal there is a further

@@ -1,11 +1,12 @@
 # Exact returns with a linearly ordered future
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 At the same point Barcan at every type, necessary .3, Finite Inextensibility, Countable Boolean Completeness at all relational types, Modal Well-Ordering and Mathematical Possibilism hold. Tame Rigidity, Vicinity, two hats implying ND-necessity and necessary Finite Rigidity fail. Unlike the [exact forests](return-forest.html), here the returns form a linear order and Finite Inextensibility is local.
 
 ## Time and data
 
+Use the [exact observations construction](return-forest.html#exact-observations).
 Let $L$ be the finite nondecreasing words of countable ordinals, starting with the least word $0$ (empty). Compare lexicographically using reverse ordinal order for the letters, with a proper prefix smaller. Write $\ell(\lambda)$ for the first letter of a positive word. To add a positive word $\mu$ on the right of $\lambda$, delete the final letters of $\lambda$ strictly greater in ordinal order than $\ell(\mu)$ and append $\mu$. Zero is neutral. This is associative: concatenating any sequence of words and deleting each letter followed somewhere by a strictly smaller ordinal gives the result.
 
 For fixed $\lambda$, $\mu\mapsto\lambda+\mu$ is an order isomorphism onto the final segment beginning at $\lambda$. For strict increase, a smaller first ordinal of $\mu$ gives a larger result since more of the old word is erased or the first new letter is larger in the time order. At equal first ordinal compare the remaining words directly. A strictly later word is either a proper prolongation or first differs with a smaller ordinal. Its suffix after the common prefix in either case produces the required summand. In particular $\lambda+\mu>\lambda$ whenever $\mu>0$. But $\mu+\lambda=\lambda$ if $\lambda>0$ and $\ell(\mu)>\ell(\lambda)$. Say a restriction holds for small positive $\mu$ if it holds for all sufficiently large $\ell(\mu)$ in ordinal order. Countably many such restrictions can be imposed simultaneously.
@@ -22,7 +23,12 @@ Let $g_\lambda$ prefix the time $\lambda$ by addition: at index $\nu$ read index
 \[
  g_{\lambda+\mu}x=g_\lambda x\qquad\text{for small positive }\mu
 \]
-as equality of the entire remaining tables. Its current extension is $E_0$.
+as equality of the entire remaining tables. This is precisely the
+root condition on single letters. Indeed if every sufficiently high
+letter fixes this residual then every nondecreasing word beginning
+that high fixes it, by composition. The block at $\lambda+i$ depends
+only on this reduced word, even if it also has another presentation.
+The current extension is $E_0$.
 
 An $H$ value has a current extension $P$, a sequence $U_n$ of $K_n$ extensions modulo eventual agreement of whole extensions, and a parent $z$ at $R$. A $K_n$ value has exact extensions $U_m$ at $K_m$ for $m\ge n$, an extension $P$ at $H$, and a parent $z$ at $R$. Its current extension is $U_n$.
 
@@ -56,7 +62,10 @@ First let $F$ be inextensible there. Choose a representative of its forecast wit
 
 Conversely, for each $\bar a\in E$ choose representatives once. At index $i$ take for $U_i$ all their exact lifts to $K_i$. Give $F$ extension $E$ at $H$ and bottom parent if present. A tester necessarily accepting the members of $E$ accepts all their lifts on a common tail, by the strict cofinality bound. This gives weak inextensibility at $H$. At every exact suffix the listed tuples project onto $E$ and restrict onto the listed tuples at every later suffix, by use of the same representatives throughout. Thus a tester for all current tuples there also includes every required row, giving weak inextensibility at the suffix. All parent observations are bottom and the $H$ projection is the original $F$. This proves inextensibility. In a block without a parent the same calculation gives persistence, hence rigidity.
 
-In the iterated model this bound is finiteness. At $R$ an inextensible $F$ has inextensible images at all the $H$ observations, since every test there is included among its own. For a small positive $\lambda$, $g_\lambda F=F$. The corresponding $H$ image is finite by the preceding proof and is included in the finite union of the haecceities of its current instances by weak inextensibility. Its parent $F$ is then contained in the finite union of the returned haecceities. This proves Finite Inextensibility. Finiteness is ordinary actual finiteness here since all current relations are present.
+In the iterated model this is a finite bound at each first forecast
+$H$. It transfers to $R$ by [the root argument](return-forest.html#exact-observations).
+Finiteness is ordinary actual finiteness since all current relations
+are present.
 
 At $K_n$, however, there are infinitely many distinct predicates on the scalar sort that are bottom in every coordinate except possibly $U_n$. Their images are bottom at all proper continuations. Their field, including bottom itself, has a rigid spelling: use that field currently and the singleton of the bottom predicate at all proper continuations. Every current instance persists, and the restriction at a proper continuation is the bottom predicate's haecceity. Any tester necessary on the current instances already includes this singleton everywhere else by the presence of bottom in the field. Hence necessary Finite Rigidity fails.
 
@@ -72,11 +81,11 @@ At $R$ the full scalar property is weakly rigid by BF and infinite. Thus Finite 
 
 ## Every propositional atom is strong at every site
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 At $R$ the atoms are exactly single bits $P_\lambda$ or $U_{\lambda,n}$ in positive-time blocks. Each such singleton is admitted by the block extension construction with empty earlier data and bottom parent. A nonzero table with no block bits has a true $E_\lambda$, hence also a true $E_{\lambda+\mu}$ for some small positive $\mu$ by stabilization. Intersect it with the table true just on $E$ at times from $\lambda+\mu$ onward. This is admitted by extending the parent true at all $E$ and empty on blocks, and gives a proper nonzero part.
 At $H$ the scalar algebra is $2\times(\mathcal P(\mathbb N)/\mathrm{Fin})\times B_R$, with $B_R$ the root algebra. At $K_n$ it is the product of the exact suffix bits, the $P$ bit and $B_R$. An atom has exactly one nonzero factor, itself an atom. The forecast factor has none, since an infinite set splits into two infinite parts.
 A root singleton at time $\rho$ shifts to a singleton at the unique residual time for $\lambda<\rho$, and to bottom for $\lambda\ge\rho$. In blocks before $\rho$ only the parent contributes, and afterwards nothing does. In its own block a $P$ bit stays single at every site. A $U$ bit stays single until its index is passed and vanishes in the forecast. These same restrictions handle atoms starting at any $K_n$. At $H$ every atom has zero forecast class, so for every representative the entire suffix is zero from some index onward. Thus all sufficiently late entrances have just the single $P$ bit or the parent atom, uniformly for every local test. All required observations of every atom therefore give an atom or bottom, each deciding every tested proposition. This proves the inner box at every site and hence the outer necessity.
 
 
-Common block calculation and sharp cofinality bound by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+Common block calculation and sharp cofinality bound by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

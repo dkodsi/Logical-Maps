@@ -8,4 +8,4 @@ At q the order is likewise the product of the ordinary order and the r return or
 
 Every root atom now goes on cofinitely many entrances to the empty ordinary profile with that very return atom. Ordinary moves leave this form unchanged and returning recovers the root atom. Hence all atoms necessarily decide every relation of the same type, including when transported, which proves necessary Atoms are strong atoms. More explicitly, being an atom is the ordinary local decision test together with nonzeroness. The decision test at the root atom holds currently and at almost every entrance. At its q lift it holds at every ordinary move and also upon returning to the root in the just established necessary sense. Thus both types of atoms are strong, and the universal assertion holds at both sites. The previous failures of necessary Vicinity at q, and in the marked version of necessary Intensional Choice, Relational Choice and Transversal, are unchanged.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

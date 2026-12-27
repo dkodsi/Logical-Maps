@@ -16,4 +16,4 @@ Current extensions are full at every point. Individuals satisfy necessary Axiom 
 
 For every $A\subseteq\mathbb N$ the constant individual field $D_A$ is rigid at $K_0$ and throughout. Indeed the [cofinality argument](ordered-returns.html) uses just the unchanged lifts of the individuals, and every subset has size below $\operatorname{cf}(\omega_1)$. The power of the universal individual field at $H$ therefore contains at least $2^{\aleph_0}$ distinct $D_A$. By the other direction of the same bound this power cannot be inextensible. Term transport takes the power at $K_0$ to precisely this power at $H$. Rigidity at $K_0$ would give inextensibility there, refuting Rigid Power.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

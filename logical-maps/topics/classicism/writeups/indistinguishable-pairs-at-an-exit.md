@@ -1,21 +1,39 @@
 # Indistinguishable pairs at an exit
 
-At a new root allow every current extension. For each exit a relation also
-carries an independent **whole** value at that site. Require the value
-at one distinguished exit to be fixed by an allowed subgroup of
-symmetries. Allowed subgroups are closed under finite intersections.
-Send root individuals to fixed individuals there.
+## Restricting a projection
 
-This is the product interpretation of [priorities before a terminal
-model](priority-handoff.html) with no priority letters. At the
-distinguished exit the term operations commute with the symmetries by
-induction, including abstraction and quantification over the full local
-domains, since the symmetries permute those domains. The intersection
-of the groups fixing a finite parameter tuple thus fixes every term
-value on it. This gives closure of the exit condition. Current singletons
-separate, the terminal coordinates commute with application and
-abstraction, and the H-equivalences agree on every local tuple at each
-coordinate. A box tests the root together with necessity at each exit.
+Start with one or more sites and all their continuations. Add a new
+root with its identity and one entrance to each of these sites followed
+by its continuations. At every relation type take an arbitrary current
+extension and a whole value at each exit. Restrict the latter by tests
+$fx=gx$, where $f,g$ transport to a common destination, possibly followed
+by symmetries respecting term evaluation. Every projected value must pass
+one of the allowed lists of tests. For finitely many allowed lists require
+a common weakening, valid at all types. Individual images must also qualify.
+
+For an abstract take its current extension and at each exit the abstract
+on the projected parameters. Every test common to these parameters holds
+of the result by term transport and equivariance. In particular a binder
+uses the **entire** domain at the destination, even if very few objects
+lift. Application uses sections in the same way. This proves closure,
+transport and conversion. Current singletons separate. Distinct projections
+differ at some continuation and tuple, so equivalent bodies have identical
+abstracts. A box tests the root and necessity at each exit.
+
+* No tests gives the [full group entrance](a-group-entrance-with-rigid-continuum-sized-fields.html).
+* For subgroup invariance compare a symmetry with identity. Intersect
+  allowed subgroups, or take a smaller allowed subgroup. The
+  [four-site chain](nested-terminal-supports-on-a-four-site-chain.html)
+  uses these tests only after transport to its last point.
+* For the [central entrance](central-entrance.html), compare $c^N$ with
+  $mc^N$ for every $m$. Increase $N$ to take a common weakening.
+* For [a common pin](reflecting-surjections-with-words.html), compare
+  all pairs of maps agreeing there, separately at each word.
+
+## Pairs
+
+Here the distinguished exit uses subgroup invariance. Send root
+individuals to fixed individuals there.
 
 Here is the common test. Put just two arguments in the identity row
 of the distinguished exit, empty everywhere else. Suppose their pair

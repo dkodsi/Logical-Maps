@@ -138,4 +138,4 @@ At an even stage force last with $C_n$. The previous product has size and succes
 
 By Section 3 both verdicts on each sentence occur above every node, at every carrier type. In particular every corresponding universal box is zero everywhere. The joins, rigid images, Barcan argument and witness assignments in Sections 2–4 are unchanged. Alternatively assign every constant the zero profile, tagged at $e$. Restriction and stationary copying preserve these names. Use Section 4 with lists of **closed signature sentences**, leaving these profiles fixed instead of making witness prescriptions. This gives Signature B at designation together with the same two disagreements.
 
-The additional argument is due to OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+The additional argument is due to GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

@@ -1,6 +1,6 @@
 # A partition-valued stationary floor
 
-We modify the stationary-floor stack by changing its extensions, not its paths. The modification makes real number structures impossible, without making the individual field finite. It also removes the propositional atoms.
+We use the paths of the [stationary-floor stack](stationary-floor-stack.html#domains) with Boolean-valued extensions. The modification makes real number structures impossible, without making the individual field finite. It also removes the propositional atoms.
 
 ## The Boolean algebra
 
@@ -30,17 +30,7 @@ In particular necessity, identity with the top proposition, has a crisp value. A
 
 ## The bound on inextensible extensions
 
-In fact necessary Finite Inextensibility holds. For a current extension $E$ put $S(E)=\{a:E(a)\ne0\}$. At positive depth suppose $F$ is inextensible, with current row $E$ and forecast $G$. Weak inextensibility holds currently and for cofinitely many immediate entrances, with Boolean value one.
-
-For each of these entrances we have
-$$
-S(E)\subseteq j[S(G(n))].
-$$
-Otherwise use at the entrance a tester full except at its immediate predecessor's current row, where it omits the missing tuple. Every possible current member of the entrance extension is necessarily accepted, since its return avoids the omission. But necessary inclusion fails at the returned row. The tester is supported, and the argument uses nonzero Boolean value, not actual truth of the missing tuple.
-
-If $S(E)$ is infinite choose, for cofinitely many $n$, distinct $a_n$ in it and $c_n\in S(G(n))$ returning to $a_n$. At the original site use a tester full except that its single-letter rows omit $c_n$. Countable support admits it. Each fixed tuple is necessarily accepted: its lifted value can hit an omission for at most one first letter, by exact return. Yet no broad tree gives inclusion. This contradicts weak inextensibility. At the floor the first uniform lift is inextensible by transitivity; the same one-omission return test bounds the possible support of the floor row by the image of the finite possible support at that lift.
-
-Thus every such extension is generically finite. Ordinary finite extensions satisfy the internal Frege finiteness predicate: start with the empty extension and add the finitely many tuples, using abstraction and the successor clause. Equivalently one can split the Boolean value into the finitely many membership patterns on the finite possible support. The argument works at every depth and arity, giving in particular both finite rigidity schemes.
+The [two omission tests](stationary-floor-stack.html#necessary-finite-inextensibility) apply with the Boolean comparison just proved. A single omitted tuple is supported, and the union of countably many supports is countable. Thus the tuples with nonzero membership in an inextensible row form a finite set. This gives necessary Finite Inextensibility and hence both finite rigidity schemes.
 
 At the floor the full individual field is weakly rigid. Persistence is immediate; a tester necessarily accepting each individual has full Boolean rows at every uniform lift, since individual transport is identity. But its first lift is not weakly inextensible: omit different individuals in the successive single-letter rows of a tester, as above. Thus Tame Rigidity fails.
 

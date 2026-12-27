@@ -28,19 +28,34 @@ The action model has one arrow from each world to each world, with identity tran
 
 ## Closure and interpretation of C
 
-Boolean operations on truth sets are equivariant and preserve finite support. The same is true of application: a section of a table is supported by the union of supports of the table and the supplied arguments. The sections are therefore entities of the required lower relational types.
+The same check works for a group acting externally on a diagram,
+including [independent terminal swaps](independent-pair-terminals.html),
+[paired block injections](one-way-entrance-to-paired-blocks.html)
+and [permutations of entrance coordinates](cylinder-returns.html).
+Take supports closed under group images and finite unions. Require the group
+to carry the individual maps to their translates and to preserve any extra
+restrictions on tables. First verify that restrictions along arrows remain
+admissible and commute with the action in the sense
+$g(a x)=(ga)(gx)$. Here this is immediate by identity transport.
 
-For quantification, if $F\in D_{\sigma t}$ is supported by $E$, its existential truth set is
+Inductively the group carries each domain bijectively to the domain at the
+translated object. For a table it relabels both the arrow and the argument
+tuple. This transports its support, preserves application by sections and
+preserves truth of formulas with transported parameters. Indeed, a quantifier
+uses the whole domain, which is permuted bijectively, and necessity uses
+all continuations, likewise permuted. An abstract evaluated at all arrows
+on all local tuples is consequently supported by the union of the parameter
+supports, counting names among the parameters. A further dependence
+condition on the arrow is inherited whenever agreement there gives equal
+whole transports of these parameters. No union of supports over the
+bound arguments is needed.
 
-$$\bigcup_{a\in D_\sigma}F(a).$$
-
-Every permutation fixing $E$ permutes the indexing domain and carries the corresponding fibres to one another. Consequently the union is supported by $E$, irrespective of the supports of the individual fibres. Universal quantification follows by complementation. With additional arguments the same calculation applies after fixing those arguments; the resulting table is equivariant in them and supported by any support of the original relation.
-
-Identity at every type is the diagonal, with truth values $W$ and $\varnothing$. It is equivariant. It agrees with Leibniz identity since the crisp singleton of any entity $a$ is supported by any support of $a$. Thus identity of relations tests their whole tables, not just their current extensions.
-
-Interpret nonlogical individual constants by a fixed member of $A$ and nonlogical relational constants by the constantly top tables. The interpretation of any term is equivariant in its parameters, counting the interpretations of the finitely many nonlogical constants occurring in it as parameters. For abstraction, evaluating the body at every bound argument yields a table supported by the union of supports of the remaining parameters. Its fibres belong to $B$ by the preceding clauses. This proves closure inductively, including abstraction with a relational body by adjoining its remaining argument places. Substitution and both conversion rules follow by table evaluation. Logical Equivalence holds because agreement at every world on every assignment gives equality of the corresponding tables under abstraction.
-
-This supplies the ordinary constant-domain action interpretation of C. In particular, a proposition is necessary exactly when its truth set is $W$. The construction does not require an arbitrary external union of elements of $B$ to belong to $B$; only the supported quantifier unions were used.
+Evaluation on restrictions gives substitution and both conversions.
+A singleton test uses the singleton of the transported parameter at every
+arrow. Agreement of formulas at every observation with arbitrary bound
+arguments gives identical abstraction tables. These checks give C. In the
+cluster interpret individual names by a fixed member of $A$, relational
+names by top. Necessity is equality of truth sets to $W$.
 
 ## Necessary principles
 

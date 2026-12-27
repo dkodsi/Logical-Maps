@@ -73,55 +73,52 @@ proposition for equality to top.
 
 ## What the root recovers
 
-The following calculation also applies to the three
-[ordinary loop systems](growth-with-cyclic-and-priority-returns.html),
-the [nested retraction](nested-returns.html) and the
-[extra ordinary step](new-rigid-parts.html). In the loop systems there
-is just one entrance row per index. For the nested retraction and the
-extra step use the two rows at $V,S$, the second obtained by the ordinary
-step from the first. In each case the return ignores ordinary moves and
-symmetries, and recovers the input from either entrance row.
+The same root works for all the following entrances. There are ordinary
+sites $C$ with projections $J_C$ reading one whole root value. Along an
+ordinary move $f:C\to D$ we have $J_D f=J_C$. Every entrance $h$ on
+representatives has $J_C h=1$. A root relation consists of an arbitrary
+current field and one or more families of entrance rows, with a common
+comparison of whole rows within each family. This includes one exact
+row as the principal case. The formulas above specialise as follows.
 
-Given a serial relation choose one whole output $Y_x$ per root input $x$
-and representatives for their entrance data. Put their current sections
-in the current row of an operation. At each index and each stage input
-$b$, use the corresponding row of $Y_{Jb}$. These joint sections obey
-any invariance restriction since $J$ ignores the group and the output rows
-are invariant where required. On specializing $x$ this recovers the entire
-chosen output, giving Functional Choice. Distinct root values remain
-distinct by the same return identity. For Gallin Extensional Comprehension
-use the current extension $E$ and the inverse images $J^{-1}E$ on all
-entrance rows. For every local tuple, even a fresh one, ordinary moves,
-returns and entrances preserve its membership or nonmembership. This proves
-both persistence assertions. Every root possibility remains possible on
-entrance by return, and the occupied root bit with all other bits zero
-remains an atom after entrance since only the same root atom survives in
+* The [ordinary loop systems](growth-with-cyclic-and-priority-returns.html)
+  have just one target per index.
+* The [inner retraction](nested-returns.html), [cycle of pairs](new-rigid-parts.html)
+  and [fold with an extra pair](pair-return.html) use two rows connected by
+  one ordinary step. That step preserves the return. In the cycle both
+  rows are invariant under swaps. In the fold just the last row has
+  this requirement.
+* The [partial block isomorphisms](partial-block-isomorphisms-with-a-principal-return.html)
+  use one invariant row. Even the extra individuals erased by ordinary
+  moves have the same return before and after erasure.
+* The [binary strings](binary-string-returns.html) use a separate family per
+  entrance label. Here an entire sequence must have a common support.
+  We apply only the inverse-image construction below.
+
+Apply the [two tests using a return](descending-star-returns.html#two-tests-using-a-return).
+For Gallin comprehension, at each target take the inverse image of the
+current field by $J_C$. All rows are invariant, even uniformly in the
+index, since ordinary symmetries fix the return. This also works on
+new tuples. For Functional Choice the independent invariant rows permit
+the stronger prescription which, on any local input $b$, uses the
+appropriate row of the chosen output at $J_C b$. It is essential here
+that the choice of these rows can be made jointly over the inputs.
+Any root possibility can be reached again by return.
+In the paired construction above the current bit with zeros elsewhere
+remains an atom after entrance, since only that same atom survives in
 the return coordinate.
 
 ### Comparing rows modulo a free filter on the natural numbers
 
-Here $U$ need only be a proper filter containing every cofinite set. Suppose $E$ is infinite, with distinct tuples $x_i$ in it. Write $B(n)$
-for the first entrance row of the proposed relation. For each $i$,
-
-$$
-\{n:x_i\in J[B(n)]\}\in U
-$$
-
-if the relation is weakly persistent, since the specialized tuple works.
-This also holds for an inextensible relation. Indeed almost every first
-specialization is then weakly inextensible. There use a tester with all
-ordinary rows full and return coordinate having current extension
-$J[B(n)]$ and full entrance rows. Every tuple in $B(n)$ necessarily
-passes. Inclusion at the return forces $E\subseteq J[B(n)]$.
-
-At $n$ take the greatest successful $i\le n$ if one exists. The chosen
-index tends to infinity modulo $U$. A tester full except on the first
-entrance row omits there all tuples returning to this $x_i$, doing
-nothing if no index succeeded. This prescription is invariant. Every
-fixed root tuple necessarily passes, yet inclusion fails on a large set.
-Thus weak inextensibility fails. This proves the root bounds for both
-inextensible and weakly rigid relations. External finite extensions count
-internally by finite adjunction, also for empty argument lists.
+For a single family modulo a proper filter containing the cofinite sets,
+use the first entrance row for the finite bounds. At an upper site we
+can take all ordinary rows full and a return tag full except for one
+omission at the present root row. At the root the tester can omit one
+return fibre at each index in the first row alone. The fibre is invariant.
+These are precisely the two required tests: the first supplies lifts for
+an inextensible relation, and the second defeats weak inextensibility of
+an infinite field with such lifts. For a weakly rigid relation, weak
+persistence itself supplies the lifts.
 
 For **paired cuts** every weakly inextensible relation at either ordinary
 site is finite, by the two-cut proof in
@@ -201,4 +198,4 @@ relation is permanently empty. Thus all the required tester inclusions
 hold. Both comprehension and completeness have now been checked at
 every site.
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026. The cofinite comparison and the observation-tree proof of the Gallin and finiteness combination are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026. The cofinite comparison and the observation-tree proof of the Gallin and finiteness combination are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

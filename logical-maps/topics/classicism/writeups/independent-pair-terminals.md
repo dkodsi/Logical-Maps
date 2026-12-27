@@ -8,7 +8,10 @@ Take one root with countably many exits to separate terminal points. The only fu
 
 At a root relational type take an arbitrary family of current argument tuples and one terminal relation of this type per exit. Require the current family to be invariant under all swaps outside some finite set, and require each terminal component outside that set to be invariant under its own swap. (For propositions the components are bits.) The product group acts by relabelling the current family via its action on the lower types and componentwise on the terminal relations. Read the family at the root. Exit i projects to the indicated terminal relation. In particular every object has finite support, each projection is equivariant and all projections are onto, by prescribing a single coordinate.
 
-Interpret abstractions at all the displayed rows. Induction on the terms gives equivariance, since application is by local membership, each quantifier ranges over a domain carried bijectively onto itself, and necessity reads all exits and the identity, commuting with relabelling. The union of the parameter supports is therefore enough for both restrictions, also for a formula quantifying over the whole type of parameters. Abstraction commutes with exits by construction. The rows separate literal objects at every relation type. These facts validate the usual typed semantics and Logical Equivalence, including on fresh terminal arguments. Any supported current extension has a representative with empty terminal rows. This gives, in particular, singleton tests for equality of whole values.
+Apply [the external support argument](free-choice-orbit.html#closure-and-interpretation-of-c).
+The two swap conditions together say precisely that the whole diagram
+of rows has finite support. A single projection only uses its own
+coordinate. Any supported current extension has a representative with empty terminal rows. This gives, in particular, singleton tests for equality of whole values.
 
 ## Atomicity, completeness and rigidity
 
@@ -30,4 +33,4 @@ The proposition true only at the current observation is a true atom and becomes 
 
 Every proposition is fixed by the group, so all current tests of propositions are admitted. In particular, the property of being one of the standard Frege numeral iterates is admitted as well, since these iterates are fixed. The universal property of propositions is outside every such finite cardinality by finite adjunction and the infinitely many distinct exit propositions. This gives the Axiom of Infinity at $t$ at the root.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

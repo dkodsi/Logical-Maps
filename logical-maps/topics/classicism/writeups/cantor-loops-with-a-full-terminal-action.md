@@ -69,4 +69,4 @@ Any nonempty part of it contains an exit cylinder fixed by finitely many
 coordinates. Testing one further bit gives two nonempty parts, both
 admitted. Thus there is no atom below this proposition.
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

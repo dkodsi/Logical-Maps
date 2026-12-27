@@ -67,4 +67,4 @@ Use a singleton at R only, at the r actual row only with empty forecast, at a jo
 
 The failure of Inextensible Comprehension at r was shown above. There p with current bit true and empty forecast is not ND-necessary. Any true guard remains possible at the entrance by its return. But p is two-hat necessary, witnessed by p. At the entrance hp is false, and the true s test supported at its current row alone is impossible after the return. Thus the possibility of that test entails the falsity of hp, so hp is not ND-possible there. This gives the two-hat assertion and therefore 5-necessity since two-hat necessity implies 5-necessity. Both failures at r refute the corresponding necessities at R.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

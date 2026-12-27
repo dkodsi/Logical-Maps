@@ -33,7 +33,8 @@ on restrictions to a pin of its tuple that agree with a permutation,
 and use empty rows elsewhere, including at entrances. This separates
 literal objects and completes the check of C.
 
-At the terminal any occupied scalar splits by doubling its period.
+At the terminal apply the [periodic coordinate lemma](periodic-integer-entrance.html#periodic-coordinates)
+to the integer index. Every nonempty scalar splits.
 An occupied ordinary row splits by testing equality of images of two
 fresh indices. This also works at a collapsed entrance. With free
 translates split the terminal part by doubling its period, keeping

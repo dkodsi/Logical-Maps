@@ -1,20 +1,6 @@
 # Rigidity under shrinking colours
 
-Modify [decreasing pair labels](decreasing-pair-labels.html) by giving each individual an additional colour, a nonempty finite subset of the natural numbers. Use its countable homogeneous labelled structure with the same parity condition and completely unrestricted colours. Its construction by realizing finite one-point extensions works unchanged, now scheduling colours too. Let G preserve both labels and colours. Require arrows h additionally to satisfy colour(hx) ⊆ colour(x).
-
-Every permitted finite prescription still extends to a surjective arrow. For a fresh input choose a fresh output in a new class at distance one from previous outputs, with any singleton subcolour. For a missing output choose a fresh input of its colour, in a fresh class at sufficiently large odd distances. Alternate these steps.
-
-Use exactly the finite-pin equivariant tables of the original construction at every relational type: P(h) is a set of whole argument tuples, determined by h on a finite pin, with P(πh)=π[P(h)] for π in G. Transport is precomposition. The interpretation proof applies: transported parameters have transported pins; application takes sections; an abstract evaluates on all local tuples and is pinned by the union of parameter pins. Equivariance follows by bijective relabelling of bound tuples. Composition gives substitution, beta and eta. Current classical evaluation gives H; agreement on all tuples at all arrows gives table identity and Logical Equivalence. Singleton tests are available by the original spelling construction using colour-preserving partial isometries. Thus this is C.
-
-The original amalgamation lemma remains valid: in copying U over S retain each original colour, and choose cross labels sufficiently large with the prescribed parities. The joint output prescription decreases colours separately on both pieces. Consequently the original join proof applies verbatim to every actual family invariant under fixers of S, using J(h) equal to the union of P(k) over family members P and k agreeing with h on S. The original Barcan lifting proof likewise uses only surjectivity, finite pins and reversible postcomposition by G. Boolean Completeness and Barcan therefore hold necessarily.
-
-### The rigidity separation survives
-
-The property of rigidity persists by its leading boxes. Given a tester Z necessarily accepting all rigid relations, an arrow h and a rigid target B, take pins S,N for Z,B respectively. Copy N isometrically, retaining colours, into fresh classes disjoint from S, with cross labels large enough to prescribe k|S=h|S and k(πn)=n on the copy, where π in G implements the copy. Then πB is rigid and B=kπB belongs to Z(k)=Z(h). This proves weak inextensibility, hence rigidity at the sole object.
-
-Conversely take b,c at distance four and F(h) the individuals within distance two of both hb and hc. This is persistent. For a tester necessarily accepting its current members, enlarge its pin T to contain b,c. Given z in F(h), add a fresh input y of colour(z) at distance two from b,c and sufficiently large distances of appropriate parity from the other points of T. Extend h|T by y↦z. Since y is a current member, the tester accepts z at h. Thus F is weakly rigid.
-
-Move b,c to distance three, retaining colours. Every current member now has at least one distance at most one, a condition preserved under further moves. But a further move to distance two permits a member at distance two from both. The minimum-distance test therefore witnesses failure of weak inextensibility after the first move. Weak rigidity fails weak persistence as a property.
+Use the [coloured case of decreasing pair labels](decreasing-pair-labels.html#adding-colours). The common finite-pin argument gives Grz, Boolean Completeness, Barcan, Inextensible Comprehension and Rigid Rigidity. Transversal fails, and the distance-four pair witnesses failure of Weakly Rigid Weak Rigidity. Here the extra colours supply the following two arguments.
 
 ### Analytic Necessitism
 
@@ -23,6 +9,8 @@ A key consequence of amalgamation is that a scalar fixed by all fixers of S is a
 Every type has infinitely many G-orbits. At e use colours. At t use the tests colour(ha)={0}, with a of colour {0,i} for distinct positive i. Tests on different such points cannot coincide, by independent singleton-colour prescriptions. Inductively, at every non-nullary relational type the tuple domain has infinitely many orbits, so there are at least continuum many invariant subsets. Each gives a **literally transport-fixed entity** by using that same subset at every arrow.
 
 On distinct such entities put disjoint copies of the natural numbers and their full powerset, with ordinary successor and membership. Use constant rows for all four structure relations. Their fields consist of transport-fixed tuples and hence have exact direct images: they are rigid, and their members remain distinct. Every subset of either carrier is admitted by the same constant-row construction, so the ordinary full real structure satisfies the required clauses at every observation. This proves the schema.
+
+The same labels give Second-Order Analytic Necessitism. The [argument for represented powers](graded-maps-with-delayed-site-copies.html#represented-powers) also applies when the labels move but remain distinct. That version separates Rigid Rigidity from Tame Rigidity even with a single individual.
 
 ### Naming
 

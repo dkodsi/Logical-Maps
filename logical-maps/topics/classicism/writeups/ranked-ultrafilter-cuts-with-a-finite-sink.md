@@ -10,7 +10,7 @@ Proceed by relation type, including the nullary type. Write extensions on the al
 
 The return j takes the parent. The entrance h sends x=(E,B,z) to the entity with parent x, current extension B and every row constant B. Thus jh=1. The S-observation from R takes z; from W it goes by j.
 
-The cut f_{b,n} of a W-entity retains its parent and all rows strictly below b, takes current extension E_{b,n}, and makes every row at or above b constant at that extension. Use representatives to compute cuts; an observation at a given rank is tested U-almost everywhere. Changing representatives changes the resulting *whole entities* on at most a U-small set of columns at that rank. This last assertion uses the fact that the retained lower rows are classes, not representatives.
+At W use [the residual calculation](ordinal-priority.html#comparing-residuals) with the parent as the fixed extra coordinate. Thus $f_{b,n}$ makes $E_{b,n}$ current and repeats it at ranks at least $b$. Equivalent inputs yield equal whole outputs for $U$-almost all $n$ separately at each $b$, including the parent and the lower rows as classes.
 
 ## Interpretation and C
 

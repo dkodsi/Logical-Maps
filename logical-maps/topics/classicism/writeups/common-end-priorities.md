@@ -127,4 +127,4 @@ Fix one auxiliary model and an atom there. For a finite list of analytical insta
 
 Take a many-sorted ultraproduct of these Henkin structures over the finite lists, using an ultrafilter containing the cone above each finite list, as in the [finite-action construction](finite-actions-with-retractions.html). The typing and abstraction equations, the H theorems and the C Logical Equivalence instances are each preserved. This gives one model for every required instance, without an infinite conjunction in a guard.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

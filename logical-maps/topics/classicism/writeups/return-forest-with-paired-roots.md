@@ -1,6 +1,6 @@
 # Paired roots and converging arrows
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 We combine the ordinary maps of [the paired sites and stacks](marked-paired-priority.html)
 with the full [return forest](return-forest.html). Each ordinary map has

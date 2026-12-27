@@ -14,7 +14,13 @@ Individuals form a singleton on the tree and are natural numbers on the chain, w
 
 Transport is precomposition, so it preserves the restriction: on a family of integer rows it gives a translate, a constant family, or the unchanged family. Equality compares whole objects. Current application uses the identity row; the scalar for an application has at a the reading of the relation's a-row on the transported arguments.
 
-For clarity, evaluate a formula at each arrow on the transported assignment, with classical truth operations, whole-object equality and quantification over the full domain at the target. The row of an abstract at a is obtained by evaluating its body there with the displayed arguments ranging over that full domain. These prescriptions are admissible. At a fixed target the transported free parameters, as whole objects, have a common period: take a common multiple of their row periods there, since further strict coordinates are independent of the entrance label. Consequently evaluation with any fixed fresh bound arguments repeats after that period, uniformly in those arguments. This proves the required whole-row periodicity, including for abstracts and quantifiers. In the collapsed case the parameters are unchanged by every target loop. The same calculation applies to constants transported from their initial interpretations.
+Use the [periodic coordinate lemma](periodic-integer-entrance.html#periodic-coordinates)
+at each target separately. On its integer rows a parameter's local period
+is a period of its whole transport, since every further strict observation
+forgets the integer. In the collapsed case all target loops fix the
+incoming value. Thus evaluating the body of an abstract at each arrow
+gives an admitted table. The same applies to constants transported from
+their initial interpretations.
 
 Associativity gives the term transport and substitution inductions; the abstract calculation gives beta and eta, and equivalent body readings on all arrows and local tuples give identical abstracts. Arbitrary current singleton tests are available by constant local rows and empty strict rows, so Leibniz equality is literal equality. The Boolean operations are rowwise; necessity, equality to scalar top, tests every outgoing arrow. Relational inclusion is inclusion of the rows on all target tuples, as is also obtained by necessary universal inclusion. Thus these are C tables, with the full-table verification applying also to fresh arguments; the only restriction on tables has been checked in the term induction. In particular current coextension is not being used as identity.
 
@@ -42,7 +48,7 @@ Grz at the root. At a periodic terminal a nonconstant periodic bit
 true now fails 5-necessity, since ordinary necessity on that cone
 is an S5 operator.
 
-Apply the [first-height argument](barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r.html).
+Apply the [first-height argument](witnesses-on-independent-branches.html).
 Witnesses at an ordinary vertex already respect every collapse of
 the arrows to its terminals. They therefore extend independently
 on disjoint subtrees, and individuals at those vertices are unique.

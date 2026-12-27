@@ -18,4 +18,4 @@ For Finite Weak Inextensibility use the priority model's original diagonal teste
 
 Finally, the scalar order at the source is the direct product of the old priority scalar order and the two indicated image orders, by separate comparison of coordinates. The core component of a supported current family is supported by the same initial segment, so its union of scalar row bits is constant on the homogeneous upper tail, with that same eventual bit at the identity. More explicitly a true current bit in any member forces eventual inclusion, and if every current bit is false but the union of rows is eventually full, the least upper bound has current bit true because every upper bound must be eventually full. Use that eventual bit as the current bit. This gives the least upper bound in the core order. The other two coordinates have arbitrary unions by the second observation. Complement gives the required greatest lower bounds. Boolean Completeness at t therefore holds necessarily.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

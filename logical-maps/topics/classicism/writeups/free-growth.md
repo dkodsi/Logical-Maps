@@ -16,4 +16,4 @@ Take finitely many instances of Logical Necessity. Whenever universal truth of t
 
 Every finite set of these requirements is realized in C, and the two pure infinity verdicts are unchanged. Many-sorted first-order compactness in the Henkin presentation, equivalently finiteness of deductions followed by completeness, gives all instances together. The resulting Logical Necessity model thus satisfies necessary Potential Infinity at $e$ and refutes Possible Infinity at $e$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

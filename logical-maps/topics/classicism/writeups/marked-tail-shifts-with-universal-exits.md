@@ -47,19 +47,25 @@ For a signature identity failure choose the entrance map carrying the designated
 
 Take one core object $W$ with a neutral individual $c$ and slots indexed by $n\in\mathbb Z$. Each slot has an old part of the same infinite cardinality, and slots $n\ge0$ also have a marker $b_n$. Symmetries independently permute the old parts and fix everything else.
 
-An arrow of kind $(k,t)$, where $k\in\mathbb Z$ and $t\ge\max(0,-k)$ is an integer, fixes $c$, injects slot $n$ into slot $n+k$, and sends old individuals to old individuals. It sends $b_n$ to $b_{n+k}$ for $n\ge t$ and to an old individual otherwise. Allow all such injections. Following $(k,t)$ by $(l,u)$ gives kind
-$$
-(k+l,\max(t,u-k)).
-$$
-The identity has kind $(0,0)$. Any two arrows of the same kind agree on any prescribed finite pin after postcomposing one by a symmetry, by extending finite partial bijections in the old parts. Thus propositions are constant on each kind.
-
-Let $w$ hold exactly on kind $(0,0)$, with bottom entrance coordinates. It is pinned by $b_0$, since its core test is whether $b_0$ is fixed. It entails every current truth. After $(k,t)$ it is impossible unless $t=0$, in which case its continuation event is exactly kind $(-k,k)$, by the composition formula. Such an event decides every proposition by interpolation; at exits the transport is bottom. Hence $w$ is a true strong atom.
+An arrow of kind $(k,t)$, where $k\in\mathbb Z$ and $t\ge\max(0,-k)$ is an integer, fixes $c$, injects slot $n$ into slot $n+k$, and sends old individuals to old individuals. It sends $b_n$ to $b_{n+k}$ for $n\ge t$ and to an old individual otherwise. Allow all such injections. Use [the two tail shifts](the-anterior-site-of-the-shifting-markers.html#the-two-tail-shifts)
+with $(m,n)=(t,t+k)$. Thus following $(k,t)$ by $(l,u)$ gives
+$(k+l,\max(t,u-k))$. Two maps of the same kind interpolate by
+symmetries on any finite pin by extending the finite partial
+bijections in the old parts, slot by slot. The event $w$ of kind
+$(0,0)$ alone is pinned by $b_0$, since its test is whether $b_0$
+is fixed. Take bottom exit values. The common argument gives a true
+strong atom. After $(k,t)$ it is impossible unless $t=0$, and then
+its continuation event is exactly kind $(-k,k)$.
 
 For any current truth $p$, use $w$ as the two-hat witness. At a continuation where return to $w$ is impossible, top witnesses $\Box_{\ne}\neg w$ there, reading $w$ as transported. At a nonactual recoverable core arrow $f$ we have $k>0,t=0$. Choose the local kind-$(0,0)$ event $r$ at its target. Every $g$ with $w(gf)$ has threshold $k>0$, so $r$ is impossible after $g$. Consequently $r$ witnesses $\Box_{\ne}\neg(f\cdot w)$. On $w$ itself $p$ holds. This proves $\Box(\Diamond_{\ne}w\to p)$.
 
 For weakly inextensible comprehension put $Y=\lambda\bar x\,(w\land X[\bar x])$. It is currently coextensive with $X$. A tester necessarily accepting every current member gives a true current universal inclusion, which $w$ entails. Off $w$, $Y$ is empty, so the tester is entailed by $Y$. This works at every arity.
 
-For all individuals apply the [missing-marker lemma](one-new-individual-upper-point.html#missing-marker-lemma) to shifts of kinds $(1,0)$ and $(-1,1)$. On core arrows with positive shift the first test excludes just $b_0$, which no such arrow hits. One old individual pins the shift. On core arrows $h$ the second test excludes $h(b_0)$, so it accepts all other individuals by injectivity. These tests are equivariant. Use full rows everywhere else, in particular top at every exit for both tests, since exits can identify individuals. The composite has kind $(0,0)$ and hence agrees on every finite pin with a symmetry. Thus Inextensible Comprehension fails at $W$. The strong-atom and failure arguments work unchanged without exits.
+For the first tester of the same argument exclude $b_0$ just on
+positive shifts, which never hit it. One old individual pins the shift.
+The second test is pinned by $b_0$. Both are equivariant and use full
+rows at exits, which may identify individuals. This proves failure of
+Inextensible Comprehension even with the exits.
 
 ## Irreversible block enlargement
 

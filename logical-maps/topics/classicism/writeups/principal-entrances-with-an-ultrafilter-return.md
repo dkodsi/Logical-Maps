@@ -177,5 +177,5 @@ Throughout the sequence settings individuals form a singleton. The uniform finit
 
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026.
 
-Forecast construction by OpenAI Codex (New R-to-T), prompted by
+Forecast construction by GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by
 Daniel Kodsi, 25 December 2026.

@@ -10,4 +10,4 @@ Witnessed Possibility fails, since the empty predicate witnesses emptiness but c
 
 Each model record identifies the pure source and the counting premise used for the new symbol.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

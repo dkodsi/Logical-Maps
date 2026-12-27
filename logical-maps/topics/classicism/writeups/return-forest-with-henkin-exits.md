@@ -1,6 +1,6 @@
 # Converging exits over a tree of Henkin models
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 
 Here is a way to impose **local** Barcan before a component that may
 itself violate Barcan. It preserves a boxed finite bound when the
@@ -10,7 +10,7 @@ component has it. This uses the unrestricted [return forest](return-forest.html)
 
 Fix a consistent pure theory of C. Use a Henkin action tree realizing
 the theory at its first node. Recall the construction from
-[Witnessing, sections and involutions](witnessing-excludes-the-second-hat-gap.html).
+[Sections and involutions](sections-and-involutions.html).
 At each node complete the theory with fresh parameters and existential
 witnesses. At a node with completed theory $T$, for each
 $\neg\Box B\in T$ give it a child with initial requirements

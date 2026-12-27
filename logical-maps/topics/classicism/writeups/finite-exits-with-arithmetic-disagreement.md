@@ -56,4 +56,4 @@ Use the same sites and tags with a new pair of transitive universes. Start in $L
 
 At **any** counting type the Frege numbers at either main point are exactly the standard iterates of zero under successor. The orbit belongs to the local transitive universe by Separation on the numeral domain, testing for a finite iteration graph. It is an available inductive extension, and every inductive extension contains each iterate. Where the arithmetic guard holds, [its local form](../index.html#background/arithmetic) rules out repetition. The usual sum and product graphs on this orbit are available by the same finite histories, so the least closure definitions give precisely standard arithmetic. No terminal satisfies the guard. Thus Necessity of Arithmetic holds for every counting type, independently of which main sites meet its guard.
 
-The additional argument is due to OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+The additional argument is due to GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

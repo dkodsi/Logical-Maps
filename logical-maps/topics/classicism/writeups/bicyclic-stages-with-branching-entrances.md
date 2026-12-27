@@ -54,7 +54,7 @@ at the constant. See [[witnessing-the-nd-truth-condition]].
 
 Use $M=\mathbb N\sqcup\{z_0,z_1\}$, with addition on the naturals, $m z_i=z_i$ for every $m$, and $z_i n=z_i$ for natural $n$. This associative multiplication retains the rightmost terminal symbol in a product containing one. Take $S=\mathbb N\cup\{\infty\}$ with natural actions by addition fixing infinity, both terminal actions constantly infinity, and the sequence $n\to\infty$.
 
-The finite entrances satisfy the strong atomicity criterion: a given finite point is reached only by a uniquely determined natural increment, if at all. Singleton profiles there transport to empty profiles eventually along the sequence, and a nonempty limit extension repeats on the tail.
+The finite entrances satisfy the [sequence-cover criterion](trace-cover.html#sequence-covers). A finite point is reached only by a uniquely determined natural increment, if at all. Singleton profiles there transport to empty profiles eventually along the sequence, and a nonempty limit extension repeats on the tail.
 
 We verify the self-atom schema at both objects. At $B$, an instantiated extension at a terminal arrow $z_i$ would give a transported profile with that same nonempty extension at every continuation. This is not an atom, since it splits by restriction to the identity and its complement. Thus a self-atom cannot occur there. At natural arrows, two nonempty extensions at distinct indices would give, after the earlier index, a profile with both a current and a later occurrence, again splittable. Two tuples at one index similarly split. Hence every self-atom has exactly one occurrence and is an atom.
 

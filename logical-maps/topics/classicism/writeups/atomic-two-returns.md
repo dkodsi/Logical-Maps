@@ -29,4 +29,4 @@ Any occupied $hj_b$ row forces occupancy on every sufficiently late $L^n$ row, s
 
 At $r$ the only true scalar atom is $\{1_r\}$. It transports along $h$ to the scalar supported exactly on $j_0,j_1$, which splits at $s$ since full tables are available. Thus Strong Actuality fails at $r$ and is not necessary at $Z$. The third kind of atom is in particular not strong. At $Z$ and all later points the current domains admit external well-orders. Repeating each order at every row whose target is the corresponding point gives Modal Well-Ordering.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

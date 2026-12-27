@@ -1,6 +1,6 @@
 # Appending an old component after the priorities
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 With a single exit, four choices of terminal model illustrate that local Finite Weak Inextensibility fails to force the necessity of Rigid Power or of Tame Rigidity, even with necessary .3 or with necessary Grz. With several exits, the same priorities distinguish a self-atom from an atom and local Atomicity from its necessity.
 
@@ -8,7 +8,7 @@ With a single exit, four choices of terminal model illustrate that local Finite 
 
 Take any of the four designated old C models $T$ below, with its whole future. Use the [ordinal priorities](ordinal-priority.html) with the free ultrafilter, no permutation restriction at the new site and one additional compulsory exit into $T$. This exit is available after every priority word, independently of the word. Every relational parameter at the new site carries one **arbitrary whole entity** at the designated old point. It is unconstrained by all the new-site extension data, and it is unchanged by the new priority shifts. The new individual domain is that at the designated old point. Use identity individual shifts and the identity map into this point on exit. Interpret the signature uniformly with top relations and an individual transported along the paths. The conclusions taken from the old model are pure.
 
-Here are details. The new-site data of a relation consist of its actual tuple extension and extensions on rows $(i,n)$ for $i<\omega_1$ and $n\in\mathbb N$, on the same tuple domains. After some countable ordinal bound all these rows equal the actual extension. Current extensions are unrestricted. Compare by actual equality and separately at each $i$ by equality of whole extensions on an ultrafilter-large set of $n$, in addition to equality of the old entity. The action of $(i,n)$ replaces the actual and all rows of index $\ge i$ by the $(i,n)$ row, keeping earlier rows. Composition takes the first occurrence of the least ordinal. Changing representatives changes the shifted classes at each $i$ only for a null set of $n$. Above a common bound any finite tuple is fixed.
+Apply [the residual calculation](ordinal-priority.html#comparing-residuals) to the new rows with exact agreement on the extra coordinate. There is no support restriction. Changing a representative preserves the whole shifted entity, including its old coordinate, on a large set of columns at each rank.
 
 The term rows are therefore given by the ordinary current clauses on the shifted assignments, exactly as in the ordinal proof. The added old entity is obtained by interpreting the term on the exit values inside $T$, using the old model's entire local domains at abstraction. This rule is unaffected by the first shift. Thus application and abstraction commute with the exit, and equality of term data on equivalent representatives, substitution, beta and eta follow by the corresponding checks in the two parts. Current singletons separate objects. The classical clauses give H and H-equivalences give equality of abstracts both on the new rows and in the old C model. This proves C. A box now requires truth at the actual and all priority comparisons and necessity of the transported proposition in $T$. Order is the product of the old order and the new row comparison.
 
@@ -44,7 +44,7 @@ The scalar confined to one priority with bottom exit is itself an atom, but on s
 
 ## Second-order analysis with a singleton individual at the range-gap exit
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Use the singleton-individual variant of the symmetric range-gap exit. At the terminal object, with distinguished base point $b$, let $L$ be a set of tuples fixed setwise by the pointwise stabilizer of a finite pin $P$ containing $b$. Give it row $g[L]$ at each permutation $g$ fixing $b$ and empty rows at all maps omitting $b$. This is equivariant and pinned by $P$. The image of $b$ distinguishes the two kinds of maps. Permutations agreeing on $P$ give the same image of $L$, and a map omitting $b$ continues to omit it.
 For any local real number structure take such a common pin of its parameters. The stabilizer fixes the finite successor iterates of zero pointwise. Their set is an available property by the preceding argument, so leastness gives exactly the standard numbers. Every subset of these is available, hence fullness and extensionality give exactly the standard reals, also fixed pointwise. Thus every relation on every finite product of these two sorts is available by the same argument, including the graphs for arithmetic recursion.

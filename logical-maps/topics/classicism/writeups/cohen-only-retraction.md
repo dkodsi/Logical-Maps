@@ -68,4 +68,4 @@ At R all transported parameters return intact, which gives 5. The .3 comparison 
 
 Let a be the root scalar true only in its actual coordinate. Every actual truth can be regained from every entrance, so a is not ND-necessary. But a witnesses its own two-hat necessity. At an entrance the current-only true bit dies permanently on return, and a can be true only after return. Thus the ND dual of a fails at every entrance. At R the consequent a holds, giving □($\Diamond_{\mathrm{ND}}$ a → a). By the general comparison theorem a is also 5-necessary. Hence neither implication to ND holds.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. The variants changing the number and placement of returns are due to OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. The variants changing the number and placement of returns are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

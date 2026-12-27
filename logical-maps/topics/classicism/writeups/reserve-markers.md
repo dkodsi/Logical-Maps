@@ -1,6 +1,6 @@
 # Reserve markers for Intensional Choice without Transversal
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 The basic version gives necessary Intensional Choice, necessary Countable Boolean Completeness and Everything Entails Its ND-Necessity without Transversal. Adding priorities gives necessary Finite Weak Inextensibility with the same choice separation. The exit variant also has Mathematical Possibilism.
 

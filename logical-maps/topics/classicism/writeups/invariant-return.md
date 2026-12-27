@@ -1,6 +1,6 @@
 # A common return for invariant extensions
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 Functional Choice, 5, Boolean Completeness, Weak Rigid Comprehension and Gallin Extensional Comprehension coexist with failure of Intensional Choice. Necessary .3, necessary Atomicity and necessary Finite Inextensibility hold. Transversal, Relational Choice and the implication from 5-necessity to two hats all fail at an accessible point.
 

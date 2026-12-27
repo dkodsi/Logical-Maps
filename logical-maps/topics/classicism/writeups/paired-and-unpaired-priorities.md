@@ -1,6 +1,6 @@
 # Priority profiles with paired and unpaired individuals
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 This is the ordinary broad-tree construction used by the [cuts with a paired and unpaired exit](filtered-cuts-with-a-signature-term-coordinate.html).
 
@@ -72,6 +72,20 @@ Let $F$ have extension $E$ at **every** row. Suppose $\Box X[x]$ holds for each 
 
 This is weak inextensibility of $F$. The entire raw $F$ is unchanged by every shift. Therefore the formula asserting its weak inextensibility has constant true profile, so $F$ is inextensible. It is infinite. It is not weakly persistent, since an unpaired point other than $s$ can be sent into a pair by a map whose image omits the mate.
 
+## The edge test
+
+Here is the common step for matchings, [three-point stars](three-point-stars-ordinal-priority.html) and [directed graphs with sinks](directed-sinks-and-priorities.html). It uses only weak inextensibility at the point of the test.
+
+Let $P$ have current field $U$ and pin $S$. Write $d_b$ for deletion of a vertex $b$ to the distinguished isolated point. Use a test on ordinary maps $h$, independent of priority. Suppose that
+
+* every map triggering the test misses $b$, so $d_b h=h$,
+* some triggering map at the empty word fixes $S$, hence has row $U$ for $P$, and
+* for each tuple $y$ moved by $d_b$ the following tester is admitted. When triggered, it rejects $y$ and accepts every tuple fixed by $d_b$. Elsewhere it is full.
+
+Every transported tuple passes. Indeed $d_b h=h$ makes its image fixed by $d_b$ even after any priority move. Thus every current member passes necessarily. Weak inextensibility gives inclusion in the tester, so $y$ cannot belong to $U$ at the triggering map fixing $S$. Here comparison must detect a discrepancy at that map and the empty word. Give the tester top on additional exits. For an equivariant tester let the deleted vertex depend on $h$ and accept precisely the tuples fixed by the corresponding deletion. Only the map witnessing the second condition has to select $b$ and reject $y$. In the Boolean-valued star model, all transported tuples pass with value one, so a nonzero entry for $y$ at that map already contradicts inclusion.
+
+The graph supplies the first condition. Send an isolated point (or a sink for outgoing edges) to a vertex with an edge to $b$. Hitting $b$ as well would reflect this edge back to the isolated point or sink. The remaining checks concern the permitted maps and testers.
+
 ## 4. One finite pin for all members of a weakly rigid relation
 
 Fix a weakly rigid $P$ at any tuple type, with current extension $U$. Enlarge a finite pin $S$ of $P$ to contain $s$ and both points of each pair it meets. If $g$ fixes $S$ pointwise then $g[U]\subseteq U$. Indeed each $a\in U$ satisfies $\Box P[a]$ by weak persistence. Read this at $(\epsilon,g)$, whose $P$-row is $U$.
@@ -82,7 +96,7 @@ $$
 $$
 where action on tuples is componentwise.
 
-First take $b$ paired with mate $b'$. Suppose $d_b y\ne y$ for some $y\in U$. Choose $z\in E\setminus S$ and use a word-independent tester $X$ that omits just the tuple $y$ when $h(z)=b'$ and is full otherwise. Its only pin is $z$. At such an $h$ no point maps to $b$, so $d_b\circ h=h$. Every transported tuple at $(w,h)$ is therefore fixed by $d_b$, by exact composition, even for raw representatives after arbitrary priority shifts. Consequently $\Box X[a]$ for every fixed tuple $a$. But there is a map fixing $S$ with $h(z)=b'$: send all points off $S$ to $s$ except $z$ to $b'$. Its image misses $b$ since $S$ is closed under mates. At this map and the empty word $P$ contains $y$ and $X$ does not. This contradicts weak inextensibility.
+First take $b$ paired with mate $b'$. Trigger the edge test when $h(z)=b'$ for an unpaired $z$ outside $S$. The tester omitting just $y$ there has pin $\{z\}$ and is word-independent. Fix $S$, send $z$ to $b'$ and send all other points outside $S$ to $s$. This is allowed since $S$ is closed under mates. The test proves (1) for paired $b$.
 
 Now take $x\in E\setminus S$ and any $y\in U$. Let $T$ be a finite pin of raw representatives for $y$, including its individual entries, enlarged to include $S$ and $x$. Choose a pair $b,b'$ outside $T$. Let $f$ fix $T\setminus\{x\}$, send $x$ to $b$, and send all remaining points to $s$. It is admissible since the new paired output has no mate in the image. Then $fy\in U$, and the paired case gives $d_b fy=fy$. The map $d_b\circ f$ agrees with $d_x$ on $T$, so $d_x y=fy$. Finally the map changing just $b$ to $x$ is admissible, fixes the image of $T$ under $d_x$ pointwise, and composed with $f$ restores the identity on $T$. Applying it gives $d_x y=y$. This proves (1).
 
@@ -113,7 +127,7 @@ Let $p$ hold exactly when the number of priority-zero letters is even, counting 
 
 ## 7. One individual and finite terminals
 
-OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.
 
 Keep $D$ and its maps only for labels. Use one fixed individual. As in
 [the finite terminal construction](filtered-cuts-with-a-signature-term-coordinate.html#finite-terminals),

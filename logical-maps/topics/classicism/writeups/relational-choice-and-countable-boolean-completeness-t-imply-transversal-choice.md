@@ -1,22 +1,88 @@
-# Two ways of recovering Transversal Choice from Relational Choice
+# A tail filter suffices for Transversal Choice
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Ordinary proofs in C.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 and 26 December 2026. Ordinary proof in C.
 
-Assume [[relational-choice-r|Relational Choice]]. Either of the following suffices for
-[[transversal-choice-r|Transversal Choice]].
+Assume [[relational-choice-r|Relational Choice]] at the current point. We give one
+sufficient condition for [[transversal-choice-r|Transversal Choice]]. It follows from
+each of [[vicinity|Vicinity]], [[countable-boolean-completeness-t|Countable Boolean Completeness at t]]
+and [[weakly-inextensible-comprehension-r|Weakly Inextensible Comprehension]].
+An example at the end shows it can hold even when all three fail.
 
-* [[countable-boolean-completeness-t|Countable Boolean Completeness at t]]. Only two joins are needed, each of a disjoint numerical list of currently false propositions, counting at $t$.
-* [[weakly-inextensible-comprehension-r|Weakly Inextensible Comprehension]]. Only a weakly inextensible presentation of one countable field of propositions is needed.
+Write $p\le q$ for necessary implication, $Dp$ for possibility and $p-q$ for
+$p\land\neg q$. A name of a set is any predicate having that extension here.
 
-In the second case one can go further and [[relational-choice-and-weakly-inextensible-comprehension-imply-actuality|derive Actuality]].
+**The tail condition.** If $t$ is infinite, require some truth $v$ with
+the following property. Take any numerical list of nonzero, currently false
+propositions $b_i\le v$ such that
+$$
+ f_i=Db_i,\qquad f_{i+1}\le f_i,\qquad b_i\le f_i-f_{i+1}.
+$$
+For some infinite sublist the filter of propositions entailed by all but
+finitely many terms of that sublist has a name $G^{tt}$ with
+$\forall q\,(Gq\to\Box Gq)$.
 
-Both arguments are local. In particular neither assumes that the choice functions remain functional necessarily. In the terminology below a name of a set is any predicate having that extension now. A function obtained by choice is used by its graph.
+Here numbers are counted at $t$. The terms are disjoint. We need neither
+a choice of sublists collectively nor a filter law at other points. Applying
+$\lambda q.\Box Gq$ would even give a persistent name, by 4.
 
-## The common construction
+## Three ways to meet the condition
 
-Suppose Transversal Choice fails at type $Z$. No well-order of $Z$ exists, since least members would give a transversal. By [[vicinity-and-relational-choice-imply-transversal-choice]], Vicinity fails. Thus $t$ is infinite, since otherwise the meet of all the truths would witness Vicinity. Use the internal numbers counted at $t$ and their induction and recursion, as in Background, *Cardinality, arithmetic and analysis*.
+**Vicinity.** Its witness $v$ entails $Db$ for every nonzero $b$, ruling out
+two successive terms.
 
-Write $p\le q$ for necessary implication, $Dp$ for possibility, and $pP$ for the mask $\lambda x.(p\land P(x))$. Call $v$ closed if $Dv=v$. Nonzero closed propositions are true. The true closed propositions have no nonzero common lower bound. Otherwise the possibility of such a bound would be true and below $Dp$ for every true $p$, giving Vicinity.
+**Countable Boolean Completeness at $t$.** Use only two joins
+$p_a=\bigvee_n b_{2n+a}$ for $a=0,1$. Put $p=p_0\lor p_1$. Then $p\land f_i$
+is the join of the tail starting at $i$. Indeed $f_i$ misses every earlier
+term and includes all the others, and a fixed meet preserves existing joins
+by Boolean adjunction. Likewise $p_a\land f_i$ is the join of the terms
+of parity $a$ in that tail. If the first of them is $b_j$, this join lies
+between $b_j$ and $f_j$, so its possibility is $f_j$. Thus
+$$
+ F(z)=D(p_0\land D(p_1\land z)),\qquad F(f_{2n})=f_{2n+2}.
+$$
+Let $M(z)$ assert membership in every predicate containing $f_0$ and
+closed under $F$. Its present extension is exactly the even list of $f$'s,
+by induction and its range predicate. Also $\Box M(f_{2n})$ holds for
+each original $n$. Induct here on necessary membership, using the logical
+base and closure laws and necessity of the step identities. Hence
+$$
+ G(q)\ \longleftrightarrow\ \exists z\,(M(z)\land(p\land z)\le q)
+$$
+names the filter of the whole list. Each present witness $f_{2n}$ still
+works necessarily, since the inequality too is necessary when true.
+No numerical graph is transported.
+
+**Weakly Inextensible Comprehension.** Use just a weakly inextensible
+name $H^{tt}$ of the range of an infinite sublist. Let $G(q)$ say the
+$H$-members not entailing $q$ form a finite field. Given $G(q)$, some
+prefix of the original list contains all exceptions. For each $n$ there
+is a predicate $P$ with $\Box\operatorname{Finite}(P)$ and $\Box P(b_i)$
+for every $i<n$. Induct here on this existence statement, adjoining one
+haecceity at a time. Adjoining a singleton preserves finiteness even
+when entries come to coincide. Taking $n$ long enough, each present
+$H$-member necessarily satisfies $P(x)\lor x\le q$. Weak inextensibility
+puts $H$ below this test, so necessarily the exceptions form a subfield
+of a finite field. Thus $\Box G(q)$.
+
+With unary Weakly Inextensible Comprehension on $t$ we get
+[[relational-choice-and-weakly-inextensible-comprehension-imply-actuality|Actuality]]
+as well. Full Boolean Completeness at $t$ gives
+[[well-ordering-and-boolean-completeness-t-imply-vicinity|Actuality by a different argument]].
+
+## Why the filter suffices
+
+We use choice functions by their current graphs. Assume Transversal
+Choice fails at type $Z$. No well-order of $Z$ exists, since least members
+would give a transversal. By [[vicinity-and-relational-choice-imply-transversal-choice]],
+Vicinity fails. Thus $t$ is infinite, since otherwise the meet of all
+the truths would witness Vicinity. Fix $v$ from the tail condition. Use
+internal induction and recursion as in Background, *Cardinality, arithmetic
+and analysis*.
+
+Write $pP=\lambda x.(p\land P(x))$ for masking. Call $e$ closed if $De=e$.
+Nonzero closed propositions are true. The true closed propositions have no
+nonzero common lower bound. Otherwise the possibility of such a bound
+would be true and below $Dp$ for every true $p$, giving Vicinity.
 
 ### A diagonal argument
 
@@ -44,7 +110,7 @@ for arbitrary propositions $r,\gamma,u$ and arbitrary $G:tt$, using current grap
 
 The record type $A$ can be fixed before $Y$. Use a relation on $q$, a case bit and the slots $r,\gamma,u,G$. Record exactly the $q$ with $qU\in H(P)$, giving one instruction for each by choice. For fixed $P$ this record determines $U$ literally. If two candidates differed, the nonzero proposition asserting an argument of disagreement would have a nonzero refinement on which their masks were identical. This is impossible. Choice of records on $U$ therefore yields the required injection. Apply the diagonal argument with this $A$.
 
-Start with any name $P_0$ of the resulting $S$ and $e_0=\top$. Given $P_i$ and a true closed $e_i$, choose a name $Q$ of $S$ with $e_i P_i\notin L(Q)$. This is possible since $e_iP_i$ is a name of $S$. Mask $Q$ and $P_i$ by their true universal agreement, obtaining the same literal predicate $P_{i+1}$. Then $e_iP_i\notin L(P_{i+1})$. Some nonzero $r_i$ satisfies
+Since the zero predicate belongs to every menu, $S$ is inhabited. Start with a name $P_0$ of $S$ masked by $v$ and put $e_0=\top$. Given $P_i$ and a true closed $e_i$, choose a name $Q$ of $S$ with $e_i P_i\notin L(Q)$. This is possible since $e_iP_i$ is a name of $S$. Mask $Q$ and $P_i$ by their true universal agreement, obtaining the same literal predicate $P_{i+1}$. Then $e_iP_i\notin L(P_{i+1})$. Some nonzero $r_i$ satisfies
 $$
  (q\land e_i)P_i\notin H(P_{i+1})\quad (0\ne q\le r_i).
 $$
@@ -60,30 +126,53 @@ $$
  0\ne b_i\le f_i\land\neg f_{i+1},\qquad b_i\le c_i\land\neg c_{i+1},\qquad b_iP_i\notin H(P_{i+1}). \tag{1}
 $$
 
-### The contradiction from a filter
+### One request
 
-It suffices to construct a predicate $G$ which is now a proper filter, with $\Box G(c_i)$ for each original $i$, and with each current member above some $b_i$.
+By construction $b_i\le c_i\le v$, and (1) gives precisely the list required
+by the tail condition. Take $G$ as there. It is now a proper filter, since the union of two finite exception sets
+is finite and none of the infinitely many terms entails bottom. Each
+$c_i$ belongs to it since $b_k\le c_i$ whenever $k\ge i$. Consequently
+$\Box G(c_i)$ holds for each original $i$.
 
-Let $\gamma$ be the true proposition that $G$ is a proper filter. Throughout $\gamma$, the tests $W(G,P_i)$ and $W(G,P_0)$ agree on all arguments. In either direction intersect the witnessing $q$ with $c_i$, using $P_i=c_iP_0$ and $G(c_i)$. The requests $\gamma W(G,P_i)$ are therefore literally identical. This argument uses each original $i$ separately.
+Let $\gamma$ be the true proposition that $G$ is a proper filter. Throughout
+$\gamma$, the tests $W(G,P_i)$ and $W(G,P_0)$ agree on all arguments. In
+either direction intersect the witnessing $q$ with $c_i$, using
+$P_i=c_iP_0$ and $G(c_i)$. Thus $\gamma W(G,P_i)=\gamma W(G,P_0)$
+literally for each original $i$.
 
-The common request contains $P_0$ now. Its one chosen answer $X$ has $qX=qP_0$ for some $q$ in $G$. Take $b_i\le q$. Then $b_iP_i=b_iX$, and the same answer was selected from the request formed with $P_{i+1}$. Hence $b_iX\in H(P_{i+1})$, contrary to (1).
+The common request contains $P_0$ now. Its one chosen answer $X$ has
+$qX=qP_0$ for some $q$ in $G$. Since the selected sublist is infinite,
+take $b_i\le q$. Then $b_iP_i=b_iX$, and the same answer was selected
+from the request formed with $P_{i+1}$. Hence $b_iX\in H(P_{i+1})$,
+contrary to (1).
 
-## First finish with countable joins
+## Why the hypothesis is weaker
 
-Set $E_i=f_i\land\neg f_{i+1}$. Take the joins $p=\bigvee_n E_{2n}$ and $B=\bigvee_i b_i$. Both lists are disjoint and currently false, with injections into the numbers supplied by their graphs and (1). Also $DE_i=f_i$ by (1). Intersect $f_i$ with the colour of the next band, using $p$ for an even band and $\neg p$ for an odd one. The result lies between $E_{i+1}$ and $f_{i+1}$, so its possibility is $f_{i+1}$. Consequently
-$$
- F(z)=D(p\land D(\neg p\land z)),\qquad F(f_{2n})=f_{2n+2}.
-$$
-And $B\land f_k\le c_k$, since earlier pieces miss $f_k$ and later ones lie below $c_k$. A fixed meet preserves existing joins by Boolean adjunction.
+In ZFC take the one-object action with moves $[0,\omega_1]$, composition
+minimum, identity $\omega_1$ and a single individual. For each relation
+take all tables on the moves with arbitrary rows on the entire lower tuple
+domain, constant on the intervals of a finite partition cut just after
+countable ordinals. Evaluate at the identity. A move $k$ truncates a
+table $A$ to the table with row $A(\min(l,k))$ at $l$. Use the individual
+and top relations for constants.
 
-Let $M(z)$ assert membership in every predicate containing $f_0$ and closed under $F$. Its present extension is exactly the even list, by induction and its range predicate. Moreover $\Box M(f_{2n})$ for each original $n$. The base and closure laws are theorems with arbitrary parameters. Induct here on necessary membership of the entry at $2n$, using necessity of the true identities $F(f_{2n})=f_{2n+2}$. No numerical graph is transported.
+The whole shifted value of a parameter is constant as $k$ varies within a
+cell of its partition. Thus abstraction on all local arguments uses the
+common finite partition of the parameters. Precomposition gives substitution
+and transport, and a difference of tables is witnessed on a row and tuple.
+This gives C by the action interpretation. Constant tables provide all
+current relations, so Relational Choice holds and the numbers are ordinary.
 
-Take $G(q)$ to mean $\exists z\,(M(z)\land (B\land z)\le q)$. The generators $B\land f_{2n}$ decrease and contain $b_{2n}\ne 0$. For each $i$ the witness $f_{2i}$ gives $\Box G(c_i)$, by necessary membership and necessity of the inequality. This supplies the filter.
+Every countable list of false propositions lies below $[0,\alpha]$ for
+some countable $\alpha$. Name its tail filter using the full row through
+$\alpha$ and the present filter thereafter. Every later index fixes all
+list entries under truncation and hence preserves their entailments. This
+works for every list in the condition.
 
-## Second finish with weak inextensibility
-
-Instead take a weakly inextensible name $D_0$ of the range of the $b_i$. Let $G(q)$ assert that the subfield of $D_0$ consisting of $x$ with $x\not\le q$ is finite. This is now a proper filter since the list is injective, and any current member is above some $b_i$.
-
-For each original $i$ there exists a predicate $F$ with $\Box\operatorname{Finite}(F)$ and $\Box F(b_j)$ for all $j<i$. Induct here on that existence assertion. Start with the empty predicate and adjoin the haecceity of $b_i$ at the successor step. Adjoining one point preserves finiteness necessarily, even if entries come to coincide. This is internal induction, including at nonstandard indices.
-
-Every present $D_0$-member necessarily satisfies $F(x)\lor x\le c_i$, using (1) for all later entries. Weak inextensibility gives $D_0\le\lambda x.(F(x)\lor x\le c_i)$. Thus the exceptions are necessarily a subfield of a finite predicate, so $\Box G(c_i)$. This supplies the same filter without either join.
+Vicinity fails by the true tails $(\alpha,\omega_1]$, each equal to its
+own possibility. The singleton even naturals have no join since any upper
+bound contains a removable odd point near $\omega$. Finally the singletons
+of zero and of successor ordinals below $\omega_1$ form a disjoint family
+of false propositions meeting every nonzero proposition. By the
+[cover argument](relational-choice-and-weakly-inextensible-comprehension-imply-actuality.html)
+this rules out even Weakly Inextensible Comprehension for predicates on $t$.

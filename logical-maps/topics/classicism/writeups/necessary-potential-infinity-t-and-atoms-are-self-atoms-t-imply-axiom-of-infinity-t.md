@@ -53,4 +53,4 @@ has count $Sk$. Since $j=\top$, this contradicts Potential Infinity
 at this very point. The argument never requires the whole proposition
 sort to remain finite.
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

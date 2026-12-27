@@ -59,6 +59,6 @@ In the plain version Modal Well-Ordering holds. Take any current well-order at r
 
 In the marked version the transversal failure from [ordinal priority](ordinal-priority.html) §5 applies unchanged. For each integer label (b,k) use the scalar testing survival of its constant marker, with bottom return. No literal name for the field of all such scalars in block b can be fixed by translation of that block. If fixed, intersect a finite core with a sufficiently distant translate. The resulting core has no marker mentioning b, so its support misses b and a fresh-block swap contradicts the extension. A transversal for coextension would have a countable support and thus pick a fixed name in a fresh block. Relational Choice fails by applying membership selection on literal nonempty predicates, unrestricted elsewhere, to the symmetric pair of the zero markers of two fresh blocks and transposing those blocks. Intensional Choice fails on the invariant ordinary field of all marker scalars with top return. It is necessarily inhabited. After the empty cut a selector would have an invariant singleton among those scalars, but every such scalar is moved by some permutation.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
-Two return tests in common form by OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+Two return tests in common form by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

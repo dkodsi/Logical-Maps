@@ -19,34 +19,20 @@ Both T and R have only the dummy. Use the following arrows.
   are identified by their destination and send the dummy to the dummy.
   Include identities.
 
-At T use the full extensional interpretation. At E and O use the
-original finitely pinned interpretation with the extra T row. The
-symmetry groups are all permutations of ordinary individuals fixing
-the dummy and marker where present. A relation has a row on the whole
-local tuple domain for each arrow. Rows depend only on the destination
-and restriction of the arrow to one finite source pin. Require that
-postcomposing by a symmetry carries a row to its direct image. The
-single terminal row can be arbitrary. Transport precomposes tables.
-Enlarge pins by all distinguished source points.
+Use the [finite-pin interpretation](one-new-individual-upper-point.html)
+with the additional sites. At E and O enlarge pins by all distinguished
+points. The groups fix those points and permute all ordinary individuals.
+At R and T the symmetry groups are trivial. Take the dummy and top
+relations as signature values.
 
-At R take an arbitrary current row, any invariant current row at E,
-any invariant current row at O and any T row. The E or O projection
-assigns those rows by destination alone. Thus it is admitted there and
-every continuation has the required composite value.
-
-The usual term check at E and O applies since agreement on a parameter
-pin gives equality of the whole transport by postcomposition. Target
-symmetries preserve every evaluation by relabelling the full domain
-of arguments at each quantifier and abstraction. At R all parameters
-have identical images on paths with the same destination, fixed by
-the local symmetries. Hence the calculated rows, including those
-computed over all local tuples, satisfy precisely the R restrictions.
-The dummy and top relations serve as constants in any signature.
-Composition, the classical clauses and substitution give H and both
-conversions. Local singleton tests are available. At E and O a finite
-tuple support suffices, with the row propagated by target symmetries
-and agreement on the pin. Theoremhood equivalence gives identical
-abstracted tables at all observations, proving C.
+The exact domains at the new sites follow directly. T has only the
+identity, so has the full extensional interpretation. At R no two
+arrows have the same target. Pinning imposes no further restriction,
+and postcomposition by a target symmetry fixes the arrow. Thus each
+target row can be any invariant set of local tuples, independently.
+In particular the current row is unrestricted. A projection to E or O
+has rows depending only on destination, as all composites to the same
+site agree.
 
 ## Positive properties
 
@@ -56,21 +42,12 @@ These rows are exact under composition, giving persistence and weak
 inextensibility at all observations. Thus Rigid Comprehension holds at
 R. Its unrestricted actual extensions give Transversal Choice.
 
-For completeness at E and O use the representative argument of the
-linked source. Choose the identity at E and the old inclusion to O,
-and at O the identity and bijections onto E and onto the old part of O.
-Keep the dummy fixed. Every arrow agrees on any prescribed finite pin
-with a target symmetry after the corresponding representative. Suppose
-a current family of relations has pin S. At a representative b take
-the union of its members' rows there. Every target symmetry fixing b[S]
-conjugates on its range to a source symmetry fixing S. Hence it fixes
-the union. Transport this union at b by the interpolating target
-symmetry at any other arrow of its kind. This gives a well-defined
-S-pinned relation, taking the ordinary union at T too. It is the join
-because inclusion at representatives gives inclusion throughout by
-interpolation on the combined pins. The R order is just the product
-of the current and terminal powersets and the powersets of tuple
-orbits at E and O. Thus Boolean Completeness holds necessarily.
+At E and O apply [Boolean Completeness at both objects](one-new-individual-upper-point.html)
+with the same representatives. Fixing the dummy preserves both steps
+of that proof, extension of a finite partial bijection and conjugation
+of a target stabilizer on the representative's range. The single T row
+adds an independent powerset factor. At R take unions in each invariant
+row, and at T ordinary unions. Thus Boolean Completeness holds necessarily.
 
 These same algebras are atomic. At E and O, given a tuple at a
 representative, refine to that tuple alone at the chosen representative
@@ -116,4 +93,4 @@ is. The usual total request asks to choose a member for nonempty
 individual properties. This also refutes necessary Transversal Choice
 at R.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

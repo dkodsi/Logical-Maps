@@ -46,7 +46,7 @@ OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026. Indepe
 
 ## Weakly Inextensible Comprehension without tags
 
-OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Use the untagged variant with $\aleph_1$ classes of size $\aleph_1$ and countable pins. Work in the pure model, whose theory is retained under gluing. For a relation $X$ of any arity take a countable pin $N$ and write $S=X_1$. Set $Y_h=\varnothing$ unless the word is empty and the coefficient $f$ is live on $N$. Otherwise put $Y_h=g[S]$ for any class automorphism $g$ agreeing with $f$ on $N$. The stabilizer of $N$ preserves $S$, so this is well defined. Postcomposition by an automorphism carries the chosen extension to one for the new arrow. Hence $Y$ is equivariant, pinned by $N$, and $Y_1=S$.
 Suppose a tester $Z$ with pin $M$ necessarily accepts each tuple of $S$. Given $b\in Y_h$, take a common countable pin $B$ of its entries. On $N\cup M$ extend the live part of $f$ to an automorphism $v$ sending the set $D$ of undefined points there off $B$. Indeed, assign fresh target classes to the additional classes meeting $D$, then fresh images avoiding $B$ within every assigned class, including those already prescribed. Countably many prescriptions leave $\aleph_1$ unused classes and $\aleph_1$ points in each matched class, so complete the bijections.

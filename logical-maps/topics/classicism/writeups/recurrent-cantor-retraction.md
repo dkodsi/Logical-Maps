@@ -100,4 +100,4 @@ the halves and fixing the rest fixes the input property with current extension
 $\{q_D,q_E\}$ and all other data empty. It preserves the selecting relation but interchanges
 the only possible answers. Thus Relational Choice fails at $B$, refuting its necessity at $A$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.

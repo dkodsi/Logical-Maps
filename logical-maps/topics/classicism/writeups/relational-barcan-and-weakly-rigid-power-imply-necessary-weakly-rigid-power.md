@@ -75,8 +75,6 @@ In the weak case, [[necessary-weakly-rigid-power-implies-necessary-tame-rigidity
 follows. [[split-entrances-and-an-intermediate-marker-construction-forward|An entrance with an omitted individual]]
 shows why BF at $t$ alone, even when boxed, does not suffice for that consequence.
 
-The tuple argument for necessary Tame Rigidity is by GPT-6.3 Astra
-(OpenAI), prompted by Daniel Kodsi. The weak power argument is by OpenAI
-Codex, prompted by Daniel Kodsi. The rigid power extension is by OpenAI
-Codex (New R-to-T), prompted by Daniel Kodsi. All three arguments are
-from 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
+The tuple argument for necessary Tame Rigidity and the weak power argument
+were extended to rigid power in New R-to-T.

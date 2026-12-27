@@ -6,7 +6,7 @@ Let S be ZFC without Power Set with Collection plus existence of rank segments t
 
 In the metatheory add to each upper relational entity one extra coordinate. In the discrete case it is an arbitrary lower entity represented by a constant table, repeating its current extension everywhere. For Cantor use locally constant maps on dense open subsets of an additional Cantor space to this same discrete set of constant entities, identifying on a dense open set. The extra coordinate has trivial upper group action and is preserved by all upper shifts. Individuals project to zero. Use upper rows on the enlarged argument domains and maintain the common support condition even for exceptional entries.
 
-Evaluate a term on the extra coordinate by evaluating below on projected parameters. The answer is a constant table since the parameters are invariant under lower shifts. Abstraction uses the entire lower domain even outside the projection range. The result is locally constant on the common dense open domain of the parameters. This gives substitution, conversion and logical equivalence also on projection. The upper calculation is unchanged, supported current singletons are available and constants can use zero and top. This gives C. Box adds the condition of a top projection. For closed pure sentences the projection is the constant lower verdict.
+Apply the [fixed-component argument](return-series-priorities.html#fixed-internal-components) to the shift-invariant part of the lower model. The upper calculation is unchanged, supported current singletons are available and constants can use zero and top. This gives C. Box adds the condition of a top projection. For closed pure sentences the projection is the constant lower verdict.
 
 Use the two-priority omission proof in the linked construction with the tester top on exit. The further shift at k<j is independent of the previous shift at j including on the projection. This gives necessary Finite Weak Inextensibility. At t use the same rowwise joins, stabilized by the support of the family, together with the independent bit or regular open join on exit. This works even if the family of projections does not belong to M since the projected scalars are constant. Thus Boolean Completeness at t holds necessarily.
 
@@ -18,4 +18,4 @@ Finite successor iterates count finite current extensions by deletion and have a
 
 The Cantor version also satisfies necessary McKinsey. On each exit patch the projected bit is settled, and below, every shift at the least priority gives a constant scalar table. In contrast .2 fails by splitting the exit space into two clopen pieces giving opposite settlements.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

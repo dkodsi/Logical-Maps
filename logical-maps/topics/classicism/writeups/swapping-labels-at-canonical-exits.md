@@ -1,6 +1,6 @@
 # Swapping labels at the Cantor copies of a signature root
 
-OpenAI Codex, prompted by Daniel Kodsi.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi.
 
 We use the [Cantor copies](strong-possibility-signature-and-finite-rigid-bounds.html)
 with the [signature-definable root](coalesced-definable-root-signature.html)

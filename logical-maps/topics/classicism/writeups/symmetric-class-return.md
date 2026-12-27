@@ -56,6 +56,6 @@ With **all functions**, a true scalar at V has finite pin S. Erasing a fresh poi
 
 Keep HJ distinct from the ordinary constant map. For Rigid Comprehension take B equal to the H-image of A. It is invariant and gives exact direct images throughout by HJH=H and ordinary fixation. For failure of Intensional Choice take the full root individual field and all nonzero individuals at the entrance. No invariant singleton among them exists.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
-The permutation case and the extension of the inextensibility argument to a return were supplied by OpenAI Codex (New R-to-T), prompted by Daniel Kodsi, 25 December 2026.
+The permutation case and the extension of the inextensibility argument to a return were supplied by GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by Daniel Kodsi, 25 December 2026.

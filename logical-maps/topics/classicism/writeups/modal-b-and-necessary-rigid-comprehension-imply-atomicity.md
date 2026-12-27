@@ -1,11 +1,11 @@
-# Transferring Atomicity with weak rigidity at later points
+# Transferring Atomicity by a join of singletons
 
 Assume [[modal-b|B]] and [[rigid-comprehension-r|Rigid Comprehension]]
 at the point of evaluation, with
-[[necessary-weak-rigid-comprehension-r|Weak Rigid Comprehension necessarily]].
+[[necessary-boolean-completeness-r|Boolean Completeness necessarily]].
 We shall find an atom below any non-bottom $W$ of any relational type $\rho$.
 Only one field chosen at the outset must remain weakly inextensible at a later
-point. The description made there needs only weak rigidity.
+point. There we need just one join at type $\rho t$.
 
 ## A classifier of current truth
 
@@ -58,11 +58,23 @@ $$
 \tag{3}
 $$
 
-Pass to an instance $W[\bar z]$, where the tuple can be new. Use Weak Rigid
-Comprehension there to take a weakly rigid $D$ currently coextensive with $\lambda X.\, FX\land X[\bar z]$. For each
-local $X\in F$, $DX$ retains its present truth value. As in (1), use weak persistence
-for the positive case. For the negative case each current $D$-member belongs
-to $F$ and stays distinct from $X$ by (2), so use weak inextensibility of $D$.
+Pass to an instance $W[\bar z]$, where the tuple can be new. Record how
+each local $X\in F$ answers the question $X[\bar z]$. For this take $D$
+to be the join of the singleton predicates of those that answer yes.
+Precisely, the family whose join we take is
+$$
+ \lambda L^{\rho t}.\,\exists Y^\rho\,\bigl(FY\land Y[\bar z]\land
+                    L=(\lambda V^\rho.\,V=Y)\bigr).
+$$
+This family is available by abstraction. Boolean Completeness gives its
+join by duality.
+
+Apply the [singleton join calculation](necessary-boolean-completeness-and-rigid-power-imply-necessity-of-second-order-analysis.html#recording-a-selection)
+with the guard constantly true. For $X\in F$ satisfying $X[\bar z]$, its
+singleton lies below $D$, giving $\Box DX$. For $X\in F$ failing
+$X[\bar z]$, every generating $Y$ stays distinct from $X$ by (2), so the
+exclusion gives $\Box\neg DX$. Only answers on $F$ matter. No later
+point needs to compute the same join.
 
 By (3) each local $H\in P$ has some $X\in F$ for which $k(HX)$ disagrees with
 $DX$. The disagreement persists by (2) and the preceding paragraph. Put
@@ -80,8 +92,9 @@ The contradiction proves Atomicity, including $\rho=t$ with the empty tuple.
 
 ## Scope of the assumptions
 
-The proof uses weak rigidity of $k$ and $F$ at the original point and of $D$ at
-the point of instantiation. Only $P$ must also be weakly inextensible after
+The proof uses weak rigidity of $k$ and $F$ at the original point and
+Boolean Completeness at $\rho t$ at the point of instantiation. Even for
+propositional Atomicity the latter join is at $tt$. Only $P$ must also be weakly inextensible after
 transport, for the last application to $u\to H\ne D$. Thus the
 [[pinned-return-root|pinned return]], where necessary Rigid Comprehension fails,
 still falls under the theorem.
@@ -91,5 +104,5 @@ Each of the three stated premises matters. The
 The [[counted-random-graph-returns-construction-auxiliary|random graph with a marker]] omits
 local Rigid Comprehension. The
 [[asymmetric-support-retraction|retraction with asymmetric support]] omits
-necessary Weak Rigid Comprehension. Each satisfies the other two and fails
+necessary Boolean Completeness. Each satisfies the other two and fails
 Atomicity.

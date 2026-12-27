@@ -1,6 +1,6 @@
 # Marked priority profiles
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 **Claim.** One model of C satisfies every instance of necessary Finite Weak Inextensibility. Yet Relational Choice, Transversal Choice and Transversal all fail, and there are infinitely many propositions. Work in ZFC. The proof is in ordinary mathematics. It combines the priority profiles of the Classicism map with a finite set of markers for each profile.
 
@@ -104,7 +104,7 @@ The singleton individual domain refutes Infinity and Potential Infinity there, a
 
 ## Marker splitting and choice
 
-The propositional splitting and self-atom arguments are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. The extension to all arities and the further arguments below are due to OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+The propositional splitting and self-atom arguments are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. The extension to all arities and the further arguments below are due to GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
 
 For a nonbottom proposition $[P]$, fix a finite core $E$ and a marker $d\notin E$. The bit $M_d(w,F)$ testing $d\in F$ is independent of the word and has core $\{d\}$. Splitting $P$ by this bit and its complement preserves the priority laws and finite-row invariance, with core $E\cup\{d\}$. Every broad tree contains a word $w$ with $P(w,F)$ true for some $F$. At this same word $P$ is true on both finite rows $F\cap E$ and $(F\cap E)\cup\{d\}$. Thus both parts are nonbottom. This proves [[atomlessness]], and hence its necessity by constancy of closed sentences.
 

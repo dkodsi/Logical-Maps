@@ -66,10 +66,11 @@ by refining a nonempty cylinder. The singleton of the common double
 jump is an atom whose transport along any $b_x$ is that very
 proposition, so it is not strong.
 
-At $r$ every occupied table has a tuple at the identity or a finite
-$e_n$, by eventual equality. A singleton confined to that row is
-strong. Indeed at $e_i$ with $i\le n$ the only continuation to
-$e_n$ is $a^{n-i}$, an isolated arrow. Other transports are empty.
+At $r$ apply the [sequence-cover argument](trace-cover.html#sequence-covers).
+Eventual equality replaces the limit by a finite $e_n$. A singleton
+at $e_n$ is allowed since the only continuation from $e_i$ to
+$e_n$ is the isolated advance $a^{n-i}$ when $i\le n$, and later
+entrances cannot reach it. The identity row is free.
 Thus Self-Atomicity holds at both sites. Conversely, a self-atom
 at $r$ instantiated currently is an atom, hence one of those
 singletons. Otherwise take its first occupied finite entrance.

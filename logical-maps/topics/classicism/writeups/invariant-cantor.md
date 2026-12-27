@@ -123,4 +123,4 @@ singleton subproperty. No such scalar is fixed by all translations.
 This also gives a Barcan failure at t by omitting all these scalars
 in the S row alone.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.

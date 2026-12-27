@@ -1,6 +1,6 @@
 # Atomic forecasts with disagreeing mathematics
 
-OpenAI Codex and OpenAI API researchers, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi, 24 December 2026.
 
 Work in ZFC. We give two variants differing in the number of internal components. The evaluation point is depth zero of the external joining stack. The construction follows [Forecasts at the floor](forecast-floor-stack.html) and the grounds and term verification in [Priority profiles with disagreeing mathematics](priority-profiles-disagreeing-mathematics.html).
 
@@ -16,14 +16,16 @@ Current fullness identifies Frege finiteness with finiteness in the relevant gro
 
 ## The two finite bounds
 
-The [omission argument for the ultrafilter stack](ultrafilter-stack.html#finiteness-at-a-point-with-entrances) uses the following local data. They also suffice for cofinite comparison, forced rows, and transfer back to a retract.
+Here is one omission argument for the stacks below, the [ultrafilter retraction](ultrafilter-stack.html#finiteness-at-a-point-with-entrances), and the [exact shift](protected-shift.html#finite-inextensibility). Use a filter containing the cofinite sets on the natural numbers. At the first entrance $n$, the current extension $E$ of $F$ gives way to $G_n$. A mandatory return $j$ takes the entered $F$ back to $F$. On argument tuples the same round trip need only give a fixed map $P$, independent of $n$.
 
-* Take distinct tuples $x_k$ in a putative infinite current extension $E$. At first entrance $n$ write $G_n$ for the observed extension. For each $k$ there must be a large set of $n$ where a member of $G_n$ returns to $x_k$.
-* One must be able to omit one such member at each selected first entrance. Keep all other tests full. For any fixed tuple the tester must pass necessarily if the indices where it is the return of a deletion form a negligible set. Deletions in occupied rows on a large set must refute necessary inclusion.
+Take distinct $x_k\in E$ if $E$ is infinite. For each fixed $k$ we need
+$$C_k=\{n:x_k\in j[G_n]\}\quad\text{large}.$$
+There are two ways to get this.
 
-The first condition follows by weak persistence, taking the transported member itself. For inextensibility it follows instead from weak inextensibility at almost every entrance, provided a tester there can delete any one tuple at the immediate predecessor alone. Indeed any $x\in E$ with no returning preimage could be deleted there. Every current member passes necessarily, yet the predecessor row refutes inclusion.
+* If $F$ is weakly persistent and $P$ fixes the chosen tuples, use the entered tuple itself.
+* If $F$ is inextensible, the entered relation must be weakly inextensible at almost every entrance. Suppose a tester there can delete any single tuple at the immediate predecessor alone. Any $x\in E$ missing from the return image could then be deleted. Every current member passes necessarily, yet the predecessor row refutes inclusion.
 
-Take the last successful $k\le n$ at each index, skipping the index if none succeeds. The chosen positions tend to infinity modulo the filter: for any bound $b$, the success set for $b+1$ intersected with $n>b$ is large. Omit one corresponding member. Each fixed tuple thus passes necessarily by the second condition, but inclusion fails. This contradicts weak inextensibility at the starting site in either case.
+At each $n$ take the greatest $k\le n$ with $n\in C_k$, skipping the index if none succeeds. The chosen positions tend to infinity modulo the filter, since $C_{b+1}\cap\{n:n>b\}$ is large for each bound $b$. Omit a corresponding member $b_n$ of $G_n$ returning to the chosen $x_k$. Require these single deletions to be admissible, with all other rows full, and require negligible sets of affected indices to be discardable for a fixed argument. Each fixed tuple $a$ can fail only where $Pa=x_k$. Even allowing finitely many possible returns per $a$ suffices. Thus every tuple passes necessarily, yet the deletions refute inclusion on a large set. This contradicts weak inextensibility of $F$.
 
 Here a push retains its predecessor. Omit only in the first-letter forecast row and give every other component top. Dropping the negligible set of bad first letters leaves a broad tree. At the pushed point an edit solely in the predecessor row leaves the other coordinates full. These facts establish both conditions inside each ground, at every depth.
 

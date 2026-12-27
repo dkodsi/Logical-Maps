@@ -18,4 +18,4 @@ The same internal Frege computation uses a W count record with current and germ 
 
 A W proposition with true first or second bit recurs beyond every visit at W or V respectively, giving local modal 5. Signature truths at W recur by elementarity with the fixed symbols. All arrows compare by postcomposition, giving necessary .3. For Modal Well-Ordering choose a well-order at W and a family of well-orders at V(k). Use the former as first coordinate and the latter in the germ. They give internal well-orders at every later W or V by elementarity, as required for the internal current extensions.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
