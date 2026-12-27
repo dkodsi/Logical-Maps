@@ -1,0 +1,127 @@
+id: recurrent-labelled-partitions
+name: Recurrent arithmetic with labelled partitions
+group: recurrent-worlds-with-changing-arithmetic
+settings:
+  construction: both-labelled
+parameters:
+  construction:
+    text: Where the relations are required to be symmetric.
+    generate: true
+    values:
+      both-labelled:
+        label: symmetric at both worlds
+        text: >-
+          Both kinds of world are treated so. A positive relation also records a permutation of the labels of $A$,
+          whose image is applied to its extension at the negative world; so the permutations at the positive world
+          act on it as well. The propositions at each world include Boolean values that say what the generic partition and its
+          strings are like.
+      negative-labelled:
+        label: symmetric at the negative world only
+        text: >-
+          Only the negative world is treated so. A positive relation has an arbitrary extension at the positive world,
+          and its extension at the negative world must be unaffected by every permutation of the labels. Permutations do not
+          act on the return parts.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent arithmetic with labelled partitions, 26 December 2026.
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, local Peano comparison and real traces
+  in recurrent arithmetic without real number structures, 25 December 2026.
+source_names:
+- Astra via Kodsi, 26 Dec
+- Astra via Kodsi, 25 Dec
+references:
+- paper: bacon-dorr-classicism
+  role: background
+  locator: §1.3, the definition of C
+purpose: >-
+  Expands [[recurrent-worlds-with-disagreeing-arithmetic]] by generic classes of numbers, admitting only
+  relations with symmetric names, so that no type has enough entities to label the reals one by one. With
+  symmetry at both worlds there is no real number structure anywhere, and Second-Order Analytic Necessitism
+  and Non-contingency of CH hold vacuously while Necessity of Arithmetic fails and propositions are
+  necessarily atomless. With symmetry at the negative world only, there are real number structures at the positive
+  world, Gallin Extensional Comprehension holds, and still analysis does not vary.
+sigma_scope: >-
+  Any set-sized signature Σ. The analytic schemas apply at every simple type,
+  and the two individual arithmetics disagree at counting type e.
+definition: >-
+  Take the three universes of the basic model, with the return folded onto the positive universe. At a world, a
+  *condition* consists of a partition of finitely many numbers, called labels, into classes, and finitely many bits
+  for each class; a stronger condition decides more. A generic filter of conditions, chosen at each world,
+  gives a partition of all the labels and a real for each class. Truth values are first taken in the
+  complete Boolean algebra $C$ of regular open sets of conditions of the world's universe; a tuple is in the extension of a relation if its value is in the filter.
+
+
+  At each world a relation is given by a function to $C$ and, at the negative world, a return part, as in the basic model. The finite permutations of
+  the labels act on $C$ and on the entities, and provide arrows from the world to itself. Each relation must be unaffected by all
+  the permutations that leave alone a certain finite set of labels, its *support*. {{construction}} The
+  individuals are the numbers of the world's universe, on which the permutations do nothing. Relational constants denote the relations true of everything,
+  and individual constants zero. Evaluation point: positive.
+meets:
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  dedekind-infinite-individuals-everywhere: >-
+    The individuals are the natural numbers of $A$ or of $B$. Successor on them is the extension of a
+    relation whose values are only top and bottom, and which is unaffected by every permutation.
+  no-real-number-structures-anywhere:
+    when:
+      construction: both-labelled
+    text: >-
+      The write-up shows that there is none at either kind of world, at any type. The entities representing the reals of
+      a structure would all have their supports in one finite set $F$ of labels, so each would represent a real given by the part
+      of the filter that concerns $F$; but the real belonging to a class without members in $F$ is not one of these.
+  no-atoms-anywhere:
+    when:
+      construction: both-labelled
+    text: >-
+      A proposition at the positive world is given by its value in the algebra there and its value in the algebra at
+      the negative world; one at the negative world is given by its value there and its return part. If a value $u$ is not $\bot$,
+      take the least number $\ell$ outside its least support, and let $b$ be the value of “the first bit of the class of $\ell$ is 1”.
+      Some condition in $u$ says nothing about $\ell$, as can be seen by permuting the labels outside the support; it can be
+      extended by putting $\ell$ in a new class, with either first bit. So $u\land b$ is neither $\bot$ nor $u$. Given a proposition
+      $p$, the proposition $q$ whose values are found in this way from those of $p$ (or $\bot$ where that of $p$ is $\bot$) is in the domain: a program can calculate $\ell$ from
+      the value of $p$ at the negative world, and only one more label is needed in the support at each world. If $p$ is not $\bot$, $p\land q$ is neither $\bot$ nor $p$.
+  full-actual-extensions:
+    when:
+      construction: negative-labelled
+    text: >-
+      At the positive world every set of tuples of entities, in the sense of $A$, is an extension; the value at the negative world may be $\bot$ throughout.
+arguments:
+- id: arithmetic
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [signature-b-r]
+  fails: [necessity-of-arithmetic]
+  writeup: recurrent-labelled-partitions
+  text: >-
+    At each world the individuals are the numbers of a set universe, and satisfy induction for the properties in the domain. So arithmetic
+    at type $e$ is that of $A$ at the positive world and that of $B$ at the negative one, and these disagree. From
+    either world one can go back to that very world, and the constants denote the same as before.
+- id: support-at-both
+  when: {construction: both-labelled}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [distinctness-necessary-r, second-order-analytic-necessitism]
+  writeup: recurrent-labelled-partitions
+  text: >-
+    Permutations are invertible, and going to the negative world and back is an elementary map, so distinct
+    entities remain distinct. As there is no real number structure at any world, there cannot be one, and the antecedent of each
+    instance of Second-Order Analytic Necessitism is false.
+- id: fixed-entrance
+  when: {construction: negative-labelled}
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: uses
+  holds: [gallin-extensional-comprehension-r, necessity-of-second-order-analysis]
+  writeup: recurrent-labelled-partitions
+  text: >-
+    Given an extension at the positive world, let a relation have it there, and hold at the negative world of the tuples whose
+    return parts are in its image. This is unaffected by permutations, which do nothing to return parts, and both it and its negation are
+    persistent. Real number structures exist only at the positive world. Any two there are isomorphic, and so agree
+    on every second-order sentence.
