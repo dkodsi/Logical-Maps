@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[modal-b-implies-irrecoverability]] uses nothing beyond C. So C proves that B implies Irrecoverability. Necessitate that theorem and apply K with the boxed premise.
+The necessitated version of [[modal-b-implies-irrecoverability]].
 
 ## Sources
 

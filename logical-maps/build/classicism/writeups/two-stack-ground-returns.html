@@ -1,0 +1,774 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two stacks with a return to the ground</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Two stacks with a return to the ground</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December
+2026.</p>
+<p>A relation at the starting point <span class="math inline">A</span>
+has an arbitrary current extension and a forecast of its extension at
+<span class="math inline">B</span>. A relation at <span
+class="math inline">B</span> remembers a whole <span
+class="math inline">A</span>-value. Changing what counts as equality at
+<span class="math inline">B</span> separates three uses of choice. An
+extra point <span class="math inline">C</span> separates the ability to
+refine a single property at <span class="math inline">A</span> from the
+necessity of this ability.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison of local rows</th>
+<th>Comparison of returned values</th>
+<th>Consequence at <span class="math inline">A</span></th>
+<th>Failure at <span class="math inline">A</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boxed</td>
+<td>At one atom</td>
+<td>Modalized Relational Choice and Gallin Extensional
+Comprehension</td>
+<td>□Transversal Choice</td>
+</tr>
+<tr>
+<td>Boxed</td>
+<td>Equality</td>
+<td>Modalized Relational Choice and Functional Choice</td>
+<td>□Transversal Choice</td>
+</tr>
+<tr>
+<td>Current</td>
+<td>Equality</td>
+<td>Functional Choice and □Intensional Choice</td>
+<td>□Relational Choice</td>
+</tr>
+<tr>
+<td>Current, with <span class="math inline">C</span></td>
+<td>Equality</td>
+<td>Functional Choice and Intensional Choice</td>
+<td>□Intensional Choice and □Relational Choice</td>
+</tr>
+</tbody>
+</table>
+<p>All four have
+<a class="xref" data-xref="countable-boolean-completeness-r" data-default="1" href="../index.html#principle/countable-boolean-completeness-r">Countable
+Boolean Completeness</a> at <span class="math inline">A</span>. We work
+in ZFC. Section numbers refer to <a
+href="realizability-two-stack-bottoms.html">Realizability: two stack
+bottoms</a> by Branden Fitelson with Claude Opus 5.6 (Anthropic) and
+GPT-6.3 Astra (OpenAI).</p>
+<h2 id="combining-countably-many-proofs">Combining countably many
+proofs</h2>
+<p>Use §§1–6 with <span class="math inline">\kappa=2^{\aleph_0}</span>,
+<span class="math inline">W=\kappa^++1</span>, the new top constant
+<span class="math inline">c_{\kappa^+}</span> in place of <span
+class="math inline">c_{\omega_1}</span> and <span
+class="math inline">\kappa^{++}</span> in place of <span
+class="math inline">\omega_2</span> in the bounded-set codes of §10. Add
+inert standard constants <span class="math inline">d_n</span> for <span
+class="math inline">n\in\omega</span>. For each sequence <span
+class="math inline">f</span> of closed standard programs already formed,
+add a standard constant <span class="math inline">C_f</span> with the
+step <span class="math display">
+C_f\star[d_n]\pi\ \longrightarrow\ f(n)\star\pi.
+</span> Test the tag syntactically. Iterate the extension through the
+countable ordinals. Every countable sequence in the union appears by
+some countable stage. Each constant is a single symbol, so programs
+remain finite expressions. There are at most <span
+class="math inline">\kappa</span> standard programs since <span
+class="math inline">\kappa^\omega=\kappa</span>, and <span
+class="math inline">\kappa^+</span> programs in all. The new step is
+deterministic, commutes with change of bottoms and introduces no
+bottoms, tokens or testers. Thus §1 still gives consistency.</p>
+<p>The proof of least elements in §4 uses the same final-segment rule at
+each nonzero ordinal up to the new top. Listing (§5) still fits into
+<span class="math inline">W</span>. In §6(1) use a ground index set of
+size <span class="math inline">\kappa</span> for the standard programs
+with the same predicate <span class="math inline">N(v)=\neg\mathbf
+T(V(\theta_v))</span>. The two realizers there do not depend on the
+index sort. Each value among the candidates in §8 has rank below <span
+class="math inline">\kappa^+</span>, since there are at most <span
+class="math inline">\kappa</span> candidates. In §10 any list of length
+<span class="math inline">|W|</span> is bounded in the new larger
+regular order. Thus we still have canonical representatives for classes
+defined by an auxiliary box, and no definable transversal, even with
+parameters, of <span class="math display">
+z\equiv z&#39;\quad\Longleftrightarrow\quad X_z=X_{z&#39;}
+</span> on the bounded-set codes <span class="math inline">D(\mathcal
+C)</span>.</p>
+<p>Here is what the new instruction adds. For a sequence of auxiliary
+formulas <span class="math inline">P_n(u)</span> on the same arguments,
+let <span class="math inline">D_*(u,p)</span> have the ground tests
+<span class="math display">
+\bigcup_{n&lt;\omega}\{[d_n]\pi:\pi\in\lVert P_n(u)\to\mathbf
+T(p)\rVert\},
+\qquad J(u)=\forall p\,(D_*(u,p)\to\mathbf T(p)).
+</span> The variable <span class="math inline">p</span> ranges over sets
+of stacks. As in §2, the indicated ground test function supplies the
+formula. For every <span class="math inline">n</span>, <span
+class="math inline">P_n(u)\to J(u)</span> is valid by <span
+class="math inline">\lambda x\,v.v\,d_n\,x</span>. Conversely, if every
+<span class="math inline">H(u)\to(P_n(u)\to Q(u))</span> is valid, so is
+<span class="math inline">H(u)\to(J(u)\to Q(u))</span>. Choose standard
+realizers <span class="math inline">f(n)</span> of the former
+implications, uniform in <span class="math inline">u</span>. Use <span
+class="math inline">\lambda h\,v.v(\lambda d.C_f\,d\,h)</span>,
+instantiating <span class="math inline">p</span> by the tests of <span
+class="math inline">Q(u)</span>. On a test beginning with <span
+class="math inline">d_n</span> the argument supplied to <span
+class="math inline">v</span> runs <span class="math inline">f(n)</span>
+with <span class="math inline">h</span> on the remaining test. This
+proves the universal property needed for joins under common hypotheses
+<span class="math inline">H</span>.</p>
+<h2 id="the-points-and-their-domains">The points and their domains</h2>
+<p>Use all first-order models <span class="math inline">M</span> of
+auxiliary validity, with a free parameter <span
+class="math inline">o</span> of sort <span class="math inline">2</span>
+satisfying <span class="math inline">G(o)=(o\ne0\land o\ne1)</span>.
+Such assignments exist by §3. Write <span
+class="math inline">[G]P=\Box_0(G(o)\to P)</span> for the guarded §6
+box. It obeys S4 at these assignments. An implication true at all such
+assignments, including with free parameters, is valid under <span
+class="math inline">G</span> by §2. We may therefore box it, retaining
+any hypotheses that imply their own guarded boxes. Write <span
+class="math inline">x=_a y</span> when <span
+class="math inline">a\le[x=y]</span>, taking <span
+class="math inline">a=o</span> for the first setting and <span
+class="math inline">a=1</span> in the others. This equation respects
+ground functions and persists, as does its negation. Indeed every
+characteristic is one of <span class="math inline">0,1,o,\bar o</span>,
+and an equation to any one of these values persists.</p>
+<p>Here <span class="math inline">C</span> denotes the optional
+intermediate point when used as a point label. The domains <span
+class="math inline">A_\sigma</span> are ground sets. For <span
+class="math inline">B</span> and, when present, <span
+class="math inline">C</span> use raw ground sorts <span
+class="math inline">S^U_\sigma</span> (<span
+class="math inline">U=B,C</span>) via their interpretations in <span
+class="math inline">M</span>. Take <span class="math inline">A_e</span>
+a singleton and <span class="math inline">S^U_e=\mathcal C</span> with
+actual auxiliary equality. The <strong>tag</strong> <span
+class="math inline">\ell</span> of each such individual is the unique
+ground individual. Entrance <span class="math inline">h_U</span> from
+<span class="math inline">A</span> sends that individual to a fixed
+code, the same at both points. In the last setting each index <span
+class="math inline">z</span> gives a map <span
+class="math inline">k_z</span> from <span class="math inline">C</span>
+to <span class="math inline">B</span>, the identity on individuals.</p>
+<p>Proceed by types. For <span
+class="math inline">\tau=\sigma_1\ldots\sigma_r t</span>, including
+<span class="math inline">r=0</span>, put <span class="math display">
+L^U_\tau=\mathcal P(\Pi)^{\prod_i S^U_{\sigma_i}},
+\qquad
+E^U_0(P,Q)=\forall u,v\,
+   (u\sim_U v\to(\mathbf T(P[u])\leftrightarrow\mathbf T(Q[v]))).
+</span> Here <span class="math inline">\Pi</span> is the stack set and
+<span class="math inline">\sim_U</span> on tuples uses the already
+defined lower comparisons. Put <span
+class="math inline">E^U=[G]E^U_0</span> for boxed comparison and <span
+class="math inline">E^U=E^U_0</span> for current comparison. A forecast
+at <span class="math inline">U</span> is a ground function <span
+class="math inline">P:2\to L^U_\tau</span> with <span
+class="math inline">G(o)\to E^U(P(o),P(o))</span> valid. Identify two
+such functions by validity of <span class="math inline">G(o)\to
+E^U(P(o),Q(o))</span>. These tests involve only sorts already formed.
+Adjoining further sorts and ground functions leaves the tests of
+existing formulas unchanged.</p>
+<p>An element of <span class="math inline">A_\tau</span> consists of a
+subset of <span class="math inline">\prod_i A_{\sigma_i}</span> together
+with one forecast class for each <span class="math inline">U</span>.
+Choose representatives <span class="math inline">P_F^U</span> in the
+ground. Now form the later sorts.</p>
+<ul>
+<li>At <span class="math inline">B</span> use <span
+class="math inline">S^B_\tau=L^B_\tau\times A_\tau</span>, with
+comparison <span class="math inline">E^B(P,Q)\land b=_a c</span> on
+<span class="math inline">(P,b),(Q,c)</span>. The second entry is the
+tag. Put <span class="math inline">h_BF=(P_F^B(o),F)</span>.</li>
+<li>In the last setting use <span
+class="math inline">S^C_\tau=L^C_\tau\times(L^B_\tau)^{\mathcal C}\times
+A_\tau</span>. Compare the local rows by <span
+class="math inline">E^C</span>, the tags by equality, and the middle
+entries <span class="math inline">R,R&#39;</span> by <span
+class="math inline">\forall z,z&#39;\,(z\equiv z&#39;\to
+E^B(R(z),R&#39;(z&#39;)))</span>. The map <span
+class="math inline">k_z</span> takes the row at <span
+class="math inline">z</span> and retains the tag. Entrance uses <span
+class="math inline">P_F^C(o)</span>, the constant family with value
+<span class="math inline">P_F^B(o)</span>, and <span
+class="math inline">F</span> as tag. Hence <span class="math inline">k_z
+h_C=h_B</span>.</li>
+</ul>
+<p>These comparisons are partial equivalences by the tuple comparisons,
+with the guarded box rule in the boxed cases. Take self-related values
+modulo comparison. Equivalent indices give the same map. The tag sort is
+<span class="math inline">D(A_\tau)</span>, so a tag need not be an
+original ground value. Entrance of each <strong>fixed</strong> ground
+value is validly self-related under <span class="math inline">G</span>.
+We need no uniform assertion of this for varying internal tags.</p>
+<h2 id="interpretation-of-terms">Interpretation of terms</h2>
+<p>Truth at <span class="math inline">A</span> reads the current
+extension. At <span class="math inline">U</span> it reads <span
+class="math inline">\mathbf T</span> of the local entry. Application at
+<span class="math inline">A</span> takes the current section and, for
+each forecast, the section at the entered argument. At <span
+class="math inline">U</span> take the local section at the whole raw
+argument and apply the tag to the argument’s tag by the ground
+application. At <span class="math inline">C</span> take the section at
+index <span class="math inline">z</span> using <span
+class="math inline">k_z</span> of the argument. These operations respect
+the comparisons by specialization, using persistence of relatedness for
+boxed comparison.</p>
+<p>Compute the ground and later operations together by induction on
+terms. The tag of a later operation is always the ground operation on
+the tags. Use the usual truth clauses at each point, testing identity by
+the whole comparison and quantification on all self-related arguments.
+Section 2 supplies the local test tables for these clauses. At <span
+class="math inline">A</span> use the same later tables for forecasts.
+Use top relations and the fixed individual for the signature.</p>
+<p>For abstraction collect the local tables of the body at fresh raw
+arguments and all remaining tuple entries. At <span
+class="math inline">A</span> use the current body on ground arguments
+and take those later tables with the free parameters entered. At <span
+class="math inline">C</span> take the <span class="math inline">B</span>
+computation on parameters moved by <span class="math inline">k_z</span>
+for its row at <span class="math inline">z</span>. The function of <span
+class="math inline">z</span> exists jointly by §2. The local calculation
+uses only previously computed body operations. After forming the ground
+abstract, use it on the tags to complete the later abstracts.</p>
+<p>For related assignments the body gives agreement on related fresh
+arguments. In the boxed cases put this calculation under <span
+class="math inline">[G]</span> with the persistent hypotheses of
+relatedness. In the current cases the calculation is at the assignment
+itself. At equivalent indices the moved parameters are related at <span
+class="math inline">B</span>, giving exactly the indexed comparison.
+Tags agree by ground congruence. On fixed entered parameters the same
+reasoning gives admissibility of the forecasts, and the interpretation
+of each term agrees with entrance of its ground value since <span
+class="math inline">\ell h_U x=x</span>. At the intermediate point use
+also <span class="math inline">k_z h_C=h_B</span>.</p>
+<p>Substitution and both conversions now follow by sections. In the
+abstraction step compare the substituted bodies at fresh related
+arguments. On indexed rows use the <span class="math inline">B</span>
+law, since <span class="math inline">k_z</span> commutes with the
+operations by their definition. The resulting ground identity transfers
+to the tags as a ground equation. This gives BBK models. For Logical
+Equivalence an H-equivalence holds under all assignments in these
+models. Thus the local bodies agree on related tuples, validly under
+<span class="math inline">G</span> and admissibility. Box as above where
+required. This gives agreement of forecasts and, with current agreement
+at <span class="math inline">A</span>, a ground equation for the
+abstracts. That equation also gives equality on internal tags. Together
+with local and indexed agreement it proves the abstract identity at the
+later points too. This verifies C.</p>
+<p>Comparison with top gives the following necessity tests.</p>
+<ul>
+<li>At <span class="math inline">A</span>, require truth here and truth
+on entrance at every later point in every guarded assignment. In the
+boxed cases this already gives the required guarded box, by uniform
+validity.</li>
+<li>At <span class="math inline">B</span>, require the tag to equal
+ground top modulo <span class="math inline">a</span>, and require local
+truth under <span class="math inline">[G]</span> in the boxed cases or
+current truth in the others.</li>
+<li>At <span class="math inline">C</span>, require current truth, top
+tag and truth at <span class="math inline">B</span> under every <span
+class="math inline">k_z</span>.</li>
+</ul>
+<p>Distinct ground values have equality characteristic zero, so their
+tags remain distinct on entrance. This proves
+<a class="xref" data-xref="distinctness-necessary-r" data-default="1" href="../index.html#principle/distinctness-necessary-r">ND</a>
+at <span class="math inline">A</span>. In particular <span
+class="math inline">p\ne\top</span> gives <span
+class="math inline">\Box\neg\Box p</span>, hence <span
+class="math inline">\Box(\Box p\to q)</span>. Otherwise <span
+class="math inline">\Box(\Box q\to p)</span>. This gives
+<a class="xref" data-xref="modal-dot-three" data-default="1" href="../index.html#principle/modal-dot-three">.3</a>.</p>
+<h2 id="joins-at-the-ground-point">Joins at the ground point</h2>
+<p>All current subsets at <span class="math inline">A</span> are
+available, for instance with empty forecasts. The finite iterates of
+zero thus form an available inductive set. The Frege counting field at
+any type is externally at most countable, so the same is true of any
+field injecting into it. Use bottom for the empty join. Otherwise
+enumerate the values <span class="math inline">F_n</span>, allowing
+repetitions.</p>
+<p>Take the union of their current extensions. For each forecast
+separately use <span class="math inline">J</span> above with <span
+class="math inline">P_n</span> testing the <span
+class="math inline">n</span>th forecast on the raw tuple. With the guard
+and relatedness of <span class="math inline">u,v</span> as common
+hypotheses, each <span class="math inline">P_n(u)</span> implies <span
+class="math inline">P_n(v)</span> and hence <span
+class="math inline">J(v)</span> uniformly. The new instruction gives
+<span class="math inline">J(u)\to J(v)</span> under the same hypotheses.
+Interchange the tuples. Box the comparison where required. This gives
+admissibility. Each <span class="math inline">F_n</span> is below the
+resulting relation. For any upper bound take <span
+class="math inline">Q</span> to test its forecast and take the guard and
+admissibility of the tuple as common hypotheses. The order test gives
+every branch implication, hence the uniform implication from <span
+class="math inline">J</span> to <span class="math inline">Q</span>. This
+proves leastness, since current inclusion holds by union. At <span
+class="math inline">C</span> the entered family remains constant at the
+joined <span class="math inline">B</span> row. The proof requires
+countability only at <span class="math inline">A</span>.</p>
+<h2 id="choice-on-a-whole-domain">Choice on a whole domain</h2>
+<p>At any later point we can name an invariant definable local extension
+by the saturation of §7, assigning a fixed tag and any required constant
+family. At <span class="math inline">B</span> the individuals are
+exactly <span class="math inline">D(\mathcal C)</span>. The equivalence
+<span class="math inline">\equiv</span> therefore has a name, and a
+transversal would contradict §10, Lemma 6. A well-order there would
+select by taking least members. Thus necessary Transversal Choice and
+Modal Well-Ordering both fail at <span class="math inline">A</span>.</p>
+<p>In the boxed cases each comparison is equivalent under <span
+class="math inline">G</span> to a single auxiliary box, since the tag
+equation persists. For a necessarily serial relation take a current
+functional subrelation by ground choice. For its forecast use §8 to take
+the least raw representative of each later input and §§4–5 to take a
+successful admissible output there, as in §9. Saturate the resulting
+graph. Its tests are one ground function of <span
+class="math inline">o</span> and the entered relation. This gives an
+admissible forecast, functional and included at every guarded
+assignment. Pair it with the ground subrelation. The test for necessity
+at <span class="math inline">A</span> gives
+<a class="xref" data-xref="modalized-relational-choice-r" data-default="1" href="../index.html#principle/modalized-relational-choice-r">Modalized
+Relational Choice</a>.</p>
+<p><strong>One atom.</strong> Given a ground extension <span
+class="math inline">X</span>, use a relation <span
+class="math inline">Y</span> with that extension and forecast <span
+class="math inline">o\le[X(\ell u)]</span> on the tags of the tuple.
+Congruence modulo <span class="math inline">o</span> and persistence of
+both signs give admissibility. For each ground tuple <span
+class="math inline">x</span>, <span class="math inline">Y[x]</span> is
+literally top or bottom according to membership in <span
+class="math inline">X</span>, by the forecast at <span
+class="math inline">h_B x</span>. Hence the ground inequalities <span
+class="math display">
+[X(x)]\le[Y[x]=\top],\qquad [\neg X(x)]\le[Y[x]=\bot]
+</span> hold on all internal tags. Exactly one sign holds at <span
+class="math inline">o</span>, so even on fresh later tuples the
+persistent local sign agrees with the corresponding tag modulo <span
+class="math inline">o</span>. This gives
+<a class="xref" data-xref="gallin-extensional-comprehension-r" data-default="1" href="../index.html#principle/gallin-extensional-comprehension-r">Gallin
+Extensional Comprehension</a>.</p>
+<p><strong>Full return.</strong> For any ground function <span
+class="math inline">f:A_\sigma\to A_\tau</span> with relational output,
+use the current extensions of <span class="math inline">f(x)</span> and
+at each <span class="math inline">U</span> the forecast <span
+class="math display">
+\exists w&#39;\,\big(w\sim_U w&#39;\land
+              \mathbf T(P^U_{f(\ell u)}(o)[w&#39;])\big)
+</span> on input <span class="math inline">u</span> and remaining tuple
+<span class="math inline">w</span>. Related inputs have equal tags.
+Saturation in <span class="math inline">w</span> gives congruence even
+if the table at an internal tag was inadmissible. For <span
+class="math inline">u=h_U x</span> with fixed ground <span
+class="math inline">x</span>, the table is the valid forecast of <span
+class="math inline">f(x)</span> and saturation preserves its extension
+on admissible arguments. This gives the required section at every
+forecast, with the guarded box rule when applicable. Thus the output at
+<span class="math inline">x</span> is literally <span
+class="math inline">f(x)</span>. Ground choice of <span
+class="math inline">f</span> gives
+<a class="xref" data-xref="functional-choice-r" data-default="1" href="../index.html#principle/functional-choice-r">Functional
+Choice</a>.</p>
+<h2 id="single-requests-under-current-comparison">Single requests under
+current comparison</h2>
+<p>At <span class="math inline">B</span>, for each code <span
+class="math inline">z</span> give the property <span
+class="math inline">U_z</span> of its <span
+class="math inline">\equiv</span>-class one fixed bottom tag. Then <span
+class="math inline">U_z=U_{z&#39;}</span> exactly when <span
+class="math inline">z\equiv z&#39;</span>. Name the serial relation
+assigning to <span class="math inline">U</span> all individuals <span
+class="math inline">z</span> with <span
+class="math inline">U=U_z</span>, or all individuals when none qualify.
+A selecting relation would define a transversal by asking whether <span
+class="math inline">z</span> is selected at <span
+class="math inline">U_z</span>. Thus
+<a class="xref" data-xref="necessary-relational-choice-r" data-default="1" href="../index.html#principle/necessary-relational-choice-r">□Relational
+Choice</a> fails at <span class="math inline">A</span> in both current
+settings.</p>
+<p>Nevertheless at <span class="math inline">A</span> each necessarily
+inhabited property has a necessarily singleton refinement. Choose a
+current singleton. For the entered property at each later point use
+§§4–5 with that <strong>fixed</strong> input and <span
+class="math inline">o</span> to find an accepted admissible witness,
+then take as forecast the tests for being related to that witness. No
+comparison of answers to different descriptions is needed. At <span
+class="math inline">C</span> the entered request and the answer have
+constant <span class="math inline">B</span> rows across all indices. The
+necessity test gives
+<a class="xref" data-xref="intensional-choice-r" data-default="1" href="../index.html#principle/intensional-choice-r">Intensional
+Choice</a> at <span class="math inline">A</span>.</p>
+<p>Without <span class="math inline">C</span>, choose in the ground one
+such solution <span class="math inline">s(F)</span> per ground property,
+defaulting elsewhere. The implication from the existence proposition
+being top to the singleton-refinement proposition for <span
+class="math inline">s(F)</span> being top holds for every ground <span
+class="math inline">F</span>. Its characteristic inequality transfers to
+all internal tags. At <span class="math inline">B</span> take a current
+singleton of a necessarily inhabited property and give it tag <span
+class="math inline">s</span> of the property’s tag. Local truth and tag
+equality give the required necessity there, proving
+<a class="xref" data-xref="necessary-intensional-choice-r" data-default="1" href="../index.html#principle/necessary-intensional-choice-r">□Intensional
+Choice</a> at <span class="math inline">A</span>.</p>
+<p>With <span class="math inline">C</span>, form a property of
+individuals there with full current extension, top tag, and row at <span
+class="math inline">z</span> accepting precisely the <span
+class="math inline">y</span> with <span class="math inline">y\equiv
+z</span>. This respects index equivalence and is necessarily inhabited.
+A necessarily singleton refinement would give a single representative on
+each row, equal on equivalent indices. Asking whether <span
+class="math inline">z</span> belongs to row <span
+class="math inline">z</span> of this refinement would define the
+forbidden transversal with parameters. Thus Intensional Choice fails at
+<span class="math inline">C</span>, proving the last row of the
+table.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Relational_Choice_without_Transversal_Choice_in_C.pdf">Relational
+Choice without Transversal Choice in C</a>.</strong> Branden Fitelson,
+with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI). Relational
+Choice without Transversal Choice in C. Note of 23 December 2026. —
+Theorem 1</li>
+<li><strong>Background: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Modalized_Relational_Choice_without_Transversal_Choice_in_C.pdf">Modalized
+Relational Choice without Transversal Choice in C</a>.</strong> Branden
+Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI).
+Modalized Relational Choice without Transversal Choice in C. Note of 23
+December 2026. — Theorem 2</li>
+</ul>
+</body></html>

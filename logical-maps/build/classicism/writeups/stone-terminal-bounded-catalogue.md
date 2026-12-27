@@ -29,7 +29,7 @@ Add a [[roots-and-entrances|root]] in front of the old components and of a [[ter
 
 ### Holds Maximalism (pure), Maximalism (signature Σ), Mathematical Possibilism.
 
-The old entrance preserves signature and pure Maximalism. Native rigidity bounds the actual inexact ordinals independently of the terminal space. Each current set of size at least μ contains a power-closed subcarrier of size μ, using full actual extensions for its membership graphs. Hence each revised-small complete Boolean algebra occurs in the catalogue. The interval below the unit of its factor has precisely its order and the root admits the graph of the representing bijection.
+The canonical entrance transfers both Maximalism schemas. The group's small-algebra argument uses the bounded catalogue here. All three verdicts below are certified for this particular construction.
 
 *Write-up: [stone-terminal-maximalist](stone-terminal-maximalist.html). Address: `stone-terminal-bounded-catalogue#bounded-catalogue`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
@@ -68,6 +68,12 @@ The identity-only proposition witnesses the distinctness-preserving necessity of
 Actual extensions admit the standard-numeral cut, and the Stone algebra gives infinitely many root propositions. At an ordinary terminal there is one individual and there are two propositions. The second and third Frege numerals respectively count nothing even possibly. A contingent truth exists at the root, but its existence is impossible at that terminal.
 
 *Write-up: [stone-terminal-maximalist](stone-terminal-maximalist.html). From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#finite-terminal-carriers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
+
+### Holds Maximalism (signature Σ).
+
+Let $A=B$ be a closed identity of the language of Σ that C(Σ) does not prove. It is false at the point to which the entrance leads. If it were true at the evaluation point it would be necessary, since true identities are, and so would be true there too.
+
+*General argument `arguments/entrance-to-maximalism`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Distinctness Maximalism (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried; and what is necessary at the evaluation point is true there of the entities carried there. Here: The canonical entrance leads to a point where Distinctness Maximalism (signature Σ) holds, and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

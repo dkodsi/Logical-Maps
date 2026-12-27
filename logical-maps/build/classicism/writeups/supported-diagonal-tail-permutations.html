@@ -331,7 +331,8 @@ prompted by Cian Dorr, on 30 October 2026. Astra was answering a brief
 by Claude Opus 5.5 (Anthropic) on whether Intensional Choice implies
 Transversal. Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, checked
 it and adapted this text. No independent checker or Lean verification is
-recorded.</p>
+recorded. GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, gave the
+formulation using traces on 25 December 2026.</p>
 <p>The model satisfies:</p>
 <ul>
 <li>C5;</li>
@@ -490,26 +491,49 @@ below <span class="math inline">F</span> and has exactly one instance at
 every world. So □Intensional Choice holds at every type.</p>
 <h2 id="transversal-fails-at-type-t">Transversal fails at type <span
 class="math inline">t</span></h2>
-<p>Fix <span class="math inline">w=000\cdots</span>. For <span
-class="math inline">g\in\Gamma</span>, let <span
-class="math inline">F_g(p):=g^{-1}[p]</span>. If <span
-class="math inline">g\in\Gamma_r</span>, then <span
-class="math inline">K_r</span> fixes <span
-class="math inline">F_g</span>, by (1). Its extension at <span
-class="math inline">w</span> is given by <span class="math inline">w\in
-F_g(p)\iff g(w)\in p</span>.</p>
+<p>Here is the argument in a form that also applies when a proposition
+has more information than its truth set on Cantor space. Write <span
+class="math inline">P(p)</span> for its <strong>trace</strong>, a subset
+of <span class="math inline">W</span>. The finite prefix permutations
+act on the objects of types <span class="math inline">t,tt,(tt)t</span>,
+with <span class="math inline">P(hp)=h[P(p)]</span>. The traces separate
+points. Each property of propositions and each property of such
+properties is fixed by some <span class="math inline">K_n</span>. Write
+<span class="math inline">\models</span> for truth at the point being
+tested, and fix <span class="math inline">w\in W</span>. We need only
+these two facts about application.</p>
+<ul>
+<li>If <span class="math inline">h(w)=w</span>, then translating both
+inputs by <span class="math inline">h</span> preserves the truth of
+<span class="math inline">Y(p)</span> and of <span
+class="math inline">\Phi(Y)</span>.</li>
+<li>For every one-bit flip <span class="math inline">g</span> there is
+an admitted property <span class="math inline">F_g</span> with <span
+class="math inline">\models F_g(p)</span> iff <span
+class="math inline">g(w)\in P(p)</span> for every <span
+class="math inline">p</span>.</li>
+</ul>
+<p>In the present model <span class="math inline">P(p)=p</span> and
+<span class="math inline">\models</span> reads truth at <span
+class="math inline">w</span>. For <span
+class="math inline">g\in\Gamma_r</span> use <span
+class="math inline">F_g(p)=g^{-1}[p]</span>, fixed by <span
+class="math inline">K_r</span> by (1). More generally the second
+condition holds whenever we may use the table testing <span
+class="math inline">g(z)\in P(p)</span> at a Cantor point <span
+class="math inline">z</span> and set all other coordinates to bottom.
+Indeed, that table is equivariant under <span
+class="math inline">K_r</span> by (1), and has clopen fibres whenever
+the traces are clopen.</p>
 <p>Suppose <span class="math inline">K_n</span> fixes <span
-class="math inline">\Phi\in D_{(tt)t}</span> and <span
-class="math inline">\Phi</span> witnesses Transversal at <span
-class="math inline">w</span>. Let <span class="math inline">g</span>
-flip coordinate <span class="math inline">n+1</span>, and <span
-class="math inline">v:=g(w)</span>. Let <span
-class="math inline">Y</span> be the unique <span
-class="math inline">\Phi</span>-selected property coextensive with <span
-class="math inline">F_g</span> at <span class="math inline">w</span>, so
-that</p>
-<p><span class="math display">w\in Y(p)\iff v\in p\qquad(p\in
-B).\tag{3}</span></p>
+class="math inline">\Phi</span> witnessing Transversal. Let <span
+class="math inline">g</span> flip coordinate <span
+class="math inline">n+1</span>, and <span
+class="math inline">v=g(w)</span>. The unique selected representative
+<span class="math inline">Y</span> of the current coextension class of
+<span class="math inline">F_g</span> satisfies</p>
+<p><span class="math display">\models Y(p)\iff v\in P(p)\qquad(p\in
+D_t).\tag{3}</span></p>
 <p><strong>Step 1: <span class="math inline">Y</span> is fixed by the
 elements of <span class="math inline">K_n</span> that fix <span
 class="math inline">w</span> and <span
@@ -517,8 +541,10 @@ class="math inline">v</span>.</strong> Let <span
 class="math inline">L:=\{h\in K_n:h(w)=w,\ h(v)=v\}</span>. Each <span
 class="math inline">h\in L</span> fixes <span
 class="math inline">\Phi</span> and <span class="math inline">w</span>,
-so <span class="math inline">h\cdot Y</span> is also selected at <span
-class="math inline">w</span>. It also satisfies (3), because <span
+so <span class="math inline">h\cdot Y</span> is also selected at the
+point being tested. It satisfies (3) since <span
+class="math inline">v\in P(h^{-1}p)</span> iff <span
+class="math inline">h(v)\in P(p)</span> and <span
 class="math inline">h(v)=v</span>. By uniqueness, <span
 class="math inline">h\cdot Y=Y</span>.</p>
 <p><strong>Step 2: an element fixing <span class="math inline">Y</span>
@@ -529,10 +555,13 @@ class="math inline">K_m</span> fixes <span class="math inline">Y</span>.
 Let <span class="math inline">k\in K_m</span> flip coordinate <span
 class="math inline">m+1</span>, and put <span
 class="math inline">w&#39;:=k(w)</span>, <span
-class="math inline">v&#39;:=k(v)</span>. All four points lie in <span
-class="math inline">[0^n]</span>, and their tails after coordinate <span
-class="math inline">n</span> begin as follows, with <span
-class="math inline">j:=m-n</span>:</p>
+class="math inline">v&#39;:=k(v)</span>. All four points lie in the same
+length-<span class="math inline">n</span> cylinder. With <span
+class="math inline">j=m-n</span>, write their next <span
+class="math inline">j+2</span> bits relative to those of <span
+class="math inline">w</span>, using <span class="math inline">0</span>
+for agreement and <span class="math inline">1</span> for
+disagreement.</p>
 <table>
 <thead>
 <tr>
@@ -561,8 +590,9 @@ class="math inline">j:=m-n</span>:</p>
 </table>
 <p>Let <span class="math inline">l\in K_n</span> apply, in every
 cylinder of length <span class="math inline">n</span>, the transposition
-of the tail prefixes <span class="math inline">10^{j-1}10</span> and
-<span class="math inline">10^{j-1}11</span>. Then <span
+of the two tail prefixes coded by <span
+class="math inline">10^{j-1}10</span> and <span
+class="math inline">10^{j-1}11</span> in this same notation. Then <span
 class="math inline">l</span> fixes <span class="math inline">w</span>,
 <span class="math inline">v</span> and <span
 class="math inline">w&#39;</span> and moves <span
@@ -574,13 +604,17 @@ class="math inline">s:=k^{-1}lk</span>. Moreover <span
 class="math inline">s(w)=w</span> and <span class="math inline">s(v)\ne
 v</span>.</p>
 <p><strong>Step 3: the contradiction.</strong> Applying <span
-class="math inline">s\cdot Y=Y</span> to (3) gives, for every clopen
-<span class="math inline">p</span>, <span class="math display">v\in
-p\iff w\in Y(p)\iff w\in Y(s^{-1}p)\iff v\in s^{-1}p\iff s(v)\in
-p.</span> Clopen sets separate the points of Cantor space, so <span
+class="math inline">s\cdot Y=Y</span> to (3) gives, for every
+proposition <span class="math inline">p</span>, <span
+class="math display">
+v\in P(p)\iff {\models Y(p)}\iff {\models Y(s^{-1}p)}
+\iff v\in P(s^{-1}p)\iff s(v)\in P(p).
+</span> The traces separate points, so <span
 class="math inline">s(v)=v</span>, a contradiction.</p>
-<p>So Transversal fails at <span class="math inline">w</span>, at type
-<span class="math inline">t</span>.</p>
+<p>Thus Transversal fails at the point being tested, at type <span
+class="math inline">t</span>. If that point is merely accessible from
+the designated one, the conclusion there is failure of
+<strong>necessary</strong> Transversal.</p>
 <h2 id="boolean-completeness-at-type-t-necessarily">Boolean Completeness
 at type <span class="math inline">t</span>, necessarily</h2>
 <p>Fix a world <span class="math inline">u=a^\frown z</span> with <span

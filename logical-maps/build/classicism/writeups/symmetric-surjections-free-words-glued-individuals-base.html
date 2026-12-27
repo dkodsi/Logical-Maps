@@ -385,6 +385,15 @@ one.</li>
 properties that picks out exactly one property from each coextension
 class, that is, exactly one property coextensive with any given
 property.</li>
+<li><strong>Possibly Witnessed Possibility.</strong> For pure formulas P
+with free variables among a finite tuple x and distinct matching
+constants c, a possible witness to P entails that P at those constants
+is possible. Equivalently, P necessary at the constants is necessary
+universally.</li>
+<li><strong>Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
 <li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
 not finitely many individuals.</li>
 <li><strong>□Self-atoms are atoms.</strong> Necessarily, at each
@@ -1111,15 +1120,17 @@ requirement does not block it, since the symmetries preserve the sizes
 of finite extensions.</p>
 <p><em>General argument
 <code>arguments/finite-rigidity-invariant-proposition-classes</code>. It
-requires that Write <span class="math inline">G_U</span> for the
-symmetry group of an object <span class="math inline">U</span> (its
-identity alone in a model without symmetries), a group of arrows <span
-class="math inline">U\to U</span> acting on the domains at <span
-class="math inline">U</span> by transport. At every object reachable
-from the evaluation point the domain of each relational type holds every
-intension whose value at an arrow depends only on the arrow’s codomain
-<span class="math inline">U</span> and is a set of tuples of entities at
-<span class="math inline">U</span> closed under transport by <span
+requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter).
+Write <span class="math inline">G_U</span> for the symmetry group of an
+object <span class="math inline">U</span> (its identity alone in a model
+without symmetries), a group of arrows <span class="math inline">U\to
+U</span> acting on the domains at <span class="math inline">U</span> by
+transport. At every object reachable from the evaluation point the
+domain of each relational type holds every intension whose value at an
+arrow depends only on the arrow’s codomain <span
+class="math inline">U</span> and is a set of tuples of entities at <span
+class="math inline">U</span> closed under transport by <span
 class="math inline">G_U</span>; and identity at every type is literal at
 the identity arrow of the evaluation object. Here: Every pinning ideal
 contains <span class="math inline">\varnothing</span>, and an intension
@@ -1137,6 +1148,53 @@ Here: The propositions <span class="math inline">q_{a,b}</span> of the
 shared argument kappa-atomlessness are pairwise distinct for distinct
 pairs. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12
 December 2026.</em></p>
+<h3
+id="holds-possibly-witnessed-possibility-witnessed-possibility.">Holds
+Possibly Witnessed Possibility, Witnessed Possibility.</h3>
+<p>Suppose <span class="math inline">\Diamond\exists\bar x\, .\,P</span>
+is true at the evaluation point, with <span class="math inline">P</span>
+pure, and let <span class="math inline">\bar c</span> be distinct
+matching constants. Then <span class="math inline">P</span> is true of
+some entities at the target of some arrow out of the evaluation object.
+Take <span class="math inline">f</span> and the entities <span
+class="math inline">\bar a</span> as in the condition. A formula is true
+of entities at <span class="math inline">f</span> just when it is true
+of their transports at the identity of the target of <span
+class="math inline">f</span>; so <span class="math inline">P[\bar c/\bar
+x]</span> is true at <span class="math inline">f</span>, and <span
+class="math inline">\Diamond P[\bar c/\bar x]</span> is true. Witnessed
+Possibility is the special case in which <span
+class="math inline">\exists\bar x\, .\,P</span> is true. An
+interpretation of the relational constants that meets the condition can
+be found, given a choice of witnesses, whenever a different arrow <span
+class="math inline">f</span> can be chosen for each case so that these
+arrows have no continuation in common and each is right-cancellable,
+<span class="math inline">j\circ f=j&#39;\circ f&#39;</span> holding
+only when <span class="math inline">f=f&#39;</span> and <span
+class="math inline">j=j&#39;</span>: a relational constant’s transports
+along them may then be prescribed one by one, and it remains only to see
+that the resulting entity is in the domain. Individual constants are
+another matter: <span class="math inline">f</span> must itself carry the
+individuals they denote to the prescribed ones, as it does trivially
+when each object has one individual.</p>
+<p><em>General argument <code>arguments/later-witnesses-glued</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, and the constants of Σ are
+<a class="xref" data-xref="gluing" href="../index.html#background/models/gluing">glued</a>.
+For every pure formula <span class="math inline">P</span> true of some
+entities at any object reachable from the evaluation object, and every
+matching list of distinct constants of Σ, an arrow <span
+class="math inline">f</span> out of the evaluation object has been
+chosen, together with entities at its target of which <span
+class="math inline">P</span> is true there, and the constants are so
+interpreted that <span class="math inline">f</span> carries each of them
+to the corresponding one of these entities. Here: There is one object,
+so what is true of some entities at a reachable object is true of some
+at the evaluation object. Each case has a last letter of its own, with a
+surjection sending the individuals denoted by constants to their
+prescribed values; the relational values are lifted along it and glued,
+and the result is symmetric with a small enough pin. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-axiom-of-infinity-type-e.-1">Holds □Axiom of Infinity
 (type e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the

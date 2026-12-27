@@ -602,28 +602,42 @@ continuations. Compare the <a
 href="iterated-ultrafilter-fronts.html">varying-ultrafilter separation
 argument</a>.</p>
 <h2 id="functional-choice">Functional Choice</h2>
-<p>Given a serial current relation at the initial <span
-class="math inline">r</span>-stage, choose an allowed <span
-class="math inline">Y_a\in E_\tau^r</span> for each input <span
-class="math inline">a\in E_\sigma^r</span>, where <span
-class="math inline">\tau=\beta_1\ldots\beta_d t</span>. To define the
-selecting operation <span class="math inline">X</span> at type <span
-class="math inline">\sigma\beta_1\ldots\beta_d t</span>, give <span
-class="math inline">X</span> the extension at the root prescribed on
-<span class="math inline">(a,\bar z)</span> by the actual extension of
-<span class="math inline">Y_a</span> at <span class="math inline">\bar
-z</span>. Prescribe its <span class="math inline">i</span>th extension
-at the entrance at <span class="math inline">(h_i a,\bar w)</span> by
-the actual extension of <span class="math inline">h_iY_a</span> at <span
-class="math inline">\bar w</span>, and give value false on other inputs.
-Each <span class="math inline">h_i</span> is injective by <span
-class="math inline">jh_i=1</span>, so this determines an extension.
-Every sequence of such extensions is admitted. For each fixed <span
-class="math inline">a</span> the current and entrance data of <span
-class="math inline">X(a)</span> agree with those of <span
-class="math inline">Y_a</span> up to eventual equality of entire
-extensions. Thus <span class="math inline">X(a)=Y_a</span> as an entity,
-giving Functional Choice at every admitted output type.</p>
+<p>The following form of the section argument includes <a
+href="finite-entrances-and-returns.html">finite sites</a> and <a
+href="random-graph-embeddings-with-marker.html#ultrapower-return">ultrapower
+returns</a>. Suppose a root value has a current row and entrance rows
+taken modulo a filter. Assume that the rows of an operation can be
+prescribed freely and that each site has a partial decoder <span
+class="math inline">d_i</span> of local input tuples, with <span
+class="math display">
+d_i(H_i x)=x\qquad\text{for almost every }i
+</span> for each fixed root input <span class="math inline">x</span>.
+Here <span class="math inline">H_i</span> uses representatives. The
+exceptional set can depend on <span class="math inline">x</span>.</p>
+<p>Choose an allowed whole output <span class="math inline">f(x)</span>
+for each current input of a serial relation and a representative for
+every output. Give the operation the current section of <span
+class="math inline">f(x)</span> at <span class="math inline">x</span>.
+At entrance <span class="math inline">i</span> and local input <span
+class="math inline">b</span> prescribe the <span
+class="math inline">i</span>th row of <span class="math inline">f(d_i
+b)</span>, empty if undefined. At each fixed <span
+class="math inline">x</span> these prescriptions reproduce the
+representative of <span class="math inline">f(x)</span> almost
+everywhere. Hence the operation gives literal equality of whole outputs.
+This proves Functional Choice. Where representatives need to obey a
+symmetry, the same proof requires a separate check that the assignment
+is admitted.</p>
+<p>In the basic reduced-power retraction take <span
+class="math inline">d_i=j</span> on the entrance image, undefined
+elsewhere. This is well-defined since <span
+class="math inline">jh_i=1</span> on representatives. For an output type
+<span class="math inline">\tau=\beta_1\ldots\beta_d t</span> and input
+type <span class="math inline">\sigma</span>, every sequence of the
+required entrance extensions at type <span
+class="math inline">\sigma\beta_1\ldots\beta_d t</span> is admitted.
+Hence the operation above gives Functional Choice at every admitted
+output type.</p>
 <h2 id="strong-atoms">Strong atoms</h2>
 <p>The Boolean orders of relational entities at the two base kinds are
 the coordinate orders in the displayed products, with eventual inclusion

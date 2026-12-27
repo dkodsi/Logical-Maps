@@ -347,9 +347,9 @@ partners of that name and fixes everything else. All generators fix the
 base and <span class="math inline">*</span>. These permutations commute
 with the entrance and retraction.</p>
 <p>Use full typed action domains. At a relational type an entity has an
-arbitrary extension extension at each outgoing arrow, on the tuples at
-that arrow’s target. Transport takes sections by composition. Interpret
-an individual name by its first partner at <span
+arbitrary extension at each outgoing arrow, on the tuples at that
+arrow’s target. Transport takes sections by composition. Interpret an
+individual name by its first partner at <span
 class="math inline">r</span>. For a relational name <span
 class="math inline">c</span>, take the profile with full extension
 exactly at arrows whose label has <span class="math inline">c</span>-bit
@@ -365,23 +365,25 @@ extensions. Closed pure operations commute with transport. Thus every
 pure term applied to other names is fixed by this loop, and cannot equal
 <span class="math inline">c</span>. This proves Independence for the
 signature.</p>
-<p>Every arrow <span class="math inline">u</span> out of <span
-class="math inline">r</span> has a left inverse. Functoriality gives a
-left inverse to its transport at every type, so it preserves
-distinctions. For Functional Choice, take any serial current relation
-and select an output <span class="math inline">Y_a</span> of its
-relational output type for each current input <span
-class="math inline">a</span>. At each <span
-class="math inline">u</span>, define the extension of an operation at
-the tuple <span class="math inline">(u a,\bar z)</span> to be true
-exactly when <span class="math inline">\bar z</span> is in the actual
-extension of <span class="math inline">uY_a</span>. Injectivity makes
-this prescription single-valued. Fill the extension with false on other
-inputs. Fullness admits the resulting operation. At every continuation
-its value on <span class="math inline">a</span> has exactly the
-extension of <span class="math inline">Y_a</span> there, so its value is
-<span class="math inline">Y_a</span> as an entity. This proves
-Functional Choice at <span class="math inline">r</span>.</p>
+<h2 id="any-number-of-sections">Any number of sections</h2>
+<p>The same construction works with any nonempty family of sections
+<span class="math inline">h_i</span> of <span
+class="math inline">j</span>, all with the indicated action on
+individuals. The normal forms in the first factor are the identities,
+<span class="math inline">h_i</span>, <span class="math inline">j</span>
+and <span class="math inline">h_i j</span>, since the reductions <span
+class="math inline">j h_i=1_r</span> have no overlaps. The second factor
+may be any group acting compatibly on the individuals. Every arrow out
+of <span class="math inline">r</span> has a left inverse, using <span
+class="math inline">j</span> for a section and inverting the group
+label. Thus it preserves distinctions and the common full-model argument
+for Functional Choice applies. The identity and <span
+class="math inline">h_i j</span> agree after <span
+class="math inline">h_i</span>, so BF fails at every relational input
+type by the common image test. This accounts also for <a
+href="countably-many-sections.html">countably many sections</a>, which
+uses the trivial group and a different way of interpreting the
+names.</p>
 <p>Finally take the property with extension <span
 class="math inline">u[D_e(r)]</span> at every arrow <span
 class="math inline">u</span> from <span class="math inline">r</span>. It

@@ -12,7 +12,7 @@
 
 ## Proof
 
-The boxed form of [[vicinity-implies-five-implies-two-hat]]. Its proof derives each instance of the conclusion in C from the premise; necessitate the conditional and apply K.
+The necessitated version of [[vicinity-implies-five-implies-two-hat]].
 
 ## Sources
 

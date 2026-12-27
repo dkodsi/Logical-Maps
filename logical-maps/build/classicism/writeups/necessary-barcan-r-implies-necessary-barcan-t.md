@@ -12,11 +12,7 @@
 
 ## Proof
 
-Take the type-t instance of the boxed source schema, retaining the whole object-variable closure inside the box.
-
-## Notes
-
-The boxed form of [[barcan-r-implies-barcan-t]].
+The necessitated version of [[barcan-r-implies-barcan-t]].
 
 ## Sources
 

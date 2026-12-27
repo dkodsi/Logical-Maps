@@ -13,7 +13,7 @@
 
 ## Proof
 
-As for [[atoms-are-self-atoms-r-and-atoms-are-strong-atoms-t-imply-atoms-are-strong-atoms-r]], under □: its proof derives the conclusion from the premises in C, so by necessitation and K the boxed premises give the boxed conclusion.
+The necessitated version of [[atoms-are-self-atoms-r-and-atoms-are-strong-atoms-t-imply-atoms-are-strong-atoms-r]].
 
 ## Sources
 

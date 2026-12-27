@@ -420,16 +420,18 @@ class="math inline">w</span> remain possible by composition. This proves
 signature Possibility+, including the empty-tuple instances of signature
 Maximalism.</p>
 <h2 id="the-two-strict-implications">The two strict implications</h2>
-<p>We use <span
-class="math inline">\hat{\hat\Box}P\leftrightarrow\exists
-q\,(q\land\Box(\Diamond_{\ne}q\to P))</span>. At an arrow <span
-class="math inline">h</span>, <span
-class="math inline">\Diamond_{\ne}q</span> says that for every true
-proposition <span class="math inline">r</span> at its target there are
-continuations <span class="math inline">v,x</span> such that <span
-class="math inline">q</span> holds at <span
-class="math inline">vh</span> and <span class="math inline">r</span>
-holds at <span class="math inline">xv</span>.</p>
+<p>The argument works also for <a
+href="paired-terminal.html#the-modal-comparisons-at-0">finitely many
+defective blocks</a>. Call the coordinates first and second so that the
+source is <span class="math inline">(W,V)</span>. Use finite pins here
+and countable pins there. Each pin leaves a fresh pair. Only three
+stages <span class="math inline">(W,W),(W,V),(V,V)</span> and changes on
+one block are needed. The tests below respect even the target symmetries
+of the finite-defect construction. Take all exit coordinates of the two
+conclusions true, and give their guards empty exits. No exit returns.
+Use the <a
+href="stone-terminal-left-inverses.html#which-truths-are-two-hat-necessary">return
+test</a> directly on these guards.</p>
 <p>Let <span class="math inline">P</span> hold at every exit and its
 continuations, and on precisely the core arrows whose first target
 coordinate is <span class="math inline">W</span>. At the inclusion <span
@@ -437,7 +439,7 @@ class="math inline">u:(W,V)\to(V,V)</span>, identity on the second
 coordinate, <span class="math inline">P</span> fails. For any true <span
 class="math inline">q</span> at the source and true <span
 class="math inline">r</span> at the target choose a first-coordinate
-pair <span class="math inline">B</span> avoiding a finite pin for <span
+pair <span class="math inline">B</span> avoiding a pin for <span
 class="math inline">r</span>. Return along <span
 class="math inline">v</span> which fixes ordinary sites and sends the
 new singleton to a member of <span class="math inline">B</span>.
@@ -460,16 +462,16 @@ endomorphisms fixing that singleton (false at all exits) admits no pin
 omitting it, since the identity and an endomorphism moving just the
 singleton agree on such a pin. Consequently <span
 class="math inline">(\forall z\,Yz)=P</span> as entities.</p>
-<p>For any <span class="math inline">z</span> at the root choose a
-finite pin <span class="math inline">S</span> and enlarge it by adding
-the partners of its first-coordinate sites, forming <span
+<p>For any <span class="math inline">z</span> at the root choose a pin
+<span class="math inline">S</span> and enlarge it by adding the partners
+of its first-coordinate sites, forming <span
 class="math inline">N</span>. Let <span class="math inline">q</span>
-consist of the root endomorphisms fixing <span
-class="math inline">N</span> pointwise, with all exits false. If <span
+consist of the root endomorphisms injective on <span
+class="math inline">N</span>, with all exits false. If <span
 class="math inline">\Diamond_{\ne}q</span> holds at <span
 class="math inline">h</span>, then <span class="math inline">\Diamond
 q</span> holds there. Some <span class="math inline">vh</span> is a core
-endomorphism fixing <span class="math inline">N</span>. Thus <span
+endomorphism injective on <span class="math inline">N</span>. Thus <span
 class="math inline">h</span> is core and injective on <span
 class="math inline">N</span>. No first-coordinate member of <span
 class="math inline">S</span> can map to the singleton, because its
@@ -492,7 +494,7 @@ fixing <span class="math inline">a</span>, false at exits. At any <span
 class="math inline">h</span> where <span class="math inline">T</span>
 fails, <span class="math inline">b=h(a)</span> is in a pair with mate
 <span class="math inline">b&#39;</span>. The true target test <span
-class="math inline">r</span> requires an endomorphism fixing <span
+class="math inline">r</span> requires an endomorphism separating <span
 class="math inline">b,b&#39;</span>. Any <span
 class="math inline">v</span> with <span class="math inline">q</span>
 true at <span class="math inline">vh</span> must send <span
@@ -627,45 +629,27 @@ above. The proofs of C, signature Possibility+, Mathematical
 Possibilism, current well-ordering and the Stone and old-interval
 conclusions use only the supported core and the absorbing exits; they
 apply unchanged.</p>
-<p>At <span class="math inline">V</span>, let <span
-class="math inline">p</span> be any truth. A finite site pin for its
-core table can be enlarged to <span class="math inline">N</span>
-containing the distinguished singleton <span
-class="math inline">a</span> and both sites in each ordinary pair it
-meets. Use as a true guard <span class="math inline">q</span> the
-endomorphisms of <span class="math inline">V</span> fixing <span
-class="math inline">N</span>, with every exit false. If <span
-class="math inline">\Diamond_{\ne}q</span> holds at <span
-class="math inline">h</span>, some return brings <span
-class="math inline">h</span> to <span class="math inline">q</span>, so
-<span class="math inline">h</span> is a core arrow injective on <span
-class="math inline">N</span>. Every ordinary pair in <span
-class="math inline">N</span> is then fixed pointwise. If <span
-class="math inline">h(a)</span> is an ordinary <span
-class="math inline">b</span>, test its target with the true endomorphism
-test requiring <span class="math inline">b</span> and its mate to be
-fixed. Any return bringing <span class="math inline">h</span> to <span
-class="math inline">q</span> collapses the pair to <span
-class="math inline">a</span>, after which no arrow can fix both sites in
-the composite. This contradicts <span
-class="math inline">\Diamond_{\ne}q</span>. Hence <span
-class="math inline">h</span> ends at <span class="math inline">V</span>
-with <span class="math inline">h(a)=a</span> and fixes the pin of <span
-class="math inline">p</span>. Thus <span class="math inline">p</span>
-holds there. This proves two-hat necessity of every current truth.</p>
-<p>Let <span class="math inline">T</span> hold at all exits and at the
-core arrows ending at <span class="math inline">V</span>. It is true at
-<span class="math inline">V</span>, hence two-hat and 5-necessary there.
-For any true putative ND guard choose a pair outside its pin. Go to
-<span class="math inline">W</span> by fixing all ordinary sites and
-sending <span class="math inline">a</span> to a member of this pair.
-Return by collapsing the pair to <span class="math inline">a</span> and
-fixing all other ordinary sites. The composite fixes the pin and so the
-guard is possible at the first step although <span
-class="math inline">T</span> is false there. This refutes ND-necessity
-of <span class="math inline">T</span>. In particular signature
-Possibility+ and the two-hat necessity of every truth together fail to
-imply that 5-necessities are ND-necessary.</p>
+<p>At <span class="math inline">V</span> enlarge a truth’s pin to <span
+class="math inline">N</span> containing the singleton <span
+class="math inline">a</span> and all mates. By the return test any arrow
+relevant to this two-hat guard is injective on <span
+class="math inline">N</span>. Thus it fixes each ordinary pair there. If
+<span class="math inline">a</span> went to a paired site, test that site
+and its mate at the target. Every return restoring <span
+class="math inline">a</span> must collapse this pair, which no further
+arrow can undo. Hence <span class="math inline">a</span> stays at <span
+class="math inline">V</span> and is fixed. Agreement on <span
+class="math inline">N</span> proves two-hat necessity of every
+truth.</p>
+<p>Take <span class="math inline">T</span> true off the core and on
+arrows ending at <span class="math inline">V</span>. It is therefore
+two-hat and 5-necessary. The same fresh-pair return as in the second
+coordinate above defeats ND. For each source pin send <span
+class="math inline">a</span> into a fresh pair at <span
+class="math inline">W</span>, then collapse it back to <span
+class="math inline">a</span>, fixing every other pair. Both arrows obey
+the new restrictions. The composite fixes the pin while <span
+class="math inline">T</span> fails at the first step.</p>
 <h2 id="paper-references">Paper references</h2>
 <ul>
 <li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian

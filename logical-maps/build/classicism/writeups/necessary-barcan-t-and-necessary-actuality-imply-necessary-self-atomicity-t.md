@@ -13,7 +13,7 @@
 
 ## Proof
 
-The proof of [[barcan-t-and-necessary-actuality-imply-self-atomicity-t]] derives Self-Atomicity (type $t$) in C from BF (type $t$) and □Actuality, so C proves $\Box(\mathrm{BF}_t\land\Box\mathrm{Act}\to\mathrm{SelfAt}_t)$ by necessitation. □Actuality gives $\Box\Box\mathrm{Act}$ by 4, and with $\Box\mathrm{BF}_t$, K gives $\Box\mathrm{SelfAt}_t$.
+The necessitated version of [[barcan-t-and-necessary-actuality-imply-self-atomicity-t]].
 
 ## Notes
 

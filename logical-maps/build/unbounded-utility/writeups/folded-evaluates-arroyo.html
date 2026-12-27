@@ -283,27 +283,34 @@ extraction with a small calculation and premise audit, not a new
 discovery of Arroyo’s value. No independent checker or Lean
 certification is asserted.</p>
 <p>Assume Rich Outcomes and Folded Expectation. Let</p>
-<p><span
-class="math display">\Pr(A=(-1)^{n+1}(n+1))=\frac1{n(n+1)},\qquad
-n\ge1,</span></p>
+<p><span class="math display">
+\Pr(A=(-1)^{n+1}(n+1))=\frac1{n(n+1)},\qquad n\ge1,
+</span></p>
 <p>and write <span
 class="math inline">h(t)=\Pr(A&gt;t)-\Pr(A&lt;-t)</span> for <span
 class="math inline">t\ge0</span>. For <span
 class="math inline">t\in[m+1,m+2)</span>, <span
 class="math inline">m\ge1</span>, apart from immaterial endpoints,</p>
-<p><span
-class="math display">h(t)=\sum_{n=m+1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}.</span></p>
+<p><span class="math display">
+h(t)=\sum_{n=m+1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}.
+</span></p>
 <p>The alternating-series estimate gives</p>
-<p><span class="math display">|h(t)|\le\frac1{(m+1)(m+2)}.</span></p>
+<p><span class="math display">
+|h(t)|\le\frac1{(m+1)(m+2)}.
+</span></p>
 <p>On <span class="math inline">[0,2)</span> the tail difference is
 bounded by one. Thus</p>
-<p><span class="math display">\int_0^\infty |h(t)|\,dt
-\le2+\sum_{m=1}^{\infty}\frac1{(m+1)(m+2)}&lt;\infty.</span></p>
+<p><span class="math display">
+\int_0^\infty |h(t)|\,dt
+\le2+\sum_{m=1}^{\infty}\frac1{(m+1)(m+2)}&lt;\infty.
+</span></p>
 <p>For a symmetric cutoff <span class="math inline">T=N+1</span>,
 bounded tail integration gives</p>
-<p><span class="math display">\int_0^{N+1}h(t)\,dt
+<p><span class="math display">
+\int_0^{N+1}h(t)\,dt
 =\sum_{n=1}^{N}\frac{(-1)^{n+1}}n
-+(N+1)\sum_{n=N+1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}.</span></p>
++(N+1)\sum_{n=N+1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}.
+</span></p>
 <p>The final term has absolute value at most <span
 class="math inline">1/(N+2)</span>, while the finite alternating
 harmonic sum tends to <span class="math inline">\ln2</span>. Therefore
@@ -311,7 +318,9 @@ Arroyo’s absolutely defined folded expectation is <span
 class="math inline">\ln2</span>. Sure <span
 class="math inline">\ln2</span>, available by Rich Outcomes, has the
 same folded expectation. The axiom gives</p>
-<p><span class="math display">A\sim\ln2.</span></p>
+<p><span class="math display">
+A\sim\ln2.
+</span></p>
 <p>This holds for every random variable with the indicated utility law
 because the folded-tail condition itself depends only on that law. No
 separate Stochastic Equivalence, shift symmetry, continuity or DU

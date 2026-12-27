@@ -12,13 +12,7 @@
 
 ## Proof
 
-Use the source’s uniform proof of the unboxed connection at an arbitrary target type. Discharge its finitely many closed premise instances to obtain a theorem of C, necessitate that theorem, then apply K with the corresponding boxed premise instances. This proves the boxed target instance. Generalization over the admitted target types is metalinguistic; no type quantifier is placed inside Box.
-
-## Notes
-
-The boxed form of [[rigid-comprehension-r-implies-actuality]].
-
-Instancewise boxed connection stated or used in the cited discussion. The premise is the boxed schema, not an unboxed optional assumption.
+The necessitated version of [[rigid-comprehension-r-implies-actuality]].
 
 ## Sources
 

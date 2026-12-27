@@ -20,6 +20,7 @@
 - **¬ Countable Boolean Completeness (type t).** Every countable property of propositions has a least upper bound, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
 - **¬ Weakly Rigid Power.** If a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
 - **¬ Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
+- **¬ □Irrecoverability.** Necessarily, every truth could be true in such a way that, once it has been given up, it can be regained only at worlds from which everything then true is still possible.
 - **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
 - **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
 - **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
@@ -44,6 +45,12 @@ The one-step branching front introduces an ultrapower Frege number omitted by th
 At the empty front the individual set is infinite and an arbitrary actual extension has the representative with all proper-address extensions empty. The ordinal thresholds therefore give a countable sequence in the benchmark, and the regular-open algebra of Cantor space has a small complete presentation. Strong Atomicity ensures that every nonzero scalar interval contains an atom.
 
 *Write-up: [countable-bases-and-mathematical-possibilism](countable-bases-and-mathematical-possibilism.html). Address: `iterated-ultrafilter-fronts-top#small-atomless-algebra-at-the-root`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Fails □Irrecoverability.
+
+Take $p$ given by even address length, true at the trivial tree. At a refinement $T$ where $p$ is true, the even-length leaves are $U_T$-large. Take the local $q$ given at every leaf by the profile true just at the empty address. Substitute one deterministic edge at every leaf, then do so again. By principality and substitution these refinements keep the same leaf ultrafilter under the obvious identifications, so $p$ becomes false and then true. The true $q$ becomes bottom after the first edge and stays bottom. This refutes $\Box(\neg p\to\Box(p\to\Diamond q))$ at $T$. Thus no refinement satisfies $p\wedge\forall q\,(q\to\Box(\neg p\to\Box(p\to\Diamond q)))$. The local universal fails at the trivial tree and hence so does its box.
+
+*Address: `iterated-ultrafilter-fronts-top#deterministic-parity-extension`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
 
 ### Holds No Contingency (signature Σ), B for sentences of Σ.
 

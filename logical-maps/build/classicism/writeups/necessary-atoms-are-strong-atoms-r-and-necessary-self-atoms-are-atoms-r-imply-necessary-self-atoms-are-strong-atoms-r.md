@@ -13,11 +13,11 @@
 
 ## Proof
 
-Necessitate the recorded [[atoms-are-strong-atoms-r-and-self-atoms-are-atoms-r-imply-self-atoms-are-strong-atoms-r]], a theorem of C between closed instances of its principles, and distribute by K.
+The necessitated version of [[atoms-are-strong-atoms-r-and-self-atoms-are-atoms-r-imply-self-atoms-are-strong-atoms-r]].
 
 ## Notes
 
-The boxed form of [[atoms-are-strong-atoms-r-and-self-atoms-are-atoms-r-imply-self-atoms-are-strong-atoms-r]]. The second premise alone suffices by [[necessary-self-atoms-are-atoms-r-implies-necessary-self-atoms-are-strong-atoms-r]].
+The second premise alone suffices by [[necessary-self-atoms-are-atoms-r-implies-necessary-self-atoms-are-strong-atoms-r]].
 
 ## Sources
 

@@ -13,11 +13,7 @@
 
 ## Proof
 
-The argument of necessary-tame-rigidity-and-rigid-power-imply-weakly-rigid-power is a C-proof of each instance of Weakly Rigid Power from the corresponding instances of □Tame Rigidity and Rigid Power. Necessitate that conditional. By 4, each instance of □Tame Rigidity gives its own necessitation, so K with the boxed premise instances gives the boxed conclusion instance. No type quantifier is placed inside the box.
-
-## Notes
-
-The boxed form of [[tame-rigidity-and-rigid-power-imply-weakly-rigid-power]].
+The necessitated version of [[necessary-tame-rigidity-and-rigid-power-imply-weakly-rigid-power]].
 
 ## Sources
 

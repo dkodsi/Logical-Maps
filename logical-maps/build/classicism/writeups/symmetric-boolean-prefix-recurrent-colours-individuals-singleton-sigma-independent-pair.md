@@ -13,11 +13,13 @@
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
 - **Truths are ND-necessary.** Every truth is ND-necessary, that is, necessary under the distinctness-preserving modality.
+- **Vanishing Actuality.** There is an actual-world proposition that is, necessarily, impossible if false: a true proposition that entails every true proposition and that is true at every world from which it is possible.
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
 - **¬ B for pure sentences.** The B instance for every closed sentence in the pure language.
 - **¬ □Vicinity.** Necessarily, there is a true proposition that entails the possibility of each true proposition.
 - **¬ Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
 - **¬ □Two-hat necessities are ND-necessary.** Necessarily, whatever is two-hat necessary is ND-necessary: the distinctness-preserving modality agrees with its hat. In C this is the identity $\hat{\hat\Box}=\Box_{\ne}$.
+- **¬ □.2.** Necessarily, whatever is possibly necessary is necessarily possible.
 - **¬ Modal Freedom (signature Σ).** For pure formulas P and Q with free variables among the disjoint tuples x and y, and distinct constants c and d of matching types, if P is possible at c and Q is possible at d then P and Q are jointly possible there.
 - **¬ No Contingency (signature Σ).** Each closed sentence of the language of the fixed signature Sigma, if true, is necessary. A sentence schema, standing to No Pure Contingency as Possibility Maximalism (signature Σ) stands to Possibility Maximalism (pure).
 - **¬ Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
@@ -69,6 +71,12 @@ At $V_0$, which an entrance reaches, let $p$ be the arrows into $V_0$: true, sym
 
 *Address: `symmetric-boolean-prefix-recurrent-colours-individuals-singleton-sigma-independent-pair#two-hat-not-nd-from-v0`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for cheaply settled verdicts; checked by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-10-29.*
 
+### Fails □.2.
+
+Reach $V_0$ from $A$ by a surjection killing infinitely many free generators and sending the rest onto the $d_n$. Its kernel is dense, since one of the killed generators absent from any given nonzero finite expression can be met with it to give a nonzero part. At $V_0$ the proposition $P$ testing $h(d_0)=0$ is symmetric and pinned by $d_0$. The two endomorphisms $f_i$ sending $d_0$ to $i=0,1$ and $d_{n+1}$ to $d_n$ are onto and preserve the trivial colour subalgebra. Every continuation of $f_0$ gives $P$ and every continuation of $f_1$ gives its negation. Thus $\Diamond\Box P$ holds but $\Box\Diamond P$ fails. The test uses only the arrow bases.
+
+*Address: `symmetric-boolean-prefix-recurrent-colours-individuals-singleton-sigma-independent-pair#incompatible-tail-evaluations`. By OpenAI API researchers, prompted by Daniel Kodsi, 2026-12-24.*
+
 ### Holds Axiom of Infinity (type t).
 
 The propositions $C_{n,m}:=\{h : hn=hm\}$, that an arrow collapses $n$ and $m$, are symmetric, since relabelling the individuals of a world by a member of the symmetry group keeps identities among them, and each is pinned down by $\{n,m\}$; by the condition infinitely many of them are pairwise distinct, so there are infinitely many propositions. The set of numerals at type $t$ is fixed by every arrow, hence symmetric and pinned down by the empty set, so finite cardinality is standard and no finite cardinality holds of the universal property.
@@ -107,13 +115,15 @@ Let $c,d$ denote $p,q$. A closed pure term denotes, relative to an arrow $h$, an
 
 *General argument `arguments/independent-pair`. It requires that There are propositions $p,q$ in the domain at the evaluation object such that (1) each is possible (nonempty) and they are jointly impossible ($p\cap q=\varnothing$ as sets of arrows); (2) some arrows $k,k'$ out of the evaluation object with a common target have $k\cdot p=k'\cdot p$ but $k\cdot q\ne k'\cdot q$; and (3) some arrows $l,l'$ out of the evaluation object with a common target have $l\cdot q=l'\cdot q$ but $l\cdot p\ne l'\cdot p$. Here $k\cdot p$ is transport, the proposition $\{j:j\circ k\in p\}$ at the target. Here: Present $B$ as free on $a_0,a_1,\ldots$. $p:=\{h:ha_0=ha_1=ha_2=0\ne ha_3\}$ and $q:=\{h:ha_0=ha_2=ha_3=0\ne ha_1\}$ are symmetric, pinned down by $\{a_0,\ldots,a_3\}$, and disjoint; homomorphisms onto $V_0$ killing three of these generators and infinitely many others, and sending the rest onto the generators, are arrows (as for separable-collapses), so both are nonempty. With $k:=l:=1$, $k':=\sigma$ and $l':=\tau$ the automorphisms exchanging $a_0,a_1$, resp. $a_2,a_3$: $\sigma\cdot p=p$, while $h\circ\sigma\notin q$ for $h\in q$; likewise $\tau\cdot q=q$ and $\tau\cdot p\ne p$. It requires that Σ consists of exactly two propositional constants $c,d$ (type $t$), denoting propositions $p,q$ that meet the conditions of independent-pair. Here: This is the interpretation. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-02.*
 
-### Holds Truths are ND-necessary.
+### Holds Truths are ND-necessary, Vanishing Actuality.
 
-For a true $p$, $a\le p$, since $a$ entails every truth. Take $q:=a$ in the definition of $\Box_{\ne}p$: at a world in $a$, $p$ holds; at a world outside $a$, $\Diamond a$ fails. So every truth is $\Box_{\ne}$-necessary.
+Let $a$ be the proposition of the condition. It is true and entails every truth. No world outside $a$ sees a world in $a$, so $\Box(\Diamond a\to a)$. That is Vanishing Actuality. If $p$ is true, $a$ entails $p$, so $\Box(\Diamond a\to p)$, and $a$ witnesses that $p$ is ND-necessary.
 
-*General argument `arguments/nd-necessity-isolated-actual-world`. It requires that The actual-world proposition $a$ is in the domain and entails every truth, and no world outside $a$ sees a world in $a$. Here: The proposition true at the arrows into $A$, the symmetry group, is in the domain and entails every truth (argument actuality of the group); no arrow goes from a tail object to $A$, so no world outside it sees a world in it. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 2026-09-23.*
+*General argument `arguments/nd-necessity-isolated-actual-world`. It requires that The actual-world proposition $a$ is in the domain and entails every truth, and no world outside $a$ sees a world in $a$. Here: The proposition true at the arrows into $A$, the symmetry group, is in the domain and entails every truth (argument actuality of the group); no arrow goes from a tail object to $A$, so no world outside it sees a world in it. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-09-23.*
 
 *Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The finite-support, symmetric and full action models' copies (eight records) stated once for the topic; what varied, why no world outside the actual world sees back into it, is each record's reason for meeting actual-world-isolated.
+
+*Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr:* Clause for Vanishing Actuality added, and the proof stated so as to give both. The Lean proof covers only the first clause.
 
 ### Holds □Axiom of Infinity (type t).
 

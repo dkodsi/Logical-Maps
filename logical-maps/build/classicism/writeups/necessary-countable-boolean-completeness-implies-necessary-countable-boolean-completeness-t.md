@@ -12,7 +12,7 @@
 
 ## Proof
 
-Each instance of the conclusion is an instance of the premise, with $\tau=t$.
+The necessitated version of [[countable-boolean-completeness-implies-countable-boolean-completeness-t]].
 
 ## Sources
 

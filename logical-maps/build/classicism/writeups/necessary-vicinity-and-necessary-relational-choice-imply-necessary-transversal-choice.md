@@ -13,11 +13,7 @@
 
 ## Proof
 
-The proof of [[vicinity-and-relational-choice-imply-transversal-choice]] is a derivation in C, so C proves it under $\Box$ by necessitation, and K gives the boxed conclusion from the boxed premises.
-
-## Notes
-
-The boxed form of [[vicinity-and-relational-choice-imply-transversal-choice]].
+The necessitated version of [[vicinity-and-relational-choice-imply-transversal-choice]].
 
 ## Sources
 

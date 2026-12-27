@@ -1,0 +1,601 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delayed site copies and the rigidity of rigidity</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Delayed site copies and the rigidity of rigidity</h1></header><h2 id="represented-powers">Represented powers</h2>
+<p>In the <a
+href="coloured-pair-labels-with-uniform-names.html#analytic-necessitism">shrinking-colour
+model</a> only the non-nullary relational types need witnesses. At each
+such type let <span class="math inline">C</span> be the union of the
+number and real labels of the displayed structure. Every arrow fixes
+each label. For each <span class="math inline">k\ge1</span> and <span
+class="math inline">A\subseteq C^k</span>, form the relation with
+extension <span class="math inline">A</span> on every arrow. This table
+is admitted with empty pin and is rigid. Its extension at each arrow is
+exactly the image of its current members. Now take the property listing
+precisely these tables for all <span class="math inline">A\subseteq
+C^k</span>, again with the same extension at every arrow. Each listed
+table is itself fixed, so the property is admitted and rigid by the same
+argument. At any observation restrict the current extension of a
+proposed relation to <span class="math inline">C^k</span> to get its
+representative on the list. This gives every finite list of represented
+powers simultaneously. The assertions are pure sentences, so they also
+hold in the compactness construction with glued names.</p>
+<p>This application to shrinking colours is by GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, 26 December 2026.</p>
+<h2 id="an-alternative-with-one-individual">An alternative with one
+individual</h2>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December
+2026.</p>
+<p>Here the labels can move. It suffices that every arrow acts
+injectively on them and that the images of each chosen subset of tuples
+can be prescribed by the grade alone. The example also separates
+necessary Rigid Rigidity from Tame Rigidity by allowing the copies used
+to lift rigid relations to appear after a delay.</p>
+<p>The construction uses the pinned-profile semantics of <em>Graded maps
+collapsing a large part into a pair [one individual]</em>, but changes
+both the coefficient monoid and its observations. The important feature
+is a supply of delayed copies of <strong>every</strong> site sort. They
+allow lifting rigid relations without requiring lifts of arbitrary
+relations to be rigid.</p>
+<h2 id="delays-on-the-auxiliary-sites">Delays on the auxiliary
+sites</h2>
+<p>Take disjoint countably infinite fibres <span
+class="math inline">I_{A,r}</span>, for <span
+class="math inline">A\in\{L,B,D\}</span> and <span
+class="math inline">r\in\mathbb N</span>, and let <span
+class="math inline">I</span> be their union. Write <span
+class="math inline">I_A=I_{A,0}</span>. For a site in <span
+class="math inline">I_{A,r}</span> the permitted outputs of a grade
+<span class="math inline">n</span> map are as follows:</p>
+<ul>
+<li>If <span class="math inline">n\le r</span>, the output lies in <span
+class="math inline">I_{A,r-n}</span>.</li>
+<li>If <span class="math inline">n&gt;r</span>, put <span
+class="math inline">k=n-r</span>. For <span
+class="math inline">A=L</span> the output lies in <span
+class="math inline">I_B</span> if <span class="math inline">k=1</span>,
+and in <span class="math inline">I_B\cup I_D</span> otherwise. For <span
+class="math inline">A=B,D</span> the output lies in <span
+class="math inline">I_D</span>.</li>
+</ul>
+<p>Take all these maps, tagged with their grades. Compose functions and
+add grades. These rules are closed under composition: after exhausting
+the delay, a positive step from <span class="math inline">B</span> or
+<span class="math inline">D</span> leads to <span
+class="math inline">D</span>, and two positive steps from <span
+class="math inline">L</span> lead to <span class="math inline">D</span>,
+which is permitted at every excess grade at least two. The identity has
+grade zero.</p>
+<p>The model has one object and a single fixed individual. Recursively,
+an entity of relational type is a profile <span
+class="math inline">X</span> assigning to each arrow <span
+class="math inline">h</span> a set <span class="math inline">X_h</span>
+of argument tuples from the already constructed domains. For
+propositions use the empty tuple. Require that some finite pin of site
+inputs determines the extension together with the grade: agreement on
+these observations implies equality of extensions. Transport is <span
+class="math inline">(hX)_j=X_{jh}</span>. Interpret all relational
+constants by bottom and individual constants by the unique individual,
+for arbitrary fixed <span class="math inline">\Sigma</span>.</p>
+<p>Transport preserves admission: a site pin <span
+class="math inline">P</span> becomes <span
+class="math inline">h(P)</span>, using the underlying map. If two arrows
+agree on the observations for a parameter, they give literally identical
+transported parameters, since agreement persists under common left
+composition. Thus a lambda abstraction has a pin given by the union of
+the pins of its finitely many parameters: at an arrow its extension is
+computed with those transported parameters and arbitrary current
+arguments. This applies also to matrices with identity, quantifiers over
+entire admitted domains, and modalities. The usual induction gives
+evaluation at an arrow by transport to the sole object; identity
+compares whole entities, not current extensions. These are consequently
+intensional action models of C. Every true closed pure sentence holds
+necessarily.</p>
+<h2 id="a-finite-pin-test">A finite-pin test</h2>
+<p>Write <span class="math inline">S=F_1</span> and <span
+class="math inline">hS=\{h\bar x:\bar x\in S\}</span>. Persistence says
+<span class="math inline">hS\subseteq F_h</span> also after every
+transport. The unboxed inextensibility test at the current point is
+equivalent to the following condition:</p>
+<blockquote>
+<p>For every <span class="math inline">h</span>, every <span
+class="math inline">z\in F_h</span> and every finite choice of pins,
+there is an arrow <span class="math inline">b</span> agreeing with <span
+class="math inline">h</span> on those observations, including grade,
+with <span class="math inline">z\in bS</span>.</p>
+</blockquote>
+<p>Indeed, a test relation necessarily holding of every tuple in <span
+class="math inline">S</span> contains <span
+class="math inline">bS</span> at every <span
+class="math inline">b</span>; use its pins. Conversely, if the condition
+fails, admit the test which excludes just <span
+class="math inline">z</span> on that observation class and includes
+everything elsewhere. It necessarily holds of all current instances but
+is not entailed by <span class="math inline">F</span>. This uses an
+admitted profile, not a quantification over external sets.
+Inextensibility requires the test after every arrow. In particular,
+exact image profiles, when admitted, are rigid.</p>
+<h2 id="failure-of-tameness">Failure of tameness</h2>
+<p>Choose a two-colouring of <span class="math inline">I</span> taking
+both colours in each fibre. Let <span class="math inline">p_i</span> be
+the proposition testing whether the output of site <span
+class="math inline">i</span> has colour one. These propositions are
+distinct: even at grade one the outputs of different inputs can be
+chosen independently with opposite colours. Moreover <span
+class="math inline">hp_i=p_{h(i)}</span>.</p>
+<p>Define a property <span class="math inline">F</span> of propositions
+by taking the codes of all sites in <span class="math inline">I_L</span>
+at grade zero, in <span class="math inline">I_B</span> at grade one, and
+in <span class="math inline">I_B\cup I_D</span> at every larger grade.
+This profile needs no pins. The output rules give persistence at every
+arrow. It passes the current finite-pin test: at positive grade, choose
+an unpinned input in <span class="math inline">I_L</span> and send it to
+the desired site while respecting the tested observations. At grade zero
+the same argument works. Thus <span class="math inline">F</span> is
+weakly rigid.</p>
+<p>After a grade-one arrow its current instances are exactly the <span
+class="math inline">I_B</span> codes. The test containing those codes at
+grade zero and just the <span class="math inline">I_D</span> codes at
+positive grades necessarily holds of all these instances. Yet at the
+next grade-one arrow the transported property includes <span
+class="math inline">I_B</span> codes as well. Hence it is not
+inextensible there. This refutes both forms of Tame Rigidity.</p>
+<h2 id="lifting-rigid-relations">Lifting rigid relations</h2>
+<p>For <span class="math inline">d\ge0</span> call a map <span
+class="math inline">v:I\to I</span> a delay-<span
+class="math inline">d</span> map if it sends each <span
+class="math inline">I_{A,r}</span> into <span
+class="math inline">I_{A,r+d}</span>. No injectivity is required. For a
+relational entity <span class="math inline">x</span> define <span
+class="math inline">E_{d,v}x</span> by empty extensions below grade
+<span class="math inline">d</span> and, at an arrow <span
+class="math inline">h</span> of grade <span class="math inline">m\ge
+d</span>, by</p>
+<p><span class="math display">(E_{d,v}x)_h=x_{(hv,m-d)}.</span></p>
+<p>Here and below compositions in coefficient slots use the underlying
+functions. The output rules make <span
+class="math inline">(hv,m-d)</span> an arrow. The image under <span
+class="math inline">v</span> of a pin for <span
+class="math inline">x</span> suffices. For individuals let <span
+class="math inline">E</span> act identically, and extend it
+componentwise to tuples. Transport through <span
+class="math inline">h</span> gives <span
+class="math inline">E_{d-m,hv}x</span> if <span
+class="math inline">m&lt;d</span>, and <span
+class="math inline">(hv,m-d)x</span> otherwise. These are equalities of
+entities by evaluation at every subsequent arrow.</p>
+<p>Fix a rigid relation <span class="math inline">Y</span>, a finite pin
+<span class="math inline">N</span> for it, and <span
+class="math inline">S=Y_1</span>. For <span
+class="math inline">d&gt;0</span> and a delay-<span
+class="math inline">d</span> map <span class="math inline">v</span>,
+construct <span class="math inline">H(d,v)</span> as follows, at grade
+<span class="math inline">m</span>:</p>
+<p><span class="math display">H(d,v)_h=\begin{cases}
+\{E_{d-m,w}x:x\in S,\ w\text{ a delay-}(d-m)\text{ map},\
+w|_N=(hv)|_N\},&amp;m&lt;d,\\
+Y_{(hv,m-d)},&amp;m\ge d.
+\end{cases}</span></p>
+<p>It is admitted with pin <span class="math inline">v(N)</span>.
+Transport through <span class="math inline">h</span> gives <span
+class="math inline">H(d-m,hv)</span> below the threshold, and <span
+class="math inline">(hv,m-d)Y</span> at or above it. In particular, once
+the threshold is reached the transported relation is rigid.</p>
+<p>We verify persistence and the current inextensibility test uniformly
+for every <span class="math inline">H(d,v)</span>. Its current instances
+are the <span class="math inline">E_{d,w}x</span> with <span
+class="math inline">x\in S</span> and <span
+class="math inline">w|_N=v|_N</span>. Their images below threshold
+belong to the displayed extension. At or above threshold their images
+belong to <span class="math inline">Y_{(hw,m-d)}</span> by persistence
+of <span class="math inline">Y</span>; this equals <span
+class="math inline">Y_{(hv,m-d)}</span> by the pin. Together with the
+transport description this proves persistence everywhere.</p>
+<p>Fix <span class="math inline">h</span> of grade <span
+class="math inline">m</span> and an arbitrary finite tested pin <span
+class="math inline">P</span>. Below threshold, a desired instance has
+the form <span class="math inline">E_{d-m,u}x</span> with <span
+class="math inline">u|_N=(hv)|_N</span>. Choose a delay-<span
+class="math inline">d</span> map <span class="math inline">w</span>
+agreeing with <span class="math inline">v</span> on <span
+class="math inline">N</span> and injective off <span
+class="math inline">N</span> there taking fresh values outside <span
+class="math inline">P\cup v(N)</span>. This is possible fibre by fibre.
+Choose a grade-<span class="math inline">m</span> map <span
+class="math inline">b</span> agreeing with <span
+class="math inline">h</span> on <span class="math inline">P\cup
+v(N)</span> and satisfying <span class="math inline">bw=u</span>
+elsewhere on the chosen fresh inputs. The output sorts permit precisely
+these assignments. Then <span
+class="math inline">b(E_{d,w}x)=E_{d-m,u}x</span>.</p>
+<p>At or above threshold, for <span class="math inline">z\in
+Y_{(hv,m-d)}</span>, use the current inextensibility test for <span
+class="math inline">Y</span> with pin <span
+class="math inline">N</span>. There are a grade-<span
+class="math inline">(m-d)</span> map <span class="math inline">a</span>
+agreeing with <span class="math inline">hv</span> on <span
+class="math inline">N</span> and <span class="math inline">x\in S</span>
+with <span class="math inline">ax=z</span>. Choose <span
+class="math inline">w</span> as before and prescribe <span
+class="math inline">bw=a</span>, keeping <span
+class="math inline">b=h</span> on <span class="math inline">P\cup
+v(N)</span>. Again the delayed output rule permits every prescription,
+including when <span class="math inline">m=d</span> because arbitrary
+fibre-preserving maps are allowed at grade zero. Now <span
+class="math inline">b(E_{d,w}x)=z</span>. This proves the test. The
+transport description proves it at every subsequent arrow, so <span
+class="math inline">H(d,v)</span> is rigid.</p>
+<p>Finally let <span class="math inline">h</span> have grade <span
+class="math inline">d</span> and let <span class="math inline">P</span>
+be any finite tested pin. Choose an injective delay-<span
+class="math inline">d</span> map <span class="math inline">v</span>
+avoiding <span class="math inline">P</span> and a grade-<span
+class="math inline">d</span> map <span class="math inline">s</span>
+agreeing with <span class="math inline">h</span> on <span
+class="math inline">P</span> with <span
+class="math inline">sv=\mathrm{id}</span>. For <span
+class="math inline">d&gt;0</span>, <span
+class="math inline">sH(d,v)=Y</span> literally. For <span
+class="math inline">d=0</span>, <span class="math inline">v</span> is
+itself an arrow and <span class="math inline">s(vY)=Y</span>, with <span
+class="math inline">vY</span> rigid. Thus every rigid relation is an
+image of a rigid relation through an arrow agreeing with any specified
+finite observations of <span class="math inline">h</span>.</p>
+<p>The property of rigidity is pure and persistent, with the same
+extension of rigid entities at every arrow. The preceding lifting
+statement is exactly its finite-pin test. It is therefore rigid,
+necessarily, at every required type.</p>
+<h2 id="analysis">Analysis</h2>
+<p>At every relational type choose continuum many binary sequences whose
+tails remain pairwise distinct after every common finite shift (repeat
+each bit of a real code infinitely often). Use full or empty extensions
+according to the bit indexed by grade. Their transports depend only on
+grade and remain distinct. Label a standard real number structure with
+these entities. For each relation on its carrier use the profile of
+exact transported tuples. These profiles depend only on grade, are
+rigid, and supply the structure relations. At every finite arity take
+the exact image family of the profiles for <strong>all</strong> subsets
+of carrier tuples. This too depends only on grade and is rigid. At every
+arrow the transported labels are still distinct, so these profiles
+represent every subset of their tuples, in particular every admitted
+relation restricted to them. Full current extensions are available by
+constant profiles, so the standard real structure continues to satisfy
+the required higher-order conditions. At the singleton individual type
+the antecedent is impossible. This proves Second-Order Analytic
+Necessitism for every finite list of arities.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

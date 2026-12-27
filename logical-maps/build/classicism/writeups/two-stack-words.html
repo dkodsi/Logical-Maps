@@ -1,0 +1,1086 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Realizability: two stack bottoms with word parameters</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Realizability: two stack bottoms with word parameters</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December
+2026.</p>
+<p>The <a href="two-stack-paths.html">version with conditional
+instructions</a> uses the machine and the universal test below. It gives
+all the following conclusions and necessary Weakly Rigid Weak Rigidity
+together, with the same two alternative interpretations of the
+signature. This proof treats the simpler unrestricted words.</p>
+<p><strong>Theorem.</strong> In one model of C,
+<a class="xref" data-xref="necessary-barcan-r" href="../index.html#principle/necessary-barcan-r">□BF</a>,
+<a class="xref" data-xref="necessary-relational-choice-r" href="../index.html#principle/necessary-relational-choice-r">□Relational
+Choice</a> and
+<a class="xref" data-xref="necessary-modalized-relational-choice-r" href="../index.html#principle/necessary-modalized-relational-choice-r">□Modalized
+Relational Choice</a> hold at all applicable types. At
+<strong>each</strong> type the negations of
+<a class="xref" data-xref="transversal-choice-r" href="../index.html#principle/transversal-choice-r">Transversal
+Choice</a> and
+<a class="xref" data-xref="transversal-r" href="../index.html#principle/transversal-r">Transversal</a>
+both hold necessarily. The same model satisfies
+<a class="xref" data-xref="necessary-atomlessness" data-default="1" href="../index.html#principle/necessary-atomlessness">□Atomlessness</a>
+and
+<a class="xref" data-xref="necessary-truths-are-nd-necessary" data-default="1" href="../index.html#principle/necessary-truths-are-nd-necessary">□Truths
+are ND-necessary</a>.</p>
+<p>We use the auxiliary model of <a
+href="realizability-two-stack-bottoms.html">Realizability: two stack
+bottoms</a>, by Branden Fitelson with Claude Opus 5.6 (Anthropic) and
+GPT-6.3 Astra (OpenAI), 23 December 2026. Section numbers below refer to
+that write-up. We use a code for the program witnessing a truth. Its
+standard decoder continues to work whenever the code is still possible.
+This gives ND-necessity. The other change is to the interpretation of
+the types.</p>
+<p>An object can respond to a finite word of instructions. Each property
+ignores instructions at or above some ordinal. Given a property, we can
+therefore append a fresh instruction without changing it. This will make
+a single object simulate a potential counterexample. We need only one
+candidate per standard program and there are countably many such
+programs. We can put the fresh instruction above the bounds of all of
+them.</p>
+<h2 id="encoding-the-program">Encoding the program</h2>
+<p>Work in ZFC. Keep §1 except for the tokens and testers, which we
+remove. Add standard constants <span class="math inline">L,D,H</span>
+and inert standard constants <span class="math inline">s_{nj}</span> for
+natural <span class="math inline">n</span> and bits <span
+class="math inline">j</span>. Programs and stacks are finite syntax
+trees, including the stacks stored in continuation constants. There are
+countably many standard programs and <span
+class="math inline">\aleph_1</span> programs in all.</p>
+<p>Replace all bottom symbols in the tree of a program <span
+class="math inline">t</span> by one symbol. Fix an injective coding of
+these erased trees by binary sequences starting with 0. Write <span
+class="math inline">c(t)</span> for the code. Set <span
+class="math display">
+A_l(t)=\{s_{n,c(t)(n)\mathbin{\mathrm{xor}}l}:n\in\omega\}.
+</span> If two such sets are disjoint, their subscripts are opposite and
+their trees after erasure are identical. Use syntax with bound variables
+coded canonically. The coding exists since there are just <span
+class="math inline">\aleph_1</span> trees and <span
+class="math inline">2^{\aleph_0}\ge\aleph_1</span>. Put <span
+class="math inline">u_s=\lambda x.xs</span> and <span
+class="math inline">w_s=\lambda z.z u_s</span>.</p>
+<p>As before, processes containing both bottoms succeed. For a process
+with only bottom <span class="math inline">b_b</span> use the least
+success relation with the remaining clauses of §1 and the following
+three. Premises may involve either bottom or both. Brackets push
+programs on a stack.</p>
+<ul>
+<li><span class="math inline">L\star[t,s]\pi</span> succeeds if <span
+class="math inline">s\in A_b(t)</span>.</li>
+<li><span class="math inline">D\star[d,v]\pi</span> succeeds if for some
+bit <span class="math inline">l</span> and some program <span
+class="math inline">t</span> with <strong>no occurrence</strong> of
+<span class="math inline">b_{1-l}</span>, all the following succeed
+<span class="math display">
+d\star b_{1-l},\qquad
+v\star[w_s]b_b\quad(s\in A_l(t)),\qquad
+t\star\pi.
+</span></li>
+<li><span class="math inline">H\star[d_0,d_1,g,t,f]\pi</span> succeeds
+if for some <span class="math inline">l</span> both <span
+class="math inline">d_l\star b_b</span> and <span
+class="math inline">g\star b_{1-l}</span> succeed and,
+<strong>if</strong> <span class="math inline">l=b</span>, so does <span
+class="math display">
+f\star[\lambda x.k_\pi(L\,t\,x),\ \lambda z.zD]\pi .
+</span></li>
+</ul>
+<p>These clauses are positive in success. Two processes obtained from
+the same erased tree by filling every bottom uniformly with 0 and
+uniformly with 1 cannot both succeed. Induct on the generation of the
+first success, against any success of its mirror. For steps, majority,
+limits and the two old bottom constants use §1. For L the same tag would
+have to be in two disjoint sets. For D a common tag gives two mirrored
+successful premises involving <span class="math inline">v</span>.
+Without a common tag the two choices of <span
+class="math inline">l</span> are opposite and the erased trees of the
+two witnesses <span class="math inline">t</span> agree. If each <span
+class="math inline">l=b</span>, the last premises are pure mirrors by
+the restriction on <span class="math inline">t</span>. If both <span
+class="math inline">l\ne b</span>, the first premises are pure mirrors.
+For H equal choices of <span class="math inline">l</span> give mirrored
+<span class="math inline">d_l</span> premises. Opposite choices either
+give mirrored <span class="math inline">g</span> premises, or require
+both final premises, which are mirrors even inside the saved
+continuations. Each case contradicts induction. In particular no
+standard program realizes absurdity.</p>
+<p>Sections 2–6, 8 and 10 use the retained instructions, backward
+success, consistency and these two size bounds. In particular §6 still
+quantifies over <strong>all</strong> standard programs, including the
+new ones. The auxiliary model still has four Boolean elements, the
+listing and least-representative lemmas and no definable selector for
+the bounded-set codes, even with parameters.</p>
+<p>Use <span class="math inline">M</span> for an auxiliary model of the
+resulting validity theory and <span class="math inline">D(S)</span> for
+its interpretation of a ground sort <span class="math inline">S</span>.
+Include the sorts <span class="math inline">I=\omega_1</span> and <span
+class="math inline">K=(I\times\omega\times\mathcal
+C)^{&lt;\omega}</span> of indices and words with the ground functions on
+them. The listing in §5 enumerates programs, regardless of the
+cardinality of a sort. Ground equations hold in every <span
+class="math inline">M</span>. Use <span class="math inline">\mathbf
+T</span> for truth on <span class="math inline">D(\mathcal
+P(\Pi))</span>.</p>
+<h2 id="a-witness-for-nd-necessity">A witness for ND-necessity</h2>
+<p>Use the notation <span class="math inline">\Box_0</span> of §6, <span
+class="math inline">\Diamond_0 A=\neg\Box_0\neg A</span>, and <span
+class="math inline">\operatorname{Side}(l)=\mathbf T(C_l)</span> where
+<span class="math inline">C_l</span> consists of stacks with only bottom
+<span class="math inline">b_l</span>. Write <span class="math display">
+G(o)=(o\ne0\land o\ne1\land\operatorname{Side}(\bar o)),\qquad
+B(o,q,p)=\Box_0(\operatorname{Side}(\bar o)\to(\Diamond_0\mathbf
+T(q)\to\mathbf T(p))).
+</span> The following is valid with free <span
+class="math inline">o,p</span> <span class="math display">
+G(o)\land\mathbf T(p)\quad\Longrightarrow\quad
+\exists q\;(\mathbf T(q)\land B(o,q,p)).
+</span></p>
+<p>Use the curried form with the three hypotheses of G separately, then
+<span class="math inline">\mathbf T(p)</span>, then <span
+class="math inline">\forall q(\mathbf T(q)\to B(o,q,p)\to\bot)</span>,
+concluding absurdity. H realizes this form. At a ground assignment <span
+class="math inline">o=l</span>, let <span
+class="math inline">d_0,d_1,g,t,f</span> realize these hypotheses,
+respectively. The argument <span class="math inline">d_l</span> realizes
+absurdity and <span class="math inline">g</span> succeeds on <span
+class="math inline">b_{1-l}</span>. For a pure process with bottom <span
+class="math inline">b_b</span> the only remaining case is <span
+class="math inline">b=l</span>. Take the ground test set <span
+class="math display">
+q=\{[s]\rho:s\in A_l(t),\ \rho\in\Pi\}.
+</span> The program <span class="math inline">\lambda
+x.k_\pi(L\,t\,x)</span> realizes <span class="math inline">\mathbf
+T(q)</span> by restoring <span class="math inline">\pi</span> and
+applying L. For each of its tags, <span class="math inline">u_s</span>
+is a standard realizer of <span class="math inline">\neg\mathbf
+T(q)</span>, hence <span class="math inline">w_s</span> realizes <span
+class="math inline">\Box_0\neg\mathbf T(q)</span> by §6. Now D realizes
+the implication inside B. Indeed, if <span
+class="math inline">d,v</span> realize its two hypotheses and <span
+class="math inline">\tau\in p</span>, then <span
+class="math inline">d</span> succeeds on <span
+class="math inline">b_{1-l}</span>, <span class="math inline">v</span>
+succeeds on every <span class="math inline">[w_s]\rho</span>, and <span
+class="math inline">t</span> succeeds on <span
+class="math inline">\tau</span>. Use the original <span
+class="math inline">l,t</span> as witnesses in D, which is legitimate
+since <span class="math inline">t</span> came from the pure H process at
+<span class="math inline">b_l</span>. The bottom of <span
+class="math inline">\tau</span> may be either one. Thus <span
+class="math inline">\lambda z.zD</span> realizes B at these parameters
+by the definition of the auxiliary box. The final premise of H follows
+from <span class="math inline">f</span>.</p>
+<h3 id="keeping-the-orientation-fixed">Keeping the orientation
+fixed</h3>
+<p>In each <span class="math inline">M</span> use the parameter <span
+class="math inline">o</span> satisfying <span
+class="math inline">G</span>, available by §3. Write <span
+class="math inline">[G]A</span> for <span
+class="math inline">\Box_0(G(o)\to A)</span> and <span
+class="math inline">\langle G\rangle A</span> for <span
+class="math inline">\neg[G]\neg A</span>. At these assignments <span
+class="math inline">[G]</span> obeys S4. If <span
+class="math inline">P</span> is persistent under <span
+class="math inline">[G]</span> and <span class="math inline">P\to
+Q</span> holds in every such assignment, so does <span
+class="math inline">P\to[G]Q</span>. Indeed necessitate the valid <span
+class="math inline">G(o)\to(P\to Q)</span> using §6, then distribute.
+This works with free parameters throughout. Ground test functions for
+formulas may take <span class="math inline">o</span> as an additional
+argument. In particular we have <span class="math display">
+\mathbf T(p)\ \to\ \exists q\,
+(\mathbf T(q)\land [G](\langle G\rangle\mathbf T(q)\to\mathbf T(p))).
+</span> For the implication inside the box, <span
+class="math inline">G(o)</span> gives the required side and relative
+possibility implies ordinary possibility.</p>
+<p>Equations persist by §7. Disequalities also persist under this guard.
+If <span class="math inline">x\ne y</span>, the characteristic value
+<span class="math inline">[x=y]</span> equals <span
+class="math inline">0</span>, <span class="math inline">o</span> or
+<span class="math inline">\bar o</span> by §3. That equation persists,
+and <span class="math inline">G</span> keeps its right side distinct
+from <span class="math inline">1</span>.</p>
+<h2 id="testing-a-universal-formula">Testing a universal formula</h2>
+<p>By §6, <span class="math display">
+\Box_0 A \quad\longleftrightarrow\quad
+\exists n\in D(\omega)\;(N(n)\land[\theta_n\Vdash A]=1).
+</span> Here <span class="math inline">\theta_n</span> enumerates the
+standard programs in the ground, the brackets denote the Boolean
+characteristic function of realizability, and <span
+class="math inline">N</span> is the fixed predicate of §6. The indices
+satisfying <span class="math inline">N</span> in <span
+class="math inline">M</span> need not be standard.</p>
+<p>Given an auxiliary formula <span class="math inline">B(u,v)</span>,
+include <span class="math inline">o</span> in <span
+class="math inline">u</span> and choose in the ground <span
+class="math inline">f(u,n)</span> witnessing failure of <span
+class="math inline">\theta_n\Vdash (G(o)\to B(u,v))</span> if possible,
+with a default otherwise. We have <span class="math display">
+[G]\forall m\,B(u,f(u,m))\quad\Longrightarrow\quad
+[G]\forall v\,B(u,v). \tag{1}
+</span> Indeed the ground characteristic functions satisfy <span
+class="math display">
+[\theta_n\Vdash(G(o)\to\forall m\,B(u,f(u,m)))]
+\le [\theta_n\Vdash(G(o)\to\forall v\,B(u,v))]
+</span> by the union clause for universal tests. A failed test after the
+guard has the form <span class="math inline">[d]\rho</span> with <span
+class="math inline">d</span> realizing the guard and <span
+class="math inline">\rho</span> testing one instance. At <span
+class="math inline">m=n</span> the chosen counterexample supplies such a
+test whenever one exists. The inequality transfers as an equation in the
+Boolean sort, and the same <span class="math inline">N(n)</span> witness
+works. Tuples are allowed. The whole list on the left must be
+<strong>inside one box</strong>.</p>
+<p>We also use three facts from the construction. Every definable
+inhabited row admits a definable selection uniformly in its parameters
+(§§4–5). For a partial equivalence of the form <span
+class="math inline">\Box_0 A</span>, each class has a definable least
+raw representative (§8). This includes comparisons of the form <span
+class="math inline">[G]A</span>. On the individual codes <span
+class="math inline">D(\mathcal C)</span> equality of the bounded sets
+<span class="math inline">X_z</span> of §10 is a definable equivalence
+with no definable transversal, even with parameters.</p>
+<h2 id="objects-that-respond-to-words">Objects that respond to
+words</h2>
+<p>Write <span class="math inline">(j,m)</span> for the letter <span
+class="math inline">(j,m,z_*)</span> with a fixed default code <span
+class="math inline">z_*</span>. Except in the injection of codes below,
+the parsers can ignore the third coordinate. Thus a test for a letter
+<span class="math inline">(j,m)</span> looks only at the first two
+coordinates.</p>
+<p>Write <span class="math inline">kl</span> for concatenation, <span
+class="math inline">\epsilon</span> for the empty word, and <span
+class="math inline">k|a</span> for the word keeping exactly the letters
+whose ordinal is strictly below <span class="math inline">a</span>, in
+order. We use these ground functions also in <span
+class="math inline">M</span>. In particular <span
+class="math inline">(kl)|a=(k|a)(l|a)</span>.</p>
+<p>At a relational type <span
+class="math inline">\sigma=\sigma_1\ldots\sigma_r t</span> take raw
+codes <span class="math inline">F</span> in the ground function space
+with arguments a word and a tuple of raw codes of the indicated lower
+types, and values in <span class="math inline">\mathcal P(\Pi)</span>.
+Use the interpretation of this space in <span
+class="math inline">M</span>. This includes <span
+class="math inline">r=0</span> at type <span
+class="math inline">t</span>. At <span class="math inline">e</span> use
+the same format with one auxiliary argument <span
+class="math inline">z</span> of sort <span class="math inline">\mathcal
+C</span>, compared by actual equality. Write <span
+class="math inline">F[k;u]</span> for <span class="math inline">\mathbf
+T(F(k,u))</span>. Put <span class="math display">
+(T_kF)(l,u)=F(kl,u).
+</span> Thus <span class="math inline">T_lT_k=T_{kl}</span>.</p>
+<p>Inductively, with <span class="math inline">u\sim v</span> denoting
+componentwise relatedness of valid arguments, put <span
+class="math display">
+E(F,H)=[G]\forall k,u,v\;
+(u\sim v\to(F[k;u]\leftrightarrow H[k;v])).
+</span> At <span class="math inline">e</span> use the same <span
+class="math inline">z</span> on both sides. Say <span
+class="math inline">F</span> is <strong>valid with bound <span
+class="math inline">a</span></strong>, written <span
+class="math inline">V_a(F)</span>, if <span
+class="math inline">E(F,F)</span> and <span class="math display">
+[G]\forall k,u\;(u\sim u\to(F[k;u]\leftrightarrow F[k|a;u])).
+</span> Take the domain to consist of codes valid with some bound in
+<span class="math inline">D(I)</span>, modulo <span
+class="math inline">E</span>. Write <span class="math inline">F\sim
+H</span> for valid codes related by <span
+class="math inline">E</span>.</p>
+<p>Each domain is nonempty by constant profiles. The relation <span
+class="math inline">E</span> is symmetric and transitive by induction
+and the box rule of §7. For transitivity apply the two comparisons at
+<span class="math inline">u\sim v</span> and <span
+class="math inline">v\sim v</span>. A code <span
+class="math inline">E</span>-related to a valid one inherits its bound
+by applying the comparison at both words. Relatedness and validity
+persist under <span class="math inline">[G]</span>, since a witness to
+the bound persists. Shifting preserves comparisons and bounds by the
+concatenation equation. For <span class="math inline">V_a(F)</span>,
+<span class="math display">
+T_k F\sim T_{k|a} F
+</span> since <span class="math inline">kl</span> and <span
+class="math inline">(k|a)l</span> have identical restrictions below
+<span class="math inline">a</span>. Bounds can always be enlarged by
+ground maximum. All the word laws here are ground equations, including
+truncation at a maximum followed by truncation at one constituent.</p>
+<h2 id="interpretation-of-c">Interpretation of C</h2>
+<p>Truth is read at <span class="math inline">\epsilon</span>.
+Application has the code <span class="math display">
+(F x)(k,u)=F(k,T_k x,u).
+</span> It preserves relatedness, has the maximum of the two bounds, and
+commutes with shifts. These claims follow from the preceding closure
+facts. In particular at a common bound <span
+class="math inline">a</span> we may replace <span
+class="math inline">T_k x</span> by <span
+class="math inline">T_{k|a}x</span> and then restrict the word of <span
+class="math inline">F</span>. The logical constants at each word give
+the tests of their usual local clauses on the supplied arguments,
+including <span class="math inline">\sim</span> for identity. At each
+word the universal quantifier on a property <span
+class="math inline">P</span> gives the tests of <span
+class="math inline">\forall x\,(x\sim x\to P[\epsilon;x])</span>.</p>
+<p>A term with parameters <span class="math inline">p</span> observed at
+<span class="math inline">k</span> is thus read with parameters <span
+class="math inline">T_k p</span>. For abstraction, the code at <span
+class="math inline">(k,x,u)</span> reads the body at the empty word with
+shifted parameters, argument <span class="math inline">x</span>, and
+remaining tuple <span class="math inline">u</span>. It respects related
+inputs by induction, and any common bound of the free parameters works
+by <span class="math inline">T_k p\sim T_{k|a}p</span>. Auxiliary
+validity under related assignments can be boxed because relatedness
+persists. Concatenation gives commutation with shifts for abstraction
+too. Consequently applying an abstraction to an argument shifts both its
+parameters and its argument by <span class="math inline">k</span>,
+exactly as evaluation of the substituted body does. This gives
+substitution and <span class="math inline">\beta</span>. For <span
+class="math inline">\eta</span> use <span class="math inline">(T_k
+F)(\epsilon,x,u)=F(k,x,u)</span>. Give each individual constant the same
+fixed word-independent individual and each relational constant of the
+signature the top of its type. Together with the empty-word truth
+clauses this gives a BBK-model as in §7.</p>
+<p>If two formulas agree under every assignment in this class of models,
+their auxiliary truth clauses agree validly on valid inputs. Apply this
+also to shifted parameters and related tuples, then the auxiliary box
+rule. This gives <span class="math inline">E</span> of the abstractions,
+so in particular Logical Equivalence holds for H-equivalent formulas as
+in §7. This is a model of C. Its box on a proposition <span
+class="math inline">p</span>, namely identity with truth, reads <span
+class="math display">
+[G]\forall k\;p[k].
+</span></p>
+<p><strong>Boxing a closed instance.</strong> More generally, for a
+formula <span class="math inline">A(p)</span> with parameters <span
+class="math inline">p</span>, let <span
+class="math inline">A^*(p)</span> be its auxiliary truth clause at the
+empty word. By commutation with shifts, the clause for <span
+class="math inline">\Box A(p)</span> is <span class="math display">
+[G]\forall k\, A^*(T_k p).
+</span> If <span class="math inline">A</span> is closed and true in the
+model obtained from every <span class="math inline">M</span>, then its
+truth clause holds validly. It is unchanged by every shift. Generalizing
+over <span class="math inline">k</span> and applying the guarded box
+rule proves <span class="math inline">\Box A</span> in all the models.
+The same argument works for a code given by a fixed ground function of
+<span class="math inline">o</span> if every shift fixes it and the
+instance holds for that code in every <span
+class="math inline">M</span>.</p>
+<h2 id="nd-necessity-for-truths">ND-necessity for truths</h2>
+<p>Let <span class="math inline">p</span> be true with bound <span
+class="math inline">a</span>. Apply the auxiliary result to <span
+class="math inline">p(\epsilon)</span> and take the resulting <span
+class="math inline">q</span>. Use the proposition <span
+class="math inline">Q</span> whose value at <span
+class="math inline">k</span> is the test set for <span
+class="math display">
+k|a=\epsilon\ \land\ \mathbf T(q).
+</span> It has bound <span class="math inline">a</span> and is true now.
+Work under <span class="math inline">[G]</span> at any word <span
+class="math inline">k</span>. If <span class="math inline">Q</span> is
+possible there, <span class="math inline">k|a=\epsilon</span>. Indeed a
+disequality persists, and the ground characteristic value of <span
+class="math inline">(kl)|a=\epsilon</span> is bounded by that of <span
+class="math inline">k|a=\epsilon</span>, for every <span
+class="math inline">l</span>. A nonempty prefix would therefore exclude
+the witness at all continuations. Also <span class="math inline">\langle
+G\rangle\mathbf T(q)</span>, since <span
+class="math inline">[G]\neg\mathbf T(q)</span> would exclude <span
+class="math inline">Q</span> on every continuation. The boxed
+implication for <span class="math inline">q</span> now gives <span
+class="math inline">\mathbf T(p(\epsilon))</span>, and the persistent
+bound gives <span class="math inline">p[k]</span>. This proves <span
+class="math inline">\Box(\Diamond Q\to p)</span>. The closed ND
+principle holds in every guarded model, hence necessarily.</p>
+<h2 id="one-membership-selector-for-every-row">One membership selector
+for every row</h2>
+<p>Every auxiliary definable relation invariant on valid inputs has a
+name with that current extension. For a defining formula <span
+class="math inline">J(z,u)</span> use at every word the tests of <span
+class="math display">
+\exists u&#39;\,(u\sim u&#39;\land J(z,u&#39;)).
+</span> This saturation gives a valid constant profile, even if
+invariance was asserted only at the current point.</p>
+<p>Fix an output type <span class="math inline">\tau</span>. We
+construct a single <span class="math inline">K_\tau</span> of type <span
+class="math inline">(\tau t)\tau t</span> whose graph selects a member
+of each inhabited property of <span
+class="math inline">\tau</span>-objects. Write <span
+class="math inline">\operatorname{Mem}(K_\tau)</span> for <span
+class="math display">
+\operatorname{Functional}(K_\tau)\ \land\
+\bigl(\forall P\,y\,.\,\bigl((K_\tau P)y\land(\exists z\,.\,Pz)\bigr)\to
+Py\bigr).
+</span> Here functionality requires exactly one output even on the empty
+properties.</p>
+<p>For a valid predicate <span class="math inline">P</span>, take the
+least raw representative <span class="math inline">c</span> of its <span
+class="math inline">E</span>-class as in §8, Lemma 4. That proof applies
+to the boxed partial equivalence <span class="math inline">E</span>
+itself. All members of the class inherit validity. Apply §§4–5 to <span
+class="math display">
+J(c,y):=(y\sim y\land c[\epsilon;y]).
+</span> Use the output at the lexicographically least successful listing
+index in <span class="math inline">D(W)</span> if there is one, and
+otherwise a fixed ground code that is valid in every <span
+class="math inline">M</span>. The same representative is used for
+related predicates. Closing the chosen output under relatedness
+therefore defines an invariant graph. On an inhabited property it
+selects a member, since <span class="math inline">P</span> and <span
+class="math inline">c</span> agree on all valid arguments.</p>
+<p>This definition needs no parameters of <span
+class="math inline">M</span>. In particular the listing function, the
+order used for canonical representatives and the default are fixed in
+the ground. The naming construction gives a single ground function of
+<span class="math inline">o</span> giving a code <span
+class="math inline">K_\tau</span> independent of the word. Thus <span
+class="math inline">T_k K_\tau=K_\tau</span> literally. Since <span
+class="math inline">\operatorname{Mem}(K_\tau)</span> holds for that
+code in every <span class="math inline">M</span>, we have <span
+class="math inline">\Box\operatorname{Mem}(K_\tau)</span> by the
+preceding boxing argument.</p>
+<p>For an arbitrary relation <span class="math inline">R</span> of type
+<span class="math inline">\sigma\tau t</span> put <span
+class="math display">
+S=\lambda x\,y\,.\,(K_\tau(Rx))y\land(Rx)y.
+</span> The definition gives <span class="math inline">S\le R</span>.
+The membership law and seriality of <span class="math inline">R</span>
+imply functionality of <span class="math inline">S</span> by the
+ordinary truth clauses. The same implication holds at every word for the
+shifted parameters, since formation of <span
+class="math inline">S</span> commutes with shifts. Apply the box rule
+with validity of <span class="math inline">R</span> as the persistent
+hypothesis. By distribution, <span
+class="math inline">\Box\operatorname{Serial}(R)</span> gives <span
+class="math inline">\Box\operatorname{Functional}(S)</span>. This proves
+Modalized Relational Choice. With actual seriality the same <span
+class="math inline">S</span> gives Relational Choice, including for
+requests defined using other selectors. Both closed instances hold in
+every model and hence necessarily.</p>
+<h2 id="failure-of-both-transversal-principles">Failure of both
+transversal principles</h2>
+<p>For each type <span class="math inline">\sigma</span> we have a
+definable injection of <span class="math inline">D(\mathcal C)</span>
+into the domain of type <span class="math inline">\sigma</span>.</p>
+<ul>
+<li>At <span class="math inline">e</span> take the profile giving the
+tests of <span class="math inline">z&#39;=z</span> at auxiliary argument
+<span class="math inline">z&#39;</span>, independently of the word.
+Evaluation at <span class="math inline">\epsilon</span> proves
+injectivity.</li>
+<li>At every relational type use the profile, ignoring the arguments,
+that tests equality of <span class="math inline">z</span> with the third
+component of the first letter of ordinal zero. Use a fixed default <span
+class="math inline">z_*</span> if there is no such letter. This has
+bound <span class="math inline">1</span>. Instantiate the comparison at
+the one-letter word <span class="math inline">(0,0,z)</span> and a tuple
+of fixed valid arguments to see that related profiles have equal codes.
+This uses the ground reading equation, so applies also to internal codes
+in <span class="math inline">M</span>.</li>
+</ul>
+<p>On the image identify codes when their bounded sets <span
+class="math inline">X_z</span> of §10 are equal. Give every object
+outside the image a singleton class. This defines an invariant
+equivalence on valid codes and hence has a name. Its definition is
+uniform, so the name can again be taken constant in the word. Any
+transversal would pull back along the injection to a definable set
+selecting exactly one code for each coded bounded set, contrary to §10,
+Lemma 6.</p>
+<p>For the same <span class="math inline">\sigma</span>, Transversal
+would select one property in each coextension class of properties of
+<span class="math inline">\sigma</span>-objects. Apply this to the cells
+of the equivalence just constructed. Relational Choice at <span
+class="math inline">(\sigma t,\sigma)</span> can choose one member from
+each selected nonempty property. Coextensive cells give the very same
+selected property and hence the same member. This would give a
+transversal, by
+<a class="xref" data-xref="transversal-and-relational-choice-imply-transversal-choice" href="../index.html#result/transversal-and-relational-choice-imply-transversal-choice">Christopher
+Sun's argument</a>. Thus both principles fail at every type in every
+model. Applying the boxing argument to the negation of each closed
+instance proves both necessary failures.</p>
+<h2 id="one-object-for-the-entire-list">One object for the entire
+list</h2>
+<p>Fix a valid property <span class="math inline">X</span> of objects of
+any type <span class="math inline">\sigma</span>, with bound <span
+class="math inline">a</span>. The premise of Barcan gives, for every
+valid <span class="math inline">F</span> separately, <span
+class="math display">
+[G]\forall l\;X[l;T_lF]. \tag{2}
+</span> We want <span class="math display">
+[G]\forall k,x,b\; (V_b(x)\to X[k;x]). \tag{3}
+</span> Indeed, at word <span class="math inline">k</span> the universal
+quantifier tests <span class="math inline">T_k X</span> on every valid
+argument. This is where the argument of <span
+class="math inline">X</span> in (3) differs from that in (2). Use (1) on
+the matrix of (3), with parameters <span
+class="math inline">o,X,a</span>. Write the ground counterexample list
+as <span class="math inline">(k_m,x_m,b_m)</span>. In the ground choose
+<span class="math inline">j=j(o,X,a)&lt;\omega_1</span> strictly above
+<span class="math inline">a</span> and all <span
+class="math inline">b_m</span>, possible by regularity. In particular
+the equations <span class="math inline">(k|a)|j=k|a</span> and <span
+class="math inline">(v|j)|b_m=v|b_m</span> hold in every auxiliary
+model. The choice of <span class="math inline">j</span> is a ground
+function, before passage to <span class="math inline">M</span>. No
+internal countability assumption is needed.</p>
+<p>Define a code <span class="math inline">F</span> as follows. In a
+word <span class="math inline">w</span> locate the first letter <span
+class="math inline">(j,m)</span> with ordinal <span
+class="math inline">j</span>. Read its number <span
+class="math inline">m</span> and the suffix <span
+class="math inline">v</span> after it. Use <span
+class="math inline">0,\epsilon</span> as the two defaults if there is no
+such letter. These are two total ground functions. Define <span
+class="math inline">F[w;u]</span> by taking tests for <span
+class="math display">
+\exists u&#39;\;(u\sim u&#39;\land x_m[v|j;u&#39;]).
+</span> At type <span class="math inline">e</span> this is simply <span
+class="math inline">x_m[v|j;z]</span> at the given auxiliary argument
+<span class="math inline">z</span>. Saturation ensures respect for
+arguments even for an invalid candidate <span
+class="math inline">x_m</span>. The code has bound <span
+class="math inline">j+1</span>, since filtering out letters above <span
+class="math inline">j</span> leaves both the chosen number and the
+filtered suffix unchanged.</p>
+<p>Now let <span class="math display">
+l_m=(k_m|a)\,\langle(j,m)\rangle .
+</span> It agrees with <span class="math inline">k_m</span> below <span
+class="math inline">a</span>. The two parsing functions on <span
+class="math inline">l_m v</span> return <span
+class="math inline">m</span> and <span class="math inline">v</span> for
+every <span class="math inline">v</span>. These are unconditional ground
+equations, so they hold also for internal indices and words. Whenever
+<span class="math inline">V_{b_m}(x_m)</span> holds we have <span
+class="math display">
+T_{l_m}F\sim x_m.
+</span> Indeed at every later word <span class="math inline">v</span>
+the code reads <span class="math inline">x_m</span> at <span
+class="math inline">v|j</span>, which agrees with <span
+class="math inline">x_m</span> at <span class="math inline">v</span> by
+its bound. Saturation preserves these values on valid tuples. The
+argument holds under <span class="math inline">[G]</span> by persistence
+of the bound. Reading the <strong>suffix</strong> allows the earlier
+word to affect <span class="math inline">X</span> without imposing that
+same past on the counterexample.</p>
+<p>Since <span class="math inline">l_m|a=k_m|a</span>, we can now change
+<span class="math inline">l_m</span> to <span
+class="math inline">k_m</span> in the test of <span
+class="math inline">X</span>. Consequently, in every auxiliary model,
+given <span class="math inline">V_a(X)</span>, <span
+class="math display">
+(\forall l\;X[l;T_lF])\ \to\
+\forall m\;(V_{b_m}(x_m)\to X[k_m;x_m]).
+</span> The implication is uniform in <span
+class="math inline">X,a</span>, and <span
+class="math inline">V_a(X)</span> persists. Box this implication before
+applying (2) to the single code <span class="math inline">F</span>. This
+yields the entire right side under one auxiliary box. Equation (1) now
+gives (3), proving Barcan at every type. Each closed instance holds for
+every <span class="math inline">M</span>. The boxing argument therefore
+gives □BF at every type in the same model.</p>
+<h2 id="splitting-a-proposition">Splitting a proposition</h2>
+<p>Let <span class="math inline">p</span> have bound <span
+class="math inline">a</span>. Give <span class="math inline">q_a</span>
+the empty set of tests if its word contains the letter <span
+class="math inline">(a,0)</span> and all of <span
+class="math inline">\Pi</span> otherwise. This ground function of <span
+class="math inline">a</span> has bound <span
+class="math inline">a+1</span>. For any word <span
+class="math inline">k</span> put <span class="math display">
+l_0=k|a,\qquad l_1=(k|a)\langle(a,0)\rangle.
+</span> The ground equations give <span
+class="math inline">l_0|a=l_1|a=k|a</span>, <span
+class="math inline">q_a(l_0)=\Pi</span> and <span
+class="math inline">q_a(l_1)=\varnothing</span>. Thus under <span
+class="math inline">[G]</span> we have, for every <span
+class="math inline">k</span>, <span class="math display">
+\neg q_a[l_0],\qquad q_a[l_1],\qquad
+(p[l_0]\leftrightarrow p[k]),\qquad (p[l_1]\leftrightarrow p[k]).
+</span> Here the last two equivalences use the bound, and the first two
+use the tests of falsehood and truth. If <span
+class="math inline">p\land q_a=\bot</span>, instantiate the resulting
+boxed universal at <span class="math inline">l_1</span> to obtain <span
+class="math inline">[G]\forall k\,\neg p[k]</span>, so <span
+class="math inline">p=\bot</span>. The same argument at <span
+class="math inline">l_0</span> applies if <span
+class="math inline">p\land\neg q_a=\bot</span>. Thus both parts of a
+nonzero proposition are nonzero.</p>
+<p>The same splitting works at every relational type. For a nonzero
+relation, its existential closure is nonzero. Split that proposition as
+above and conjoin the relation pointwise with each sign of <span
+class="math inline">q_a</span>. The two existential closures are exactly
+the two nonzero parts. These arguments hold for every <span
+class="math inline">M</span>, so each closed splitting assertion holds
+necessarily.</p>
+<h2 id="infinity">Infinity</h2>
+<p>The injections used above also give the necessary Axiom of Infinity
+by the argument of §12, due to Claude Opus 5.6 (Anthropic), prompted by
+Branden Fitelson. Take a ground injection <span
+class="math inline">s:\mathcal C\to\mathcal C</span> missing a code
+<span class="math inline">z_0</span>. The equations <span
+class="math inline">[s(z)=s(z&#39;)]=[z=z&#39;]</span> and <span
+class="math inline">[s(z)=z_0]=0</span> transfer to <span
+class="math inline">M</span>. On each type apply <span
+class="math inline">s</span> on the embedded copy of <span
+class="math inline">D(\mathcal C)</span> and fix its complement. This
+definable invariant graph has a name. Thus each whole domain is Dedekind
+infinite. By the induction in the first step of §12 no finite
+cardinality holds of it. This works for every <span
+class="math inline">M</span> and hence necessarily.</p>
+<h2 id="the-signature-and-the-modal-laws">The signature and the modal
+laws</h2>
+<p>Choose a guarded auxiliary model for which B holds for the signature
+with the fixed interpretations above. Here is the finite satisfiability
+argument. For finitely many closed sentences choose, among all guarded
+models, one maximizing how many of them have a decided sign (<span
+class="math inline">\Box A</span> or <span class="math inline">\Box\neg
+A</span>). If B fails for a listed <span class="math inline">A</span>,
+we have <span class="math inline">A\land
+\Diamond\Box\neg A</span>. All the decisions already made persist, so it
+is possible to have their conjunction together with <span
+class="math inline">\Box\neg A</span>. This conjunction holds in some
+guarded model. Otherwise its negation holds in every such model, hence
+necessarily in all of them by the closed-instance argument. The extra
+decision contradicts maximality. Now apply first-order compactness to
+the auxiliary theory with <span class="math inline">G(o)</span> and the
+translations of the B instances. This also secures B for pure sentences
+before any subsequent change of the nonlogical constants.</p>
+<p>Read only the letters <span class="math inline">(0,0)</span> and
+<span class="math inline">(0,1)</span> as bits. Take the value false if
+neither occurs. The following profiles are ground functions giving the
+tests of true or false and have bound <span
+class="math inline">1</span>.</p>
+<ul>
+<li>The first bit can be settled either way by a one-letter prefix. Its
+value then stays fixed under all continuations by the ground equations.
+Thus
+<a class="xref" data-xref="modal-dot-two" href="../index.html#principle/modal-dot-two">.2</a>
+fails.</li>
+<li>After any word, appending one letter sets the last bit to either
+prescribed value. Both values remain possible at every word. This
+refutes
+<a class="xref" data-xref="mckinsey" href="../index.html#principle/mckinsey">McKinsey</a>.</li>
+</ul>
+<p>Indeed a ground word substitution at which an assertion holds validly
+gives its possibility. Otherwise the opposite would hold under the
+auxiliary box at all words, in particular at that substitution. For the
+second test these substitutions work uniformly for every starting word
+in every <span class="math inline">M</span>. Thus both possibilities
+hold necessarily. The two closed failures themselves hold in every model
+and therefore necessarily.</p>
+<h2 id="an-alternative-interpretation-witnessing-possibilities">An
+alternative interpretation witnessing possibilities</h2>
+<p>One can instead require
+<a class="xref" data-xref="possibly-witnessed-possibility-r" href="../index.html#principle/possibly-witnessed-possibility-r">Possibly
+Witnessed Possibility</a>, preserving the entire <strong>pure</strong>
+theory of any chosen word model. The changed signature retains B for
+pure sentences. B for the full signature is
+<a class="xref" data-xref="signature-b-and-witnessed-possibility-incompatible" href="../index.html#result/signature-b-and-witnessed-possibility-incompatible">incompatible
+with this change</a>.</p>
+<p>For each instance write <span class="math inline">P_j(\bar x)</span>
+for its pure formula and <span class="math inline">\bar c_j</span> for
+its tuple of distinct matching constants. Treat the constants as
+parameters. It suffices to arrange <span class="math display">
+\Box\neg P_j(\bar c_j)\ \longrightarrow\
+\Box\forall\bar x\,\neg P_j(\bar x).
+</span> Here is a simultaneous assignment for any countable list of
+instances. In the auxiliary language apply (1) to each matrix <span
+class="math display">
+B_j(\bar x,\bar b)=
+\left(\bigwedge_i V_{b_i}(x_i)\right)\to\neg P_j^*(\bar x),
+</span> where the star denotes the empty-word truth clause. Write its
+ground list as <span class="math inline">(\bar x_{jm},\bar
+b_{jm})_{m\in\omega}</span>. It can depend on <span
+class="math inline">o</span>. There are only two ground values of that
+parameter. Choose <span class="math inline">\alpha&lt;\omega_1</span>
+above all bounds in all these lists.</p>
+<p>Give each constant a single profile. Its first letter of ordinal
+<span class="math inline">\alpha</span> specifies a pair <span
+class="math inline">(j,m)</span> by a fixed numerical coding. If the
+constant occurs in <span class="math inline">\bar c_j</span>, simulate
+the corresponding entry of <span class="math inline">\bar x_{jm}</span>,
+using the suffix restricted below <span
+class="math inline">\alpha</span> and the saturation from the Barcan
+argument. Use a constant valid default otherwise, including when there
+is no marker. Each symbol has its own ground lookup function in its own
+sort with parameter <span class="math inline">o</span>. The profiles
+have bound <span class="math inline">\alpha+1</span>. A constant can
+occur in many requests, since the marker selects the request first.
+Distinctness within each tuple makes the coordinate unambiguous.</p>
+<p>For each fixed <span class="math inline">j</span>, parsing the
+one-letter word marked by <span class="math inline">(j,m)</span> works
+by ground equations universal in <span class="math inline">m</span>. It
+shifts the tuple to codes related to <span class="math inline">\bar
+x_{jm}</span> whenever the displayed validity conditions hold. Thus the
+antecedent supplies <span class="math inline">[G]\forall m\,B_j(\bar
+x_{jm},\bar b_{jm})</span>. As in the Barcan proof the uniform
+implication taking all words to all indices holds inside the box. By (1)
+we obtain <span class="math inline">[G]\forall\bar x,\bar b\,B_j(\bar
+x,\bar b)</span>. Since the quantified sentence is pure and closed its
+truth clause does not depend on the word. This gives the required
+conclusion.</p>
+<p>For an arbitrary signature take the auxiliary theory of the chosen
+<span class="math inline">M</span> with <span
+class="math inline">o</span> named and add raw constants for the new
+parameters, their validity conditions, and the auxiliary translations of
+all requested instances. Every finite part is satisfied by the
+construction above. First-order compactness supplies an auxiliary model
+with all the assignments at once. The interpretation of C allows these
+parameters by the substitution argument above, treating the constants as
+fresh variables also in proofs of logical equivalence. The closed pure
+clauses keep their truth values. In particular this second
+interpretation still gives necessary Barcan, necessary Modalized
+Relational Choice and necessary failure of every instance of Transversal
+Choice.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Relational_Choice_without_Transversal_Choice_in_C.pdf">Relational
+Choice without Transversal Choice in C</a>.</strong> Branden Fitelson,
+with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI). Relational
+Choice without Transversal Choice in C. Note of 23 December 2026. —
+Theorem 1. Supplies the auxiliary realizability construction and the
+obstruction to a definable transversal. The word parameters and the
+Barcan argument are added here.</li>
+<li><strong>Background: <a
+href="https://github.com/fitelson/hom-isabelle/blob/ae95a56/Applications/relational-choice/reports/Modalized_Relational_Choice_without_Transversal_Choice_in_C.pdf">Modalized
+Relational Choice without Transversal Choice in C</a>.</strong> Branden
+Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI).
+Modalized Relational Choice without Transversal Choice in C. Note of 23
+December 2026. — Theorem 2. The modal choice and transversal results for
+the original two-stack construction.</li>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §3.1,
+Definition 3.1</li>
+</ul>
+</body></html>

@@ -11,6 +11,7 @@
 - **Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
 - **¬ Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **¬ Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
 - **¬ Actuality.** There is a true proposition that entails every true proposition.
 - **¬ Countable Boolean Completeness.** Every countable property of entities of a relational type has a least upper bound in that type, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
@@ -19,7 +20,7 @@
 
 ## Definition
 
-A new point has [[core-and-stages|core]] loops built from partial injections of κ⁺ auxiliary classes of size κ⁺ of [[words-and-coefficients|index points]], for an infinite κ. The core loops are the surjective partial class isomorphisms: a loop maps its live subset of each class bijectively onto the whole of the corresponding target class, under a permutation of the classes. Compose partial maps, lost inputs staying lost. Core relation profiles are left-equivariant under the class automorphisms and [[pins-and-supports|pinned]] on at most κ index points. All core loops act identically on the individuals. Each [[roots-and-entrances|entrance]] [[loops-and-returns|absorbs]] the core loops, and at each relational type the entrance coordinates of a relation are independent of its extensions at core arrows and are fixed by core transport. The individuals are the countably many individuals of the coalesced pinned-substitutions point w. Add an independent copy of w and its successors for each point of Cantor space, entered by the identity on individuals, and a full singleton-individual terminal at every point of the Stone space of a product of all complete Boolean algebras below a strong limit μ ([[terminals|Stone catalogue]]). Relations have a locally constant section of whole w-entities and a locally constant terminal section. The single proposition name has its inherited constant old section and empty other coordinates. Choose μ above the ordinal bound in the proof and κ at least μ. Evaluate at the core identity.
+A new point has [[core-and-stages|core]] loops built from partial injections of a set of [[words-and-coefficients|index points]]. The index points are divided into κ⁺ auxiliary classes of size κ⁺, for an infinite κ. The core loops are the surjective partial class isomorphisms: a loop maps its live subset of each class bijectively onto the whole of the corresponding target class, under a permutation of the classes. Compose partial maps, lost inputs staying lost. Core relation profiles are left-equivariant under the class automorphisms and [[pins-and-supports|pinned]] on at most κ index points. All core loops act identically on the individuals. Each [[roots-and-entrances|entrance]] [[loops-and-returns|absorbs]] the core loops, and at each relational type the entrance coordinates of a relation are independent of its extensions at core arrows and are fixed by core transport. The individuals are the countably many individuals of the coalesced pinned-substitutions point w. Add an independent copy of w and its successors for each point of Cantor space, entered by the identity on individuals, and a full singleton-individual terminal at every point of the Stone space of a product of all complete Boolean algebras below a strong limit μ ([[terminals|Stone catalogue]]). Relations have a locally constant section of whole w-entities and a locally constant terminal section. The single proposition name has its inherited constant old section and empty other coordinates. Choose μ above the ordinal bound in the proof and κ at least μ. Evaluate at the core identity.
 
 Adds the Stone terminals to [[partial-class-isomorphisms-with-atomless-maximalist-exits]]; the core is that of [[partial-class-isomorphisms-with-terminals]] and the old entrances are copies of [[coalesced-pinned-substitutions-root]].
 
@@ -33,11 +34,17 @@ The identity entrance on individuals preserves each eligible tuple at the old Po
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#old-possibility-and-barcan`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
-### Holds Inextensible Comprehension, Truths are ND-necessary. Fails Transversal, Relational Choice, Actuality.
+### Holds Inextensible Comprehension, Truths are ND-necessary.
 
-Transport an actual extension along units while its pin survives and take bottom at the exits. Every member then has a preimage and after losing the pin the relation stays empty. Liveness of a truth's pin witnesses its ND-necessity. Site-liveness codes in a fresh class obstruct Transversal and Relational Choice. Every true scalar splits by a fresh liveness test.
+Transport an actual extension along units while its pin survives and take bottom at the exits. Every member then has a preimage and after losing the pin the relation stays empty. Liveness of a truth's pin witnesses its ND-necessity.
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#live-pins`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Fails Transversal, Transversal Choice, Relational Choice, Actuality.
+
+For a fresh class, a selected representative of its liveness codes would have two pins disjoint off the selector pin. Fix one and erase the other there. A class exchange forces the same row to have two extensions. Fresh transpositions also prevent selecting a code or a classmate. Every current truth survives some fresh deletion. In the tagged case use infinite tag and empty word throughout.
+
+*Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#two-pins`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Axiom of Infinity (type e).
 
@@ -53,9 +60,15 @@ The countable family of old-section bits on the even first-one cylinders has no 
 
 ### Holds Mathematical Possibilism.
 
-Core images of each weakly rigid family are exact. The inexact ordinals therefore fit in a fixed set of uniform core tables, old sections and homogeneous terminal values. Every graph on at most μ tuples is admitted via a common pin. Revised-small algebras have external size below μ and occur as complete principal intervals of the independent Stone factor, with an admitted isomorphism graph.
+Use one uniform extensional core table and a constant sink section. Such ordinals are fixed by the core loops. At a rigid limit a constant tester forces the same members throughout the core. The bound is independent of the site supply. One pin then admits the comparison and isomorphism graphs for the Stone factors.
 
 *Write-up: [partial-class-isomorphisms-with-maximalist-exits](partial-class-isomorphisms-with-maximalist-exits.html). From the group *Partial-injection cores with absorbing entrances*, shared argument `partial-class-isomorphisms-with-maximalist-exits#represented-intervals`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The entrance to the old point, where Possibility+ (signature Σ) holds, is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

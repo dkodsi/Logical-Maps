@@ -339,16 +339,78 @@ November 2026.
 is not a successor and successor is injective on numbers, the numbers at
 <span class="math inline">\sigma</span> form a rigid property. One
 sentence for each type <span class="math inline">\sigma</span>.</li>
+<li><strong>Axiom of Infinity (type t).</strong> There are not finitely
+many propositions. No finite cardinality holds of the universal
+property, so the domain of the type cannot be exhausted by finitely many
+steps from the empty property.</li>
+<li><strong>Infinity Schema (type t).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
+<li><strong>Transversal Choice.</strong> Every equivalence relation, at
+any type including e, has a transversal, that is, a property with
+exactly one instance in each of its cells.</li>
+<li><strong>Relational Choice.</strong> Every serial binary relation has
+a functional subrelation.</li>
+<li><strong>Well-Ordering.</strong> Every type, including e, is
+well-ordered by some relation.</li>
 <li><strong>.2.</strong> The Geach axiom, or .2: whatever is possibly
 necessary is necessarily possible.</li>
 <li><strong>□.2.</strong> Necessarily, whatever is possibly necessary is
 necessarily possible.</li>
+<li><strong>Strong Actuality.</strong> There is a true strong atom: a
+true proposition that necessarily entails every proposition or its
+negation.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
+<li><strong>Truths are ND-necessary.</strong> Every truth is
+ND-necessary, that is, necessary under the distinctness-preserving
+modality.</li>
+<li><strong>Inextensible Comprehension.</strong> Every relation,
+including a proposition, is coextensive with a inextensible one.</li>
+<li><strong>Persistent Comprehension.</strong> Every relation, including
+a proposition, is coextensive with a persistent one.</li>
+<li><strong>Transversal.</strong> There is a property of properties that
+picks out exactly one property from each coextension class, that is,
+exactly one property coextensive with any given property.</li>
+<li><strong>Necessity of Arithmetic.</strong> Every arithmetical
+sentence is either necessarily true or necessarily false, given that
+possibly zero is not a successor and successor is injective on numbers,
+where the numbers are the finite cardinalities of properties of a type
+<span class="math inline">\sigma</span>. One sentence for each type
+<span class="math inline">\sigma</span> and each arithmetical sentence
+at <span class="math inline">\sigma</span>.</li>
+<li><strong>Necessity of Second-Order Analysis.</strong> Every
+second-order analytical sentence is either true in every real number
+structure in every possible world or false in every real number
+structure in every possible world. One sentence for each type <span
+class="math inline">\sigma</span> and each second-order analytical
+sentence.</li>
+<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
+necessarily instantiated, then some property entailing it is necessarily
+uniquely instantiated.</li>
+<li><strong>□Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
+<li><strong>□Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
+<li><strong>□Strong Actuality.</strong> Necessarily, there is a true
+strong atom: a true proposition that necessarily entails every
+proposition or its negation.</li>
 <li><strong>¬ .3.</strong> The axiom .3: of any two propositions,
 necessarily the first is false unless settled true, or necessarily the
 second is.</li>
 <li><strong>¬ □.3.</strong> Necessarily, of any two propositions,
 necessarily the first is false unless settled true, or necessarily the
 second is.</li>
+<li><strong>¬ Finite Rigidity.</strong> Every rigid relation, including
+a proposition, is finite.</li>
+<li><strong>¬ ND (type t).</strong> Distinct propositions are
+necessarily distinct.</li>
+<li><strong>¬ Plenitude.</strong> Every total single-valued binary
+relation is represented by an operation. Its output type is relational,
+as required by the type system.</li>
 <li><strong>¬ Axiom of Infinity (type e).</strong> There are not
 finitely many individuals. No finite cardinality holds of the universal
 property, so the domain of the type cannot be exhausted by finitely many
@@ -377,6 +439,11 @@ to the d’s. With n = 0, no constant denotes a pure entity.</li>
 <li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
 for the fixed nonlogical signature Σ: every closed identity of its
 language not provable in C(Σ) is false.</li>
+<li><strong>¬ □Axiom of Infinity (type t).</strong> Necessarily, there
+are not finitely many propositions.</li>
+<li><strong>¬ No Pure Contingency.</strong> Each closed sentence of the
+pure language, if true, is necessary. This is a sentence schema, not a
+quantifier over propositions.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>A symmetric ideally-full model in the sense of Dorr’s draft
@@ -464,6 +531,97 @@ Here: Every object carries the ideal of finite sets: the domains hold
 every symmetric intension pinned down by a finite set, and every entity
 in them is one. By Claude Fable 5.1 (Anthropic), prompted by Zachary
 Goodsell, 2026-10-23.</em></p>
+<h3 id="holds-axiom-of-infinity-type-t-infinity-schema-type-t.">Holds
+Axiom of Infinity (type t), Infinity Schema (type t).</h3>
+<p>The Infinity schema at type <span class="math inline">t</span> holds,
+since for each <span class="math inline">n</span> there are <span
+class="math inline">n</span> different propositions at the evaluation
+object and identity is literal there. For the Axiom, let <span
+class="math inline">\Phi</span> be the entity of type <span
+class="math inline">(tt)t</span> whose actual extension is the set of
+properties with finite actual extension. The domains contain what closed
+terms with parameters define, so there is an entity <span
+class="math inline">W:=\lambda Y\, .\,\forall X\, .\,YX\to\Phi X</span>,
+true of exactly the properties of properties that hold only of
+properties with finite actual extension. <span
+class="math inline">W</span> holds of <span class="math inline">\mathbf
+0_t</span>. If <span class="math inline">W</span> holds of <span
+class="math inline">Y</span> and <span
+class="math inline">\operatorname{Suc}_tY</span> holds of <span
+class="math inline">X</span>, then for some <span
+class="math inline">y</span> that has <span class="math inline">X</span>
+the property <span class="math inline">\lambda u\, .\,Xu\land u\ne
+y</span> has <span class="math inline">Y</span>, so its actual extension
+is finite; identity being literal, that of <span
+class="math inline">X</span> has just one member more; so <span
+class="math inline">W</span> holds of <span
+class="math inline">\operatorname{Suc}_tY</span>. Hence <span
+class="math inline">W</span> holds of every finite cardinality, and none
+holds of <span class="math inline">\lambda u\, .\,\top</span>, whose
+actual extension is infinite. Only the evaluation object is considered,
+so it does not matter how necessity is evaluated.</p>
+<p><em>General argument
+<code>arguments/axiom-of-infinity-infinitely-many-actual-propositions</code>.
+It requires that For <span class="math inline">\sigma=e</span> and <span
+class="math inline">\sigma=t</span>, identity at type <span
+class="math inline">\sigma</span> is literal at the evaluation object,
+and some entity of type <span class="math inline">(\sigma t)t</span>
+there has as its actual extension exactly the entities of type <span
+class="math inline">\sigma t</span> there whose actual extensions are
+finite: as when every set of tuples is an actual extension at the
+evaluation object, or every set of tuples with a support of the kind the
+model requires, finiteness being preserved by every symmetry. This is
+finite-extension-properties-everywhere at the evaluation object alone,
+and it does not matter whether the model is literally an action model.
+Here: At <span class="math inline">R</span> every set of tuples is an
+actual extension at the evaluation object, and identity is literal
+there. It requires that There are infinitely many propositions at the
+evaluation world. Here: For each point <span
+class="math inline">x</span> of the base at <span
+class="math inline">R</span> there is the proposition true at the arrows
+into <span class="math inline">O</span> that send <span
+class="math inline">x</span> to <span class="math inline">*</span>. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-transversal-choice-relational-choice-well-ordering.">Holds
+Transversal Choice, Relational Choice, Well-Ordering.</h3>
+<p>Let <span class="math inline">M</span> be the universe of the
+condition; it satisfies Choice, and the domains at the evaluation object
+are sets in it. Transversal Choice: the extension of an equivalence
+relation on a type is a set in <span class="math inline">M</span>, so
+<span class="math inline">M</span> has a set with exactly one member in
+each class. That set is the extension of some property, and this
+property is a transversal. Relational Choice: the extension of a serial
+relation is a set in <span class="math inline">M</span> in which every
+input has an output, so <span class="math inline">M</span> has a subset
+of it that is a function defined on every input, and this is the
+extension of some relation. Well-Ordering: <span
+class="math inline">M</span> has a well-order of the domain of the type,
+and this is the extension of some relation <span
+class="math inline">R</span>; the extension of any property is a set in
+<span class="math inline">M</span>, so it has an <span
+class="math inline">R</span>-least member if it is not empty. None of
+the three principles contains a modal operator, so extensions at the
+evaluation object are all that matters. The identity in the definition
+of a functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the evaluation object differ in some
+property. In a Boolean-valued universe these are theorems of set theory
+about the sets of that universe, so they have value one. In an
+ultraproduct the principles hold because they hold in each factor.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions</code>. It requires that
+At the evaluation object every set of tuples from the domains there is
+the extension of some entity there. More generally, the sets may be
+taken in a universe <span class="math inline">M</span> that satisfies
+Zermelo set theory with Choice (the universe of sets, a set model of the
+theory, or a forcing extension read through names or Boolean values):
+the domains are then sets of <span class="math inline">M</span>, and the
+extensions of the relational entities are exactly the sets of tuples in
+<span class="math inline">M</span>. If the model is an ultraproduct or
+is obtained by compactness, this is required of each factor. (Unlike
+extensionally-full, the model need not be an action model.) Here: The
+actual extension at <span class="math inline">R</span> is unrestricted.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -554,6 +712,497 @@ class="math inline">R</span>, <span class="math inline">E</span> and
 into <span class="math inline">E</span>, and two such have a common
 later world. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
 2026-12-09.</em></p>
+<h3 id="fails-finite-rigidity.">Fails Finite Rigidity.</h3>
+<p>The argument
+<a class="xref" data-xref="finite-rigidity-pinned-size-classes" data-default="1" href="../index.html#argument/finite-rigidity-pinned-size-classes">finite-rigidity-pinned-size-classes</a>
+with propositions in place of individuals, which needs only infinitely
+many propositions and so applies with a single individual. Call an
+intension <em>codomain-constant</em> if its value at an arrow depends
+only on the arrow’s codomain; transport keeps an entity
+codomain-constant with the same values, and a codomain-constant entity
+whose values are closed under the symmetries is in the domain. Let <span
+class="math inline">V</span> be the evaluation object. Transport by a
+symmetry <span class="math inline">g</span> of <span
+class="math inline">V</span> is a bijection of each domain at <span
+class="math inline">V</span>, <span class="math inline">g^{-1}</span>
+undoing it. For a set <span class="math inline">S</span> of <span
+class="math inline">n</span> propositions at <span
+class="math inline">V</span>, the disjunction <span
+class="math inline">D_S</span> of their haecceities has extension <span
+class="math inline">S</span> at <span class="math inline">1_V</span>,
+identity being literal there; its transport by <span
+class="math inline">g</span> has extension <span
+class="math inline">(D_S)_g</span>, which is the image of <span
+class="math inline">S</span> under transport by <span
+class="math inline">g</span> (a symmetric entity has <span
+class="math inline">Y_{g}=g\cdot Y_{1}</span>), again of size <span
+class="math inline">n</span>. So the <span
+class="math inline">D_S</span> with <span
+class="math inline">|S|=n</span>, for different <span
+class="math inline">n</span>, lie in different orbits of <span
+class="math inline">G_V</span> on entities of type <span
+class="math inline">tt</span>, and since there are infinitely many
+propositions there are such <span class="math inline">S</span> of every
+finite size. For a set <span class="math inline">A</span> of positive
+integers let <span class="math inline">Y_A</span> be the
+codomain-constant intension of type <span
+class="math inline">(tt)t</span> whose value at an arrow into <span
+class="math inline">V</span> is the union of the <span
+class="math inline">G_V</span>-orbits of the <span
+class="math inline">D_S</span> with <span class="math inline">|S|\in
+A</span>, and <span class="math inline">\varnothing</span> at arrows
+into other objects: its values are closed under the symmetries, so it is
+in the domain, and the <span class="math inline">Y_A</span> are pairwise
+distinct. Let <span class="math inline">C</span> be the
+codomain-constant intension of type <span
+class="math inline">((tt)t)t</span> whose value at each arrow into <span
+class="math inline">U</span> is the set of codomain-constant entities of
+type <span class="math inline">(tt)t</span> in the domain at <span
+class="math inline">U</span>; each of these is fixed by every transport,
+so <span class="math inline">C</span>’s values are closed under the
+symmetries and <span class="math inline">C</span> is in the domain.
+<span class="math inline">C</span> is persistent, since transport keeps
+entities codomain-constant. It is inextensible: at a world <span
+class="math inline">k</span>, every member <span
+class="math inline">B</span> of <span class="math inline">C</span> at a
+later world <span class="math inline">mk</span> is <span
+class="math inline">(mk)\cdot Y</span> for the codomain-constant <span
+class="math inline">Y</span> at <span class="math inline">V</span> with
+<span class="math inline">B</span>’s values at the codomains reachable
+from <span class="math inline">mk</span>’s codomain and <span
+class="math inline">\varnothing</span> elsewhere (in the domain, as
+<span class="math inline">B</span>’s values are closed under the
+symmetries), and <span class="math inline">k\cdot Y</span> is a member
+of <span class="math inline">C</span> at <span
+class="math inline">k</span>; so a tester necessarily true at <span
+class="math inline">k</span> of the members of <span
+class="math inline">C</span> there is true at <span
+class="math inline">mk</span> of <span class="math inline">B</span>. So
+<span class="math inline">C</span> is rigid, with the infinitely many
+members <span class="math inline">Y_A</span> at <span
+class="math inline">V</span>. It is not
+<a class="xref" data-xref="finite-relations" href="../index.html#background/arithmetic/finite-relations">finite</a>
+in the model: the codomain-constant intension true at each arrow of the
+cardinalities that hold, at the identity of its codomain, only of
+relations with finite extension there has values closed under the
+symmetries (transport by a symmetry carries a symmetric relation’s
+extension at the identity bijectively onto that of its transport) and so
+is in the domain; it holds of <span class="math inline">\mathbf 0</span>
+and, identity being literal at <span class="math inline">1_V</span>, is
+closed under successor there, so a finite cardinality holding of <span
+class="math inline">C</span> would give <span
+class="math inline">C</span> a finite extension. So Finite Rigidity
+fails at type <span class="math inline">((tt)t)t</span>. No choice is
+used. In a model without symmetries this is
+<a class="xref" data-xref="finite-rigidity-codomain-constants-propositions" data-default="1" href="../index.html#argument/finite-rigidity-codomain-constants-propositions">finite-rigidity-codomain-constants-propositions</a>
+one type higher; the point of the argument is that a symmetry
+requirement does not block it, since the symmetries preserve the sizes
+of finite extensions.</p>
+<p><em>General argument
+<code>arguments/finite-rigidity-invariant-proposition-classes</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter).
+Write <span class="math inline">G_U</span> for the symmetry group of an
+object <span class="math inline">U</span> (its identity alone in a model
+without symmetries), a group of arrows <span class="math inline">U\to
+U</span> acting on the domains at <span class="math inline">U</span> by
+transport. At every object reachable from the evaluation point the
+domain of each relational type holds every intension whose value at an
+arrow depends only on the arrow’s codomain <span
+class="math inline">U</span> and is a set of tuples of entities at <span
+class="math inline">U</span> closed under transport by <span
+class="math inline">G_U</span>; and identity at every type is literal at
+the identity arrow of the evaluation object. Here: Every pinning ideal
+contains <span class="math inline">\varnothing</span>, and an intension
+whose value at an arrow depends only on the arrow’s codomain is pinned
+down by <span class="math inline">\varnothing</span>; if its value at
+each arrow into <span class="math inline">U</span> is closed under
+transport by <span class="math inline">G_U</span> it is symmetric, so it
+is in the domain at every object. The haecceity <span
+class="math inline">j\mapsto\{j\cdot x\}</span> of an entity of any type
+is symmetric and pinned down by the set pinning <span
+class="math inline">x</span>, and two entities are identical at an
+identity arrow only if equal, so identity is literal there. It requires
+that There are infinitely many propositions at the evaluation world.
+Here: For each point <span class="math inline">x</span> of the base at
+<span class="math inline">R</span> there is the proposition true at the
+arrows into <span class="math inline">O</span> that send <span
+class="math inline">x</span> to <span class="math inline">*</span>. By
+Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 12 December
+2026.</em></p>
+<h3 id="fails-nd-type-t-plenitude.">Fails ND (type t), Plenitude.</h3>
+<p>Let <span class="math inline">h</span> be an arrow other than the
+identity, and <span class="math inline">p</span> the proposition true at
+the identity only. Then <span class="math inline">p\ne\bot</span>, but
+<span class="math inline">h</span> carries both to <span
+class="math inline">\bot</span>. So Distinctness is Necessary (type t)
+fails. Plenitude fails for the relation <span
+class="math inline">U</span>, of type <span
+class="math inline">ttt</span>, whose actual extension relates <span
+class="math inline">p</span> to <span class="math inline">\top</span>
+and every other proposition to <span class="math inline">\bot</span>;
+the condition provides it, and it is functional. An operation <span
+class="math inline">X</span> of type <span class="math inline">tt</span>
+with <span class="math inline">Xp=\top</span> and <span
+class="math inline">X\bot=\bot</span> would give, applying its transport
+along <span class="math inline">h</span> to <span
+class="math inline">\bot</span>, both <span
+class="math inline">\top</span> and <span
+class="math inline">\bot</span>, which are distinct at the target of
+<span class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/isolated-free-root-nonidentity</code>. It requires that
+The model is an action model, its domains perhaps restricted. No arrow
+out of the evaluation object, other than its identity, can be followed
+by an arrow that makes the composite the identity. For every relational
+type and every set <span class="math inline">E</span> of tuples from the
+domains there, the domain contains the entity <span
+class="math inline">E^\circ</span> whose actual extension is <span
+class="math inline">E</span> and whose extension at every other arrow is
+empty. Here: There are no arrows back to the root, whose only loop is
+its identity. The actual extension at <span class="math inline">R</span>
+is unrestricted, and empty extensions at the injections need no pin and
+are symmetric. It requires that Some arrow out of the evaluation object
+is not its identity. Here: There is an arrow to another object. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-strong-actuality-vanishing-actuality-truths-are-nd-necessary-inextensible-comprehension-persistent-comprehension-transversal.">Holds
+Strong Actuality, Vanishing Actuality, Truths are ND-necessary,
+Inextensible Comprehension, Persistent Comprehension, Transversal.</h3>
+<p>By the first part of the condition, the transport of <span
+class="math inline">E^\circ</span> along any arrow <span
+class="math inline">h</span> other than the identity has an empty
+extension at every arrow, so it is the bottom element; for the extension
+of <span class="math inline">h\cdot E^\circ</span> at <span
+class="math inline">k</span> is that of <span
+class="math inline">E^\circ</span> at <span class="math inline">k\circ
+h</span>, which is not the identity. Let <span
+class="math inline">p</span> be the proposition true at the identity
+only.</p>
+<p><em>Strong Actuality, Vanishing Actuality.</em> <span
+class="math inline">p</span> is true, and it entails every truth. After
+any other arrow it is bottom, so there it entails everything, and <span
+class="math inline">\Diamond p\to p</span> holds. So necessarily <span
+class="math inline">p</span> entails every proposition or its negation,
+and necessarily it is true if possible.</p>
+<p><em>Truths are ND-necessary.</em> If <span
+class="math inline">q</span> is true, then <span
+class="math inline">\Box(\Diamond p\to q)</span>, since <span
+class="math inline">\Diamond p</span> is true at the identity only; and
+<span class="math inline">p</span> is true.</p>
+<p><em>Inextensible and Persistent Comprehension.</em> Let <span
+class="math inline">X</span> have actual extension <span
+class="math inline">E</span>. <span class="math inline">E^\circ</span>
+is coextensive with <span class="math inline">X</span>. It is
+inextensible: if <span class="math inline">Y</span> is necessarily true
+of each member of <span class="math inline">E</span>, then <span
+class="math inline">E^\circ\le Y</span>, since the extension of <span
+class="math inline">E^\circ</span> is empty except at the identity; and
+after any other arrow <span class="math inline">E^\circ</span> is
+bottom. The complement of <span class="math inline">D^\circ</span>,
+where <span class="math inline">D</span> is the complement of <span
+class="math inline">E</span>, is also coextensive with <span
+class="math inline">X</span>; it is true of everything after every other
+arrow, so it is persistent.</p>
+<p><em>Transversal.</em> Let <span class="math inline">\mathcal F</span>
+be the set of all <span class="math inline">E^\circ</span> for <span
+class="math inline">E</span> a set of entities of type <span
+class="math inline">\sigma</span>. By the condition some property, <span
+class="math inline">\mathcal F^\circ</span>, has <span
+class="math inline">\mathcal F</span> as its actual extension. Any
+property with actual extension <span class="math inline">E</span> is
+coextensive with <span class="math inline">E^\circ</span> and with no
+other member of <span class="math inline">\mathcal F</span>.</p>
+<p><em>General argument <code>arguments/isolated-free-root</code>. It
+requires that The model is an action model, its domains perhaps
+restricted. No arrow out of the evaluation object, other than its
+identity, can be followed by an arrow that makes the composite the
+identity. For every relational type and every set <span
+class="math inline">E</span> of tuples from the domains there, the
+domain contains the entity <span class="math inline">E^\circ</span>
+whose actual extension is <span class="math inline">E</span> and whose
+extension at every other arrow is empty. Here: There are no arrows back
+to the root, whose only loop is its identity. The actual extension at
+<span class="math inline">R</span> is unrestricted, and empty extensions
+at the injections need no pin and are symmetric. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-necessity-of-arithmetic-necessity-of-second-order-analysis.">Holds
+Necessity of Arithmetic, Necessity of Second-Order Analysis.</h3>
+<p>Fix a reachable object <span class="math inline">v</span>, and argue
+in <span class="math inline">M_v</span>, where “set”, “finite” and
+“number” have the sense of <span class="math inline">M_v</span>. For any
+finite number of entities at <span class="math inline">v</span> some
+subgroup <span class="math inline">H</span> in the family fixes them
+all. If a relation is fixed by <span class="math inline">H</span> then
+so is its actual extension, and a set of tuples each of whose members is
+fixed by <span class="math inline">H</span> is an actual extension, as
+are all its subsets.</p>
+<p><em>Arithmetic.</em> Let <span class="math inline">H</span> fix the
+entities <span class="math inline">\mathbf 0_\sigma</span> and <span
+class="math inline">\lambda YZ\, .\,Z=\operatorname{Suc}_\sigma
+Y</span>. The second relates each <span class="math inline">Y</span> to
+<span class="math inline">\operatorname{Suc}_\sigma Y</span> alone,
+identity being literal, so if <span class="math inline">H</span> fixes
+<span class="math inline">Y</span> it fixes <span
+class="math inline">\operatorname{Suc}_\sigma Y</span>. The recursion
+<span class="math inline">s_0=\mathbf 0_\sigma</span>, <span
+class="math inline">s_{n+1}=\operatorname{Suc}_\sigma s_n</span> is
+carried out in <span class="math inline">M_v</span>, since the actual
+extension of that relation is a set of <span
+class="math inline">M_v</span>, and by induction <span
+class="math inline">H</span> fixes every <span
+class="math inline">s_n</span>. So the set of all <span
+class="math inline">s_n</span> is an actual extension; it contains <span
+class="math inline">\mathbf 0_\sigma</span> and is closed under <span
+class="math inline">\operatorname{Suc}_\sigma</span>, and it is included
+in every actual extension with these two properties. It is therefore the
+extension of <span class="math inline">\mathbb N_\sigma</span> at <span
+class="math inline">v</span>. All relations among the <span
+class="math inline">s_n</span> are actual extensions too, so <span
+class="math inline">\operatorname{Sum}_\sigma</span> and <span
+class="math inline">\operatorname{Prod}_\sigma</span> are given by the
+recursions of <span class="math inline">M_v</span>. If <span
+class="math inline">I_\sigma</span> is true at <span
+class="math inline">v</span>, then so is <span
+class="math inline">I^*_\sigma</span>
+(<a class="xref" data-xref="potential-infinity-forms" data-default="1" href="../index.html#background/arithmetic/potential-infinity-forms">Lemma
+(the forms of Potential Infinity)</a>), the <span
+class="math inline">s_n</span> are all different, and an arithmetical
+sentence at <span class="math inline">\sigma</span> is true at <span
+class="math inline">v</span> just in case it is true of the natural
+numbers of <span class="math inline">M_v</span>. An arithmetical
+sentence is in particular an analytical one, so all the <span
+class="math inline">M_v</span> agree about it. Hence it is true at every
+reachable object where <span class="math inline">I_\sigma</span> is
+true, or false at every such object, and the Necessity of Arithmetic
+holds.</p>
+<p><em>Analysis.</em> Let <span class="math inline">(N,0,S,X,E)</span>
+be a real number structure at type <span
+class="math inline">\sigma</span> at <span class="math inline">v</span>,
+and let <span class="math inline">H</span> fix its five members. Since
+<span class="math inline">S</span> gives each number one successor,
+<span class="math inline">H</span> fixes each term of the sequence that
+starts from <span class="math inline">0</span> and follows <span
+class="math inline">S</span>; the set of these terms is an actual
+extension, so by leastness it is all of <span
+class="math inline">N</span>. If <span class="math inline">x</span> is
+in <span class="math inline">X</span> and <span class="math inline">h\in
+H</span>, then <span class="math inline">hx</span> is in <span
+class="math inline">X</span> and has the same members as <span
+class="math inline">x</span>, so <span class="math inline">hx=x</span>
+by extensionality. Every set of numbers is an actual extension, so by
+fullness <span class="math inline">X</span> has exactly one member for
+each set, in <span class="math inline">M_v</span>, of its numbers. The
+structure is thus isomorphic to the natural numbers of <span
+class="math inline">M_v</span> with all their sets. And every set in
+<span class="math inline">M_v</span> of tuples from <span
+class="math inline">N</span> and <span class="math inline">X</span> is
+an actual extension, so the second-order quantifiers of an analytical
+sentence range over all relations among the elements of the structure
+that <span class="math inline">M_v</span> contains. So the sentence is
+true of the structure at <span class="math inline">v</span> just in case
+it is true of the real numbers of <span class="math inline">M_v</span>,
+whatever the structure and its type, and all the <span
+class="math inline">M_v</span> agree. So the Necessity of Second-Order
+Analysis holds. No choice is used, in the universe or in the <span
+class="math inline">M_v</span>.</p>
+<p><em>General argument
+<code>arguments/mathematics-fixed-by-supported-extensions</code>. It
+requires that For each object <span class="math inline">v</span>
+reachable from the evaluation point there is a model <span
+class="math inline">M_v</span> of Zermelo set theory, which may be the
+universe of sets itself or an internal, even nonstandard, one, such that
+identity is literal at <span class="math inline">v</span> and, for any
+finite number of types, the domains of those types at <span
+class="math inline">v</span> are sets of <span
+class="math inline">M_v</span> and <span class="math inline">M_v</span>
+contains a group acting on them, and a nonempty family of its subgroups
+any two of which include a third, for which: (a) application at <span
+class="math inline">v</span> is preserved, <span
+class="math inline">\bar x</span> being in the actual extension of <span
+class="math inline">R</span> just in case <span
+class="math inline">g\bar x</span> is in that of <span
+class="math inline">gR</span>; (b) every entity in these domains is
+fixed by all members of some subgroup in the family; (c) actual
+extensions are sets of <span class="math inline">M_v</span>, and every
+set in <span class="math inline">M_v</span> of tuples from the domains
+that is fixed by all members of some subgroup in the family is the
+actual extension of an entity at <span class="math inline">v</span>. Any
+two of the <span class="math inline">M_v</span> verify the same
+second-order analytical sentences of their own real numbers. The
+simplest case has the universe itself for every <span
+class="math inline">M_v</span> and a trivial group: every set of tuples
+is an actual extension at every reachable object. A closed sentence that
+is true at every reachable object is necessary at the evaluation point;
+in a model that is not literally an action model the reachable objects
+are to be so understood. Here: At <span class="math inline">R</span>
+every set of tuples is an actual extension. Take the universe itself at
+each object. At <span class="math inline">E</span> and <span
+class="math inline">O</span> the group is the symmetry group, with the
+subgroups fixing finitely many points of the base. A set <span
+class="math inline">X</span> of tuples fixed by the symmetries that fix
+each member of <span class="math inline">N</span> is the actual
+extension of the entity whose extension is <span
+class="math inline">gX</span> at an arrow to the same object agreeing on
+<span class="math inline">N</span> with a symmetry <span
+class="math inline">g</span>, and is empty elsewhere. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
+<p><em>General argument
+<code>arguments/nd-necessity-isolated-actual-world</code>. It requires
+that The actual-world proposition <span class="math inline">a</span> is
+in the domain and entails every truth, and no world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>. Here: The identity is the only arrow to
+<span class="math inline">R</span>, so the proposition true at it alone
+has an empty pin, and nothing leads back to <span
+class="math inline">R</span>. By Claude Fable 5.1 (Anthropic), prompted
+by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-09-23.</em></p>
+<p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
+direction:</em> The finite-support, symmetric and full action models’
+copies (eight records) stated once for the topic; what varied, why no
+world outside the actual world sees back into it, is each record’s
+reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
+<h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
+<p>Work at a reachable object <span class="math inline">W</span>. Let
+<span class="math inline">P</span> be a necessarily instantiated
+property there, pinned down by <span class="math inline">N</span>. Fix a
+target <span class="math inline">V</span> and a label. By (1) there are
+fewer than <span class="math inline">\kappa</span> arrows <span
+class="math inline">f_i:W\to V</span> with the label such that every
+arrow <span class="math inline">f:W\to V</span> with the label agrees on
+<span class="math inline">N</span> with <span class="math inline">s\circ
+f_i</span> for some <span class="math inline">i</span> and some symmetry
+<span class="math inline">s</span>. For each <span
+class="math inline">i</span> choose an instance <span
+class="math inline">y_i</span> of <span class="math inline">P</span> at
+<span class="math inline">f_i</span> and a set of fewer than <span
+class="math inline">\kappa</span> points of <span
+class="math inline">V</span> such that every symmetry fixing it
+pointwise fixes <span class="math inline">y_i</span> (for a relational
+entity take a set pinning it down, and use symmetry and pinning; for an
+individual this is part of the condition). Let <span
+class="math inline">\lambda&lt;\kappa</span> bound the sizes of these
+sets: a finite maximum if <span
+class="math inline">\kappa=\aleph_0</span>, and <span
+class="math inline">\aleph_0</span> if <span
+class="math inline">\kappa=\aleph_1</span>. Take <span
+class="math inline">N&#39;</span> from (2). Every arrow <span
+class="math inline">f:W\to V</span> with the label then has an instance
+<span class="math inline">y</span> of <span class="math inline">P</span>
+that is fixed by all symmetries fixing <span
+class="math inline">f(N&#39;)</span> pointwise. For <span
+class="math inline">f</span> agrees on <span
+class="math inline">N</span> with some <span class="math inline">s\circ
+f_i</span>, so the extension of <span class="math inline">P</span> at
+<span class="math inline">f</span> is that at <span
+class="math inline">s\circ f_i</span>, which contains <span
+class="math inline">s\cdot y_i</span>, by symmetry; and <span
+class="math inline">s\cdot y_i</span> is fixed by the symmetries that
+fix a certain set <span class="math inline">Q</span> of at most <span
+class="math inline">\lambda</span> points. By (2) some symmetry <span
+class="math inline">r</span> fixes <span class="math inline">f(N)</span>
+pointwise and carries <span class="math inline">Q</span> into <span
+class="math inline">f(N&#39;)</span> and the points fixed by all
+symmetries. As <span class="math inline">r\circ f</span> agrees with
+<span class="math inline">f</span> on <span
+class="math inline">N</span>, <span class="math inline">y:=r\cdot s\cdot
+y_i</span> is an instance of <span class="math inline">P</span> at <span
+class="math inline">f</span>, and it is as required. Now put two arrows
+together when a symmetry after the one agrees on <span
+class="math inline">N&#39;</span> with the other, and in each class
+choose one arrow <span class="math inline">f</span> and such a <span
+class="math inline">y</span> for it. At an arrow that agrees on <span
+class="math inline">N&#39;</span> with <span class="math inline">g\circ
+f</span>, <span class="math inline">g</span> a symmetry, let <span
+class="math inline">Y</span> hold of <span class="math inline">g\cdot
+y</span> alone. This does not depend on the choice of <span
+class="math inline">g</span>: if <span class="math inline">g_1\circ
+f</span> and <span class="math inline">g_2\circ f</span> agree on <span
+class="math inline">N&#39;</span>, then <span
+class="math inline">g_2^{-1}\circ g_1</span> fixes <span
+class="math inline">f(N&#39;)</span> pointwise, so it fixes <span
+class="math inline">y</span>. Do the same for each target and label.
+<span class="math inline">Y</span> is symmetric and is pinned down by
+the union of the sets <span class="math inline">N&#39;</span> for the
+finitely many targets (for each label separately, if there are labels),
+so it is in the domain. It entails <span class="math inline">P</span>,
+since <span class="math inline">g\cdot y</span> is in the extension of
+<span class="math inline">P</span> at <span class="math inline">g\circ
+f</span>, and that extension depends only on <span
+class="math inline">N\subseteq N&#39;</span>. And at every arrow it has
+exactly one instance. So Intensional Choice holds at <span
+class="math inline">W</span>, and <span class="math inline">W</span> was
+any reachable object.</p>
+<p><em>General argument
+<code>arguments/necessary-intensional-choice-spare-points</code>. It
+requires that The entities of relational type at every reachable object
+are exactly the assignments of extensions to arrows that are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by fewer than <span class="math inline">\kappa</span> points,
+for a fixed <span
+class="math inline">\kappa\in\{\aleph_0,\aleph_1\}</span>; the arrows
+may also carry labels, unchanged by the symmetries, on which the
+extensions depend without restriction, a separate pinning set being
+allowed for each label. Every individual is fixed by all the symmetries
+that fix some set of fewer than <span class="math inline">\kappa</span>
+points (as when the individuals are the points, or are moved by no
+symmetry). For every reachable object <span
+class="math inline">W</span>, every target <span
+class="math inline">V</span>, every label and every set <span
+class="math inline">N</span> of fewer than <span
+class="math inline">\kappa</span> points of <span
+class="math inline">W</span>: (1) the arrows <span
+class="math inline">W\to V</span> with the label fall into fewer than
+<span class="math inline">\kappa</span> classes, if two are put together
+when a symmetry of <span class="math inline">V</span> after the one
+agrees on <span class="math inline">N</span> with the other; and (2) for
+each <span class="math inline">\lambda&lt;\kappa</span> there is a set
+<span class="math inline">N&#39;\supseteq N</span> of fewer than <span
+class="math inline">\kappa</span> points such that for every such arrow
+<span class="math inline">f</span> and every set <span
+class="math inline">Q</span> of at most <span
+class="math inline">\lambda</span> points of <span
+class="math inline">V</span>, some symmetry of <span
+class="math inline">V</span> that fixes <span
+class="math inline">f(N)</span> pointwise carries <span
+class="math inline">Q</span> into the union of <span
+class="math inline">f(N&#39;)</span> and the points fixed by all
+symmetries of <span class="math inline">V</span>. The number of objects
+is finite. Here: <span class="math inline">\kappa=\aleph_0</span>.
+Arrows with the same target are injections or permutations, so on a
+finite <span class="math inline">N</span> they agree up to a symmetry,
+once it is settled whether a member of <span
+class="math inline">N</span> goes to the marked individual and which
+one. Let <span class="math inline">N&#39;</span> be <span
+class="math inline">N</span> with <span
+class="math inline">\lambda+1</span> further individuals: at least <span
+class="math inline">\lambda</span> of them go to unmarked individuals
+outside <span class="math inline">f(N)</span>, and those can be
+exchanged for the unmarked members of <span class="math inline">Q</span>
+outside <span class="math inline">f(N)</span>. The marked individual is
+fixed by all symmetries of its object (as is every individual of an
+object with a trivial group). By Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
 <h3
 id="fails-axiom-of-infinity-type-e-infinity-schema-type-e-possible-infinity-type-e.">Fails
 Axiom of Infinity (type e), Infinity Schema (type e), Possible Infinity
@@ -585,6 +1234,59 @@ Possible Infinity each implying Potential Infinity.</p>
 that There is exactly one individual, at every world. Here: There is a
 single individual at every object. By Claude Fable 5.2 (Anthropic),
 prompted by Zachary Goodsell, 2026-11-24.</em></p>
+<h3 id="holds-actuality-truths-are-two-hat-necessary.">Holds □Actuality,
+□Truths are two-hat necessary.</h3>
+<p>At any object in question, a true proposition entailing every truth
+is what Actuality asks for. Let <span class="math inline">p</span> be
+true, and let <span class="math inline">a</span> be the proposition of
+the condition; <span class="math inline">a</span> is true and entails
+<span class="math inline">p</span>. We show that <span
+class="math inline">a</span> is not ND-possible at any arrow <span
+class="math inline">h</span> at which it is false. Some proposition
+<span class="math inline">v</span> true at <span
+class="math inline">h</span> is impossible at every later arrow at which
+<span class="math inline">a</span> is true. So at <span
+class="math inline">h</span> it is necessary that if <span
+class="math inline">v</span> is possible, <span
+class="math inline">a</span> is false: <span
+class="math inline">v</span> witnesses that <span
+class="math inline">\neg a</span> is ND-necessary at <span
+class="math inline">h</span>. So necessarily, if <span
+class="math inline">a</span> is ND-possible then <span
+class="math inline">a</span>, and hence <span
+class="math inline">p</span>, is true. Thus <span
+class="math inline">a</span> is a truth whose ND-possibility
+necessitates <span class="math inline">p</span>, which is what it is for
+<span class="math inline">p</span> to be two-hat necessary. All this
+holds at the target of every arrow out of the evaluation object, so both
+principles are necessary.</p>
+<p><em>General argument
+<code>arguments/regained-at-a-loss-everywhere</code>. It requires that
+At the evaluation object, and at the target <span
+class="math inline">V</span> of every arrow out of it, some proposition
+<span class="math inline">a</span> in the domain is true and entails
+every truth there; and for every arrow <span
+class="math inline">h</span> out of <span class="math inline">V</span>
+at which <span class="math inline">a</span> is false, some true
+proposition in the domain at the target of <span
+class="math inline">h</span> is impossible at every later arrow at which
+<span class="math inline">a</span> is true again. In a model that is not
+literally an action model, “arrow” means “world seen”, and sets of
+worlds that necessity disregards are left out. Here: At <span
+class="math inline">R</span> the proposition true at the identity alone
+is never true again after an entrance. At <span
+class="math inline">E</span> let <span class="math inline">a</span> be
+true at every loop, and at <span class="math inline">O</span> at every
+loop that fixes <span class="math inline">*</span>. Each such loop
+agrees on any finite set with a symmetry, so <span
+class="math inline">a</span> entails every truth. At <span
+class="math inline">E</span>, <span class="math inline">a</span> is
+false only at arrows to <span class="math inline">O</span>, where the
+proposition that <span class="math inline">*</span> is fixed is true,
+and impossible after any arrow back to <span
+class="math inline">E</span>. At <span class="math inline">O</span>,
+once <span class="math inline">a</span> is false it stays false. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3
 id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
 Witnessed Possibility, Separated Structure, Independence (signature Σ),
@@ -611,6 +1313,75 @@ of its type. Here: This is the interpretation. By Claude Fable 5.1
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic; it uses nothing about the model.</p>
+<h3 id="holds-strong-actuality.">Holds □Strong Actuality.</h3>
+<p>At any object in question let <span class="math inline">a</span> be
+the proposition of the condition, let <span class="math inline">h</span>
+be an arrow out of that object and <span class="math inline">q</span>
+any proposition in the domain at the target of <span
+class="math inline">h</span>. The later arrows at which <span
+class="math inline">a</span> is true are not separated by <span
+class="math inline">q</span>: it is true at all of them or false at all
+of them. So at <span class="math inline">h</span> (in a model that is
+not literally an action model, by the condition directly) the
+proposition <span class="math inline">a</span> necessarily entails <span
+class="math inline">q</span> or necessarily entails <span
+class="math inline">\neg q</span>. As <span class="math inline">h</span>
+and <span class="math inline">q</span> were arbitrary, <span
+class="math inline">a</span> is a true strong atom. So Strong Actuality
+holds at the target of every arrow out of the evaluation object, and is
+necessary.</p>
+<p><em>General argument <code>arguments/undivided-actual-world</code>.
+It requires that At the evaluation object, and at the target <span
+class="math inline">V</span> of every arrow out of it, some proposition
+<span class="math inline">a</span> in the domain is true, and after no
+arrow <span class="math inline">h</span> out of <span
+class="math inline">V</span> does a proposition in the domain at the
+target of <span class="math inline">h</span> separate two arrows <span
+class="math inline">k,k^{\prime}</span> for which <span
+class="math inline">a</span> is true at both <span
+class="math inline">k\circ h</span> and <span
+class="math inline">k^{\prime}\circ h</span>. In a model that is not
+literally an action model, the second clause says that, for every world
+<span class="math inline">h</span> seen (sets of worlds that necessity
+disregards left out) and every proposition <span
+class="math inline">q</span> in the domain there, <span
+class="math inline">a</span> necessarily entails <span
+class="math inline">q</span> or necessarily entails <span
+class="math inline">\neg q</span>. Here: At <span
+class="math inline">R</span> the proposition true at the identity alone
+is never true again after an entrance. At <span
+class="math inline">E</span> let <span class="math inline">a</span> be
+true at every loop, and at <span class="math inline">O</span> at every
+loop that fixes <span class="math inline">*</span>. After any arrow, two
+arrows on to <span class="math inline">E</span> are injections and
+differ on a finite set by a permutation of <span
+class="math inline">E</span>; and at <span class="math inline">O</span>,
+once <span class="math inline">a</span> is false it stays false. So no
+proposition separates later arrows at which <span
+class="math inline">a</span> is true. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-axiom-of-infinity-type-t-no-pure-contingency.">Fails
+□Axiom of Infinity (type t), No Pure Contingency.</h3>
+<p><a class="xref" data-xref="one-new-individual-upper-point-individuals-singleton" data-default="1" href="one-new-individual-upper-point-individuals-singleton.html">Old
+individuals with one new individual at the upper point [one
+individual]</a> is seen from this model: There are arrows from <span
+class="math inline">R</span> to <span class="math inline">E</span>, and
+<span class="math inline">E</span> and <span
+class="math inline">O</span> with all the arrows between them are
+<a class="xref" data-xref="one-new-individual-upper-point" data-default="1" href="one-new-individual-upper-point.html">Old
+individuals with one new individual at the upper point</a>, evaluated at
+<span class="math inline">E</span>. Both records take a single
+individual. So every pure sentence necessary here is true there. Not
+necessary here, since they or their necessitations fail there:
+<a class="xref" data-xref="axiom-of-infinity-t" data-default="1" href="../index.html#principle/axiom-of-infinity-t">Axiom
+of Infinity (type t)</a>. The two models differ on a pure principle
+(<a class="xref" data-xref="axiom-of-infinity-t" data-default="1" href="../index.html#principle/axiom-of-infinity-t">Axiom
+of Infinity (type t)</a>), so not every pure truth here is
+necessary.</p>
+<p><em>Address:
+<code>injective-entrances-to-old-and-new-individuals-individuals-singleton-sigma-top#sees-one-new-individual-upper-point-individuals-singleton</code>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Dorr and Claude, 6 Oct</strong> — Claude Fable 5.1

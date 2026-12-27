@@ -338,9 +338,6 @@ reviews of the construction and its local verdicts, 26 November 2026.
 <li><strong>No Pure Contingency.</strong> Each closed sentence of the
 pure language, if true, is necessary. This is a sentence schema, not a
 quantifier over propositions.</li>
-<li><strong>□Boolean Completeness.</strong> Necessarily, every property
-of entities of a relational type has a greatest lower bound in that
-type.</li>
 <li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
 type. The predicate formulation closes the formula schema using lambda
 abstraction.</li>
@@ -373,6 +370,9 @@ identity <span class="math inline">\Box_5=\lambda p\, .\,p</span>.</li>
 properties that picks out exactly one property from each coextension
 class, that is, exactly one property coextensive with any given
 property.</li>
+<li><strong>□Boolean Completeness.</strong> Necessarily, every property
+of entities of a relational type has a greatest lower bound in that
+type.</li>
 <li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
 not finitely many propositions.</li>
 <li><strong>No Contingency (signature Σ).</strong> Each closed sentence
@@ -396,6 +396,9 @@ second is.</li>
 necessary is necessarily possible.</li>
 <li><strong>¬ □.2.</strong> Necessarily, whatever is possibly necessary
 is necessarily possible.</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -416,16 +419,16 @@ necessarily possible is possibly necessary.</li>
 possible is possibly necessary.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>The objects are
-<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>
-indexed by the integers. At stage <span class="math inline">n</span>
-there is a labelled coordinate for every <span
-class="math inline">i\in\mathbb Z</span>; each coordinate has <span
-class="math inline">\aleph_1</span> ordinary pairs
+<p>There are objects indexed by the integers, the
+<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stages</a>.
+At stage <span class="math inline">n</span> there is a labelled
+coordinate for every <span class="math inline">i\in\mathbb Z</span>;
+each coordinate has <span class="math inline">\aleph_1</span> ordinary
+pairs
 (<a class="xref" data-xref="markers-and-doublets" href="../index.html#background/models/markers-and-doublets">doublets</a>)
 of points and, just when <span class="math inline">i\le n</span>, also a
 singleton block. The points are the individuals, and the coefficient is
-the arrow’s action on them. Every arrow carries a
+the arrow’s action on them. Every arrow between stages carries a
 <a class="xref" data-xref="words-and-coefficients" href="../index.html#background/models/words-and-coefficients">coefficient</a>,
 relating the points of its source stage to those of its target as
 follows. The coefficients are all coordinate-preserving maps sending
@@ -435,7 +438,7 @@ free monoid
 words</a>) on an alphabet of <span
 class="math inline">\max(\aleph_0,|\Sigma|)</span> letters; composition
 composes coefficients and concatenates words. At a relational type an
-entity is a
+entity of a stage is a
 <a class="xref" data-xref="tagged-tuples" href="../index.html#background/models/tagged-tuples">profile</a>
 assigning to each arrow out of its stage an extension of argument tuples
 at the arrow’s target. Among ordinary arrows with common target and
@@ -444,7 +447,8 @@ word, the extension depends only on the images of a countable
 of source points, except as the coefficients above allow. In addition,
 postcomposing a map with a coordinate-preserving block automorphism must
 transport its extension by that automorphism. Transport is
-precomposition. Evaluate at the identity at stage 0.</p>
+precomposition. There are no other objects. Evaluate at the identity at
+stage 0.</p>
 <p>Σ is one propositional name, denoting top.</p>
 <p><em>A member of the group Translation-homogeneous integer stages,
 which supplies this definition with the record’s settings, and the
@@ -461,23 +465,6 @@ the group definition.</p>
 <code>symmetric-integer-paired-stages-sigma-top#pure-reduct</code>. By
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-26.</em></p>
-<h3 id="holds-boolean-completeness.">Holds □Boolean Completeness.</h3>
-<p>Pin a current family by a countable block-closed set <span
-class="math inline">N</span> containing all source singletons. At each
-target, word and map take the union of the members’ extensions over maps
-agreeing there on <span class="math inline">N</span>. The union is
-pinned and equivariant. For any upper bound, move the additional pin
-doublets of a chosen member off the upper bound’s pin by an automorphism
-fixing <span class="math inline">N</span>, then amalgamate the two
-prescribed restrictions on whole blocks. The moved member remains in the
-family and the upper bound contains the original contribution. The
-constructed union is least at each type.</p>
-<p><em>Write-up: <a
-href="symmetric-integer-paired-stages.html">symmetric-integer-paired-stages</a>.
-Address:
-<code>symmetric-integer-paired-stages-sigma-top#boolean-joins</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 26 November
-2026.</em></p>
 <h3 id="holds-bf.">Holds □BF.</h3>
 <p>On the pin of a property a possible witnessing map agrees with a
 block-respecting split epimorphism. For every target block reserve a
@@ -683,6 +670,83 @@ argument <code>integer-stages#modal-separations</code>. By OpenAI Codex
 (GPT-6.2 Astra), prompted by Daniel Kodsi; merged from the members’
 texts by Claude Opus 5.5, prompted by Cian Dorr, 1 December 2026,
 2026-11-26.</em></p>
+<h3 id="holds-boolean-completeness.">Holds □Boolean Completeness.</h3>
+<p>At a reachable object let <span class="math inline">F</span> be a
+property of entities of a relational type, with pin <span
+class="math inline">S</span>. At other arrows take the union of the
+extensions of the instances of <span class="math inline">F</span>. At an
+ordinary arrow <span class="math inline">f</span> take the union <span
+class="math inline">Z(f)</span> of the extensions <span
+class="math inline">X(g)</span> for all instances <span
+class="math inline">X</span> of <span class="math inline">F</span> and
+all <span class="math inline">g\equiv_S f</span>. By the condition <span
+class="math inline">Z</span> is in the domain, and every instance of
+<span class="math inline">F</span> entails it. Let <span
+class="math inline">Y</span> be any entity entailed by every instance of
+<span class="math inline">F</span>, and let <span
+class="math inline">x</span> be in <span
+class="math inline">Z(f)</span>: say <span class="math inline">x\in
+X(g)</span>, with <span class="math inline">X</span> an instance of
+<span class="math inline">F</span> and <span
+class="math inline">g\equiv_S f</span>. Let <span
+class="math inline">T</span> be a pin of <span
+class="math inline">Y</span> and <span class="math inline">U</span> a
+pin of <span class="math inline">X</span>, both including <span
+class="math inline">S</span>. By the condition there are a symmetry
+<span class="math inline">\pi</span> fixing <span
+class="math inline">S</span> pointwise and an arrow <span
+class="math inline">a</span> with <span class="math inline">a\equiv_T
+f</span> and <span class="math inline">a\pi\equiv_U g</span>. Then <span
+class="math inline">x\in X(a\pi)</span>, that is, <span
+class="math inline">x\in(\pi X)(a)</span>. Since <span
+class="math inline">\pi</span> fixes <span class="math inline">S</span>,
+<span class="math inline">\pi X</span> is also an instance of <span
+class="math inline">F</span>, so it entails <span
+class="math inline">Y</span> and <span class="math inline">x\in
+Y(a)=Y(f)</span>. So <span class="math inline">Z</span> entails <span
+class="math inline">Y</span>, and <span class="math inline">Z</span> is
+the least upper bound of <span class="math inline">F</span>. (Choice may
+be used in finding the pins.)</p>
+<p><em>Write-up: <a
+href="symmetric-integer-paired-stages.html">symmetric-integer-paired-stages</a>.
+General argument
+<code>arguments/boolean-completeness-by-pin-amalgamation</code>. It
+requires that At every reachable object, the evaluation object included,
+one entity of a relational type entails another just when its extension
+at every arrow is included in the other’s. The arrows out of the object
+are of two kinds, </em>ordinary* and <em>other</em>. The extensions of
+an entity at ordinary arrows form a table that has a pin, two arrows
+<span class="math inline">f,g</span> with <span
+class="math inline">f\equiv_S g</span> (they agree on <span
+class="math inline">S</span>, and have the same target and labels)
+getting the same extension if <span class="math inline">S</span> is the
+pin, and that respects the symmetries of the arrows’ targets. Conversely
+the admitted tables include, for every property <span
+class="math inline">F</span> of such entities in the domain that has a
+pin <span class="math inline">S</span>, the table whose extension at
+<span class="math inline">f</span> is the union of the extensions <span
+class="math inline">X(g)</span>, for <span class="math inline">X</span>
+in the actual extension of <span class="math inline">F</span> and <span
+class="math inline">g\equiv_S f</span>, and likewise with intersections
+for unions. Any two pins are included in a third. The relation <span
+class="math inline">\equiv_S</span> is preserved by the symmetries of
+the target. The symmetries of the object act by precomposition, and
+those that fix a pin <span class="math inline">S</span> of a property
+leave its actual extension unchanged. Whenever <span
+class="math inline">f\equiv_S k</span> and <span
+class="math inline">T,U</span> are pins that include <span
+class="math inline">S</span>, there are a symmetry <span
+class="math inline">\pi</span> of the object that fixes <span
+class="math inline">S</span> pointwise and an arrow <span
+class="math inline">a</span> with <span class="math inline">a\equiv_T
+f</span> and <span class="math inline">a\pi\equiv_U k</span>. The
+extensions at other arrows are independent of those at ordinary ones,
+and may be any from a family closed under all unions and intersections.
+Here: Close countable pins under partners and add every singleton.
+Separate the extra doublets by a permutation and extend blockwise with
+the word unchanged. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi;
+this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.*</p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -757,6 +821,92 @@ nonempty disjoint persistent propositions, as in
 disjoint-persistent-propositions. Here: At the evaluation object, as in
 disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: <span class="math inline">F</span> holds, at every arrow, of the
+individuals in coordinate <span class="math inline">1</span> that have a
+partner. Given a countable <span class="math inline">N</span>, let <span
+class="math inline">h</span> be an arrow from stage <span
+class="math inline">0</span> to stage <span
+class="math inline">1</span>, with the empty word, that sends every
+member of <span class="math inline">N</span> in coordinate <span
+class="math inline">1</span> to the single individual there. Swapping an
+individual in coordinate <span class="math inline">1</span> with its
+partner then fixes <span class="math inline">h(N)</span>. (Where the
+names are glued, use the words that do not end in one of the reserved
+letters; <span class="math inline">F</span> itself does not depend on
+the word.) By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a
+trawl for cheaply settled verdicts; checked by Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr; this formulation, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
 <h3 id="holds-axiom-of-infinity-type-e.-1">Holds □Axiom of Infinity
 (type e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the

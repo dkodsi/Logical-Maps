@@ -29,7 +29,7 @@
 
 Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over a free ultrafilter on the naturals, and make it a one-world [[terminals|terminal]]; its *diagonal* entities are the images of entities of $H$ under the diagonal embedding. Each object of the base (a *position*) has an attached *middle point*, an object between it and the terminal, at which a relational entity has an unrestricted actual extension and an unrestricted whole value at the terminal (any entity of ${}^*H$). At a position, give a relational entity independent unrestricted current and middle-point extensions and a diagonal whole value at the terminal. Individuals at positions and middle points agree and transport diagonally to the terminal. Use the one-proposition signature. Use a Henkin compactness model of the common signed verdicts and the Possibly Witnessed Possibility schema. Finitely many instances are realized by placing their named scalar witnesses on disjoint subtrees or attachments in a finite full binary tree. Use the full classical hierarchy over the standard naturals.
 
-*A member of the group Diagonal ultrapowers after a base and its middle points, which supplies this definition with the record's settings, and the arguments marked as shared.*
+*A member of the group Chains ending in an ultrapower, with diagonal values at the start, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
@@ -37,25 +37,25 @@ Form the external ultrapower ${}^*H$ of the ground classical hierarchy $H$ over 
 
 The independent positions realize the scalar matrices. A singleton at a position is strong, including a diagonal singleton in any occupied terminal extension at the root. Whole scalar transports are onto. Use external current orders and diagonal terminal orders. Identity-only extensions give inextensible coextensions. The middle numeral tester misses a new terminal number, while all points satisfy individual Infinity. A root property tester detects a nondiagonal terminal singleton in a middle property. An actual real structure at individual-property type cannot have a rigid number predicate that remains a Peano domain at the terminal.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#witnesses-and-extensions`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#witnesses-and-extensions`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds □Rigid Power. Fails Tame Rigidity.
 
 Single-tuple holes at each tree or word and middle position, followed by unrestricted internal holes from that middle point, make every extension of a rigid base bound an exact direct image. Each diagonal extension at the terminal of the bound consequently contains only diagonal tuples and must be externally finite. Every subset of the base extension has an admitted rigid exact-image profile because each of its terminal images is a finite set of diagonal tuples. Pulling back the actual extension of a future rigid subrelation gives the required rigid lift. Middle and terminal powers use the single-exit and classical arguments. The universal individual predicate is weakly rigid at the base but loses weak inextensibility at the middle point.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#powers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#powers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Boolean Completeness, Weak Rigid Comprehension, Necessity of Second-Order Analysis, Necessity of Arithmetic.
 
 The diagonal terminal factors are order-isomorphic to external powersets. Taking exact images at ordinary and middle positions and the ground diagonal hull at every terminal gives weakly rigid coextensions. Ground arithmetic and analysis are standard, and their first-order many-sorted formulations transfer to the terminal ultrapowers.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#full-ground`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#full-ground`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Fails Potential Infinity (type t), Possible Infinity (type t).
 
 Each finite tree factor has a uniform finite bound on scalar size over its entire cone, giving the boxed failure of propositional Potential Infinity. This sentence transfers.
 
-*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Diagonal ultrapowers after a base and its middle points*, shared argument `witnessed-diagonal-ultrapowers#scalar-finiteness`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [witnessed-possibility-before-diagonal-ultrapowers](witnessed-possibility-before-diagonal-ultrapowers.html). From the group *Chains ending in an ultrapower, with diagonal values at the start*, shared argument `witnessed-diagonal-ultrapowers#scalar-finiteness`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 
 ## Sources

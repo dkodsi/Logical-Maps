@@ -406,7 +406,9 @@ rigid power</h2>
 <p>Let <span class="math inline">E</span> be the actual extension of an
 admitted relation of type <span class="math inline">\tau</span>. Define
 <span class="math inline">R_E</span> by</p>
-<p><span class="math display">(R_E)_w=w[E],</span></p>
+<p><span class="math display">
+(R_E)_w=w[E],
+</span></p>
 <p>where <span class="math inline">w</span> transports each component of
 an argument tuple. The set <span class="math inline">E</span> has a
 countable support; the same set supports <span
@@ -424,26 +426,17 @@ class="math inline">Y</span> there. This is weak inextensibility at
 every history. Hence <span class="math inline">R_E</span> is rigid.
 Applying this construction to the actual extension of every relation
 gives necessary Rigid Comprehension.</p>
-<p>Conversely a rigid relation with actual extension <span
-class="math inline">E</span> is <span class="math inline">R_E</span>, by
-uniqueness of rigid coextensions (mutual inclusion from persistence and
-inextensibility). If <span class="math inline">F=R_E</span> and a rigid
-<span class="math inline">R_U</span> at history <span
-class="math inline">h</span> lies below <span class="math inline">h\cdot
-F</span>, then <span class="math inline">U\subseteq h[E]</span>. The set
-<span class="math inline">E&#39;=E\cap h^{-1}[U]</span> is supported
-since <span class="math inline">h</span> commutes with <span
-class="math inline">G</span>, and <span
-class="math inline">h[E&#39;]=U</span>. Hence <span
-class="math inline">R_{E&#39;}</span> is a rigid subrelation of <span
-class="math inline">F</span> and <span class="math inline">h\cdot
-R_{E&#39;}=R_U</span> as entire profiles. In the other direction every
-image of a current rigid subrelation of <span
-class="math inline">F</span> is a rigid subrelation of <span
-class="math inline">h\cdot F</span>. The property of being a rigid
-subrelation of <span class="math inline">F</span> therefore has at every
-history exactly the images of its actual extension. It is rigid by the
-same characterization, giving necessary Rigid Power.</p>
+<p>For the <a
+href="functional-choice-over-supported-stages.html#lifting-subrelations-by-their-current-extensions">inverse-image
+test</a>, let a weakly rigid relation at history <span
+class="math inline">h</span> lie below <span class="math inline">h\cdot
+R_E</span>, with current extension <span class="math inline">U\subseteq
+h[E]</span>. Since transport commutes with <span
+class="math inline">G</span>, supports of <span
+class="math inline">E</span> and <span class="math inline">U</span>
+together support <span class="math inline">E\cap h^{-1}[U]</span>. Both
+powers therefore hold at every word, even though suffix restriction can
+identify different source entities.</p>
 <h2 id="barcan-atoms-and-infinity">Barcan, atoms and infinity</h2>
 <p>Every arrow transport is onto at every type. It is identity on
 individuals. Given a relational entity <span
@@ -495,19 +488,31 @@ countably infinite alphabet, Intensional Choice holds necessarily at
 every type. With an uncountable alphabet, it already fails for a
 property of individuals. One propositional constant suffices for Logical
 Necessity in both cases.</p>
-<p>Suppose first that the alphabet is countable. Its set of finite words
-is countable. If <span class="math inline">F</span> is necessarily
-instantiated, use countable choice in the metatheory to select <span
-class="math inline">a_w\in F_w</span> at every word <span
-class="math inline">w</span>. At each word give <span
-class="math inline">Y</span> the extension <span
-class="math inline">\{a_w\}</span>. The union of countably many
-countable supports of the <span class="math inline">a_w</span> supports
-this entire profile, since the flips fix the words. Thus <span
-class="math inline">Y\le F</span> and <span class="math inline">Y</span>
-is necessarily uniquely instantiated. This works also for tuples, taking
-the union of the finitely many component supports. The argument applies
-at the unique object under every assignment.</p>
+<p>Here is the exact support criterion, working in ZFC. More generally,
+use any ideal of allowed sets of pair indices containing the finite sets
+and all profiles supported by some member of this ideal. Intensional
+Choice holds at all types exactly when the ideal is closed under unions
+indexed by the words. In one direction choose a member of each occupied
+row of a necessarily inhabited property and a support for it. Their
+union supports the entire profile of singleton rows, since the group
+fixes the words. This applies at every history.</p>
+<p>Conversely let <span class="math inline">S_w</span> be allowed
+supports, one for each word. At word <span class="math inline">w</span>
+request a predicate of individuals whose actual extension chooses
+exactly one individual from each pair indexed by <span
+class="math inline">S_w</span>. A constant profile with that extension
+and empty elsewhere on the other pairs has support <span
+class="math inline">S_w</span>. The request itself is flip invariant, so
+all those rows give a single necessarily inhabited property. A selector
+must have a support covering every <span class="math inline">S_w</span>,
+since each flip at an index in <span class="math inline">S_w</span>
+moves its unique answer there. This proves the criterion. The <a
+href="supported-source-with-two-projections.html">two projections</a>
+illustrate why the forward implication also needs each requested answer
+to admit a support.</p>
+<p>Countable supports are closed under the required unions for countably
+many words. Even with countably many words, finite supports on
+infinitely many pairs would fail the criterion.</p>
 <p>For an uncountable alphabet, index the pairs by <span
 class="math inline">i&lt;\omega_1</span>, write them as <span
 class="math inline">C_i</span>, and fix distinct letters <span

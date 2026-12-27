@@ -36,6 +36,12 @@ Pair every Cantor clopen with its relative complement, setting the old and Boole
 
 *Write-up: [diagonal-tails-with-maximalist-exits](diagonal-tails-with-maximalist-exits.html). From the group *Diagonal-tail cores with absorbing entrances*, shared argument `diagonal-tails-with-maximalist-exits#fixed-pair-selection`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The projection to the old point is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
 
 ## Sources
 

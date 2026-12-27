@@ -1,0 +1,584 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Injections between paired blocks</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Injections between paired blocks</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December
+2026.</p>
+<p>Evaluate first at the injection site <span
+class="math inline">D</span> and then at a one-way entrance <span
+class="math inline">O</span> to the same site. At <span
+class="math inline">D</span> a 5-necessity fails to be two-hat
+necessary. At <span class="math inline">O</span> this failure is
+possible even though every original proposition entails its
+ND-necessity. Both points have necessary McKinsey and Second-Order
+Analytic Necessitism.</p>
+<p>The distinction exploited below is between reversing a finite
+restriction and reversing it by arrows which themselves satisfy the
+requirements of an S5 operator. A block with one extra unpaired point
+separates these requirements.</p>
+<h2 id="the-injection-site">The injection site</h2>
+<p>Take a countable collection of blocks, one plain block <span
+class="math inline">A</span> and infinitely many marked blocks. Each
+contains countably infinitely many disjoint doublets, and each marked
+block additionally contains one singleton. Regard blocks and points as
+separate sorts of coordinates, with the block of a point specified.</p>
+<p>Let <span class="math inline">M</span> consist of injections on both
+sorts respecting incidence and <strong>reflecting</strong> doublethood:
+if two distinct image points form a doublet, their originals form a
+doublet. A doublet may be separated. Composition is written in traversal
+order, <span class="math inline">ab</span> meaning first <span
+class="math inline">a</span>, then <span class="math inline">b</span>.
+At the site <span class="math inline">D</span> take endomorphisms <span
+class="math inline">M</span> together with a two-sided zero.</p>
+<p>Use the group <span class="math inline">G</span> of structural
+permutations of the blocks and points (preserving doublets and
+singletons). It acts on <span class="math inline">M</span> by
+conjugation. Stabilizers of finite coordinate sets have finitely many
+orbits on tuples of any given finite length: the data are the equality,
+block, doublet and singleton patterns, including their incidences with
+the fixed coordinates and the plain block. This also follows by
+extending compatible finite patterns to permutations, completing any
+partially specified doublets first.</p>
+<h2 id="the-entrance-and-the-domains">The entrance and the domains</h2>
+<p>Add a site <span class="math inline">O</span> with just its identity
+endomorphism, one arrow <span class="math inline">z:O\to D</span>, and
+no arrow back. Every continuation of <span class="math inline">z</span>
+is <span class="math inline">z</span>. The group fixes <span
+class="math inline">z</span> and the zero at <span
+class="math inline">D</span>. For evaluation at <span
+class="math inline">D</span> take the
+<a class="xref" data-xref="coalesced-sum" href="../index.html#background/models/coalesced-sum">truncation</a>
+to that site.</p>
+<p>Here are the full domain specifications, in particular the
+restrictions on higher-order tests. Take <span
+class="math inline">e</span> singleton everywhere. Recursively, an
+object of type <span class="math inline">\bar\sigma t</span> at <span
+class="math inline">i</span> is a table <span
+class="math inline">F</span> giving, for every arrow <span
+class="math inline">a:i\to j</span>, a subset <span
+class="math inline">F_a</span> of the product of the argument domains at
+<span class="math inline">j</span>. For the empty tuple these are truth
+bits. Impose two conditions:</p>
+<ul>
+<li>On the <span class="math inline">M</span> coordinates, if present,
+the table depends only on the restriction of the injection to some
+finite set of block and point coordinates.</li>
+<li>The table has finite support under the diagonal <span
+class="math inline">G</span>-action, which transports both the arrow
+index and the argument tuple. That is, the pointwise stabilizer of some
+finite coordinate set fixes the table.</li>
+</ul>
+<p>There are no other restrictions. Restriction along <span
+class="math inline">a</span> is <span class="math inline">(F\cdot
+a)_b=F_{ab}</span>. For the first condition, after an injection <span
+class="math inline">a</span> use the image under <span
+class="math inline">a</span> of the old finite determining set. For the
+second, fix the old supports, the determining set and its image.
+Conjugating <span class="math inline">a</span> then leaves its
+restriction to the determining set unchanged, even after any common
+continuation. Restriction along a zero gives a table constant for each
+target site, with the old permutation support. Thus restrictions exist
+and compose literally.</p>
+<p>Apply <a
+href="free-choice-orbit.html#closure-and-interpretation-of-c">the
+external support argument</a>. Conjugation preserves incidence and
+reflection and carries a determining set to its translate. Agreement
+there persists after any common continuation, so gives equality of whole
+transports. This verifies the additional dependence condition for all
+abstracts, separately from the finite support condition. Interpret
+constants by coherent families, for example the empty relations and the
+unique individual.</p>
+<h2 id="the-modal-separation-at-d">The modal separation at <span
+class="math inline">D</span></h2>
+<p>Finite pin tests, requiring a nonzero injection to fix a given finite
+set of coordinates, are admitted propositions. So are the tests below
+involving a specified block, point or doublet. Set</p>
+<p><span class="math display">p(a)\quad\Longleftrightarrow\quad a\in
+M\text{ and }a(A)=A.</span></p>
+<p>We show <span class="math inline">\Box_5p</span>. Use the following
+elementary S5 consequences for any S5 operator <span
+class="math inline">X</span>: preservation of necessary implication,
+necessity of theorems at each restriction, and <span
+class="math inline">u\to X\neg X\neg u</span>. In particular if <span
+class="math inline">u</span> holds now, <span
+class="math inline">X</span> requires the proposition <span
+class="math inline">\neg X\neg u</span>. These laws apply also to the
+restricted operator at every arrow.</p>
+<p>First, for each doublet, <span class="math inline">X</span> requires
+its preservation by a nonzero arrow. Indeed pin its two points. After
+separation no continuation can restore both, by reflection of
+doublethood; nor can a zero restore them. Thus at such arrows the pin is
+<span class="math inline">X</span>-impossible. Apply the preceding S5
+observation and monotonicity.</p>
+<p>Next, <span class="math inline">X</span> requires each specified
+singleton to go to a singleton. Pin that point. If sent to a member of a
+doublet, any continuation restoring it must separate the latter doublet.
+By the first result at that restriction the pin is <span
+class="math inline">X</span>-impossible. Zeros again cannot restore it.
+Apply the same observation.</p>
+<p>Finally pin <span class="math inline">A</span>. If it goes to a
+marked block, restoring it requires sending that block’s singleton into
+the plain block, contrary to the second result at that restriction.
+Consequently <span class="math inline">X</span> requires <span
+class="math inline">p</span>. This argument uses individual pins, not an
+infinitary conjunction inside <span class="math inline">X</span>.</p>
+<p>In contrast <span class="math inline">\hat{\hat\Box}p</span> fails.
+Let <span class="math inline">q</span> be any current truth and choose a
+finite determining set <span class="math inline">S</span> for it on
+<span class="math inline">M</span>, including the blocks of its points
+and <span class="math inline">A</span>. Choose a marked block <span
+class="math inline">B</span> outside this set. Take <span
+class="math inline">a</span> interchanging <span
+class="math inline">A,B</span> on blocks, identical elsewhere, mapping
+the doublets of <span class="math inline">A</span> into doublets of
+<span class="math inline">B</span>. The reverse block injection on
+points can use a spare doublet for the singleton, with the remaining
+doublets injected into other doublets. Then <span
+class="math inline">p(a)</span> is false.</p>
+<p>We claim <span class="math inline">\Diamond_{\ne}q</span> at <span
+class="math inline">a</span>. For any truth <span
+class="math inline">r</span> there, let <span
+class="math inline">T</span> be a finite determining set for <span
+class="math inline">r</span> on <span class="math inline">M</span>. We
+can choose <span class="math inline">b</span> interchanging <span
+class="math inline">B,A</span> such that <span
+class="math inline">ab</span> fixes <span class="math inline">S</span>,
+and <span class="math inline">b</span> preserves every doublet, using
+one spare doublet of <span class="math inline">A</span> for the
+singleton of <span class="math inline">B</span>. Indeed the finitely
+prescribed reversals from <span class="math inline">a(S)</span> extend
+by mapping whole doublets, leaving infinitely many spare doublets. On
+other blocks use the identity. There is <span class="math inline">c\in
+M</span> with <span class="math inline">bc</span> fixing <span
+class="math inline">T</span>: reverse the finitely prescribed whole or
+partial doublets, and, if prescribed, return the image of the singleton
+to that singleton. In this last case its companion can be sent to a
+fresh doublet, separated from it. Complete all remaining injections
+using unused doublets. Thus <span class="math inline">r(bc)</span> and
+<span class="math inline">q(ab)</span> hold. This defeats every proposed
+witness <span class="math inline">r</span> to <span
+class="math inline">\Box_{\ne}\neg q</span> at <span
+class="math inline">a</span>, proving the claim. No true <span
+class="math inline">q</span> therefore witnesses the double hat.</p>
+<h2 id="entrance-and-settling-properties">Entrance and settling
+properties</h2>
+<p>Every proposition at <span class="math inline">D</span> settles along
+its zero: all further continuations give the same bit. At <span
+class="math inline">O</span> it settles along <span
+class="math inline">z</span>. Hence McKinsey holds at both sites:
+necessary possibility forces the settled bit to be true. At <span
+class="math inline">O</span> a truth either remains true on exit or can
+never be regained after being lost. The identity arrow consequently
+witnesses irrecoverability.</p>
+<p>Every proposition at <span class="math inline">O</span> entails its
+ND-necessity. At the identity use the test pinning that identity. At a
+zero image the incoming proposition is constant for each target site. If
+true at the current target, use the test of being a nonzero endomorphism
+there. Every prefix of a path satisfying this test is a nonzero
+endomorphism at the same site, where the incoming proposition is true.
+This proves the entailment at every arrow, not just the current truth
+condition. Since <span class="math inline">D</span> is accessible,
+necessary 5-to-two-hat fails at <span class="math inline">O</span>.</p>
+<h2 id="analysis-at-both-sites">Analysis at both sites</h2>
+<p>Call a table family constant by target if its coordinate at an arrow
+depends only on the target, with the same specified extension there
+regardless of source. Such families with finitely supported extensions
+are admitted and coherent. In particular every permutation-invariant
+local subset can be used as an extension, taking empty extensions at
+other targets if desired.</p>
+<p>At <span class="math inline">D</span>, every type with only
+individual arguments and truth output, including <span
+class="math inline">t</span>, has countably many objects. For fixed
+finite determining and permutation supports, the possible restrictions
+of injections to the determining set have only finitely many orbits
+under the stabilizer after also fixing the determining set. There are
+consequently only finitely many invariant truth assignments there, and a
+separate zero bit. Take the countable union over supports. At <span
+class="math inline">O</span> these types are finite. The individual type
+itself is singleton.</p>
+<p>None of these small types can carry a real number structure. Indeed
+for any proposed structure fix finite permutation supports for its data.
+Its standard successor iterates of zero form an admitted subset: they
+are fixed individually by the stabilizer, and the subset can be used as
+a constant-by-target extension. Induction therefore makes these all the
+numbers. Every external subset of them is now likewise admitted, so the
+representation of sets of numbers requires uncountably many reals,
+impossible in a countable domain. This argument does not presuppose full
+semantics for arbitrary subsets of the ambient type.</p>
+<p>Every other type admits continuum many coherent, pairwise necessarily
+distinct objects fixed by <span class="math inline">G</span>. To see
+this, the small truth-output types at <span class="math inline">D</span>
+already have infinitely many <span class="math inline">G</span>-orbits:
+pinning <span class="math inline">n</span> distinct marked blocks gives
+different orbits for different <span class="math inline">n</span>, as
+witnessed by permutations moving one unpinned block. Inductively, if an
+argument type has infinitely many orbits at <span
+class="math inline">D</span>, take arbitrary unions of a countably
+infinite selection of these orbits in that argument, ignoring the
+others. Use these invariant extensions at <span
+class="math inline">D</span> and empty extensions at <span
+class="math inline">O</span> in constant-by-target families. They remain
+distinct at both sites, since <span class="math inline">D</span> is
+reachable from both. This proves the assertion by type induction and
+supplies infinitely many orbits for its next application.</p>
+<p>Index such a continuum by the subsets of <span
+class="math inline">\mathbb N</span>. At each site every relation on
+these labels is invariant under <span class="math inline">G</span> and
+so gives a constant-by-target table. The property collecting all these
+tables of a fixed arity is invariant too. Transport carries each label
+and each table to its counterpart at the target. Thus both the relations
+and their powers have exactly the images required by the <a
+href="analytic-necessitism-instance-by-instance.html">carried structures
+lemma</a> (Lemma 1). This proves both analytic schemas at both sites,
+with the small types covered by the preceding exclusion.</p>
+<h2 id="a-separate-observation-about-returns">A separate observation
+about returns</h2>
+<p>The finite reversal argument also works if we add a zero for every
+ordered pair of sites. Keep <span class="math inline">1_O</span> and
+<span class="math inline">M</span> as the nonzero endomorphisms and take
+<span class="math inline">z</span> as the zero from <span
+class="math inline">O</span> to <span class="math inline">D</span>. A
+composite involving a zero is the zero of the appropriate source and
+target. This rule is associative. The added arrows are fixed by the
+group, and zero paths can never restore a pin. The same proof of the ND
+entailment at <span class="math inline">O</span> applies, since every
+prefix of a nonzero endomorphism is still a nonzero endomorphism. Now
+every site can reach <span class="math inline">O</span>. A closed
+sentence with coherent constants has its original truth value on return
+to <span class="math inline">O</span>, giving the entire Signature B
+schema. The McKinsey argument above uses the one-way category.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

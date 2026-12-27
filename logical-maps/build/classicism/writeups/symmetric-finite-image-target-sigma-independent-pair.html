@@ -364,6 +364,16 @@ so the domain of the type cannot be exhausted by finitely many steps
 from the empty property.</li>
 <li><strong>Boolean Completeness.</strong> Every property of entities of
 a relational type has a greatest lower bound in that type.</li>
+<li><strong>Infinity Schema (type e).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
+<li><strong>Axiom of Infinity (type t).</strong> There are not finitely
+many propositions. No finite cardinality holds of the universal
+property, so the domain of the type cannot be exhausted by finitely many
+steps from the empty property.</li>
+<li><strong>Infinity Schema (type t).</strong> There are arbitrarily
+many pairwise distinct entities of this fixed type; one sentence for
+each positive integer n.</li>
 <li><strong>Grz.</strong> The Grzegorczyk axiom: every truth could be
 true and necessarily impossible if false.</li>
 <li><strong>.2.</strong> The Geach axiom, or .2: whatever is possibly
@@ -393,6 +403,8 @@ second is.</li>
 <li><strong>¬ □.3.</strong> Necessarily, of any two propositions,
 necessarily the first is false unless settled true, or necessarily the
 second is.</li>
+<li><strong>¬ Finite Rigidity.</strong> Every rigid relation, including
+a proposition, is finite.</li>
 <li><strong>¬ Modal Freedom (signature Σ).</strong> For pure formulas P
 and Q with free variables among the disjoint tuples x and y, and
 distinct constants c and d of matching types, if P is possible at c and
@@ -402,6 +414,16 @@ sentence of the language of the fixed signature Sigma, if true, is
 necessary. A sentence schema, standing to No Pure Contingency as
 Possibility Maximalism (signature Σ) stands to Possibility Maximalism
 (pure).</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
+<li><strong>¬ Relational Choice.</strong> Every serial binary relation
+has a functional subrelation.</li>
+<li><strong>¬ Analytic Necessitism.</strong> If there could be a real
+number structure, there is a rigid one that is necessarily a real number
+structure: rigid numbers and reals, necessarily distinct, with rigid
+successor and membership. One sentence for each type <span
+class="math inline">\sigma</span>.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>A symmetric ideally-full model in the sense of Dorr’s draft
@@ -629,6 +651,105 @@ notes (proof of Proposition 40), nothing in the theorem uses a single
 object, pinning, separation, amalgamability and hulls all quantifying
 over arrows with a fixed target; the condition hull-conditions now says
 so.</p>
+<h3 id="holds-axiom-of-infinity-type-e-infinity-schema-type-e.">Holds
+Axiom of Infinity (type e), Infinity Schema (type e).</h3>
+<p>The Infinity schema at type <span class="math inline">e</span> holds,
+since for each <span class="math inline">n</span> there are <span
+class="math inline">n</span> different individuals at the evaluation
+object and identity is literal there. For the Axiom, let <span
+class="math inline">\Phi</span> be the entity of type <span
+class="math inline">(et)t</span> whose actual extension is the set of
+properties with finite actual extension. The domains contain what closed
+terms with parameters define, so there is an entity <span
+class="math inline">W:=\lambda Y\, .\,\forall X\, .\,YX\to\Phi X</span>,
+true of exactly the properties of properties that hold only of
+properties with finite actual extension. <span
+class="math inline">W</span> holds of <span class="math inline">\mathbf
+0_e</span>. If <span class="math inline">W</span> holds of <span
+class="math inline">Y</span> and <span
+class="math inline">\operatorname{Suc}_eY</span> holds of <span
+class="math inline">X</span>, then for some <span
+class="math inline">y</span> that has <span class="math inline">X</span>
+the property <span class="math inline">\lambda u\, .\,Xu\land u\ne
+y</span> has <span class="math inline">Y</span>, so its actual extension
+is finite; identity being literal, that of <span
+class="math inline">X</span> has just one member more; so <span
+class="math inline">W</span> holds of <span
+class="math inline">\operatorname{Suc}_eY</span>. Hence <span
+class="math inline">W</span> holds of every finite cardinality, and none
+holds of <span class="math inline">\lambda u\, .\,\top</span>, whose
+actual extension is infinite. Only the evaluation object is considered,
+so it does not matter how necessity is evaluated.</p>
+<p><em>General argument
+<code>arguments/axiom-of-infinity-infinitely-many-actual-individuals</code>.
+It requires that For <span class="math inline">\sigma=e</span> and <span
+class="math inline">\sigma=t</span>, identity at type <span
+class="math inline">\sigma</span> is literal at the evaluation object,
+and some entity of type <span class="math inline">(\sigma t)t</span>
+there has as its actual extension exactly the entities of type <span
+class="math inline">\sigma t</span> there whose actual extensions are
+finite: as when every set of tuples is an actual extension at the
+evaluation object, or every set of tuples with a support of the kind the
+model requires, finiteness being preserved by every symmetry. This is
+finite-extension-properties-everywhere at the evaluation object alone,
+and it does not matter whether the model is literally an action model.
+Here: Identity is literal, and the actual extensions at the evaluation
+object are the sets of tuples with a support of the kind described; the
+symmetries preserve finiteness, so the set of properties with finite
+actual extension is one of them. It requires that There are infinitely
+many individuals at the evaluation world. Here: The base is infinite. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-axiom-of-infinity-type-t-infinity-schema-type-t.">Holds
+Axiom of Infinity (type t), Infinity Schema (type t).</h3>
+<p>The Infinity schema at type <span class="math inline">t</span> holds,
+since for each <span class="math inline">n</span> there are <span
+class="math inline">n</span> different propositions at the evaluation
+object and identity is literal there. For the Axiom, let <span
+class="math inline">\Phi</span> be the entity of type <span
+class="math inline">(tt)t</span> whose actual extension is the set of
+properties with finite actual extension. The domains contain what closed
+terms with parameters define, so there is an entity <span
+class="math inline">W:=\lambda Y\, .\,\forall X\, .\,YX\to\Phi X</span>,
+true of exactly the properties of properties that hold only of
+properties with finite actual extension. <span
+class="math inline">W</span> holds of <span class="math inline">\mathbf
+0_t</span>. If <span class="math inline">W</span> holds of <span
+class="math inline">Y</span> and <span
+class="math inline">\operatorname{Suc}_tY</span> holds of <span
+class="math inline">X</span>, then for some <span
+class="math inline">y</span> that has <span class="math inline">X</span>
+the property <span class="math inline">\lambda u\, .\,Xu\land u\ne
+y</span> has <span class="math inline">Y</span>, so its actual extension
+is finite; identity being literal, that of <span
+class="math inline">X</span> has just one member more; so <span
+class="math inline">W</span> holds of <span
+class="math inline">\operatorname{Suc}_tY</span>. Hence <span
+class="math inline">W</span> holds of every finite cardinality, and none
+holds of <span class="math inline">\lambda u\, .\,\top</span>, whose
+actual extension is infinite. Only the evaluation object is considered,
+so it does not matter how necessity is evaluated.</p>
+<p><em>General argument
+<code>arguments/axiom-of-infinity-infinitely-many-actual-propositions</code>.
+It requires that For <span class="math inline">\sigma=e</span> and <span
+class="math inline">\sigma=t</span>, identity at type <span
+class="math inline">\sigma</span> is literal at the evaluation object,
+and some entity of type <span class="math inline">(\sigma t)t</span>
+there has as its actual extension exactly the entities of type <span
+class="math inline">\sigma t</span> there whose actual extensions are
+finite: as when every set of tuples is an actual extension at the
+evaluation object, or every set of tuples with a support of the kind the
+model requires, finiteness being preserved by every symmetry. This is
+finite-extension-properties-everywhere at the evaluation object alone,
+and it does not matter whether the model is literally an action model.
+Here: Identity is literal, and the actual extensions at the evaluation
+object are the sets of tuples with a support of the kind described; the
+symmetries preserve finiteness, so the set of properties with finite
+actual extension is one of them. It requires that There are infinitely
+many propositions at the evaluation world. Here: For each pair of
+numbers <span class="math inline">x,y</span> there is the proposition
+true at the entrances that send <span class="math inline">x</span> and
+<span class="math inline">y</span> to the same number. By Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-grz.-1">Holds Grz.</h3>
 <p>Let <span class="math inline">p</span> be true, pinned down by the
 finite set <span class="math inline">N</span>, and let <span
@@ -748,6 +869,123 @@ h^{\prime}</span> for some arrows <span
 class="math inline">m,m^{\prime}</span>. Here: At both objects every
 arrow leads to a constant map into the second object. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-09.</em></p>
+<h3 id="fails-finite-rigidity.">Fails Finite Rigidity.</h3>
+<p>The argument
+<a class="xref" data-xref="finite-rigidity-pinned-size-classes" data-default="1" href="../index.html#argument/finite-rigidity-pinned-size-classes">finite-rigidity-pinned-size-classes</a>
+with propositions in place of individuals, which needs only infinitely
+many propositions and so applies with a single individual. Call an
+intension <em>codomain-constant</em> if its value at an arrow depends
+only on the arrow’s codomain; transport keeps an entity
+codomain-constant with the same values, and a codomain-constant entity
+whose values are closed under the symmetries is in the domain. Let <span
+class="math inline">V</span> be the evaluation object. Transport by a
+symmetry <span class="math inline">g</span> of <span
+class="math inline">V</span> is a bijection of each domain at <span
+class="math inline">V</span>, <span class="math inline">g^{-1}</span>
+undoing it. For a set <span class="math inline">S</span> of <span
+class="math inline">n</span> propositions at <span
+class="math inline">V</span>, the disjunction <span
+class="math inline">D_S</span> of their haecceities has extension <span
+class="math inline">S</span> at <span class="math inline">1_V</span>,
+identity being literal there; its transport by <span
+class="math inline">g</span> has extension <span
+class="math inline">(D_S)_g</span>, which is the image of <span
+class="math inline">S</span> under transport by <span
+class="math inline">g</span> (a symmetric entity has <span
+class="math inline">Y_{g}=g\cdot Y_{1}</span>), again of size <span
+class="math inline">n</span>. So the <span
+class="math inline">D_S</span> with <span
+class="math inline">|S|=n</span>, for different <span
+class="math inline">n</span>, lie in different orbits of <span
+class="math inline">G_V</span> on entities of type <span
+class="math inline">tt</span>, and since there are infinitely many
+propositions there are such <span class="math inline">S</span> of every
+finite size. For a set <span class="math inline">A</span> of positive
+integers let <span class="math inline">Y_A</span> be the
+codomain-constant intension of type <span
+class="math inline">(tt)t</span> whose value at an arrow into <span
+class="math inline">V</span> is the union of the <span
+class="math inline">G_V</span>-orbits of the <span
+class="math inline">D_S</span> with <span class="math inline">|S|\in
+A</span>, and <span class="math inline">\varnothing</span> at arrows
+into other objects: its values are closed under the symmetries, so it is
+in the domain, and the <span class="math inline">Y_A</span> are pairwise
+distinct. Let <span class="math inline">C</span> be the
+codomain-constant intension of type <span
+class="math inline">((tt)t)t</span> whose value at each arrow into <span
+class="math inline">U</span> is the set of codomain-constant entities of
+type <span class="math inline">(tt)t</span> in the domain at <span
+class="math inline">U</span>; each of these is fixed by every transport,
+so <span class="math inline">C</span>’s values are closed under the
+symmetries and <span class="math inline">C</span> is in the domain.
+<span class="math inline">C</span> is persistent, since transport keeps
+entities codomain-constant. It is inextensible: at a world <span
+class="math inline">k</span>, every member <span
+class="math inline">B</span> of <span class="math inline">C</span> at a
+later world <span class="math inline">mk</span> is <span
+class="math inline">(mk)\cdot Y</span> for the codomain-constant <span
+class="math inline">Y</span> at <span class="math inline">V</span> with
+<span class="math inline">B</span>’s values at the codomains reachable
+from <span class="math inline">mk</span>’s codomain and <span
+class="math inline">\varnothing</span> elsewhere (in the domain, as
+<span class="math inline">B</span>’s values are closed under the
+symmetries), and <span class="math inline">k\cdot Y</span> is a member
+of <span class="math inline">C</span> at <span
+class="math inline">k</span>; so a tester necessarily true at <span
+class="math inline">k</span> of the members of <span
+class="math inline">C</span> there is true at <span
+class="math inline">mk</span> of <span class="math inline">B</span>. So
+<span class="math inline">C</span> is rigid, with the infinitely many
+members <span class="math inline">Y_A</span> at <span
+class="math inline">V</span>. It is not
+<a class="xref" data-xref="finite-relations" href="../index.html#background/arithmetic/finite-relations">finite</a>
+in the model: the codomain-constant intension true at each arrow of the
+cardinalities that hold, at the identity of its codomain, only of
+relations with finite extension there has values closed under the
+symmetries (transport by a symmetry carries a symmetric relation’s
+extension at the identity bijectively onto that of its transport) and so
+is in the domain; it holds of <span class="math inline">\mathbf 0</span>
+and, identity being literal at <span class="math inline">1_V</span>, is
+closed under successor there, so a finite cardinality holding of <span
+class="math inline">C</span> would give <span
+class="math inline">C</span> a finite extension. So Finite Rigidity
+fails at type <span class="math inline">((tt)t)t</span>. No choice is
+used. In a model without symmetries this is
+<a class="xref" data-xref="finite-rigidity-codomain-constants-propositions" data-default="1" href="../index.html#argument/finite-rigidity-codomain-constants-propositions">finite-rigidity-codomain-constants-propositions</a>
+one type higher; the point of the argument is that a symmetry
+requirement does not block it, since the symmetries preserve the sizes
+of finite extensions.</p>
+<p><em>General argument
+<code>arguments/finite-rigidity-invariant-proposition-classes</code>. It
+requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter).
+Write <span class="math inline">G_U</span> for the symmetry group of an
+object <span class="math inline">U</span> (its identity alone in a model
+without symmetries), a group of arrows <span class="math inline">U\to
+U</span> acting on the domains at <span class="math inline">U</span> by
+transport. At every object reachable from the evaluation point the
+domain of each relational type holds every intension whose value at an
+arrow depends only on the arrow’s codomain <span
+class="math inline">U</span> and is a set of tuples of entities at <span
+class="math inline">U</span> closed under transport by <span
+class="math inline">G_U</span>; and identity at every type is literal at
+the identity arrow of the evaluation object. Here: Every pinning ideal
+contains <span class="math inline">\varnothing</span>, and an intension
+whose value at an arrow depends only on the arrow’s codomain is pinned
+down by <span class="math inline">\varnothing</span>; if its value at
+each arrow into <span class="math inline">U</span> is closed under
+transport by <span class="math inline">G_U</span> it is symmetric, so it
+is in the domain at every object. The haecceity <span
+class="math inline">j\mapsto\{j\cdot x\}</span> of an entity of any type
+is symmetric and pinned down by the set pinning <span
+class="math inline">x</span>, and two entities are identical at an
+identity arrow only if equal, so identity is literal there. It requires
+that There are infinitely many propositions at the evaluation world.
+Here: For each pair of numbers <span class="math inline">x,y</span>
+there is the proposition true at the entrances that send <span
+class="math inline">x</span> and <span class="math inline">y</span> to
+the same number. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+12 December 2026.</em></p>
 <h3
 id="holds-independence-signature-σ.-fails-modal-freedom-signature-σ-no-contingency-signature-σ.">Holds
 Independence (signature Σ). Fails Modal Freedom (signature Σ), No
@@ -831,6 +1069,161 @@ class="math inline">t</span>), denoting propositions <span
 class="math inline">p,q</span> that meet the conditions of
 independent-pair. Here: This is the interpretation. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-02.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: Fix a point <span class="math inline">a</span>. At an arrow <span
+class="math inline">h</span> let <span class="math inline">F</span> hold
+of the propositions that <span class="math inline">h(a)</span> and <span
+class="math inline">y</span> have the same image, for <span
+class="math inline">y\ne h(a)</span>. Given <span
+class="math inline">N</span>, let <span class="math inline">h</span> be
+an entrance to the second object that sends all of <span
+class="math inline">N</span> and <span class="math inline">a</span> to
+one point <span class="math inline">p</span>. Every <span
+class="math inline">y\ne p</span> is moved by a permutation that fixes
+<span class="math inline">p</span>, and the propositions for different
+<span class="math inline">y</span> differ, since every function with
+finite image is a loop there. By Claude Opus 5.5 (Anthropic), prompted
+by Cian Dorr, in a trawl for cheaply settled verdicts; checked by Claude
+Opus 5.5 (Anthropic), prompted by Cian Dorr; this formulation, Claude
+Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
+<h3 id="fails-relational-choice.">Fails Relational Choice.</h3>
+<p>Suppose <span class="math inline">S</span> is a functional
+subrelation of <span class="math inline">U</span> at the evaluation
+object. Take the <span class="math inline">x</span> that the condition
+gives for <span class="math inline">S</span>. Since <span
+class="math inline">S</span> is functional, it relates <span
+class="math inline">x</span> to exactly one <span
+class="math inline">y</span>, and <span class="math inline">U</span>
+relates <span class="math inline">x</span> to <span
+class="math inline">y</span>, as <span class="math inline">S</span> is a
+subrelation of <span class="math inline">U</span>. Let <span
+class="math inline">\pi</span> be the permutation given for this <span
+class="math inline">y</span>. It preserves the extension of <span
+class="math inline">S</span> and fixes <span
+class="math inline">x</span>, so <span class="math inline">S</span> also
+relates <span class="math inline">x</span> to <span
+class="math inline">\pi y</span>, and <span class="math inline">\pi y\ne
+y</span>. So <span class="math inline">S</span> is not functional. But
+<span class="math inline">U</span> is serial, so Relational Choice fails
+at the evaluation object for <span class="math inline">U</span>. In the
+first usual case, <span class="math inline">U</span> is <span
+class="math inline">\lambda Xy\, .\,Xy\lor\neg\exists z\, .\,Xz</span>,
+a closed term, and <span class="math inline">x</span> is defined from
+<span class="math inline">a</span> and <span
+class="math inline">b</span>, so both are in the domains of any model;
+<span class="math inline">\pi</span> comes from a symmetry of the model
+and exchanges <span class="math inline">a</span> and <span
+class="math inline">b</span>, and so fixes <span
+class="math inline">x</span>.</p>
+<p><em>General argument
+<code>arguments/relational-choice-movable-outputs</code>. It requires
+that There is an entity <span class="math inline">U</span> of some type
+<span class="math inline">\sigma\tau t</span> at the evaluation object
+that relates everything there to something, such that for every entity
+<span class="math inline">S</span> of that type some <span
+class="math inline">x</span> of type <span
+class="math inline">\sigma</span> has the following property: each <span
+class="math inline">y</span> to which <span class="math inline">U</span>
+relates <span class="math inline">x</span> is sent to something else by
+some permutation <span class="math inline">\pi</span> of the domains
+that fixes <span class="math inline">x</span> and preserves the
+extension of <span class="math inline">S</span> there. (Two usual cases.
+If two distinct entities <span class="math inline">a</span> and <span
+class="math inline">b</span> of one type are exchanged by a symmetry of
+the model (an arrow, or a member of an external group) that preserves
+the extension of <span class="math inline">S</span>, let <span
+class="math inline">U</span> relate a property <span
+class="math inline">X</span> to its instances, or to everything if it
+has none, and let <span class="math inline">x</span> be <span
+class="math inline">\lambda z(z=a\lor z=b)</span>, which such a symmetry
+fixes because it is defined from <span class="math inline">a</span> and
+<span class="math inline">b</span> symmetrically. And if <span
+class="math inline">S</span> is always fixed by the symmetries that fix
+some small set, it is enough that some <span
+class="math inline">\pi</span> among these fixes <span
+class="math inline">x</span> and moves <span
+class="math inline">y</span>.) Here: Let the finite set <span
+class="math inline">N</span> pin <span class="math inline">S</span>
+down, take points <span class="math inline">a,b,c</span> outside it, and
+exchange <span class="math inline">a</span> and <span
+class="math inline">b</span>. This moves the proposition that <span
+class="math inline">c</span> and <span class="math inline">a</span> have
+the same image to the one that <span class="math inline">c</span> and
+<span class="math inline">b</span> have. The two differ, since every
+function is an arrow to the second object. By Claude Fable 5.1
+(Anthropic), prompted by Cian Dorr, after Cian Dorr’s observation that a
+choice over the individuals cannot be finitely pinned down; this
+formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="holds-mckinsey.">Holds McKinsey.</h3>
 <p>The worlds after <span class="math inline">h</span> are its images
 <span class="math inline">g\circ h</span> under symmetries, and a
@@ -864,6 +1257,55 @@ propositions are symmetric and some arrow out of it is a dead end up to
 symmetry, as in symmetric-dead-end. Here: At both objects, a constant
 map into the second object. By Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr, 2026-12-09.</em></p>
+<h3 id="fails-analytic-necessitism.">Fails Analytic Necessitism.</h3>
+<p>The instance of Analytic Necessitism at type <span
+class="math inline">t</span> fails wherever McKinsey holds. Its
+antecedent is true by the condition. Suppose its consequent were true.
+Then there are propositions <span
+class="math inline">p_1,p_2,p_3</span>, for instance three of the
+numbers of the structure, that are necessarily pairwise distinct. Call a
+proposition <em>settled</em> when it is necessary or its negation is.
+Two of three settled propositions are both necessary or both impossible,
+and so identical by Intensionality; hence, necessarily, at least one of
+<span class="math inline">p_1,p_2,p_3</span> is not settled. Let <span
+class="math inline">r</span> be the proposition that the first of them
+that is not settled is true, that is, the disjunction of: <span
+class="math inline">p_1</span> is not settled and is true; <span
+class="math inline">p_1</span> is settled, and <span
+class="math inline">p_2</span> is not settled and is true; <span
+class="math inline">p_1</span> and <span class="math inline">p_2</span>
+are settled, and <span class="math inline">p_3</span> is not settled and
+is true. By the S4 principle what is settled is necessarily settled, so
+the position of the first unsettled one never goes down along the
+accessibility relation; it is at most <span
+class="math inline">3</span>, so from every possibility a further one is
+possible after which it can no longer change. There let <span
+class="math inline">p_i</span> be the first unsettled one. Then <span
+class="math inline">p_i</span> and <span class="math inline">\neg
+p_i</span> are both possible, and in either case <span
+class="math inline">p_i</span> is still the first, so that <span
+class="math inline">r</span> is true in the one case and false in the
+other. So <span class="math inline">\Box\Diamond r</span> and <span
+class="math inline">\Box\Diamond\neg r</span>. By McKinsey the first
+gives <span class="math inline">\Diamond\Box r</span>, which contradicts
+the second. This is reasoning in C, from the unnecessitated principle,
+and holds in every model of C.</p>
+<p><em>General argument
+<code>arguments/analytic-necessitism-mckinsey</code>. It requires that
+At some object reachable from the evaluation point there is a real
+number structure at type <span class="math inline">t</span> (Background,
+Analysis): as when the model is extensionally full there and the sets of
+natural numbers inject into the propositions at that object. Here: At
+the second object the pinning sets include the whole base, so every set
+<span class="math inline">E</span> of tuples is an actual extension, of
+the entity with extension <span class="math inline">gE</span> at each
+permutation <span class="math inline">g</span> and the empty one at the
+other loops. For each set <span class="math inline">A</span> of positive
+numbers there is the proposition true at the loops whose image has just
+<span class="math inline">n</span> members for some <span
+class="math inline">n\in A</span>. By OpenAI Codex (GPT-6.2 Astra),
+prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
 <h2 id="notes">Notes</h2>
 <p>The original
 <a class="xref" data-xref="symmetric-two-object-unpinned" data-default="1" href="symmetric-two-object-unpinned.html">Symmetric

@@ -352,16 +352,19 @@ below it, at every world.</p>
 <p>Fix a relational type <span class="math inline">\sigma=\bar\sigma
 t</span> and write <span class="math inline">\bot</span> for <span
 class="math inline">\bot_\sigma</span>. Put</p>
-<p><span class="math display">\operatorname{Decides}(W):=\forall
-Y^\sigma\, .\,W\le Y\lor W\le\neg Y,</span></p>
+<p><span class="math display">
+\operatorname{Decides}(W):=\forall Y^\sigma\, .\,W\le Y\lor W\le\neg Y,
+</span></p>
 <p>so that <span class="math inline">\operatorname{SAtom}(W)</span> is
 <span
 class="math inline">W\ne\bot\land\Box\operatorname{Decides}(W)</span>
 (Background, strong and atoms). For a property <span
 class="math inline">R</span> of type <span class="math inline">\sigma
 t</span>, its <em>union</em> is</p>
-<p><span class="math display">\operatorname{Union}(R):=\lambda\bar x\,
-.\,\exists W^\sigma\, .\,RW\land W[\bar x].</span></p>
+<p><span class="math display">
+\operatorname{Union}(R):=\lambda\bar x\, .\,\exists W^\sigma\,
+.\,RW\land W[\bar x].
+</span></p>
 <p>Recall that a relation is rigid iff it is necessarily weakly rigid,
 and that <span class="math inline">X\le Y</span> means <span
 class="math inline">\Box\forall\bar x\, .\,X[\bar x]\to Y[\bar
@@ -373,9 +376,10 @@ class="math inline">\sigma t</span>.</em> By Rigid Comprehension there
 is a rigid <span class="math inline">A^{\sigma t}</span> coextensive
 with <span class="math inline">\lambda W\,
 .\,\operatorname{SAtom}(W)\lor W=\bot</span>. It satisfies</p>
-<p><span class="math display">\text{(a) }\Box A\bot,\qquad\text{(b)
-}A\le\operatorname{Decides},\qquad
-\text{(c) }\operatorname{Union}(A)=\top_\sigma .</span></p>
+<p><span class="math display">
+\text{(a) }\Box A\bot,\qquad\text{(b) }A\le\operatorname{Decides},\qquad
+\text{(c) }\operatorname{Union}(A)=\top_\sigma .
+</span></p>
 <p><em>Proof.</em> (a) <span class="math inline">A\bot</span> holds, and
 <span class="math inline">A</span> is persistent.</p>
 <ol start="2" type="a">
@@ -386,8 +390,9 @@ class="math inline">W=\bot</span>, and <span
 class="math inline">\operatorname{Decides}(\bot)</span> is a theorem.
 So</li>
 </ol>
-<p><span class="math display">\forall W\,
-.\,AW\to\Box\operatorname{Decides}(W),</span></p>
+<p><span class="math display">
+\forall W\, .\,AW\to\Box\operatorname{Decides}(W),
+</span></p>
 <p>and weak inextensibility of <span class="math inline">A</span> gives
 <span class="math inline">A\le\operatorname{Decides}</span>.</p>
 <ol start="3" type="a">
@@ -415,8 +420,9 @@ and can be necessitated.</p>
 satisfy (a) and (b).</em> For <span class="math inline">Y^\sigma</span>,
 the <em>cut</em> of <span class="math inline">A</span> at <span
 class="math inline">Y</span> is</p>
-<p><span class="math display">\operatorname{Cut}_Y:=\lambda W\,
-.\,AW\land W\le Y .</span></p>
+<p><span class="math display">
+\operatorname{Cut}_Y:=\lambda W\, .\,AW\land W\le Y .
+</span></p>
 <p>Then necessarily, for every <span class="math inline">Y</span>, <span
 class="math inline">\operatorname{Cut}_Y</span> is rigid.</p>
 <p><em>Proof.</em> We show that <span
@@ -431,14 +437,16 @@ the claim.</p>
 Y</span> gives <span class="math inline">\Box AW\land\Box(W\le
 Y)</span>.</p>
 <p><em>Weak inextensibility.</em> Suppose</p>
-<p><span class="math display">\forall W\,
-.\,\operatorname{Cut}_YW\to\Box ZW .</span></p>
+<p><span class="math display">
+\forall W\, .\,\operatorname{Cut}_YW\to\Box ZW .
+</span></p>
 <p>Since <span class="math inline">A\bot</span> and <span
 class="math inline">\bot\le Y</span>, <span
 class="math inline">\operatorname{Cut}_Y\bot</span>, so <span
 class="math inline">\Box Z\bot</span>. We show</p>
-<p><span class="math display">\forall W\,
-.\,AW\to\Box(\operatorname{Cut}_YW\to ZW).</span></p>
+<p><span class="math display">
+\forall W\, .\,AW\to\Box(\operatorname{Cut}_YW\to ZW).
+</span></p>
 <p>Let <span class="math inline">AW</span>. By (b), <span
 class="math inline">W\le Y</span> or <span class="math inline">W\le\neg
 Y</span>.</p>
@@ -456,8 +464,9 @@ class="math inline">\Box(\operatorname{Cut}_YW\to ZW)</span>.</li>
 <p>Weak inextensibility of <span class="math inline">A</span>, applied
 to <span class="math inline">\lambda W\, .\,\operatorname{Cut}_YW\to
 ZW</span>, gives</p>
-<p><span class="math display">A\le\lambda W\,
-.\,(\operatorname{Cut}_YW\to ZW),</span></p>
+<p><span class="math display">
+A\le\lambda W\, .\,(\operatorname{Cut}_YW\to ZW),
+</span></p>
 <p>and since <span class="math inline">\operatorname{Cut}_Y\le A</span>,
 <span class="math inline">\operatorname{Cut}_Y\le Z</span>. <span
 class="math inline">\square</span></p>
@@ -471,8 +480,9 @@ class="math inline">\bot</span>.</p>
 entity is the union of its cut</h2>
 <p><em>Let <span class="math inline">A^{\sigma t}</span> be rigid and
 satisfy (a), (b) and (c).</em> Then</p>
-<p><span class="math display">\Box\forall Y^\sigma\,
-.\,Y=\operatorname{Union}(\operatorname{Cut}_Y).</span></p>
+<p><span class="math display">
+\Box\forall Y^\sigma\, .\,Y=\operatorname{Union}(\operatorname{Cut}_Y).
+</span></p>
 <p><em>Proof.</em> <span
 class="math inline">\operatorname{Union}(\operatorname{Cut}_Y)\le
 Y</span>, since <span class="math inline">\exists W\, .\,AW\land W\le
@@ -503,8 +513,9 @@ class="math inline">R:=\operatorname{Cut}_Y</span>, which is rigid
 class="math inline">Y=\operatorname{Union}(R)</span> (Lemma 3).</p>
 <p>Suppose every instance of <span class="math inline">R</span> were
 <span class="math inline">\bot</span>. Then</p>
-<p><span class="math display">\forall W\,
-.\,RW\to\Box(W=\bot),</span></p>
+<p><span class="math display">
+\forall W\, .\,RW\to\Box(W=\bot),
+</span></p>
 <p>so by weak inextensibility of <span class="math inline">R</span>,
 <span class="math inline">R\le\lambda W\, .\,W=\bot</span>, hence <span
 class="math inline">\operatorname{Union}(R)\le\bot</span> and <span

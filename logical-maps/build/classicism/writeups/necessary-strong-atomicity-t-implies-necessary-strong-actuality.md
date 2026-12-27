@@ -12,11 +12,7 @@
 
 ## Proof
 
-The implication from Strong Atomicity (type $t$) to Strong Actuality is a theorem of C between closed sentences (the type-$t$ principle has no type parameters); necessitate it and distribute by K.
-
-## Notes
-
-The boxed form of [[strong-atomicity-t-implies-strong-actuality]].
+The necessitated version of [[strong-atomicity-t-implies-strong-actuality]].
 
 ## Sources
 

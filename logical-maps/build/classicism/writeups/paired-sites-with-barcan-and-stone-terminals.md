@@ -4,9 +4,9 @@
 
 ## Package
 
-- **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
 - **Atoms are strong atoms.** At each relational type, every atom is a strong atom: it necessarily entails every entity of the type or its negation.
+- **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **Possibility+ (signature Σ).** The Possibility+ schema for the fixed nonlogical signature Sigma: for a formula P of L(Sigma) consistent with C(Sigma) whose free variables are the displayed individual variables, if those individuals are pairwise distinct and distinct from every individual denoted by a constant occurring in P, then P is possible. Include the empty tuple.
 - **Well-Ordering.** Every type, including e, is well-ordered by some relation.
 - **¬ Boolean Completeness (type t).** Every property of propositions has a greatest lower bound.
@@ -17,7 +17,7 @@
 
 ## Definition
 
-The core is built from paired [[words-and-coefficients|index points]], in the manner of Dorr's [[paired-individuals-two-object]]: at W the index points form countably many disjoint pairs and V adds one singleton block. The four core objects are the ordered pairs of members of {W, V}. A core arrow is a pair of functions on the corresponding sets of index points, each sending every block into a block (so a pair may collapse). Compose coordinatewise. Evaluate at (W, V), with a singleton in the second coordinate only. The index points only support relational tables; the individuals are those of the old components, and core arrows act identically on them. From every core object add [[loops-and-returns|absorbing]] [[roots-and-entrances|entrances]], with all their old continuations, as follows. Entrances to a Cantor space of copies of Dorr's pinned substitution root ([[coalesced-pinned-substitutions-root]]) for the signature, acting identically on its individuals. A relation has a [[terminals|locally constant section]] of whole old entities over the Cantor space. Also add, for each point of the Stone space of the product of the complete Boolean algebras chosen in the proofs, an entrance to the full one-world model with a single individual (a [[terminals|Stone catalogue]]); a relation has a locally constant section into the finite terminal type. There are no further entrances. A core relational value has an arbitrary table of [[core-and-stages|extensions at core arrows]] with a finite [[pins-and-supports|pin]] of source index points, together with its whole values at the entrances, all parts independent. Core transport precomposes the table and fixes the entrance values. Use one public proposition name, with its old interpretation, constant core extensions and constant values at the other entrances.
+The core is built from paired [[words-and-coefficients|index points]], in the manner of Dorr's [[paired-individuals-two-object]]: at W the index points form countably many disjoint pairs and V adds one singleton block. The four core objects are the ordered pairs of members of {W, V}. A core arrow is a pair of functions on the corresponding sets of index points, each sending every block into a block (so a pair may collapse). Compose coordinatewise. Evaluate at (W, V), with a singleton in the second coordinate only. The index points only support relational tables; the individuals are those of the old components, and core arrows act identically on them. From every core object add [[loops-and-returns|absorbing]] [[roots-and-entrances|entrances]], with all their old continuations, as follows. Entrances to a Cantor space of copies of Dorr's pinned substitution root ([[coalesced-pinned-substitutions-root]]) for the signature, acting identically on its individuals. A relation has a [[terminals|locally constant section]] of whole old entities over the Cantor space. Also add, for each point of the Stone space of the product of the complete Boolean algebras chosen in the proofs, an entrance to the full one-world model with a single individual (a [[terminals|Stone catalogue]]); a relation has a locally constant section into the finite terminal type. There are no further entrances. A core relational value has a table of [[core-and-stages|extensions at core arrows]] with a finite [[pins-and-supports|pin]] of source index points, together with its whole values at the entrances. Every such table is admitted, except that with the symmetric core it must also be equivariant under the symmetries of the target. Core transport precomposes the table and fixes the entrance values. At each copy of an old model a constant keeps its interpretation there, and its extension is the same at every core arrow. With the cores that are not symmetric there is one constant, of type $t$, and its value at any further entrances is constant.
 
 [[paired-sites-with-barcan]] with the Stone terminals of [[stone-terminals-paired-sites]] added.
 
@@ -25,23 +25,23 @@ The core is built from paired [[words-and-coefficients|index points]], in the ma
 
 ## Arguments
 
-### Holds BF.
-
-Reserve a fresh source doublet for each block in the target witness pin and invert its embedding without changing the tester pin. On an old copy use local Barcan there and lift the old witness with a constant section. The old entrance preserves eligible individual tuples and current fullness supplies representing well-orders.
-
-*Write-up: [paired-sites-with-barcan](paired-sites-with-barcan.html). Address: `paired-sites-with-barcan-and-stone-terminals#barcan-and-witnesses`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
-
-### Fails Boolean Completeness (type t).
-
-The paired-site modal guards vanish at every exit and their decisive returns use only core arrows. The old Cantor coordinate has a family of even cylinders with no least clopen upper section.
-
-*Write-up: [paired-sites-with-barcan](paired-sites-with-barcan.html). Address: `paired-sites-with-barcan-and-stone-terminals#modal-tests`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
-
 ### Holds Mathematical Possibilism, Atoms are strong atoms.
 
 Core extensions split on a fresh block and old sections on Cantor clopens. Every atom is a singleton terminal tuple on an isolated Stone point and transports to an atom or bottom. The separate Stone factor hosts all revised-small complete algebras and an atomless self-atom interval. Its size is chosen after bounding all old sections.
 
 *Write-up: [paired-sites-with-barcan](paired-sites-with-barcan.html). Address: `paired-sites-with-barcan-and-stone-terminals#stone-factor`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds BF.
+
+Lift each core witness by inverting an embedding on its pin. A constant section lifts an old witness after using Barcan at the old root.
+
+*Write-up: [paired-sites-with-barcan](paired-sites-with-barcan.html). From the group *Paired index points with absorbing entrances*, shared argument `paired-sites-with-absorbing-exits#cantor-lifts`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Fails Boolean Completeness (type t).
+
+Alternate disjoint clopen cylinders converging to one point. Local constancy at that point prevents a least upper section.
+
+*Write-up: [paired-sites-with-barcan](paired-sites-with-barcan.html). From the group *Paired index points with absorbing entrances*, shared argument `paired-sites-with-absorbing-exits#cantor-gap`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
 
 ### Holds Possibility+ (signature Σ).
 
@@ -72,6 +72,12 @@ Use the proposition true on exits and at targets with a second-coordinate single
 The isolated unit of the complete atomless regular-open Cantor algebra factor has no atom below it. Wherever it holds it is top at a full two-valued terminal, so it gives a nonzero self-atom interval without any atom below its unit.
 
 *Write-up: [stone-terminals-paired-sites](stone-terminals-paired-sites.html). From the group *Paired index points with absorbing entrances*, shared argument `paired-sites-with-absorbing-exits#terminal-self-atom`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
+
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: Each entrance to the old point, where Possibility+ (signature Σ) holds, is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

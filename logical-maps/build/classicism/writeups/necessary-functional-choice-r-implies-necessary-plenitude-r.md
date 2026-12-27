@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded implication from Functional Choice to Plenitude, a theorem of C, and apply K.
-
-## Notes
-
-The boxed form of [[functional-choice-r-implies-plenitude-r]].
+The necessitated version of [[functional-choice-r-implies-plenitude-r]].
 
 ## Sources
 

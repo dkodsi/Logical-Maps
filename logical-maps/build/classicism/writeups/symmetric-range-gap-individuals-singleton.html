@@ -378,6 +378,10 @@ necessary is necessarily possible.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
 not finitely many propositions.</li>
 <li><strong>No Pure Contingency.</strong> Each closed sentence of the
@@ -1061,16 +1065,17 @@ and <span class="math inline">g\circ h</span> is an arrow, and is pinned
 down by a finite set of individuals, its extension at an arrow depending
 only on the arrow’s values there. Here: The relational domains hold
 exactly the symmetric intensions pinned down by a finite set (Dorr,
-draft, Definitions 15–18). It requires that Write <span
-class="math inline">G_U</span> for the symmetry group of an object <span
-class="math inline">U</span> (its identity alone in a model without
-symmetries), a group of arrows <span class="math inline">U\to U</span>
-acting on the domains at <span class="math inline">U</span> by
-transport. At every object reachable from the evaluation point the
-domain of each relational type holds every intension whose value at an
-arrow depends only on the arrow’s codomain <span
-class="math inline">U</span> and is a set of tuples of entities at <span
-class="math inline">U</span> closed under transport by <span
+draft, Definitions 15–18). It requires that The model is an action
+model, its domains perhaps restricted, with tables compared exactly (not
+only up to a filter). Write <span class="math inline">G_U</span> for the
+symmetry group of an object <span class="math inline">U</span> (its
+identity alone in a model without symmetries), a group of arrows <span
+class="math inline">U\to U</span> acting on the domains at <span
+class="math inline">U</span> by transport. At every object reachable
+from the evaluation point the domain of each relational type holds every
+intension whose value at an arrow depends only on the arrow’s codomain
+<span class="math inline">U</span> and is a set of tuples of entities at
+<span class="math inline">U</span> closed under transport by <span
 class="math inline">G_U</span>; and identity at every type is literal at
 the identity arrow of the evaluation object. Here: Every pinning ideal
 contains <span class="math inline">\varnothing</span>, and an intension
@@ -1392,17 +1397,18 @@ class="math inline">m,m^{\prime}</span>. Here: Every constant map with
 value other than the distinguished individual omits it from its range,
 and <span class="math inline">c_v\circ h=c_v</span>. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-09.</em></p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -1414,12 +1420,17 @@ class="math inline">\{0\}</span>; no composite with an arrow omitting
 <span class="math inline">0</span> from its range is a permutation,
 since the other arrows fix <span class="math inline">0</span> and so
 cannot restore it to the range. By Claude Fable 5.1 (Anthropic),
-prompted by Cian Dorr, 2026-09-23.</em></p>
+prompted by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
 <h3 id="holds-axiom-of-infinity-type-t.-1">Holds □Axiom of Infinity
 (type t).</h3>
 <p>As for individuals (necessary-axiom-of-infinity-individuals), at type

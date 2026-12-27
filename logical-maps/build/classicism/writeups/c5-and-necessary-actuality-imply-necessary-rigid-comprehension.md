@@ -13,7 +13,7 @@
 
 ## Proof
 
-By 4, □ND gives □□ND. The proof of Proposition 2.10 ([[c5-and-actuality-imply-rigid-comprehension]]) derives each instance of Rigid Comprehension from □ND and an instance of Actuality; by necessitation and K it derives the boxed instance of Rigid Comprehension from □□ND and the boxed instance of Actuality.
+The necessitated version of [[c5-and-actuality-imply-rigid-comprehension]].
 
 ## Notes
 

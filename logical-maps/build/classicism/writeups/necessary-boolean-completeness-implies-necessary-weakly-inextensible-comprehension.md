@@ -12,7 +12,7 @@
 
 ## Proof
 
-The boxed form of [[boolean-completeness-r-implies-weakly-inextensible-comprehension-r]]. Its proof derives each instance of the conclusion in C from finitely many instances of the premises; necessitate the conditional and apply K.
+The necessitated version of [[boolean-completeness-r-implies-weakly-inextensible-comprehension-r]].
 
 ## Sources
 

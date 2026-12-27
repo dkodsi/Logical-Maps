@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[modal-dot-three-implies-modal-dot-two]] is a theorem of the modal logic, so it holds necessarily: necessitate it and distribute by K.
+The necessitated version of [[modal-dot-three-implies-modal-dot-two]].
 
 ## Sources
 

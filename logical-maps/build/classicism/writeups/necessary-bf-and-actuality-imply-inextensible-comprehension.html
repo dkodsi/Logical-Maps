@@ -339,9 +339,10 @@ Lean verification is recorded.</p>
 class="math inline">\bar\sigma t</span>, with <span
 class="math inline">Y[\bar z]</span> the left-nested application to the
 tuple <span class="math inline">\bar z</span>,</p>
-<p><span
-class="math display">\operatorname{Inextensible}(Y):=\Box\forall X\, .\,
-  (\forall\bar z\, .\,Y[\bar z]\to\Box X[\bar z])\to Y\le X,</span></p>
+<p><span class="math display">
+\operatorname{Inextensible}(Y):=\Box\forall X\, .\,
+  (\forall\bar z\, .\,Y[\bar z]\to\Box X[\bar z])\to Y\le X,
+</span></p>
 <p>where <span class="math inline">Y\le X</span> is <span
 class="math inline">\Box\forall\bar z\, .\,Y[\bar z]\to X[\bar
 z]</span>. Actuality is <span class="math inline">\exists p\,
@@ -350,8 +351,9 @@ class="math inline">w</span> for a witness.</p>
 <h2 id="the-witness">The witness</h2>
 <p>Fix <span class="math inline">F</span> of type <span
 class="math inline">\bar\sigma t</span> and put</p>
-<p><span class="math display">C:=\lambda\bar z\, .\,\Diamond(w\land
-F[\bar z]).</span></p>
+<p><span class="math display">
+C:=\lambda\bar z\, .\,\Diamond(w\land F[\bar z]).
+</span></p>
 <p><strong><span class="math inline">C</span> is coextensive with <span
 class="math inline">F</span>.</strong> If <span
 class="math inline">F[\bar z]</span>, then <span
@@ -386,11 +388,15 @@ at the types <span class="math inline">\bar\sigma</span> by abstracting
 <span class="math inline">\lambda\bar z\, .\,C[\bar z]\to X[\bar
 z]</span> and closing in <span class="math inline">X</span>. From 2 and
 <span class="math inline">\beta</span>,</p>
-<p><span class="math display">\beta\to\forall X\, .\,(\forall\bar z\,
-.\,C[\bar z]\to\Box X[\bar z])\to C\le X</span></p>
+<p><span class="math display">
+\beta\to\forall X\, .\,(\forall\bar z\, .\,C[\bar z]\to\Box X[\bar
+z])\to C\le X
+</span></p>
 <p>is a theorem of C. Necessitating it and applying K,</p>
-<p><span class="math display">\Box\beta\to\Box\forall X\,
-.\,(\forall\bar z\, .\,C[\bar z]\to\Box X[\bar z])\to C\le X,</span></p>
+<p><span class="math display">
+\Box\beta\to\Box\forall X\, .\,(\forall\bar z\, .\,C[\bar z]\to\Box
+X[\bar z])\to C\le X,
+</span></p>
 <p>and the consequent is <span
 class="math inline">\operatorname{Inextensible}(C)</span>. <span
 class="math inline">\Box\beta</span> is an instance of □BF (its type

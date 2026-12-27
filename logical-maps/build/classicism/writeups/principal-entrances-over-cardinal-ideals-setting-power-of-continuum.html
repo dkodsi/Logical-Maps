@@ -336,11 +336,13 @@ representations..
 </p>
 <h2 id="package">Package</h2>
 <ul>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>ND.</strong> Distinct things of any type are necessarily
+distinct.</li>
 <li><strong>Functional Choice.</strong> Every serial binary relation
 admits a selecting operation. Its output type is relational, as required
 by the type system.</li>
-<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
-relation that is necessarily a well-order of it.</li>
 <li><strong>Boolean Completeness.</strong> Every property of entities of
 a relational type has a greatest lower bound in that type.</li>
 <li><strong>□Countable Boolean Completeness.</strong> Necessarily, every
@@ -426,56 +428,69 @@ two-hat necessary is ND-necessary: the distinctness-preserving modality
 agrees with its hat.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Two kinds of
-<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stage</a>
-alternate:
-<a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">roots</a>,
+<p>Start with two kinds of
+<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stage</a>,
+<a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">roots</a>
 and <em>ordinary sites</em>, the targets of the principal
 <a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">entrances</a>
 from a root. A root relation has its actual extension and one
 independent extension at the site for each principal entrance, which
-that entrance evaluates; an <em>entrance address</em> is the proposition
-whose only true coordinate is its bit at one principal entrance. A site
-relation has its actual extension and a return coordinate, a sequence of
-entire root entities indexed by <span
-class="math inline">K=\lambda^+</span>, for the <span
-class="math inline">\lambda</span> given below, sequences agreeing
-outside at most <span class="math inline">\lambda</span> indices being
-identified. The returns are all the generic ultrapowers by the
-corresponding quotient of <span class="math inline">\mathcal
-P(K)</span>. An entrance also keeps the entire root entity, as the
-constant
+that entrance evaluates. In the rotation setting each such extension,
+and the actual extension at either kind of stage, is a table of
+extensions indexed by rotations, evaluated at the identity. Outside that
+setting an <em>entrance address</em> is the proposition whose only true
+coordinate is its bit at one principal entrance. A site relation has its
+actual extension and a return coordinate, a sequence of entire root
+entities indexed by <span class="math inline">K=\lambda^+</span>, for
+the <span class="math inline">\lambda</span> given below, sequences
+agreeing outside at most <span class="math inline">\lambda</span>
+indices being identified. The returns are all the generic ultrapowers by
+the corresponding quotient of <span class="math inline">\mathcal
+P(K)</span>. An ordinary entrance remembers the entire root entity in
+the return coordinate, by a constant
 <a class="xref" data-xref="reduced-returns" href="../index.html#background/models/reduced-returns">germ</a>
-of the site’s return coordinate. Use countably many principal entrances
-and singleton individuals, the one propositional name denoting an
-entrance address. Take <span class="math inline">\lambda</span> equal to
-the size of the powerset of the reals. Iterate along finite histories,
-starting from a countable ground structure with standard natural numbers
-(unless said otherwise, a countable elementary substructure of a
-sufficiently large regular <span class="math inline">H_\theta</span>),
-and evaluate at the initial root.</p>
-<p><em>A member of the group Principal entrances with ultrapower
-returns, which supplies this definition with the record’s settings, and
-the arguments marked as shared.</em></p>
+or a constant value. Use countably many principal entrances and
+singleton individuals, the one propositional name denoting an entrance
+address. Take <span class="math inline">\lambda</span> equal to the size
+of the powerset of the reals. Iterate along finite histories, starting
+from a countable ground structure with standard natural numbers (unless
+said otherwise, a countable elementary substructure of a sufficiently
+large regular <span class="math inline">H_\theta</span>), and evaluate
+at the initial root.</p>
+<p><em>A member of the group Principal entrances with reduced returns,
+which supplies this definition with the record’s settings, and the
+arguments marked as shared.</em></p>
 <h2 id="arguments">Arguments</h2>
 <h3
-id="holds-functional-choice-modal-well-ordering-boolean-completeness-countable-boolean-completeness-weak-rigid-comprehension-weakly-inextensible-comprehension.-fails-rigid-power-weakly-rigid-power-tame-rigidity-inextensible-comprehension-bf-type-t.">Holds
-Functional Choice, Modal Well-Ordering, Boolean Completeness, □Countable
-Boolean Completeness, Weak Rigid Comprehension, □Weakly Inextensible
-Comprehension. Fails Rigid Power, Weakly Rigid Power, Tame Rigidity,
-Inextensible Comprehension, BF (type t).</h3>
-<p>A set has a rigid exact-image representative up to size <span
-class="math inline">\lambda</span>. Above the cutoff a tester omitting a
-varying member at the low return eliminates every inextensible
-coextension. At the cutoff a new subset in the ultrapower gives a rigid
-subrelation missed by a second tester. Constant entrance tags give
-completely independent selector tables. Countable unions of null sets
-remain null at every ordinary site.</p>
+id="holds-modal-well-ordering-nd.-fails-rigid-power-weakly-rigid-power-tame-rigidity-inextensible-comprehension-bf-type-t.">Holds
+Modal Well-Ordering, ND. Fails Rigid Power, Weakly Rigid Power, Tame
+Rigidity, Inextensible Comprehension, BF (type t).</h3>
+<p>Entrances are injective and completed excursions from a root preserve
+distinctions and well-orders. A variable return tag refutes Barcan. For
+a field fixed pointwise under any rotations the cutoff argument applies
+unchanged. Above the cutoff an omitted tuple prevents inextensibility.
+At the cutoff the tester excludes a different rigid subrelation at each
+index.</p>
 <p><em>Write-up: <a
 href="principal-entrances-over-cardinal-ideals.html">principal-entrances-over-cardinal-ideals</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#cutoff</code>. By OpenAI Codex
-(GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#cutoff</code>. By OpenAI Codex
+(GPT-6.2 Astra) and GPT-6.3 Astra (OpenAI) in New R-to-T, prompted by
+Daniel Kodsi, 2026-12-25.</em></p>
+<h3
+id="holds-functional-choice-boolean-completeness-countable-boolean-completeness-weak-rigid-comprehension-weakly-inextensible-comprehension.">Holds
+Functional Choice, Boolean Completeness, □Countable Boolean
+Completeness, Weak Rigid Comprehension, □Weakly Inextensible
+Comprehension.</h3>
+<p>Independent rows give all root joins and weakly rigid
+representatives, while constant entrance tags distinguish the inputs of
+selectors. Countable unions of null sets remain null at every ordinary
+site.</p>
+<p><em>Write-up: <a
+href="principal-entrances-over-cardinal-ideals.html">principal-entrances-over-cardinal-ideals</a>.
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#unrotated-cutoff</code>. By OpenAI
+Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h3
 id="holds-truths-are-two-hat-necessary-self-atoms-are-atoms-mathematical-possibilism-axiom-of-infinity-type-t-independence-signature-σ-arithmetic-necessitism.-fails-potential-infinity-type-e-possibly-witnessed-possibility-strong-actuality-self-atomicity-type-t-self-atoms-are-strong-atoms-type-t-atomicity-type-t-two-hat-necessities-are-nd-necessary.">Holds
 □Truths are two-hat necessary, Self-atoms are atoms, Mathematical
@@ -492,10 +507,9 @@ guards two-hat necessity but fails ND-necessity. Every return is onto
 the internal naturals.</p>
 <p><em>Write-up: <a
 href="principal-entrances-over-cardinal-ideals.html">principal-entrances-over-cardinal-ideals</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#principal-addresses</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#principal-addresses</code>. By OpenAI
+Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h3 id="holds-atomicity-necessity-of-second-order-analysis.">Holds
 Atomicity, Necessity of Second-Order Analysis.</h3>
 <p>The root factors are full powersets. All actual extensions realize
@@ -503,25 +517,26 @@ their set model’s second-order analytical quantifiers, and every
 completed excursion is elementary.</p>
 <p><em>Write-up: <a
 href="principal-entrances-over-cardinal-ideals.html">principal-entrances-over-cardinal-ideals</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#elementary-stages</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#elementary-stages</code>. By OpenAI
+Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h3 id="holds-second-order-analytic-necessitism.">Holds Second-Order
 Analytic Necessitism.</h3>
 <p>Each family of canonical representatives of subsets of a finite
 product of real labels now lies within the rigidity bound.</p>
 <p><em>Write-up: <a
 href="principal-entrances-over-cardinal-ideals.html">principal-entrances-over-cardinal-ideals</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#higher-analysis</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#higher-analysis</code>. By OpenAI
+Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi</strong> — OpenAI Codex (GPT-6.2 Astra),
 prompted by Daniel Kodsi, principal entrances with generic returns and
 retractions over cardinal ideals, 27 November 2026.</li>
+<li><strong>Astra via Kodsi 25 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Cantor rotations on both sides of a return, 25
+December 2026.</li>
 </ul>
 <p class="cert">
 Record:

@@ -394,9 +394,10 @@ two pins.</p>
 <p>Let <span class="math inline">X</span> be an admitted family of
 relations, with pin <span class="math inline">N</span> enlarged as
 above. For each <span class="math inline">b</span> put <span
-class="math display">J_b=\bigcup_{F\in X_{1_W}} F_b.</span> A target
-symmetry <span class="math inline">g</span> fixing <span
-class="math inline">bN</span> satisfies <span
+class="math display">
+J_b=\bigcup_{F\in X_{1_W}} F_b.
+</span> A target symmetry <span class="math inline">g</span> fixing
+<span class="math inline">bN</span> satisfies <span
 class="math inline">gb=b\gamma</span> for a source symmetry <span
 class="math inline">\gamma</span> fixing <span
 class="math inline">N</span>. For the bijections with source <span
@@ -439,28 +440,74 @@ class="math inline">E</span> at either source. At <span
 class="math inline">O</span> the automorphism event is a true strong
 atom; its transports along automorphisms remain this atom, and all its
 other transports are bottom.</p>
-<p>Suppose <span class="math inline">Y</span> were an inextensible
-coextension of the universal property of individuals at <span
-class="math inline">E</span>. Its extension at every <span
-class="math inline">s:E\to E</span> is all of <span
-class="math inline">E</span>, by finite interpolation with permutations.
-Use the tester whose <span class="math inline">E</span> extensions are
-all individuals and whose <span class="math inline">O</span> extensions
-are the old individuals. It necessarily accepts every individual at
-<span class="math inline">E</span>. Weak inextensibility of <span
-class="math inline">Y</span> therefore excludes each <span
-class="math inline">d\in B</span> from the extension at the inclusion
-<span class="math inline">i:E\to O</span>. At <span
-class="math inline">O</span> fix such a <span
-class="math inline">d</span>. Every member of <span
-class="math inline">iY</span> is necessarily distinct from <span
-class="math inline">d</span> because every individual map is injective.
-For any <span class="math inline">m:O\to E</span>, the extension of
-<span class="math inline">Y</span> at <span
-class="math inline">mi</span> is all individuals, including <span
-class="math inline">m(d)</span>. This violates weak inextensibility of
-<span class="math inline">iY</span> with the tester <span
-class="math inline">x\ne d</span>.</p>
+<h2 id="missing-marker-lemma">Missing-marker lemma</h2>
+<p><em>Common formulation by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi, 25 December 2026. The individual case is the <a
+href="symmetric-old-new-individuals.html">corrected old-and-new
+argument</a>. The section case below is the argument of <a
+href="finite-support-sections-and-projection.html">Sections and
+projection</a>.</em></p>
+<p>Suppose <span
+class="math inline">V\xrightarrow{i}W\xrightarrow{m}D</span> are arrows
+in a table model where transport precomposes rows and entailment is
+rowwise inclusion. Say that a tester <span class="math inline">T</span>
+<strong>accepts</strong> a set <span class="math inline">A</span> of
+tuples at <span class="math inline">V</span> if <span
+class="math inline">f[A]\subseteq T_f</span> at every arrow out of <span
+class="math inline">V</span>.</p>
+<p><strong>Lemma.</strong> Let <span class="math inline">Y</span> be
+inextensible with current extension <span class="math inline">A</span>.
+Suppose each tuple outside a set <span class="math inline">L</span> at
+<span class="math inline">W</span> is excluded at <span
+class="math inline">i</span> by some admitted tester accepting <span
+class="math inline">A</span>. Then <span class="math display">
+Y_i\subseteq L,\qquad Y_{mi}\subseteq U_m
+</span> for every admitted tester <span class="math inline">U</span> at
+<span class="math inline">W</span> accepting <span
+class="math inline">Y_i</span>. In particular it suffices that <span
+class="math inline">U</span> accept <span
+class="math inline">L</span>.</p>
+<p>Indeed weak inextensibility gives the first inclusion one tester at a
+time, without any joint name for the tests. The leading box gives weak
+inextensibility again at <span class="math inline">i</span>, yielding
+the second inclusion since <span
+class="math inline">(iY)_m=Y_{mi}</span>.</p>
+<p><strong>Return.</strong> Suppose <span class="math inline">D=V</span>
+and <span class="math inline">mi</span> agrees on a pin of <span
+class="math inline">Y</span> with a symmetry preserving <span
+class="math inline">A</span>, with the same arrow label if required.
+Then <span class="math inline">Y_{mi}=A</span> by pinning and
+equivariance. A second tester excluding even one member of <span
+class="math inline">A</span> at <span class="math inline">m</span> gives
+a contradiction. Without a return, excluding a member of a prescribed
+row <span class="math inline">Y_{mi}</span> still disproves
+inextensibility of that particular <span
+class="math inline">Y</span>.</p>
+<p><strong>Section.</strong> If <span class="math inline">mi=1_V</span>,
+<span class="math inline">L=i[A]</span> and an admitted <span
+class="math inline">U</span> accepting <span
+class="math inline">Y_i</span> has <span
+class="math inline">U_m=m[Y_i]</span>, then <span
+class="math inline">A\subseteq m[Y_i]</span>. Since <span
+class="math inline">m</span> inverts <span class="math inline">i</span>
+on <span class="math inline">i[A]</span>, this forces <span
+class="math inline">Y_i=i[A]</span>.</p>
+<h3 id="application-to-old-and-new-individuals">Application to old and
+new individuals</h3>
+<p>Use the universal individual extension at <span
+class="math inline">E</span>, the inclusion <span
+class="math inline">i:E\to O</span> and any injection <span
+class="math inline">m:O\to E</span>. The first tester is full at <span
+class="math inline">E</span> and allows only old individuals at <span
+class="math inline">O</span>. It is empty-pinned and accepts every
+source individual. For <span class="math inline">d\in B</span> (the new
+individuals in this model), the second tester <span
+class="math inline">x\ne d</span> accepts every old individual by
+injectivity. It omits <span class="math inline">m(d)</span> on return.
+Yet <span class="math inline">mi</span> agrees on every finite pin with
+a permutation of <span class="math inline">E</span>. The lemma gives the
+failure of Inextensible Comprehension at <span
+class="math inline">E</span> with the base individuals.</p>
 <p>The all-type joins above, together with the inherited upper-point
 arguments, give the separation in the first paragraph. The earlier
 single-individual variant of the original model replaces each

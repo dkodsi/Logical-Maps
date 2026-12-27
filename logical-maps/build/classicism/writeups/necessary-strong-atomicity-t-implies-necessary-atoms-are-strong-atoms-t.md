@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded [[strong-atomicity-t-implies-atoms-are-strong-atoms-t]], a theorem of C between closed instances of its principles, and distribute by K.
-
-## Notes
-
-The boxed form of [[strong-atomicity-t-implies-atoms-are-strong-atoms-t]].
+The necessitated version of [[strong-atomicity-t-implies-atoms-are-strong-atoms-t]].
 
 ## Sources
 

@@ -384,6 +384,12 @@ and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
 to the d’s. With n = 0, no constant denotes a pure entity.</li>
 <li><strong>Finite Inextensibility.</strong> Every inextensible
 relation, including a proposition, is finite.</li>
+<li><strong>¬ □Countable Boolean Completeness (type t).</strong>
+Necessarily, every countable property of propositions has a least upper
+bound, with countability relative to a type <span
+class="math inline">\sigma</span> as in Countable Boolean Completeness
+(type t); one instance for each <span
+class="math inline">\sigma</span>.</li>
 <li><strong>¬ Tame Rigidity.</strong> Every weakly rigid relation,
 including a proposition, is rigid.</li>
 <li><strong>¬ Inextensible Comprehension.</strong> Every relation,
@@ -450,38 +456,68 @@ has an atom below it.</li>
 inextensible relation, including a proposition, is finite.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Two kinds of
-<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stage</a>
-alternate:
-<a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">roots</a>,
+<p>Start with two kinds of
+<a class="xref" data-xref="core-and-stages" href="../index.html#background/models/core-and-stages">stage</a>,
+<a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">roots</a>
 and <em>ordinary sites</em>, the targets of the principal
 <a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">entrances</a>
 from a root. A root relation has its actual extension and one
 independent extension at the site for each principal entrance, which
-that entrance evaluates; an <em>entrance address</em> is the proposition
-whose only true coordinate is its bit at one principal entrance. A site
-relation consists of its actual extension and a return coordinate, an
-internal sequence of entire root entities modulo one fixed nonprincipal
-ultrafilter on the naturals. The site returns to its unique internal
-ultrapower, carrying the distinguished ultrafilter by the elementary
-embedding. An entrance also keeps the entire root entity, as the
-constant
+that entrance evaluates. In the rotation setting each such extension,
+and the actual extension at either kind of stage, is a table of
+extensions indexed by rotations, evaluated at the identity. Outside that
+setting an <em>entrance address</em> is the proposition whose only true
+coordinate is its bit at one principal entrance. At an ordinary site the
+bottom return coordinate is an internal sequence of entire root entities
+modulo one fixed nonprincipal ultrafilter on the naturals. It gives a
+unique return to the ultrapower, carrying the ultrafilter by the
+elementary embedding. The only other coordinate is the actual extension
+unless the site has forecasts. An ordinary entrance remembers the entire
+root entity in the return coordinate, by a constant
 <a class="xref" data-xref="reduced-returns" href="../index.html#background/models/reduced-returns">germ</a>
-of the site’s return coordinate. Use the sequence with singleton
-individuals over a constructible ground. Also give each root relation a
-name for its extension in the extension adding the ground’s second
-uncountable ordinal many Cohen reals. The forcing entrance evaluates
-that name and retains the ground entity as its literal return. The one
-propositional name denotes an entrance address. Iterate along finite
-histories, starting from a countable ground structure with standard
-natural numbers (unless said otherwise, a countable elementary
-substructure of a sufficiently large regular <span
-class="math inline">H_\theta</span>), and evaluate at the initial
-root.</p>
-<p><em>A member of the group Principal entrances with ultrapower
-returns, which supplies this definition with the record’s settings, and
-the arguments marked as shared.</em></p>
+or a constant value. Use the sequence with singleton individuals over a
+constructible ground. Also give each root relation a name for its
+extension in the extension adding the ground’s second uncountable
+ordinal many Cohen reals. The forcing entrance evaluates that name and
+retains the ground entity as its literal return. The one propositional
+name denotes an entrance address. Iterate along finite histories,
+starting from a countable ground structure with standard natural numbers
+(unless said otherwise, a countable elementary substructure of a
+sufficiently large regular <span class="math inline">H_\theta</span>),
+and evaluate at the initial root.</p>
+<p><em>A member of the group Principal entrances with reduced returns,
+which supplies this definition with the record’s settings, and the
+arguments marked as shared.</em></p>
 <h2 id="arguments">Arguments</h2>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails □Countable
+Boolean Completeness (type t).</h3>
+<p>At an ordinary site work in the ground with scalar algebra <span
+class="math inline">2\times R_t^\omega/U</span>. Let <span
+class="math inline">a_n</span> be the root proposition supported just on
+ordinary entrance <span class="math inline">n</span>, false now with
+bottom Cohen coordinate. The <span class="math inline">a_n</span> are
+nonzero and pairwise disjoint. Take <span
+class="math inline">d_n=(0,[\mathrm{const}\ a_n]_U)</span>. The range
+and the graph sending <span class="math inline">d_n</span> to the <span
+class="math inline">n</span>th Frege numeral at <span
+class="math inline">t</span> are admitted actual tables with bottom
+return. The numerals count finite extensions by induction, and initial
+segments of this range distinguish them. If <span
+class="math inline">(b,[z_i]_U)</span> bounds the family above, take
+<span class="math inline">k(i)</span> largest <span
+class="math inline">m\le i</span> with <span class="math inline">a_n\le
+z_i</span> for all <span class="math inline">n\le m</span>, defaulting
+to zero. For every fixed <span class="math inline">m</span> this test
+succeeds on a <span class="math inline">U</span>-large set by finite
+intersection and nonprincipality. Thus <span
+class="math inline">(0,[a_{k(i)}]_U)</span> is nonzero, below the bound
+and disjoint from every <span class="math inline">d_n</span>. Removing
+it strictly lowers the bound. The principal entrance sees this failure
+of a join.</p>
+<p><em>Address:
+<code>principal-entrances-with-an-ultrafilter-return-setting-cohen#diagonal-in-the-site-ultrapower</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-24.</em></p>
 <h3
 id="holds-functional-choice-modal-well-ordering-boolean-completeness-gallin-extensional-comprehension-weak-rigid-comprehension-weakly-inextensible-comprehension.-fails-tame-rigidity-inextensible-comprehension-weak-rigid-comprehension-bf-type-t.">Holds
 Functional Choice, Modal Well-Ordering, Boolean Completeness, Gallin
@@ -490,19 +526,18 @@ Inextensible Comprehension. Fails Tame Rigidity, Inextensible
 Comprehension, □Weak Rigid Comprehension, BF (type t).</h3>
 <p>Root selections extend along the injective entrances. Coordinatewise
 unions give joins. Prescribing the exact high images of a given
-extension yields weak rigidity. For Gallin use instead the pullback of
-its elementary image along the unique low return, and the literal return
-at a forcing site. An internally infinite extension at the root produces
-a moving low tuple that defeats hereditary inextensibility. A diagonal
-extension at an ordinary site has no weakly rigid coextension because
-its forced low extension would consist of exactly the constant members
-of an infinite ground list.</p>
+extension yields weak rigidity. For Gallin pull back the elementary
+image along the ordinary return, or the original field along the forcing
+return. With forecasts first return along the prefixes. An internally
+infinite extension at the root produces a moving low tuple that defeats
+hereditary inextensibility. A diagonal extension at an ordinary site has
+no weakly rigid coextension because its forced low extension would
+consist of exactly the constant members of an infinite ground list.</p>
 <p><em>Write-up: <a
 href="principal-entrances-with-an-ultrafilter-return.html">principal-entrances-with-an-ultrafilter-return</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument
-<code>principal-entrances#root-comprehension-and-choice</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#root-comprehension-and-choice</code>.
+By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
 <h3
 id="holds-rigid-power.-fails-rigid-rigidity-weakly-rigid-weak-rigidity.">Holds
@@ -517,9 +552,9 @@ haecceity outside the image of every weakly rigid root relation, because
 their entrance tuples are all ground images.</p>
 <p><em>Write-up: <a
 href="principal-entrances-with-an-ultrafilter-return.html">principal-entrances-with-an-ultrafilter-return</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#unique-return-powers</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#unique-return-powers</code>. By
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
 <h3
 id="holds-strong-actuality-self-atoms-are-strong-atoms-truths-are-two-hat-necessary-necessity-of-arithmetic.-fails-atoms-are-self-atoms-type-t-self-atomicity-type-t-countable-boolean-completeness-two-hat-necessities-are-nd-necessary-arithmetic-necessitism-analytic-necessitism.">Holds
@@ -540,9 +575,9 @@ part of every real structure at a suitable infinite sort cannot be
 rigid.</p>
 <p><em>Write-up: <a
 href="principal-entrances-with-an-ultrafilter-return.html">principal-entrances-with-an-ultrafilter-return</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#hereditary-self-atoms</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#hereditary-self-atoms</code>. By
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
 <h3
 id="holds-mathematical-possibilism-axiom-of-infinity-type-t-independence-signature-σ.-fails-potential-infinity-type-e-possibly-witnessed-possibility-boolean-completeness-type-t.">Holds
@@ -559,9 +594,9 @@ moves under a permutation of ordinary sites and remains nonbottom
 through every excursion.</p>
 <p><em>Write-up: <a
 href="principal-entrances-with-an-ultrafilter-return.html">principal-entrances-with-an-ultrafilter-return</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#sequence-possibilism</code>.
-By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#sequence-possibilism</code>. By
+OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
 <h3
 id="fails-non-contingency-of-the-continuum-hypothesis-necessity-of-analysis-atomicity-type-t.">Fails
@@ -573,10 +608,9 @@ that every real is constructible. Both have real structures at the
 scalar sort.</p>
 <p><em>Write-up: <a
 href="principal-entrances-with-an-ultrafilter-return.html">principal-entrances-with-an-ultrafilter-return</a>.
-From the group </em>Principal entrances with ultrapower returns<em>,
-shared argument <code>principal-entrances#cohen-analysis</code>. By
-OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
-2026-11-27.</em></p>
+From the group </em>Principal entrances with reduced returns<em>, shared
+argument <code>principal-entrances#cohen-analysis</code>. By OpenAI
+Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.</em></p>
 <h3
 id="holds-finite-inextensibility.-fails-finite-inextensibility.">Holds
 Finite Inextensibility. Fails □Finite Inextensibility.</h3>
@@ -597,8 +631,8 @@ internal actual extension, among them a property of cardinalities true
 of just those that hold only of relations with finite extension, which
 refutes every finite count of the relation there. A site is an entrance
 from the root, so Finite Inextensibility is not necessary.</p>
-<p><em>From the group </em>Principal entrances with ultrapower
-returns<em>, shared argument
+<p><em>From the group </em>Principal entrances with reduced returns<em>,
+shared argument
 <code>principal-entrances#finite-inextensible-root-relations</code>. By
 Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.</em></p>
 <h2 id="sources">Sources</h2>
@@ -606,6 +640,9 @@ Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.</em></p>
 <li><strong>Codex via Kodsi</strong> — OpenAI Codex (GPT-6.2 Astra),
 prompted by Daniel Kodsi, the principal-entrance construction and its
 single-ultrafilter specialization, 27 November 2026.</li>
+<li><strong>Astra via Kodsi 25 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Principal entrances through every height, 25
+December 2026.</li>
 </ul>
 <p class="cert">
 Record:

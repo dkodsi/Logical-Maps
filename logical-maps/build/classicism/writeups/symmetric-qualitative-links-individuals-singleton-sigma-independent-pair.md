@@ -13,6 +13,7 @@
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
 - **Truths are ND-necessary.** Every truth is ND-necessary, that is, necessary under the distinctness-preserving modality.
+- **Vanishing Actuality.** There is an actual-world proposition that is, necessarily, impossible if false: a true proposition that entails every true proposition and that is true at every world from which it is possible.
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
 - **No Pure Contingency.** Each closed sentence of the pure language, if true, is necessary. This is a sentence schema, not a quantifier over propositions.
 - **¬ Self-atoms are atoms (type t).** Every self-atom is an atom.
@@ -125,13 +126,15 @@ Let $c,d$ denote $p,q$. A closed pure term denotes, relative to an arrow $h$, an
 
 *General argument `arguments/independent-pair`. It requires that There are propositions $p,q$ in the domain at the evaluation object such that (1) each is possible (nonempty) and they are jointly impossible ($p\cap q=\varnothing$ as sets of arrows); (2) some arrows $k,k'$ out of the evaluation object with a common target have $k\cdot p=k'\cdot p$ but $k\cdot q\ne k'\cdot q$; and (3) some arrows $l,l'$ out of the evaluation object with a common target have $l\cdot q=l'\cdot q$ but $l\cdot p\ne l'\cdot p$. Here $k\cdot p$ is transport, the proposition $\{j:j\circ k\in p\}$ at the target. Here: With $0,1$ the distinguished pair and $m$ another point: $p$ the symmetry group, the arrows with $h0\ne h1$, and $q:=\{h:h0=hm\}$, symmetric and pinned down by $\{0,m\}$, disjoint from $p$ since only collapsers are non-injective. By the draft's extension step (as for separable-collapses) there are collapsers $k$ merging $0,1,m$, $k'$ merging $0,1$ but not $m$, and $l'$ with $l'0=l'1=0$ and $l'm=m$. A composite with a collapser is one, so $k\cdot p=k'\cdot p=l'\cdot p=\varnothing$, while $1\in k\cdot q\setminus k'\cdot q$; and with $l:=1$, $l'\cdot q=\{j:j0=jm\}=q=l\cdot q$ while $l\cdot p=p\ne\varnothing$. It requires that Σ consists of exactly two propositional constants $c,d$ (type $t$), denoting propositions $p,q$ that meet the conditions of independent-pair. Here: This is the interpretation. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-02.*
 
-### Holds Truths are ND-necessary.
+### Holds Truths are ND-necessary, Vanishing Actuality.
 
-For a true $p$, $a\le p$, since $a$ entails every truth. Take $q:=a$ in the definition of $\Box_{\ne}p$: at a world in $a$, $p$ holds; at a world outside $a$, $\Diamond a$ fails. So every truth is $\Box_{\ne}$-necessary.
+Let $a$ be the proposition of the condition. It is true and entails every truth. No world outside $a$ sees a world in $a$, so $\Box(\Diamond a\to a)$. That is Vanishing Actuality. If $p$ is true, $a$ entails $p$, so $\Box(\Diamond a\to p)$, and $a$ witnesses that $p$ is ND-necessary.
 
-*General argument `arguments/nd-necessity-isolated-actual-world`. It requires that The actual-world proposition $a$ is in the domain and entails every truth, and no world outside $a$ sees a world in $a$. Here: The actual-world proposition is the symmetry group, pinned down by the distinguished pair; under a collapsing arrow $i$, a composite $k\circ i$ would have to be a permutation, and no composite with a map that collapses the distinguished pair is injective. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, 2026-09-23.*
+*General argument `arguments/nd-necessity-isolated-actual-world`. It requires that The actual-world proposition $a$ is in the domain and entails every truth, and no world outside $a$ sees a world in $a$. Here: The actual-world proposition is the symmetry group, pinned down by the distinguished pair; under a collapsing arrow $i$, a composite $k\circ i$ would have to be a permutation, and no composite with a map that collapses the distinguished pair is injective. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-09-23.*
 
 *Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* The finite-support, symmetric and full action models' copies (eight records) stated once for the topic; what varied, why no world outside the actual world sees back into it, is each record's reason for meeting actual-world-isolated.
+
+*Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr:* Clause for Vanishing Actuality added, and the proof stated so as to give both. The Lean proof covers only the first clause.
 
 ### Holds □Axiom of Infinity (type t).
 

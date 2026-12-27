@@ -85,6 +85,12 @@ Actual extensions admit the standard-numeral cut, and the Stone algebra gives in
 
 *Write-up: [stone-terminal-maximalist](stone-terminal-maximalist.html). From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#finite-terminal-carriers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
 
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The entrance to the point defined by the closed terms of the signature is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
 
 ## Sources
 

@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[weakly-rigid-power-implies-rigid-power]] is a C-proof of each instance of Rigid Power at $\bar\sigma t$ from the instances of Weakly Rigid Power at $\bar\sigma t$ and $(\bar\sigma t)t$. Necessitate the conditional and apply K with the boxed premise instances. Generalization over the admitted types is metalinguistic; no type quantifier is placed inside the box.
+The necessitated version of [[weakly-rigid-power-implies-rigid-power]].
 
 ## Sources
 

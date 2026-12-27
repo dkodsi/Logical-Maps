@@ -37,9 +37,9 @@
 
 ## Definition
 
-Two kinds of [[core-and-stages|stage]] alternate: [[roots-and-entrances|roots]], and *ordinary sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root relation has its actual extension and one independent extension at the site for each principal entrance, which that entrance evaluates; an *entrance address* is the proposition whose only true coordinate is its bit at one principal entrance. A site relation has its actual extension and a return coordinate, the germ of a sequence of entire root entities modulo finite differences. The [[loops-and-returns|returns]] are the generic ultrapowers for the finite ideal on the naturals. An entrance also keeps the entire root entity, as the constant [[reduced-returns|germ]] of the site's return coordinate. Use countably many principal entrances and singleton individuals. The one propositional name denotes an entrance address. Iterate along finite histories, starting from a countable ground structure with standard natural numbers (unless said otherwise, a countable elementary substructure of a sufficiently large regular $H_\theta$), and evaluate at the initial root.
+Start with two kinds of [[core-and-stages|stage]], [[roots-and-entrances|roots]] and *ordinary sites*, the targets of the principal [[roots-and-entrances|entrances]] from a root. A root relation has its actual extension and one independent extension at the site for each principal entrance, which that entrance evaluates. In the rotation setting each such extension, and the actual extension at either kind of stage, is a table of extensions indexed by rotations, evaluated at the identity. Outside that setting an *entrance address* is the proposition whose only true coordinate is its bit at one principal entrance. A site relation has its actual extension and a return coordinate, the germ of a sequence of entire root entities modulo finite differences. The [[loops-and-returns|returns]] are the generic ultrapowers for the finite ideal on the naturals. An ordinary entrance remembers the entire root entity in the return coordinate, by a constant [[reduced-returns|germ]] or a constant value. Use countably many principal entrances and singleton individuals. The one propositional name denotes an entrance address. Iterate along finite histories, starting from a countable ground structure with standard natural numbers (unless said otherwise, a countable elementary substructure of a sufficiently large regular $H_\theta$), and evaluate at the initial root.
 
-*A member of the group Principal entrances with ultrapower returns, which supplies this definition with the record's settings, and the arguments marked as shared.*
+*A member of the group Principal entrances with reduced returns, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
@@ -47,31 +47,31 @@ Two kinds of [[core-and-stages|stage]] alternate: [[roots-and-entrances|roots]],
 
 Coordinatewise unions give all local joins. Entrance tags distinguish the inputs of a ground selector. For an actual extension E, the relation with extensions at the entrances the images of E is weakly rigid. Every full excursion beginning at a root is elementary on old root parameters or returns them identically. At an ordinary site a tester can omit a moving tuple at the low return while necessarily accepting each present tuple with a constant return tag. Hence every inextensible root relation has internally finite extension. The finite-bound lemma supplies Rigid Power, but an infinite weakly rigid relation fails to be rigid. An ordinary site has scalars with nonconstant returns outside the entrance image.
 
-*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#complete-choice-root`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#complete-choice-root`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Self-atoms are atoms, □Truths are two-hat necessary, Necessity of Arithmetic. Fails Strong Actuality, Self-Atomicity (type t), Self-atoms are strong atoms (type t), □Self-atoms are atoms (type t), □Atomicity (type t), □Countable Boolean Completeness, Two-hat necessities are ND-necessary, Arithmetic Necessitism, Analytic Necessitism.
 
 Every root self-atom is a current-only singleton. Its nonzero constant germ splits at an ordinary site. A scalar confined to one entrance is an atom yet splits where instantiated. Low germs split on infinite subsets, and the scalar family indexed by the blocks of a partition of the naturals has no join modulo finite differences. The current root bit guards two-hat necessity because a current-only site guard cannot recur after departure. The infinite numerical carrier and the number part of any real structure cannot be rigid. Elementary paths and forcing preserve arithmetic.
 
-*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#atoms-and-scope`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#atoms-and-scope`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Atomicity, Necessity of Second-Order Analysis.
 
 All root algebras are products of full internal powersets, with singleton observations below every nonempty element. At both modes the full actual extensions interpret analysis in the underlying set model, and completed excursions preserve its sentences.
 
-*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#ordinary-stages`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#ordinary-stages`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Mathematical Possibilism, □Axiom of Infinity (type t), Independence (signature Σ). Fails Potential Infinity (type e), Possibly Witnessed Possibility.
 
 Singleton individuals bound the ordinal benchmark by finitely many tables. Current graphs supply a countably infinite power-closed subset of every infinite carrier. All small algebras are therefore finite, and each occurs below a finite union of ordinary entrance atoms. The named address moves under a pure symmetry and is never bottom.
 
-*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#sequence-of-entrances`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+*Write-up: [principal-entrances-with-generic-returns](principal-entrances-with-generic-returns.html). From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#sequence-of-entrances`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
 ### Holds Finite Inextensibility. Fails □Finite Inextensibility.
 
 Every inextensible root relation has internally finite extension, as the arguments for the root's comprehension verdicts show (write-ups [[principal-entrances-with-generic-returns]], "Local completeness, selection and weak rigidity", and [[principal-entrances-with-an-ultrafilter-return]], "Rigid bounds and Gallin comprehension"); so every inextensible relation is [[finite-relations|finite]] at the root. At a site, by contrast, a relation with any internal actual extension and bottom return is inextensible, its proper transports being bottom. Take an internally infinite actual extension, such as all the site's propositions: the site's domains hold a relation with each internal actual extension, among them a property of cardinalities true of just those that hold only of relations with finite extension, which refutes every finite count of the relation there. A site is an entrance from the root, so Finite Inextensibility is not necessary.
 
-*From the group *Principal entrances with ultrapower returns*, shared argument `principal-entrances#finite-inextensible-root-relations`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.*
+*From the group *Principal entrances with reduced returns*, shared argument `principal-entrances#finite-inextensible-root-relations`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.*
 
 
 ## Sources

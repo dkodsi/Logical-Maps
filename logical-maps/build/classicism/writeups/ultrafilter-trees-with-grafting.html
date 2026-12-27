@@ -1,0 +1,506 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ultrafilter columns and the canonical numbers</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Ultrafilter columns and the canonical numbers</h1></header><p>Two kinds of one-site construction separate arithmetic necessitism
+from, respectively, necessary Barcan with signature constancy and scalar
+Boolean completeness with Logical Necessity. The common device is to
+allow a different finite cardinality to be omitted in each of a family
+of ultrafilter columns. Agreement of whole extensions, rather than
+agreement separately at each fixed argument, makes the omission
+visible.</p>
+<p>These are the local tables of the <a
+href="iterated-ultrafilter-fronts.html#path-equations-and-labelled-branching">front
+construction</a>, with either unrestricted branching or one of two
+equations for paths with markers. Here is a direct verification on those
+tables.</p>
+<p>Fix a nonprincipal ultrafilter <span class="math inline">U</span> on
+<span class="math inline">\omega</span>. All constructions are in
+ZFC.</p>
+<h2 id="tables-and-the-interpretation-of-c">Tables and the
+interpretation of C</h2>
+<p>We give the common interpretation first. Each construction specifies
+a monoid <span class="math inline">M</span> with identity <span
+class="math inline">1</span> and a filter of large subsets of <span
+class="math inline">M</span>, every large set containing <span
+class="math inline">1</span>. Individuals form a singleton, with trivial
+shifts. Recursively, at a relational type <span
+class="math inline">\tau</span> let <span
+class="math inline">A_\tau</span> be the product of the already
+constructed argument domains, with the empty product for <span
+class="math inline">t</span>. A raw table is an arbitrary function</p>
+<p><span class="math display">P:M\longrightarrow\mathcal
+P(A_\tau).</span></p>
+<p>Identify two tables when the set of words at which their
+<strong>whole extensions</strong> agree is large. Write <span
+class="math inline">[P]</span> for a class. Its current extension is
+<span class="math inline">P(1)</span>. In particular every subset of the
+current argument domain is available as a current extension. Put <span
+class="math inline">P_s(v)=P(sv)</span>.</p>
+<p>The following condition, verified separately below, is important:</p>
+<p><span class="math display">[P]=[Q]\quad\Longrightarrow\quad
+\{s:[P_s]=[Q_s]\}\text{ is large}.\tag{1}</span></p>
+<p>Shifting is performed on representatives; it need not be a
+well-defined operation on classes at every individual word.</p>
+<p>By the <a
+href="iterated-ultrafilter-fronts.html#comprehension-and-truth-at-each-object">front
+interpretation</a>, abstraction on the profile at <span
+class="math inline">s</span> takes all tuples satisfying the formula
+with shifted parameter classes there. Condition (1) provides one
+comparison for the parameters that works for every bound tuple. Thus
+<span class="math inline">\Box p</span> holds when the truth set of a
+representative is large, and inclusion compares whole extensions by the
+same test. Pure sentences are constant. In the unrestricted branching
+case the broad-tree comparison coincides with front comparison. Indeed,
+mark bad nodes where a comparison fails, and repeatedly mark a parent if
+<span class="math inline">U</span>-many children are marked, taking
+unions at limits. Each marked node admits a well-founded front
+witnessing failure, by grafting at the step of marking. Unmarked nodes
+admit broad subtrees of agreement by always retaining the unmarked
+children. This proves the equivalence.</p>
+<h2 id="ultrafilter-trees">Ultrafilter trees</h2>
+<p>Take <span class="math inline">M=\omega^{&lt;\omega}</span> under
+concatenation. A set is large if it contains a prefix-closed tree <span
+class="math inline">T</span> containing the empty word such that</p>
+<p><span class="math display">\{n:s^\frown n\in T\}\in U\qquad(s\in
+T).</span></p>
+<p>These sets form a proper filter by finite intersection. If two tables
+agree on <span class="math inline">T</span>, then at each <span
+class="math inline">s\in T</span> their shifts agree on the tree of
+continuations of <span class="math inline">s</span> in <span
+class="math inline">T</span>. This proves (1).</p>
+<p>Interpret each relational constant by the everywhere-full table, and
+each individual constant by the unique individual. All these
+representatives are fixed by every shift. Consequently every closed
+signature sentence has a constant truth table, giving No Contingency for
+the signature and Signature B. For Converse Witnessed Possibility, if
+the existential closure of a pure formula is false, every assignment to
+its displayed variables makes it false. In particular the shifted
+constants make it false everywhere, precluding the stated
+possibility.</p>
+<p>We prove Barcan at an arbitrary type. Fix a representative <span
+class="math inline">X</span> of a current predicate and suppose <span
+class="math inline">\forall x\,\Box Xx</span>. Let</p>
+<p><span class="math display">B=\{s:X(s)\ne D\},</span></p>
+<p>where <span class="math inline">D</span> is the argument domain. If
+<span class="math inline">\Box\forall x\,Xx</span> fails, every
+admissible tree meets <span class="math inline">B</span>. It therefore
+meets the set <span class="math inline">B_0</span> of prefix-minimal
+elements of <span class="math inline">B</span>, by prefix closure.
+Choose <span class="math inline">b_s\in D\setminus X(s)</span> for <span
+class="math inline">s\in B_0</span>.</p>
+<p>For a relational argument type choose a representative of each <span
+class="math inline">b_s</span> and graft it onto the cone of words
+beginning with <span class="math inline">s</span>. These cones are
+disjoint because <span class="math inline">B_0</span> is an antichain.
+Fill all remaining entries arbitrarily. The resulting single raw
+argument <span class="math inline">a</span> satisfies <span
+class="math inline">[a_s]=b_s</span> for every <span
+class="math inline">s\in B_0</span>. For an individual argument the
+unique individual already works. Thus the truth set of <span
+class="math inline">Xa</span> misses <span
+class="math inline">B_0</span> and contains no admissible tree,
+contradicting <span class="math inline">\Box Xa</span>. This proves
+Barcan. Its universal closure is pure, so the same argument gives
+necessary Barcan at every type.</p>
+<h2 id="reset-columns">Reset columns</h2>
+<p>Take a set <span class="math inline">J</span> of markers with a
+distinct marker for every syntactic instance of Logical Necessity for
+the fixed signature and infinitely many spare markers. Write <span
+class="math inline">W=J^{&lt;\omega}</span>. Adjoin columns <span
+class="math inline">z_n</span> for <span
+class="math inline">n\in\omega</span>. Use either of the following
+multiplication laws, for <span class="math inline">a\in J</span>.</p>
+<ul>
+<li><strong>Reset.</strong> <span class="math inline">z_nz_m=z_n</span>
+and <span class="math inline">z_n a=a</span>. Retain all markers and the
+first column of the final block of columns, if any.</li>
+<li><strong>Stationary.</strong> <span
+class="math inline">z_nz_m=z_m</span> and <span class="math inline">z_n
+a=z_n</span>. Retain the markers preceding the first column and the last
+column, if any.</li>
+</ul>
+<p>In both cases the normal forms are <span class="math inline">w</span>
+and <span class="math inline">wz_n</span> for <span
+class="math inline">w\in W</span>. Reducing any subword first leaves the
+described output unchanged, so multiplication is associative. A large
+set contains all <span class="math inline">w</span> and, for each <span
+class="math inline">w</span>, contains <span
+class="math inline">wz_n</span> for <span
+class="math inline">U</span>-almost every <span
+class="math inline">n</span>.</p>
+<p>Equivalent tables have equivalent shifts at every <span
+class="math inline">w</span>. At <span class="math inline">wz_n</span>
+the same holds whenever their extensions at this particular entry agree.
+In the reset case any further column repeats the entry until a marker
+erases the column and resumes at <span class="math inline">w</span>. In
+the stationary case all further markers are absorbed. Each further
+column <span class="math inline">m</span> reads <span
+class="math inline">wz_m</span>, where agreement holds for a large set
+of <span class="math inline">m</span>. This proves (1) in both cases. In
+the latter case the residual has a constant table of ordinary rows and
+one unchanged germ at every word. This also gives the <a
+href="a-compressed-terminal-ultrapower.html#free-word-loops-and-stationary-germs">ultrapower
+presentation</a>.</p>
+<p>At scalar type a class is specified exactly by its bit at each <span
+class="math inline">w</span> and its <span
+class="math inline">U</span>-large bit in the columns after each <span
+class="math inline">w</span>. All such specifications occur, using
+constant columns for the second bits. Moreover inclusion is precisely
+coordinatewise inclusion, since <span class="math inline">U</span>
+decides every set of columns. Thus the scalar algebra is</p>
+<p><span class="math display">\mathcal P(W\times\{0,1\}).</span></p>
+<p>Every current family of scalars has its meet and join in this
+algebra. This proves Boolean Completeness at <span
+class="math inline">t</span> and, without restrictions on the counting
+type, Countable Boolean Completeness at <span
+class="math inline">t</span>.</p>
+<p>For Atomicity at every relational type, any nonzero record has either
+an occupied ordinary row or a column occupied on a large set of indices.
+In that coordinate alone choose one tuple per occupied entry and use
+empty rows everywhere else. This gives an atom. Indeed, intersect any
+proposed part with this table. The ultrafilter decides whether it
+retains the chosen singleton or discards it, and a single ordinary
+singleton needs no decision. This proves necessary Atomicity by
+purity.</p>
+<p>For Logical Necessity use the <a
+href="iterated-ultrafilter-fronts.html#logical-necessity">signature
+argument</a> with the singleton individual. A first marker <span
+class="math inline">a</span> identifies a copy of all normal forms by
+prefixing and the copies are disjoint. Each can therefore carry its own
+falsifying assignment for a failed universal closure. This also gives
+Converse Witnessed Possibility.</p>
+<h2 id="failure-of-rigidity-in-both-constructions">Failure of rigidity
+in both constructions</h2>
+<p>Apply the <a
+href="iterated-ultrafilter-fronts.html#the-numerical-counterexample">front
+omission test</a> at counting type <span class="math inline">t</span>.
+In the tree model place the omission at each one-letter word <span
+class="math inline">i</span>, in either column model at <span
+class="math inline">z_i</span>. Each fixed numeral passes necessarily
+but inclusion fails on every first column.</p>
+</body></html>

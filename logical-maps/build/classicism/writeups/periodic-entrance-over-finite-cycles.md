@@ -4,8 +4,6 @@
 
 ## Package
 
-- **□Grz.** Necessarily, every truth could be true and necessarily impossible if false.
-- **□McKinsey.** Necessarily, whatever is necessarily possible is possibly necessary.
 - **□Atoms are strong atoms.** Necessarily, at each relational type, every atom is a strong atom: it necessarily entails every entity of the type or its negation.
 - **□Self-atoms are strong atoms.** Necessarily, at each relational type, every self-atom is a strong atom: it necessarily entails every entity of the type or its negation.
 - **□Strong Atomicity (type t).** Necessarily, every possible proposition is entailed by a strong atom, one that is possible and necessarily entails every proposition or its negation.
@@ -20,6 +18,8 @@
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **Necessity of Arithmetic.** Every arithmetical sentence is either necessarily true or necessarily false, given that possibly zero is not a successor and successor is injective on numbers, where the numbers are the finite cardinalities of properties of a type $\sigma$. One sentence for each type $\sigma$ and each arithmetical sentence at $\sigma$.
+- **□Grz.** Necessarily, every truth could be true and necessarily impossible if false.
+- **□McKinsey.** Necessarily, whatever is necessarily possible is possibly necessary.
 - **.3.** The axiom .3: of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **□.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **¬ Self-Atomicity.** At each relational type, every possible entity (one distinct from bottom) is entailed by a self-atom: a possible entity that necessarily, if instantiated, is an atom.
@@ -32,20 +32,18 @@
 - **¬ Transversal Choice.** Every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
 - **¬ Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
 
 ## Definition
 
-There are two objects $r$ and $s$, with an [[roots-and-entrances|entrance]] $h:r\to s$ and no [[loops-and-returns|returns]], and an additive copy of $\mathbb Z$ as [[loops-and-returns|loops]] at each; $hn=nh$, and all translates of the entrance are arrows. Both objects have the countable individual domain $\{*\}\sqcup\bigsqcup_{n\ge2}\mathbb Z/n\mathbb Z$, the integers rotating each cycle and fixing $*$; the entrance is the identity on individuals. At $s$ take the full classical hierarchy on its individuals, the integers acting on sets and relations by direct image. A relation of type $\bar\sigma t$ at $r$ is a pair $(R,Y)$ of a [[tagged-tuples|actual extension]] $R\subseteq D_{\bar\sigma}(r)$ and an extension $Y\subseteq D_{\bar\sigma}(s)$, its [[roots-and-entrances|whole value]] at $s$, each fixed by a finite-index subgroup of $\mathbb Z$; integers translate both extensions and $h$ projects to $Y$. Names denote the fixed individual and top relations. Evaluate at $r$.
+There are two objects $r$ and $s$, with an [[roots-and-entrances|entrance]] $h:r\to s$ and no [[loops-and-returns|returns]], and an additive copy of $\mathbb Z$ as [[loops-and-returns|loops]] at each; $hn=nh$, and all translates of the entrance are arrows. Both objects have the countable individual domain $\{*\}\sqcup\bigsqcup_{n\ge2}\mathbb Z/n\mathbb Z$, the integers rotating each cycle and fixing $*$; the entrance is the identity on individuals. At $s$ take the full hierarchy on its individuals, the integers acting on sets and relations by direct image. A relation of type $\bar\sigma t$ at $r$ is a pair $(R,Y)$ of a [[tagged-tuples|actual extension]] $R\subseteq D_{\bar\sigma}(r)$ and an extension $Y\subseteq D_{\bar\sigma}(s)$, its [[roots-and-entrances|whole value]] at $s$, each fixed by a finite-index subgroup of $\mathbb Z$; integers translate both extensions and $h$ projects to $Y$. Names denote the fixed individual and top relations. Evaluate at $r$.
 
 *A member of the group Periodic integer entrances, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
-
-### Holds □Grz, □McKinsey.
-
-A proposition at $r$ is a pair $(R,Y)$ of truth values, which translation leaves alone, so it is constant on each of the two clusters of worlds: the loops $n$, which see each other and the entrances $n\circ h$, and those entrances, which see only each other. At $s$ there is one cluster and so only the two trivial propositions. Given $p$ true at $r$, the entrance $h$ witnesses Grz if $p$ holds at the entrances; otherwise the identity does, since every $\neg p$-world is then an entrance, after which only entrances come. At $h$, $\Box p$ or $\Box\neg p$ holds, so McKinsey holds. Both hold trivially at $s$, so both are necessary.
-
-*Address: `periodic-entrance-over-finite-cycles#two-clusters-grz-mckinsey`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
 
 ### Holds □Atoms are strong atoms, □Self-atoms are strong atoms, □Strong Atomicity (type t), □Strong Actuality, □Truths are ND-necessary, □Boolean Completeness, □Rigid Comprehension, □Tame Rigidity, □BF (type t), □Transversal. Fails Self-Atomicity, Atomicity, Rigid Power, Weakly Rigid Power, Rigid Rigidity, Weakly Rigid Weak Rigidity, BF (relational types), Transversal Choice, Relational Choice.
 
@@ -59,6 +57,12 @@ Unions of whole cycles give continuum many distinct fixed labels, which pass up 
 
 *Write-up: [periodic-integer-entrance](periodic-integer-entrance.html). Address: `periodic-entrance-over-finite-cycles#fixed-labels`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
+### Holds □Grz, □McKinsey.
+
+A proposition at $r$ is a pair $(R,Y)$ of truth values, which translation leaves alone, so it is constant on each of the two clusters of worlds: the loops $n$, which see each other and the entrances $n\circ h$, and those entrances, which see only each other. At $s$ there is one cluster and so only the two trivial propositions. Given $p$ true at $r$, the entrance $h$ witnesses Grz if $p$ holds at the entrances; otherwise the identity does, since every $\neg p$-world is then an entrance, after which only entrances come. At $h$, $\Box p$ or $\Box\neg p$ holds, so McKinsey holds. Both hold trivially at $s$, so both are necessary.
+
+*From the group *Periodic integer entrances*, shared argument `periodic-integer-entrances#two-clusters-grz-mckinsey`. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
 ### Holds .3.
 
 Suppose $\Box p\land\neg q$ holds at an arrow $h$ and $\Box q\land\neg p$ at $h^{\prime}$. They are comparable; if $h^{\prime}=m\circ h$, then $\Box p$ at $h$ gives $p$ at $h^{\prime}$, and if $h=m\circ h^{\prime}$, then $\Box q$ at $h^{\prime}$ gives $q$ at $h$. Either way a contradiction, so the no-branching form of .3 holds. No fullness is needed.
@@ -70,6 +74,12 @@ Suppose $\Box p\land\neg q$ holds at an arrow $h$ and $\Box q\land\neg p$ at $h^
 The argument comparable-dot-three at the identity of every reachable object gives .3 there, so .3 is necessary.
 
 *General argument `arguments/comparable-necessary-dot-three`. It requires that At every object reachable from the evaluation point, any two arrows out of it are comparable, one a left multiple of the other. Here: Out of $r$ as in comparable-arrows; out of $s$ the arrows are the loops, a group. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: Every relational constant denotes the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

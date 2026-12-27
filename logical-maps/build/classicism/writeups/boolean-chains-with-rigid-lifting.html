@@ -1,0 +1,585 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boolean chains with rigid lifting</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Boolean chains with rigid lifting</h1></header><p>Necessary Rigid Comprehension and necessary Rigidity of Rigidity are
+compatible with failure of both power principles. The two-branch version
+also refutes Necessity of Analysis, even with necessary Potential
+Infinity at t and Forcing Possibilism. The version with a common finite
+endpoint satisfies necessary .2.</p>
+<p><em>The two-branch construction is due to GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, 24 December 2026. The common endpoint and the
+new-subset test are due to GPT-6.3 Astra (OpenAI) in New R-to-T,
+prompted by Daniel Kodsi, 25 December 2026. Their joint formulation
+here, including the same test on the original two branches, is by
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December
+2026.</em></p>
+<h2 id="two-separate-chains">Two separate chains</h2>
+<p>Work first inside L. Let B be the Boolean completion of
+finite-condition forcing adding ℵ₂ Cohen reals, with ℵ₂ calculated in L.
+Use two branches, with respective complete Boolean algebras D = 2 and D
+= B. In each branch use levels i in ω. There is also an isolated actual
+root r.</p>
+<p>The refinement components are the singleton root and, separately at
+each branch level, the nonzero conditions of D ordered by strengthening.
+The root accesses everything. A condition (i,b) accesses (j,c) on its
+branch exactly when j ≥ i and c ≤ b. This is reflexive and transitive,
+includes refinement, and gives the regular-open proposition algebra</p>
+<p><span class="math display">
+2\times 2^\omega\times B^\omega.
+</span></p>
+<p>Indeed at a branch coordinate the box takes the meet of all
+subsequent coordinates including the present one; at r it requires the
+actual bit and every branch coordinate to be top. In particular the
+universal-successor operation preserves regular openness, including at
+limit meets. Use singleton individuals everywhere.</p>
+<p>Here are explicit domains for the full modalized-domain construction
+(the full-model and C soundness results, Proposition 2.11 and Theorem
+3.4 cited in <a href="modalized-lottery-cloud.html">the lottery
+cloud</a>). In the D-valued universe, use the following ordinary chain
+tables. A relation on a tuple of types at i is an arbitrary sequence,
+for j ≥ i, of subsets of the corresponding argument products at j. This
+includes the empty tuple for propositions. Transport is tail
+restriction. Define these sets recursively on type, and use one-element
+domains for types ending in e. At r a relation consists of an arbitrary
+subset of the actual argument product and, independently for each
+branch, a D-name for a level-zero table, modulo forced equality. Use
+bounded sets of representatives of names for members of the indicated
+Boolean-valued sets. Transport to level i reads the named tail there. A
+curried application takes sections using the transported arguments at
+every subsequent coordinate. Identity compares whole tables, not present
+extensions. Signature constants can be interpreted by fixed root
+entities with these transports.</p>
+<p>For clarity, the full-domain calculation here does not require a
+transparency assumption on the branches. At a branch condition equality
+of tables is forced equality of their tails below that condition. Every
+local entity lifts there from r: extend a tail arbitrarily to earlier
+indices and mix with a default off the condition. Recursively, in the
+full function presentation, an existing function on a condition gives a
+well-defined output on representatives of the locally existing
+arguments, since it respects their local equivalences at every
+successor. At each subsequent level its application bits on names
+therefore give a Boolean-valued subset of the argument product: use the
+application truth values as membership weights on representatives.
+Restrict below the condition and extend arbitrarily outside it.
+Conversely such subsets give a function on raw arguments by taking at
+each coordinate the join of the local application bits restricted to
+conditions on which the arguments have representatives. These
+prescriptions agree on overlaps by local equivalence; where arguments do
+not exist they impose no requirement. At r use the independent actual
+subset on the actual equivalence classes. This proves the stated
+quotient description inductively, including propositions by the
+displayed regular-open calculation. Functions ending in e are trivial.
+Equivalently abstraction takes the actual satisfaction set and the named
+sequences of satisfaction sets; quantifiers on the branches are the
+Boolean-valued quantifiers over the full local domains, by the lifting
+calculation. Thus higher-type abstraction, equality and logical
+equivalence use the full future behavior. The frame and domains give a C
+model, not merely a collection of local extensional structures.</p>
+<h2 id="one-chain-with-a-common-endpoint">One chain with a common
+endpoint</h2>
+<p>Instead work in ZFC, use just the chain over the Boolean completion
+<span class="math inline">D</span> of forcing one Cohen real, and add
+one terminal site <span class="math inline">T</span> after all its
+levels. At <span class="math inline">T</span> take the full extensional
+hierarchy on one individual. Each fixed type there is finite and
+unchanged by forcing. Use singleton individuals everywhere and top for
+relational constants.</p>
+<p>Internally the chain tables now have one further coordinate, the
+value at <span class="math inline">T</span>. Dropping earlier rows
+preserves this last value. At the root keep arbitrary current extensions
+and a name for a level-zero table, requiring that its last coordinate be
+forced equal to a fixed ground value. Projection to <span
+class="math inline">T</span> takes this value. Thus the root scalar
+algebra is <span class="math display">
+2\times D^\omega\times 2.
+</span></p>
+<p>For this restriction verify C directly. Evaluate each term at the
+root, internally on the chain, and on the specified last values at <span
+class="math inline">T</span>. In the chain, sections and abstractions
+commute with restriction to any later site, including <span
+class="math inline">T</span>, by induction on terms. In particular the
+row of an abstraction at <span class="math inline">T</span> uses
+<strong>all</strong> arguments there. Thus its last value is forced
+constant on root parameters, so abstraction preserves the restriction.
+The row computations give substitution and both conversions. Current
+singleton predicates separate entities. An inequality of names modulo
+forced equality is detected by a possible disagreement of rows.
+Consequently necessary coextension gives literal equality, and
+H-equivalence at all assignments gives identical abstracts.</p>
+<p>Equivalently take a countable elementary ground in sufficiently large
+regular <span class="math inline">H_\theta</span> containing the data.
+From the root visit every level on every generic branch over that
+ground, evaluating the names there, and identify all terminal copies.
+Each nonzero Boolean difference occurs on some branch. Terminal
+projections from the root agree along all paths. A root box requires
+current truth, forced truth at every level and truth at <span
+class="math inline">T</span>. At a chain level it tests the whole
+remaining chain including <span class="math inline">T</span>. Thus
+possible necessary truth requires truth at <span
+class="math inline">T</span>, which gives necessary possibility
+everywhere. This proves necessary .2.</p>
+<h2 id="rigidity-in-both-constructions">Rigidity in both
+constructions</h2>
+<p>For an actual tuple set S let J(S) have actual extension S and at
+each branch level the named set of images of tuples in S. In Boolean
+terms membership is the join over S of the equality values with these
+images. At a terminal coordinate use the ground set of terminal images,
+so the required last value is fixed. On an ordinary chain use the same
+construction starting at any level. These tables are persistent and
+inextensible with their leading boxes: the later extension is exactly
+the direct image of the earlier one, by composition, also internally on
+each branch. In the tester formulation of inextensibility, a test
+necessarily holding of each earlier member consequently holds of every
+later member. Conversely even a weakly rigid table with current
+extension S equals J(S). Persistence gives the lower inclusion and using
+J(S) as a test gives the upper inclusion. This argument at r uses actual
+membership for S, not a choice of representatives of coextension classes
+of relations. It proves necessary rigid comprehension and hence both
+weaker comprehension assertions.</p>
+<p>Now consider the property of being rigid. Transport preserves
+rigidity. On an ordinary chain every rigid table at j lifts to a rigid
+table at i ≤ j: take as earlier extension all preimages of its current
+members and use J. Tail restriction on every argument type is
+surjective. This works internally on each branch and for projection to
+<span class="math inline">T</span>. Terminal tuples also lift directly
+to the root, with arbitrary earlier rows.</p>
+<p>For the root step suppose <span class="math inline">b</span> forces
+<span class="math inline">Y</span> rigid at level <span
+class="math inline">i</span>. Refine to a condition <span
+class="math inline">c</span> deciding the <strong>whole set</strong>
+<span class="math inline">L</span> of terminal images of the current
+members of <span class="math inline">Y</span>. There are only finitely
+many possible terminal tuples. In the version without an endpoint use a
+single dummy value for every tuple, so this just decides emptiness.</p>
+<p>Take the ground set <span class="math inline">S</span> of all root
+tuples whose images at <span class="math inline">i</span> are forced by
+<span class="math inline">c</span> to be in <span
+class="math inline">Y</span>. On <span class="math inline">c</span> the
+set of these images is exactly the current extension of <span
+class="math inline">Y</span>. Indeed, given a name for a member on a
+stronger condition, refine again to decide its last value <span
+class="math inline">\ell</span>. Since <span class="math inline">\ell\in
+L</span>, the Boolean maximum principle supplies a default member with
+this <strong>same</strong> last value throughout <span
+class="math inline">c</span>. Mix the given tuple on the refinement with
+that default elsewhere on <span class="math inline">c</span>. Outside
+<span class="math inline">c</span> use any tuple with last value <span
+class="math inline">\ell</span>. Fill earlier rows, root rows and any
+independent branch arbitrarily. The resulting tuple belongs to <span
+class="math inline">S</span> and realizes the proposed member on the
+refinement. These refinements cover the required Boolean value. This
+argument also works for empty tuples, and for an empty field take <span
+class="math inline">S=\varnothing</span>.</p>
+<p>By rigidity, <span class="math inline">J(S)</span> now agrees with
+<span class="math inline">Y</span> as a whole tail on <span
+class="math inline">c</span>. The deciding pieces cover <span
+class="math inline">b</span>. Thus the rigidity predicate itself has
+exact images, and hence is rigid throughout. Since weak rigidity agrees
+with rigidity everywhere, this gives necessary Weakly Rigid Weak
+Rigidity as well.</p>
+<h2 id="a-rigid-subrelation-that-cannot-lift-inside-its-bound">A rigid
+subrelation that cannot lift inside its bound</h2>
+<p>Let <span class="math inline">x_n</span> be the root proposition true
+only at level <span class="math inline">n</span> on the Cohen chain, and
+take <span class="math inline">F=J(\{x_n:n\in\omega\})</span>. At level
+zero the images of these propositions are still pairwise distinct. There
+the Cohen real selects a subset of these images. Its direct-image
+relation is rigid and lies below the image of <span
+class="math inline">F</span>.</p>
+<p>Every rigid subrelation of <span class="math inline">F</span> at the
+root is <span class="math inline">J(B)</span> for a ground subset <span
+class="math inline">B</span> of the displayed labels. Its level-zero
+extension cannot be the selected subset, since the Cohen real differs
+from every ground real. In the two-branch model use the first of the
+added reals. Consequently the property of rigid subrelations of <span
+class="math inline">F</span> differs from the direct-image relation for
+its current extension. It cannot even be weakly rigid. This refutes both
+power principles in both constructions.</p>
+<p>The remaining arguments concern only the original two branches
+without an endpoint.</p>
+<h2 id="size-principles">Size principles</h2>
+<p>At every chain level internally there are continuum many
+propositions, and at r at least that many. All current subsets and
+graphs are available there, respectively internally and actually. The
+finite-cardinality induction is therefore the ordinary one: the property
+of having as extension all predicates of exactly k instances for some
+finite k contains zero and is successor-closed by removal of one
+instance. Every such k is realized already locally. This gives necessary
+potential infinity at t.</p>
+<p>For Forcing Possibilism use the singleton-individual bound of <a
+href="priority-exits.html">Recurrent priorities with finite exits</a>
+(Disagreement with Mathematical Possibilism). Explicitly the three
+inexact thresholds for well-order, nonempty well-order and impossibility
+suffice: restricting a singleton-field order to a proper initial segment
+gives only the empty order, so successor stays among these thresholds. A
+rigid subfamily of the thresholds retains exactly its members’ images,
+by persistence and the finite disjunction of identities as tester, so
+its limit is again a threshold. Their actual collection is available for
+induction. Thus H is finite. Every infinite actual carrier has a
+countably infinite subcollection larger than H; its strictly smaller
+subsets are finite and their powers have finite codes within that
+subcollection. All coding graphs, including the graph assigning codes by
+current extension to arbitrary subproperties, are available.
+Consequently every small complete Boolean algebra is actually finite.
+For d atoms take the proposition supported just on the first d
+ordinary-branch coordinates. Its principal interval is exactly the
+powerset of those coordinates, by the box calculation at r. An actual
+graph gives the required isomorphism, also for d zero.</p>
+<h2 id="disagreement">Disagreement</h2>
+<p>At type t both the root and each internal chain level have room for
+disjoint copies of ω and its powerset. Full current relations give the
+real structures and exactly the ordinary analytical interpretations
+there. At r CH holds; on the B branch its negation has Boolean value one
+by the ccc Cohen forcing calculation. For first-order analysis use the
+second-order arithmetic sentence ‘every real is constructible’:
+constructibility of a real is expressible by existence of a real coding
+a countable well-founded constructible hierarchy containing it
+(well-foundedness quantifies over reals). Every constructible real
+occurs at a countable constructible stage in L, whereas the Cohen
+extension has new reals. Thus this sentence too has opposite answers. CH
+itself witnesses second-order disagreement.</p>
+<p>Finally working inside L costs no hypothesis. The construction is
+set-sized there. Retain its admitted domains and truth algebra
+externally; if desired embed the latter into its Boolean completion,
+preserving all already existing joins and meets. Formula evaluation on
+the admitted domains is unchanged by induction, since all the required
+families and their suprema were in L. In particular C validity and the
+stated properties transfer, without adding external tests or recomputing
+the root continuum in V. Equivalently the internal counterexample
+already excludes a C derivation by absoluteness of finite proofs.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

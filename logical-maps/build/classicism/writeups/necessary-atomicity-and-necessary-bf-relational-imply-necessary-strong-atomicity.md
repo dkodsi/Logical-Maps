@@ -13,13 +13,11 @@
 
 ## Proof
 
-Necessitate [[atomicity-and-bf-relational-imply-strong-atomicity]], a theorem of C, and distribute the box over the conjunction of premises with K.
+The necessitated version of [[atomicity-and-bf-relational-imply-strong-atomicity]].
 
 ## Notes
 
 With necessary-strong-atomicity-and-rigid-comprehension-imply-necessary-bf-relational, this is Theorem 8.2: given Rigid Comprehension and □Atomicity, □Strong Atomicity is equivalent to □BF (relational types).
-
-Now derived through the boxed bridge results [[necessary-barcan-relational-implies-necessary-atoms-are-strong-atoms-r]] and [[necessary-atomicity-r-and-necessary-atoms-are-strong-atoms-r-imply-necessary-strong-atomicity-r]].
 
 ## Revisions
 

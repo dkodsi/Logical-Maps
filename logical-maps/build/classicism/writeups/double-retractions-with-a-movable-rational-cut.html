@@ -1,0 +1,596 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Double retractions with a movable rational cut</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Double retractions with a movable rational cut</h1></header><p>There is a model of C satisfying Necessary Actuality, Necessarily
+Atoms Are Self-Atoms at every relational type, and Necessary Weak Rigid
+Comprehension at every relational type, in which Strong Actuality fails.
+In particular, neither Strong Actuality nor its necessitation follows
+even from the conjunction of these three necessary principles.</p>
+<p>The construction uses the double-retraction category of <em>Full
+action model: double retraction with free sites, glued constants</em>,
+but changes both its arrows and its domains. The distinction between a
+finite restriction of an embedding and the entire embedding will be
+important.</p>
+<h2 id="arrows">1. Arrows</h2>
+<p>The objects are <span class="math inline">A</span> and <span
+class="math inline">B</span>. Each carries the ordered set <span
+class="math inline">\mathbb Q</span>, with the rational <span
+class="math inline">0</span> marked at <span
+class="math inline">B</span> only. Use the arrow labels of the category
+generated by <span class="math display">h:A\longrightarrow B,\qquad
+j_1,j_2:B\longrightarrow A,\qquad j_i h=1_A.</span> The remaining labels
+are <span class="math inline">1_A,1_B</span> and <span
+class="math inline">e_i=h j_i</span>. In particular <span
+class="math inline">e_i h=h</span>, <span class="math inline">j_i
+e_k=j_k</span> and <span class="math inline">e_i e_k=e_k</span>.</p>
+<p>An arrow consists of a label and a strictly increasing embedding of
+<span class="math inline">\mathbb Q</span> into <span
+class="math inline">\mathbb Q</span>, subject to the following
+restrictions:</p>
+<ul>
+<li>For <span class="math inline">1_A,j_1,j_2</span>, there is no
+further restriction.</li>
+<li>For <span class="math inline">1_B</span>, the embedding fixes <span
+class="math inline">0</span>.</li>
+<li>For <span class="math inline">h,e_1,e_2</span>, its range omits
+<span class="math inline">0</span>.</li>
+</ul>
+<p>Composition composes both coordinates. These restrictions are closed
+under composition: an outer embedding omitting the mark continues to
+omit it, and an outer embedding fixing the mark preserves omission. The
+other composites follow from the label rules. The identities have the
+identity embeddings. We write <span class="math inline">G_U</span> for
+the group of order automorphisms at <span class="math inline">U</span>
+with identity label, preserving the mark when present.</p>
+<p>Call an arrow <em>saturated</em> when its embedding is onto <span
+class="math inline">\mathbb Q</span> for an unrestricted or mark-fixing
+label, and onto <span class="math inline">\mathbb Q\setminus\{0\}</span>
+for a mark-omitting label. Every finite restriction of an arrow extends
+to a saturated arrow of the same label. Indeed the requisite source and
+range are countable dense linear orders without endpoints, and matching
+the finitely many prescribed points leaves corresponding open intervals
+of that same order type. For a mark-fixing label include the mark among
+the prescribed points.</p>
+<h2 id="domains-and-closure">2. Domains and closure</h2>
+<p>Use the action semantics of <em>Classicism</em>, §§3.4–3.5 and
+Appendix D. There is one individual at each object, transported
+uniquely. Recursively, an intension <span class="math inline">X</span>
+of relational type <span class="math inline">\bar\sigma t</span> at
+<span class="math inline">U</span> assigns to each arrow <span
+class="math inline">u:U\to V</span> a subset <span
+class="math inline">X_u</span> of the product of the argument domains at
+<span class="math inline">V</span>. For the empty tuple this is a truth
+value. Transport is <span class="math display">(v\cdot
+X)_w=X_{wv}.</span> Admit precisely the intensions satisfying both
+conditions below:</p>
+<ol type="1">
+<li><strong>Finite pinning.</strong> There is a finite <span
+class="math inline">S\subseteq\mathbb Q</span> such that <span
+class="math inline">X_u=X_{u&#39;}</span> whenever <span
+class="math inline">u,u&#39;</span> have the same label and agree on
+<span class="math inline">S</span>.</li>
+<li><strong>Target equivariance.</strong> For <span
+class="math inline">u:U\to V</span> and <span class="math inline">g\in
+G_V</span>, <span class="math display">X_{gu}=g\cdot X_u,</span> where
+the right side is the direct image of the extension by componentwise
+transport.</li>
+</ol>
+<p>We may always enlarge a pinning set at <span
+class="math inline">B</span> to contain <span
+class="math inline">0</span>. The recursion is on the argument types, so
+the action on tuples in the second condition is already defined.
+Transport preserves both conditions: a pinning set for <span
+class="math inline">v\cdot X</span> is <span
+class="math inline">v(S)</span>, and equivariance follows by
+associativity. Identities act identically, and transport respects
+composition.</p>
+<p>There is a useful strengthening of finite pinning: if <span
+class="math inline">u,u&#39;</span> have the same label and agree on a
+pinning set for <span class="math inline">X</span>, then <span
+class="math inline">u\cdot X=u&#39;\cdot X</span> as intensions. Indeed
+<span class="math inline">wu,wu&#39;</span> agree on that set for every
+further arrow <span class="math inline">w</span>.</p>
+<p>For clarity, these domains are closed under the logical operations
+and abstraction, not just under transport. Each <span
+class="math inline">g\in G_V</span> acts bijectively on every domain,
+with inverse <span class="math inline">g^{-1}</span>. It preserves
+application at the identity by target equivariance. It preserves
+quantified truth by bijectivity and modal truth by the bijection <span
+class="math inline">w\mapsto wg</span> of the outgoing arrows. Thus
+truth with parameters is invariant under simultaneous transport by <span
+class="math inline">g</span>; the abstraction step in this induction is
+the following construction.</p>
+<p>For a formula <span class="math inline">P(\bar x,\bar a)</span> at
+<span class="math inline">U</span>, form the intension whose extension
+at <span class="math inline">u:U\to V</span> is <span
+class="math display">\{\bar b: P(\bar b,u\cdot\bar a)\text{ holds at
+}1_V\}.</span> The union of the finite pinning sets of the parameters
+pins this intension, by the strengthening just proved. Invariance under
+target automorphisms gives its equivariance. Its transport along <span
+class="math inline">v</span> is exactly the abstraction with parameters
+<span class="math inline">v\cdot\bar a</span>, by associativity. This
+proves the abstraction and substitution clauses by simultaneous
+structural induction, including nullary abstraction. In particular the
+higher quantifiers range over precisely the admitted domains. Literal
+equality of relational intensions is necessary coextension, since all
+outgoing arrows and all tuples at their targets are tested. The same
+construction with equality supplies the usual separating predicates.
+These are the action-model closure and extensionality requirements for
+C.</p>
+<p>Designate <span class="math inline">1_A</span> and interpret every
+relational constant by the everywhere empty intension of its type.
+Equivalently, arbitrary root denotations can be treated as additional
+parameters for the closure argument. None of the verdicts below uses a
+constant.</p>
+<h2 id="weak-rigid-comprehension">3. Weak rigid comprehension</h2>
+<p>Fix either object <span class="math inline">U</span>, any relational
+type, and an admitted <span class="math inline">X</span> there. Put
+<span class="math inline">T=X_{1_U}</span> and choose a finite pinning
+set <span class="math inline">S</span> for <span
+class="math inline">X</span>, including the mark if applicable. Every
+source automorphism fixing <span class="math inline">S</span> pointwise
+preserves <span class="math inline">T</span>: its extension for <span
+class="math inline">X</span> equals <span class="math inline">T</span>
+by pinning and equals its direct image of <span
+class="math inline">T</span> by equivariance.</p>
+<p>For each <span class="math inline">u:U\to V</span>, choose a
+saturated <span class="math inline">d</span> of the same label agreeing
+with <span class="math inline">u</span> on <span
+class="math inline">S</span>, and set <span
+class="math display">Y_u=d\cdot T.</span> Here and below the action on
+an extension is direct image, not transport of the original intension
+<span class="math inline">X</span>.</p>
+<p>Two such choices of <span class="math inline">d</span> differ by
+precomposition with a source order automorphism fixing <span
+class="math inline">S</span> pointwise. This uses surjectivity onto the
+same specified range and, at <span class="math inline">B</span>,
+inclusion of the mark in <span class="math inline">S</span>. Thus the
+definition is independent of the choice. It is pinned by <span
+class="math inline">S</span>, and is target-equivariant since <span
+class="math inline">gd</span> is saturated whenever <span
+class="math inline">g</span> is a target automorphism. Consequently
+<span class="math inline">Y</span> is admitted. Taking the identity as
+the saturated representative at the identity gives <span
+class="math inline">Y_{1_U}=T</span>.</p>
+<p>We verify the two weak rigidity conditions. If <span
+class="math inline">\bar a\in T</span>, choose <span
+class="math inline">d</span> agreeing with <span
+class="math inline">u</span> also on pinning sets for all components of
+<span class="math inline">\bar a</span>. Then <span
+class="math inline">u\cdot\bar a=d\cdot\bar a\in Y_u</span>. This is
+weak persistence.</p>
+<p>For weak inextensibility, let <span class="math inline">Z</span> be
+any admitted test relation at <span class="math inline">U</span> such
+that every tuple in <span class="math inline">T</span> necessarily
+satisfies <span class="math inline">Z</span>. Given <span
+class="math inline">u</span>, choose its saturated representative <span
+class="math inline">d</span> agreeing with <span
+class="math inline">u</span> also on a pinning set for <span
+class="math inline">Z</span>. Then <span class="math display">Y_u=d\cdot
+T\subseteq Z_d=Z_u.</span> Thus every test necessarily holding of the
+current instances necessarily holds of all instances of <span
+class="math inline">Y</span>. Equivalently, if an admitted test is
+possibly satisfied by some instance of <span
+class="math inline">Y</span>, some current instance of <span
+class="math inline">Y</span> possibly satisfies that test. This argument
+works with arbitrary parameters in the test by abstraction. It does not
+assume that every external subset of a domain is admitted.</p>
+<p>This proves Weak Rigid Comprehension simultaneously for all
+relational types, including propositions. The construction was at either
+object, so it also proves its necessitation.</p>
+<h2 id="atoms">4. Atoms</h2>
+<p>At any relational type, the order on intensions is componentwise
+inclusion, by necessary inclusion of extensions. In particular an atom
+is a minimal nonempty admitted intension.</p>
+<p>The test for any given arrow label is admitted, as is restriction of
+an intension to that label. Consequently an atom must be concentrated on
+a single label. None can be concentrated on <span
+class="math inline">h,e_1,e_2</span>. To see this, take a nonempty
+extension at an arrow <span class="math inline">u</span> of such a label
+and a finite pinning set <span class="math inline">S</span>. Choose a
+fresh rational <span class="math inline">c</span> in the interval of the
+source cut out by the consecutive prescribed points whose images bracket
+<span class="math inline">0</span>, allowing unbounded end intervals.
+There are embeddings of the same label agreeing on <span
+class="math inline">S</span> that send <span
+class="math inline">c</span> to opposite sides of <span
+class="math inline">0</span>: extend the two finite prescriptions to
+order isomorphisms onto <span class="math inline">\mathbb
+Q\setminus\{0\}</span>. The extensions of the intension at these arrows
+are equal and nonempty. The test <span
+class="math inline">v(c)&lt;0</span> on this label is admitted, since
+target automorphisms preserve the mark. Restriction by this test and its
+complement splits the intension into two nonempty admitted parts.</p>
+<p>For each remaining label <span class="math inline">L</span>, namely
+an identity label or <span class="math inline">j_i</span>, let <span
+class="math inline">b_L</span> have that label and identity underlying
+embedding. An intension concentrated on <span
+class="math inline">L</span> is determined by its extension at <span
+class="math inline">b_L</span>: every arrow of the label agrees on any
+prescribed finite set with <span class="math inline">g b_L</span> for a
+target automorphism <span class="math inline">g</span>. Moreover every
+singleton tuple extension at <span class="math inline">b_L</span> is
+available. For a tuple <span class="math inline">\bar a</span>, assign
+at an arrow of label <span class="math inline">L</span> the singleton
+<span class="math inline">\{g\cdot\bar a\}</span>, choosing <span
+class="math inline">g</span> to agree with its embedding on pinning sets
+of the tuple, and assign the empty extension elsewhere. The strengthened
+pinning observation makes this well defined, and the construction is
+pinned and equivariant. Thus the atoms on these labels are exactly the
+intensions with singleton extension at <span
+class="math inline">b_L</span> and empty extensions off the label. Their
+extensions at every arrow of that label are singletons.</p>
+<p>An identity-label atom can be instantiated only along an
+identity-label arrow. Transport there leaves it concentrated on the
+identity label with singleton current extension, hence an atom. A <span
+class="math inline">j_i</span>-label atom can be instantiated only along
+a <span class="math inline">j_i</span>-label arrow to <span
+class="math inline">A</span>. Its transport is then concentrated on
+<span class="math inline">1_A</span>, since the other outgoing label
+<span class="math inline">h</span> gives <span class="math inline">h
+j_i=e_i</span>, and again its current extension is a singleton. It too
+remains an atom whenever instantiated. All these atoms are possible by
+nonemptiness. This proves Atoms Are Self-Atoms at every relational type
+at both objects, hence necessarily.</p>
+<h2 id="actuality-and-the-failure-of-strong-actuality">5. Actuality and
+the failure of Strong Actuality</h2>
+<p>At either object the proposition consisting of its identity label is
+admitted and true. Every true proposition contains that entire label, by
+finite pinning and target equivariance, using the automorphism
+extensions above. Thus Actuality holds necessarily.</p>
+<p>At <span class="math inline">A</span> any true strong atom would have
+to equal the identity-label proposition <span
+class="math inline">p</span>: the strong decision condition at the
+identity already makes it a true atom. Take any arrow <span
+class="math inline">u</span> of label <span
+class="math inline">h</span>. The transported proposition <span
+class="math inline">u\cdot p</span> contains both full labels <span
+class="math inline">j_1,j_2</span>, since <span class="math inline">j_i
+h=1_A</span>. The admitted proposition at <span
+class="math inline">B</span> consisting of label <span
+class="math inline">j_1</span> therefore separates two nonempty parts of
+<span class="math inline">u\cdot p</span>. Neither that proposition nor
+its negation is entailed by <span class="math inline">u\cdot p</span>.
+Strong Actuality fails at the designated identity, and so does Necessary
+Strong Actuality by reflexivity.</p>
+<p>The cut is what allows the two retractions to coexist with the
+self-atom principles. The retractions are distinguishable by an admitted
+proposition at <span class="math inline">B</span>, while no finite
+pinning set can isolate a section at <span
+class="math inline">A</span>.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

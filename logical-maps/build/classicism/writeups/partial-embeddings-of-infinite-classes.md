@@ -44,6 +44,14 @@ For higher-type failure take the family indexed by one class $C$ whose member at
 
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026. Independent GPT-6 researchers checked the guards, the unrestricted permutation operator, the class obstructions, the scalar joins and the higher-type counterexample.
 
+## Weakly Inextensible Comprehension without tags
+
+GPT-6.3 Astra (OpenAI) via the API, prompted by Daniel Kodsi, 24 December 2026.
+
+Use the untagged variant with $\aleph_1$ classes of size $\aleph_1$ and countable pins. Work in the pure model, whose theory is retained under gluing. For a relation $X$ of any arity take a countable pin $N$ and write $S=X_1$. Set $Y_h=\varnothing$ unless the word is empty and the coefficient $f$ is live on $N$. Otherwise put $Y_h=g[S]$ for any class automorphism $g$ agreeing with $f$ on $N$. The stabilizer of $N$ preserves $S$, so this is well defined. Postcomposition by an automorphism carries the chosen extension to one for the new arrow. Hence $Y$ is equivariant, pinned by $N$, and $Y_1=S$.
+Suppose a tester $Z$ with pin $M$ necessarily accepts each tuple of $S$. Given $b\in Y_h$, take a common countable pin $B$ of its entries. On $N\cup M$ extend the live part of $f$ to an automorphism $v$ sending the set $D$ of undefined points there off $B$. Indeed, assign fresh target classes to the additional classes meeting $D$, then fresh images avoiding $B$ within every assigned class, including those already prescribed. Countably many prescriptions leave $\aleph_1$ unused classes and $\aleph_1$ points in each matched class, so complete the bijections.
+Now $v^{-1}b\in S$. The empty-word arrow $k$ obtained by deleting $D$ from the domain of $v$ agrees with $h$ on $M$, including undefinedness. Also $kv^{-1}$ is the identity on $B$, so $k(v^{-1}b)=b$ as a whole tuple. Hence $b\in Z_k=Z_h$. This gives $Y\le Z$, including for the empty tuple.
+
 ## Paper references
 
 - **Background: Boolean Completeness does not imply Rigid Comprehension.** Dorr, Cian. Boolean Completeness does not imply Rigid Comprehension. Unpublished draft in progress, 30 July 2026, 27 pages. All page, proposition and lemma locators for this source refer to that draft. Parts of the draft were drafted with AI assistance; its mathematical claims are attributed to the author. — Section 3, symmetric models and finite pinning.

@@ -1,0 +1,774 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recurrent arithmetic with duplicated generic rows</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Recurrent arithmetic with duplicated generic rows</h1></header><p>There is a C model with a world satisfying Gallin Extensional
+Comprehension, necessary strongness of atoms at every relational type,
+and Necessity of Analysis, but not Necessity of Arithmetic. The analysis
+schema holds for a different reason from arithmetic invariance: only the
+positive world admits real number structures.</p>
+<p>Two modifications of the construction in <em>Arithmetic can change
+between recurrent worlds</em> are useful. Give the outgoing arrows
+independently variable binary labels, of which each old relation can
+inspect only a bounded prefix. At the negative end replace actual
+extensions by Boolean-valued extensions with finite supports. The
+Boolean algebra supplies new numerical properties, and duplication of
+their indices obstructs unique coding of all numerical properties by
+entities of any one type.</p>
+<h2 id="the-underlying-diagram">The underlying diagram</h2>
+<p>Use the arithmetic excursion of <em>Arithmetic can change between
+recurrent worlds</em>, including its marked fold. Here are the features
+of that result used below. The set universes are <span
+class="math inline">A,B,T</span>, with <span
+class="math inline">B</span> presented in <span
+class="math inline">A</span> and <span class="math inline">T</span>
+presented in <span class="math inline">B</span>. The numeral maps <span
+class="math inline">i:N_A\to N_B</span> and <span
+class="math inline">j:N_B\to N_T</span> preserve initial segments. There
+is an elementary <span class="math inline">e:A\to T</span> agreeing with
+<span class="math inline">ji</span> on numbers, with its low-rank graph
+available in <span class="math inline">A</span>, and an isomorphism
+<span class="math inline">l:T\cong A</span>. The map <span
+class="math inline">g=le</span> preserves the finite presentation marks,
+including the transport graph. The induced map on the negative
+presentation is elementary. In particular a finite definition on a
+marked positive presentation repeats on the positive return, with its
+parameters transported by <span class="math inline">g</span>. The same
+applies to the intervening presented negative definitions. The universe
+<span class="math inline">B</span> regards <span
+class="math inline">T</span> as countably saturated. For one ordinary
+arithmetic sentence <span class="math inline">\theta</span>, the signs
+in <span class="math inline">A,B</span> are respectively positive and
+negative.</p>
+<p>These are the diagram assertions of the arithmetic excursion, before
+its choice of relation domains. Take a countable elementary subdiagram
+in the language including the fold, transport maps and countably many
+marks. The presentation assertions, the internal saturation assertion
+and the elementary-map schemes persist. Countability here is external;
+in particular it does not replace internal countable saturation. Put
+<span class="math inline">D=V_{\omega+\omega}^B</span>.</p>
+<h2 id="negative-worlds-and-symmetries">Negative worlds and
+symmetries</h2>
+<p>The following definitions are internal to <span
+class="math inline">B</span>. Take two disjoint copies <span
+class="math inline">I,J</span> of the numbers. Force with finite partial
+assignments</p>
+<p><span class="math display">f:I\longrightarrow J,\qquad c:J\times
+N_B\longrightarrow 2,</span></p>
+<p>ordered by extension, and let <span class="math inline">L</span> be
+the regular open completion. Write <span class="math inline">c_n</span>
+for row <span class="math inline">n</span> of the second assignment. Let
+<span class="math inline">G</span> and <span
+class="math inline">H</span> be the groups of finite permutations of
+<span class="math inline">I</span> and <span
+class="math inline">J</span>, respectively. The former acts on the input
+indices of <span class="math inline">f</span>; the latter renames its
+outputs and the corresponding rows of <span
+class="math inline">c</span>. These actions commute. Finite, here and in
+the support conditions below, means finite in <span
+class="math inline">B</span>.</p>
+<p>Use one negative world for every externally <span
+class="math inline">B</span>-generic filter, equivalently its induced
+Boolean ultrafilter <span class="math inline">U</span>. There are such
+filters through every nonzero Boolean value, by external countability.
+At each of them <span class="math inline">f</span> has infinitely many
+preimages of each row, and distinct rows give distinct reals, by the
+elementary dense-set arguments in <span class="math inline">B</span>.
+More precisely, preimages can be found outside any prescribed internally
+finite set.</p>
+<p>There is one positive world. From it there is an arrow to each
+negative world for each label <span
+class="math inline">k\in(2^{N_B})^B</span>. Between every two negative
+worlds there is an identity-on-representatives arrow. From every
+negative world there is the same return to positive. Include identities
+and all finite composites. The forcing symmetries are not additional
+arrows.</p>
+<h2 id="relation-domains">Relation domains</h2>
+<p>We specify full-tuple evaluations, including the empty tuple for
+propositions. As in the recurrent-worlds construction, first use raw
+sets of representatives and subsequently impose congruence and quotient
+by agreement of whole profiles. Individuals are the local numbers, with
+transports <span class="math inline">i</span> and <span
+class="math inline">lj</span>.</p>
+<p>A negative relation representative is <span
+class="math inline">(Y,V,z)</span>. For a tuple of arguments write <span
+class="math inline">a</span> for their local components and <span
+class="math inline">t</span> for their return-side components. For an
+individual these are <span class="math inline">b,j(b)</span>; for a
+relation they are <span class="math inline">Y,(V,z)</span>. The
+return-side table <span class="math inline">V</span> is a set of <span
+class="math inline">T</span> on the return-side argument shapes and a
+number, and <span class="math inline">z</span> is a positive
+representative of the same type in <span class="math inline">T</span>.
+Return sends the representative to <span
+class="math inline">l(z)</span>. Put</p>
+<p><span class="math display">R_t=\{b\in N_B:(t,j(b))\in V\}.</span></p>
+<p>The local component <span class="math inline">Y</span> is a function
+in <span class="math inline">B</span> on pairs <span
+class="math inline">(a,R)</span>, with <span
+class="math inline">R</span> a real of <span
+class="math inline">B</span>, taking values in <span
+class="math inline">L</span>. Its evaluation is <span
+class="math inline">Y(a,R_t)\in U</span>. Require every value to be
+<span class="math inline">H</span>-invariant and the function to have
+finite <span class="math inline">G</span>-support under the natural
+function action: permutations act on the lower local components and on
+Boolean values, leaving numerical indices and the real argument
+unchanged. Thus <span class="math inline">G</span> acts recursively on
+local components; it leaves <span class="math inline">V,z</span>
+unchanged. A support is a finite set whose pointwise stabilizer fixes
+the function. All these shapes are sets of finite rank over the numbers
+in the respective universes.</p>
+<p>A positive representative has an arbitrary actual extension <span
+class="math inline">X</span> on lower positive raw representatives, a
+first-language program <span class="math inline">q</span>, a real bank
+<span class="math inline">r</span>, a prefix length <span
+class="math inline">d\in N_A</span>, and a return-side table <span
+class="math inline">V_0</span> in <span class="math inline">A</span>. On
+the arrow labelled <span class="math inline">k</span>, its negative
+representative has</p>
+<p><span class="math display">V=e(V_0),\qquad
+z=e(X,q,r,d,V_0).</span></p>
+<p>Its <span class="math inline">Y</span> is the function defined in
+<span class="math inline">D</span> by <span class="math inline">q</span>
+with bank <span class="math inline">\{b:j(b)\in e(r)\}</span> and the
+numerical code of <span class="math inline">k\upharpoonright
+i(d)</span>. Require the output function to be <span
+class="math inline">H</span>-invariant in value and to have
+<strong>empty</strong> <span class="math inline">G</span>-support; use
+the constant zero function for defective programs or outputs.
+Satisfaction for the set structure <span class="math inline">D</span> is
+available in <span class="math inline">B</span>. In particular this
+convention works also for internal program codes. The shapes of the
+tables use only lower argument types, not the types of parameters used
+to define them. Consequently the marked low-rank graph suffices for all
+positive transport definitions.</p>
+<p>At negative, current congruence means equal Boolean values on
+equivalent admissible tuples. At positive use ordinary current
+congruence and require negative current congruence at every label.
+Positive agreement means agreement here and Boolean agreement at every
+outgoing label. Negative admissibility requires current congruence and
+admissibility of the positive tail; negative agreement requires current
+Boolean agreement and positive agreement of the tails. In these tests
+first calculate current congruence and agreement at both sites using the
+lower types, then the positive tests of the present type and finally the
+negative tests with tails. This is a recursion on types, not a
+fixed-point requirement. The tests are invariant under the indicated
+group actions. The marked return repeats the positive tests, and the
+negative identity arrows see every generic. Thus agreement is exactly
+equality of the full future evaluation profiles. In particular the
+transports descend to the quotients. Boolean agreement rather than
+agreement at the presently chosen generic is essential here.</p>
+<h2 id="definability-and-comprehension">Definability and
+comprehension</h2>
+<p>We give details of closure, since support restrictions on the
+arguments alone would not establish closure under higher
+quantification.</p>
+<p>At negative use Boolean truth values for formulas with parameters
+from the ground representative sets. Atomic application has the value
+just specified; identity and admissibility have value zero or one. Use
+Boolean operations and joins over admissible raw representatives. The
+generics give the ordinary quantifier truth lemma: the join of a ground
+family belongs to a generic ultrafilter exactly when some member does,
+by the dense refinement of that family together with the complement of
+the join. This applies to families in <span
+class="math inline">B</span>, including those defined using its
+presentation of <span class="math inline">T</span>.</p>
+<p>A positive possibility test needs only the current site, the first
+negative visit at all labels and generics, and the positive return, with
+the analogous outgoing visit if needed. Indeed the composite through any
+negative world is <span class="math inline">g</span> on positive
+representatives, independent of the label and generic. Further full
+cycles repeat the same marked set tests by elementarity. A negative
+possibility test takes the join over the current negative cluster
+(nonzero Boolean value of the matrix) or the positive possibility test
+on the returned tuple. Its value is zero or one. These descriptions can
+equivalently be obtained by eliminating diamonds from inside out: for a
+matrix with finite marked definitions, the tests for all proper cycles
+repeat by marked elementarity. Existence of a generic making a specified
+negative test true is precisely nonzeroness. Hence no generic filter
+needs to occur in any presentation mark. All the positive definitions
+are set definitions on finite marked presentations.</p>
+<p>The negative definitions are mixed definitions of the following
+particular kind. The first language is that of <span
+class="math inline">D</span>, now including the definable forcing,
+groups and Boolean algebra. The second is that of the presented <span
+class="math inline">T</span>, with the necessary finite marks. Only
+numerals <span class="math inline">j(b)</span> cross into the second
+language. Boolean operations and joins can be expressed by
+first-language tests on Boolean values, with mixed quantifiers in the
+defining conditions for a supremum. For instance, an upper bound is
+tested by quantifying over the representatives and their values. The
+positive-tail test is a single second-language test. The same assertions
+for congruence and agreement follow by the type recursion above. All
+numerical trace reals exist by separation in <span
+class="math inline">B</span>.</p>
+<p>Recall explicitly the mixed elimination argument of the
+recurrent-worlds construction. To eliminate an existential
+second-language variable, propose as one first-language real the answers
+to the finitely many second-language tests involving it, on all
+numerical input tuples, using tags. Substitute the proposed bits in the
+remaining formula. For each numerical bound code the bounded block of
+answers by a number. One second-language formula tests realization of
+that entire block, using the images of the bound and code; initiality of
+<span class="math inline">j</span> makes this exact. All blocks being
+realizable suffices, since the type consisting of their requirements is
+countable in <span class="math inline">B</span> and <span
+class="math inline">T</span> is countably saturated there. Conversely an
+actual witness supplies its trace by separation. Induction eliminates
+the bound second-language variables, leaving just finitely many
+second-language tests on free return-side components and numerical
+indices. This argument does not pass a Boolean value, a forcing
+condition, or an arbitrary local set into <span
+class="math inline">T</span>.</p>
+<p>For clarity, the resulting local definitions can be used on
+<strong>all</strong> raw inputs with the requisite symmetry. Local
+evaluation, Boolean operations, quantification over invariant domains,
+and the tests for congruence are equivariant under <span
+class="math inline">G</span> and invariant under <span
+class="math inline">H</span> in the sense of the function action. The
+second-language tests are untouched by both actions. In the elimination
+just described the proposed answer reals, block numbers and numerical
+test indices are also untouched. Thus these same equivariance statements
+hold with the remaining second-language answers supplied as an arbitrary
+real argument. Equivalently one can carry out elimination on the
+defining test for a Boolean value, taking zero if the resulting test
+fails to specify a unique value. For fixed local parameters their
+combined finite support suffices. This observation concerns global
+equivariance of the defining function, not merely invariance at the
+particular generic used to evaluate it.</p>
+<p>For a negative abstraction, pack the finitely many remaining
+second-language tests, with parameters fixed, into a single table <span
+class="math inline">V</span> by separation in <span
+class="math inline">T</span>. The local definition supplies <span
+class="math inline">Y</span> with the combined support of the
+parameters. The positive construction on the returned parameters
+supplies its tail. For a positive abstraction take the current extension
+<span class="math inline">X</span> by the marked positive definition. At
+the outgoing negative visit all fixed parameter programs have empty
+support, and their label dependence is bounded by the maximum of their
+finitely many prefix lengths. The second-language tests there are images
+of positive tests on the free return-side argument shapes and numerical
+indices: the fixed return-side parameters are precisely <span
+class="math inline">e</span>-images. Take their tagged table <span
+class="math inline">V_0</span> by separation in <span
+class="math inline">A</span>. The remaining local test is a
+first-language program. Substitute the old programs for the fixed local
+components, using the appropriate shorter prefixes of the common prefix,
+and combine their real banks by numerical tagging. Fixed numerical
+parameters can be supplied by singleton columns. These are internal
+finite syntactic operations in <span class="math inline">A</span>;
+transport of their codes commutes with the numeral maps and satisfaction
+in <span class="math inline">D</span> obeys substitution for the
+transported codes. The resulting function has empty support, as
+required. Its definition works uniformly in the label and in all
+generics. The return verifies the same abstraction on the transported
+parameters by marked elementarity.</p>
+<p>This proves the two abstraction assertions together: the positive
+construction uses only the finite formula tests, and the negative one
+then uses that construction for the tail. The witnesses respect
+equivalence because formula evaluations do. Full-tuple abstraction gives
+sections for partial application. Nested terms may be eliminated by
+binding their unique whole profiles, specified by necessary agreement on
+every remaining tuple. Thus the operations commute with every generating
+arrow, including the cluster arrows, and hence with composites. Unequal
+relations have a separating future tuple by the profile quotient and the
+generic existence property. Identity with the everywhere-true
+proposition gives exactly the stated reachability modality. These are
+the action-model requirements for C. The construction is in the pure
+language; if a fixed signature is used, coherent constant
+interpretations can be taken from the canonical numerical and constant
+truth-value profiles, with sections and abstractions as appropriate. No
+extra predicate quantifiers are restricted to definable elements.</p>
+<h2 id="strongness-of-atoms">Strongness of atoms</h2>
+<p>At positive an atom cannot have nonzero negative evaluation anywhere.
+Otherwise choose a witnessing label and tuple, and an index at or beyond
+the transported prefix bound. Changing that bit leaves the evaluation
+unchanged. The positive proposition with false current extension and
+outgoing value the selected bit is admitted by a prefix program of
+length one greater than the old bound (use the index <span
+class="math inline">i(d)</span>). Its conjunction with the alleged atom
+and the complementary conjunction are both nonzero. This contradicts
+atomicity.</p>
+<p>A nonzero positive relation with zero outgoing evaluations has a
+current instance. The relation with just that tuple of whole entities as
+current extension and zero outgoing program is admitted, by the positive
+equality test. If the original is an atom, it equals this singleton
+profile. The latter necessarily decides every relation: at a positive
+visit its only support is its current singleton and the elementary
+returns thereof; the value of any competitor on that singleton repeats
+by elementarity. At a negative visit its current cluster values are zero
+and its tail is the returned singleton. Thus the decision there is the
+decision at the tail. The empty tuple is included in this argument.</p>
+<p>At negative, a nonzero current Boolean evaluation can always be
+split. Below a condition witnessing it, take two fresh input indices and
+the Boolean event that their <span class="math inline">f</span>-values
+agree. Both this event and its complement are compatible with the
+condition. It is <span class="math inline">H</span>-invariant and has
+finite <span class="math inline">G</span>-support, hence is the current
+value of an admitted proposition with false tail. Conjunction and
+complementary conjunction again contradict atomicity. A negative atom
+must therefore have zero cluster evaluation; its tail must be a positive
+atom, since every positive subprofile can be lifted with zero cluster
+evaluation. It decides every competitor by the tail decision, throughout
+the cluster and at all successors. This proves the necessary relational
+schema, including the propositional instance.</p>
+<h2 id="why-negative-worlds-have-no-real-number-structures">Why negative
+worlds have no real number structures</h2>
+<p>Fix a generic <span class="math inline">U</span>. Every numerical
+extension admitted here is interpreted by a Boolean name in <span
+class="math inline">B</span>. Arithmetic induction for all such
+extensions follows from the Boolean-valued induction theorem in <span
+class="math inline">B</span> (equivalently, the forcing theorem applied
+to induction on its unchanged natural numbers). The ordinary arithmetic
+graphs have the constant local arithmetic evaluations and corresponding
+positive tails. Thus the individuals form a Peano presentation.</p>
+<p>We show that no admitted domain of entities of any type, with an
+admitted membership relation, codes all numerical properties uniquely at
+this world. It suffices to consider codes for subsets of the
+individuals: any proposed real number structure gives such a coding by
+the local isomorphism between its numbers and the individual Peano
+presentation. The isomorphism is admitted by paired-successor induction,
+taking the least relation containing the initial pair and closed under
+paired successors. Its projections are total by induction and its two
+directions functional by unfolding and induction. Include this graph
+among the fixed parameters.</p>
+<p>Let <span class="math inline">S</span> support all the fixed
+parameters. A permutation of input indices preserving the realized
+assignment <span class="math inline">f</span> fixes the generic filter
+if it is a transposition within a fibre. If it also fixes <span
+class="math inline">S</span>, its action on representatives preserves
+actual application and whole equality and fixes the coding parameters.
+It fixes every individual. Consequently it fixes, modulo whole equality,
+every unique code for a given numerical extension.</p>
+<p>In fact any such code <span class="math inline">x</span> is fixed
+modulo whole equality by every input transposition outside <span
+class="math inline">S</span>. To see this, take a support <span
+class="math inline">K</span> of its representative. For each <span
+class="math inline">a\in K\setminus S</span> choose a fresh <span
+class="math inline">b</span> in the same realized fibre outside <span
+class="math inline">K\cup S</span> and outside the indices of the
+desired transposition. The swap <span class="math inline">(a\ b)</span>
+fixes <span class="math inline">x</span> modulo equality. Swaps outside
+<span class="math inline">K\cup S</span> fix the representative itself.
+Conjugating these swaps gives all swaps between a member of <span
+class="math inline">K\setminus S</span> and a fresh index, and then all
+swaps outside <span class="math inline">S</span>. The argument uses only
+finitely many swaps for each desired transposition. The resulting
+invariance is a ground assertion about the quotient, independent of the
+generic. Internally in <span class="math inline">B</span> it implies
+invariance under every internally finite permutation fixing <span
+class="math inline">S</span>, by generation by transpositions.</p>
+<p>Choose a condition <span class="math inline">p</span> in the generic
+forcing the coding assertions, including uniqueness. This is possible by
+the truth lemma above. Choose a row <span class="math inline">n</span>
+outside the finite row information of <span class="math inline">p</span>
+and outside <span class="math inline">f(S)</span>; the latter is
+internally finite since a generic meets the dense set deciding the
+assignment on <span class="math inline">S</span>. Choose <span
+class="math inline">a</span> with <span
+class="math inline">f(a)=n</span>. The numerical property <span
+class="math inline">b\mapsto c_{f(a)}(b)</span> is admitted: its
+Boolean-valued function has support <span
+class="math inline">\{a\}</span> and is invariant under row renaming.
+Let <span class="math inline">x</span> be its unique code. Strengthen
+<span class="math inline">p</span> in the generic to <span
+class="math inline">q</span> forcing that <span
+class="math inline">x</span> codes row <span
+class="math inline">n</span>, specifying <span
+class="math inline">f</span> on <span class="math inline">S</span> and
+including <span class="math inline">f(a)=n</span>. The test for coding a
+particular row here is a ground Boolean test, comparing the membership
+values at all numbers to that row’s bits.</p>
+<p>Take a fresh row <span class="math inline">m</span> outside the
+information of <span class="math inline">q</span>, and interchange <span
+class="math inline">n,m</span> by a row permutation. All representatives
+and coding parameters are unchanged by this action, whereas the
+assertion about row <span class="math inline">n</span> becomes the
+assertion about row <span class="math inline">m</span>. Next move the
+input indices used by <span class="math inline">q</span> outside <span
+class="math inline">S</span> to fresh indices by a finite permutation
+fixing <span class="math inline">S</span>. It fixes the coding
+parameters and fixes <span class="math inline">x</span> modulo equality
+by the preceding argument. The transformed condition is compatible with
+<span class="math inline">q</span>: the input assignments agree on <span
+class="math inline">S</span> and otherwise have disjoint domains, and
+the row-bit assignments coincide on common coordinates. A common
+extension therefore forces the same code to have membership both row
+<span class="math inline">n</span> and row <span
+class="math inline">m</span>, contradicting forced distinctness of the
+rows. This proves the claim.</p>
+<p>In particular no negative world admits a real number structure at any
+type. Also actual coextension of properties of individuals is an
+admitted equivalence relation at negative. A transversal would code all
+numerical extensions uniquely by the selected properties with ordinary
+application as membership. Thus necessary transversal choice fails at
+positive, as does modal well-ordering, since a well-order at negative
+would supply such a transversal by taking least members.</p>
+<h2 id="reading-the-positive-schemas">Reading the positive schemas</h2>
+<p>For Gallin Extensional Comprehension at positive, retain the current
+extension <span class="math inline">X</span> and evaluate at negative by
+applying <span class="math inline">e(X)</span> to the returned argument
+tuple. Put this test in bit zero of the return-side table and let the
+local program output Boolean one or zero according to that bit. It has
+empty support and ignores the label. Equivalent arguments have
+equivalent projections. On moving out of positive the projected tuple is
+its elementary image; throughout the negative cluster the value is
+unchanged; on return it is exactly the value on the projection. Both
+truth values therefore persist, also on tuples born at negative. This
+supplies a coextensive witness, not an identification of the old
+relation with its witness.</p>
+<p>At any given type all accessible real number structures are at the
+one positive world. Local categoricity of real number structures, as in
+the definition of Necessity of Analysis, makes them agree on each
+analytical sentence. When there is no such structure both guarded
+alternatives are vacuous. This verifies the full schema.</p>
+<p>Finally the positive arithmetic presentation has induction by
+separation in <span class="math inline">A</span>, and the negative
+presentations have induction as proved above. The local Frege comparison
+in <em>Arithmetic can change between recurrent worlds</em> applies
+separately to these admitted Peano presentations: its paired-successor
+graph and finite pigeonhole argument use only local abstraction and
+induction, not choice or rigidity. Hence <span
+class="math inline">I_e</span> holds at both phases and the Frege
+arithmetics have the opposite signs of <span
+class="math inline">\theta</span>. The corresponding instance of
+Necessity of Arithmetic fails. Every world can return to the positive
+world, so the positive site also satisfies B for every closed pure
+sentence. All the asserted positive schemas and the arithmetic failure
+thus occur in the same interpretation at the same site.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

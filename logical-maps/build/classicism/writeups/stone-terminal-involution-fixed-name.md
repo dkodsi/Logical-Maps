@@ -9,6 +9,7 @@
 - **Well-Ordering.** Every type, including e, is well-ordered by some relation.
 - **Strong Actuality.** There is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **Two-hat necessities are ND-necessary.** Whatever is two-hat necessary is ND-necessary: the distinctness-preserving modality agrees with its hat.
 - **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
 - **¬ Self-atoms are atoms (type t).** Every self-atom is an atom.
 - **¬ Atomicity (type t).** Every non-bottom proposition has an atom below it.
@@ -92,6 +93,12 @@ Choose a truth false at another loop. Every proposed true guard becomes possibly
 Actual extensions admit the standard-numeral cut, and the Stone algebra gives infinitely many root propositions. At an ordinary terminal there is one individual and there are two propositions. The second and third Frege numerals respectively count nothing even possibly. A contingent truth exists at the root, but its existence is impossible at that terminal.
 
 *Write-up: [stone-terminal-maximalist](stone-terminal-maximalist.html). From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#finite-terminal-carriers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
+
+### Holds Two-hat necessities are ND-necessary.
+
+Suppose $q$ is true and witnesses two-hat necessity of $p$. At either root loop $\Diamond_{\ne}q$ holds. Indeed, for every locally true $r$ the inverse loop restores $q$ while keeping $r$ possible, by invertibility. So $p$ holds at both loops. Take $d$ true just at the identity loop, with bottom old components and constantly bottom terminal section. This is admitted and $\Diamond d$ holds just at the two loops, since every entrance kills $d$. Thus $d$ witnesses $\Box_{\ne}p$.
+
+*From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#loop-test-for-nd`. By OpenAI API researchers, prompted by Daniel Kodsi, 2026-12-24.*
 
 ### Fails Witnessed Possibility, Separated Structure, Independence (signature Σ), Maximalism (signature Σ).
 

@@ -454,6 +454,8 @@ a proposition, is finite.</li>
 proposition is entailed by a self-atom: a possible proposition that
 necessarily, if true, is an atom, that is, one that entails that it is
 the actual world.</li>
+<li><strong>¬ Vicinity.</strong> There is a true proposition that
+entails the possibility of each true proposition.</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -764,17 +766,19 @@ analytic-necessitism-unretracted-arrow would refute this structure; its
 step from inextensibility is the gap.)</p>
 <p><em>General argument
 <code>arguments/analytic-necessitism-codomain-everywhere</code>. It
-requires that At every object reachable from the evaluation point, the
+requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
 domain contains every intension whose value at an arrow depends only on
-the arrow’s codomain. Here: The model is ideally full with the ideal of
-finite sets and no symmetry group, so every intension pinned down by the
-empty set, i.e. whose value at an arrow depends only on the codomain, is
-in the domain at every object (Classicism, Definition D.3). It requires
-that There are infinitely many propositions at every object reachable
-from the evaluation point. Here: At both objects the propositions that
-an arrow sends <span class="math inline">0</span> to <span
-class="math inline">n</span>, one for each <span
-class="math inline">n</span>, are pinned down by <span
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: The model is
+ideally full with the ideal of finite sets and no symmetry group, so
+every intension pinned down by the empty set, i.e. whose value at an
+arrow depends only on the codomain, is in the domain at every object
+(Classicism, Definition D.3). It requires that There are infinitely many
+propositions at every object reachable from the evaluation point. Here:
+At both objects the propositions that an arrow sends <span
+class="math inline">0</span> to <span class="math inline">n</span>, one
+for each <span class="math inline">n</span>, are pinned down by <span
 class="math inline">\{0\}</span> and pairwise distinct. By Claude Opus
 5.5 (Anthropic), prompted by Cian Dorr, auditing the withdrawn arguments
 for the failure of Analytic Necessitism, 2026-10-29.</em></p>
@@ -869,13 +873,16 @@ each relational type at the evaluation object holds every intension
 pinned down by a finite set (in a symmetric model, every symmetric one).
 Here: Ideally full with the ideal of finite sets: every intension pinned
 down by a finite set is in the domain, and every entity in a domain is
-one. It requires that The model is extensionally full at every object:
-every set of tuples from the domains at an object is the extension, at
-the identity arrow, of an element of the domain of the matching
-relational type there. Here: Ideally full action models are
-extensionally full (Classicism, p. 74). It requires that There are
-infinitely many propositions at the evaluation world. Here: The
-propositions at <span class="math inline">V</span> include, for each
+one. It requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Ideally full action
+models are extensionally full (Classicism, p. 74). It requires that
+There are infinitely many propositions at the evaluation world. Here:
+The propositions at <span class="math inline">V</span> include, for each
 <span class="math inline">n</span>, the set of arrows sending <span
 class="math inline">0</span> to <span class="math inline">2n</span>. It
 requires that Some arrow out of the evaluation object sends two distinct
@@ -1051,12 +1058,15 @@ class="math inline">\mathbb N_\sigma</span> is rigid, and Arithmetic
 Necessitism holds at every type. No choice is used.</p>
 <p><em>General argument
 <code>arguments/arithmetic-necessitism-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Ideally full action models are extensionally full
-(Classicism, p. 74). By Claude Fable 5.1 (Anthropic), prompted by
-Zachary Goodsell, 2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Ideally full action
+models are extensionally full (Classicism, p. 74). By Claude Fable 5.1
+(Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
 <h3 id="holds-arithmetic-necessitism.-1">Holds Arithmetic
 Necessitism.</h3>
 <p>As the argument arithmetic-necessitism-extensionally-full, with the
@@ -1098,6 +1108,35 @@ Here: Ideally full with the ideal of finite sets: every intension pinned
 down by a finite set is in the domain, and every entity in a domain is
 one. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
 2026-10-23.</em></p>
+<h3 id="holds-b-for-sentences-of-σ-b-for-pure-sentences.-1">Holds B for
+sentences of Σ, B for pure sentences.</h3>
+<p>The truth value of a closed sentence at an arrow <span
+class="math inline">m</span> is its truth value at the identity of the
+target of <span class="math inline">m</span> when each constant <span
+class="math inline">c</span> denotes the transport of its denotation
+along <span class="math inline">m</span>. Let <span
+class="math inline">P</span> be a closed sentence of the language of Σ
+that is true at the evaluation point, let <span
+class="math inline">h</span> be any arrow out of the evaluation object,
+and take <span class="math inline">k</span> as in the condition. The
+target of <span class="math inline">k\circ h</span> is the evaluation
+object and every constant denotes there what it denotes at the
+evaluation point, so <span class="math inline">P</span> is true at <span
+class="math inline">k\circ h</span>. Hence <span
+class="math inline">\Diamond P</span> is true at <span
+class="math inline">h</span>. As <span class="math inline">h</span> was
+arbitrary, <span class="math inline">\Box\Diamond P</span>. Pure
+sentences are a special case.</p>
+<p><em>General argument <code>arguments/arrows-back-fixing-names</code>.
+It requires that The model is an action model, its domains perhaps
+restricted. After every arrow <span class="math inline">h</span> out of
+the evaluation object, whatever its target, there is an arrow <span
+class="math inline">k</span> back to the evaluation object such that
+<span class="math inline">k\circ h</span> leaves the denotation of every
+constant of Σ unchanged. Here: There are arrows both ways between the
+two objects; every constant is relational and denotes top, and top is
+carried to top by every arrow. By Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -1179,15 +1218,18 @@ give it a finite extension. So Finite Rigidity fails at type <span
 class="math inline">(et)t</span>.</p>
 <p><em>General argument
 <code>arguments/finite-rigidity-codomain-constants-individuals</code>.
-It requires that At every object reachable from the evaluation point,
-the domain contains every intension whose value at an arrow depends only
-on the arrow’s codomain. Here: The model is ideally full with the ideal
-of finite sets and no symmetry group, so every intension pinned down by
-the empty set, i.e. whose value at an arrow depends only on the
-codomain, is in the domain at every object (Classicism, Definition D.3).
-It requires that There are infinitely many individuals at the evaluation
-world. Here: The individuals are infinite at both objects. By Claude
-Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.</em></p>
+It requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
+domain contains every intension whose value at an arrow depends only on
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: The model is
+ideally full with the ideal of finite sets and no symmetry group, so
+every intension pinned down by the empty set, i.e. whose value at an
+arrow depends only on the codomain, is in the domain at every object
+(Classicism, Definition D.3). It requires that There are infinitely many
+individuals at the evaluation world. Here: The individuals are infinite
+at both objects. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-12-07.</em></p>
 <h3 id="fails-finite-rigidity.-1">Fails Finite Rigidity.</h3>
 <p>As in
 <a class="xref" data-xref="finite-rigidity-codomain-constants-individuals" data-default="1" href="../index.html#argument/finite-rigidity-codomain-constants-individuals">finite-rigidity-codomain-constants-individuals</a>,
@@ -1203,14 +1245,16 @@ in the model. So Finite Rigidity fails at type <span
 class="math inline">(tt)t</span>.</p>
 <p><em>General argument
 <code>arguments/finite-rigidity-codomain-constants-propositions</code>.
-It requires that At every object reachable from the evaluation point,
-the domain contains every intension whose value at an arrow depends only
-on the arrow’s codomain. Here: The model is ideally full with the ideal
-of finite sets and no symmetry group, so every intension pinned down by
-the empty set, i.e. whose value at an arrow depends only on the
-codomain, is in the domain at every object (Classicism, Definition D.3).
-It requires that There are infinitely many propositions at the
-evaluation world. Here: The propositions at <span
+It requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
+domain contains every intension whose value at an arrow depends only on
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: The model is
+ideally full with the ideal of finite sets and no symmetry group, so
+every intension pinned down by the empty set, i.e. whose value at an
+arrow depends only on the codomain, is in the domain at every object
+(Classicism, Definition D.3). It requires that There are infinitely many
+propositions at the evaluation world. Here: The propositions at <span
 class="math inline">V</span> include, for each <span
 class="math inline">n</span>, the set of arrows sending <span
 class="math inline">0</span> to <span class="math inline">2n</span>. By
@@ -1295,6 +1339,70 @@ down by a finite set is in the domain, and every entity in a domain is
 one. It requires that There are infinitely many individuals at the
 evaluation world. Here: The individuals are infinite at both objects. By
 Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-07.</em></p>
+<h3 id="fails-truths-are-5-necessary.-1">Fails Truths are
+5-necessary.</h3>
+<p>Let <span class="math inline">X</span> be the operator of the
+condition. We check that, at every arrow <span
+class="math inline">k</span>, it is N, K and B, as an S5 operator must
+be. If <span class="math inline">k</span> is in the class on which <span
+class="math inline">X</span> holds just of the true propositions, all
+three are trivial, since each <span class="math inline">X</span>-claim
+is evaluated at <span class="math inline">k</span> alone. Otherwise
+<span class="math inline">X</span> holds at <span
+class="math inline">k</span> of the propositions true at every
+invertible arrow out of the target <span class="math inline">U</span>.
+If <span class="math inline">m</span> out of <span
+class="math inline">U</span> is invertible, <span
+class="math inline">m\circ k</span> is not in the class either, since
+<span class="math inline">k=m^{-1}\circ(m\circ k)</span> and the class
+is closed under following by invertible arrows. <span
+class="math inline">X</span> holds at <span class="math inline">k</span>
+of whatever is necessary, distributes over the conditional, and holds
+only of truths, identities being invertible. Suppose <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">k</span>,
+because <span class="math inline">q</span> is false at an invertible
+<span class="math inline">n</span>. For invertible <span
+class="math inline">m</span> out of <span class="math inline">U</span>,
+<span class="math inline">n\circ m^{-1}</span> is invertible and <span
+class="math inline">q</span> is false at <span
+class="math inline">(n\circ m^{-1})\circ m</span>, so <span
+class="math inline">X</span> does not hold of <span
+class="math inline">q</span> at <span class="math inline">m\circ
+k</span>; thus <span class="math inline">X</span> holds of <span
+class="math inline">\neg Xq</span>. Now if <span
+class="math inline">r</span> is true at <span
+class="math inline">k</span>, <span class="math inline">X</span> does
+not hold of <span class="math inline">\neg r</span>, so it holds of
+<span class="math inline">\neg X\neg r</span>: this is B. So <span
+class="math inline">X</span> is an S5 operator, necessarily. Now let
+<span class="math inline">p</span> be true at the identity and false at
+an invertible arrow. Then <span class="math inline">X</span> does not
+hold of <span class="math inline">p</span> at the identity, so the truth
+<span class="math inline">p</span> is not necessary under every S5
+operator.</p>
+<p><em>General argument
+<code>arguments/five-necessity-isomorphism</code>. It requires that Some
+proposition in the domain at the evaluation object is true at the
+identity and false at an invertible arrow, and the domain there contains
+the operator that holds, at each arrow <span
+class="math inline">k</span>, of the propositions at the target <span
+class="math inline">U</span> of <span class="math inline">k</span> that
+are true at every invertible arrow out of <span
+class="math inline">U</span>. (On some class of arrows that is closed
+under following by invertible arrows and does not contain the identity,
+it may instead hold just of the true propositions.) Where the model is
+an ultraproduct or is obtained by compactness, this is asked of the
+models it is obtained from; in other models that are not literally
+action models, the invertible arrows are those that act on entities and
+have an inverse. Here: The map that exchanges the two members of one
+pair and fixes all else is an arrow from <span
+class="math inline">V</span> to itself that is its own inverse. The
+proposition true at the arrows to <span class="math inline">V</span>
+that fix one of the two is pinned by it, and is false there. No symmetry
+is required. The operator has the same extension at every arrow to a
+given object, so it is admitted. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-axiom-of-infinity-type-e-infinity-schema-type-e.">Holds
 Axiom of Infinity (type e), Infinity Schema (type e).</h3>
 <p>The Infinity schema holds, there being <span
@@ -1312,13 +1420,17 @@ less one of its instances. So every finite cardinality has it, and none
 holds of the universal property, whose extension is infinite.</p>
 <p><em>General argument
 <code>arguments/infinitely-many-individuals</code>. It requires that The
-model is extensionally full at every object: every set of tuples from
-the domains at an object is the extension, at the identity arrow, of an
-element of the domain of the matching relational type there. Here:
-Ideally full action models are extensionally full (Classicism, p. 74).
-It requires that There are infinitely many individuals at the evaluation
-world. Here: The individuals are infinite at both objects. By Claude
-Opus 5.5 (Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
+model is an action model, its domains perhaps restricted, that is
+extensionally full at every object: every set of tuples from the domains
+at an object is the extension, at the identity arrow, of an element of
+the domain of the matching relational type there. (A model whose tables
+are compared only up to a filter is not an action model: what is
+necessary need not hold at any one arrow, and the arguments that use
+this condition can fail.) Here: Ideally full action models are
+extensionally full (Classicism, p. 74). It requires that There are
+infinitely many individuals at the evaluation world. Here: The
+individuals are infinite at both objects. By Claude Opus 5.5
+(Anthropic), at Cian Dorr’s direction, 2026-10-06.</em></p>
 <h3 id="holds-axiom-of-infinity-type-t-infinity-schema-type-t.">Holds
 Axiom of Infinity (type t), Infinity Schema (type t).</h3>
 <p>As for individuals (the argument infinitely-many-individuals), at
@@ -1329,14 +1441,17 @@ cardinality, and excludes those holding of the universal property of
 propositions, whose extension is infinite.</p>
 <p><em>General argument
 <code>arguments/infinitely-many-propositions</code>. It requires that
-The model is extensionally full at every object: every set of tuples
-from the domains at an object is the extension, at the identity arrow,
-of an element of the domain of the matching relational type there. Here:
-Ideally full action models are extensionally full (Classicism, p. 74).
-It requires that There are infinitely many propositions at the
-evaluation world. Here: The propositions at <span
-class="math inline">V</span> include, for each <span
-class="math inline">n</span>, the set of arrows sending <span
+The model is an action model, its domains perhaps restricted, that is
+extensionally full at every object: every set of tuples from the domains
+at an object is the extension, at the identity arrow, of an element of
+the domain of the matching relational type there. (A model whose tables
+are compared only up to a filter is not an action model: what is
+necessary need not hold at any one arrow, and the arguments that use
+this condition can fail.) Here: Ideally full action models are
+extensionally full (Classicism, p. 74). It requires that There are
+infinitely many propositions at the evaluation world. Here: The
+propositions at <span class="math inline">V</span> include, for each
+<span class="math inline">n</span>, the set of arrows sending <span
 class="math inline">0</span> to <span class="math inline">2n</span>. By
 Claude Opus 5.5 (Anthropic), at Cian Dorr’s direction,
 2026-10-06.</em></p>
@@ -1365,14 +1480,16 @@ class="math inline">\Box</span>Intensional Choice. Cian Dorr’s
 observation that such models are qualitatively full, made precise.</p>
 <p><em>General argument
 <code>arguments/intensional-choice-well-ordering</code>. It requires
-that At every object reachable from the evaluation point, the domain
-contains every intension whose value at an arrow depends only on the
-arrow’s codomain. Here: The model is ideally full with the ideal of
-finite sets and no symmetry group, so every intension pinned down by the
-empty set, i.e. whose value at an arrow depends only on the codomain, is
-in the domain at every object (Classicism, Definition D.3). By Claude
-Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr’s suggestion,
-2026-10-03.</em></p>
+that The model is an action model, its domains perhaps restricted, and
+at every object reachable from the evaluation point the domain contains
+every intension whose value at an arrow depends only on the arrow’s
+codomain. (As for extensionally-full, this excludes models whose tables
+are compared only up to a filter.) Here: The model is ideally full with
+the ideal of finite sets and no symmetry group, so every intension
+pinned down by the empty set, i.e. whose value at an arrow depends only
+on the codomain, is in the domain at every object (Classicism,
+Definition D.3). By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr,
+at Cian Dorr’s suggestion, 2026-10-03.</em></p>
 <h3 id="holds-axiom-of-infinity-type-e.">Holds □Axiom of Infinity (type
 e).</h3>
 <p>In an action model a closed sentence holds at an arrow out of the
@@ -1512,14 +1629,16 @@ class="math inline">W</span> was any reachable object, both principles
 hold at every world.</p>
 <p><em>General argument
 <code>arguments/necessary-relational-choice-codomain-intensions</code>.
-It requires that At every object reachable from the evaluation point,
-the domain contains every intension whose value at an arrow depends only
-on the arrow’s codomain. Here: The model is ideally full with the ideal
-of finite sets and no symmetry group, so every intension pinned down by
-the empty set, i.e. whose value at an arrow depends only on the
-codomain, is in the domain at every object (Classicism, Definition D.3).
-By Claude Fable 5.1 (Anthropic), at Cian Dorr’s direction,
-2026-10-14.</em></p>
+It requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
+domain contains every intension whose value at an arrow depends only on
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: The model is
+ideally full with the ideal of finite sets and no symmetry group, so
+every intension pinned down by the empty set, i.e. whose value at an
+arrow depends only on the codomain, is in the domain at every object
+(Classicism, Definition D.3). By Claude Fable 5.1 (Anthropic), at Cian
+Dorr’s direction, 2026-10-14.</em></p>
 <h3 id="holds-necessity-of-arithmetic.-1">Holds Necessity of
 Arithmetic.</h3>
 <p>At each type <span class="math inline">\sigma</span>. At any object
@@ -1555,12 +1674,15 @@ class="math inline">\Box(I_\sigma\to\neg A)</span> when it is false. No
 choice is used.</p>
 <p><em>General argument
 <code>arguments/necessity-of-arithmetic-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Ideally full action models are extensionally full
-(Classicism, p. 74). By Claude Opus 5.5 (Anthropic), prompted by Cian
-Dorr, 2026-10-30.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Ideally full action
+models are extensionally full (Classicism, p. 74). By Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, 2026-10-30.</em></p>
 <p><em>Revised 2026-11-24 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> The case of a type with finitely many entities at
 <span class="math inline">v</span> had argued that two numerals then
@@ -1616,6 +1738,63 @@ states: a reachable object with no atom of type <span
 class="math inline">t</span> satisfies Atomlessness. The bridge verdicts
 and the failure of Self-Atomicity are now also consequences of
 □Atomlessness by recorded results.</p>
+<h3 id="fails-vicinity.">Fails Vicinity.</h3>
+<p>Vicinity asks for a true proposition <span
+class="math inline">p</span> that entails <span
+class="math inline">\Diamond q</span> for every true <span
+class="math inline">q</span>. Given any true <span
+class="math inline">p</span>, the condition supplies an arrow <span
+class="math inline">h</span> at which <span class="math inline">p</span>
+is true and a true <span class="math inline">q</span> that is impossible
+at <span class="math inline">h</span>. So <span
+class="math inline">p</span> does not entail <span
+class="math inline">\Diamond q</span>. In the case of an ideal: let
+<span class="math inline">N</span> be a set that pins <span
+class="math inline">p</span>, and let <span class="math inline">h</span>
+agree with the identity on <span class="math inline">N</span> and merge
+points <span class="math inline">x</span> and <span
+class="math inline">y</span> outside it; then <span
+class="math inline">p</span> is true at <span
+class="math inline">h</span>, while the proposition that <span
+class="math inline">x</span> and <span class="math inline">y</span> are
+sent to different points is true, and impossible at <span
+class="math inline">h</span>.</p>
+<p><em>General argument <code>arguments/no-vicinity</code>. It requires
+that For every true proposition <span class="math inline">p</span> at
+the evaluation object there is an arrow at which <span
+class="math inline">p</span> is true and some truth of the evaluation
+object is impossible. (For instance: domains are pinned by the sets in
+an ideal, and for each such set some arrow agrees with the identity on
+it but merges two points outside it that no later arrow separates.) In a
+model that is not literally an action model the arrow must be one, or
+belong to a set, that necessity does not disregard; where a model is
+obtained by compactness, this is asked of the models it is obtained
+from. Here: Domains are finitely pinned. For any finite set <span
+class="math inline">N</span> of points some arrow agrees with the
+identity on <span class="math inline">N</span> and merges the two
+members of a pair outside <span class="math inline">N</span> while
+mapping the other points outside <span class="math inline">N</span> onto
+all the points outside <span class="math inline">N</span>. That these
+were sent to different points is a truth with a finite pin, impossible
+afterwards. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="holds-b-for-pure-sentences.">Holds B for pure sentences.</h3>
+<p>Let <span class="math inline">\varphi</span> be a closed pure
+sentence true at the evaluation point. Every world seen sees a world at
+which <span class="math inline">\varphi</span> is true, so <span
+class="math inline">\Diamond\varphi</span> is true at every world seen;
+that is, <span class="math inline">\Box\Diamond\varphi</span>.</p>
+<p><em>General argument <code>arguments/pure-truths-recur-pure-b</code>.
+It requires that Every world seen from the evaluation point sees a world
+at which the same closed pure sentences are true as at the evaluation
+point: for instance one of the same object, or, where the later domains
+are ultrapowers, one of an ultrapower of that object. This is so in an
+action model if from the target of every arrow out of the evaluation
+object there is an arrow back to the evaluation object. (The model need
+not be an action model.) Here: There are surjective block-respecting
+maps from <span class="math inline">W_0</span> to <span
+class="math inline">V</span>. By Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="holds-necessity-of-second-order-analysis.">Holds Necessity of
 Second-Order Analysis.</h3>
 <p>Let <span class="math inline">v</span> be any object reachable from
@@ -1657,12 +1836,15 @@ the Non-contingency of the Continuum Hypothesis, as recorded. No choice
 is used.</p>
 <p><em>General argument
 <code>arguments/second-order-analysis-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Ideally full action models are extensionally full
-(Classicism, p. 74). By Claude Fable 5.1 (Anthropic), prompted by
-Zachary Goodsell, 2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Ideally full action
+models are extensionally full (Classicism, p. 74). By Claude Fable 5.1
+(Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
 <p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> Reworded for real number structures as numbers
 and reals with a membership relation (Background, Analysis), in place of
@@ -1707,20 +1889,31 @@ of its type. Here: This is the interpretation. By Claude Fable 5.1
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic; it uses nothing about the model.</p>
-<h3 id="holds-transversal-choice.">Holds Transversal Choice.</h3>
-<p>For an equivalence relation at the evaluation point, a transversal of
-its extension there, chosen in the metatheory, is by extensional
-fullness the extension of an element of the domain; the equivalence and
-transversal conditions are unboxed.</p>
+<h3
+id="holds-transversal-choice-transversal-choice-relational-choice.">Holds
+Transversal Choice, □Transversal Choice, □Relational Choice.</h3>
+<p>Take any object reachable from the evaluation point. For an
+equivalence relation there, a transversal of its extension, chosen in
+the metatheory, is by extensional fullness the extension of an element
+of the domain. For a serial relation there, so is a function, chosen in
+the metatheory, that picks for each input one of its outputs. The
+equivalence, transversal, serial and functional conditions contain no
+modal operator, so extensions at the object are all that matters. The
+condition is about every object, so both principles hold
+necessarily.</p>
 <p><em>General argument
 <code>arguments/transversal-choice-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: Ideally full action models are extensionally full
-(Classicism, p. 74). By Cian Dorr (observation); recorded by Claude
-Fable 5.1 (Anthropic), on a question of Zachary Goodsell, after an
-observation of Christopher Sun, 2026-09-25.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: Ideally full action
+models are extensionally full (Classicism, p. 74). By Cian Dorr
+(observation); recorded by Claude Fable 5.1 (Anthropic), on a question
+of Zachary Goodsell, after an observation of Christopher Sun,
+2026-09-25.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The Relational Choice and Transversal Choice arguments
 merged into one, stated for every extensionally full model.</p>
@@ -1728,6 +1921,9 @@ merged into one, stated for every extensionally full model.</p>
 direction:</em> Moved from the group finite-support-one-object to the
 topic. Its first sentence, deriving extensional fullness from ideal
 fullness, is now the group’s reason for meeting extensionally-full.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> The necessary forms added: the condition is about every
+object, and so is the argument.</p>
 <h2 id="notes">Notes</h2>
 <p>The surjective paired-individuals model with its other object as the
 evaluation point. Necessary BF holds at every type, yet Two-hat

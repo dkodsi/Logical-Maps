@@ -335,6 +335,11 @@ incompleteness argument, source semantics and analytical guards..
 </p>
 <h2 id="package">Package</h2>
 <ul>
+<li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
+not finitely many propositions.</li>
+<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
+type. The predicate formulation closes the formula schema using lambda
+abstraction.</li>
 <li><strong>Second-Order Analytic Necessitism.</strong> If there could
 be a real number structure, there is a rigid one, necessarily a real
 number structure, together with represented powers of every arity up to
@@ -343,18 +348,6 @@ among the structure’s numbers and reals that necessarily represent every
 relation on them. One sentence for each type <span
 class="math inline">\sigma</span> and each <span
 class="math inline">n\ge1</span>.</li>
-<li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
-not finitely many propositions.</li>
-<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
-type. The predicate formulation closes the formula schema using lambda
-abstraction.</li>
-<li><strong>¬ Necessity of Arithmetic.</strong> Every arithmetical
-sentence is either necessarily true or necessarily false, given that
-possibly zero is not a successor and successor is injective on numbers,
-where the numbers are the finite cardinalities of properties of a type
-<span class="math inline">\sigma</span>. One sentence for each type
-<span class="math inline">\sigma</span> and each arithmetical sentence
-at <span class="math inline">\sigma</span>.</li>
 <li><strong>¬ Arithmetic Necessitism.</strong> Given that necessarily
 zero is not a successor and successor is injective on numbers, the
 numbers at <span class="math inline">\sigma</span> form a rigid
@@ -369,6 +362,37 @@ has a functional subrelation.</li>
 binary relation has a functional subrelation.</li>
 <li><strong>¬ Modalized Relational Choice.</strong> Every necessarily
 serial relation is entailed by a necessarily functional relation.</li>
+<li><strong>¬ Necessity of Arithmetic.</strong> Every arithmetical
+sentence is either necessarily true or necessarily false, given that
+possibly zero is not a successor and successor is injective on numbers,
+where the numbers are the finite cardinalities of properties of a type
+<span class="math inline">\sigma</span>. One sentence for each type
+<span class="math inline">\sigma</span> and each arithmetical sentence
+at <span class="math inline">\sigma</span>.</li>
+<li><strong>¬ Countable Boolean Completeness (type t).</strong> Every
+countable property of propositions has a least upper bound, where a
+property is countable relative to a type <span
+class="math inline">\sigma</span> when it injects into the finite
+cardinalities of properties of type <span
+class="math inline">\sigma</span>; one instance for each <span
+class="math inline">\sigma</span>.</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
+<li><strong>¬ Independence (signature Σ).</strong> No constant of Sigma
+is a pure operation applied to other constants: for a closed pure term A
+and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied
+to the d’s. With n = 0, no constant denotes a pure entity.</li>
+<li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
+free variables among a finite tuple x, and distinct matching nonlogical
+constants c, a witness to P entails that P at those constants is
+possible.</li>
+<li><strong>¬ Separated Structure.</strong> For each typed nonlogical
+constant c and closed same-typed terms F,G not containing c, equality
+after application to c implies equality of F and G.</li>
+<li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
+for the fixed nonlogical signature Σ: every closed identity of its
+language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>Choose a countable transitive ground by collapsing a countable
@@ -390,15 +414,23 @@ extension</a> on source arguments with values in <span
 class="math inline">B</span>, read at the generic, on which the loops
 act; and further coordinates for the
 <a class="xref" data-xref="roots-and-entrances" href="../index.html#background/models/roots-and-entrances">entrances</a>,
-which the loops act on or fix as stated. Two countable one-object group
-components with singleton individuals and no real structures disagree on
-the consistency of the arithmetical consequences of a fixed recursive
-action theory at propositional type; their codes are put in the ground
-before the generic is chosen. A source entity adds the two old
-coordinates independently, and the source permutation loops fix them.
-There is an entrance to each component, absorbing the source loops.
-Individuals form a singleton at every point. Relational names denote top
-and individual names the sole individual. Evaluate at the source.</p>
+which the loops act on or fix as stated.</p>
+<p>Compute abstractions on the first coordinate by ground Boolean
+operations, using joins over the whole quantified domain. Ground
+genericity supplies witnesses. Equivariance gives support in the
+parameters. A nonzero Boolean difference has a translate true at the
+generic, since every finite labelled diagram occurs there. The other
+coordinates use the term operations of the corresponding auxiliary or
+target model.</p>
+<p>Use two countable group components with singleton individuals and no
+real structures. One has standard propositional arithmetic and the other
+denies the consistency of the arithmetic consequences of the recursive
+group theory used in the proof. Put their codes in the ground before
+choosing the generic. Add the two component coordinates independently.
+The entrance to each projects to that coordinate and absorbs every
+source loop. Include all target postcomposites. Individuals form a
+singleton at every point. Relational names denote top and individual
+names the sole individual. Evaluate at the source.</p>
 <p>The source of
 <a class="xref" data-xref="symmetric-cohen-classes-with-new-numbers" data-default="1" href="symmetric-cohen-classes-with-new-numbers.html">Generic
 labelled classes with an ultrapower entrance</a>, with entrances into
@@ -412,19 +444,16 @@ this definition with the record’s settings, and the arguments marked as
 shared.</em></p>
 <h2 id="arguments">Arguments</h2>
 <h3
-id="holds-second-order-analytic-necessitism-axiom-of-infinity-type-t-bf.-fails-necessity-of-arithmetic-arithmetic-necessitism-infinity-schema-type-e.">Holds
-Second-Order Analytic Necessitism, □Axiom of Infinity (type t), □BF.
-Fails Necessity of Arithmetic, Arithmetic Necessitism, Infinity Schema
-(type e).</h3>
-<p>Every proposed real structure at the source has one finite pin for
-all its numbers and real codes. Their membership traces belong to the
-restricted generic extension, which omits the Cohen real of a fresh
-class despite the admitted property for its trace. Neither old cone has
-any possible real structure. Their arithmetics disagree on Con(T_ar) and
-one has a nonstandard number missed by a tester necessarily covering all
-source numbers. Every exit projects onto the entire old domain and all
-other arrows are bijective. All three points have quantified infinity at
-propositional type.</p>
+id="holds-axiom-of-infinity-type-t-bf.-fails-arithmetic-necessitism-infinity-schema-type-e.">Holds
+□Axiom of Infinity (type t), □BF. Fails Arithmetic Necessitism, Infinity
+Schema (type e).</h3>
+<p>Both old components and the source have quantified Infinity at
+propositional type. Every entrance projects onto the entire old domain,
+and loops are bijections. A tester can accept every source number and
+every number in the standard component while rejecting a chosen
+nonstandard number in the other component. It necessarily accepts each
+source number since these are all standard. Individuals are
+singletons.</p>
 <p><em>Write-up: <a
 href="analysis-with-disagreeing-arithmetic.html">analysis-with-disagreeing-arithmetic</a>.
 Address:
@@ -446,6 +475,234 @@ Address:
 <code>symmetric-cohen-classes-disagreeing-arithmetic#generic-classmate-choice</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-second-order-analytic-necessitism.">Holds Second-Order
+Analytic Necessitism.</h3>
+<p>All old coordinates are fixed by source permutations. For a proposed
+real structure supported by <span class="math inline">F</span>, the
+ground join of the standard successor iterates gives an admitted
+inductive property. Hence permutations preserving the generic and fixing
+<span class="math inline">F</span> fix every number, then every real
+code by extensionality. An extra label in a least support could be
+swapped with a fresh classmate. Thus every such support lies in <span
+class="math inline">F</span>. Membership traces belong to the extension
+restricted to <span class="math inline">F</span>, since conditions
+agreeing there can be amalgamated after moving their other labels apart.
+A fresh class real gives an admitted numerical property outside that
+extension. So no real structure exists at the source, and the target
+theory excludes them everywhere else.</p>
+<p><em>Write-up: <a
+href="generic-labelled-classes-with-absorbing-entrance.html">generic-labelled-classes-with-absorbing-entrance</a>.
+From the group </em>Generic labelled classes<em>, shared argument
+<code>generic-labelled-classes#restricted-generic-traces</code>. By
+OpenAI Codex (GPT-6.2 Astra) and GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi, 2026-12-25.</em></p>
+<h3 id="fails-necessity-of-arithmetic.">Fails Necessity of
+Arithmetic.</h3>
+<p>Use the recursive group action theory with singleton individuals, no
+real structures at any type and the stated Peano axioms at <span
+class="math inline">t</span>. With no extra coordinates the generic
+construction models this theory. Its infinitely many propositions admit
+all finite tests and the standard numeral orbit is an admitted inductive
+property. Thus its propositional arithmetic is standard, as it remains
+at the fresh generic source. The translated arithmetic consequences
+<span class="math inline">T_{\rm ar}</span> form a consistent
+recursively enumerable extension of PA. By second incompleteness they do
+not prove their own consistency. Completeness gives a countable group
+model satisfying the negation. Enter it from the source. The opposite
+guarded verdict holds at the standard group component when included, and
+already at the source.</p>
+<p><em>Write-up: <a
+href="analysis-with-disagreeing-arithmetic.html">analysis-with-disagreeing-arithmetic</a>.
+From the group </em>Generic labelled classes<em>, shared argument
+<code>generic-labelled-classes#disagreement-on-consistency</code>. By
+OpenAI Codex (GPT-6.2 Astra) and GPT-6.3 Astra (OpenAI), prompted by
+Daniel Kodsi, 2026-12-25.</em></p>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails Countable
+Boolean Completeness (type t).</h3>
+<p>Let <span class="math inline">F</span> be the property whose actual
+extension is <span class="math inline">\{p_0,p_1,\dots\}</span>. The
+relation given with it maps its instances one to one into the numerals,
+so <span class="math inline">F</span> is countable. Let <span
+class="math inline">z</span> be any upper bound of <span
+class="math inline">F</span>, that is, a proposition entailed by every
+<span class="math inline">p_n</span>, and let <span
+class="math inline">r</span> be a proposition compatible with <span
+class="math inline">z</span> and incompatible with every <span
+class="math inline">p_n</span>. Then every <span
+class="math inline">p_n</span> entails <span
+class="math inline">z\wedge\neg r</span>, which is therefore an upper
+bound; and <span class="math inline">z</span> does not entail it, since
+<span class="math inline">z</span> is compatible with <span
+class="math inline">r</span>. So no upper bound is least.</p>
+<p><em>General argument
+<code>arguments/countable-family-without-join</code>. It requires that
+At the evaluation object there are pairwise distinct propositions <span
+class="math inline">p_0,p_1,\dots</span> such that every proposition
+there entailed by all of them is compatible with some proposition <span
+class="math inline">r</span> that is incompatible with each of them.
+Some property in the domain has <span
+class="math inline">\{p_0,p_1,\dots\}</span> as its actual extension,
+and some relation in the domain has as its actual extension a pairing of
+these propositions with numerals of some type, different propositions
+being paired with different numerals. (Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principle.) Here: The propositions of the
+component with nonstandard arithmetic are infinite and countable in
+number. Take infinitely many pairwise incompatible ones, and let <span
+class="math inline">a_0,a_1,\dots</span> be the propositions of the
+evaluation object that have these as their components there and are
+false elsewhere. There are only countably many propositions at the
+component with nonstandard arithmetic, so some infinite set <span
+class="math inline">E</span> of numbers is, for no proposition <span
+class="math inline">z</span> of the evaluation object, the set of all
+<span class="math inline">n</span> for which <span
+class="math inline">a_n</span> entails <span
+class="math inline">z</span>. Let the <span
+class="math inline">p</span>’s be the <span
+class="math inline">a_n</span> with <span class="math inline">n\in
+E</span>. If they all entail <span class="math inline">z</span>, then
+some <span class="math inline">a_n</span> with <span
+class="math inline">n\notin E</span> entails <span
+class="math inline">z</span> too, and <span class="math inline">r</span>
+may be that <span class="math inline">a_n</span>. The enumeration and
+<span class="math inline">E</span> are taken in the ground model, which
+contains the component, an enumeration of it, and the tables of the
+evaluation object, and the loops and symmetries of the evaluation object
+do not change components at the component with nonstandard arithmetic,
+so they leave any set of the <span class="math inline">a_n</span> as it
+is; so the property and the pairing with numerals are admitted. (The
+property is given by the Boolean value of “<span
+class="math inline">x</span> is one of the <span
+class="math inline">a_n</span> with <span class="math inline">n\in
+E</span>”, which respects identity.) By GPT-6.3 Astra (OpenAI), prompted
+by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: Let <span class="math inline">p_a</span> be the proposition whose
+Boolean value at the source is that the first bit of the class of <span
+class="math inline">a</span> is one, and let <span
+class="math inline">F</span> hold of <span
+class="math inline">p_a</span> with that same value, and at every
+entrance of everything. Let a finite set <span
+class="math inline">K</span> of labels support <span
+class="math inline">G</span>, and let <span class="math inline">h</span>
+be a finite permutation that carries <span class="math inline">K</span>
+into classes whose first bit is zero in the generic partition. If <span
+class="math inline">F</span> holds of <span
+class="math inline">p_a</span> at <span class="math inline">h</span>,
+then <span class="math inline">a</span> is in another class. Exchanging
+<span class="math inline">a</span> with a further member <span
+class="math inline">a&#39;</span> of its class outside <span
+class="math inline">h(K)</span> fixes the generic filter and <span
+class="math inline">h(K)</span>, so it preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; and
+it sends <span class="math inline">p_a</span> to <span
+class="math inline">p_{a&#39;}</span>, a different proposition. By
+Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, in a trawl for
+cheaply settled verdicts; checked by Claude Opus 5.5 (Anthropic),
+prompted by Cian Dorr; this formulation, Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
+<h3
+id="fails-independence-signature-σ-witnessed-possibility-separated-structure-maximalism-signature-σ.">Fails
+Independence (signature Σ), Witnessed Possibility, Separated Structure,
+Maximalism (signature Σ).</h3>
+<p>Let <span class="math inline">c</span> be the constant, of relational
+type <span class="math inline">\tau</span>, and <span
+class="math inline">A</span> a closed pure term with <span
+class="math inline">c=A</span> true. True identities are necessary, so
+<span class="math inline">\Box(c=A)</span>. Independence (signature Σ)
+fails, since its instance with no further constants says that <span
+class="math inline">c\ne A</span>. Witnessed Possibility fails for the
+pure formula <span class="math inline">x\ne A</span>: some entity of
+type <span class="math inline">\tau</span> is distinct from <span
+class="math inline">A</span>, its complement for one, but <span
+class="math inline">c\ne A</span> is impossible. Separated Structure
+fails, since <span class="math inline">\lambda x\, .\,x</span> and <span
+class="math inline">\lambda x\, .\,A</span> agree on <span
+class="math inline">c</span> but not on the complement of <span
+class="math inline">A</span>, and neither contains <span
+class="math inline">c</span>. Distinctness Maximalism (signature Σ)
+fails, since <span class="math inline">c=A</span> is true but not
+provable in C(Σ), where <span class="math inline">c</span> may be
+interpreted by any entity of its type. Nothing is assumed about the
+arrows, or about whether the model is literally an
+<a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
+model</a>.</p>
+<p><em>General argument <code>arguments/pure-named-constant</code>. It
+requires that Some relational constant of Σ denotes, at the evaluation
+object, the same entity as some closed pure term of its type, for
+instance the top or the bottom element. Here: Every relational constant
+denotes the top element of its type. By Claude Opus 5.6 (Anthropic),
+prompted by Cian Dorr, 2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi, 27 Nov</strong> — OpenAI Codex (GPT-6.2

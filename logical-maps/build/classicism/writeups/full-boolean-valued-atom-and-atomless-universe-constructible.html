@@ -336,17 +336,6 @@ prompted by Zachary Goodsell, 27 September 2026.
 </p>
 <h2 id="package">Package</h2>
 <ul>
-<li><strong>BF.</strong> The Barcan Formula at every type. The predicate
-formulation closes the formula schema using lambda abstraction.</li>
-<li><strong>Functional Choice.</strong> Every serial binary relation
-admits a selecting operation. Its output type is relational, as required
-by the type system.</li>
-<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
-necessarily instantiated, then some property entailing it is necessarily
-uniquely instantiated.</li>
-<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
-relation, at any type including e, has a transversal, that is, a
-property with exactly one instance in each of its cells.</li>
 <li><strong>Axiom of Infinity (type t).</strong> There are not finitely
 many propositions. No finite cardinality holds of the universal
 property, so the domain of the type cannot be exhausted by finitely many
@@ -355,10 +344,27 @@ steps from the empty property.</li>
 is not a successor and successor is injective on numbers, the numbers at
 <span class="math inline">\sigma</span> form a rigid property. One
 sentence for each type <span class="math inline">\sigma</span>.</li>
+<li><strong>□ND.</strong> Necessarily, distinct things of any type are
+necessarily distinct.</li>
+<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
+type. The predicate formulation closes the formula schema using lambda
+abstraction.</li>
+<li><strong>Functional Choice.</strong> Every serial binary relation
+admits a selecting operation. Its output type is relational, as required
+by the type system.</li>
+<li><strong>□Intensional Choice.</strong> Necessarily, if a property is
+necessarily instantiated, then some property entailing it is necessarily
+uniquely instantiated.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
+relation, at any type including e, has a transversal, that is, a
+property with exactly one instance in each of its cells.</li>
+<li><strong>Strong Actuality.</strong> There is a true strong atom: a
+true proposition that necessarily entails every proposition or its
+negation.</li>
 <li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
 not finitely many propositions.</li>
-<li><strong>¬ Atomicity (type t).</strong> Every non-bottom proposition
-has an atom below it.</li>
 <li><strong>¬ □Boolean Completeness (type t).</strong> Necessarily,
 every property of propositions has a greatest lower bound.</li>
 <li><strong>¬ □Countable Boolean Completeness.</strong> Necessarily,
@@ -366,6 +372,14 @@ every countable property of entities of a relational type has a least
 upper bound in that type, with countability relative to a type <span
 class="math inline">\sigma</span> as in Countable Boolean Completeness;
 one instance for each <span class="math inline">\sigma</span>.</li>
+<li><strong>¬ Non-contingency of the Continuum Hypothesis.</strong>
+Either necessarily every real number structure satisfies the continuum
+hypothesis, or necessarily every real number structure falsifies it:
+that every subproperty of the continuum either injects into the natural
+numbers or is in bijection with the continuum. One sentence for each
+type <span class="math inline">\sigma</span>.</li>
+<li><strong>¬ Atomicity (type t).</strong> Every non-bottom proposition
+has an atom below it.</li>
 <li><strong>¬ Mathematical Possibilism.</strong> At each admitted
 carrier type, every complete Boolean algebra whose carrier contains no
 power-closed subcollection strictly larger than the inexact ordinal
@@ -376,12 +390,6 @@ number structure, there is a rigid one that is necessarily a real number
 structure: rigid numbers and reals, necessarily distinct, with rigid
 successor and membership. One sentence for each type <span
 class="math inline">\sigma</span>.</li>
-<li><strong>¬ Non-contingency of the Continuum Hypothesis.</strong>
-Either necessarily every real number structure satisfies the continuum
-hypothesis, or necessarily every real number structure falsifies it:
-that every subproperty of the continuum either injects into the natural
-numbers or is in bijection with the continuum. One sentence for each
-type <span class="math inline">\sigma</span>.</li>
 <li><strong>¬ Necessity of Analysis.</strong> Every first-order
 analytical sentence is either true in every real number structure in
 every possible world or false in every real number structure in every
@@ -424,34 +432,28 @@ for the fixed nonlogical signature Σ: every closed identity of its
 language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>A singleton-base specialization of Bacon’s full Boolean-valued
-construction in §B.2. Work in ZFC, let <span
-class="math inline">A</span> be a nontrivial complete atomless Boolean
-algebra, and set <span class="math inline">B=\mathbf{2}\times A</span>,
-<span class="math inline">D_e=\{*\}</span>, <span
-class="math inline">D_t=B</span>, and <span
-class="math inline">D_{\sigma\to\tau}=D_\tau^{D_\sigma}</span> for every
-admitted function type. Use ordinary application and abstraction,
-Boolean connectives, quantifiers given by meets and joins, and crisp
-equality. Evaluation point: the atom <span
-class="math inline">a=(1,0_A)</span>; a proposition is true iff its
-first coordinate is <span class="math inline">1</span>.</p>
-<p><span class="math inline">A</span> is fixed by cases on the continuum
-hypothesis in the ambient set theory. If CH holds, <span
-class="math inline">A</span> is <span
-class="math inline">\operatorname{RO}(\operatorname{Add}(\omega,\omega_2))</span>,
-the algebra adding <span class="math inline">\aleph_2</span> Cohen
-reals, as in Bacon’s §B.2; if CH fails, <span
-class="math inline">A</span> is <span
-class="math inline">\operatorname{RO}(\operatorname{Col}(\omega_1,2^{\aleph_0})\times\operatorname{Add}(\omega,1))</span>,
-which collapses the continuum to <span
-class="math inline">\aleph_1</span> and adds one Cohen real. Either way
-forcing with <span class="math inline">A</span> adds a Cohen real, <span
-class="math inline">A</span> has at least continuum many elements, and
-CH takes the opposite value in <span class="math inline">V^A</span> to
-its value in <span class="math inline">V</span>.</p>
-<p>Interpretation of Σ, fixed for this record: every constant of Σ is
-relational, and each denotes the top element of its type.</p>
+<p>Work in the indicated universe. If CH holds, take <span
+class="math inline">A=\operatorname{RO}(\operatorname{Add}(\omega,\omega_2))</span>,
+adding <span class="math inline">\aleph_2</span> Cohen reals as in
+Bacon’s §B.2. If CH fails, take <span
+class="math inline">A=\operatorname{RO}(\operatorname{Col}(\omega_1,2^{\aleph_0})\times
+\operatorname{Add}(\omega,1))</span>, collapsing the ground continuum to
+<span class="math inline">\aleph_1</span> by countable partial functions
+and adding one Cohen real. Take <span
+class="math inline">D_e=\{*\}</span>. Set <span
+class="math inline">B=\mathbf 2\times A</span>, and evaluate at the atom
+<span class="math inline">a=(1,0_A)</span>, so truth means that the
+first coordinate is <span class="math inline">1</span>. Set <span
+class="math inline">D_t=B</span> and <span
+class="math inline">D_{\sigma\tau}=D_\tau^{D_\sigma}</span> for each
+admitted type <span class="math inline">\sigma\tau</span> with <span
+class="math inline">\tau\ne e</span>. Use ordinary application and
+abstraction, Boolean connectives, meets and joins for the quantifiers,
+and crisp identity at every type. Thus <span class="math inline">\Box
+p</span> has value <span class="math inline">\top</span> if <span
+class="math inline">p=\top</span> and <span
+class="math inline">\bot</span> otherwise. Every constant of Σ is
+relational and denotes the top element of its type.</p>
 <p>Universe, fixed for this record: the construction is carried out
 inside Gödel’s constructible universe <span
 class="math inline">L</span>, which ZFC proves to be a model of ZFC +
@@ -472,72 +474,6 @@ algebra chosen by cases on CH is the one for CH.</p>
 this definition with the record’s settings, and the arguments marked as
 shared.</em></p>
 <h2 id="arguments">Arguments</h2>
-<h3 id="holds-bf.">Holds BF.</h3>
-<p>The full function domains and complete truth projection validate C,
-boxed BF, and boxed ND.</p>
-<p><em>By Andrew Bacon (underlying Boolean-valued construction); OpenAI
-Codex (GPT-6), prompted by Zachary Goodsell, 27 September 2026
-(singleton-base specialization and verification of the recorded choice
-and atomicity claims).</em></p>
-<h3 id="holds-functional-choice.">Holds Functional Choice.</h3>
-<p>Extensional fullness and metatheoretic choice give Relational Choice;
-full function domains give Plenitude, hence Functional Choice.</p>
-<p><em>By Andrew Bacon (underlying Boolean-valued construction); OpenAI
-Codex (GPT-6), prompted by Zachary Goodsell, 27 September 2026
-(singleton-base specialization and verification of the recorded choice
-and atomicity claims).</em></p>
-<h3 id="fails-atomicity-type-t.">Fails Atomicity (type t).</h3>
-<p>The sole atom <span class="math inline">a</span> witnesses Actuality
-and refutes Atomlessness, while <span class="math inline">(0,1_A)</span>
-is nonzero with no atom below it, refuting Atomicity at type <span
-class="math inline">t</span> and the full schema.</p>
-<p><em>By Andrew Bacon (underlying Boolean-valued construction); OpenAI
-Codex (GPT-6), prompted by Zachary Goodsell, 27 September 2026
-(singleton-base specialization and verification of the recorded choice
-and atomicity claims).</em></p>
-<h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
-<p>Here <span class="math inline">\Box p</span> is <span
-class="math inline">p=\top</span>, so <span
-class="math inline">\Box\exists x\, .\,Fx</span> says <span
-class="math inline">\bigvee_{x\in D_\sigma}F(x)=1_B</span>. Well-order
-<span class="math inline">D_\sigma</span> and put <span
-class="math inline">G(x):=F(x)\land\neg\bigvee_{y&lt;x}F(y)</span>. Then
-<span class="math inline">G\le F</span> pointwise, the <span
-class="math inline">G(x)</span> are pairwise disjoint, and <span
-class="math inline">\bigvee_xG(x)=\bigvee_xF(x)=1_B</span>. With crisp
-equality <span class="math inline">\exists x\, .\,(Gx\land\forall y\,
-.\,(Gy\to y=x))</span> has value <span
-class="math inline">\bigvee_x(G(x)\land\bigwedge_{y\ne x}\neg
-G(y))=\bigvee_xG(x)=1_B</span>, and so does its box. The function
-domains are full, so <span class="math inline">G</span> is in the
-domain. Every closed instance has value <span
-class="math inline">1_B</span>, so Intensional Choice holds
-necessarily.</p>
-<p><em>By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian
-Dorr’s suggestion, 2026-10-03.</em></p>
-<h3 id="holds-transversal-choice.">Holds □Transversal Choice.</h3>
-<p>Write <span class="math inline">\pi</span> and <span
-class="math inline">\rho</span> for the two coordinate projections of
-<span class="math inline">B=\mathbf 2\times A</span>, both complete
-homomorphisms; <span class="math inline">\Box p</span> is <span
-class="math inline">p=\top</span>, so a closed sentence is necessary
-when it is true and its <span class="math inline">\rho</span>-coordinate
-is <span class="math inline">1_A</span>. Under <span
-class="math inline">\rho</span> a sentence without <span
-class="math inline">\Box</span> takes its value in the Boolean-valued
-universe <span class="math inline">V^A</span>, each <span
-class="math inline">D_\sigma</span> read as a ground set with crisp
-identity and the <span class="math inline">\rho</span>-parts of
-relations on it ranging over all names for subsets of it. So a theorem
-of ZFC about relations on well-orderable sets has <span
-class="math inline">\rho</span>-value <span
-class="math inline">1_A</span>. Transversal Choice is of this kind: the
-least element of each class, <span
-class="math inline">F(y):=\bigwedge_{y^{\prime}&lt;y}\neg
-R(y^{\prime},y)</span>, is a transversal. Its truth is already derived,
-so it is necessary.</p>
-<p><em>By Claude Fable 5.1 (Anthropic), at Cian Dorr’s request,
-2026-10-03.</em></p>
 <h3 id="holds-countable-boolean-completeness.">Holds □Countable Boolean
 Completeness.</h3>
 <p><em>Withdrawn 2026-10-16 by Claude Opus 5.5 (Anthropic), at Cian
@@ -628,125 +564,15 @@ class="math inline">0_A</span>, so the closed instance is not
 necessary.</p>
 <p><em>By Claude Opus 5.5 (Anthropic), at Cian Dorr’s direction,
 2026-10-16.</em></p>
-<h3 id="fails-mathematical-possibilism.">Fails Mathematical
-Possibilism.</h3>
-<p>The four-element Boolean algebra is finite, hence small, and present
-internally on any four propositions with the right order, the model
-being full. Forcing Possibilism would give a proposition <span
-class="math inline">p\ne\top</span> with exactly four propositions
-entailing it. In <span class="math inline">B=\mathbf 2\times A</span>
-the propositions below <span class="math inline">(0,a)</span> are the
-<span class="math inline">(0,b)</span> with <span
-class="math inline">b\le a</span>, one of them if <span
-class="math inline">a=0_A</span> and infinitely many otherwise, <span
-class="math inline">A</span> being atomless; and those below <span
-class="math inline">(1,a)</span> are the <span
-class="math inline">(\varepsilon,b)</span> with <span
-class="math inline">b\le a</span>, two of them if <span
-class="math inline">a=0_A</span> and infinitely many otherwise. No
-proposition has exactly four, so Forcing Possibilism fails.</p>
-<p><em>By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
-2026-10-23.</em></p>
-<h3 id="fails-analytic-necessitism.">Fails Analytic Necessitism.</h3>
-<p>At type <span class="math inline">t</span>, for the algebra fixed in
-the definition. Here <span class="math inline">\Box p</span> is <span
-class="math inline">p=\top</span>, so a property <span
-class="math inline">X</span> of type <span class="math inline">t\to
-t</span> satisfies <span class="math inline">\Box\forall
-x\,.\,(Xx\to\Box Xx)\land(\neg Xx\to\Box\neg Xx)</span> with first
-coordinate <span class="math inline">1</span> only if <span
-class="math inline">X</span> is crisp, taking the values <span
-class="math inline">\top</span> and <span
-class="math inline">\bot</span> alone, and likewise for relations; so a
-rigid real number structure <span class="math inline">\mathfrak R</span>
-is crisp, the check of a structure <span
-class="math inline">(N,0,S,X,E)</span> of the ground model, and <span
-class="math inline">\Box\operatorname{Real}_t(\mathfrak R)</span> asks
-that <span class="math inline">\operatorname{Real}_t(\mathfrak R)</span>
-have value <span class="math inline">\top</span>, in particular <span
-class="math inline">\rho</span>-coordinate <span
-class="math inline">1_A</span>. That fails: forcing with <span
-class="math inline">A</span> adds a real <span
-class="math inline">r</span>, a set of the numbers of <span
-class="math inline">N</span>; the <span
-class="math inline">A</span>-valued property naming <span
-class="math inline">r</span> is in the full domain, but no real in <span
-class="math inline">X</span> has just the numbers in <span
-class="math inline">r</span> for its members with positive value, since
-<span class="math inline">[\![r=\check s]\!]=0</span> for every ground
-set <span class="math inline">s</span> of numbers. So the consequent of
-Analytic Necessitism is false at the evaluation point. Its antecedent is
-true: <span class="math inline">B</span> has at least continuum many
-elements, the crisp characteristic functions of sets <span
-class="math inline">N,X\subseteq B</span> in bijection with the natural
-numbers and with the sets of natural numbers, and of the corresponding
-successor and membership, are in the full domains, and <span
-class="math inline">\operatorname{Real}_t</span> of this structure has
-<span class="math inline">\pi</span>-coordinate <span
-class="math inline">1</span>, every crisp set of its numbers being the
-set of members of one of its reals; so <span
-class="math inline">\exists\mathfrak
-R\,.\,\operatorname{Real}_t(\mathfrak R)</span> is not <span
-class="math inline">\bot</span> and its possibility is <span
-class="math inline">\top</span>.</p>
-<p><em>By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
-2026-10-23.</em></p>
-<p><em>Revised 2026-10-24 by Claude Opus 5.5 (Anthropic), prompted by
-Cian Dorr:</em> The argument used only that forcing with <span
-class="math inline">A</span> adds a real and that <span
-class="math inline">B</span> has at least continuum many elements, true
-of the algebras now fixed by cases on CH; the text says so instead of
-naming the regular open algebra of the real line.</p>
-<p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
-Zachary Goodsell:</em> Reworded for real number structures as numbers
-and reals with a membership relation (Background, Analysis), in place of
-complete ordered fields. The verdict is unchanged. The new real is a set
-of the structure’s numbers with no real for it, where it was a cut with
-no least upper bound.</p>
 <h3 id="fails-non-contingency-of-the-continuum-hypothesis.">Fails
 Non-contingency of the Continuum Hypothesis.</h3>
-<p>At type <span class="math inline">t</span>. Write <span
-class="math inline">\pi,\rho</span> for the coordinate projections of
-<span class="math inline">B=\mathbf 2\times A</span>. By extensional
-fullness, for a box-free formula whose relation variables are only
-applied to elements of a fixed carrier, with identity only between those
-elements, the <span class="math inline">\pi</span>-coordinate is its
-truth in the full standard model over the same domains, and the <span
-class="math inline">\rho</span>-coordinate its value in <span
-class="math inline">V^A</span>, relations on a ground set ranging over
-all names for subsets of it. (Not every box-free sentence transfers:
-identity between relations is crisp, so box-free Extensionality has
-value <span class="math inline">\bot</span>.) The sentences below are in
-this fragment. Both <span class="math inline">V</span> and <span
-class="math inline">V^A</span> have a real number structure on a subset
-of <span class="math inline">D_t=B</span>: <span
-class="math inline">|B|\ge2^{\aleph_0}</span>, and <span
-class="math inline">|B|\ge(2^{\aleph_0})^{V^A}</span>, which is <span
-class="math inline">\aleph_2</span> in the first case (where <span
-class="math inline">|B|=\aleph_2^{\aleph_0}=\aleph_2</span>, by CH) and
-<span class="math inline">\aleph_1</span> in the second. Real number
-structures are unique up to isomorphism, so <span
-class="math inline">\exists\mathfrak R\,
-.\,\operatorname{Real}_t(\mathfrak R)\land\operatorname{CH}(\mathfrak
-R)</span> has <span class="math inline">\pi</span>-coordinate <span
-class="math inline">1</span> iff CH holds in <span
-class="math inline">V</span> and <span
-class="math inline">\rho</span>-coordinate <span
-class="math inline">1_A</span> iff CH holds in <span
-class="math inline">V^A</span>, and likewise for <span
-class="math inline">\neg\operatorname{CH}</span>, the value otherwise
-being <span class="math inline">0</span>. CH takes opposite values in
-<span class="math inline">V</span> and <span
-class="math inline">V^A</span>, so each of <span
-class="math inline">\forall\mathfrak R\,
-.\,\operatorname{Real}_t(\mathfrak R)\to\operatorname{CH}(\mathfrak
-R)</span> and <span class="math inline">\forall\mathfrak R\,
-.\,\operatorname{Real}_t(\mathfrak R)\to\neg\operatorname{CH}(\mathfrak
-R)</span> is <span class="math inline">(1,0_A)</span> or <span
-class="math inline">(0,1_A)</span>, not <span
-class="math inline">\top</span>. As <span class="math inline">\Box
-p</span> is <span class="math inline">p=\top</span>, both disjuncts of
-Non-contingency of CH are <span class="math inline">\bot</span>.</p>
+<p>At type <span class="math inline">t</span>, the same ground carrier
+<span class="math inline">B</span> suffices for real number structures
+on both sides. In the Cohen case the coordinate tests give <span
+class="math inline">\aleph_2</span> labels, and in the collapse case a
+ground copy of <span class="math inline">\omega_1</span> suffices in the
+extension. Apply the group’s ch-reversal argument to relations on this
+carrier, with equality only between its elements.</p>
 <p><em>Source: Could the truths of mathematics have been different?,
 Online appendix §B.2, Lemmas B.1–B.4, pp. 7–9. <a
 href="https://andrew-bacon.github.io/papers/Could%20mathematics%20have%20been%20different.pdf">Paper</a>
@@ -770,6 +596,11 @@ class="math inline">\bot</span>, so box-free Extensionality has value
 formulas whose relation variables are only applied to carrier elements,
 with identity only on those; the real number structure and CH sentences
 are in that fragment, and the verdict is unchanged.</p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> The transfer argument with the corrected restriction is now
+shared with the two infinite-base cases in the group’s ch-reversal
+argument. This member retains the original carrier and the same
+verdict.</p>
 <h3 id="holds-arithmetic-necessitism.">Holds Arithmetic
 Necessitism.</h3>
 <p>At every type. The numerals are crisp entities, and the crisp
@@ -793,6 +624,229 @@ distinct instances, whether or not <span class="math inline">\Box
 I^*_\sigma</span> holds.</p>
 <p><em>By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
 2026-10-23.</em></p>
+<h3 id="holds-nd-bf.">Holds □ND, □BF.</h3>
+<p>At any type <span class="math inline">\sigma</span>, the value of
+<span class="math inline">x\ne y</span> is <span
+class="math inline">\bot</span> or <span class="math inline">\top</span>
+and is therefore fixed by <span class="math inline">\Box</span>. For a
+predicate <span class="math inline">X</span> on <span
+class="math inline">D_\sigma</span>, both <span
+class="math inline">\bigwedge_x\Box X(x)</span> and <span
+class="math inline">\Box\bigwedge_x X(x)</span> are <span
+class="math inline">\top</span> if all the <span
+class="math inline">X(x)</span> are <span
+class="math inline">\top</span>, and <span
+class="math inline">\bot</span> otherwise. So each universally closed
+instance of ND and BF has value <span class="math inline">\top</span>,
+as does its box.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#crisp-identity-and-barcan</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, combining the Boolean
+calculations in the members, 2026-12-25.</em></p>
+<h3 id="holds-functional-choice.">Holds Functional Choice.</h3>
+<p>Projection <span class="math inline">\pi</span> onto the first
+coordinate preserves arbitrary meets and joins. If <span
+class="math inline">\forall x^\sigma\,.\,\exists y^\tau\,.\,Uxy</span>
+is true there, each <span class="math inline">x</span> has a <span
+class="math inline">y</span> with <span
+class="math inline">\pi(Uxy)=1</span>. Choose such a <span
+class="math inline">y=f(x)</span> simultaneously in the universe of
+construction. For <span class="math inline">\tau\ne e</span>, fullness
+puts <span class="math inline">f</span> in <span
+class="math inline">D_{\sigma\tau}</span>, so it selects actual values
+of the required type and <span class="math inline">\pi(\bigwedge_x
+U(x,f(x)))=1</span>. This proves Functional Choice at the designated
+atom alone.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#functional-choice-at-the-atom</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, after the
+specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel
+Kodsi, 2026-12-25.</em></p>
+<h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
+<p>Here <span class="math inline">\Box p</span> is <span
+class="math inline">p=\top</span>, so <span
+class="math inline">\Box\exists x\, .\,Fx</span> says <span
+class="math inline">\bigvee_{x\in D_\sigma}F(x)=1_B</span>. Well-order
+<span class="math inline">D_\sigma</span> and put <span
+class="math inline">G(x):=F(x)\land\neg\bigvee_{y&lt;x}F(y)</span>. Then
+<span class="math inline">G\le F</span> pointwise, the <span
+class="math inline">G(x)</span> are pairwise disjoint, and <span
+class="math inline">\bigvee_xG(x)=\bigvee_xF(x)=1_B</span>. With crisp
+equality <span class="math inline">\exists x\, .\,(Gx\land\forall y\,
+.\,(Gy\to y=x))</span> has value <span
+class="math inline">\bigvee_x(G(x)\land\bigwedge_{y\ne x}\neg
+G(y))=\bigvee_xG(x)=1_B</span>, and so does its box. The function
+domains are full, so <span class="math inline">G</span> is in the
+domain. Every closed instance has value <span
+class="math inline">1_B</span>, so Intensional Choice holds
+necessarily.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#disjoint-refinement</code>. By Claude
+Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr’s suggestion,
+2026-10-03.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred from full-boolean-valued-atom-and-atomless. The
+argument uses only complete Boolean values, full domains, crisp equality
+and a ground well-order.</p>
+<h3 id="holds-modal-well-ordering-transversal-choice.">Holds Modal
+Well-Ordering, □Transversal Choice.</h3>
+<p>Give <span class="math inline">D_\sigma</span> a ground well-order,
+interpreted by its crisp characteristic function (reflexive for the
+order, strict for <span class="math inline">&lt;</span>). For any
+predicate <span class="math inline">P</span>, the values <span
+class="math inline">P(y)\land\neg\bigvee_{z&lt;y}P(z)</span> are
+disjoint with join <span class="math inline">\bigvee_y P(y)</span>, by
+induction on the initial segments of the order. These are exactly the
+values of being the least instance of <span
+class="math inline">P</span>. Hence the order is necessarily a
+well-order.</p>
+<p>For a binary relation <span class="math inline">R</span> let <span
+class="math inline">b</span> be the Boolean value of its being an
+equivalence relation. Fullness supplies the single predicate <span
+class="math inline">F(y)=\neg\bigvee_{z&lt;y}R(z,y)</span>. On <span
+class="math inline">b\land R(x,y)</span> we have <span
+class="math inline">R(z,y)\leftrightarrow R(x,z)</span> for every <span
+class="math inline">z</span>, by symmetry and transitivity. Thus <span
+class="math inline">b\land R(x,y)\land F(y)</span> is the preceding
+disjoint refinement for <span class="math inline">P(y)=b\land
+R(x,y)</span>. Its join over <span class="math inline">y</span> is <span
+class="math inline">b</span> by reflexivity. With crisp identity this
+gives exactly one selected member in each class throughout <span
+class="math inline">b</span>. The closed implication therefore has value
+<span class="math inline">\top</span>, as does its box.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#first-in-each-class</code>. By Claude
+Fable 5.1 (Anthropic), at Cian Dorr’s request, 2026-10-03.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred the least-member argument from
+full-boolean-valued-atom-and-atomless and included the well-order
+calculation used by the two countably closed members. The calculation
+works directly below the equivalence value, avoiding any transfer claim
+for arbitrary box-free formulas with identity between relations.</p>
+<h3
+id="holds-strong-actuality.-fails-atomicity-type-t-mathematical-possibilism.">Holds
+Strong Actuality. Fails Atomicity (type t), Mathematical
+Possibilism.</h3>
+<p>Each forcing in the family has two incompatible refinements below
+every condition, obtained by deciding a fresh coordinate in different
+ways. Hence <span class="math inline">A</span> is atomless. The true
+atom <span class="math inline">(1,0_A)</span> decides every proposition
+in the crisp Boolean order, giving Strong Actuality, whereas <span
+class="math inline">(0,1_A)</span> is nonzero with no atom below it. The
+interval below <span class="math inline">(i,a)</span> has one or two
+elements if <span class="math inline">a=0_A</span> and infinitely many
+otherwise.</p>
+<p>At the designated atom, full relations on any four propositions
+present the four-element complete Boolean algebra. It meets the
+smallness test for Mathematical Possibilism. Indeed, a nonempty
+subcollection of size <span class="math inline">m</span> cannot be
+power-closed, since the subsets of <span class="math inline">m-1</span>
+of its elements require <span class="math inline">2^{m-1}\ge m</span>
+codes, too many for a strictly smaller subcollection. The empty
+subcollection cannot exceed the ordinal benchmark. An isomorphism would
+therefore require a four-element interval, which the calculation
+excludes.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#intervals-under-propositions</code>.
+By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Transferred from full-boolean-valued-atom-and-atomless,
+including its atomicity calculation by OpenAI Codex (GPT-6), prompted by
+Zachary Goodsell. The argument allows the representing proposition to be
+top and makes finite smallness explicit.</p>
+<h3 id="fails-analytic-necessitism.">Fails Analytic Necessitism.</h3>
+<p>The atomless algebra <span class="math inline">A</span> has a
+countably infinite antichain. Its subjoins put at least continuum many
+elements in <span class="math inline">B</span>. Thus the numbers and all
+subsets of the numbers have ground labels in <span
+class="math inline">D_t</span>. Full domains give their crisp
+predicates, successor and membership, so a real number structure exists
+at the designated atom. Its existence has nonzero value, making its
+possibility <span class="math inline">\top</span>.</p>
+<p>If a rigid structure satisfied <span
+class="math inline">\Box\operatorname{Real}_t</span> at the atom, every
+entry of each of its relations would be crisp. Indeed the boxed
+persistence test gives <span class="math inline">u\le\Box u</span> for
+every membership value <span class="math inline">u</span>, and only
+<span class="math inline">\top</span> and <span
+class="math inline">\bot</span> satisfy that inequality. The number part
+is a standard copy of <span class="math inline">\omega</span> in the
+ground since every ground subset is available for induction. Every real
+label therefore codes a fixed ground subset of its numbers. On a nonzero
+condition forcing a new real, transport that real to the number part by
+the ground enumeration. Its membership values give a predicate in the
+full domain, yet no ground real label codes the predicate on any nonzero
+refinement. This contradicts the required value <span
+class="math inline">\top</span> of the real number structure
+assertion.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#new-real-and-rigidity</code>. It
+requires that Forcing with <span class="math inline">A</span> adds a
+real: some subset of <span class="math inline">\omega</span> in <span
+class="math inline">V^A</span> is not in the universe of the
+construction. Here: Both forcings add a Cohen real. By Claude Fable 5.1
+(Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
+<p><em>Revised 2026-10-24 by Claude Opus 5.5 (Anthropic), prompted by
+Cian Dorr:</em> The argument used only that forcing with <span
+class="math inline">A</span> adds a real and that <span
+class="math inline">B</span> has at least continuum many elements, true
+of the algebras now fixed by cases on CH; the text says so instead of
+naming the regular open algebra of the real line.</p>
+<p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
+Zachary Goodsell:</em> Reworded for real number structures as numbers
+and reals with a membership relation (Background, Analysis), in place of
+complete ordered fields. The verdict is unchanged. The new real is a set
+of the structure’s numbers with no real for it, where it was a cut with
+no least upper bound.</p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Moved from full-boolean-valued-atom-and-atomless. The ground
+labels come from subjoins of a countable antichain and the obstruction
+needs only a nonzero condition adding a real.</p>
+<h3 id="fails-non-contingency-of-the-continuum-hypothesis.-1">Fails
+Non-contingency of the Continuum Hypothesis.</h3>
+<p>If CH holds, adding <span class="math inline">\aleph_2</span> Cohen
+reals preserves cardinals by the countable chain condition and forces
+its failure. If CH fails, the countably closed collapse preserves <span
+class="math inline">\omega_1</span> and adds no reals, so it forces CH.
+A subsequent single Cohen real preserves CH by the countable name bound.
+Here one may take the product since the Cohen poset of finite conditions
+is unchanged by the collapse.</p>
+<p>Fix the carrier <span class="math inline">D_\sigma</span> in the
+hypothesis. The box-free tests for real number structures and CH use
+equality only on carrier elements and use relation variables only by
+application to tuples of such elements. Projection to the first
+coordinate gives the ordinary ground interpretation. Projection to <span
+class="math inline">A</span> gives the forcing interpretation on the
+checked carrier. Indeed, for a name of a subset of a ground tuple
+domain, its membership values on the ground tuples are the second
+coordinates of a single relation in the full domain. Conversely each
+such table gives a name. Thus the quantified joins and meets range over
+all relations needed, including graphs for the cardinal comparisons.
+This transfer would fail for identity between relations, which is crisp
+even when their extensions agree only on part of <span
+class="math inline">B</span>.</p>
+<p>Real number structures exist on both sides and are unique up to
+isomorphism on each. Hence the assertions that all these structures
+satisfy CH and that all satisfy its negation have values <span
+class="math inline">(1,0_A)</span> and <span
+class="math inline">(0,1_A)</span> in some order. Both boxes are <span
+class="math inline">\bot</span>.</p>
+<p><em>From the group </em>Full Boolean-valued models<em>, shared
+argument <code>full-boolean-valued#ch-reversal</code>. It requires that
+At the specified type the same ground carrier has room for a real number
+structure on a subset in the ground universe and, with Boolean value
+one, in the forcing extension. Here: Use <span
+class="math inline">D_t=B</span>. Completeness and a countably infinite
+antichain give at least continuum many ground elements. Under CH the
+algebra has at least <span class="math inline">\aleph_2</span> distinct
+coordinate tests and the countable name bound gives forced continuum at
+most <span class="math inline">(\aleph_2)^{\aleph_0}=\aleph_2</span>. In
+the collapse case <span class="math inline">B</span> still contains a
+copy of the preserved <span class="math inline">\omega_1</span>, now
+sufficient even after one Cohen real. By GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, adapting ch-contingent by Cian Dorr with
+Claude Opus 5.5 (Anthropic), after Bacon’s §B.2, 2026-12-25.</em></p>
 <h3 id="holds-axiom-of-infinity-type-t.-1">Holds □Axiom of Infinity
 (type t).</h3>
 <p>As <span class="math inline">\Box p</span> is <span
@@ -878,8 +932,7 @@ argument
 requires that Forcing with <span class="math inline">A</span> adds a
 real: some subset of <span class="math inline">\omega</span> in <span
 class="math inline">V^A</span> is not in the universe of the
-construction. Here: Either way forcing with <span
-class="math inline">A</span> adds a Cohen real. By Claude Opus 5.5
+construction. Here: Both forcings add a Cohen real. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-10-25.</em></p>
 <p><em>Revised 2026-10-29 by Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr, from a correction by OpenAI Codex (GPT-6), prompted by Daniel
@@ -951,8 +1004,7 @@ From the group </em>Full Boolean-valued models<em>, shared argument
 It requires that Forcing with <span class="math inline">A</span> adds a
 real: some subset of <span class="math inline">\omega</span> in <span
 class="math inline">V^A</span> is not in the universe of the
-construction. Here: Either way forcing with <span
-class="math inline">A</span> adds a Cohen real. By Claude Opus 5.5
+construction. Here: Both forcings add a Cohen real. By Claude Opus 5.5
 (Anthropic), prompted by Cian Dorr, 2026-12-12.</em></p>
 <h3
 id="fails-axiom-of-infinity-type-e-infinity-schema-type-e-possible-infinity-type-e.">Fails
@@ -964,8 +1016,8 @@ universal property at type <span class="math inline">e</span> at every
 world.</p>
 <p><em>General argument <code>arguments/one-individual</code>. It
 requires that There is exactly one individual, at every world. Here:
-<span class="math inline">D_e=\{*\}</span>. By Claude Opus 5.5
-(Anthropic), at Cian Dorr’s direction, 2026-10-02.</em></p>
+There is one individual. By Claude Opus 5.5 (Anthropic), at Cian Dorr’s
+direction, 2026-10-02.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> Moved from the group finite-support-one-object to the
 topic.</p>
@@ -982,9 +1034,9 @@ class="math inline">e</span> in such a model, the Axiom of Infinity and
 Possible Infinity each implying Potential Infinity.</p>
 <p><em>General argument
 <code>arguments/potential-infinity-one-individual</code>. It requires
-that There is exactly one individual, at every world. Here: <span
-class="math inline">D_e=\{*\}</span>. By Claude Fable 5.2 (Anthropic),
-prompted by Zachary Goodsell, 2026-11-24.</em></p>
+that There is exactly one individual, at every world. Here: There is one
+individual. By Claude Fable 5.2 (Anthropic), prompted by Zachary
+Goodsell, 2026-11-24.</em></p>
 <h3
 id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
 Witnessed Possibility, Separated Structure, Independence (signature Σ),

@@ -363,6 +363,27 @@ proposition or its negation.</li>
 <li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
 is ND-necessary. In C this is the identity <span
 class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
+<li><strong>Transversal Choice.</strong> Every equivalence relation, at
+any type including e, has a transversal, that is, a property with
+exactly one instance in each of its cells.</li>
+<li><strong>Relational Choice.</strong> Every serial binary relation has
+a functional subrelation.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
+<li><strong>Persistent Comprehension.</strong> Every relation, including
+a proposition, is coextensive with a persistent one.</li>
+<li><strong>Transversal.</strong> There is a property of properties that
+picks out exactly one property from each coextension class, that is,
+exactly one property coextensive with any given property.</li>
+<li><strong>Possible Infinity (type e).</strong> Possibly there are not
+finitely many individuals: the Axiom of Infinity at this type, under a
+diamond.</li>
+<li><strong>Potential Infinity (type e).</strong> For every natural
+number, there could be at least that many individuals: each number
+counted at type <span class="math inline">e</span> possibly holds of
+some property of individuals.</li>
 <li><strong>¬ Possibly Witnessed Possibility.</strong> For pure formulas
 P with free variables among a finite tuple x and distinct matching
 constants c, a possible witness to P entails that P at those constants
@@ -380,6 +401,11 @@ rigid, so is the property of being a rigid relation that entails
 it.</li>
 <li><strong>¬ □Tame Rigidity.</strong> Necessarily, every weakly rigid
 relation, including a proposition, is rigid.</li>
+<li><strong>¬ ND (type t).</strong> Distinct propositions are
+necessarily distinct.</li>
+<li><strong>¬ Plenitude.</strong> Every total single-valued binary
+relation is represented by an operation. Its output type is relational,
+as required by the type system.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>A root is added in front of one old action model, with designated
@@ -452,6 +478,161 @@ From the group </em>Coalesced sums<em>, shared argument
 <code>coalesced-sums#qualitative-links-catalogue-component</code>. By
 OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-transversal-choice-relational-choice-well-ordering.">Holds
+Transversal Choice, Relational Choice, Well-Ordering.</h3>
+<p>Let <span class="math inline">M</span> be the universe of the
+condition; it satisfies Choice, and the domains at the evaluation object
+are sets in it. Transversal Choice: the extension of an equivalence
+relation on a type is a set in <span class="math inline">M</span>, so
+<span class="math inline">M</span> has a set with exactly one member in
+each class. That set is the extension of some property, and this
+property is a transversal. Relational Choice: the extension of a serial
+relation is a set in <span class="math inline">M</span> in which every
+input has an output, so <span class="math inline">M</span> has a subset
+of it that is a function defined on every input, and this is the
+extension of some relation. Well-Ordering: <span
+class="math inline">M</span> has a well-order of the domain of the type,
+and this is the extension of some relation <span
+class="math inline">R</span>; the extension of any property is a set in
+<span class="math inline">M</span>, so it has an <span
+class="math inline">R</span>-least member if it is not empty. None of
+the three principles contains a modal operator, so extensions at the
+evaluation object are all that matters. The identity in the definition
+of a functional relation is genuine identity there: singletons are
+extensions, so distinct entities at the evaluation object differ in some
+property. In a Boolean-valued universe these are theorems of set theory
+about the sets of that universe, so they have value one. In an
+ultraproduct the principles hold because they hold in each factor.</p>
+<p><em>General argument
+<code>arguments/choice-full-actual-extensions</code>. It requires that
+At the evaluation object every set of tuples from the domains there is
+the extension of some entity there. More generally, the sets may be
+taken in a universe <span class="math inline">M</span> that satisfies
+Zermelo set theory with Choice (the universe of sets, a set model of the
+theory, or a forcing extension read through names or Boolean values):
+the domains are then sets of <span class="math inline">M</span>, and the
+extensions of the relational entities are exactly the sets of tuples in
+<span class="math inline">M</span>. If the model is an ultraproduct or
+is obtained by compactness, this is required of each factor. (Unlike
+extensionally-full, the model need not be an action model.) Here: The
+actual extension of an entity at the root is an arbitrary set of tuples,
+whatever its transport along the entrance. By Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="fails-nd-type-t-plenitude.">Fails ND (type t), Plenitude.</h3>
+<p>Let <span class="math inline">h</span> be an arrow other than the
+identity, and <span class="math inline">p</span> the proposition true at
+the identity only. Then <span class="math inline">p\ne\bot</span>, but
+<span class="math inline">h</span> carries both to <span
+class="math inline">\bot</span>. So Distinctness is Necessary (type t)
+fails. Plenitude fails for the relation <span
+class="math inline">U</span>, of type <span
+class="math inline">ttt</span>, whose actual extension relates <span
+class="math inline">p</span> to <span class="math inline">\top</span>
+and every other proposition to <span class="math inline">\bot</span>;
+the condition provides it, and it is functional. An operation <span
+class="math inline">X</span> of type <span class="math inline">tt</span>
+with <span class="math inline">Xp=\top</span> and <span
+class="math inline">X\bot=\bot</span> would give, applying its transport
+along <span class="math inline">h</span> to <span
+class="math inline">\bot</span>, both <span
+class="math inline">\top</span> and <span
+class="math inline">\bot</span>, which are distinct at the target of
+<span class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/isolated-free-root-nonidentity</code>. It requires that
+The model is an action model, its domains perhaps restricted. No arrow
+out of the evaluation object, other than its identity, can be followed
+by an arrow that makes the composite the identity. For every relational
+type and every set <span class="math inline">E</span> of tuples from the
+domains there, the domain contains the entity <span
+class="math inline">E^\circ</span> whose actual extension is <span
+class="math inline">E</span> and whose extension at every other arrow is
+empty. Here: No arrow leads back to the root, whose only loop is its
+identity. The actual extension of an entity at the root is an arbitrary
+function of the arguments, and its transport along the entrance may be
+the bottom element. It requires that Some arrow out of the evaluation
+object is not its identity. Here: The entrance is such an arrow. By
+Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3
+id="holds-strong-actuality-vanishing-actuality-truths-are-nd-necessary-inextensible-comprehension-persistent-comprehension-transversal.">Holds
+Strong Actuality, Vanishing Actuality, Truths are ND-necessary,
+Inextensible Comprehension, Persistent Comprehension, Transversal.</h3>
+<p>By the first part of the condition, the transport of <span
+class="math inline">E^\circ</span> along any arrow <span
+class="math inline">h</span> other than the identity has an empty
+extension at every arrow, so it is the bottom element; for the extension
+of <span class="math inline">h\cdot E^\circ</span> at <span
+class="math inline">k</span> is that of <span
+class="math inline">E^\circ</span> at <span class="math inline">k\circ
+h</span>, which is not the identity. Let <span
+class="math inline">p</span> be the proposition true at the identity
+only.</p>
+<p><em>Strong Actuality, Vanishing Actuality.</em> <span
+class="math inline">p</span> is true, and it entails every truth. After
+any other arrow it is bottom, so there it entails everything, and <span
+class="math inline">\Diamond p\to p</span> holds. So necessarily <span
+class="math inline">p</span> entails every proposition or its negation,
+and necessarily it is true if possible.</p>
+<p><em>Truths are ND-necessary.</em> If <span
+class="math inline">q</span> is true, then <span
+class="math inline">\Box(\Diamond p\to q)</span>, since <span
+class="math inline">\Diamond p</span> is true at the identity only; and
+<span class="math inline">p</span> is true.</p>
+<p><em>Inextensible and Persistent Comprehension.</em> Let <span
+class="math inline">X</span> have actual extension <span
+class="math inline">E</span>. <span class="math inline">E^\circ</span>
+is coextensive with <span class="math inline">X</span>. It is
+inextensible: if <span class="math inline">Y</span> is necessarily true
+of each member of <span class="math inline">E</span>, then <span
+class="math inline">E^\circ\le Y</span>, since the extension of <span
+class="math inline">E^\circ</span> is empty except at the identity; and
+after any other arrow <span class="math inline">E^\circ</span> is
+bottom. The complement of <span class="math inline">D^\circ</span>,
+where <span class="math inline">D</span> is the complement of <span
+class="math inline">E</span>, is also coextensive with <span
+class="math inline">X</span>; it is true of everything after every other
+arrow, so it is persistent.</p>
+<p><em>Transversal.</em> Let <span class="math inline">\mathcal F</span>
+be the set of all <span class="math inline">E^\circ</span> for <span
+class="math inline">E</span> a set of entities of type <span
+class="math inline">\sigma</span>. By the condition some property, <span
+class="math inline">\mathcal F^\circ</span>, has <span
+class="math inline">\mathcal F</span> as its actual extension. Any
+property with actual extension <span class="math inline">E</span> is
+coextensive with <span class="math inline">E^\circ</span> and with no
+other member of <span class="math inline">\mathcal F</span>.</p>
+<p><em>General argument <code>arguments/isolated-free-root</code>. It
+requires that The model is an action model, its domains perhaps
+restricted. No arrow out of the evaluation object, other than its
+identity, can be followed by an arrow that makes the composite the
+identity. For every relational type and every set <span
+class="math inline">E</span> of tuples from the domains there, the
+domain contains the entity <span class="math inline">E^\circ</span>
+whose actual extension is <span class="math inline">E</span> and whose
+extension at every other arrow is empty. Here: No arrow leads back to
+the root, whose only loop is its identity. The actual extension of an
+entity at the root is an arbitrary function of the arguments, and its
+transport along the entrance may be the bottom element. By Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
+<h3 id="holds-possible-infinity-type-e-potential-infinity-type-e.">Holds
+Possible Infinity (type e), Potential Infinity (type e).</h3>
+<p><a class="xref" data-xref="symmetric-qualitative-links" data-default="1" href="symmetric-qualitative-links.html">Symmetric
+ideally-full model: qualitative link structure (Base 3)</a> is seen from
+this model: The single entrance leads to the designated point of the
+component, which is
+<a class="xref" data-xref="symmetric-qualitative-links" data-default="1" href="symmetric-qualitative-links.html">Symmetric
+ideally-full model: qualitative link structure (Base 3)</a>. The
+entrances to the catalogue are further arrows and make no difference. So
+every pure sentence necessary here is true there. These hold there, and
+pass from the one model to the other:
+<a class="xref" data-xref="possible-infinity-e" data-default="1" href="../index.html#principle/possible-infinity-e">Possible
+Infinity (type e)</a>,
+<a class="xref" data-xref="potential-infinity-e" data-default="1" href="../index.html#principle/potential-infinity-e">Potential
+Infinity (type e)</a>.</p>
+<p><em>Address:
+<code>isolated-entrance-to-truncated-pairs-component-qualitative-links-catalogue#sees-symmetric-qualitative-links</code>.
+By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Original component records</strong> — The original component

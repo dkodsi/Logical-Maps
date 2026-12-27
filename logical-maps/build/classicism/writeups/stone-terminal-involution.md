@@ -9,6 +9,7 @@
 - **Possibility+ (signature Σ).** The Possibility+ schema for the fixed nonlogical signature Sigma: for a formula P of L(Sigma) consistent with C(Sigma) whose free variables are the displayed individual variables, if those individuals are pairwise distinct and distinct from every individual denoted by a constant occurring in P, then P is possible. Include the empty tuple.
 - **Strong Actuality.** There is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **Two-hat necessities are ND-necessary.** Whatever is two-hat necessary is ND-necessary: the distinctness-preserving modality agrees with its hat.
 - **¬ Self-atoms are atoms (type t).** Every self-atom is an atom.
 - **¬ Atomicity (type t).** Every non-bottom proposition has an atom below it.
 - **¬ Boolean Completeness (type t).** Every property of propositions has a greatest lower bound.
@@ -88,6 +89,18 @@ Choose a truth false at another loop. Every proposed true guard becomes possibly
 Actual extensions admit the standard-numeral cut, and the Stone algebra gives infinitely many root propositions. At an ordinary terminal there is one individual and there are two propositions. The second and third Frege numerals respectively count nothing even possibly. A contingent truth exists at the root, but its existence is impossible at that terminal.
 
 *Write-up: [stone-terminal-maximalist](stone-terminal-maximalist.html). From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#finite-terminal-carriers`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-26.*
+
+### Holds Two-hat necessities are ND-necessary.
+
+Suppose $q$ is true and witnesses two-hat necessity of $p$. At either root loop $\Diamond_{\ne}q$ holds. Indeed, for every locally true $r$ the inverse loop restores $q$ while keeping $r$ possible, by invertibility. So $p$ holds at both loops. Take $d$ true just at the identity loop, with bottom old components and constantly bottom terminal section. This is admitted and $\Diamond d$ holds just at the two loops, since every entrance kills $d$. Thus $d$ witnesses $\Box_{\ne}p$.
+
+*From the group *Roots with Stone catalogues of terminals*, shared argument `stone-terminal-roots#loop-test-for-nd`. By OpenAI API researchers, prompted by Daniel Kodsi, 2026-12-24.*
+
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The entrance to the point defined by the closed terms of the signature is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Sources

@@ -13,7 +13,7 @@
 
 ## Proof
 
-By 4, □ND gives □□ND. The proof of Proposition 2.14 ([[c5-and-completeness-imply-plenitude]]) derives each instance of Plenitude from □ND and an instance of Boolean Completeness; by necessitation and K it derives the boxed instance of Plenitude from □□ND and the boxed instance of Boolean Completeness.
+The necessitated version of [[c5-and-completeness-imply-plenitude]].
 
 ## Notes
 

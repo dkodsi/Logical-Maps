@@ -341,11 +341,11 @@ consistent with C(Sigma) whose free variables are the displayed
 individual variables, if those individuals are pairwise distinct and
 distinct from every individual denoted by a constant occurring in P,
 then P is possible. Include the empty tuple.</li>
+<li><strong>¬ Relational Choice.</strong> Every serial binary relation
+has a functional subrelation.</li>
 <li><strong>¬ Transversal.</strong> There is a property of properties
 that picks out exactly one property from each coextension class, that
 is, exactly one property coextensive with any given property.</li>
-<li><strong>¬ Relational Choice.</strong> Every serial binary relation
-has a functional subrelation.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>The
@@ -384,15 +384,11 @@ shared argument
 <code>diagonal-tails-with-maximalist-exits#signature-witnesses</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
-<h3 id="fails-transversal-relational-choice.">Fails Transversal,
-Relational Choice.</h3>
+<h3 id="fails-relational-choice.">Fails Relational Choice.</h3>
 <p>A selector supported at a finite level cannot choose a proper true
 clopen subpart of the cylinder of that level through the evaluation. Its
-stabilizer has dense orbits off the evaluation point in that cylinder.
-For Transversal, the shifted membership extension at a second Cantor
-point has no consistently selected representative: conjugating a deeper
-tail permutation fixes any selected representative and the evaluation
-but moves the second point.</p>
+stabilizer has dense orbits off the evaluation point in that
+cylinder.</p>
 <p><em>Write-up: <a
 href="diagonal-tails-with-maximalist-exits.html">diagonal-tails-with-maximalist-exits</a>.
 From the group </em>Diagonal-tail cores with absorbing entrances<em>,
@@ -400,6 +396,67 @@ shared argument
 <code>diagonal-tails-with-maximalist-exits#cantor-point-selection</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="holds-possibility-signature-σ.-1">Holds Possibility+ (signature
+Σ).</h3>
+<p>Let <span class="math inline">P</span> be a formula of the language
+of Σ, consistent with C(Σ), and let <span class="math inline">\bar
+x</span> be distinct individuals at the evaluation point, all distinct
+from the individuals denoted by constants in <span
+class="math inline">P</span>. The individuals to which they are carried
+are again distinct from one another and from those the constants of
+<span class="math inline">P</span> denote there. So by Possibility+
+(signature Σ) at that point <span class="math inline">P</span> is
+possible of them there, and hence of <span class="math inline">\bar
+x</span> at the evaluation point. The empty list is included.</p>
+<p><em>General argument
+<code>arguments/entrance-to-possibility-plus</code>. It requires that
+Some arrow, or some exit to another model, leads from the evaluation
+object to a point at which Possibility+ (signature Σ) holds when each
+constant of Σ is interpreted by the entity to which its denotation is
+carried. It carries distinct individuals to distinct individuals, and
+whatever is possible there of the entities carried there is possible of
+the original entities at the evaluation point. Here: The projection to
+the old point is the identity on individuals and preserves what every
+constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
+<h3 id="fails-transversal.">Fails Transversal.</h3>
+<p>Apply the diagonal tail argument at type <span
+class="math inline">t</span>. Beyond the support of a proposed selector
+flip a bit of <span class="math inline">w</span> to obtain <span
+class="math inline">v</span>. The selected representative of evaluation
+at <span class="math inline">v</span> is fixed by uniqueness under the
+joint stabilizer of <span class="math inline">w,v</span> in that support
+group. Conjugating one such permutation by a deeper flip fixing the
+representative fixes <span class="math inline">w</span> and the
+representative but moves <span class="math inline">v</span>, contrary to
+separation by the traces.</p>
+<p><em>Write-up: <a
+href="supported-diagonal-tail-permutations.html">supported-diagonal-tail-permutations</a>.
+General argument <code>arguments/transversal-diagonal-tails</code>. It
+requires that At the evaluation point let the finite binary prefix
+permutations act on the domains at <span
+class="math inline">t,tt,(tt)t</span>. For each <span
+class="math inline">n</span> let <span class="math inline">K_n</span>
+apply the same finite prefix permutation of the tail after every prefix
+of length <span class="math inline">n</span>. Each object at the last
+two types is fixed by some <span class="math inline">K_n</span>.
+Propositions have equivariant traces in Cantor space separating its
+points. For some <span class="math inline">w</span> in that space,
+permutations fixing <span class="math inline">w</span> preserve the
+truth of <span class="math inline">Y(p)</span> and <span
+class="math inline">\Phi(Y)</span> on translating both arguments. For
+every single bit flip <span class="math inline">g</span>, the
+propositions whose traces contain <span class="math inline">g(w)</span>
+form the current extension of an admitted property. Here: The core table
+gives the equivariant Cantor trace. All clopens occur, and each whole
+entity has a support level. For the shifted evaluation use the Cantor
+table alone, with empty extension at the isolated point and bottom in
+both projection coordinates. By GPT-6 Astra (OpenAI), prompted by Cian
+Dorr, checked and recorded by Claude Opus 5.5 (Anthropic), prompted by
+Cian Dorr, 2026-10-30.</em></p>
+<p><em>Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> Stated the argument for equivariant traces, allowing
+additional coordinates and larger domains.</p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Kodsi and Codex, 27 Nov</strong> — OpenAI Codex (GPT-6.2

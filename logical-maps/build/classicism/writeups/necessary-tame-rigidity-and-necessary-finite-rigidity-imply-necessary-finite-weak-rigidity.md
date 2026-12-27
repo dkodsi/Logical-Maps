@@ -13,7 +13,7 @@
 
 ## Proof
 
-The argument of [[tame-rigidity-and-finite-rigidity-imply-finite-weak-rigidity]] uses its premises only at the conclusion’s type tuple and nothing beyond C. So for each closed instance, C proves the conditional from the premise instances to the conclusion instance. Necessitate that theorem and apply K with the boxed premise instances.
+The necessitated version of [[tame-rigidity-and-finite-rigidity-imply-finite-weak-rigidity]].
 
 ## Sources
 

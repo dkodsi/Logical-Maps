@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded [[strong-atomicity-r-implies-self-atomicity-r]], a theorem of C between closed instances of its principles, and distribute by K.
-
-## Notes
-
-The boxed form of [[strong-atomicity-r-implies-self-atomicity-r]].
+The necessitated version of [[strong-atomicity-r-implies-self-atomicity-r]].
 
 ## Sources
 

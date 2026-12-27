@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the recorded [[barcan-relational-implies-atoms-are-strong-atoms-r]], a theorem of C between closed instances of its principles, and distribute by K.
-
-## Notes
-
-The boxed form of [[barcan-relational-implies-atoms-are-strong-atoms-r]].
+The necessitated version of [[barcan-relational-implies-atoms-are-strong-atoms-r]].
 
 ## Sources
 

@@ -387,6 +387,10 @@ carrier type, every complete Boolean algebra whose carrier contains no
 power-closed subcollection strictly larger than the inexact ordinal
 benchmark over individuals is relationally order-isomorphic to the
 propositions entailing some proposition.</li>
+<li><strong>¬ □Irrecoverability.</strong> Necessarily, every truth could
+be true in such a way that, once it has been given up, it can be
+regained only at worlds from which everything then true is still
+possible.</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -449,6 +453,28 @@ Address:
 <code>iterated-ultrafilter-fronts-top#small-atomless-algebra-at-the-root</code>.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-27.</em></p>
+<h3 id="fails-irrecoverability.">Fails □Irrecoverability.</h3>
+<p>Take <span class="math inline">p</span> given by even address length,
+true at the trivial tree. At a refinement <span
+class="math inline">T</span> where <span class="math inline">p</span> is
+true, the even-length leaves are <span
+class="math inline">U_T</span>-large. Take the local <span
+class="math inline">q</span> given at every leaf by the profile true
+just at the empty address. Substitute one deterministic edge at every
+leaf, then do so again. By principality and substitution these
+refinements keep the same leaf ultrafilter under the obvious
+identifications, so <span class="math inline">p</span> becomes false and
+then true. The true <span class="math inline">q</span> becomes bottom
+after the first edge and stays bottom. This refutes <span
+class="math inline">\Box(\neg p\to\Box(p\to\Diamond q))</span> at <span
+class="math inline">T</span>. Thus no refinement satisfies <span
+class="math inline">p\wedge\forall q\,(q\to\Box(\neg
+p\to\Box(p\to\Diamond q)))</span>. The local universal fails at the
+trivial tree and hence so does its box.</p>
+<p><em>Address:
+<code>iterated-ultrafilter-fronts-top#deterministic-parity-extension</code>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2026-12-24.</em></p>
 <h3 id="holds-no-contingency-signature-σ-b-for-sentences-of-σ.">Holds No
 Contingency (signature Σ), B for sentences of Σ.</h3>
 <p>Each constant of Σ denotes what the closed pure term <span

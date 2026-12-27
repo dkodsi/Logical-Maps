@@ -12,7 +12,7 @@
 
 ## Proof
 
-The type $t$ instance of the schema, under the box.
+The necessitated version of [[self-atomicity-r-implies-self-atomicity-t]].
 
 ## Sources
 

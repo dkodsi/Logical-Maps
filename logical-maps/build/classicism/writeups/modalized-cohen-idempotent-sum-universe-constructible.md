@@ -28,10 +28,14 @@
 - **¬ □Potential Infinity (type t).** Necessarily, for every natural number there could be at least that many propositions.
 - **¬ □Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
 - **¬ □Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
 
 ## Definition
 
-Carry out the entire construction inside Gödel's constructible universe L. The algebras, domains and evaluations are those formed in L. Use the one-element family consisting of the Cohen algebra RO(Fn(ω,2)). Form M_C ⊕ M_k by Definition 5.2. M_C is the full modalized-domain model on the forcing frame of the Cohen algebra, with constant individuals ω. M_k is the rooted Kripke modalized-domain model obtained by unravelling the full one-object action model on the monoid {1,k}, k²=k, with a single individual ([[full-idempotent-monoid]]), as in §5.3. The new refinement-isolated root sees both components and itself. Actual individuals are a disjoint copy of ω, mapping identically into M_C and constantly to the sole individual of M_k. Underlying domains, component projections and root partial identities are those of Definition 5.2, not the full function-space construction. Evaluate at the new root. Interpret any relational signature constants as top; no signature verdict is recorded.
+Carry out the entire construction inside Gödel's constructible universe L. The algebras, domains and evaluations are those formed in L. Use the one-element family consisting of the Cohen algebra RO(Fn(ω,2)). Form M_C ⊕ M_k by Definition 5.2. M_C is the full modalized-domain model on the forcing frame of the Cohen algebra, with constant individuals ω. M_k is the rooted Kripke modalized-domain model obtained by unravelling the full one-object action model on the monoid {1,k}, k²=k, with a single individual ([[full-idempotent-monoid]]), as in §5.3. The new refinement-isolated root sees both components and itself. Actual individuals are a disjoint copy of ω, mapping identically into M_C and constantly to the sole individual of M_k. Underlying domains, component projections and root partial identities are those of Definition 5.2, not the full function-space construction. Evaluate at the new root. Interpret any relational signature constants as top.
 
 *A member of the group Modalized domains on possibility frames, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
@@ -148,6 +152,12 @@ At the identity arrow of a reachable object $v$ with $n$ individuals there are n
 As for individuals (finitely-many-individuals-somewhere), at type $t$: at the identity arrow of a reachable object with $n$ propositions the Infinity schema at type $t$ fails, and so does the Axiom of Infinity at type $t$, which implies it in C (axiom-of-infinity-t-implies-infinity-t); so its necessitation fails at the evaluation point.
 
 *General argument `arguments/finitely-many-propositions-somewhere`. It requires that Some object reachable from the evaluation point has finitely many propositions. Here: $M_k$, which the root sees, unravels the full one-object action model on $\{1,k\}$, so its points have finitely many propositions. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-10-31.*
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: Every relational constant denotes the top element of its type. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
 
 ## Notes

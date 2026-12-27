@@ -4,21 +4,24 @@
 
 ## Package
 
-- **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
-- **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
-- **□Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
-- **□Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
 - **Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **Non-contingency of the Continuum Hypothesis.** Either necessarily every real number structure satisfies the continuum hypothesis, or necessarily every real number structure falsifies it: that every subproperty of the continuum either injects into the natural numbers or is in bijection with the continuum. One sentence for each type $\sigma$.
+- **□ND.** Necessarily, distinct things of any type are necessarily distinct.
+- **□BF.** Necessarily, the Barcan Formula holds at every type. The predicate formulation closes the formula schema using lambda abstraction.
+- **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
+- **□Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
+- **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **□Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **Strong Actuality.** There is a true strong atom: a true proposition that necessarily entails every proposition or its negation.
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
 - **□Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
-- **¬ Atomicity (type t).** Every non-bottom proposition has an atom below it.
 - **¬ □Boolean Completeness (type t).** Necessarily, every property of propositions has a greatest lower bound.
 - **¬ □Countable Boolean Completeness.** Necessarily, every countable property of entities of a relational type has a least upper bound in that type, with countability relative to a type $\sigma$ as in Countable Boolean Completeness; one instance for each $\sigma$.
-- **¬ Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
+- **¬ Atomicity (type t).** Every non-bottom proposition has an atom below it.
 - **¬ Mathematical Possibilism.** At each admitted carrier type, every complete Boolean algebra whose carrier contains no power-closed subcollection strictly larger than the inexact ordinal benchmark over individuals is relationally order-isomorphic to the propositions entailing some proposition.
+- **¬ Analytic Necessitism.** If there could be a real number structure, there is a rigid one that is necessarily a real number structure: rigid numbers and reals, necessarily distinct, with rigid successor and membership. One sentence for each type $\sigma$.
 - **¬ Necessity of Analysis.** Every first-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each first-order analytical sentence.
 - **¬ □Countable Boolean Completeness (type t).** Necessarily, every countable property of propositions has a least upper bound, with countability relative to a type $\sigma$ as in Countable Boolean Completeness (type t); one instance for each $\sigma$.
 - **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
@@ -28,9 +31,7 @@
 
 ## Definition
 
-The construction of [[full-boolean-valued-atom-and-atomless]], with infinitely many individuals and a fixed algebra: Bacon's full Boolean-valued construction of §B.2 with $A:=\operatorname{RO}(\operatorname{Add}(\omega,1))$, the algebra adding one Cohen real. Set $B=\mathbf 2\times A$, $D_e=\omega$, $D_t=B$, and $D_{\sigma\to\tau}=D_\tau^{D_\sigma}$ for every admitted function type. Use ordinary application and abstraction, Boolean connectives, quantifiers given by meets and joins, and crisp equality. Evaluation point: the atom $a=(1,0_A)$; a proposition is true iff its first coordinate is $1$.
-
-Interpretation of Σ, fixed for this record: every constant of Σ is relational, and each denotes the top element of its type.
+Work in the indicated universe. Take $A=\operatorname{RO}(\operatorname{Add}(\omega,1))$, the algebra adding one Cohen real. Take $D_e=\omega$. Set $B=\mathbf 2\times A$, and evaluate at the atom $a=(1,0_A)$, so truth means that the first coordinate is $1$. Set $D_t=B$ and $D_{\sigma\tau}=D_\tau^{D_\sigma}$ for each admitted type $\sigma\tau$ with $\tau\ne e$. Use ordinary application and abstraction, Boolean connectives, meets and joins for the quantifiers, and crisp identity at every type. Thus $\Box p$ has value $\top$ if $p=\top$ and $\bot$ otherwise. Every constant of Σ is relational and denotes the top element of its type.
 
 Universe, fixed for this record: the construction is carried out inside Gödel's constructible universe $L$, which ZFC proves to be a model of ZFC + $V=L$. Read in the ambient universe, the result is still a Boolean-valued model of the same kind, with the same values: every element of the algebra lies in $L$, and every clause of the semantics takes the meet or join of a family that lies in $L$ (by induction on formulas), whose meet or join in $L$ is its meet or join outright, since every candidate bound is itself an element of the algebra, hence in $L$. Its domains are full in the sense of $L$, and every argument for the member, being a proof in ZFC about the model's values, holds of it. In particular $L\models\mathrm{CH}$, so an algebra chosen by cases on CH is the one for CH.
 
@@ -38,53 +39,77 @@ Universe, fixed for this record: the construction is carried out inside Gödel's
 
 ## Arguments
 
-### Holds BF.
-
-As in full-boolean-valued-atom-and-atomless: $\Box p$ is $p=\top$, identity is crisp, and the full function domains with complete meets and joins validate C, □BF and □ND.
-
-*By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
-
-### Holds Functional Choice.
-
-At the atom, metatheoretic choice selects an output in each nonempty fibre of a serial relation's first-coordinate extension, and the full function domains contain the resulting function.
-
-*By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
-
-### Fails Atomicity (type t).
-
-$(0,1_A)$ is nonzero with no atom below it, $A$ being atomless.
-
-*By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
-
-### Holds □Intensional Choice, □Transversal Choice.
-
-As in full-boolean-valued-atom-and-atomless, whose arguments use only fullness, crisp identity and a well-ordering of each domain: disjointify a necessarily instantiated property along a well-order, and take least elements of classes.
-
-*By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
-
 ### Holds Axiom of Infinity (type e), Axiom of Infinity (type t), Arithmetic Necessitism.
 
 $D_e=\omega$ and $D_t=B$ are infinite with crisp identity. The crisp characteristic function of the standard numerals at a type is inductive, so the numerals are crisply the standard ones, rigid with necessarily distinct instances, and the $n$th holds of a universal property with the value of "the domain has exactly $n$ elements", $0_B$.
 
 *By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
 
-### Fails □Boolean Completeness (type t), □Countable Boolean Completeness, Analytic Necessitism.
+### Fails □Boolean Completeness (type t), □Countable Boolean Completeness.
 
 The arguments of full-boolean-valued-atom-and-atomless for these verdicts use only that forcing with $A$ adds a Cohen real and that $B$ has at least continuum many elements, both true here.
 
 *By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
 
-### Fails Mathematical Possibilism.
-
-As in full-boolean-valued-atom-and-atomless: no proposition has exactly four propositions entailing it, $A$ being atomless.
-
-*By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
-
 ### Holds Non-contingency of the Continuum Hypothesis.
 
-At every type. Write $\pi,\rho$ for the projections of $B$ onto its coordinates. As in the argument ch-contingent of full-boolean-valued-atom-and-atomless, the $\pi$-coordinate of a box-free sentence about real number structures is its truth in $V$ and its $\rho$-coordinate its value in $V^A$, real number structures being unique up to isomorphism in each. Adding one Cohen real preserves cardinals and the value of $2^{\aleph_0}$, there being $(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}$ nice names for reals; so CH has the same truth value in $V$ and $V^A$. Hence whichever of $\forall\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)\to\operatorname{CH}(\mathfrak R)$ and its counterpart with $\neg\operatorname{CH}$ is true in $V$ has value $\top$, and its box is true.
+At every type. Write $\pi,\rho$ for the projections of $B$ onto its coordinates. As in the argument ch-contingent of full-boolean-valued-atom-and-atomless, the real-structure and CH formulas use relations only by application and equality only on carrier elements. Their $\pi$-coordinate gives ground truth and their $\rho$-coordinate gives their value in $V^A$, real number structures being unique up to isomorphism in each. Adding one Cohen real preserves cardinals and the value of $2^{\aleph_0}$, there being $(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}$ nice names for reals; so CH has the same truth value in $V$ and $V^A$. Hence whichever of $\forall\mathfrak R\, .\,\operatorname{Real}_\sigma(\mathfrak R)\to\operatorname{CH}(\mathfrak R)$ and its counterpart with $\neg\operatorname{CH}$ is true in $V$ has value $\top$, and its box is true.
 
 *Write-up: [full-boolean-valued-atom-and-cohen-real](full-boolean-valued-atom-and-cohen-real.html). Address: `full-boolean-valued-atom-and-cohen-real-universe-constructible#ch-non-contingent`. By Andrew Bacon (underlying Boolean-valued construction and analytical contingency); GPT-6 Astra (OpenAI), prompted by Daniel Kodsi, 25 October 2026 (the Cohen algebra over L, with the additional premises), 2026-10-28.*
+
+### Holds □ND, □BF.
+
+At any type $\sigma$, the value of $x\ne y$ is $\bot$ or $\top$ and is therefore fixed by $\Box$. For a predicate $X$ on $D_\sigma$, both $\bigwedge_x\Box X(x)$ and $\Box\bigwedge_x X(x)$ are $\top$ if all the $X(x)$ are $\top$, and $\bot$ otherwise. So each universally closed instance of ND and BF has value $\top$, as does its box.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#crisp-identity-and-barcan`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, combining the Boolean calculations in the members, 2026-12-25.*
+
+### Holds Functional Choice.
+
+Projection $\pi$ onto the first coordinate preserves arbitrary meets and joins. If $\forall x^\sigma\,.\,\exists y^\tau\,.\,Uxy$ is true there, each $x$ has a $y$ with $\pi(Uxy)=1$. Choose such a $y=f(x)$ simultaneously in the universe of construction. For $\tau\ne e$, fullness puts $f$ in $D_{\sigma\tau}$, so it selects actual values of the required type and $\pi(\bigwedge_x U(x,f(x)))=1$. This proves Functional Choice at the designated atom alone.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#functional-choice-at-the-atom`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, after the specializations by GPT-6 for Zachary Goodsell and GPT-6 Astra for Daniel Kodsi, 2026-12-25.*
+
+### Holds □Intensional Choice.
+
+Here $\Box p$ is $p=\top$, so $\Box\exists x\, .\,Fx$ says $\bigvee_{x\in D_\sigma}F(x)=1_B$. Well-order $D_\sigma$ and put $G(x):=F(x)\land\neg\bigvee_{y<x}F(y)$. Then $G\le F$ pointwise, the $G(x)$ are pairwise disjoint, and $\bigvee_xG(x)=\bigvee_xF(x)=1_B$. With crisp equality $\exists x\, .\,(Gx\land\forall y\, .\,(Gy\to y=x))$ has value $\bigvee_x(G(x)\land\bigwedge_{y\ne x}\neg G(y))=\bigvee_xG(x)=1_B$, and so does its box. The function domains are full, so $G$ is in the domain. Every closed instance has value $1_B$, so Intensional Choice holds necessarily.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#disjoint-refinement`. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr's suggestion, 2026-10-03.*
+
+*Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi:* Transferred from full-boolean-valued-atom-and-atomless. The argument uses only complete Boolean values, full domains, crisp equality and a ground well-order.
+
+### Holds Modal Well-Ordering, □Transversal Choice.
+
+Give $D_\sigma$ a ground well-order, interpreted by its crisp characteristic function (reflexive for the order, strict for $<$). For any predicate $P$, the values $P(y)\land\neg\bigvee_{z<y}P(z)$ are disjoint with join $\bigvee_y P(y)$, by induction on the initial segments of the order. These are exactly the values of being the least instance of $P$. Hence the order is necessarily a well-order.
+
+For a binary relation $R$ let $b$ be the Boolean value of its being an equivalence relation. Fullness supplies the single predicate $F(y)=\neg\bigvee_{z<y}R(z,y)$. On $b\land R(x,y)$ we have $R(z,y)\leftrightarrow R(x,z)$ for every $z$, by symmetry and transitivity. Thus $b\land R(x,y)\land F(y)$ is the preceding disjoint refinement for $P(y)=b\land R(x,y)$. Its join over $y$ is $b$ by reflexivity. With crisp identity this gives exactly one selected member in each class throughout $b$. The closed implication therefore has value $\top$, as does its box.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#first-in-each-class`. By Claude Fable 5.1 (Anthropic), at Cian Dorr's request, 2026-10-03.*
+
+*Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi:* Transferred the least-member argument from full-boolean-valued-atom-and-atomless and included the well-order calculation used by the two countably closed members. The calculation works directly below the equivalence value, avoiding any transfer claim for arbitrary box-free formulas with identity between relations.
+
+### Holds Strong Actuality. Fails Atomicity (type t), Mathematical Possibilism.
+
+Each forcing in the family has two incompatible refinements below every condition, obtained by deciding a fresh coordinate in different ways. Hence $A$ is atomless. The true atom $(1,0_A)$ decides every proposition in the crisp Boolean order, giving Strong Actuality, whereas $(0,1_A)$ is nonzero with no atom below it. The interval below $(i,a)$ has one or two elements if $a=0_A$ and infinitely many otherwise.
+
+At the designated atom, full relations on any four propositions present the four-element complete Boolean algebra. It meets the smallness test for Mathematical Possibilism. Indeed, a nonempty subcollection of size $m$ cannot be power-closed, since the subsets of $m-1$ of its elements require $2^{m-1}\ge m$ codes, too many for a strictly smaller subcollection. The empty subcollection cannot exceed the ordinal benchmark. An isomorphism would therefore require a four-element interval, which the calculation excludes.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#intervals-under-propositions`. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.*
+
+*Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi:* Transferred from full-boolean-valued-atom-and-atomless, including its atomicity calculation by OpenAI Codex (GPT-6), prompted by Zachary Goodsell. The argument allows the representing proposition to be top and makes finite smallness explicit.
+
+### Fails Analytic Necessitism.
+
+The atomless algebra $A$ has a countably infinite antichain. Its subjoins put at least continuum many elements in $B$. Thus the numbers and all subsets of the numbers have ground labels in $D_t$. Full domains give their crisp predicates, successor and membership, so a real number structure exists at the designated atom. Its existence has nonzero value, making its possibility $\top$.
+
+If a rigid structure satisfied $\Box\operatorname{Real}_t$ at the atom, every entry of each of its relations would be crisp. Indeed the boxed persistence test gives $u\le\Box u$ for every membership value $u$, and only $\top$ and $\bot$ satisfy that inequality. The number part is a standard copy of $\omega$ in the ground since every ground subset is available for induction. Every real label therefore codes a fixed ground subset of its numbers. On a nonzero condition forcing a new real, transport that real to the number part by the ground enumeration. Its membership values give a predicate in the full domain, yet no ground real label codes the predicate on any nonzero refinement. This contradicts the required value $\top$ of the real number structure assertion.
+
+*From the group *Full Boolean-valued models*, shared argument `full-boolean-valued#new-real-and-rigidity`. It requires that Forcing with $A$ adds a real: some subset of $\omega$ in $V^A$ is not in the universe of the construction. Here: Forcing with $A$ adds a Cohen real. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.*
+
+*Revised 2026-10-24 by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr:* The argument used only that forcing with $A$ adds a real and that $B$ has at least continuum many elements, true of the algebras now fixed by cases on CH; the text says so instead of naming the regular open algebra of the real line.
+
+*Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell:* Reworded for real number structures as numbers and reals with a membership relation (Background, Analysis), in place of complete ordered fields. The verdict is unchanged. The new real is a set of the structure's numbers with no real for it, where it was a cut with no least upper bound.
+
+*Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi:* Moved from full-boolean-valued-atom-and-atomless. The ground labels come from subjoins of a countable antichain and the obstruction needs only a nonzero condition adding a real.
 
 ### Holds □Axiom of Infinity (type t).
 

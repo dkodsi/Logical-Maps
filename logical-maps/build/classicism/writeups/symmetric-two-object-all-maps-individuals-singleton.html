@@ -392,6 +392,9 @@ second is.</li>
 are not finitely many individuals.</li>
 <li><strong>¬ □Axiom of Infinity (type t).</strong> Necessarily, there
 are not finitely many propositions.</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
 <li><strong>¬ Axiom of Infinity (type e).</strong> There are not
 finitely many individuals. No finite cardinality holds of the universal
 property, so the domain of the type cannot be exhausted by finitely many
@@ -714,15 +717,17 @@ second-order form hold. No choice is used.</p>
 href="analytic-necessitism-instance-by-instance.html">analytic-necessitism-instance-by-instance</a>.
 General argument
 <code>arguments/analytic-necessitism-invariant-codomain-intensions</code>.
-It requires that Write <span class="math inline">G_U</span> for the
-symmetry group of an object <span class="math inline">U</span> (its
-identity alone in a model without symmetries), a group of arrows <span
-class="math inline">U\to U</span> acting on the domains at <span
-class="math inline">U</span> by transport. At every object reachable
-from the evaluation point the domain of each relational type holds every
-intension whose value at an arrow depends only on the arrow’s codomain
-<span class="math inline">U</span> and is a set of tuples of entities at
-<span class="math inline">U</span> closed under transport by <span
+It requires that The model is an action model, its domains perhaps
+restricted, with tables compared exactly (not only up to a filter).
+Write <span class="math inline">G_U</span> for the symmetry group of an
+object <span class="math inline">U</span> (its identity alone in a model
+without symmetries), a group of arrows <span class="math inline">U\to
+U</span> acting on the domains at <span class="math inline">U</span> by
+transport. At every object reachable from the evaluation point the
+domain of each relational type holds every intension whose value at an
+arrow depends only on the arrow’s codomain <span
+class="math inline">U</span> and is a set of tuples of entities at <span
+class="math inline">U</span> closed under transport by <span
 class="math inline">G_U</span>; and identity at every type is literal at
 the identity arrow of the evaluation object. Here: Every pinning ideal
 contains <span class="math inline">\varnothing</span>, and an intension
@@ -974,6 +979,91 @@ post-composition with <span
 class="math inline">\operatorname{Sym}(\mathbb N)</span>: there are four
 propositions. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
 2026-10-31.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: At an arrow <span class="math inline">h</span> to <span
+class="math inline">W_0</span> let <span class="math inline">F</span>
+hold of the propositions that <span class="math inline">h(0)</span> and
+<span class="math inline">y</span> have the same image, for <span
+class="math inline">y\ne h(0)</span>; at an arrow to <span
+class="math inline">W_1</span> let it hold of everything. Given <span
+class="math inline">N</span>, let <span class="math inline">h</span> be
+a constant map with value <span class="math inline">p</span>. Every
+<span class="math inline">y\ne p</span> is moved by a permutation that
+fixes <span class="math inline">p</span>, and the propositions for
+different <span class="math inline">y</span> differ. By Claude Opus 5.5
+(Anthropic), prompted by Cian Dorr, in a trawl for cheaply settled
+verdicts; checked by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr;
+this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
 <h3 id="holds-potential-infinity-type-t.">Holds □Potential Infinity
 (type t).</h3>
 <p>As for individuals (the argument

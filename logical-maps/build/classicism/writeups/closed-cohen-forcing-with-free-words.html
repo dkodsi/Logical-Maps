@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homogeneous forcing with free words: countable partial functions from ω₁ to 2</title><link rel="icon" type="image/png" href="../favicon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homogeneous forcing with free words and countable conditions</title><link rel="icon" type="image/png" href="../favicon.png">
 <style>/* Fixed forest palette, adapted from the supplied style example.
    Semantic and source hues retain their meaning in both modes. */
 :root {
@@ -326,7 +326,7 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <link rel="stylesheet" href="../math/katex.min.css">
 <script defer src="../math/katex.min.js"></script>
 <script defer src="../math/contrib/auto-render.min.js"></script>
-<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Homogeneous forcing with free words: countable partial functions from ω₁ to 2</h1></header><p class="cert">
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Homogeneous forcing with free words and countable conditions</h1></header><p class="cert">
 Model — Source: Misc.; produced by OpenAI Codex (GPT-6.2 Astra),
 prompted by Daniel Kodsi, 27 November 2026; recorded by OpenAI Codex
 (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026; checked by
@@ -359,6 +359,11 @@ number structure, there is a rigid one that is necessarily a real number
 structure: rigid numbers and reals, necessarily distinct, with rigid
 successor and membership. One sentence for each type <span
 class="math inline">\sigma</span>.</li>
+<li><strong>□Vanishing Actuality.</strong> Necessarily, there is an
+actual-world proposition that is, necessarily, impossible if false.</li>
+<li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
+is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
 <li><strong>¬ Rigid Power.</strong> If a relation is rigid, so is the
 property of being a rigid relation that entails it.</li>
 <li><strong>¬ Weakly Rigid Power.</strong> If a relation is weakly
@@ -392,9 +397,9 @@ possible is possibly necessary.</li>
 </ul>
 <h2 id="definition">Definition</h2>
 <p>Let <span class="math inline">Q</span> consist of the countable
-partial functions from omega-one to two. Each object is a countable set
-universe; start, at the base object, after one generic extension for
-<span class="math inline">Q</span>. The arrows are
+partial functions from omega-one to two. Start, at the base object,
+after one generic extension for <span class="math inline">Q</span>. Each
+object is a countable set universe. The arrows are
 <a class="xref" data-xref="words-and-coefficients" href="../index.html#background/models/words-and-coefficients">words</a>
 in three letters: from each object two ordinary letters preserve the
 current universe and a forcing letter takes it to any further generic
@@ -456,6 +461,41 @@ OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 <p><em>Revised 2026-12-01 by Claude Opus 5.5 (Anthropic), prompted by
 Cian Dorr:</em> The first part of closed-cohen-forcing-with-free-words’s
 argument continuum-and-power.</p>
+<h3 id="holds-vanishing-actuality-truths-are-nd-necessary.">Holds
+□Vanishing Actuality, □Truths are ND-necessary.</h3>
+<p>At each object in question let <span class="math inline">a</span> be
+the proposition of the condition. It is true there and entails every
+truth. No world outside <span class="math inline">a</span> sees a world
+in <span class="math inline">a</span>, so <span
+class="math inline">\Box(\Diamond a\to a)</span>. That is Vanishing
+Actuality. If <span class="math inline">p</span> is true there, <span
+class="math inline">a</span> entails <span class="math inline">p</span>,
+so <span class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary. As this is so at the
+evaluation object and at the target of every arrow out of it, both
+principles are necessary.</p>
+<p><em>General argument
+<code>arguments/actual-world-isolated-everywhere</code>. It requires
+that At the evaluation object, and at the target of every arrow out of
+it, some proposition <span class="math inline">a</span> in the domain is
+true and entails every truth there, and no world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>: once false, <span
+class="math inline">a</span> is false for good. (So it is when the
+proposition true at the identity alone is in the domain and no arrow but
+the identity has a left inverse.) In a model that is not literally an
+action model, the last clause says that, necessarily, <span
+class="math inline">a</span> is impossible if false; in a Boolean-valued
+model, that these claims have value one. Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principles concerned. Here: A relation has
+an independent name for its extension at each word, so the proposition
+true at the empty word alone is available after any history, and a
+nonempty word cannot be continued to the empty one. By Claude Fable 5.1
+(Anthropic), prompted by Cian Dorr, and GPT-6.3 Astra (OpenAI), prompted
+by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted
+by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="fails-.3.">Fails .3.</h3>
 <p>Let <span class="math inline">h\in p\setminus q</span> and <span
 class="math inline">h^{\prime}\in q\setminus p</span>. Since <span
@@ -562,6 +602,9 @@ Astra), prompted by Daniel Kodsi, homogeneous forcing with free words,
 27 November 2026.</li>
 <li><strong>Continuum Contingency</strong> — Neil Barton and Zachary
 Goodsell, Continuum Contingency, sections 5.8 and 5.9.</li>
+<li><strong>Astra via Kodsi, 26 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Naming witnesses after the collapse, 26
+December 2026.</li>
 </ul>
 <p class="cert">
 Record:

@@ -12,11 +12,7 @@
 
 ## Proof
 
-The proof of [[atomlessness-implies-axiom-of-infinity-t]] uses its premise only at closed instances and nothing beyond C. Necessitate that theorem and apply K.
-
-## Notes
-
-Boxed counterpart of [[atomlessness-implies-axiom-of-infinity-t]].
+The necessitated version of [[atomlessness-implies-axiom-of-infinity-t]].
 
 ## Sources
 

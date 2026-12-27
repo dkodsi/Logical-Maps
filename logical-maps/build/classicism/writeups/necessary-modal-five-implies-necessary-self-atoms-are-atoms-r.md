@@ -12,11 +12,7 @@
 
 ## Proof
 
-Necessitate the argument of [[modal-five-implies-self-atoms-are-atoms-r]], which uses 5 only at the world where it is applied.
-
-## Notes
-
-The boxed form of [[modal-five-implies-self-atoms-are-atoms-r]].
+The necessitated version of [[modal-five-implies-self-atoms-are-atoms-r]].
 
 ## Sources
 

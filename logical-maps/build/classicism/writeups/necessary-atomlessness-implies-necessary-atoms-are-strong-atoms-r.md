@@ -12,7 +12,7 @@
 
 ## Proof
 
-The boxed form of [[atomlessness-implies-atoms-are-strong-atoms-r]]: that result is a derivation in C, so its necessitation and K give this one.
+The necessitated version of [[atomlessness-implies-atoms-are-strong-atoms-r]].
 
 ## Sources
 

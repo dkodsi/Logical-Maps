@@ -398,6 +398,11 @@ second is.</li>
 necessary is necessarily possible.</li>
 <li><strong>¬ □.2.</strong> Necessarily, whatever is possibly necessary
 is necessarily possible.</li>
+<li><strong>¬ Intensional Choice.</strong> If a property is necessarily
+instantiated, then some property entailing it is necessarily uniquely
+instantiated.</li>
+<li><strong>¬ Vicinity.</strong> There is a true proposition that
+entails the possibility of each true proposition.</li>
 <li><strong>¬ McKinsey.</strong> The McKinsey axiom: whatever is
 necessarily possible is possibly necessary.</li>
 <li><strong>¬ □McKinsey.</strong> Necessarily, whatever is necessarily
@@ -579,6 +584,129 @@ nonempty disjoint persistent propositions, as in
 disjoint-persistent-propositions. Here: At the evaluation object, as in
 disjoint-persistent-propositions. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-intensional-choice.">Fails Intensional Choice.</h3>
+<p>At the type of the condition’s <span class="math inline">F</span>.
+Suppose <span class="math inline">G</span> entails <span
+class="math inline">F</span> and is necessarily uniquely instantiated.
+Let <span class="math inline">h</span> be the world that the condition
+gives for <span class="math inline">G</span>, and let <span
+class="math inline">\{y\}</span> be the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. Then
+<span class="math inline">y</span> is in the extension of <span
+class="math inline">F</span> at <span class="math inline">h</span>,
+since <span class="math inline">G</span> entails <span
+class="math inline">F</span>. By the condition a permutation moves <span
+class="math inline">y</span> and preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>; so
+that extension also contains something other than <span
+class="math inline">y</span>, a contradiction. <span
+class="math inline">F</span> is necessarily instantiated, so Intensional
+Choice fails for it. In the usual case let the set <span
+class="math inline">N</span> pin <span class="math inline">G</span> down
+and take <span class="math inline">h</span> and <span
+class="math inline">g</span> as described there. Since <span
+class="math inline">g\circ h</span> agrees with <span
+class="math inline">h</span> on <span class="math inline">N</span>, the
+extension of <span class="math inline">G</span> at <span
+class="math inline">g\circ h</span> is the same as at <span
+class="math inline">h</span>; by symmetry it is also the image of that
+extension under <span class="math inline">g</span>. So <span
+class="math inline">g</span> preserves the extension of <span
+class="math inline">G</span> at <span class="math inline">h</span>. The
+condition collapse-onto-point describes the case in which <span
+class="math inline">h(N)</span> is a single point outside the extension
+of <span class="math inline">F</span> at <span
+class="math inline">h</span>.</p>
+<p><em>General argument
+<code>arguments/intensional-choice-moved-instances</code>. It requires
+that There is a necessarily instantiated entity <span
+class="math inline">F</span> of some type <span
+class="math inline">\sigma t</span> at the evaluation object such that,
+for every entity <span class="math inline">G</span> of that type there,
+some world <span class="math inline">h</span> that counts for necessity
+there has every member of <span class="math inline">F</span>’s extension
+at <span class="math inline">h</span> sent to something else by a
+permutation of the domain that preserves <span
+class="math inline">G</span>’s extension at <span
+class="math inline">h</span>. (The usual case: entities are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by small sets of points, and for every pinning set <span
+class="math inline">N</span> there is an arrow <span
+class="math inline">h</span> (where tables are compared by a filter, one
+in every large set of the arrows compared) such that each member of
+<span class="math inline">F</span>’s extension at <span
+class="math inline">h</span> is moved by a symmetry <span
+class="math inline">g</span> of <span class="math inline">h</span>’s
+target that fixes <span class="math inline">h(N)</span> pointwise, with
+<span class="math inline">g\circ h</span> again an arrow. If the model
+is obtained by compactness from models with the same true pure
+sentences, this is required of those.) The worlds that </em>count for
+necessity* at an object are such that a proposition is necessary there
+if and only if it is true at all of them; in an action model they are
+the arrows out of the object. Where tables are compared by a filter or
+on broad trees, no single arrow counts, and “some world that counts” may
+be read as some arrow in each large set. In a Boolean-valued model the
+worlds include all choices of the generic filter that reads the values.
+Here: <span class="math inline">F</span> holds, at every arrow, of the
+propositions that <span class="math inline">a</span> survives, for the
+points <span class="math inline">a</span> at its target. Given a pinning
+set <span class="math inline">N</span>, let <span
+class="math inline">h</span> lose all of <span
+class="math inline">N</span> and carry no letter of a word. The
+symmetries move every point, and the propositions for different points
+differ, since one of the two can be lost and not the other. (Where the
+model is obtained by compactness, it has the same true pure sentences as
+the one described.) By Claude Opus 5.5 (Anthropic), prompted by Cian
+Dorr, in a trawl for cheaply settled verdicts; checked by Claude Opus
+5.5 (Anthropic), prompted by Cian Dorr; this formulation, Claude Opus
+5.6 (Anthropic), prompted by Cian Dorr, 2026-10-29.*</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Stated for permutations that preserve the extension of
+<span class="math inline">G</span>, with symmetry and pinning as the
+usual case, so that it no longer requires symmetric-domains and covers
+infinite pinning sets, sinks and symmetries that are not arrows.</p>
+<h3 id="fails-vicinity.">Fails Vicinity.</h3>
+<p>Vicinity asks for a true proposition <span
+class="math inline">p</span> that entails <span
+class="math inline">\Diamond q</span> for every true <span
+class="math inline">q</span>. Given any true <span
+class="math inline">p</span>, the condition supplies an arrow <span
+class="math inline">h</span> at which <span class="math inline">p</span>
+is true and a true <span class="math inline">q</span> that is impossible
+at <span class="math inline">h</span>. So <span
+class="math inline">p</span> does not entail <span
+class="math inline">\Diamond q</span>. In the case of an ideal: let
+<span class="math inline">N</span> be a set that pins <span
+class="math inline">p</span>, and let <span class="math inline">h</span>
+agree with the identity on <span class="math inline">N</span> and merge
+points <span class="math inline">x</span> and <span
+class="math inline">y</span> outside it; then <span
+class="math inline">p</span> is true at <span
+class="math inline">h</span>, while the proposition that <span
+class="math inline">x</span> and <span class="math inline">y</span> are
+sent to different points is true, and impossible at <span
+class="math inline">h</span>.</p>
+<p><em>General argument <code>arguments/no-vicinity</code>. It requires
+that For every true proposition <span class="math inline">p</span> at
+the evaluation object there is an arrow at which <span
+class="math inline">p</span> is true and some truth of the evaluation
+object is impossible. (For instance: domains are pinned by the sets in
+an ideal, and for each such set some arrow agrees with the identity on
+it but merges two points outside it that no later arrow separates.) In a
+model that is not literally an action model the arrow must be one, or
+belong to a set, that necessity does not disregard; where a model is
+obtained by compactness, this is asked of the models it is obtained
+from. Here: Pins are countable, and there are uncountably many index
+points. For any countable <span class="math inline">N</span> the partial
+identity on <span class="math inline">N</span>, with the top tag and the
+empty word, agrees with the identity on <span
+class="math inline">N</span>, but another point <span
+class="math inline">x</span> is no longer live. That <span
+class="math inline">x</span> is live is a truth with a finite pin,
+impossible afterwards. By Claude Opus 5.6 (Anthropic), prompted by Cian
+Dorr, 2026-12-26.</em></p>
 <h3 id="fails-mckinsey.">Fails McKinsey.</h3>
 <p>Every world sees a <span class="math inline">p</span>-world and a
 <span class="math inline">\neg p</span>-world, so <span
@@ -604,6 +732,86 @@ that At some object reachable from the evaluation point, some
 proposition is split, as in split-proposition. Here: At the evaluation
 object, as in split-proposition. By Claude Opus 5.5 (Anthropic),
 prompted by Cian Dorr, 2026-12-11.</em></p>
+<h3 id="fails-transversal.">Fails Transversal.</h3>
+<p>Suppose a property <span class="math inline">F</span> of type <span
+class="math inline">(\sigma t)t</span> holds of exactly one entity for
+each extension, <span class="math inline">\sigma t</span> being the type
+of the condition. Let the set <span class="math inline">P</span> pin
+<span class="math inline">F</span> down, let <span
+class="math inline">E</span> be the extension that the condition gives
+for <span class="math inline">P</span>, and let <span
+class="math inline">Y</span> be the entity with extension <span
+class="math inline">E</span> of which <span class="math inline">F</span>
+holds. Let <span class="math inline">S\supseteq P</span> pin <span
+class="math inline">Y</span> down, and take <span
+class="math inline">g</span>, <span class="math inline">g&#39;</span>
+and <span class="math inline">f</span> for <span
+class="math inline">S</span>. As <span class="math inline">g</span>
+fixes <span class="math inline">P</span> pointwise, <span
+class="math inline">g\cdot F=F</span>, so <span
+class="math inline">F</span> holds of <span class="math inline">g\cdot
+Y</span>, whose extension is <span class="math inline">g\cdot
+E=E</span>. By uniqueness <span class="math inline">g\cdot Y=Y</span>.
+Hence <span class="math inline">g[S]</span>, which pins down <span
+class="math inline">g\cdot Y</span>, also pins down <span
+class="math inline">Y</span>. Now the extension of <span
+class="math inline">Y</span> at <span class="math inline">f</span> is
+<span class="math inline">E</span>, since <span
+class="math inline">f</span> agrees with the identity on <span
+class="math inline">S</span>. So its extension at <span
+class="math inline">g&#39;\circ f</span> is <span
+class="math inline">g&#39;\cdot E</span>, by symmetry. But <span
+class="math inline">g&#39;\circ f</span> agrees with <span
+class="math inline">f</span> on <span class="math inline">g[S]</span>,
+so the extension of <span class="math inline">Y</span> at <span
+class="math inline">g&#39;\circ f</span> is the same as at <span
+class="math inline">f</span>, namely <span class="math inline">E</span>.
+So <span class="math inline">g&#39;\cdot E=E</span>, against the
+condition.</p>
+<p><em>General argument
+<code>arguments/transversal-exchangeable-classes</code>. It requires
+that The entities of relational type at the evaluation object <span
+class="math inline">W</span> are
+<a class="xref" data-xref="symmetry-constraint" href="../index.html#background/models/symmetry-constraint">symmetric</a>
+under a group of arrows <span class="math inline">W\to W</span> and
+<a class="xref" data-xref="pinning" href="../index.html#background/models/pinning">pinned
+down</a> by certain sets of points, any two of which are included in a
+third. For some type <span class="math inline">\sigma t</span> and every
+pinning set <span class="math inline">P</span>, some entity of the type
+has an extension <span class="math inline">E</span> such that for every
+pinning set <span class="math inline">S\supseteq P</span> there are
+symmetries <span class="math inline">g</span> and <span
+class="math inline">g&#39;</span> and an arrow <span
+class="math inline">f:W\to W</span> with: <span
+class="math inline">g</span> fixes <span class="math inline">P</span>
+pointwise and <span class="math inline">g\cdot E=E</span>; <span
+class="math inline">f</span> agrees with the identity on <span
+class="math inline">S</span>; <span class="math inline">g&#39;\circ
+f</span> agrees with <span class="math inline">f</span> on <span
+class="math inline">g[S]</span>; and <span
+class="math inline">g&#39;\cdot E\ne E</span>. (Agreement on a set
+includes agreement about which of its points are lost, and in any labels
+the arrows carry; the symmetries carry the trivial label. Where entities
+are tables compared by a filter or on a tree, <span
+class="math inline">g</span>, <span class="math inline">f</span> and
+<span class="math inline">g&#39;\circ f</span> must be arrows at which
+an entity’s extension does not depend on the table chosen for it.) Here:
+<span class="math inline">E</span> consists of the propositions that
+<span class="math inline">a</span> survives, for <span
+class="math inline">a</span> in a class <span
+class="math inline">K</span> disjoint from <span
+class="math inline">P</span>. <span class="math inline">g</span> moves
+the members of <span class="math inline">S</span> outside <span
+class="math inline">P</span> out of <span class="math inline">S</span>
+within their classes; <span class="math inline">f</span> is the identity
+on <span class="math inline">S</span> and loses the members of <span
+class="math inline">g[S]</span> outside <span
+class="math inline">P</span>; <span class="math inline">g&#39;</span>
+exchanges <span class="math inline">K</span> with another class disjoint
+from <span class="math inline">P</span>. These arrows carry the empty
+word and the greatest tag, and <span class="math inline">f</span> is a
+partial identity. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Codex via Kodsi, 27 Nov</strong> — OpenAI Codex (GPT-6.2

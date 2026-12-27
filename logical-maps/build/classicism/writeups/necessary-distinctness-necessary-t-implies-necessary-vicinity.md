@@ -12,11 +12,7 @@
 
 ## Proof
 
-The unboxed argument derives Vicinity from the closed sentence ND (type $t$) in C with no optional hypothesis, so ND (type $t$) → Vicinity is a theorem of C. Necessitate it and apply K.
-
-## Notes
-
-The boxed form of [[distinctness-necessary-t-implies-vicinity]].
+The necessitated version of [[distinctness-necessary-t-implies-vicinity]].
 
 ## Sources
 

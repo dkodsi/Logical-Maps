@@ -5,8 +5,8 @@
 ## Package
 
 - **Possibility+ (signature Σ).** The Possibility+ schema for the fixed nonlogical signature Sigma: for a formula P of L(Sigma) consistent with C(Sigma) whose free variables are the displayed individual variables, if those individuals are pairwise distinct and distinct from every individual denoted by a constant occurring in P, then P is possible. Include the empty tuple.
-- **¬ Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
 - **¬ Relational Choice.** Every serial binary relation has a functional subrelation.
+- **¬ Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
 
 ## Definition
 
@@ -22,11 +22,25 @@ The old projection is the identity on individuals and preserves the value of eve
 
 *Write-up: [diagonal-tails-with-maximalist-exits](diagonal-tails-with-maximalist-exits.html). From the group *Diagonal-tail cores with absorbing entrances*, shared argument `diagonal-tails-with-maximalist-exits#signature-witnesses`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
 
-### Fails Transversal, Relational Choice.
+### Fails Relational Choice.
 
-A selector supported at a finite level cannot choose a proper true clopen subpart of the cylinder of that level through the evaluation. Its stabilizer has dense orbits off the evaluation point in that cylinder. For Transversal, the shifted membership extension at a second Cantor point has no consistently selected representative: conjugating a deeper tail permutation fixes any selected representative and the evaluation but moves the second point.
+A selector supported at a finite level cannot choose a proper true clopen subpart of the cylinder of that level through the evaluation. Its stabilizer has dense orbits off the evaluation point in that cylinder.
 
 *Write-up: [diagonal-tails-with-maximalist-exits](diagonal-tails-with-maximalist-exits.html). From the group *Diagonal-tail cores with absorbing entrances*, shared argument `diagonal-tails-with-maximalist-exits#cantor-point-selection`. By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 2026-11-27.*
+
+### Holds Possibility+ (signature Σ).
+
+Let $P$ be a formula of the language of Σ, consistent with C(Σ), and let $\bar x$ be distinct individuals at the evaluation point, all distinct from the individuals denoted by constants in $P$. The individuals to which they are carried are again distinct from one another and from those the constants of $P$ denote there. So by Possibility+ (signature Σ) at that point $P$ is possible of them there, and hence of $\bar x$ at the evaluation point. The empty list is included.
+
+*General argument `arguments/entrance-to-possibility-plus`. It requires that Some arrow, or some exit to another model, leads from the evaluation object to a point at which Possibility+ (signature Σ) holds when each constant of Σ is interpreted by the entity to which its denotation is carried. It carries distinct individuals to distinct individuals, and whatever is possible there of the entities carried there is possible of the original entities at the evaluation point. Here: The projection to the old point is the identity on individuals and preserves what every constant denotes. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails Transversal.
+
+Apply the diagonal tail argument at type $t$. Beyond the support of a proposed selector flip a bit of $w$ to obtain $v$. The selected representative of evaluation at $v$ is fixed by uniqueness under the joint stabilizer of $w,v$ in that support group. Conjugating one such permutation by a deeper flip fixing the representative fixes $w$ and the representative but moves $v$, contrary to separation by the traces.
+
+*Write-up: [supported-diagonal-tail-permutations](supported-diagonal-tail-permutations.html). General argument `arguments/transversal-diagonal-tails`. It requires that At the evaluation point let the finite binary prefix permutations act on the domains at $t,tt,(tt)t$. For each $n$ let $K_n$ apply the same finite prefix permutation of the tail after every prefix of length $n$. Each object at the last two types is fixed by some $K_n$. Propositions have equivariant traces in Cantor space separating its points. For some $w$ in that space, permutations fixing $w$ preserve the truth of $Y(p)$ and $\Phi(Y)$ on translating both arguments. For every single bit flip $g$, the propositions whose traces contain $g(w)$ form the current extension of an admitted property. Here: The core table gives the equivariant Cantor trace. All clopens occur, and each whole entity has a support level. For the shifted evaluation use the Cantor table alone, with empty extension at the isolated point and bottom in both projection coordinates. By GPT-6 Astra (OpenAI), prompted by Cian Dorr, checked and recorded by Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-10-30.*
+
+*Revised 2026-12-25 by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi:* Stated the argument for equivariant traces, allowing additional coordinates and larger domains.
 
 
 ## Sources

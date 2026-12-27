@@ -1,0 +1,652 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ultrapower countermodels for Arithmetic Necessitism</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Ultrapower countermodels for Arithmetic Necessitism</h1></header><p>The common mechanism is that a numerical predicate can acquire all
+the internal numbers of an elementary successor although its old
+instances transport only to diagonal numbers. The constructions differ
+in how much freedom they give to tests of this discrepancy.</p>
+<h2 id="conventions">Conventions</h2>
+<p>Fix a nonprincipal ultrafilter <span class="math inline">U</span> on
+<span class="math inline">\omega</span>. Start with <span
+class="math inline">M=H_\theta</span> for a sufficiently large regular
+successor cardinal <span class="math inline">\theta</span>, above the
+bounds obtained by iterating powersets and the required record
+constructions through the finite types, including the signature and
+indexing sets. All constructions in elementary successors are internal,
+with the distinguished data carried along by the embeddings. This
+requires no external well-foundedness of ultrapowers.</p>
+<p>Write <span class="math inline">A_\tau</span> for the product of the
+argument domains of a relational type <span
+class="math inline">\tau</span>, with the singleton empty-tuple domain
+for <span class="math inline">t</span>. Construct domains in increasing
+type order. Application reads the current extension, identity is
+equality of whole values, and quantifiers range over the specified local
+domains. We use the action interpretation of C: abstraction must commute
+with all transports, and unequal relational values must be distinguished
+by an application somewhere in the cone. Consequently the whole order
+compares extensions throughout the cone. Where necessary take points to
+be finite histories, so that constants at descendants are the
+transported initial constants.</p>
+<h2 id="terminal-compression-with-and-without-substitutions">Terminal
+compression, with and without substitutions</h2>
+<p>We give two versions simultaneously. In the plain version the
+substitution monoid and permutation group are trivial. In the atomless
+version let <span class="math inline">I</span> be countably infinite,
+partitioned into two infinite colours, let <span
+class="math inline">D=I^I</span> under composition, and let <span
+class="math inline">G</span> be the group of colour-preserving
+permutations. Use the corresponding internal objects at elementary
+successors.</p>
+<p>A local table <span class="math inline">F</span> assigns a tuple set
+<span class="math inline">F(m)</span> to each <span
+class="math inline">m\in D</span>. Require dependence only on <span
+class="math inline">m|S</span> for some finite <span
+class="math inline">S\subseteq I</span>, and require</p>
+<p><span class="math display">F(pm)=p[F(m)]\qquad(p\in G),</span></p>
+<p>where the action on tuples is the already constructed action on
+arguments. The current entry is at the identity. Substitution by <span
+class="math inline">m</span> acts by <span class="math inline">(R_m
+F)(n)=F(nm)</span>. This preserves both table conditions, with support
+<span class="math inline">m[S]</span>. Individuals are natural numbers
+with trivial substitution action. In the plain version these tables are
+just arbitrary internal tuple sets.</p>
+<p>Let <span class="math inline">D^0_\tau</span> be the hierarchy of
+local tables alone in <span class="math inline">M</span>. Put <span
+class="math inline">N=\operatorname{Ult}(M,U)</span>, with embedding
+<span class="math inline">j</span>. At <span
+class="math inline">c</span> use this hierarchy in <span
+class="math inline">N</span>, with individuals <span
+class="math inline">\omega^N</span>. At <span
+class="math inline">b</span>, in <span class="math inline">M</span>, use
+pairs <span class="math inline">(F,B)</span> of a local table on the
+middle argument domains and an internal ultrapower value <span
+class="math inline">B</span> of the terminal type. In the substitution
+version require <span class="math inline">B</span> to have a support
+contained in <span class="math inline">jS</span> for some finite ground
+<span class="math inline">S</span>. This is an internal restriction on
+representatives by Łoś. Act on the tag by <span
+class="math inline">R_{j(m)}</span>.</p>
+<p>At <span class="math inline">a</span> use triples <span
+class="math inline">(Q,V,W)</span> of an initial local table, a middle
+local table and a ground terminal value in <span
+class="math inline">D^0_\tau</span>, acting componentwise. The entrances
+are</p>
+<p><span class="math display">h(Q,V,W)=(V,jW),\qquad
+\ell(F,B)=B.</span></p>
+<p>On individuals <span class="math inline">h</span> is identity and
+<span class="math inline">\ell</span> is diagonal. Include all
+substitutions, entrances and composites. The entrance maps intertwine
+substitutions, with <span class="math inline">j</span> applied to the
+substitution at the terminal entrance. In particular every path has the
+interpretation given by these maps; terminal post-substitutions need not
+be diagonal. Individual constants are zero and relational constants are
+top.</p>
+<p>For abstraction, form the local table of extensions obtained by
+evaluating on the substituted parameters at each <span
+class="math inline">m</span>. Finite dependence follows from the union
+of parameter supports, including the ground supports for middle tags.
+Equivariance follows because a colour-preserving permutation is
+invertible, preserves current applications under simultaneous transport,
+and leaves the accessible cone unchanged up to precomposition. This
+proves the table conditions by induction, including for quantified and
+modal formulas.</p>
+<p>At <span class="math inline">b</span> compute the terminal
+abstraction on representatives of the returned parameters by Łoś. The
+union of their diagonal finite support bounds still suffices, since the
+terminal operation is equivariant. Thus the tag is admitted and
+evaluation commutes with <span class="math inline">\ell</span>. Apply
+the <a
+href="three-object-diagonal-ultrapower.html#the-diagonal-restriction">diagonal
+restriction</a> to the projection <span class="math inline">\ell</span>
+to get closure at <span class="math inline">a</span>. These are internal
+evaluators, using the substitution monoid at each stage and the
+ultrapower test for terminal truth. The shift law gives substitution,
+also for partial application. Distinct entries are detected at a stage
+and substitution, using injectivity of <span
+class="math inline">j</span> on ground terminal values. This proves
+C.</p>
+<h3 id="initial-completeness">Initial completeness</h3>
+<p>At <span class="math inline">a</span> the order is coordinatewise
+table inclusion, by separation and elementarity. In the plain version
+take coordinatewise intersections of the admitted family. In the
+substitution version let <span class="math inline">X</span> be its
+defining predicate, with finite support <span
+class="math inline">S</span>. Its actual family <span
+class="math inline">E</span> is invariant under <span
+class="math inline">G</span> fixing <span class="math inline">S</span>
+pointwise. For each of the three coordinates write <span
+class="math inline">F_x</span> for that table of <span
+class="math inline">x</span>. Define the candidate meet table by</p>
+<p><span class="math display">Y(m)=\bigcap_{x\in E}\
+\bigcap_{m&#39;|S=m|S}F_x(m&#39;).</span></p>
+<p>It has support <span class="math inline">S</span> and target
+equivariance, and is a lower bound. To prove greatestness, let <span
+class="math inline">z</span> be any lower bound, with coordinate table
+<span class="math inline">Z</span> supported by <span
+class="math inline">C</span>. Fix <span class="math inline">x\in
+E</span> with coordinate support <span class="math inline">B</span>, and
+<span class="math inline">m&#39;</span> agreeing with <span
+class="math inline">m</span> on <span class="math inline">S</span>.
+Choose <span class="math inline">p\in G</span> fixing <span
+class="math inline">S</span> and moving <span
+class="math inline">B\setminus S</span> off <span
+class="math inline">C\cup S</span>. Then <span class="math inline">R_p
+x\in E</span>. Choose <span class="math inline">n</span> agreeing with
+<span class="math inline">m</span> on <span class="math inline">C</span>
+and satisfying <span class="math inline">np|B=m&#39;|B</span>; the
+prescriptions agree on overlaps. Thus</p>
+<p><span class="math display">Z(m)=Z(n)\subseteq
+F_x(np)=F_x(m&#39;).</span></p>
+<p>All families and operations here are internal to <span
+class="math inline">M</span>. Applying this argument in each coordinate
+gives Boolean Completeness at every relational type.</p>
+<h3 id="the-two-modal-verdicts">The two modal verdicts</h3>
+<p>In the plain version the middle order is the product of a powerset
+and the internal terminal powerset, and the terminal order is itself a
+powerset internally. A singleton in a nonempty coordinate, with bottom
+elsewhere, witnesses atomicity at every stage. Grz holds throughout by
+taking the last point of the remaining finite chain where the
+proposition is true.</p>
+<p>In the substitution version consider a nonzero scalar coordinate. Its
+truth table is nonempty and depends on finitely many source indices.
+Intersect it with the test that a fresh index is sent into the first
+colour. Both this part and the complementary part are nonempty by
+changing the fresh image alone. The test satisfies target equivariance.
+For a middle terminal tag choose a fresh diagonal index outside its
+ground support bound; the split still satisfies the tag restriction. Use
+bottom in other coordinates. This gives a proper nonzero part at every
+stage, proving necessary Atomlessness.</p>
+<h2 id="free-word-loops-and-stationary-germs">Free-word loops and
+stationary germs</h2>
+<p>This is the action presentation of the <a
+href="ultrafilter-trees-with-grafting.html#reset-columns">stationary
+column rule</a>. The ordinary rows of the residual at <span
+class="math inline">vz_i</span> all read the <span
+class="math inline">i</span>th row of the chosen representative at <span
+class="math inline">v</span>. Its column at any word is the germ at
+<span class="math inline">v</span> again. Thus the local specializations
+below are exactly the raw shifts of that construction.</p>
+<p>Let <span class="math inline">L</span> be the free monoid on an
+infinite alphabet large enough to index all the signature instances
+below. At each set structure <span class="math inline">K</span> take
+singleton individuals and relational records</p>
+<p><span class="math display">(A,B)\in\mathcal
+P(A_\tau)^L\times\big(\mathcal P(A_\tau)^\omega/U\big)^L.</span></p>
+<p>The current extension is <span class="math inline">A(1)</span>. A
+loop <span class="math inline">v</span> takes both tables to their
+residuals at <span class="math inline">v</span>, using entries at <span
+class="math inline">vw</span> for argument <span
+class="math inline">w</span>. There is a strict entrance to <span
+class="math inline">K&#39;=\operatorname{Ult}(K,U)</span>; write <span
+class="math inline">j</span> for its embedding. If <span
+class="math inline">B(1)=[f]_U</span>, its image record has constant
+first table with entry <span class="math inline">[f]_U</span>
+interpreted as a tuple set in <span class="math inline">K&#39;</span>,
+and constant second table with entry <span
+class="math inline">j(B(1))</span>. Include all composites. Subsequent
+loops fix a strict image, and subsequent strict entrances evaluate the
+unchanged transported germ at a fresh index.</p>
+<p>Here are details ensuring closure even for iterated entrances. In
+<span class="math inline">K</span>, specialize a parameter at word <span
+class="math inline">v</span> and index <span
+class="math inline">i</span> to the record with constant tables <span
+class="math inline">f_v(i)</span> and <span
+class="math inline">B(v)</span>, where <span
+class="math inline">[f_v]=B(v)</span>. A box requires truth at every
+loop and, for every <span class="math inline">v</span>, truth on the
+specialized parameters for <span class="math inline">U</span>-many <span
+class="math inline">i</span>. For abstraction use the full extensions at
+the loops and the germs of the extensions on the specialized parameters.
+These are uniform internal definitions by syntactic recursion.
+Representative choices agree on a large set. Specializing already
+specialized parameters at any word and index <span
+class="math inline">k</span> simply specializes the original selected
+germs at <span class="math inline">k</span>, independently of <span
+class="math inline">i</span>. Thus the abstraction germ on specialized
+parameters is precisely the constant table of the original selected
+abstraction germ. Łoś proves transport of both coordinates, including on
+all new tuples. The same specialization identity shows that the box
+clause persists after a strict entrance; loop persistence follows by
+concatenation. Hence the clause covers all composites as well as the
+present point. Unequal tables are separated at a loop or a loop followed
+by an entrance.</p>
+<p>The whole order is coordinatewise. Each scalar germ is just a bit, so
+the scalar algebra is internally the powerset of two copies of <span
+class="math inline">L</span>. Every admitted family has its meet and
+join, necessarily. In particular every instance of necessary Countable
+Boolean Completeness holds. A nonzero relational entry has a singleton
+part, using internal ultrapower singletons in germ entries, giving
+necessary Atomicity.</p>
+<p>The <a
+href="ultrafilter-trees-with-grafting.html#reset-columns">first-marker
+argument</a> supplies Logical Necessity, since the specializations give
+exactly the same box test. All required witnesses fit in <span
+class="math inline">M</span> by the chosen rank bound. For disjoint
+tuples, individually possible pure substitutions have individually
+satisfiable open formulas in <span class="math inline">M</span>. Combine
+their witnesses and apply Logical Necessity to the joint formula. This
+gives Modal Freedom.</p>
+<h2 id="surjective-stopping-tree-transport">Surjective stopping-tree
+transport</h2>
+<p>Use singleton individuals and top relational constants. A stopping
+tree <span class="math inline">T</span> is an internal well-founded tree
+of finite sequences of naturals, with all natural-number children at
+each nonleaf. Include the one-leaf tree. Its leaves carry the
+ultrafilter <span class="math inline">U_T</span> obtained by iterating
+<span class="math inline">U</span> up the tree. Grafting trees <span
+class="math inline">T_s</span> at its leaves gives the ultrafilter sum
+of their filters over <span class="math inline">U_T</span>, by
+well-founded recursion.</p>
+<p>Use raw records <span
+class="math inline">f:\omega^{&lt;\omega}\to\mathcal P(A_\tau)</span>,
+identifying two records when their entries agree on <span
+class="math inline">U_T</span>-many leaves for every stopping tree <span
+class="math inline">T</span>. Read the empty entry currently and put
+<span class="math inline">f_s(v)=f(s^\frown v)</span>. For every <span
+class="math inline">T</span> admit the arrow to <span
+class="math inline">K_T=\operatorname{Ult}(K,U_T)</span> taking the
+record class to</p>
+<p><span class="math display">[s\mapsto [f_s]]_{U_T}.</span></p>
+<p>If residual classes disagreed on a large set of leaves, internal
+choice of witnessing trees and grafting would contradict original
+agreement. Conversely choose representatives of a target family and
+splice them into the disjoint leaf cones. This proves surjectivity at
+every type. Include all finite composites.</p>
+<p>Internally evaluate a box by requiring the smaller formula on
+residual parameters at almost all leaves of every <span
+class="math inline">T</span>. Form an abstraction’s raw entry at <span
+class="math inline">s</span> by evaluating on residual parameters and
+all local tuples. Residual agreement proves independence of
+representatives. Concatenation identifies the residual of an abstraction
+with the abstraction on residuals; Łoś gives whole-value transport. A
+further target tree is represented by a family of trees on the previous
+leaves, so the ultrafilter sum formula reduces any composite box failure
+to a grafted-tree failure. The one-leaf case includes present truth.
+Unequal classes have a witnessing tree and a separating tuple at its
+target. These arguments verify the action interpretation with full
+internal higher quantifiers.</p>
+<p>Surjectivity of every composite proves Barcan for every type. Truth
+of each fixed closed signature sentence is a uniform first-order
+assertion in the set structure with its distinguished data. The
+constants are preserved and elementary embeddings preserve these
+assertions. Thus closed sentences have invariant truth, proving
+signature B and Modal Freedom.</p>
+<h2 id="numbers-and-the-failure-of-rigidity">Numbers and the failure of
+rigidity</h2>
+<p>Use counting sort <span class="math inline">e</span> in both terminal
+constructions and <span class="math inline">t</span> in the other two.
+Each chosen sort is internally infinite throughout. For stopping trees
+the scalar records supported on distinct fixed lengths give infinitely
+many distinct nonzero values, witnessed by constant-height trees. For
+free words use the loop entries. Every internal finite size is realized
+by a current extension: ordinary arbitrary current tables suffice in the
+latter constructions, and in the substitution construction individuals
+have trivial action.</p>
+<p>For each internal <span class="math inline">n</span> form the number
+<span class="math inline">d_n</span> testing current size <span
+class="math inline">n</span> of a property. In the terminal
+constructions use the size test in every table, with its diagonal
+terminal tag where appropriate. These tests require empty substitution
+support. For free words use constant loop tables and the germ of the
+same size test. For stopping trees use the constant raw record.
+Transport gives the corresponding test for the elementary image of <span
+class="math inline">n</span>. The native zero and deletion definitions
+give <span class="math inline">d_0</span> and successor <span
+class="math inline">d_n\mapsto d_{n+1}</span> in every coordinate:
+deletion of one member reduces exactly that size by one. Separation
+gives literal identity. Distinct sizes are distinguished currently.</p>
+<p>The internal orbit is an admitted current extension, using its
+substitution invariance where required. It is inductive, and internal
+induction puts it inside every admitted inductive extension. Thus it is
+exactly the canonical numerical extension. This proves the boxed Peano
+antecedent in each construction.</p>
+<p>In the terminal constructions take at <span
+class="math inline">b</span> a tester with full local table and terminal
+tag excluding just <span class="math inline">d_{[i\mapsto i]_U}</span>
+at every substitution. This tag has empty support. All old numbers
+necessarily pass, but the transported numerical predicate contains the
+omitted terminal number. Weak inextensibility fails at <span
+class="math inline">b</span>, refuting rigidity at <span
+class="math inline">a</span> because of its leading box.</p>
+<p>For free words take a tester full at every loop, with at each word
+the germ of the extension excluding <span class="math inline">d_i</span>
+at index <span class="math inline">i</span>. Every old number passes at
+every loop and almost every specialization, hence necessarily by the box
+calculation. The first strict entrance omits the new number of index
+<span class="math inline">[i\mapsto i]_U</span>.</p>
+<p>Finally, for stopping trees take the raw tester full except at
+one-letter nodes <span class="math inline">(i)</span>, where it excludes
+<span class="math inline">d_i</span>. For each old <span
+class="math inline">d_n</span> the only possible bad leaf is <span
+class="math inline">(n)</span>, which is null whenever present. Yet the
+height-one entrance omits the number of index <span
+class="math inline">[i\mapsto i]_U</span>. Surjectivity does not repair
+this: a preimage of that number need not be a current number. In both
+cases weak inextensibility already fails initially, completing the
+arithmetic counterexamples.</p>
+</body></html>

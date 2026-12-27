@@ -13,13 +13,7 @@
 
 ## Proof
 
-Necessitate the proof of the unboxed result: Compose the two implications: $\Box_5p\to\hat{\hat\Box}p\to\Box_{\ne}p$. The chain is a theorem, so its instances are necessary, and K distributes.
-
-## Notes
-
-The boxed form of [[two-hat-implies-nd-and-five-implies-two-hat-imply-five-implies-nd]].
-
-Boxed form of the corresponding unboxed result.
+The necessitated version of [[two-hat-implies-nd-and-five-implies-two-hat-imply-five-implies-nd]].
 
 ## Sources
 

@@ -13,13 +13,7 @@
 
 ## Proof
 
-Necessitate the proof of the unboxed result: under the boxed premises the argument applies at every world.
-
-## Notes
-
-The boxed form of [[actuality-and-two-hat-implies-nd-imply-strong-actuality]].
-
-Boxed form.
+The necessitated version of [[actuality-and-two-hat-implies-nd-imply-strong-actuality]].
 
 ## Sources
 

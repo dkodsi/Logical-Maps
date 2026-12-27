@@ -1,0 +1,682 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cancellable entrances over paired sites</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Cancellable entrances over paired sites</h1></header><p>We construct two models of C. The common device is a site where
+entrances can be cancelled by a mandatory return. This rules out
+infinite inextensible relations without ruling out weakly inextensible
+representatives of infinite extensions.</p>
+<h2 id="sites-and-profiles">Sites and profiles</h2>
+<p>Let <span class="math inline">A</span> be a countable union of
+disjoint pairs and <span class="math inline">B=A\cup\{*\}</span> its
+enlargement by a singleton block. The ordinary sites are <span
+class="math inline">A,B</span>, with all maps sending each block into a
+block. Compose in travel order. Add a site <span
+class="math inline">D</span>, arrows <span class="math inline">j:A\to
+D</span>, <span class="math inline">r:D\to A</span>, and loops <span
+class="math inline">H_n,R</span> at <span class="math inline">D</span>,
+for <span class="math inline">n\in\mathbb N</span>. Require the state
+equations <span class="math display">jr=1_A,\qquad jH_n=jR=j,\qquad
+H_nR=1_D.</span> Ordinary paired maps act functorially. Further arrows
+will be specified for the second model only.</p>
+<p>All arrows except the <span class="math inline">H_n</span> are
+mandatory. A broad tree of finite paths contains the root, is prefix
+closed, keeps every mandatory child, and at each retained <span
+class="math inline">D</span> node keeps cofinitely many entrance
+children.</p>
+<p>Construct domains simultaneously at the sites by induction on type.
+Individuals form a singleton. A raw relational profile is an output
+table on paths from an initial state of an admitted deterministic
+system. Each state has a site and outputs a subset of the local argument
+product, a singleton product in arity zero. Identify tables agreeing
+throughout some broad tree. These classes form sets by separation on the
+sets of tables. Residuals are obtained by restarting at the reached
+state. Finite intersections and retained continuation trees are broad,
+so mandatory arrows act on classes. Equivalent representatives have
+eventually equal residual classes at the entrances, not necessarily
+equal classes at each entrance.</p>
+<h2 id="the-two-systems">The two systems</h2>
+<p><strong>Equivariant model.</strong> Use exactly the arrows above. At
+each ordinary state require a finite pin <span
+class="math inline">S</span>: paired maps to the same target agreeing on
+<span class="math inline">S</span> give identical next states, whose
+pins are contained in the image of <span class="math inline">S</span>.
+There is no pin restriction at <span class="math inline">D</span>.
+Require that appending an ordinary site permutation transports the
+current output by that permutation’s action on the argument classes.
+This condition is inductive on type; permutations act by bijections.</p>
+<p>Every path from an ordinary site reduces by the state equations to a
+paired map <span class="math inline">f</span>, possibly followed by
+<span class="math inline">j</span>. In particular, tables specified by
+remembering the restriction of <span class="math inline">f</span> to a
+fixed finite set <span class="math inline">K</span> are admissible
+provided their ordinary outputs are equivariant: use pin <span
+class="math inline">f[K]</span>, retain the record across <span
+class="math inline">j,r</span>, and ignore the loops in the <span
+class="math inline">j</span> state.</p>
+<p>Every ordinary extension <span class="math inline">U</span> supported
+under permutations by a finite union <span class="math inline">K</span>
+of blocks is available. At paths ending at the starting site put <span
+class="math inline">U\pi</span> if <span class="math inline">f|K</span>
+extends to a permutation <span class="math inline">\pi</span> there, and
+put the empty set otherwise, including at other sites. The prescription
+is independent of the extension <span class="math inline">\pi</span>. In
+particular singleton extensions exist, since each tuple has a finite
+pin.</p>
+<p><strong>Channel model.</strong> A counter is any deterministic system
+with transitions <span class="math inline">H_n,R</span> satisfying <span
+class="math inline">H_nR=1</span>. A profile uses a finite list of
+slots, each either a point slot or a counter slot of a specified counter
+system. Slots may be dead, permanently. At an ordinary site each live
+slot carries a channel in <span class="math inline">\mathbb N</span> and
+a point of the carrier or a counter state, respectively. At <span
+class="math inline">D</span> live slots are tagged with a channel and
+retain their <span class="math inline">A</span> data, or are bare
+counters without a channel.</p>
+<p>Paired maps act on points only. The arrow <span
+class="math inline">j</span> tags the slots; <span
+class="math inline">r</span> untags tagged slots and kills bare
+counters. The loops act only on bare counters. Additionally allow a
+mandatory program from either ordinary site to any site. For each source
+channel independently prescribe one of:</p>
+<ul>
+<li>kill its slots;</li>
+<li>apply a paired map to the target carrier (<span
+class="math inline">A</span> for <span class="math inline">D</span>),
+leaving counter states unchanged, and assign a target channel, tagged
+for <span class="math inline">D</span>;</li>
+<li>for target <span class="math inline">D</span> only, kill its point
+slots and make its counters bare after a prescribed finite word of
+counter transitions.</li>
+</ul>
+<p>Outputs are arbitrary site-dependent functions of the list. These
+systems satisfy the displayed equations. In particular all current
+extensions are available using site-only outputs.</p>
+<p>In <strong>both</strong> models one may start at <span
+class="math inline">D</span> with an arbitrary counter, output arbitrary
+functions of its state there, and on <span class="math inline">r</span>
+switch permanently to full outputs, or permanently to empty outputs. In
+the channel model use a single bare counter and the appropriate
+dead-slot output. In the equivariant model use absorbing site states
+after exit. This also gives all singleton extensions at <span
+class="math inline">D</span>.</p>
+<h2 id="interpretation-of-c">Interpretation of C</h2>
+<p>We give the closure details of the profile interpretation, following
+the semantics of <em>Paired priority profiles</em>. Finite products of
+systems are admitted, using union pins or concatenated lists. For a raw
+environment <span class="math inline">a</span> and path <span
+class="math inline">w</span> put <span
+class="math inline">v=[a_w]</span>. The application and abstraction rows
+are <span class="math display">\{\bar z:(\llbracket N\rrbracket_v,\bar
+z)\in\operatorname{ext}(\llbracket M\rrbracket_v)\},</span> <span
+class="math display">\{(b,\bar z):\bar z\in\operatorname{ext}(\llbracket
+M\rrbracket_{v[x:=b]})\}.</span> These are functions of the outer
+parameter states. In the equivariant model induction gives equivariance:
+transport of the bound domain is bijective, and transported parameters
+have transported extensions. Logical constants use the current truth
+tables, equality diagonals and quantifier tests on entire site domains.
+Other constants denote the individual or relational top.</p>
+<p>Intersection of the finitely many parameter agreement trees gives
+independence of representatives, simultaneously for all bound arguments.
+Concatenation gives the residual identity for term evaluation on
+coherent raw representatives, hence substitution by induction, including
+under binders. The rows give β and η at every path. Singleton tests
+separate classes. This validates H; an H-provable biconditional holds at
+every shifted environment for every bound argument, giving identical
+abstract tables and validating Logical Equivalence, hence C.</p>
+<p>Necessity, identity to top, is truth throughout some broad tree. Thus
+<span class="math inline">\Box X[a]</span> tests transported membership
+and <span class="math inline">P\le X</span> tests row inclusion
+throughout such a tree. Frege finiteness agrees with ordinary
+finiteness: zero and successor count current extensions by induction
+using singleton extensions and finite unions, and the set of standard
+numeral denotations is available as an inductive extension. In the
+equivariant model this set is permutation invariant.</p>
+<h2 id="necessary-finite-inextensibility">Necessary finite
+inextensibility</h2>
+<p>At <span class="math inline">D</span> let <span
+class="math inline">s</span> be transport of argument tuples by <span
+class="math inline">R</span>. First, if <span
+class="math inline">Q</span> is weakly inextensible with extension <span
+class="math inline">E</span>, then <span
+class="math display">\operatorname{ext}(Q_R)\subseteq s[E].</span>
+Indeed use a counter remembering the reduced loop word, cancelling <span
+class="math inline">H_nR</span> repeatedly. Output full except at
+reduced word <span class="math inline">R</span>, where output <span
+class="math inline">s[E]</span>; after exit output permanently full.
+Every fixed member of <span class="math inline">E</span> necessarily
+passes, since cancellation preserves its raw state. Apply weak
+inextensibility and inspect the mandatory return.</p>
+<p>Now let <span class="math inline">P</span> be inextensible at <span
+class="math inline">D</span> with extension <span
+class="math inline">U</span>. For cofinitely many <span
+class="math inline">n</span>, <span class="math inline">P_{H_n}</span>
+is weakly inextensible. By the preceding inclusion and cancellation,
+<span class="math display">U\subseteq
+s[\operatorname{ext}(P_{H_n})].</span> If <span
+class="math inline">U</span> is infinite choose, at these entrances,
+members <span class="math inline">b_n</span> of the indicated extensions
+with pairwise distinct return images. Use another reduced-word counter,
+outputting full except at reduced word <span
+class="math inline">H_n</span> for these indices, where it omits <span
+class="math inline">b_n</span>. After exit output permanently full.</p>
+<p>Apply the <a href="finite-matchings.html#finiteness">cancellable
+entrance test</a>. Before exit, rejection at a reduced <span
+class="math inline">H_n</span> gives <span
+class="math inline">s(b_n)</span> equal to the original tuple, by
+applying the mandatory return to the equality there. After exit there is
+no rejection. Thus <span class="math inline">P</span> would fail weak
+inextensibility. Here the supply of distinct return images came from
+inextensibility alone, without any persistence hypothesis.</p>
+<p>At either ordinary site choose a mandatory path into <span
+class="math inline">D</span> with a mandatory left inverse in travel
+order: at <span class="math inline">A</span> use <span
+class="math inline">j,r</span>; at <span class="math inline">B</span>
+first embed its blocks into distinct pairs of <span
+class="math inline">A</span>, with a paired retraction. Inextensibility
+persists down mandatory paths by restriction of a witnessing tree. The
+residual in <span class="math inline">D</span> therefore has finite
+extension <span class="math inline">F</span>. The finite disjunction of
+tuple identities to members of <span class="math inline">F</span>
+necessarily contains each of them. Weak inextensibility bounds the
+residual by this disjunction, whose extension on the inverse path has at
+most <span class="math inline">|F|</span> members. The original relation
+is therefore finite. Empty disjunctions and zero argument tuples are
+included. The schema holds at all sites, hence necessarily.</p>
+<h2 id="equivariant-comprehension-and-completeness">Equivariant
+comprehension and completeness</h2>
+<p>At <span class="math inline">D</span> every extension <span
+class="math inline">U</span> has a weakly inextensible representative:
+use the reduced-word counter outputting <span
+class="math inline">U</span> at empty reduced word and empty elsewhere,
+permanently empty after exit. Any test necessarily containing each fixed
+member of <span class="math inline">U</span> contains this
+representative, since at cancelled words every state is restored.</p>
+<p>At an ordinary site <span class="math inline">C</span> take <span
+class="math inline">U=\operatorname{ext}(X)</span> and cover the pin of
+<span class="math inline">X</span> by finitely many whole blocks <span
+class="math inline">K</span>, including the singleton if present. Use
+the supported-extension table <span class="math inline">Y</span>
+constructed above. Suppose <span class="math inline">Z</span>
+necessarily contains each fixed member of <span
+class="math inline">U</span> and has pin <span
+class="math inline">L</span>. At a row <span class="math inline">f:C\to
+C</span> where <span class="math inline">Y</span> uses <span
+class="math inline">U\pi</span>, take <span class="math inline">a\in
+U</span>. Choose a finite union of blocks supporting <span
+class="math inline">a</span>. A permutation <span
+class="math inline">h</span> fixing <span class="math inline">K</span>
+moves its remaining support away from <span class="math inline">L\cup
+K</span>. Then <span class="math inline">ah\in U</span>. Choose a paired
+map <span class="math inline">d</span> agreeing with <span
+class="math inline">f</span> on <span class="math inline">L</span> and
+acting on the moved support as <span
+class="math inline">h^{-1}\pi</span>. These prescriptions are compatible
+on <span class="math inline">K</span> and otherwise use disjoint blocks.
+Thus <span class="math inline">(ah)d=a\pi</span> and <span
+class="math inline">Z(d)=Z(f)</span>. The mandatory path <span
+class="math inline">d</span> gives the desired membership. All other
+rows of <span class="math inline">Y</span> are empty, proving weak
+inextensibility. This establishes necessary weakly inextensible
+comprehension.</p>
+<p>For Boolean completeness at <span class="math inline">A</span>, let
+<span class="math inline">U</span> be the current extension of a
+property of entities of relational type <span
+class="math inline">\tau</span>, supported by finitely many pairs <span
+class="math inline">K</span>. For each reduced path <span
+class="math inline">f</span> or <span class="math inline">fj</span>,
+define the candidate meet by intersecting the outputs of all <span
+class="math inline">w\in U</span> over all paired maps <span
+class="math inline">g</span> to the same ordinary target agreeing with
+<span class="math inline">f</span> on <span
+class="math inline">K</span>, retaining the same optional final <span
+class="math inline">j</span>. This depends only on the finite record and
+is equivariant at ordinary targets, so is admitted. It is a lower
+bound.</p>
+<p>If <span class="math inline">z</span> is any lower bound with pin
+<span class="math inline">L</span>, fix <span class="math inline">w\in
+U</span> with pin <span class="math inline">S</span> and such a <span
+class="math inline">g</span>. Choose a permutation <span
+class="math inline">h</span> fixing <span class="math inline">K</span>
+and moving the blocks of <span class="math inline">S</span> outside
+<span class="math inline">K</span> away from <span
+class="math inline">L\cup K</span>. Then <span
+class="math inline">w_h\in U</span>. Choose <span
+class="math inline">d</span> agreeing with <span
+class="math inline">f</span> on <span class="math inline">L</span> and
+satisfying <span class="math inline">d(hx)=g(x)</span> on <span
+class="math inline">S</span>, in ordinary function notation.
+Compatibility follows as before. At the prescribed target, with or
+without final <span class="math inline">j</span>, we have <span
+class="math display">z(f)=z(d)\subseteq w_h(d)=w(g),</span> where the
+notation suppresses the common final <span class="math inline">j</span>.
+All reduced rows are mandatory. Thus <span class="math inline">z</span>
+lies below the candidate, proving the stated GLB biconditional,
+including for empty <span class="math inline">U</span>.</p>
+<h2 id="channel-barcan">Channel Barcan</h2>
+<p>At <span class="math inline">A</span> suppose <span
+class="math inline">\Box Xz</span> for every proposition <span
+class="math inline">z</span>. Fix any raw path <span
+class="math inline">w</span> to a site <span
+class="math inline">E</span>. On each original channel its effect is one
+of the program prescriptions: once made bare, counters can only undergo
+loop words or die on exit; otherwise paired maps compose and counter
+data persist. A mandatory program <span class="math inline">d</span> can
+therefore duplicate <span class="math inline">w</span> on all channels
+of <span class="math inline">X</span>.</p>
+<p>Given any proposition <span class="math inline">b</span> at <span
+class="math inline">E</span>, use fresh source channels, one per live
+slot of a realization of <span class="math inline">b</span>. For a point
+choose a source point and a paired map sending it to the required target
+point. For a counter start with its required state. Prescribe the
+required channel and tag, or bare activation with empty word. Retain
+dead slots and use the same output function as for <span
+class="math inline">b</span>. The resulting source proposition <span
+class="math inline">z</span> has residual literally realizing <span
+class="math inline">b</span> after <span class="math inline">d</span>.
+Meanwhile <span class="math inline">X_d=X_w</span> on raw states.
+Mandatory membership at <span class="math inline">d</span> proves <span
+class="math inline">b\in X(w)</span>. This holds for every path and
+every target proposition, giving <span class="math inline">\Box\forall
+p\,Xp</span>.</p>
+<h2 id="the-modal-gap">The modal gap</h2>
+<p>Use the two C results stated in <em>Paired priority profiles</em>:
+two-hat necessity implies 5-necessity, and 5-necessity satisfies
+Barcan.</p>
+<p>Let <span class="math inline">Y^{tt}</span> have full extension at
+<span class="math inline">A,D</span> and at <span
+class="math inline">B</span> contain exactly the propositions admitting
+a realization whose ordinary pin omits <span
+class="math inline">*</span>; in the channel model use the set of live
+point-slot positions as pin. These site-only outputs are admitted, since
+the condition is permutation invariant in the equivariant model. The
+<span class="math inline">B</span> extension is proper: the proposition
+remembering the image of <span class="math inline">*</span> and testing
+whether it is the singleton at <span class="math inline">B</span>
+distinguishes two paired maps agreeing off <span
+class="math inline">*</span>. Use the reduced-map record in the first
+model and one point slot in the second. Put <span
+class="math inline">P=\forall z\,Yz</span>.</p>
+<p>For each proposition <span class="math inline">z</span> at <span
+class="math inline">A</span> we show <span
+class="math inline">\hat{\hat\Box}Yz</span>. In the equivariant model
+cover its pin by finitely many pairs <span class="math inline">S</span>
+and let <span class="math inline">q</span> test injectivity of the
+reduced map on <span class="math inline">S</span>, including at a final
+<span class="math inline">j</span>. This is an admitted equivariant
+table. While injective, the image of <span class="math inline">S</span>
+misses the singleton; lost injectivity cannot be recovered.</p>
+<p>In the channel model put two guard point slots in the channel of each
+initial live point slot of <span class="math inline">z</span>, occupying
+its whole pair. Let <span class="math inline">q</span> say that every
+guard pair is live with distinct positions. This holds initially.
+Channel programs treat the two guards alike and transport them with the
+original point. While <span class="math inline">q</span> holds, no
+guarded point at <span class="math inline">B</span> can occupy the
+singleton. Death or coincidence of guards is irreversible.</p>
+<p>Thus in both models <span class="math inline">q</span> is initially
+true and wherever <span class="math inline">Yz</span> fails, <span
+class="math inline">q</span> is permanently false. There <span
+class="math inline">\Box_{\ne}\neg q</span> holds with witness top. This
+proves the two-hat claim. The cited C results now give <span
+class="math inline">\Box_5P</span>.</p>
+<p>Finally take the mandatory inclusion <span class="math inline">i:A\to
+B</span>. For any true <span class="math inline">q</span> at <span
+class="math inline">A</span> and true <span class="math inline">v</span>
+at <span class="math inline">B</span>, choose a pair of <span
+class="math inline">A</span> disjoint from a pin for <span
+class="math inline">v</span>. Let <span class="math inline">f:B\to
+A</span> fix <span class="math inline">A</span> and send <span
+class="math inline">*</span> into that pair. Let <span
+class="math inline">g:A\to B</span> be inclusion except for collapsing
+that pair to <span class="math inline">*</span>. Then <span
+class="math inline">if=1_A</span> and <span
+class="math inline">fg</span> fixes the pin of <span
+class="math inline">v</span>. Hence <span
+class="math inline">q_{if}</span> and <span
+class="math inline">v_{fg}</span> are true. At <span
+class="math inline">f</span> the transported <span
+class="math inline">q_i</span> is true and <span
+class="math inline">v</span> is possible, so <span
+class="math inline">v</span> cannot witness <span
+class="math inline">\Box_{\ne}\neg q_i</span>. Consequently <span
+class="math inline">\neg\Box_{\ne}\neg q_i</span> holds at the
+inclusion, where <span class="math inline">P</span> fails. No true <span
+class="math inline">q</span> witnesses two-hat necessity of <span
+class="math inline">P</span>. Both models therefore refute the proposed
+modal implication.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

@@ -1,0 +1,131 @@
+# Partial block isomorphisms with returns [free]
+
+<p class='cert'>Model — Source: Misc.; produced by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; recorded by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; checked by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026.</p>
+
+## Package
+
+- **Finite Inextensibility.** Every inextensible relation, including a proposition, is finite.
+- **□Boolean Completeness (type t).** Necessarily, every property of propositions has a greatest lower bound.
+- **Transversal.** There is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **Finite Weak Rigidity.** Every weakly rigid relation, including a proposition, is finite.
+- **Gallin Extensional Comprehension.** Every relation is coextensive with one that is persistent and has a persistent pointwise negation. This is the source’s comparison with Gallin’s different rigidity convention.
+- **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
+- **□.2.** Necessarily, whatever is possibly necessary is necessarily possible.
+- **Necessity of Arithmetic.** Every arithmetical sentence is either necessarily true or necessarily false, given that possibly zero is not a successor and successor is injective on numbers, where the numbers are the finite cardinalities of properties of a type $\sigma$. One sentence for each type $\sigma$ and each arithmetical sentence at $\sigma$.
+- **Necessity of Second-Order Analysis.** Every second-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each second-order analytical sentence.
+- **□Potential Infinity (type e).** Necessarily, for every natural number there could be at least that many individuals.
+- **Actuality.** There is a true proposition that entails every true proposition.
+- **Truths are two-hat necessary.** Every truth is two-hat necessary.
+- **¬ □Transversal.** Necessarily, there is a property of properties that picks out exactly one property from each coextension class, that is, exactly one property coextensive with any given property.
+- **¬ □.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
+- **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Axiom of Infinity (type e).** There are not finitely many individuals. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **¬ Infinity Schema (type t).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
+- **¬ Independence (signature Σ).** No constant of Sigma is a pure operation applied to other constants: for a closed pure term A and distinct constants c, d_1,…,d_n with n ≥ 0, c differs from A applied to the d’s. With n = 0, no constant denotes a pure entity.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
+- **¬ Separated Structure.** For each typed nonlogical constant c and closed same-typed terms F,G not containing c, equality after application to c implies equality of F and G.
+- **¬ Maximalism (signature Σ).** The Maximalism schema for the fixed nonlogical signature Σ: every closed identity of its language not provable in C(Σ) is false.
+
+## Definition
+
+A [[roots-and-entrances|root]] $r$ has an [[roots-and-entrances|entrance]] $h_b$ to each [[core-and-stages|stage]] $b$ and a [[loops-and-returns|split return]] $j_b$ from it, with $j_bh_b=1_r$. Every ordinary arrow $m$ from $b$ to $c$ satisfies $mh_b=h_c$. Ordinary transport preserves the return coordinates. With one return this says $j_cm=j_b$. A path passing through $r$ reduces to an entrance, a return, an identity at the root or a reset $h_cj_b$, keeping track of which return was taken. There is a single stage. Besides the individuals of the root it has countably many countably infinite blocks of new individuals. The ordinary arrows fix the individuals of the root, send some of the new individuals to $0$, and send the others one-to-one to new individuals, two of them into the same block if and only if they were in the same block. The symmetries are the permutations of the new individuals that permute the blocks. Ordinary profiles are [[symmetry-constraint|symmetric]] under these and [[pinning|pinned down]] by finitely many new individuals. No additional coefficient parameter is used. Every stage has exactly one return. The individuals of the root form a set $I$ containing $0$; those of the stage are $I$ together with the members of the blocks. The entrance is the inclusion, and the return sends the new individuals to $0$ and fixes the rest. At each relational type a root relation has an unrestricted [[tagged-tuples|actual extension]] and an independent extension at each stage, invariant under the stage's designated symmetries. A stage relation has an ordinary profile, as described for the stages, and one independent [[roots-and-entrances|whole]] root entity for each of the stage's returns. Ordinary arrows shift the profile and preserve the return coordinates, the returns are their projections, and the entrance sends a root entity to the profile whose extension at each ordinary arrow ending at a stage $c$ is the entity's extension at $c$, with that entity at each return. Evaluate at the root.
+
+We write $R$ for the root $r$, $V$ for the stage and $J$ for the return. Here $I=\{0\}$, and the one entrance described above is replaced by arrows $H_n:R\to V$ for all $n\in\mathbb N$, each satisfying $JH_n=1$ and $fH_n=H_n$ for every ordinary $f$. An entity at $R$ has an arbitrary extension there and an invariant extension at each $H_n$; but two entities are identified if they have the same extension at $R$ and their extensions at $H_n$ are the same for almost all $n$, according to a fixed free ultrafilter on $\mathbb N$. So this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]]: what is necessary at $R$ is what is true there and after almost all the $H_n$.
+
+Individual constants denote $0$ and relational constants the universal relation.
+
+*A member of the group Split-return roots over stages, which supplies this definition with the record's settings, and the arguments marked as shared.*
+
+## Arguments
+
+### Holds Finite Inextensibility, □Boolean Completeness (type t), Transversal. Fails □Transversal.
+
+The free ultrafilter permits a different omitted return fibre at each index. Arbitrary current relations give Transversal at the base alone.
+
+*Write-up: [partial-block-isomorphisms-with-a-principal-return](partial-block-isomorphisms-with-a-principal-return.html). Address: `partial-block-isomorphisms-with-a-principal-return-return-free#case-free`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-24.*
+
+### Holds Finite Weak Rigidity.
+
+For any weakly persistent field each individual tuple has lifts at almost all entrances. The omitted return can be chosen to avoid each given tuple almost everywhere.
+
+*Write-up: [partial-block-isomorphisms-with-a-principal-return](partial-block-isomorphisms-with-a-principal-return.html). Address: `partial-block-isomorphisms-with-a-principal-return-return-free#free-omission`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Holds Gallin Extensional Comprehension, Functional Choice.
+
+The return is unchanged by every ordinary move and every relabelling. Pull back current fields and index each selected output row by this return.
+
+*Write-up: [partial-block-isomorphisms-with-a-principal-return](partial-block-isomorphisms-with-a-principal-return.html). Address: `partial-block-isomorphisms-with-a-principal-return-return-free#choice-on-the-base`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Fails □.3.
+
+The argument crossing-persistent-dot-three at the identity of that object refutes .3 there; an arrow into it is a world at which .3 fails.
+
+*General argument `arguments/crossing-persistent-necessary-dot-three`. It requires that At some object reachable from the evaluation point, two persistent propositions neither of which includes the other, as in crossing-persistent-propositions. Here: At $V$, for two of the new individuals, the propositions that the one and that the other has been sent to $0$, both true after a return to $R$. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+
+### Holds □.2.
+
+The argument directed-dot-two at the identity of every reachable object gives .2 there, so .2 is necessary.
+
+*General argument `arguments/directed-necessary-dot-two`. It requires that At every object reachable from the evaluation point, any two arrows $h,h^{\prime}$ out of it have a common later world, $m\circ h=m^{\prime}\circ h^{\prime}$ for some arrows $m,m^{\prime}$. Here: Every ordinary arrow $m$ from $b$ to $c$ satisfies $j_cm=j_b$, and $j_bh_b=1_r$, so any two arrows out of an object can be followed by arrows that make them equal. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
+
+### Holds Finite Inextensibility, Finite Weak Rigidity.
+
+Let $F$ be a relation at the evaluation object $V$ that is weakly rigid or inextensible, and suppose it has distinct instances $x_0,x_1,\dots$.
+
+First, for each $m$, for almost all $i$ something that has $F$ after $h_i$ returns to $x_m$. If $F$ is weakly rigid it is persistent ([[weakly-rigid-persistent]]), so for almost all $i$ it holds of the image of $x_m$, which returns to $x_m$. If $F$ is inextensible, then for almost all $i$ it is weakly inextensible after $h_i$. Suppose nothing that has it there returns to $x_m$. By (3) some $T$ necessarily holds of everything that has $F$ there, so there $F\le T$; hence whatever has $F$ after the return has $T$. But after the return $F$ holds of $x_m$ again, and $T$ does not.
+
+Let $B_m$ be a set in the filter, included in $D_m$, for whose members $i$ this is so for all of $x_0,\dots,x_m$; we may take $B_0\supseteq B_1\supseteq\cdots$. For $i\in B_0$ let $k(i)$ be the greatest $m$ with $i\in B_m$, which exists since the $D_m$ have empty intersection, and let $b_i$ have $F$ after $h_i$ and return to $x_{k(i)}$. Each $x_m$ is returned to only at indices outside $B_{m+1}$, which are negligible, and nothing else is returned to. So (2) gives an $X$ that necessarily holds of every tuple of $V$, and so of every present instance of $F$, while for every $i\in B_0$ the tuple $b_i$ has $F$ and lacks $X$ after $h_i$. By (1) it is not necessary that whatever has $F$ has $X$. So $F$ is not weakly inextensible, although weakly rigid relations and inextensible relations are. So $F$ has only finitely many instances, and is [[finite-relations|finite]].
+
+*General argument `arguments/finite-extensions-by-omission-with-returns-here`. It requires that At the evaluation object $V$, either every weakly inextensible relation has finitely many instances, or there are entrances $h_i$ from $V$, compared modulo a proper filter on the indices $i$ that contains sets $D_0\supseteq D_1\supseteq\cdots$ with empty intersection (for instance the filter of cofinite sets of natural numbers, or any larger one), such that: (1) what is necessary at $V$ is true after $h_i$ for almost all $i$; and after $h_i$ there is a return such that for each entity $x$ of $V$, for almost all $i$, the return takes the image of $x$ after $h_i$ back to $x$, and what is necessary after $h_i$ is true after the return; (2) if $A$ is in the filter, and $b_i$ is a tuple available after $h_i$ for each $i\in A$, and each tuple of $V$ is what $b_i$ returns to for only negligibly many $i$, then some $X$ at $V$ necessarily holds of every tuple of $V$ but for no $i\in A$ holds of $b_i$ after $h_i$ (one takes $X$ to fail, after $h_i$, only of tuples that return to the same thing as $b_i$); (3) for each tuple $x$ of $V$ and almost all $i$, some entity $T$ available after $h_i$ necessarily holds of every tuple there that does not return to $x$, but after the return does not hold of $x$. Where the entities at an object are those of a model of set theory, 'finite', 'infinite' and 'sequence' are understood in that model. Here: The entrances $H_n$ are compared modulo the ultrafilter and $J$ is the return. At $H_n$ the tester $X$ omits every image of $b_n$ under an ordinary arrow; since $Jf=J$ for ordinary $f$, they all return to the same tuple. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails Infinity Schema (type e), Axiom of Infinity (type e).
+
+Let there be $n$ individuals at the evaluation object. The instance of the Infinity schema at type $e$ that asks for $n+1$ individuals, any two of them distinct, is false there: an individual is identical to itself, so individuals that are distinct in the sense of the object language are different members of the domain. The Axiom of Infinity at type $e$ implies every instance of the schema in C ([[axiom-of-infinity-e-implies-infinity-e]]), so it is false too. Nothing is assumed about the relational domains or about later objects, where there may be infinitely many individuals.
+
+*General argument `arguments/infinity-fails-with-finitely-many-actual-individuals`. It requires that There are finitely many individuals at the evaluation object. (Later objects may have more.) Here: Here $R$ has the single individual $0$. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Fails Infinity Schema (type t), Axiom of Infinity (type t).
+
+Let there be $n$ propositions at the evaluation object. The instance of the Infinity schema at type $t$ that asks for $n+1$ propositions, any two of them distinct, is false there, since a proposition is identical to itself and so propositions that are distinct in the sense of the object language are different members of the domain. The Axiom of Infinity at type $t$ implies every instance of the schema in C ([[axiom-of-infinity-t-implies-infinity-t]]), so it is false too. The domains need not be full. (For full action models this is the argument [[finitely-many-propositions]].)
+
+*General argument `arguments/infinity-fails-with-finitely-many-actual-propositions`. It requires that There are finitely many propositions at the evaluation object. (Later objects may have more, and the model need be neither full nor literally an action model.) Here: A proposition at $R$ is given by a truth value there and one after almost all the $H_n$ according to an ultrafilter, so there are four. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Necessity of Arithmetic, Necessity of Second-Order Analysis.
+
+Fix a reachable object $v$, and argue in $M_v$, where "set", "finite" and "number" have the sense of $M_v$. For any finite number of entities at $v$ some subgroup $H$ in the family fixes them all. If a relation is fixed by $H$ then so is its actual extension, and a set of tuples each of whose members is fixed by $H$ is an actual extension, as are all its subsets.
+
+*Arithmetic.* Let $H$ fix the entities $\mathbf 0_\sigma$ and $\lambda YZ\, .\,Z=\operatorname{Suc}_\sigma Y$. The second relates each $Y$ to $\operatorname{Suc}_\sigma Y$ alone, identity being literal, so if $H$ fixes $Y$ it fixes $\operatorname{Suc}_\sigma Y$. The recursion $s_0=\mathbf 0_\sigma$, $s_{n+1}=\operatorname{Suc}_\sigma s_n$ is carried out in $M_v$, since the actual extension of that relation is a set of $M_v$, and by induction $H$ fixes every $s_n$. So the set of all $s_n$ is an actual extension; it contains $\mathbf 0_\sigma$ and is closed under $\operatorname{Suc}_\sigma$, and it is included in every actual extension with these two properties. It is therefore the extension of $\mathbb N_\sigma$ at $v$. All relations among the $s_n$ are actual extensions too, so $\operatorname{Sum}_\sigma$ and $\operatorname{Prod}_\sigma$ are given by the recursions of $M_v$. If $I_\sigma$ is true at $v$, then so is $I^*_\sigma$ ([[potential-infinity-forms]]), the $s_n$ are all different, and an arithmetical sentence at $\sigma$ is true at $v$ just in case it is true of the natural numbers of $M_v$. An arithmetical sentence is in particular an analytical one, so all the $M_v$ agree about it. Hence it is true at every reachable object where $I_\sigma$ is true, or false at every such object, and the Necessity of Arithmetic holds.
+
+*Analysis.* Let $(N,0,S,X,E)$ be a real number structure at type $\sigma$ at $v$, and let $H$ fix its five members. Since $S$ gives each number one successor, $H$ fixes each term of the sequence that starts from $0$ and follows $S$; the set of these terms is an actual extension, so by leastness it is all of $N$. If $x$ is in $X$ and $h\in H$, then $hx$ is in $X$ and has the same members as $x$, so $hx=x$ by extensionality. Every set of numbers is an actual extension, so by fullness $X$ has exactly one member for each set, in $M_v$, of its numbers. The structure is thus isomorphic to the natural numbers of $M_v$ with all their sets. And every set in $M_v$ of tuples from $N$ and $X$ is an actual extension, so the second-order quantifiers of an analytical sentence range over all relations among the elements of the structure that $M_v$ contains. So the sentence is true of the structure at $v$ just in case it is true of the real numbers of $M_v$, whatever the structure and its type, and all the $M_v$ agree. So the Necessity of Second-Order Analysis holds. No choice is used, in the universe or in the $M_v$.
+
+*General argument `arguments/mathematics-fixed-by-supported-extensions`. It requires that For each object $v$ reachable from the evaluation point there is a model $M_v$ of Zermelo set theory, which may be the universe of sets itself or an internal, even nonstandard, one, such that identity is literal at $v$ and, for any finite number of types, the domains of those types at $v$ are sets of $M_v$ and $M_v$ contains a group acting on them, and a nonempty family of its subgroups any two of which include a third, for which: (a) application at $v$ is preserved, $\bar x$ being in the actual extension of $R$ just in case $g\bar x$ is in that of $gR$; (b) every entity in these domains is fixed by all members of some subgroup in the family; (c) actual extensions are sets of $M_v$, and every set in $M_v$ of tuples from the domains that is fixed by all members of some subgroup in the family is the actual extension of an entity at $v$. Any two of the $M_v$ verify the same second-order analytical sentences of their own real numbers. The simplest case has the universe itself for every $M_v$ and a trivial group: every set of tuples is an actual extension at every reachable object. A closed sentence that is true at every reachable object is necessary at the evaluation point; in a model that is not literally an action model the reachable objects are to be so understood. Here: At $R$ the actual extension of an entity is arbitrary. At $V$ the group is that of the permutations of the new individuals that permute the blocks, with the subgroups fixing finitely many new individuals; a set $E$ fixed by those that fix each member of $N$ is the actual extension of the entity whose extension is $gE$ at an ordinary arrow injective on $N$ and agreeing there with a permutation $g$ of the group, and is empty at others. Take the universe itself, or its ultrapower at the ultrapowers to which the $H_n$ lead; it has the same analytical truths. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds □Potential Infinity (type e).
+
+Let $v$ be an object reachable from the evaluation point, and $u$ an object with infinitely many individuals to which $v$ has an arrow. The Axiom of Infinity at type $e$ holds at the identity arrow of $u$, by the argument necessary-axiom-of-infinity-individuals at the reachable object $u$: the entity of type $(et)t$ holding of exactly the properties with finite extension there confines the finite cardinalities to such properties, and the universal property has infinite extension. A closed sentence holds at an arrow exactly when it holds at the identity arrow of the arrow's target, so the Axiom holds at the arrow from $v$ to $u$, and Possible Infinity (type $e$) holds at the identity arrow of $v$. Potential Infinity (type $e$) follows from it in C ([[possible-infinity-e-implies-potential-infinity-e]]), and the model is a model of C. So Potential Infinity holds at the identity arrow of every reachable object, and its necessitation at the evaluation point. No choice is used.
+
+*General argument `arguments/necessary-potential-infinity-individuals`. It requires that At every object $v$ reachable from the evaluation point, and for $\sigma=e$ and $\sigma=t$: identity at type $\sigma$ is literal at the identity arrow of $v$, and some entity of type $(\sigma t)t$ in the domain at $v$ holds, at the identity arrow of $v$, of exactly those entities of type $\sigma t$ in the domain there whose extension at that arrow is finite. Extensional fullness at every object gives this, and so does codomain-intensions, the intension with value $S_U$ at every arrow into $U$ being in the domain for any sets $S_U$. Here: At $R$ every extension is admitted. At $V$ the property that holds, at every ordinary arrow, of the properties with finite extension has an empty pin and is symmetric, and any entity of $R$ may be chosen for its value on return. Identity is literal. It requires that Every object reachable from the evaluation point has an arrow to an object with infinitely many individuals. Here: $V$ has infinitely many individuals, and both objects have an arrow to it. (With an ultrafilter on the arrows from $R$, what holds at $V$ holds after every one of them, for a closed sentence.) By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+
+### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
+
+Let $c$ be the constant, of relational type $\tau$, and $A$ a closed pure term with $c=A$ true. True identities are necessary, so $\Box(c=A)$. Independence (signature Σ) fails, since its instance with no further constants says that $c\ne A$. Witnessed Possibility fails for the pure formula $x\ne A$: some entity of type $\tau$ is distinct from $A$, its complement for one, but $c\ne A$ is impossible. Separated Structure fails, since $\lambda x\, .\,x$ and $\lambda x\, .\,A$ agree on $c$ but not on the complement of $A$, and neither contains $c$. Distinctness Maximalism (signature Σ) fails, since $c=A$ is true but not provable in C(Σ), where $c$ may be interpreted by any entity of its type. Nothing is assumed about the arrows, or about whether the model is literally an [[action-model|action model]].
+
+*General argument `arguments/pure-named-constant`. It requires that Some relational constant of Σ denotes, at the evaluation object, the same entity as some closed pure term of its type, for instance the top or the bottom element. Here: Every relational constant denotes the universal relation of its type, which is the top element. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+### Holds Actuality, Truths are two-hat necessary.
+
+A true proposition entailing every truth is what Actuality asks for. Let $p$ be true, and let $a$ be the proposition of the condition; $a$ is true and entails $p$. We show that $a$ is not ND-possible at any arrow $h$ at which it is false. Some proposition $v$ true at $h$ is impossible at every later arrow at which $a$ is true. So at $h$ it is necessary that if $v$ is possible, $a$ is false: $v$ witnesses that $\neg a$ is ND-necessary at $h$. So necessarily, if $a$ is ND-possible then $a$, and hence $p$, is true. Thus $a$ is a truth whose ND-possibility necessitates $p$, which is what it is for $p$ to be two-hat necessary.
+
+*General argument `arguments/regained-at-a-loss`. It requires that At the evaluation object some proposition $a$ in the domain is true and entails every truth; and for every arrow $h$ at which $a$ is false, some true proposition in the domain at the target of $h$ is impossible at every later arrow at which $a$ is true again. In a model that is not literally an action model, “arrow” means “world seen”, and sets of worlds that necessity disregards are left out. Here: At $R$ take the proposition true at the identity alone. After $H$ (or an $H_n$) let $v$ be true at every ordinary arrow and empty in the part to which $J$ sends it. It is invariant, and impossible after $J$, which is the only way in which the first proposition becomes true again. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
+
+
+## Sources
+
+- **Astra via Kodsi, 24 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Transversal at entrances to partial block isomorphisms, 24 December 2026.
+
+<p class='cert'>Record: <code>topics/classicism/models/partial-block-isomorphisms-with-a-principal-return.yaml</code></p>
+
+## Paper references
+
+- **Background: Classicism.** Bacon, Andrew, and Cian Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds), Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map was built from the draft dated 16 May 2023, 87 pages, which does not differ materially from the published version; all page, proposition and footnote locators in this map refer to that draft's numbering. — §1.3, the definition of C

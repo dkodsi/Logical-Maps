@@ -329,7 +329,10 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Full action model: two-object chain, one individual becoming two [Σ true atom]</h1></header><p class="cert">
 Model — Source: Misc.; produced by Cian Dorr, 11 October 2026 (the
 construction and the verdicts on BF); recorded by Claude Opus 5.5
-(Anthropic), prompted by Cian Dorr, 11 October 2026.
+(Anthropic), prompted by Cian Dorr, 11 October 2026; checked by The
+version with infinitely many new individuals. GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, independent mathematical review, 24 December
+2026.
 </p>
 <h2 id="package">Package</h2>
 <ul>
@@ -392,12 +395,18 @@ including a proposition, is coextensive with a rigid one.</li>
 <li><strong>□Self-atoms are strong atoms.</strong> Necessarily, at each
 relational type, every self-atom is a strong atom: it necessarily
 entails every entity of the type or its negation.</li>
+<li><strong>□Actuality.</strong> Necessarily, there is a true
+proposition that entails every true proposition.</li>
 <li><strong>□Intensional Choice.</strong> Necessarily, if a property is
 necessarily instantiated, then some property entailing it is necessarily
 uniquely instantiated.</li>
 <li><strong>Truths are ND-necessary.</strong> Every truth is
 ND-necessary, that is, necessary under the distinctness-preserving
 modality.</li>
+<li><strong>Vanishing Actuality.</strong> There is an actual-world
+proposition that is, necessarily, impossible if false: a true
+proposition that entails every true proposition and that is true at
+every world from which it is possible.</li>
 <li><strong>□Relational Choice.</strong> Necessarily, every serial
 binary relation has a functional subrelation.</li>
 <li><strong>□Transversal Choice.</strong> Necessarily, every equivalence
@@ -424,6 +433,9 @@ whatever is two-hat necessary is ND-necessary: the
 distinctness-preserving modality agrees with its hat. In C this is the
 identity <span
 class="math inline">\hat{\hat\Box}=\Box_{\ne}</span>.</li>
+<li><strong>□Truths are two-hat necessary.</strong> Necessarily, every
+truth is two-hat necessary. In C this is the identity <span
+class="math inline">\hat{\hat\Box}=\lambda p\, .\,p</span>.</li>
 <li><strong>¬ BF.</strong> The Barcan Formula at every type. The
 predicate formulation closes the formula schema using lambda
 abstraction.</li>
@@ -451,6 +463,17 @@ property, so the domain of the type cannot be exhausted by finitely many
 steps from the empty property.</li>
 <li><strong>¬ Fregean Axiom.</strong> Materially equivalent propositions
 are identical.</li>
+<li><strong>¬ B for sentences of Σ.</strong> The B instance for every
+closed sentence of the language of the fixed signature Sigma.</li>
+<li><strong>¬ Modal Freedom (signature Σ).</strong> For pure formulas P
+and Q with free variables among the disjoint tuples x and y, and
+distinct constants c and d of matching types, if P is possible at c and
+Q is possible at d then P and Q are jointly possible there.</li>
+<li><strong>¬ No Contingency (signature Σ).</strong> Each closed
+sentence of the language of the fixed signature Sigma, if true, is
+necessary. A sentence schema, standing to No Pure Contingency as
+Possibility Maximalism (signature Σ) stands to Possibility Maximalism
+(pure).</li>
 <li><strong>¬ Witnessed Possibility.</strong> For pure-formulas P with
 free variables among a finite tuple x, and distinct matching nonlogical
 constants c, a witness to P entails that P at those constants is
@@ -465,17 +488,6 @@ to the d’s. With n = 0, no constant denotes a pure entity.</li>
 <li><strong>¬ Maximalism (signature Σ).</strong> The Maximalism schema
 for the fixed nonlogical signature Σ: every closed identity of its
 language not provable in C(Σ) is false.</li>
-<li><strong>¬ B for sentences of Σ.</strong> The B instance for every
-closed sentence of the language of the fixed signature Sigma.</li>
-<li><strong>¬ Modal Freedom (signature Σ).</strong> For pure formulas P
-and Q with free variables among the disjoint tuples x and y, and
-distinct constants c and d of matching types, if P is possible at c and
-Q is possible at d then P and Q are jointly possible there.</li>
-<li><strong>¬ No Contingency (signature Σ).</strong> Each closed
-sentence of the language of the fixed signature Sigma, if true, is
-necessary. A sentence schema, standing to No Pure Contingency as
-Possibility Maximalism (signature Σ) stands to Possibility Maximalism
-(pure).</li>
 <li><strong>¬ ND (type t).</strong> Distinct propositions are
 necessarily distinct.</li>
 </ul>
@@ -490,13 +502,14 @@ class="math inline">W_0</span>. The model is the full
 <a class="xref" data-xref="action-model" href="../index.html#background/models/action-model">action
 model</a> on this category: every intension of every relational type is
 present at every object.</p>
-<p>Individuals, fixed for this record: <span
-class="math inline">\{a\}</span> at <span class="math inline">W_0</span>
-and <span class="math inline">\{b,c\}</span> at <span
-class="math inline">W_1</span>; <span class="math inline">f</span> sends
-<span class="math inline">a</span> to <span
-class="math inline">b</span>, so that <span class="math inline">c</span>
-is new at <span class="math inline">W_1</span>.</p>
+<p>Individuals, fixed for this record: just <span
+class="math inline">a</span> at <span class="math inline">W_0</span>; at
+<span class="math inline">W_1</span> an individual <span
+class="math inline">b</span>, to which <span
+class="math inline">f</span> sends <span class="math inline">a</span>,
+and besides it an individual <span class="math inline">c</span>, or
+more, new at <span class="math inline">W_1</span>. How many are new is
+said at the end.</p>
 <p>Interpretation of Σ, fixed for this record: one designated relational
 constant <span class="math inline">c</span> of type <span
 class="math inline">\tau=\bar\sigma t</span> denotes <span
@@ -510,6 +523,9 @@ relational and denotes the top element of its type.</p>
 <p>Metatheory, fixed for this record: the axiom of choice is used
 freely, as in ordinary mathematics in ZFC, or in Lean’s classical type
 theory for the verdicts certified there.</p>
+<p>Just one individual is new, so the individuals at <span
+class="math inline">W_1</span> are <span class="math inline">b</span>
+and <span class="math inline">c</span>.</p>
 <p><em>A member of the group Full action models, which supplies this
 definition with the record’s settings, and the arguments marked as
 shared.</em></p>
@@ -638,12 +654,16 @@ class="math inline">\mathbb N_\sigma</span> is rigid, and Arithmetic
 Necessitism holds at every type. No choice is used.</p>
 <p><em>General argument
 <code>arguments/arithmetic-necessitism-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: A full model contains every intension, so in
-particular one with any given extension at the identity. By Claude Fable
-5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: A full model contains
+every intension, so in particular one with any given extension at the
+identity. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
 <h3 id="fails-potential-infinity-type-e.">Fails Potential Infinity (type
 e).</h3>
 <p>Let <span class="math inline">n</span> bound the number of
@@ -724,11 +744,11 @@ class="math inline">m</span> out of its target. Here: <span
 class="math inline">f</span>, since <span class="math inline">W_1</span>
 has only its identity. By Claude Opus 5.5 (Anthropic), prompted by Cian
 Dorr, 2026-12-09.</em></p>
-<h3 id="holds-mckinsey.-1">Holds □McKinsey.</h3>
+<h3 id="holds-mckinsey-mckinsey.">Holds □McKinsey, McKinsey.</h3>
 <p>The argument dead-end-mckinsey at the identity of every reachable
 object gives McKinsey there; a closed sentence holds at an arrow out of
 the evaluation object just when it holds at the identity of the arrow’s
-target, so McKinsey is necessary.</p>
+target, so McKinsey is necessary, and in particular true.</p>
 <p><em>General argument
 <code>arguments/dead-end-necessary-mckinsey</code>. It requires that Out
 of every object reachable from the evaluation point there is a dead-end
@@ -1031,6 +1051,20 @@ class="math inline">m=h</span> and <span class="math inline">h=m\circ
 h</span> only for <span class="math inline">m=1_{W_1}</span>; at <span
 class="math inline">W_1</span> only the identity. By Claude Fable 5.1
 (Anthropic), prompted by Cian Dorr, 25 October 2026.</em></p>
+<h3 id="holds-actuality.">Holds □Actuality.</h3>
+<p>At the evaluation object, and at the target <span
+class="math inline">V</span> of any arrow out of it, the proposition
+<span class="math inline">\{1_V\}</span> is in the domain. It is true,
+and every proposition true at <span class="math inline">1_V</span>
+contains <span class="math inline">1_V</span>, so it entails every
+truth. So Actuality holds at every such object, and is necessary.</p>
+<p><em>General argument
+<code>arguments/identity-singletons-actuality</code>. It requires that
+At the evaluation object, and at the target of every arrow out of it,
+the singleton of the identity arrow is in the domain. Here: The
+singleton of the identity arrow at any object is in the domain, the
+model being full. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr,
+2026-12-26.</em></p>
 <h3 id="holds-intensional-choice.">Holds □Intensional Choice.</h3>
 <p>At an object reachable from the evaluation point the propositions are
 all the sets of arrows out of it, so there are finitely many arrows out.
@@ -1078,22 +1112,25 @@ class="math inline">\Box</span>Intensional Choice. Cian Dorr’s
 observation that such models are qualitatively full, made precise.</p>
 <p><em>General argument
 <code>arguments/intensional-choice-well-ordering</code>. It requires
-that At every object reachable from the evaluation point, the domain
-contains every intension whose value at an arrow depends only on the
-arrow’s codomain. Here: The domains are full at every object. By Claude
-Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian Dorr’s suggestion,
-2026-10-03.</em></p>
-<h3 id="holds-truths-are-nd-necessary.">Holds Truths are
-ND-necessary.</h3>
-<p>For a true <span class="math inline">p</span>, <span
-class="math inline">a\le p</span>, since <span
-class="math inline">a</span> entails every truth. Take <span
-class="math inline">q:=a</span> in the definition of <span
-class="math inline">\Box_{\ne}p</span>: at a world in <span
-class="math inline">a</span>, <span class="math inline">p</span> holds;
-at a world outside <span class="math inline">a</span>, <span
-class="math inline">\Diamond a</span> fails. So every truth is <span
-class="math inline">\Box_{\ne}</span>-necessary.</p>
+that The model is an action model, its domains perhaps restricted, and
+at every object reachable from the evaluation point the domain contains
+every intension whose value at an arrow depends only on the arrow’s
+codomain. (As for extensionally-full, this excludes models whose tables
+are compared only up to a filter.) Here: The domains are full at every
+object. By Claude Fable 5.1 (Anthropic), prompted by Cian Dorr, at Cian
+Dorr’s suggestion, 2026-10-03.</em></p>
+<h3 id="holds-truths-are-nd-necessary-vanishing-actuality.">Holds Truths
+are ND-necessary, Vanishing Actuality.</h3>
+<p>Let <span class="math inline">a</span> be the proposition of the
+condition. It is true and entails every truth. No world outside <span
+class="math inline">a</span> sees a world in <span
+class="math inline">a</span>, so <span class="math inline">\Box(\Diamond
+a\to a)</span>. That is Vanishing Actuality. If <span
+class="math inline">p</span> is true, <span class="math inline">a</span>
+entails <span class="math inline">p</span>, so <span
+class="math inline">\Box(\Diamond a\to p)</span>, and <span
+class="math inline">a</span> witnesses that <span
+class="math inline">p</span> is ND-necessary.</p>
 <p><em>General argument
 <code>arguments/nd-necessity-isolated-actual-world</code>. It requires
 that The actual-world proposition <span class="math inline">a</span> is
@@ -1103,12 +1140,17 @@ class="math inline">a</span>. Here: The actual-world proposition, the
 singleton of the identity, is in the domain; no arrow leads back from
 <span class="math inline">W_1</span> to <span
 class="math inline">W_0</span>. By Claude Fable 5.1 (Anthropic),
-prompted by Cian Dorr, 2026-09-23.</em></p>
+prompted by Cian Dorr; clause for Vanishing Actuality, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-09-23.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The finite-support, symmetric and full action models’
 copies (eight records) stated once for the topic; what varied, why no
 world outside the actual world sees back into it, is each record’s
 reason for meeting actual-world-isolated.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> Clause for Vanishing Actuality added, and the proof
+stated so as to give both. The Lean proof covers only the first
+clause.</p>
 <h3 id="holds-relational-choice-transversal-choice.">Holds □Relational
 Choice, □Transversal Choice.</h3>
 <p>At any reachable object <span class="math inline">W</span>, let <span
@@ -1129,11 +1171,13 @@ class="math inline">W</span> was any reachable object, both principles
 hold at every world.</p>
 <p><em>General argument
 <code>arguments/necessary-relational-choice-codomain-intensions</code>.
-It requires that At every object reachable from the evaluation point,
-the domain contains every intension whose value at an arrow depends only
-on the arrow’s codomain. Here: The domains are full at every object. By
-Claude Fable 5.1 (Anthropic), at Cian Dorr’s direction,
-2026-10-14.</em></p>
+It requires that The model is an action model, its domains perhaps
+restricted, and at every object reachable from the evaluation point the
+domain contains every intension whose value at an arrow depends only on
+the arrow’s codomain. (As for extensionally-full, this excludes models
+whose tables are compared only up to a filter.) Here: The domains are
+full at every object. By Claude Fable 5.1 (Anthropic), at Cian Dorr’s
+direction, 2026-10-14.</em></p>
 <h3 id="holds-necessity-of-arithmetic.">Holds Necessity of
 Arithmetic.</h3>
 <p>At each type <span class="math inline">\sigma</span>. At any object
@@ -1169,12 +1213,16 @@ class="math inline">\Box(I_\sigma\to\neg A)</span> when it is false. No
 choice is used.</p>
 <p><em>General argument
 <code>arguments/necessity-of-arithmetic-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: A full model contains every intension, so in
-particular one with any given extension at the identity. By Claude Opus
-5.5 (Anthropic), prompted by Cian Dorr, 2026-10-30.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: A full model contains
+every intension, so in particular one with any given extension at the
+identity. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr,
+2026-10-30.</em></p>
 <p><em>Revised 2026-11-24 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> The case of a type with finitely many entities at
 <span class="math inline">v</span> had argued that two numerals then
@@ -1319,12 +1367,16 @@ the Non-contingency of the Continuum Hypothesis, as recorded. No choice
 is used.</p>
 <p><em>General argument
 <code>arguments/second-order-analysis-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: A full model contains every intension, so in
-particular one with any given extension at the identity. By Claude Fable
-5.1 (Anthropic), prompted by Zachary Goodsell, 2026-10-23.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: A full model contains
+every intension, so in particular one with any given extension at the
+identity. By Claude Fable 5.1 (Anthropic), prompted by Zachary Goodsell,
+2026-10-23.</em></p>
 <p><em>Revised 2026-11-26 by Claude Fable 5.2 (Anthropic), prompted by
 Zachary Goodsell:</em> Reworded for real number structures as numbers
 and reals with a membership relation (Background, Analysis), in place of
@@ -1332,33 +1384,6 @@ complete ordered fields. The verdict is unchanged. Huntington’s theorem
 is no longer used: the structure is standard because its numbers are the
 closure of zero under successor and its reals correspond to all the sets
 of them.</p>
-<h3
-id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
-Witnessed Possibility, Separated Structure, Independence (signature Σ),
-Maximalism (signature Σ).</h3>
-<p>Let <span class="math inline">c\in\Sigma</span> have relational type
-<span class="math inline">\tau</span>, so <span
-class="math inline">c=\top_\tau</span> necessarily. Witnessed
-Possibility fails for the pure formula <span
-class="math inline">x\ne\top_\tau</span>, witnessed by <span
-class="math inline">\bot_\tau</span> but impossible of <span
-class="math inline">c</span>; Separated Structure fails since <span
-class="math inline">\lambda x\, .\,x</span> and <span
-class="math inline">\lambda x\, .\,\top_\tau</span> agree on <span
-class="math inline">c</span> and differ; Independence (signature Σ)
-fails since <span class="math inline">c</span> denotes what the closed
-pure term <span class="math inline">\top_\tau</span> denotes;
-Distinctness Maximalism (signature Σ) fails since <span
-class="math inline">c=\top_\tau</span> is a true identity that C(Σ) does
-not prove.</p>
-<p><em>General argument <code>arguments/sigma-top</code>. It requires
-that Every constant of Σ is relational, and each denotes the top element
-of its type. Here: This is the interpretation the definition fixes. By
-Claude Fable 5.1 (Anthropic), at Cian Dorr’s request,
-2026-09-22.</em></p>
-<p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
-direction:</em> Moved from the group finite-support-one-object to the
-topic; it uses nothing about the model.</p>
 <h3 id="fails-b-for-sentences-of-σ.">Fails B for sentences of Σ.</h3>
 <p>B for sentences of Σ fails: the Σ-sentence <span
 class="math inline">\forall\bar x\, .\,c\bar x</span> denotes <span
@@ -1499,21 +1524,31 @@ chain <span class="math inline">W_0\to W_1</span> the closed pure
 sentence <span class="math inline">\exists p\,(\Diamond
 p\wedge\Diamond\neg p)</span> denotes the actual-world proposition. No
 verdict depended on it (found by the Lean work of 12 December 2026).</p>
-<h3 id="holds-transversal-choice.">Holds Transversal Choice.</h3>
-<p>For an equivalence relation at the evaluation point, a transversal of
-its extension there, chosen in the metatheory, is by extensional
-fullness the extension of an element of the domain; the equivalence and
-transversal conditions are unboxed.</p>
+<h3
+id="holds-transversal-choice-transversal-choice-relational-choice.">Holds
+Transversal Choice, □Transversal Choice, □Relational Choice.</h3>
+<p>Take any object reachable from the evaluation point. For an
+equivalence relation there, a transversal of its extension, chosen in
+the metatheory, is by extensional fullness the extension of an element
+of the domain. For a serial relation there, so is a function, chosen in
+the metatheory, that picks for each input one of its outputs. The
+equivalence, transversal, serial and functional conditions contain no
+modal operator, so extensions at the object are all that matters. The
+condition is about every object, so both principles hold
+necessarily.</p>
 <p><em>General argument
 <code>arguments/transversal-choice-extensionally-full</code>. It
-requires that The model is extensionally full at every object: every set
-of tuples from the domains at an object is the extension, at the
-identity arrow, of an element of the domain of the matching relational
-type there. Here: A full model contains every intension, so in
-particular one with any given extension at the identity. By Cian Dorr
-(observation); recorded by Claude Fable 5.1 (Anthropic), on a question
-of Zachary Goodsell, after an observation of Christopher Sun,
-2026-09-25.</em></p>
+requires that The model is an action model, its domains perhaps
+restricted, that is extensionally full at every object: every set of
+tuples from the domains at an object is the extension, at the identity
+arrow, of an element of the domain of the matching relational type
+there. (A model whose tables are compared only up to a filter is not an
+action model: what is necessary need not hold at any one arrow, and the
+arguments that use this condition can fail.) Here: A full model contains
+every intension, so in particular one with any given extension at the
+identity. By Cian Dorr (observation); recorded by Claude Fable 5.1
+(Anthropic), on a question of Zachary Goodsell, after an observation of
+Christopher Sun, 2026-09-25.</em></p>
 <p><em>Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr’s
 direction:</em> The Relational Choice and Transversal Choice arguments
 merged into one, stated for every extensionally full model.</p>
@@ -1521,6 +1556,9 @@ merged into one, stated for every extensionally full model.</p>
 direction:</em> Moved from the group finite-support-one-object to the
 topic. Its first sentence, deriving extensional fullness from ideal
 fullness, is now the group’s reason for meeting extensionally-full.</p>
+<p><em>Revised 2026-12-26 by Claude Opus 5.6 (Anthropic), prompted by
+Cian Dorr:</em> The necessary forms added: the condition is about every
+object, and so is the argument.</p>
 <h3 id="holds-two-hat-necessities-are-nd-necessary.">Holds □Two-hat
 necessities are ND-necessary.</h3>
 <p>In a full action model the actual-world proposition <span
@@ -1548,6 +1586,47 @@ every arrow that has a retraction is invertible. Here: No non-identity
 arrow has a retraction: nothing returns from <span
 class="math inline">W_1</span>. By Claude Fable 5.1 (Anthropic), at Cian
 Dorr’s direction, 2026-10-14.</em></p>
+<h3 id="holds-truths-are-two-hat-necessary.">Holds □Truths are two-hat
+necessary.</h3>
+<p>Let <span class="math inline">V</span> be the evaluation object or
+the target of an arrow out of it, let <span class="math inline">p</span>
+be true at <span class="math inline">1_V</span>, and let <span
+class="math inline">w:=\{1_V\}</span>, which is in the domain, is true
+and entails <span class="math inline">p</span>. Let <span
+class="math inline">h\neq1_V</span> be an arrow from <span
+class="math inline">V</span> to <span class="math inline">U</span>. The
+proposition <span class="math inline">v:=\{1_U\}</span> is true at <span
+class="math inline">h</span>. Suppose that at some later arrow <span
+class="math inline">k\circ h</span> the proposition <span
+class="math inline">w</span> is true and <span
+class="math inline">v</span> is possible. Then <span
+class="math inline">k\circ h=1_V</span>, and some <span
+class="math inline">l</span> has <span class="math inline">l\circ
+k=1_U</span>. So <span class="math inline">k</span> has a right inverse
+<span class="math inline">h</span> and a left inverse <span
+class="math inline">l</span>; these are therefore equal, and <span
+class="math inline">h</span> is invertible, contrary to the condition.
+So at <span class="math inline">h</span> it is necessary that if <span
+class="math inline">v</span> is possible, <span
+class="math inline">w</span> is false: at <span
+class="math inline">h</span>, <span class="math inline">\neg w</span> is
+ND-necessary, that is, <span class="math inline">w</span> is not
+ND-possible. Hence <span class="math inline">w</span> is ND-possible
+only at <span class="math inline">1_V</span>, where <span
+class="math inline">p</span> is true, and <span
+class="math inline">w</span> witnesses that <span
+class="math inline">p</span> is two-hat necessary. So at each such
+object every truth is two-hat necessary.</p>
+<p><em>General argument
+<code>arguments/two-hat-necessity-trivial-isomorphisms</code>. It
+requires that At the evaluation object, and at the target of every arrow
+out of it, the singleton of the identity arrow is in the domain. Here:
+The singleton of the identity arrow at any object is in the domain, the
+model being full. It requires that Out of every object reachable from
+the evaluation point, the identity is the only invertible arrow. Here:
+The only arrows are the identities and <span
+class="math inline">f:W_0\to W_1</span>, which has no inverse. By Claude
+Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3 id="fails-nd-type-t.">Fails ND (type t).</h3>
 <p>Let <span class="math inline">k</span> out of the evaluation object
 have no retraction. The propositions <span
@@ -1577,6 +1656,9 @@ types) does not imply BF.</p>
 <ul>
 <li><strong>Dorr 11 Oct</strong> — Cian Dorr, suggestion of 11 October
 2026, in conversation with Claude Opus 5.5 (Anthropic).</li>
+<li><strong>Astra via Kodsi, 24 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Finite entrances and individual infinity, 24
+December 2026 (the version with infinitely many new individuals).</li>
 </ul>
 <p class="cert">
 Record:

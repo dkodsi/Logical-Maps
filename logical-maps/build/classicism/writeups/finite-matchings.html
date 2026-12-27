@@ -1,0 +1,601 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finite matchings</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Finite matchings</h1></header><p>Every rigid relation can be finite even though an inextensible
+relation is infinite. The main case here adds Boolean Completeness at
+the starting point and Weakly Inextensible Comprehension throughout. The
+construction uses the mate test from <a
+href="return-settled-unpaired.html">the return with unpaired points</a>
+and the cancellation equations from <a
+href="equivariant-pairs-with-cancellable-entrances.html">cancellable
+entrances</a>.</p>
+<ul>
+<li>Use only the matched sites and the entrance letters. At every site
+we have Finite Weak Rigidity and Weakly Inextensible Comprehension.
+Finite Inextensibility fails.</li>
+<li>Add the unrestricted sites and the ordinary level. At the infinite
+unrestricted site on that level we have Boolean Completeness, necessary
+Finite Rigidity and necessary Weakly Inextensible Comprehension. Finite
+Inextensibility fails there.</li>
+<li>At the singleton unrestricted site on the same level, we also have
+Weak Rigid Comprehension. Finite Inextensibility fails at an accessible
+site.</li>
+</ul>
+<p>The arguments use ZFC. Paths are written in travel order.</p>
+<h2 id="sites-and-moves">Sites and moves</h2>
+<p>At site <span class="math inline">B_n</span> the individuals consist
+of a countably infinite set of unpaired points including a distinguished
+point s, and n disjoint pairs, for each natural n. There are two further
+sites in the second model. A has countably infinitely many unpaired
+points including s and C has just s. Write <span
+class="math inline">x\sim y</span> when the two are mates.</p>
+<p>In the first model a move between matched sites is any function
+fixing s that reflects mating, so <span class="math inline">f(x)\sim
+f(y)</span> implies <span class="math inline">x\sim y</span>. Call these
+moves restricted. In the second model keep them and also allow a free
+move for every function fixing s, between any two sites. The two kinds
+of move between matched sites are distinguished even if their functions
+agree. A composite is free if either factor is free and restricted
+otherwise. Identities at the B sites are restricted, and those at A and
+C are free. These are category laws. In particular no factorization of a
+restricted move goes through A or C. At each site the symmetry group
+consists of permutations fixing s and preserving the matching, using the
+identity kind of move there.</p>
+<p>Independently use the following levels. D has the mandatory return R
+and entrance letters <span class="math inline">H_i</span> for natural i
+with <span class="math inline">H_iR=1</span> in travel order. In the
+second model add a level O with mandatory arrows j from O to D and r
+from D to O. Impose <span class="math inline">jr=1,\qquad
+jH_i=jR=j.</span></p>
+<p>Thus from O the only level records are identity and j. From D a path
+using r retains the reduced string before the first r, then r and
+optionally j according to endpoint. A string staying at D reduces by
+cancelling <span class="math inline">H_iR</span>. These descriptions
+follow by scanning from the left, and are invariant under the equations.
+In particular a D path using r is distinguishable from one staying at D.
+Base moves commute with level arrows. Levels do nothing to
+individuals.</p>
+<h2 id="the-interpretation">The interpretation</h2>
+<p>Use a tree of unreduced level paths starting at the given level. A
+broad subtree contains the empty path, is prefix closed, and at each
+retained node contains every mandatory child and all but finitely many
+available entrance children. Use one tree for all base moves, including
+every destination. Finite intersections and retained continuations are
+broad.</p>
+<p>Inductively a raw relation has a row at each base move f and level
+path w, consisting of any set of whole local argument tuples. The empty
+tuple gives the scalar case. Rows depend only on the reduced level
+record. For one finite set S of source individuals the rows at moves of
+the same kind to the same target depend only on f restricted to S. Also,
+postcomposing by a target symmetry carries the row to its direct image
+under that symmetry on arguments. Identify tables agreeing on every base
+move throughout some broad tree. Application takes the current row. A
+residual table precomposes paths by the moves already made. It is pinned
+by the image of S, and changing representatives leaves equal residual
+classes throughout a broad tree, simultaneously for every base move. All
+mandatory moves act on classes. In particular symmetries are
+bijections.</p>
+<p>Term evaluation uses representatives for the finite parameter tuple.
+At each row evaluate on their residual classes with quantification and
+abstraction ranging over the whole local domains. Relational constants
+can be top and individual constants s. When starting with a transported
+parameter, its whole class at the new level is the residual of the
+chosen representative. An abstract records the resulting extensions. The
+union of the parameter pins works because moves agreeing there have
+identical whole residuals by postcomposition. Equivariance follows by
+relabelling all bound arguments by the target bijection. The path
+equations hold for whole residuals. Changes of representatives give
+identical parameter classes throughout a common broad tree,
+independently of all new bound arguments. Application uses the
+corresponding sections of the function table at the transported
+arguments. Restarting these computations at a path gives the computation
+on the residuals, by associativity, using the computed tables as
+representatives. This proves substitution and both conversions.</p>
+<p>Current supports give enough predicates to separate values. For a set
+U invariant under symmetries fixing a finite S, take its translates at
+endomorphisms agreeing on S with a symmetry π and of identity kind, with
+level record identity. Use the empty row elsewhere. The row <span
+class="math inline">\pi[U]</span> is independent of the extension π.
+This applies to singletons using the tuple pin, and to any current
+extension using its own pin. Hence identity is whole equality.
+H-equivalent matrices give identical abstractions by evaluation on every
+residual assignment. This verifies C. Necessity tests truth on all moves
+throughout one broad tree, and entailment tests whole-row inclusion
+there. External and Frege finiteness agree. Each finite size is counted
+by the corresponding successor iterate, using singleton rows and finite
+unions. Conversely the set of standard iterates is invariant and hence
+an admitted inductive test.</p>
+<h2 id="comprehension-and-the-infinite-example">Comprehension and the
+infinite example</h2>
+<p>At every site and level take the supported representative of U just
+described. Enlarge S first to include s and <strong>all</strong> paired
+points at that site. If a test Z necessarily accepts every current
+member separately, consider a nonempty row of this representative at f
+agreeing with π on S. Its level record is identity. For a member <span
+class="math inline">\pi a</span> of that row take a finite pin T of a
+including S. A permutation h fixing S moves the part of T outside S away
+from the finite pin of Z. This is possible because those points are all
+unpaired. At C there is nothing to move.</p>
+<p>Construct a move d of the identity kind agreeing with f on the pin of
+Z and on S, and taking h(x) to π(x) for x in T. Outside the
+prescriptions use s. The prescriptions fit, and every newly prescribed
+output off S is unpaired, so the restricted case is legal too. Now ha
+belongs to U. The mandatory empty level path for d gives acceptance of
+<span class="math inline">d(ha)=\pi a</span>. Its Z row is precisely the
+one in question. This proves Weakly Inextensible Comprehension, also at
+every residual. Having only finitely many pairs at each site is
+essential to this argument.</p>
+<p>At any infinite site choose a point u distinct from s. Use the
+property X with the following row at f, independently of level. If f(u)
+differs from s, take all unpaired points at the destination. Otherwise
+take the empty set. This is pinned by u and equivariant. At every
+residual the property is either permanently empty or the same
+prescription with the new value of u. In the second case take a fresh
+unpaired x outside the pin of a proposed tester Z and away from s and
+the parameter. It belongs to X now. On the one broad tree witnessing
+necessary acceptance of x, at any move with <span
+class="math inline">f(u)\ne s</span>, change the image of x to any
+desired unpaired point. This costs no change of kind or Z row and
+preserves every restriction. Thus every active row passes throughout the
+tree. This proves inextensibility, and the starting extension is
+infinite. In particular <span class="math inline">O,C</span> can access
+such a failure at <span class="math inline">O,A</span>.</p>
+<h2 id="a-finite-pin-for-all-members-at-once">A finite pin for all
+members at once</h2>
+<p>At <span class="math inline">B_n</span> let P be weakly rigid with
+current extension U. Fix a finite pin S of its representative including
+s and the n pairs. We show that each a in U has a representative pinned
+by S. Let x be any point outside S, hence unpaired. Embed <span
+class="math inline">B_n</span> in <span
+class="math inline">B_{n+1}</span> by a restricted move f retaining all
+old pairs and all points except x, sending x to b in the extra pair
+<span class="math inline">b,b&#39;</span>. Write d for the move on the
+larger site changing b alone to s. We claim <span
+class="math inline">d(fa)=fa</span>.</p>
+<p>Choose an unpaired z outside S distinct from x. Make the following
+test, pinned by z, at all level records. At a restricted k sending z to
+a paired point, accept exactly those tuples fixed by changing its mate
+alone to s. At every other move accept everything. This prescription is
+equivariant. It necessarily accepts every original tuple. Since z is
+unpaired, no restricted image can contain the mate of k(z).
+Postcomposing with that change leaves k literally unchanged, also when
+applied after any level path. Hence P entails the test by weak
+inextensibility.</p>
+<p>For the decisive comparison choose a second restricted map k agreeing
+with f on S but sending z to <span class="math inline">b&#39;</span> and
+all other points outside S and z to s. Its current P row agrees with the
+f row. By weak persistence the latter contains fa. The test at k
+therefore gives the claim. This is why a new pair is needed after S is
+fixed.</p>
+<p>Retract <span class="math inline">B_{n+1}</span> to <span
+class="math inline">B_n</span> by returning b to x and <span
+class="math inline">b&#39;</span> to s, fixing the old points. The claim
+shows a is fixed by changing x alone to s. Compose these deletions for
+the finitely many points outside S in an original pin of a. The new
+representative is pinned by S as required.</p>
+<h2 id="finiteness">Finiteness</h2>
+<p><strong>Cancellable entrance test.</strong> This works also for <a
+href="equivariant-pairs-with-cancellable-entrances.html">paired
+sites</a> and <a href="reversible-markers.html">reversible markers</a>.
+Fix representatives of a relation and its member tuples. Suppose
+infinitely many distinct direct entrances <span
+class="math inline">H_i</span> exhibit tuples <span
+class="math inline">b_i</span> in the transported relation with pairwise
+distinct images under the mandatory return <span
+class="math inline">R</span>. Suppose an admitted tester omits <span
+class="math inline">b_i</span> there and meets two conditions.</p>
+<ul>
+<li>Any rejection along a path occurs on a reduced entrance <span
+class="math inline">H_i</span> for one of these indices, so the path
+actually used that entrance.</li>
+<li>For each original member <span class="math inline">a</span>,
+rejection on such a path implies <span
+class="math inline">a=Rb_i</span>. It suffices to show this on one
+representative per <span class="math inline">a</span>.</li>
+</ul>
+<p>Then the relation is not weakly inextensible. For each <span
+class="math inline">a</span> prune its one possible offending index, if
+any, at <strong>every</strong> node. This still gives a broad tree.
+Cancellation introduces no new entrance, so <span
+class="math inline">a</span> necessarily passes. Yet every broad tree
+retains a direct omission. This uses no single entrance as a map on
+equivalence classes.</p>
+<p>For weakly rigid relations with infinite current extension choose
+countably many distinct members. For each choose a previously unused
+entrance where its representative still belongs, possible by weak
+persistence. These lifts <span class="math inline">b_i</span> have the
+original members as their return images. What remains is to admit the
+tester.</p>
+<p>At <span class="math inline">D,B_n</span> take representatives with
+the common pin <span class="math inline">S</span> proved above. Their
+lifts are still pinned by <span class="math inline">S</span>, since
+level and base moves commute. Use a full tester except at paths staying
+at <span class="math inline">D</span> reducing to <span
+class="math inline">H_i</span>, with base endomorphism of identity kind
+agreeing on <span class="math inline">S</span> with a symmetry <span
+class="math inline">\pi</span>. There omit <span class="math inline">\pi
+b_i</span>. This is equivariant and pinned by <span
+class="math inline">S</span>. For an original member <span
+class="math inline">a</span>, using its <span
+class="math inline">S</span>-pinned representative, the transported
+tuple there is the <span class="math inline">\pi</span>-image of its
+<span class="math inline">H_i</span> value. A hit therefore gives <span
+class="math inline">a=Rb_i</span> by applying the inverse and the
+return. The test proves Finite Weak Rigidity at every <span
+class="math inline">D,B_n</span>.</p>
+<p>In the first model this already gives the necessary assertion. In the
+second, every site and level admits a mandatory move to some <span
+class="math inline">D,B_n</span> with a mandatory left inverse. At a
+free site embed the unpaired individuals among unpaired individuals of
+<span class="math inline">B_0</span>, with a free retraction. Use j with
+return r when starting at O. A rigid relation stays rigid at the chosen
+destination, and hence has finite extension there. Weak inextensibility
+there applied to the finite union of the haecceities of those members
+bounds its extension on the way back by the images of that finite set.
+The return recovers the original relation. This proves necessary Finite
+Rigidity throughout the second model.</p>
+<h2 id="boolean-completeness-at-oa-and-oc">Boolean Completeness at <span
+class="math inline">O,A</span> and <span
+class="math inline">O,C</span></h2>
+<p>Every row from level O can be tested on a mandatory path, since the
+level record is identity or j. For a family of relations with current
+extension U pinned by S including s, at row <span
+class="math inline">(f,w)</span> take the union of the rows <span
+class="math inline">(g,w)</span> of members of U over all g agreeing
+with f on S with the same target. It is pinned and equivariant and gives
+an upper bound.</p>
+<p>Given another upper bound Z, take a contributor from a member a with
+finite pin T and a map g. Move T outside S away from the pin of Z by a
+permutation h fixing S. Then ha is a member. Take a map d agreeing with
+f on S and on the pin of Z, sending h(x) to g(x) on T. Such a map is
+free because its source is A or C. In particular its prescribed images
+may include both ends of a pair. The contribution lies in the row of ha
+at <span class="math inline">(d,w)</span>, hence in the Z row at <span
+class="math inline">(f,w)</span>. This proves leastness. Complementation
+gives meets as well.</p>
+<p>At <span class="math inline">O,C</span> there is only one base move
+to any particular site. For any actual extension use at each row the
+direct images of its members under that move and the level record. These
+images are fixed by destination symmetries. The table is weakly
+persistent. A test necessarily accepting each member passes on all their
+images by the mandatory representatives of the two level records. This
+proves Weak Rigid Comprehension there. It does not make this table
+inextensible at later sites.</p>
+<p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December
+2026.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

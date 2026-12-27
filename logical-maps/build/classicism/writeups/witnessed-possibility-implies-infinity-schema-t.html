@@ -338,13 +338,17 @@ class="math inline">A_j^b</span>, <span class="math inline">L_j</span>,
 <span class="math inline">E_j^b</span> and <span
 class="math inline">E_j</span> of type <span
 class="math inline">tt</span>:</p>
-<p><span class="math display">A_0^1:=\lambda p.\,p,\qquad
-A_{j+1}^1:=\lambda p.\,p\land\Diamond A_j^0(p),\qquad
+<p><span class="math display">
+A_0^1:=\lambda p.\,p,\qquad A_{j+1}^1:=\lambda p.\,p\land\Diamond
+A_j^0(p),\qquad
 A_0^0:=\lambda p.\,\neg p,\qquad A_{j+1}^0:=\lambda p.\,\neg
-p\land\Diamond A_j^1(p),</span> <span class="math display">L_j:=\lambda
-p.\,A_j^0(p)\lor A_j^1(p),</span> <span
-class="math display">E_j^b:=\lambda p.\,A_j^b(p)\land\neg
-L_{j+1}(p),\qquad E_j:=\lambda p.\,E_j^0(p)\lor E_j^1(p).</span></p>
+p\land\Diamond A_j^1(p),
+</span> <span class="math display">
+L_j:=\lambda p.\,A_j^0(p)\lor A_j^1(p),
+</span> <span class="math display">
+E_j^b:=\lambda p.\,A_j^b(p)\land\neg L_{j+1}(p),\qquad E_j:=\lambda
+p.\,E_j^0(p)\lor E_j^1(p).
+</span></p>
 <p>Say that <span class="math inline">p</span> has <em>truth value</em>
 <span class="math inline">1</span> if <span class="math inline">p</span>
 is true and <span class="math inline">0</span> if it is false. Read

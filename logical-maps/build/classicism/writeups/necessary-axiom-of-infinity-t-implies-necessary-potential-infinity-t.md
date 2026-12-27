@@ -12,7 +12,7 @@
 
 ## Proof
 
-The derivation of Potential Infinity from the Axiom of Infinity at type $t$ ([[axiom-of-infinity-t-implies-potential-infinity-t]]) is in C, so its conclusion follows necessarily from its premise: necessitate it and apply K.
+The necessitated version of [[axiom-of-infinity-t-implies-potential-infinity-t]].
 
 ## Notes
 

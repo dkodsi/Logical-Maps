@@ -292,25 +292,28 @@ claimed.</p>
 variable</h2>
 <p>Use the finite utility chart supplied by Rich Outcomes and let <span
 class="math inline">L</span> have density</p>
-<p><span
-class="math display">f(t)=\frac{1}{2\sqrt{\pi}}t^{-3/2}e^{-1/(4t)},\qquad
-t&gt;0.</span></p>
+<p><span class="math display">
+f(t)=\frac{1}{2\sqrt{\pi}}t^{-3/2}e^{-1/(4t)},\qquad t&gt;0.
+</span></p>
 <p>Its survival function is</p>
-<p><span class="math display">S_L(t)=
+<p><span class="math display">
+S_L(t)=
 \begin{cases}
 1,&amp;t\leq0,\\
 \operatorname{erf}\!\left(\dfrac{1}{2\sqrt t}\right),&amp;t&gt;0,
 \end{cases}
 \qquad
-\operatorname{erf}(x)=\frac{2}{\sqrt\pi}\int_0^x
-e^{-u^2}\,du.</span></p>
+\operatorname{erf}(x)=\frac{2}{\sqrt\pi}\int_0^x e^{-u^2}\,du.
+</span></p>
 <p>Substitution <span class="math inline">u=1/(2\sqrt t)</span> gives
 normalization and this survival formula. The same substitution gives,
 for <span class="math inline">s&gt;0</span>,</p>
-<p><span class="math display">E[e^{-sL}]
+<p><span class="math display">
+E[e^{-sL}]
 =\frac{2}{\sqrt\pi}\int_0^\infty
 e^{-u^2-s/(4u^2)}\,du
-=e^{-\sqrt s}.</span></p>
+=e^{-\sqrt s}.
+</span></p>
 <p>For completeness, write <span class="math inline">I(a)=\int_0^\infty
 e^{-u^2-a^2/u^2}\,du</span>. For <span
 class="math inline">a&gt;0</span>, differentiation under the integral
@@ -348,8 +351,10 @@ Independent Sum Preservation to each direction of <span
 class="math inline">W\sim0</span> yields</p>
 <p><span class="math display">W+L_2\sim L_2.</span></p>
 <p>Conditioning on the independent fair sign shows</p>
-<p><span class="math display">W+L_2\overset d=M_{1/2}(L_1+L_2,D)
-\overset d=M_{1/2}(4L,D).</span></p>
+<p><span class="math display">
+W+L_2\overset d=M_{1/2}(L_1+L_2,D)
+\overset d=M_{1/2}(4L,D).
+</span></p>
 <p>These are identities of laws, not identities of the fixed
 random-variable mixture lift. Stochastic Dominance entails Stochastic
 Equivalence by applying its weak clause in both directions when all

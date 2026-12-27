@@ -12,7 +12,7 @@
 
 ## Proof
 
-The argument of [[grz-implies-mckinsey]] uses nothing beyond C, so for each closed instance C proves the conditional from its premises to its conclusion. Necessitate that theorem and apply K with the boxed premises.
+The necessitated version of [[grz-implies-mckinsey]].
 
 ## Sources
 

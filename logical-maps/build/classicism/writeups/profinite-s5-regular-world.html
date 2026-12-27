@@ -402,21 +402,23 @@ for the fixed nonlogical signature Σ: every closed identity of its
 language not provable in C(Σ) is false.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Each member is a full action model cut down by support under a group
-<span class="math inline">G</span> that acts on it from outside its
-category. <span class="math inline">G</span> acts on the individuals at
-each object, and on the objects and arrows (in most members trivially),
-commuting with composition and with the arrows’ action on the
-individuals; so a symmetry changes no accessibility. <span
-class="math inline">G</span> then acts on the entities of the full
-action model, type by type, commuting with transport. An entity is
-supported by a set <span class="math inline">P</span> of support points
-if every member of <span class="math inline">G</span> that fixes <span
+<p>Each member is built from a full action model by cutting down its
+domains by support under a group <span class="math inline">G</span> that
+acts on it from outside its category. <span class="math inline">G</span>
+acts on the individuals at each object, and on the objects and arrows
+(in most members trivially), commuting with composition and with the
+arrows’ action on the individuals; so a symmetry changes no
+accessibility. <span class="math inline">G</span> then acts on the
+entities of the full action model, type by type, commuting with
+transport. An entity is supported by a set <span
+class="math inline">P</span> of support points if every member of <span
+class="math inline">G</span> that fixes <span
 class="math inline">P</span> pointwise fixes it. The domains hold the
 entities with a small support (finite unless the member says otherwise),
 the support being required in some members only of an entity’s
 extensions at certain arrows, subject to any further restriction the
-member gives. Unlike the
+member gives. In a few members <span class="math inline">G</span>, or
+what counts as a small support, varies from object to object. Unlike the
 <a class="xref" data-xref="symmetric-ideally-full" href="../index.html#group/symmetric-ideally-full">symmetric
 ideally-full models</a>, where a symmetry <span
 class="math inline">g</span> is itself an arrow and sends a tagged tuple
@@ -578,6 +580,49 @@ algebras specified in the write-up profinite-s5-boolean-algebras. Here:
 The worlds are the fixed points, the regular orbit and the Stone spaces.
 By OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi,
 2026-11-26.</em></p>
+<h3 id="fails-countable-boolean-completeness-type-t.">Fails Countable
+Boolean Completeness (type t).</h3>
+<p>Let <span class="math inline">F</span> be the property whose actual
+extension is <span class="math inline">\{p_0,p_1,\dots\}</span>. The
+relation given with it maps its instances one to one into the numerals,
+so <span class="math inline">F</span> is countable. Let <span
+class="math inline">z</span> be any upper bound of <span
+class="math inline">F</span>, that is, a proposition entailed by every
+<span class="math inline">p_n</span>, and let <span
+class="math inline">r</span> be a proposition compatible with <span
+class="math inline">z</span> and incompatible with every <span
+class="math inline">p_n</span>. Then every <span
+class="math inline">p_n</span> entails <span
+class="math inline">z\wedge\neg r</span>, which is therefore an upper
+bound; and <span class="math inline">z</span> does not entail it, since
+<span class="math inline">z</span> is compatible with <span
+class="math inline">r</span>. So no upper bound is least.</p>
+<p><em>General argument
+<code>arguments/countable-family-without-join</code>. It requires that
+At the evaluation object there are pairwise distinct propositions <span
+class="math inline">p_0,p_1,\dots</span> such that every proposition
+there entailed by all of them is compatible with some proposition <span
+class="math inline">r</span> that is incompatible with each of them.
+Some property in the domain has <span
+class="math inline">\{p_0,p_1,\dots\}</span> as its actual extension,
+and some relation in the domain has as its actual extension a pairing of
+these propositions with numerals of some type, different propositions
+being paired with different numerals. (Where a model is obtained by
+compactness, this is asked of the models it is obtained from: no
+constant of Σ occurs in the principle.) Here: Let <span
+class="math inline">p_n</span> be true at the worlds whose sequence
+begins with exactly <span class="math inline">2n</span> zeros, and false
+elsewhere. A proposition <span class="math inline">z</span> entailed by
+every <span class="math inline">p_n</span> depends on finitely many
+digits, say the first <span class="math inline">m</span>, so it is true
+at all of these whose sequence begins with <span
+class="math inline">m</span> zeros. Let <span
+class="math inline">r</span> be true at those whose sequence begins with
+exactly <span class="math inline">2m+1</span> zeros. Any set of tuples
+may be the actual extension of an admitted entity here, so the property
+and the pairing with numerals are in the domain. By GPT-6.3 Astra
+(OpenAI), prompted by Daniel Kodsi; this formulation, Claude Opus 5.6
+(Anthropic), prompted by Cian Dorr, 2026-12-26.</em></p>
 <h3
 id="fails-witnessed-possibility-separated-structure-independence-signature-σ-maximalism-signature-σ.">Fails
 Witnessed Possibility, Separated Structure, Independence (signature Σ),

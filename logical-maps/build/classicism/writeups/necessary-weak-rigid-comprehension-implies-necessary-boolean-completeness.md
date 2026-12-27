@@ -12,7 +12,7 @@
 
 ## Proof
 
-The boxed form of [[weak-rigid-comprehension-r-implies-boolean-completeness-r]]. Its proof derives each instance of the conclusion in C from finitely many instances of the premises; necessitate the conditional and apply K.
+The necessitated version of [[weak-rigid-comprehension-r-implies-boolean-completeness-r]].
 
 ## Sources
 

@@ -13,7 +13,7 @@
 
 ## Proof
 
-The boxed form of [[vicinity-and-truths-are-nd-necessary-imply-actuality]]. Its proof derives each instance of the conclusion in C from finitely many instances of the premises; necessitate the conditional and apply K.
+The necessitated version of [[vicinity-and-truths-are-nd-necessary-imply-actuality]].
 
 ## Revisions
 
