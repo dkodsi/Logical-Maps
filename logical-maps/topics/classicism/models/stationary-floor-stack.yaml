@@ -1,3 +1,4 @@
+# The version `partition` was a model of its own, `the-partition-valued-stationary-floor`, until 27 December 2026.
 id: stationary-floor-stack
 name: A stationary floor under reduced-power layers
 group: reduced-power-stacks
@@ -19,17 +20,34 @@ parameters:
         text: >-
           All such entities are admitted. Individual constants denote one fixed individual and relational
           constants denote top.
+      partition:
+        label: values in a Boolean algebra
+        text: >-
+          In this version there are only countably many individuals, and extensions are not sets. Fix
+          an uncountable set $I$, and let $B$ be the complete Boolean algebra of the forcing that adds, by countable
+          approximations, a partition of $I$ and, by finite approximations, a Cohen real for each cell of it.
+          An extension is a function from tuples to $B$, and truth is computed
+          in $B$; identity takes only the values 0 and 1. Otherwise entities, moves and the comparison of forecasts are as described.
+          An entity is admitted when it has a countable support under the permutations
+          of $I$ ([[external-support]]). Individual constants denote one fixed individual and relational constants top.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   recorded_by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
   checked_by:
     - OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the version with values in a
+      Boolean algebra, 25 December 2026
   date: '2026-12-24'
 sources:
   - OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A partition-valued stationary floor, 25 December
+    2026.
 source_names:
   - Codex via Kodsi, 24 Dec
+  - Astra via Kodsi, 25 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -40,6 +58,12 @@ purpose: >-
   but Weakly Rigid Comprehension holds at the floor, where every entrance looks the same, so infinite
   rigid relations exist there. With all extensions admitted Modal Well-Ordering holds, and with countable
   supports Relational Choice fails.
+
+
+  In the version with extensions in a Boolean algebra the forcing gives the same Cohen real to many indices. No property of numbers can then be matched with a unique
+  proposition or code, so Analytic Necessitism holds because there is no real number structure. Atomlessness
+  is necessary as well, while countable supports leave enough entities for the omission argument that makes Finite
+  Inextensibility necessary.
 definition: >-
   There is a [[core-and-stages|stage]] for each depth 0, 1, 2, …, and one uncountable set of individuals,
   the same at every stage and unaffected by all moves. A relational entity at depth 0 is a sequence $(E_0,E_1,\dots)$
@@ -64,8 +88,38 @@ meets:
     inextensible relations are finite there, by the omission of one tuple at each entrance of the forecast,
     as in [[forecast-floor-cofinite-full]].
   pure-named-constant: Every relational constant denotes the top element of its type.
+  layers-with-returns: >-
+    From depth $d+1$ the return leads to depth $d$ and undoes the entrance. At positive depths the forecast has an independent
+    value at each entrance.
+  sets-as-extensions:
+    when: {extensions: [supported, full]}
+    text: By definition.
+  split-proposition:
+    when: {extensions: partition}
+    text: >-
+      Take the proposition whose value is 1 at the stages of even depth and 0 at the others, whatever moves
+      have led there. It has empty support. From every stage a further entrance changes the parity of the
+      depth.
+  countable-family-without-join-somewhere:
+    when: {extensions: partition}
+    text: >-
+      At depth 1 divide the entrances into infinitely many infinite sets $D_0,D_1,\dots$, and let $p_k$
+      have value one after the single entrances numbered in $D_k$ and value zero elsewhere, with a false
+      predecessor. If $z$ is entailed by every $p_k$, let $d_k$ be the least number in $D_k$ from which
+      on $z$ has value one after every single entrance in $D_k$, and let $r$ have value one after those
+      numbered $d_0,d_1,\dots$. It is compatible with $z$, and incompatible with each $p_k$, with which
+      it shares only one entrance. These propositions take only the values zero and one and have the support
+      of $z$, or none.
+  nested-futures-everywhere:
+    when: {extensions: partition}
+    text: >-
+      At depth $d$ the worlds seen belong to the layers $d,d-1,\dots,1$ and, after $d$ returns, to the floor
+      and what lies beyond it. A proposition necessary at a world in one of these layers has value 1 at
+      almost all worlds in it and in all the later ones, and from anywhere beyond the floor one can return
+      to it.
 arguments:
   - id: cofinite-forecasts-can-be-divided
+    when: {extensions: [supported, full]}
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
     date: '2026-12-26'
     choice: uses
@@ -80,35 +134,26 @@ arguments:
       are infinitely many. Divide them into two infinite sets and restrict $q$ to the sequences beginning
       in each. This gives two possible propositions that exclude each other. So no atom entails the proposition
       chosen.
-  - id: shared-construction
+  - id: stationary-floor
+    when: {extensions: [supported, full]}
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: stationary-floor-stack
     holds:
-      - necessary-finite-inextensibility-r
-      - necessary-axiom-of-infinity-t
-      - necessary-axiom-of-infinity-e
       - weak-rigid-comprehension-r
       - atomicity-r
-      - necessity-of-second-order-analysis
       - necessity-of-arithmetic
-      - necessary-modal-dot-three
-      - modal-five
-      - necessary-strong-actuality
-      - necessary-intensional-choice-r
-      - necessary-truth-implies-two-hat-necessity
     fails:
       - necessary-countable-boolean-completeness-t
       - finite-weak-rigidity-r
-      - mckinsey
-      - necessary-irrecoverability
-      - analytic-necessitism
-      - two-hat-implies-nd-necessity
     text: >-
-      Entrances out of the floor give uniform lifts. Positive layers can test different omitted instances
-      at different numerical entrances, and exact returns identify the originals. This permits a weakly
-      rigid spelling at the floor while bounding inextensible extensions throughout.
+      *Weak Rigid Comprehension*: given a set $S$ of tuples at the floor, let a relation have as its extension at each depth
+      the images there of the members of $S$. Every entrance from the floor treats an entity in the same way, so a property that necessarily holds of
+      each member of $S$ holds of all these images; so the relation is weakly rigid. With $S$ infinite this refutes *Finite Weak Rigidity*.
+      *Atomicity*: at the floor entailment is inclusion at every depth, so an entity with one tuple at one depth is an atom.
+      *Countable Boolean Completeness* fails at depth 1: divide the entrances into infinitely many infinite sets, and take for each the proposition true after just
+      the single entrances in it. From any upper bound one can remove one entrance of each set.
   - id: case-full
     when:
       extensions: full
@@ -138,3 +183,50 @@ arguments:
       outside it, and let $F$ be the property that has these two as its only instances now and has none
       after any move. A permutation that exchanges them and fixes the support fixes $F$ and the choosing
       relation, but not the individual chosen.
+  - id: repeated-real-labels
+    when: {extensions: partition}
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - analytic-necessitism
+      - necessary-finite-rigidity-r
+      - necessary-atomlessness
+      - necessary-vicinity
+    fails:
+      - tame-rigidity-r
+    writeup: the-partition-valued-stationary-floor
+    text: >-
+      *Analytic Necessitism* holds because there are no real number structures. Such a structure would have a countable support. Take
+      an index $i$ in a cell of the partition that avoids it, and the set of those numbers of the structure at which the Cohen real of that cell has a one. A real
+      of the structure would code this set. But the forcing makes $i$ equivalent to indices outside the support of that real, so an exchange of
+      indices would leave the real unchanged and yet change the set. *Atomlessness*: each nonzero value of a proposition
+      can be divided into two nonzero parts, and there are countably many values to divide. *Vicinity*: at any stage the proposition with value 1 there and 0 elsewhere is
+      true, and necessarily entails that a given truth is possible. *Tame Rigidity* fails: at the floor the property of being an individual is weakly
+      rigid, but after one entrance it is not weakly inextensible, since a property can omit a different individual after each
+      further entrance. The same kind of omission shows that infinite relations are not rigid.
+  - id: the-floor-is-recovered
+    when: {extensions: partition}
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-five
+    text: >-
+      From any stage one can go back to the floor by returns, and this gives exactly the entity one started
+      from. Whether a proposition is identical to top has value 0 or 1. So if a proposition of the floor
+      is possible it remains possible after every move.
+  - id: finiteness-in-the-algebra
+    when: {extensions: partition}
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-axiom-of-infinity-e
+    text: >-
+      There are infinitely many individuals at every stage, and moves do not affect them. At each depth
+      let $F$ be the property of properties of individuals whose value at $E$ is the Boolean value of
+      the statement that $E$ has finitely many instances. It has empty support. With value 1 it holds
+      of the empty property and is preserved by the addition of one instance, so it holds of every property
+      with finitely many instances in the sense of the Axiom of Infinity. Its value at the property of
+      being an individual is 0.

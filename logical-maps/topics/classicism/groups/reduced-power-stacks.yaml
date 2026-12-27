@@ -17,8 +17,7 @@ about: >-
   entrance. Each of the tuples then has the property necessarily, being omitted after negligibly many
   entrances, although after no entrance is the property universal; and the return says which old tuple a
   new one came from. In most of the models the same argument makes weakly rigid relations finite. It does
-  not in [[index-symmetric-stack-base]], [[stationary-floor-stack]],
-  [[the-partition-valued-stationary-floor]] and [[protected-shift-letters]].
+  not in [[index-symmetric-stack-base]], [[stationary-floor-stack]] and [[protected-shift-letters]].
 
 
   [[reduced-power-stack-with-cantor-loops]] adds a loop for each member of a group,
@@ -28,8 +27,8 @@ about: >-
   the entities at the floor have forecasts too; [[iterated-returns-with-finite-partitions]] limits how
   these may vary, and [[linear-atomic-stack]] and [[disagreeing-atomic-stacks]] (which has no floor) attach
   copies of the construction made inside other models of set theory, so that arithmetic is contingent. In
-  [[stationary-floor-stack]] all entrances from the floor look the same;
-  [[the-partition-valued-stationary-floor]] gives it extensions with values in a Boolean algebra. In
+  [[stationary-floor-stack]] all entrances from the floor look the same; one of its versions has
+  extensions with values in a Boolean algebra. In
   [[free-returns]] there are many returns, which agree after an entrance, and in
   [[protected-shift-letters]] a return does not quite undo an entrance.
 parameters: {}
@@ -43,7 +42,6 @@ order:
   - linear-atomic-stack
   - disagreeing-atomic-stacks
   - stationary-floor-stack
-  - the-partition-valued-stationary-floor
   - free-returns
   - protected-shift-letters
 conditions:
@@ -52,7 +50,64 @@ conditions:
       At the evaluation point a relation may omit one chosen tuple after each single entrance and hold
       of everything elsewhere. A tuple necessarily has it if the entrances after which that tuple is the
       one omitted are negligible.
+  - id: layers-with-returns
+    text: >-
+      The stages are numbered by depth. An entrance leads from each depth to the next, and a return from each positive depth
+      undoes it. At every positive depth an entity has an independent extension at each entrance, up to a negligible set of entrances. A relation may omit any one tuple
+      from any one of its extensions, and countably many omissions may be combined.
+  - id: sets-as-extensions
+    text: >-
+      Extensions are sets of tuples, and truth is two-valued. Every such entity is admitted, or every one with a
+      countable support under the permutations of the individuals.
 arguments:
+  - id: omission-on-return
+    requires:
+      - layers-with-returns
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    holds:
+      - necessary-finite-inextensibility-r
+    writeup: stationary-floor-stack
+    text: >-
+      Let $F$ be inextensible at some positive depth, and let $E$ be its extension there. After almost every entrance, every member of $E$ is what some instance
+      of $F$ there returns to; otherwise a relation that omits one such member after the return, and holds of everything
+      elsewhere, would necessarily hold of every instance of $F$ without being entailed by it. If $E$ were infinite, choose for the
+      entrances $n$ instances $b_n$ that return to different members of $E$, and let a relation omit just $b_n$ after the entrance $n$. Any given tuple is omitted
+      after at most one entrance, but $F$ does not entail the relation. So $E$ is finite. At depth 0, where the entrances may all look the same, the first step shows that every
+      instance of an inextensible relation is what one of its finitely many instances at depth 1 returns to.
+  - id: ordinary-layers
+    requires:
+      - layers-with-returns
+      - sets-as-extensions
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    holds:
+      - modal-five
+      - necessary-axiom-of-infinity-e
+      - necessary-axiom-of-infinity-t
+      - necessary-intensional-choice-r
+      - necessary-modal-dot-three
+      - necessary-strong-actuality
+      - necessary-truth-implies-two-hat-necessity
+      - necessity-of-second-order-analysis
+    fails:
+      - analytic-necessitism
+      - mckinsey
+      - necessary-irrecoverability
+      - two-hat-implies-nd-necessity
+    writeup: stationary-floor-stack
+    text: >-
+      *5*: from any stage reached from depth 0 one can return to it, and find every entity as it was. *.3*: of two worlds, take the one reached after
+      fewer returns; what is necessary there is still so after its entrances are undone, and hence at the other. *Strong Actuality*: let $a$ be true at the
+      present stage alone. After any move it is $\bot$, or true at just one later world, reached by returns, so no proposition divides it. It also
+      witnesses that any truth is two-hat necessary; and at depth 0 it is always possible and never necessary, which refutes *McKinsey*, and it is not
+      ND-necessary. *Irrecoverability* fails at depth 1 for the proposition true at depth 1 alone: it can be lost and regained by returning and entering again, while whatever was true of the present
+      stage alone is lost for good. *Intensional Choice*: choose one instance at each of the countably many worlds; the
+      supports of these have a countable union. *Infinity*: there are infinitely many individuals, and infinitely many propositions, depending on the depths at which they are true. *Second-order analysis*: a real number structure has
+      a countable support, which fixes its numbers, and so its reals, and all relations between them; so it is a standard one. Since inextensible relations
+      are finite, no such structure is rigid, which refutes *Analytic Necessitism*.
   - id: single-omission
     members:
       - linear-atomic-stack

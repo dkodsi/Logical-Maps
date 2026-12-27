@@ -84,6 +84,10 @@ meets:
       The empty sequence and each return are tested individually, and the entrances through the ultrafilter.
       In the version with supports, every tuple has a countable support.
   pure-named-constant: Every relational constant denotes the top element of its type.
+  layers-with-returns: >-
+    From depth $d+1$ the return leads to depth $d$ and undoes the entrance. At every depth the forecast has an independent
+    value at each entrance.
+  sets-as-extensions: By definition.
   countable-family-without-join: >-
     Let $p_k$ be true exactly after $k+2$ successive entrances. Let $z$ be entailed by every $p_k$. For
     each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered $n$, $z$ is true
@@ -109,32 +113,21 @@ meets:
     undone by a return. In the versions with supports, an entity with one tuple at one exact world has
     the support of that tuple.
 arguments:
-  - id: shared-construction
+  - id: varying-floor
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
     writeup: forecast-floor-stack
     holds:
-      - necessary-finite-inextensibility-r
-      - necessary-axiom-of-infinity-t
-      - necessary-axiom-of-infinity-e
       - necessary-finite-weak-rigidity-r
-      - necessity-of-second-order-analysis
-      - necessary-modal-dot-three
-      - modal-five
-      - necessary-strong-actuality
-      - necessary-truth-implies-two-hat-necessity
-      - necessary-intensional-choice-r
     fails:
       - countable-boolean-completeness-t
-      - mckinsey
-      - necessary-irrecoverability
-      - analytic-necessitism
-      - two-hat-implies-nd-necessity
     text: >-
-      A return undoes each generic step. An infinite family permits varying omissions on the first forecast,
-      even at depth zero. Returning a purportedly omitted argument identifies its original value. The
-      column filter determines whether a choice of one occupied coordinate on each branch gives an atom.
+      *Finite Weak Rigidity*: let distinct $x_0,x_1,\dots$ be instances of a weakly rigid relation. After the entrance $n$ let a relation omit the
+      image of $x_k$, for the greatest $k\le n$ such that $x_0,\dots,x_k$ are all instances after that entrance, and let it hold of
+      everything elsewhere. Since the return identifies the omitted entity, any given entity is omitted after negligibly many entrances. *Countable Boolean Completeness*: for each $k$
+      take the proposition true after just the sequences of $k+1$ entrances. From any upper bound one can remove, after the entrance $n$, the sequences
+      of a length that grows with $n$.
   - id: case-cofinite-full-cofinite-supported
     when:
       table:
