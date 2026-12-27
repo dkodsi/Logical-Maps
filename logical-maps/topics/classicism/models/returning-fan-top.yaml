@@ -111,6 +111,12 @@ meets:
     $z_sf_{r,0}=z_rf$, every transport has it; a proposition true at $z_s$ for $s$ in some clopen set
     and false at the others lacks it. The property holds of everything at the other arrows, and one exceptional
     $n$ is allowed.
+  isolated-occurrences: >-
+    By the second condition on entities, wherever an entity at $R$ holds of some tuple at an arrow whose path
+    passes through some $z_rf$, it holds of the same tuple when that step is replaced by $f_{r,n}$ for large
+    $n$. So an entity other than $\bot$ holds of some tuple at an arrow $w$ whose path contains no $z_r$. The entity
+    holding of that tuple at $w$ alone meets both conditions, and for any arrow $h$ from $R$ there is at most
+    one $k$ with $kh=w$.
 arguments:
   - id: shared-construction
     by: OpenAI Codex, prompted by Daniel Kodsi
@@ -118,7 +124,6 @@ arguments:
     choice: uses
     writeup: returning-fan
     holds:
-      - strong-atomicity-r
       - necessary-vanishing-actuality
       - modal-well-ordering-r
       - necessary-axiom-of-infinity-t
@@ -126,21 +131,6 @@ arguments:
       - necessary-atomicity-t
       - necessary-atoms-are-self-atoms-t
     text: >-
-      Strong Atomicity holds at $R$. By the second condition on entities, wherever an entity at $R$
-
-      holds of some tuple at an arrow whose path passes through some $z_rf$, it holds of the same
-
-      tuple when that step is replaced by $f_{r,n}$ for large $n$. So a nonempty entity holds of some
-
-      tuple at an arrow $w$ whose path contains no $z_r$. The entity holding of that tuple at $w$
-
-      alone meets both conditions. It is an atom, and a strong one, since for any arrow $h$ from $R$
-
-      there is at most one $k$ with $kh=w$, so its transport along $h$ is empty or again a single
-
-      tuple at a single arrow.
-
-
       The proposition true at the identity alone is admitted at both objects, which gives □Vanishing
 
       Actuality. For Modal Well-Ordering, choose a well-order of each domain of $R$ and of $S$ and

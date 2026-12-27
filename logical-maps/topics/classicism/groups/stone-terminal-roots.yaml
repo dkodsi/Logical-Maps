@@ -106,6 +106,14 @@ parameters:
           old model and its successors, each entered by the identity on individuals; the locally constant
           section then consists of whole old entities.
         brief: Cantor space, indexing copies of an old model instead of terminals.
+      supported:
+        text: >-
+          The algebra is $L$, the finitely supported product of all small presentations of the Boolean algebras
+          that are complete for supported families; the Stone space is the external one. The symmetries are the
+          independent exchanges of pairs described below. For each finite set $F$ of pairs, all presentations
+          symmetric under the exchanges that leave $F$ alone are used, with a copy for each element of
+          $(C_2)^F$, as in the write-up of [[supported-stone-pairs]].
+        brief: The factors symmetric under independent exchanges of pairs, a finite set of pairs apart.
   terminals:
     text: What each terminal carries, and how root individuals reach it.
     values:
@@ -178,6 +186,14 @@ parameters:
         The loops form the product of countably many two-element groups. The entire table of extensions at the root for any
         one relation depends on a finite prefix of the loop. Every entrance absorbs the loops, which act
         trivially on the root individuals; the root's designated symmetry group is trivial.
+      pair-swaps:
+        text: >-
+          Only the identity loop is present. The individuals of the root include infinitely many pairs, and the
+          group of all exchanges of the members of these pairs, independently of one another, acts on the root
+          individuals, on the algebra $L$ and on any old component. A root relation's actual extension may be
+          any that has finite [[external-support|support]]: it is unchanged by every exchange that leaves
+          certain finitely many pairs alone.
+        brief: Identity only; actual extensions are supported by finitely many pairs.
       words:
         text: >-
           The loops are the words of the free monoid on at least as many letters as there are syntactic
@@ -250,6 +266,18 @@ arguments:
     Rigid-family limits preserve constancy across the homogeneous terminals. The admitted
     ordinal closure test bounds the root inexact ordinals before the terminal space is chosen.
     Every revised-small algebra then has size below μ and occurs as its own principal interval.
+- id: supported-algebra-intervals
+  when: {catalogue: supported, loops: pair-swaps}
+  holds: [forcing-possibilism]
+  by: OpenAI GPT-6.2 Astra, prompted by Daniel Kodsi
+  date: '2026-11-27'
+  choice: uses
+  writeup: supported-stone-pairs
+  text: >-
+    Inexact ordinal entities are fixed pointwise by the swaps and satisfy the constant-terminal
+    ordinal bound. An external carrier at or above the strong limit of uncountable cofinality
+    has a power-closed subcollection of that size fixed pointwise by one finite pin. Each
+    remaining small internal Boolean algebra has its stabilizer-equivariant principal factor in $L$.
 - id: current-graphs
   when: {catalogue: [representatives, bounded], terminals: singleton}
   holds: [well-ordering-r]

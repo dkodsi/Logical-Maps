@@ -33,7 +33,8 @@ definition: >-
   $n$. The entrances from the root $R$ to $B$ are $s_i$ for $i\in\mathbb N\cup\{\infty\}$, with
   $n\circ s_i=s_{i+n}$ and $z_0\circ s_i=z_1\circ s_i=s_\infty$, where $\infty+n=\infty$. Every
   profile is admitted at $B$. An entity at $R$ is admitted when its whole value along $s_i$ equals
-  its whole value along $s_\infty$ for all but finitely many $i$.
+  its whole value along $s_\infty$ for all but finitely many $i$. There is one individual at each object.
+  Relational constants of Σ denote top, and individual constants the one individual.
 meets:
   infinitely-many-propositions: >-
     At $R$, the propositions true just at one entrance $s_n$ with $n$ finite; at $B$, those true just
@@ -103,6 +104,12 @@ meets:
   codomain-intensions: >-
     All the arrows that a restriction compares have the second object as target. An entity whose extension
     at an arrow depends only on the target has the same whole value along all of them, so it is admitted.
+  isolated-occurrences: >-
+    An entity at $R$ that holds of a tuple at $s_\infty$ holds of it at $s_i$ for all large $i$. So every entity but $\bot$
+    holds of some tuple at the identity or at some $s_n$ with $n$ finite. The entity that holds of that tuple there alone is
+    admitted, a single $s_n$ being allowed as an exception. The only loop that takes $s_i$ to $s_n$ is the
+    number $n-i$, for $i\le n$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
   one-individual: There is one individual at each object.
   finite-extension-properties-everywhere: >-
     By extensional fullness at every object: the property of having a finite extension there is the actual
@@ -118,11 +125,10 @@ arguments:
     choice: uses
     holds:
       - necessary-self-atoms-are-atoms-r
-      - strong-atomicity-r
       - necessary-inextensible-comprehension-r
     fails:
       - necessary-modal-dot-two
     writeup: bicyclic-stages-with-branching-entrances
     text: >-
-      The isolated entrances form a chain of strong atoms, whereas the two terminal actions are incomparable
-      and cannot support instantiated self-atoms.
+      The isolated entrances form a chain of strong atoms, whereas the loops $z_0$ and $z_1$ are incomparable
+      and no self-atom is true at either.

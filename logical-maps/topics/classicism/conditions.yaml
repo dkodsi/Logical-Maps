@@ -1539,3 +1539,20 @@ conditions:
     extension at the identity of $V$ holds only of entities with a finite extension there, and
     among them of the empty entity, and is closed under adding one member. (The model need not
     be an action model; for arrows then read the worlds that count for necessity.)
+- id: isolated-occurrences
+  text: >-
+    The model is an action model, its domains perhaps restricted, with tables compared exactly
+    (not only up to a filter). Every relation in the domain at the evaluation object, other than
+    $\bot$, holds of some tuple $\bar a$ at some arrow $w$ such that the relation that holds of
+    $\bar a$ at $w$, and of nothing else anywhere, is in the domain, and for each arrow $h$ out of the
+    evaluation object there is at most one arrow $k$ with $k\circ h=w$. (This is
+    single-occurrences-everywhere at the evaluation object alone.)
+- id: periodic-loops-somewhere
+  text: >-
+    At some object $v$, the evaluation object or one that can be reached from it, the loops are the
+    integers under addition, and an arrow from $v$ to any other object is unchanged when it is
+    preceded by a loop. Every entity of relational type at $v$ has a period: for some positive
+    integer $k$ its extensions at $n$ and at $n+k$ are the same for every loop $n$. And every assignment of extensions to the
+    loops that has a period is that of an entity in the domain at $v$ whose extensions at the arrows to
+    other objects are all empty, and of one whose extensions there are full. If the model is an
+    ultraproduct, this is asked of each factor.
