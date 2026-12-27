@@ -1,5 +1,23 @@
 id: lexicographic-integral-delays
 name: Lexicographic delays with a sink
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      The points at the main object are the cosets of the groups $K_n$ defined below, and an entity may depend
+      on one of them.
+  category:
+    text: >-
+      Let $H$ be the group of finite-support sequences of rational numbers, ordered lexicographically by the
+      first difference. There is an object $w$ whose loops are the elements of $H$ that are at least $0$,
+      composed by addition, and an [[terminals|extensionalist sink]] $o$ with one arrow to it from $w$, which
+      every loop leaves unchanged.
+  individuals:
+    text: >-
+      The individuals are the same countably infinite set at both objects, fixed by all arrows.
+  sigma:
+    text: >-
+      Relational constants denote top.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -24,19 +42,10 @@ purpose: >-
   given entity ignores, two equal delays that are not whole numbers can add up to a member of it.
 sigma_scope: any Σ
 definition: >-
-  An entity of relational type assigns to each outgoing arrow an extension over the domains at its target.
-  Let $H$ be the group of finite-support sequences of rational numbers, ordered lexicographically by the
-  first difference. There is an object $w$ whose loops are the elements of $H$ that are at least $0$,
-  composed by addition, and an [[terminals|extensionalist sink]] $o$ with one arrow to it from $w$, which
-  every loop leaves unchanged.
-
-
-  The individuals are the same countably infinite set at both objects, fixed by all arrows. An entity
-  of relational type at $w$ assigns an extension to each loop and to the arrow to $o$. Let $K_n$ be the
-  group of sequences of integers whose first $n$ terms are zero. An entity is admitted if for some $n$
-  it has the same extension at any two loops whose difference lies in $K_n$. The extension at the arrow
-  to $o$ is unrestricted, and at $o$ everything is admitted. Evaluate at $w$. Relational constants denote
-  top.
+  An entity of relational type at $w$ assigns an extension to each loop and to the arrow to $o$. Let $K_n$ be
+  the group of sequences of integers whose first $n$ terms are zero. An entity is admitted if for some $n$ it
+  has the same extension at any two loops whose difference lies in $K_n$. The extension at the arrow to $o$ is
+  unrestricted, and at $o$ everything is admitted. Evaluate at $w$.
 meets:
   codomain-intensions: >-
     Such an assignment is constant on the loops at $w$, and the extension at the arrow to $o$ is unrestricted.

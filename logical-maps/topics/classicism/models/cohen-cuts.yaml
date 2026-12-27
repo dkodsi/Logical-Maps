@@ -52,6 +52,15 @@ parameters:
           single individual, and sees only itself. At this second sink every type has finitely many entities,
           so nothing at the base object satisfies the axioms of arithmetic necessarily, and Arithmetic
           Necessitism holds vacuously.
+      fixed:
+        label: a sink with different arithmetic, seen through what its symmetries fix
+        text: >-
+          There is one arrow from the base object to a sink $K$. $K$ is a countable one-object [[action-model|action
+          model]] with infinitely many individuals, which every arrow fixes. As in the first version it satisfies
+          a certain recursive theory but declares that theory inconsistent. The theory now also says that a
+          group of symmetries acts on $K$, that only $\top$ and $\bot$ are propositions fixed by all of them,
+          and that Boolean Completeness (type $t$) is necessary. An entity of $o$ can be carried to $K$ only
+          as something that these symmetries fix; the domains of $K$ itself are not restricted.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -60,6 +69,9 @@ certificate:
     - >-
       OpenAI Codex, prompted by Daniel Kodsi, independent mathematical review of the original disagreement
       model, 24 December 2026
+    - >-
+      Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, two readings of the version with fixed exits, 27
+      December 2026
   date: '2026-12-24'
 sources:
   - >-
@@ -71,10 +83,14 @@ sources:
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Arithmetic exits, finite vetoes and reversible classes,
     25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Complete scalar algebras at a restricted arithmetic
+    exit, 26 December 2026.
 source_names:
   - OpenAI via Kodsi, 24 Dec
   - Astra via Kodsi, 24 Dec
   - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -83,12 +99,14 @@ purpose: >-
   Varies [[symmetric-cohen-classes-with-new-numbers]] by letting the loops delete finitely many index
   points while preserving the generic real attached to each surviving point, and by replacing the ultrapower
   with a sink that has nonstandard numbers. Deleting points gives □Grz and prevents any world from having
-  a real number structure, so Second-Order Analytic Necessitism holds vacuously. The three versions show
-  that Necessity of Arithmetic and Arithmetic Necessitism can fail together, or either without the other.
+  a real number structure, so Second-Order Analytic Necessitism holds vacuously. The first three versions show
+  that Necessity of Arithmetic and Arithmetic Necessitism can fail together, or either without the other. In
+  the fourth both fail although Boolean Completeness (type $t$) is necessary.
 sigma_scope: any Σ
 definition: >-
-  An entity at $o$ of a relational type consists of an arbitrary entity of $K$, to which $j$ carries it
-  (and likewise for the second arrow, if there is one), and a table in $M$ assigning Boolean values to
+  An entity at $o$ of a relational type consists of an entity of $K$, to which $j$ carries it
+  (and likewise for the second arrow, if there is one), which is arbitrary unless the last paragraph
+  restricts it, and a table in $M$ assigning Boolean values to
   tuples of arguments at each loop. The table must be [[pinning|finitely pinned]]: for some finite
   $F\subseteq A$, its values at $h$ depend only on which points of $F$ the loop $h$ deletes and where it
   sends the others. It must also be [[symmetry-constraint|symmetric]] under the permutations of $A$, which
@@ -134,18 +152,24 @@ meets:
     which preserves the colours or labels, moves any given point; it fixes the generic filter and so preserves
     the extension of $G$ at $h$.
   pure-named-constant: Every relational constant denotes the top element of its type.
-  countable-family-without-join: >-
-    The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise incompatible
-    ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that have these as their
-    components there and are false elsewhere. There are only countably many propositions at $K$, so some
-    infinite set $E$ of numbers is, for no proposition $z$ of the evaluation object, the set of all $n$
-    for which $a_n$ entails $z$. Let the $p$'s be the $a_n$ with $n\in E$. If they all entail $z$, then
-    some $a_n$ with $n\notin E$ entails $z$ too, and $r$ may be that $a_n$. The enumeration and $E$ are
-    taken in the ground model, which contains the component, an enumeration of it, and the tables of the
-    evaluation object, and the loops and symmetries of the evaluation object do not change components
-    at $K$, so they leave any set of the $a_n$ as it is; so the property and the pairing with numerals
-    are admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in E$",
-    which respects identity.)
+  countable-family-without-join:
+    when:
+      construction:
+        - disagreement
+        - agreement
+        - veto
+    text: >-
+      The propositions of $K$ are infinite and countable in number. Take infinitely many pairwise incompatible
+      ones, and let $a_0,a_1,\dots$ be the propositions of the evaluation object that have these as their
+      components there and are false elsewhere. There are only countably many propositions at $K$, so some
+      infinite set $E$ of numbers is, for no proposition $z$ of the evaluation object, the set of all $n$
+      for which $a_n$ entails $z$. Let the $p$'s be the $a_n$ with $n\in E$. If they all entail $z$, then
+      some $a_n$ with $n\notin E$ entails $z$ too, and $r$ may be that $a_n$. The enumeration and $E$ are
+      taken in the ground model, which contains the component, an enumeration of it, and the tables of the
+      evaluation object, and the loops and symmetries of the evaluation object do not change components
+      at $K$, so they leave any set of the $a_n$ as it is; so the property and the pairing with numerals
+      are admitted. (The property is given by the Boolean value of "$x$ is one of the $a_n$ with $n\in E$",
+      which respects identity.)
 arguments:
   - id: cuts
     choice: uses
@@ -199,6 +223,31 @@ arguments:
     writeup: cohen-cuts
     text: >-
       At every type arithmetic is standard at the source and elementarily equivalent at the exit.
+  - id: fixed-exit
+    when:
+      construction: fixed
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - necessary-modal-dot-two
+    fails:
+      - arithmetic-necessitism
+      - necessity-of-arithmetic
+    writeup: cohen-cuts-fixed-exit
+    text: >-
+      *Boolean Completeness (type $t$).* A proposition of the base object is given by which patterns of
+      deletion on its finite pin make it true, and by one more bit, its value at $K$, since what
+      the symmetries of $K$ fix is $\top$ or $\bot$. Given an admitted family with finite pin $F$, a pattern on
+      $F$ counts as positive if some member is true at some loop with that pattern. The proposition true at the
+      loops with positive patterns, and at $K$ if some member is, is the least upper bound: a colour-preserving
+      permutation that fixes $F$ moves the rest of a member's pin off the pin of any given upper bound. At
+      $K$ the principle holds by the theory of $K$, and necessarily. *.2.* Every arrow can be continued to $K$, where
+      .2 is necessary. *Arithmetic.* The property of not coding a proof of a contradiction from the theory of $K$ is pure,
+      so its interpretation in $K$ is fixed by the symmetries. Every number at the base object is standard and
+      necessarily has it, while some number at $K$ does not. So the numbers at the base object are not
+      necessarily all the numbers; and the sentence that the theory is consistent is true there and false at $K$.
   - id: veto
     when:
       construction: veto

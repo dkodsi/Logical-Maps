@@ -1,5 +1,27 @@
 id: finite-coordinate-reset-monoid
 name: Free words with resets read at finitely many coordinates
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There is one object. What an entity may depend on is described below; one can take as points the pieces
+      into which the arrows are divided by the observations that are allowed.
+  category:
+    text: >-
+      Let $\kappa=2^{\aleph_0}$ and let $Z$ be the set of infinite sequences of subsets of $\kappa$. Each
+      arrow is a finite [[words-and-coefficients|word]] of free letters, which may have been followed by one
+      *reset* $z\in Z$. Arrows compose by performing one after the other, except that any later arrow other
+      than the identity wipes out a reset: so of the resets performed only one that came last of all is
+      remembered. Write $w$ for a word and $z\circ w$ for that word followed by the reset $z$.
+  individuals:
+    text: >-
+      The individuals include $\kappa$ that every arrow fixes. The others serve as denotations for the
+      individual constants, and are moved by the letters but not by the resets.
+  sigma:
+    text: >-
+      There is a letter for each combination of a pure formula, a list of distinct constants to put in it and
+      an assignment of individuals to the individual constants among them; the constants are [[gluing|glued]]
+      along these letters so as to witness every pure existential truth.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -25,25 +47,11 @@ purpose: >-
   fails. Free words give Logical Necessity.
 sigma_scope: any Σ
 definition: >-
-  There is one object. Let $\kappa=2^{\aleph_0}$ and let $Z$ be the set of infinite sequences of subsets
-  of $\kappa$. Each arrow is a finite [[words-and-coefficients|word]] of free letters, which may have
-  been followed by one *reset* $z\in Z$. Arrows compose by performing one after the other, except that
-  any later arrow other than the identity wipes out a reset: so of the resets performed only one that
-  came last of all is remembered. Write $w$ for a word and $z\circ w$ for that word followed by the reset
-  $z$.
-
-
   An entity of relational type has an arbitrary extension at each word. For each fixed word $w$, its extension
   at $z\circ w$ may depend on $z$ only through finitely many terms of the sequence $z$ together with one
-  function from $Z$ into $\kappa$, which may be chosen freely for the entity and the word. Every set of
-  arrows is therefore a proposition, two values being few enough for the free function to record.
-
-
-  The individuals include $\kappa$ that every arrow fixes. The others serve as denotations for the individual
-  constants, and are moved by the letters but not by the resets. There is a letter for each combination
-  of a pure formula, a list of distinct constants to put in it and an assignment of individuals to the
-  individual constants among them; the constants are [[gluing|glued]] along these letters so as to witness
-  every pure existential truth. The evaluation point is the identity arrow.
+  function from $Z$ into $\kappa$, which may be chosen freely for the entity and the word. Every set of arrows
+  is therefore a proposition, two values being few enough for the free function to record. The evaluation
+  point is the identity arrow.
 meets:
   one-object-action-model: There is one object, and entities differ whenever their extensions differ at
     some arrow.

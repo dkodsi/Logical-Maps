@@ -1,5 +1,31 @@
 id: delayed-batches-with-deletion-stopping-and-terminal-labels
 name: Delayed batches with deletion and stopping
+group: finite-support-one-object
+settings:
+  frame:
+    text: >-
+      There are infinitely many objects. The points at each object are its individuals, and the pinning sets
+      are the finite ones.
+  category:
+    text: >-
+      There is a [[roots-and-entrances|root]] $O$, an object for each nonempty finite alphabet, and further
+      objects $D_0,D_1,\dots$. An arrow between alphabets $B\to C$ assigns to each letter of $B$ a letter of
+      $C$ or one of two symbols, *delete* and *stop*. An arrow from $O$ to $B$ is an infinite sequence of
+      finite ordered *batches* of letters of $B$, some possibly empty, with no letter occurring twice. An
+      arrow $B\to C$ acts on such a sequence as follows. At the first batch containing a letter sent to
+      *stop*, it discards that batch and all later ones. In the rest it replaces letters by their images,
+      removes deleted letters, and keeps only the first occurrence of each letter. There is exactly one arrow
+      from every object to each $D_n$, so the $D_n$ see one another, and none from a $D_n$ to $O$ or to an
+      alphabet.
+  individuals:
+    text: >-
+      The individuals at $O$ are the natural numbers and an extra one, $*$. Those at $B$ are the letters of
+      $B$, the two symbols, and the *histories*, the finite sequences of nonempty batches. An arrow from $O$
+      sends $n$ to the history of its batches up to the $n$th (empty ones omitted), and $*$ to the empty
+      history. Each $D_n$ has one individual.
+  sigma:
+    text: >-
+      Relational constants denote bottom, and individual constants denote $*$.
 certificate:
   source_id: misc
   produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
@@ -26,27 +52,7 @@ purpose: >-
   At a target, an arrow with two left inverses refutes [[necessary-strong-actuality]].
 sigma_scope: any Σ
 definition: >-
-  An entity of relational type assigns to each outgoing arrow an extension over the domains at its target.
-  There is a [[roots-and-entrances|root]] $O$, an object for each nonempty finite alphabet, and further
-  objects $D_0,D_1,\dots$. An arrow between alphabets $B\to C$ assigns to each letter of $B$ a letter
-  of $C$ or one of two symbols, *delete* and *stop*. An arrow from $O$ to $B$ is an infinite sequence
-  of finite ordered *batches* of letters of $B$, some possibly empty, with no letter occurring twice.
-  An arrow $B\to C$ acts on such a sequence as follows. At the first batch containing a letter sent to
-  *stop*, it discards that batch and all later ones. In the rest it replaces letters by their images,
-  removes deleted letters, and keeps only the first occurrence of each letter. There is exactly one arrow
-  from every object to each $D_n$, so the $D_n$ see one another, and none from a $D_n$ to $O$ or to an
-  alphabet.
-
-
-  The individuals at $O$ are the natural numbers and an extra one, $*$. Those at $B$ are the letters of
-  $B$, the two symbols, and the *histories*, the finite sequences of nonempty batches. An arrow from $O$
-  sends $n$ to the history of its batches up to the $n$th (empty ones omitted), and $*$ to the empty history.
-  Each $D_n$ has one individual.
-
-
-  This is an [[pinning|ideally full]] action model with finite pins: an entity is admitted if finitely
-  many individuals determine its extensions. Evaluate at $O$. Relational constants denote bottom, and
-  individual constants denote $*$.
+  Evaluate at $O$.
 meets:
   codomain-intensions: >-
     An assignment of extensions that depends only on the target of the arrow has the empty pin.

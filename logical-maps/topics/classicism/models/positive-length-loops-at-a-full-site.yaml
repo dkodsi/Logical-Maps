@@ -1,7 +1,24 @@
 id: positive-length-loops-at-a-full-site
 name: Graded loops at the full site
-group: versions-of-positive-length-loops-at-a-full-site
+group: finite-support-one-object
 settings:
+  frame:
+    text: >-
+      There are two objects. The points at the root are the cosets of certain small groups of loops, and an
+      entity may depend on one of these; at the other object one point is enough to tell all the loops apart,
+      so nothing is excluded.
+  category:
+    text: >-
+      The objects are a root $R$ and a target $W$, with no arrows from $W$ to $R$. The loops at $R$ are the
+      finite-support sequences of $0$s and $1$s, composed by adding modulo 2; call this group $G$, and let
+      $U_j$ be the subgroup of sequences whose first $j$ terms are $0$.
+  individuals:
+    text: >-
+      The individuals are the same set, of the size of the continuum, at both objects, and are fixed by all
+      arrows.
+  sigma:
+    text: >-
+      Relational constants denote bottom.
   grading: length
 parameters:
   grading:
@@ -48,16 +65,12 @@ purpose: >-
   arrows comparable, giving [[necessary-modal-dot-three]] and [[second-order-analytic-necessitism]].
 sigma_scope: any Σ
 definition: >-
-  There are two objects, a root $R$ and a target $W$, with no arrows from $W$ to $R$. The loops at $R$
-  are the finite-support sequences of $0$s and $1$s, composed by adding modulo 2; call this group $G$,
-  and let $U_j$ be the subgroup of sequences whose first $j$ terms are $0$. {{grading}}
+  {{grading}}
 
 
-  The individuals are the same set, of the size of the continuum, at both objects, and are fixed by all
-  arrows. An entity of relational type assigns to each outgoing arrow an extension over the domains at
-  its target. At $W$ every such assignment is admitted. At $R$ an entity must, for some $j$, have the
-  same extension at any two arrows that differ only by a loop in $U_j$ taken first. Evaluate at $R$. Relational
-  constants denote bottom.
+  An entity of relational type assigns to each outgoing arrow an extension over the domains at its target. At
+  $W$ every such assignment is admitted. At $R$ an entity must, for some $j$, have the same extension at any
+  two arrows that differ only by a loop in $U_j$ taken first. Evaluate at $R$.
 meets:
   codomain-intensions: >-
     Loops at $R$ do not change the target, so at $R$ such an assignment ignores them all; at $W$ everything

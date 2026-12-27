@@ -38,9 +38,19 @@ arguments:
   - no-contingency-signature-r
   fails:
   - strong-actuality
-  writeup: signature-b-r-and-mckinsey-imply-no-contingency-signature-r
-  text: Taking direct images at each arrow gives rigid copies. The identity singleton pulls back along
-    successor to a set of several left inverses and therefore splits.
+  text: >-
+    *No Contingency (signature Σ).* The constants are fixed by every arrow and there is one object, so a closed
+    sentence has the same truth value at every arrow. *Strong Actuality* fails. The only true atom is the
+    singleton of the identity. Taken along the successor function it becomes the set of left inverses of the
+    successor function, and there are several of these, since the value at zero can be chosen freely; so it is not
+    an atom there.
+
+
+    *Rigid Comprehension* is necessary. Given a set $A$ of argument tuples of any types, let a relation have at
+    each arrow $h$ the image $h[A]$ as its extension; it is admitted because the model is full. At every arrow its
+    later extensions are the images of its extension there, so it is persistent. If every tuple in $A$ necessarily
+    has a property, then every tuple in $h[A]$ has it at $h$, so the relation entails the property. It does not
+    matter that the arrows need not be injective.
 meets:
   nonidentity-arrow: The successor function.
   nonidentity-isomorphism: The transposition of $0$ and $1$.

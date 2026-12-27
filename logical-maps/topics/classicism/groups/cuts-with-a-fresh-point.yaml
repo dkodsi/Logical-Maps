@@ -16,9 +16,10 @@ about: >-
   every object also leads to a sink. [[countable-pin-cuts]] takes a longer order and countable pins,
   which leaves no atoms. [[dense-paired-cuts]] takes a dense order and a symmetry condition, which
   gives Boolean Completeness for propositions but makes Well-Ordering fail.
-  [[initial-segment-arrows-with-endpoint]] has single points in place of the pairs, and an arrow loses
-  the points beyond the cut instead of collapsing them; this extends Boolean Completeness to every
-  relational type.
+  [[initial-segment-arrows-with-endpoint]] has single points in place of the pairs, ordered like the
+  rational numbers. In one version an arrow loses the points beyond the cut instead of collapsing them, which
+  extends Boolean Completeness to every relational type. In the other it loses nothing but records where the
+  cut was made, which gives Atomicity instead.
 
 
   In [[tagged-prefix-cuts]] the pairs are indexed by the countable ordinals, each cut has infinitely
