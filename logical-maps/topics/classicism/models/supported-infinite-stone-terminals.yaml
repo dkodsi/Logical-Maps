@@ -2,21 +2,16 @@ id: supported-infinite-stone-terminals
 name: Supported Stone catalogue with infinitely many individuals
 group: stone-terminal-roots
 settings:
-  catalogue:
-    text: >-
-      The algebra is the Boolean algebra $L$ constructed in [[supported-stone-pairs]].
+  catalogue: supported
   terminals:
     text: >-
       Each terminal has the natural numbers as individuals and unrestricted domains. Every individual of the
       root is sent to $0$, and there are no arrows between terminals.
-  components: none
-  loops:
+  components:
     text: >-
-      Only the identity loop is present. The root has as individuals the natural numbers and, for each number,
-      a separate pair. Let $G$ be the group that exchanges the members of any of these pairs, independently;
-      it acts on $L$. The extension of an entity at the root must have finite [[external-support|support]]
-      under $G$, that is, it must be unchanged by every exchange that leaves certain finitely many pairs
-      alone.
+      There are no old components. The root has as individuals the natural numbers and, for each number,
+      a separate pair; let $G$ be the group of exchanges of these pairs.
+  loops: pair-swaps
   names:
     text: >-
       Constants of Σ denote fixed entities; the verdicts do not depend on which.
@@ -72,7 +67,6 @@ arguments:
   - id: construction
     choice: uses
     holds:
-      - forcing-possibilism
       - necessary-grz
       - necessary-vanishing-actuality
       - necessary-axiom-of-infinity-e
@@ -81,5 +75,5 @@ arguments:
       - transversal-choice-r
     writeup: supported-infinite-stone-terminals
     text: >-
-      Use the supported Stone construction at the terminals. The infinite individual domains supply distinct
+      Use the supported Stone construction at the sinks. The infinite individual domains supply distinct
       finite counts throughout.

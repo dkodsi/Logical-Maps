@@ -16,21 +16,22 @@ about: >-
   weakly homogeneous forcing $Q$. A relation is given by an independent forcing name for its extension at
   each word, so the domains are as full as the forcing allows, and the ordinary letters leave disjoint
   cylinders of words on which the constants of Σ are [[gluing|glued]]. Because $Q$ is homogeneous and
-  isomorphic to its own finite powers, every object has the same pure theory, while what the forcing
+  isomorphic to its own finite powers, every object after the first forcing step has the same pure theory, while what the forcing
   adds at a later object, a new real or a new subset of $\omega_1$, escapes the rigid relations of
   earlier objects.
 
 
-  The members differ only in the forcing: countable conditions on $\omega_1$, which add no reals, or
-  finite conditions on $\omega$, which add a Cohen real. The construction is OpenAI Codex's (GPT-6.2 Astra),
+  The members differ in the forcing: countable conditions on $\omega_1$, which add no reals, or
+  finite conditions on $\omega$, which add a Cohen real. Countable conditions can also make the size of
+  the continuum $\aleph_1$, so in a model that starts before the first forcing step CH can change along an
+  arrow. The construction is OpenAI Codex's (GPT-6.2 Astra),
   prompted by Daniel Kodsi. Compare [[stitched-forcing]], where a single forcing step separates a root
   built in the ground from one later world, and [[generic-labelled-classes]], where a generic partition
   supplies the scalars of one source object.
 
 sigma_scope: "any countable Σ"
 definition: >-
-  {{forcing}} Each object is a countable set universe; start, at the base object, after one generic
-  extension for $Q$. The arrows are [[words-and-coefficients|words]] in three letters: from each object
+  {{forcing}} Each object is a countable set universe. The arrows are [[words-and-coefficients|words]] in three letters: from each object
   two ordinary letters preserve the current universe and a forcing letter takes it to any further
   generic extension. A relation has an independent name for its extension at each finite word, using one
   forcing factor for each forcing letter. Individuals form a singleton.
@@ -39,14 +40,43 @@ parameters:
   forcing:
     text: >-
       The forcing $Q$, weakly homogeneous, the same poset after any finite iteration, and isomorphic to
-      each of its positive finite powers by reindexing coordinates.
+      each of its positive finite powers by reindexing coordinates; and whether the evaluation object comes
+      before or after a first forcing step.
+    generate: true
     values:
       closed:
-        text: Let $Q$ consist of the countable partial functions from omega-one to two.
+        requires: [closed-forcing]
+        text: >-
+          Let $Q$ consist of the countable partial functions from omega-one to two. Start, at the base object,
+          after one generic extension for $Q$.
         brief: countable partial functions from ω₁ to 2, adding a subset of ω₁ and no reals
       finite:
-        text: Let $Q$ consist of the finite partial functions from omega to two.
+        requires: [finite-forcing]
+        text: >-
+          Let $Q$ consist of the finite partial functions from omega to two. Start, at the base object, after
+          one generic extension for $Q$.
         brief: finite partial functions from ω to 2, adding a Cohen real
+      collapse:
+        label: before the first collapse
+        requires: [initial-collapse]
+        text: >-
+          Let $Q$ consist of the countable partial functions from $\omega_1$ to the ordinal $\kappa$, where
+          $\kappa=\aleph_2$ is the size of the continuum in the universe of the base object; $\kappa$ stays the
+          same at every step. Start at the base object, before any forcing step. The constants of Σ denote
+          possible witnesses pasted on disjoint cylinders of ordinary letters, where the path to a witness may
+          include the forcing letter.
+        brief: countable partial functions from ω₁ onto the initial continuum, starting before the first forcing step
+        sigma_scope: any set-sized Σ
+
+conditions:
+- id: closed-forcing
+  text: The model is described with the countable partial functions from $\omega_1$ to 2 as its forcing.
+- id: finite-forcing
+  text: The model is described with the finite partial functions from $\omega$ to 2 as its forcing.
+- id: initial-collapse
+  text: >-
+    The map also records the model in which countable conditions map $\omega_1$ onto the continuum and
+    evaluation is before the first forcing step.
 
 references:
 - paper: barton-goodsell-continuum-contingency
@@ -63,6 +93,7 @@ order:
 
 arguments:
 - id: signature-and-rigid-relations
+  when: {forcing: [closed, finite]}
   holds: [logical-necessity-r, necessary-rigid-comprehension-r, necessary-tame-rigidity-r, necessary-boolean-completeness-r, necessary-barcan-r, modal-well-ordering-r, necessary-strong-actuality]
   choice: uses
   by: OpenAI Codex (GPT-6.2 Astra), prompted by Daniel Kodsi
@@ -92,7 +123,7 @@ arguments:
       The common last two sentences of the members' arguments continuum-and-power, with the verdicts
       they support; the rest of each is closed-continuum or finite-continuum.
 - id: closed-continuum
-  when: {forcing: closed}
+  when: {forcing: [closed, collapse]}
   holds: [analytic-necessitism]
   fails: [second-order-analytic-necessitism]
   choice: uses

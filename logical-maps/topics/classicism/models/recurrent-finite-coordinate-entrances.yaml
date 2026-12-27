@@ -9,13 +9,18 @@ certificate:
   checked_by:
     - >-
       GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+      (excluding the represented powers)
   date: '2026-12-25'
 sources:
   - >-
     GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-atoms, recurrence and recovery, 25 December
     2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Recurrent colouring for the represented powers,
+    26 December 2026.
 source_names:
   - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 26 Dec
 references:
   - paper: bacon-dorr-classicism
     role: background
@@ -39,6 +44,12 @@ definition: >-
   of Σ denote top, and individual constants the one individual.
 sigma_scope: any Σ
 meets:
+  recurrent-arrow-colouring: >-
+    Divide the lengths into infinitely many infinite classes, one for each colour. Every arrow can be
+    continued to one of any greater length. The propositions, the relations on them and the properties
+    of such relations that the condition asks for have transports that depend only on the length and
+    the target of the arrow, so they depend on no term of the index and are admitted.
+  individuals-settled-for-analysis: Case (a), there being one individual at every object.
   one-individual: There is one individual at every object.
   sigma-top: >-
     Every relational constant denotes top. An individual constant, if Σ has one, can only denote the one
@@ -96,14 +107,12 @@ arguments:
   - id: construction
     choice: uses
     holds:
-      - analytic-necessitism
       - forcing-possibilism
       - self-atomicity-t
       - signature-b-r
     fails:
       - necessary-strong-actuality
-    writeup: irrecoverability-excludes-recurrent-splitting
+    writeup: recurrent-finite-coordinate-entrances
     text: >-
       Finite-coordinate entrances give self-atoms without preventing two distinct returns, while recurrence
-      gives both B schemata and the unrestricted actual extensions support arithmetic, analysis and finite
-      Boolean intervals.
+      gives both B schemata and the unrestricted actual extensions support finite Boolean intervals.

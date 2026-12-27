@@ -2,33 +2,49 @@ id: periodic-integer-entrances
 name: Periodic integer entrances
 # Built 1 December 2026 (Claude Opus 5.5, prompted by Cian Dorr) from two models recorded by OpenAI
 # Codex (GPT-6.2 Astra), prompted by Daniel Kodsi, 27 November 2026; the second is a section of the first's
-# write-up. Their arguments stay their own. The parameter is not generated: each value is a member.
+# write-up. Their arguments stay their own. The parameters are not generated: each value is a member's.
 # Revised 2 December 2026 (Claude Opus 5.5, prompted by Cian Dorr): about added; glossary links and clearer
 # parameter text in the definition. integer-stages-with-decreasing-subgroups, which bounds orbits stage by stage
 # in the same way, went to the group integer-stages, its stage structure being what its arguments use.
 about: >-
-  Two objects, a root $r$ and an object $s$ it enters by one [[roots-and-entrances|entrance]], each carry
-  the integers as a group of [[loops-and-returns|loops]], commuting with the entrance. At $s$ every
-  entity of the full classical hierarchy is admitted. At the root an entity is an actual extension together with
-  its whole value at $s$, and both must be *periodic*: fixed by translation by some nonzero integer, so
-  that each has a finite orbit under the integers. The members differ only in the individuals: one root
-  individual over the integers and a fixed point, or the same domain of finite cycles of every order at
-  both objects. [[integer-stages-with-decreasing-subgroups]] in [[integer-stages]] spreads the finite-orbit
-  restriction over integer stages. Both members were found by OpenAI Codex (GPT-6.2 Astra), prompted by Daniel
-  Kodsi, in November 2026; the second is a section of the first's write-up.
+  The integers under addition are the [[loops-and-returns|loops]] of some object, and only *periodic*
+  entities are admitted, those that some positive integer leaves as they are. What this forbids depends on
+  what the integers do.
+
+
+  In [[periodic-integer-entrance]] and [[periodic-entrance-over-finite-cycles]] they move the individuals,
+  and the actual extension of an entity of the root and its whole value at a later object $s$ must be
+  periodic. So a tuple can be singled out just when finitely many tuples arise from it under the integers.
+  The two differ only in the individuals: one individual at the root, and at $s$ the integers and a fixed
+  point; or the same domain of finite cycles of every order at both objects.
+
+
+  In [[periodic-entrances-and-individual-growth]] the integers fix the individuals, and what must be
+  periodic is the sequence of an entity's extensions at the loops of a later object. There no entity other
+  than $\bot$ is an atom, since multiplying the period by two divides it; and even at that object Weakly Inextensible
+  Comprehension fails. The same kind of object stands below the leaves of a tree in
+  [[witness-tree-with-collapsed-periodic-leaves]].
+
+
+  [[integer-stages-with-decreasing-subgroups]] in [[integer-stages]] spreads the first restriction over
+  integer stages.
 definition: >-
-  There are two objects $r$ and $s$, with an [[roots-and-entrances|entrance]] $h:r\to s$ and no
-  [[loops-and-returns|returns]], and an additive copy of $\mathbb Z$ as [[loops-and-returns|loops]] at each; $hn=nh$, and all translates of the entrance are arrows.
-  {{individuals}} At $s$ take the full classical hierarchy on its individuals, the integers acting
-  on sets and relations by direct image. A relation of type $\bar\sigma t$ at $r$ is a pair
-  $(R,Y)$ of a [[tagged-tuples|actual extension]] $R\subseteq D_{\bar\sigma}(r)$ and an extension
-  $Y\subseteq D_{\bar\sigma}(s)$, its [[roots-and-entrances|whole value]] at $s$, each fixed by a finite-index subgroup of $\mathbb Z$; integers
-  translate both extensions and $h$ projects to $Y$. Names denote the fixed individual and top relations.
-  Evaluate at $r$.
+  {{objects}} {{individuals}} {{domains}}
 order:
 - periodic-integer-entrance
 - periodic-entrance-over-finite-cycles
+- periodic-entrances-and-individual-growth
 parameters:
+  objects:
+    text: The objects and the arrows.
+    values:
+      commuting:
+        text: >-
+          There are two objects $r$ and $s$, with an [[roots-and-entrances|entrance]] $h:r\to s$ and no
+          [[loops-and-returns|returns]], and an additive copy of $\mathbb Z$ as [[loops-and-returns|loops]]
+          at each; $hn=nh$, and all translates of the entrance are arrows.
+        label: loops commuting with one entrance
+        brief: two objects with integer loops that commute with one entrance
   individuals:
     text: The individuals at the two objects, and how the integers and the entrance act on them.
     values:
@@ -45,7 +61,37 @@ parameters:
           fixing $*$; the entrance is the identity on individuals.
         label: shared finite cycles
         brief: the same domain of finite cycles of every order at both objects
-arguments: []
+  domains:
+    text: What is admitted at each object, what the constants of Σ denote, and the evaluation point.
+    values:
+      periodic-extensions:
+        text: >-
+          At $s$ take the full hierarchy on its individuals, the integers acting
+          on sets and relations by direct image. A relation of type $\bar\sigma t$ at $r$ is a pair
+          $(R,Y)$ of a [[tagged-tuples|actual extension]] $R\subseteq D_{\bar\sigma}(r)$ and an extension
+          $Y\subseteq D_{\bar\sigma}(s)$, its [[roots-and-entrances|whole value]] at $s$, each fixed by a
+          finite-index subgroup of $\mathbb Z$; integers translate both extensions and $h$ projects to $Y$.
+          Names denote the fixed individual and top relations. Evaluate at $r$.
+        label: periodic extensions
+        brief: at the root, periodic extensions; at the later object, all
+arguments:
+- id: two-clusters-grz-mckinsey
+  when: {objects: commuting, domains: periodic-extensions}
+  holds: [necessary-grz, necessary-mckinsey]
+  choice: free
+  by: Claude Opus 5.5 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-11'
+  text: >-
+    A proposition at $r$ is a pair $(R,Y)$ of truth values, which translation leaves alone, so it is
+    constant on each of the two clusters of worlds: the loops $n$, which see each other and the entrances
+    $n\circ h$, and those entrances, which see only each other. At $s$ there is one cluster and so only
+    the two trivial propositions. Given $p$ true at $r$, the entrance $h$ witnesses Grz if $p$ holds at the
+    entrances; otherwise the identity does, since every $\neg p$-world is then an entrance, after which
+    only entrances come. At $h$, $\Box p$ or $\Box\neg p$ holds, so McKinsey holds. Both hold trivially
+    at $s$, so both are necessary.
+# Revised 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr): periodic-entrances-and-individual-growth
+# joined, as in Daniel Kodsi's arrangement, and its one-member group was dropped; the definition was divided
+# between three parameters; two-clusters-grz-mckinsey, the same in both older members, became shared.
 references:
 - paper: bacon-dorr-classicism
   role: background

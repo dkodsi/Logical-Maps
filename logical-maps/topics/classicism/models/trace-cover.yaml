@@ -104,6 +104,13 @@ meets:
   finite-extension-properties-everywhere: >-
     By extensional fullness at every object: the property of having a finite extension there is the actual
     extension of an entity, and the singleton of an entity is available, so identity is literal.
+  isolated-occurrences: >-
+    A relation at $R$ other than $\bot$ holds of some tuple at the identity, or at the arrow to $S$ or to $A$,
+    or at some $y_n$ or $z_n$ followed by a loop. (If it holds of a tuple by way of $S$ at $d\in M$, it does
+    so on a neighbourhood of $d$, and hence at infinitely many $d_n$, and at all but finitely many of these
+    the value along $y_n$ is the same; similarly for $A$ and the $z_n$.) The relation that holds of just that
+    tuple at just that arrow is admitted, as a single exception. After any arrow at most one leads on to
+    that one, the entrances being independent and the loops of $K$ being the natural numbers under addition.
 arguments:
   - id: shared-construction
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
@@ -111,7 +118,6 @@ arguments:
     choice: uses
     writeup: trace-cover
     holds:
-      - strong-atomicity-r
       - necessary-grz
       - modal-well-ordering-r
       - necessary-axiom-of-infinity-t
@@ -127,13 +133,7 @@ arguments:
       - countable-boolean-completeness-t
       - modal-dot-two
     text: >-
-      Strong Atomicity: a relation at $R$ other than $\bot$ holds of some tuple at the identity, or at
-      the arrow to $S$ or to $A$, or at some $y_n$ or $z_n$ followed by a loop. (If it holds of a tuple
-      by way of $S$ at $d\in M$, it does so on a neighbourhood of $d$, and hence at infinitely many $d_n$,
-      and at all but finitely many of these the value along $y_n$ is the same; similarly for $A$ and the
-      $z_n$.) The relation that holds of just that tuple at just that arrow is admitted, as a single exception,
-      and its transports are $\bot$ or again of this form; so it is a strong atom. At $S$, by contrast,
-      the proposition true just on the Cantor space has no atom below it, since every nonempty clopen
+      At $S$ the proposition true just on the Cantor space has no atom below it, since every nonempty clopen
       subset splits; and the proposition true just at $*$ is an atom, but at the arrow for $*$ it has
       become true at every loop of $K$, which is not an atom. So □Atomicity and □Atoms are self-atoms
       fail. □Grz: there are at most two changes of object before $K$, and at $K$ a proposition is eventually

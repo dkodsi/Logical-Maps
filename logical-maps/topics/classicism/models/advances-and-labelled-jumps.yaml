@@ -123,6 +123,11 @@ meets:
   codomain-intensions: >-
     All the arrows that a restriction compares have the second object as target. An entity whose extension
     at an arrow depends only on the target has the same whole value along all of them, so it is admitted.
+  isolated-occurrences: >-
+    An entity at $r$ that holds of a tuple at $e_\infty$ holds of it at $e_i$ for all large $i$. So every entity but $\bot$
+    holds of some tuple at the identity or at some $e_n$ with $n$ finite. The entity that holds of that tuple there alone is
+    admitted, a single $e_n$ being allowed as an exception. The only loop that takes $e_i$ to $e_n$ is
+    $a^{n-i}$, for $i\le n$.
   one-individual: There is one individual at each object.
   finite-extension-properties-everywhere: >-
     By extensional fullness at every object: the property of having a finite extension there is the actual
@@ -154,7 +159,6 @@ arguments:
     holds:
       - necessary-self-atomicity-r
       - self-atoms-are-strong-atoms-r
-      - strong-atomicity-r
     fails:
       - necessary-atomicity-t
       - necessary-atoms-are-strong-atoms-t

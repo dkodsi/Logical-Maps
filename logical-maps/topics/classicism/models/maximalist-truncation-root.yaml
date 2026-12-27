@@ -68,7 +68,7 @@ purpose: >-
   fails. The old model supplies a witness for everything to be possible; the loops, or in the variant
   the entrances with a common return, are indexed by an infinite list of individuals, and an inextensible
   universal property would need infinitely many different extensions along them, which is not admitted.
-  In the variant Actuality holds as well.
+  In the variant Strong Actuality holds as well. The loops are those of [[twisted-minimum-clock]].
 definition: >-
   {{arrows}}
 sigma_scope: any Σ
@@ -102,11 +102,16 @@ arguments:
   - id: sections
     when:
       arrows: sections
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
     choice: uses
     holds:
-      - actuality
+      - strong-actuality
     writeup: maximalist-truncation-root
-    text: The proposition supported just at the isolated root identity is a strongest truth.
+    text: >-
+      The proposition true just at the root's identity goes along each $h_n$ to the proposition true just
+      at the common return $k$, since $k$ is the only arrow out of $V$ that gives the identity after $h_n$;
+      there it is an atom. At the old entrance it becomes $\bot$.
   - id: infinitely-many-names
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
     date: '2026-12-26'

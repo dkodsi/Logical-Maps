@@ -1,23 +1,44 @@
 id: periodic-entrances-and-individual-growth
 name: Growth at a periodic exit
-group: versions-of-periodic-entrances-and-individual-growth
+group: periodic-integer-entrances
 settings:
+  objects:
+    text: >-
+      Let $I$ be a countably infinite set, which is not the set of individuals. The root has the functions
+      $f:I\to I$ as loops. There is one later object, the *periodic* one, whose loops are the integers under
+      addition. The root has an entrance $e_f$ to it for each $f$, with $e_f\circ g=e_{fg}$, and nothing
+      returns to the root. An entrance is *free* when its composites with the integers are all distinct, and
+      *collapsed* when they are all equal to it.
+  individuals:
+    text: >-
+      The root has one individual, sent to $0$; the periodic object has the natural numbers, fixed by its
+      loops.
+  domains:
+    text: >-
+      An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
+      At the periodic object it is admitted when some positive integer $k$ is a period of the whole
+      sequence of its extensions at the loops. An entity's whole value at a collapsed entrance must be fixed
+      by every loop. At the root an entity is admitted when it has a finite *pin* $P\subset I$, such that
+      its extension at a loop $f$, and its whole value along $e_f$, depend only on the restriction of $f$
+      to $P$, and when its extension at $\pi f$ is the image under $\pi$ of its extension at $f$, for each
+      permutation $\pi$ of $I$. Relational constants of Σ denote top, and individual constants the root's
+      individual. Evaluate at the root.
   diagram: free
 parameters:
   diagram:
-    text: The other objects, the entrances, and what is admitted at the root.
+    text: Whether the entrances are free or collapsed, and what is admitted at the root accordingly.
     generate: true
     values:
       free:
         label: free entrances
         text: >-
           Every entrance from the root is free, and the whole value of an entity at the periodic object
-          is the same along every entrance $e_f$ described below.
+          is the same along every entrance $e_f$.
       collapsed:
         label: collapsed entrances
         text: >-
           Every entrance from the root is collapsed, and the whole value of an entity along the entrance
-          $e_f$ described below depends only on the restriction of $f$ to its pin.
+          $e_f$ depends only on the restriction of $f$ to its pin.
 certificate:
   source_id: misc
   produced_by: OpenAI Codex, prompted by Daniel Kodsi
@@ -40,23 +61,7 @@ purpose: >-
   □Weakly Inextensible Comprehension fails. In the variant with collapsed entrances Boolean Completeness
   and Inextensible Comprehension hold at the root.
 definition: >-
-  An entity of relational type is given by an extension at each arrow out, and transport is precomposition.
-  At a *periodic* object the loops are the integers under addition, which fix the individuals, and an
-  entity is admitted when some positive integer $k$ is a period of the whole sequence of its extensions
-  at the loops, and likewise of its extensions at the arrows to any later periodic object, where those
-  are indexed by integers. An entrance to a periodic object is *free* when its composites with the loops
-  are all distinct, and *collapsed* when they are all equal to it; an entity's whole value at a collapsed
-  entrance must be fixed by every loop. {{diagram}}
-
-
-  Let $I$ be a countably infinite set, which is not the set of individuals. The root has the functions
-  $f:I\to I$ as loops, and one individual. There is one [[terminals|sink]], a periodic object whose individuals
-  are the natural numbers. The root has an entrance $e_f$ to it for each $f$, with $e_f\circ g=e_{fg}$,
-  sending the root's individual to zero. An entity at the root is admitted when it has a finite *pin*
-  $P\subset I$, such that its extension at a loop $f$, and its whole value along $e_f$, depend only on
-  the restriction of $f$ to $P$, and when its extension at $\pi f$ is the image under $\pi$ of its extension
-  at $f$, for each permutation $\pi$ of $I$. Relational constants of Σ denote top, and individual constants
-  the root's individual. Evaluate at the root.
+  {{diagram}}
 meets:
   split-proposition:
     when:
@@ -124,6 +129,8 @@ meets:
       Let the finite set $P\subset I$ pin $S$ down, take $a,b,c$ in $I$ outside it and exchange $a$ and
       $b$. This moves the proposition true at the loops $f$ with $f(c)=f(a)$, and false after every entrance,
       to the one for $b$.
+  periodic-loops-somewhere: >-
+    The periodic object, which sees only itself.
   pure-named-constant: Every relational constant denotes the top element of its type.
   supported-extensions-in-agreeing-universes: >-
     Take the universe itself at each object. At the periodic object the sequence with the same extension
@@ -201,22 +208,3 @@ arguments:
       The pure sentence saying that there is exactly one individual is true at the root. After an entrance
       there are infinitely many individuals, at the periodic object and at everything later, so the sentence
       is impossible there. So it is true but not necessarily possible.
-  - id: periodic-test
-    choice: free
-    fails:
-      - necessary-weakly-inextensible-comprehension-r
-    by: OpenAI Codex, prompted by Daniel Kodsi
-    date: '2026-12-25'
-    writeup: witness-tree-with-collapsed-periodic-leaves
-    text: >-
-      At a periodic object take the property whose extension at every loop is the set of propositions
-      true at the identity. Suppose $Y$ is weakly inextensible with the same extension at the identity,
-      and let $k>0$ be a period of $Y$. For any proposition $q$ and any loop $n$ consider the property
-      that holds of everything at every loop, except that at the loops $n+jm$, for $j$ an integer, it
-      does not hold of $q$, where $m$ is a multiple of $k$ and of a period of $q$. It has period $m$.
-      If $q$ is not the transport along any loop $n+jm$ of a proposition now true, every proposition now
-      true necessarily has this property, so $Y$ does not hold of $q$ at $n$. So whenever $Y$ holds of
-      $q$ at $n$, $q$ is such a transport, and since $m$ is a period of $q$, this means that $q$ is true
-      at the loop $-n$. Take $n=k$: there $Y$ has the extension it has at the identity, namely all the
-      propositions now true. So every proposition true at $0$ is true at $-k$. But the proposition true
-      just at the multiples of $k+1$ is true at $0$ and not at $-k$.

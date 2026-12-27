@@ -19,6 +19,12 @@ about: >-
   [[countable-terminal-fan-new-individual]].
 
 
+  In [[pair-switching-fan]] there is no intermediate object: every arrow leads from the root to a sink of
+  its own, and one of them is distinguished. What an entity says at the numbered arrows is constant from some
+  point on, but what it says at the distinguished one is free. So □BF holds; Rigid Rigidity fails because at the
+  distinguished arrow some rigid property is not the transport of any actual one.
+
+
   In [[free-loops-with-labelled-entrances]], [[symmetric-exit-indices]] and
   [[a-free-word-entrance-with-finite-resolution-exits]] a root is put in front of an object $S$ at
   which an entity says the same at all but finitely many of the arrows. Which arrows are exceptional
@@ -51,6 +57,17 @@ parameters:
           Unless otherwise stated below there is one individual at each object. Relational constants
           denote top, and individual constants one fixed individual (zero, where the individuals are
           numbers).
+      direct:
+        label: direct arrows to sinks
+        brief: a root with numbered arrows to sinks and one distinguished arrow, whose value is free
+        text: >-
+          The root $W$ has arrows $t_n$ ($n\in\mathbb N$) and $t_*$, each to a [[terminals|sink]] of its
+          own whose only loop is its identity. There is no intermediate object and no other arrow, unless
+          one is said below to be added. An entity of relational type is given by an extension at each arrow out, and
+          transport is precomposition. The sinks have the full hierarchy over their individuals. At $W$ the
+          actual extension and the whole value at $t_*$ are arbitrary, and the whole values at the $t_n$ are
+          the same for all but finitely many $n$; they need not agree with the value at $t_*$. Relational
+          constants denote top, and individual constants zero. Evaluate at $W$.
       finite-exceptions:
         label: finitely many exceptions
         brief: a root in front of an object whose entities say the same at all but finitely many arrows
@@ -65,6 +82,7 @@ order:
   - ultralimit-fork
   - limit-fan
   - ultrapower-clock-fan
+  - pair-switching-fan
   - free-loops-with-labelled-entrances
   - symmetric-exit-indices
   - a-free-word-entrance-with-finite-resolution-exits

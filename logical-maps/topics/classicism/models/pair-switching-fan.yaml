@@ -1,0 +1,165 @@
+id: pair-switching-fan
+name: Pair-switching fan
+group: fans-with-a-limit-arrow
+settings:
+  fan: direct
+  sinks: none
+parameters:
+  sinks:
+    text: Whether the root also has arrows to a Stone space of further sinks.
+    generate: true
+    values:
+      none:
+        label: no further sinks
+        text: There are no other objects.
+      stone:
+        label: Stone sinks
+        text: >-
+          In addition $W$ has an arrow to one sink with a single individual for each point of the Stone space
+          of a product of complete Boolean algebras, in which every nontrivial complete Boolean algebra below a
+          suitable size is a factor. The values of an entity at these sinks are locally constant in the point,
+          and independent of everything else.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Pair-switching fan, 26 December 2026.
+source_names:
+  - Astra via Kodsi, 26 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Shows that Rigid Rigidity can fail although □BF and □Strong Atomicity hold. In the variant with Stone sinks
+  □BF and Mathematical Possibilism hold and Rigid Rigidity fails.
+definition: >-
+  The individuals of $W$ and of these sinks are the natural numbers. The arrow $t_n$ exchanges $2n$ and $2n+1$
+  and fixes every other number; $t_*$ fixes every number. {{sinks}}
+meets:
+  extensionally-full: >-
+    The actual extension is arbitrary at $W$, and the sinks are full.
+  full-actual-extensions: The actual extension at $W$ is arbitrary.
+  full-actual-extensions-everywhere: >-
+    The actual extension at $W$ is arbitrary, and the sinks are full.
+  supported-extensions-in-agreeing-universes: >-
+    Every set of tuples is an actual extension at every object. Take the universe itself and a trivial group at each.
+  finite-extension-properties-at-evaluation: >-
+    Every set of tuples is an actual extension at $W$, and identity is literal there.
+  finite-extension-properties-everywhere: >-
+    By extensional fullness at every object: the property of having a finite extension there is the actual
+    extension of an entity, and the singleton of an entity is available, so identity is literal.
+  identity-singletons: >-
+    At $W$ the proposition true at the identity alone is false at every $t_n$, at $t_*$ and at any further sink, so it is
+    admitted; at a sink it is $\top$.
+  isolated-free-root: >-
+    Nothing returns to $W$. An entity with any actual extension that is empty at every other arrow is admitted.
+  independent-unit-extensions-everywhere: >-
+    The only arrows with a left inverse are identities. An entity may have any actual extension and be empty
+    at every other arrow, or full at every other arrow.
+  unique-retractions-everywhere: Only identities have left inverses.
+  trivial-isomorphisms-everywhere: The only arrow from an object to itself is its identity.
+  actual-world-isolated-everywhere: >-
+    The proposition true at the identity alone is admitted, and nothing returns to $W$; at a sink it is $\top$.
+  maximal-partial-order: Each arrow but the identity leads to a sink, which sees only itself.
+  maximal-partial-order-everywhere: Each arrow but the identity leads to a sink, which sees only itself.
+  well-founded-layers: Give $W$ the rank 1 and the sinks the rank 0. The only loops are identities.
+  truth-settles-on-paths: After an arrow to a sink only that sink is seen.
+  dead-end-arrow: Each arrow to a sink.
+  dead-end-arrows-everywhere: At $W$, each arrow to a sink; at a sink, its identity.
+  isolated-incomparable-arrows: >-
+    The arrows $t_0$ and $t_1$: the proposition true at just one of them differs from $\bot$ at one numbered arrow.
+  disjoint-persistent-propositions: The proposition true just at $t_0$ and the one true just at $t_1$.
+  crossing-persistent-propositions: The proposition true just at $t_0$ and the one true just at $t_1$.
+  infinitely-many-propositions: For each $n$ there is the proposition true just at $t_n$.
+  boundedly-many-propositions-somewhere: A sink has two propositions and sees only itself.
+  finitely-many-propositions-somewhere: A sink has two propositions.
+  finitely-many-propositions-after-an-arrow: An arrow to a sink, which has two propositions.
+  fewer-propositions-after: >-
+    A sink has two propositions and sees only itself; $W$ has infinitely many.
+  infinitely-many-individuals: The natural numbers.
+  infinitely-many-individuals-everywhere:
+    when:
+      sinks: none
+    text: The individuals are the natural numbers at every object.
+  finite-types-somewhere:
+    when:
+      sinks: stone
+    text: >-
+      A sink of the Stone space has one individual, only its identity as a loop and the full hierarchy, so every
+      type is finite there.
+  real-number-structure-of-propositions-possible:
+    when:
+      sinks: stone
+    text: >-
+      At $W$ every actual extension is available, and the sets of natural numbers inject into the propositions:
+      one of the factors is the algebra of all sets of natural numbers.
+  onto-relational-transports-everywhere: >-
+    An entity of the $n$th sink is the value at $t_n$ of one that is empty elsewhere, one numbered arrow being
+    allowed as an exception. The value at $t_*$ is free. An entity of a sink in the Stone space is the value of
+    one that is constant on that space.
+  atomless-interval:
+    when:
+      sinks: stone
+    text: >-
+      One of the factors is the complete Boolean algebra of the regular open subsets of Cantor space, which has no
+      atoms. The propositions that entail the one true at just the sinks of that factor form a copy of it.
+  uniform-well-orders: >-
+    Choose a well-order of the domain of each object, the same at all the sinks with the natural numbers as
+    individuals, and the same at all the sinks with one individual. The entity with these extensions is admitted.
+  single-occurrences-everywhere:
+    when:
+      sinks: none
+    text: >-
+      At $W$ an entity that holds of a single tuple at a single arrow is admitted, one numbered arrow being
+      allowed as an exception; the sinks are full. Since only identities can follow an arrow to a sink,
+      at most one arrow leads on from any arrow to a given one.
+  unattainable-images: >-
+    $E$ is the set of even numbers and $H$ the set of the arrows $t_n$. The transport of $E$ along $t_n$ is the set
+    of even numbers with $2n$ replaced by $2n+1$, a different set for each $n$, while an admitted extension is
+    the same at all but finitely many $t_n$. A single tuple can be left out at a single $t_n$.
+  countable-family-without-join: >-
+    Let $p_n$ be true at $t_{2n}$ only. A proposition $z$ entailed by every $p_n$ is true at infinitely many
+    numbered arrows, so at all but finitely many, and in particular at $t_{2m+1}$ for some $m$. Let $r$ be true
+    there only. Every set of tuples is an actual extension at $W$, so the property and the pairing with numerals
+    are in the domain.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+  - id: missing-evens
+    choice: uses
+    holds:
+      - necessary-barcan-r
+    fails:
+      - rigid-rigidity-r
+    writeup: pair-switching-fan
+    text: >-
+      □BF: every entity of a sink, of any type, is the transport of one at $W$, by an exception at a single $t_n$ or
+      because the value at $t_*$ is free, and each arrow is onto on individuals. So a property that necessarily holds
+      of every actual entity holds of everything at every arrow.
+
+
+      Rigid Rigidity: at $t_*$ the property of being an even number is rigid. Suppose a rigid property of
+      individuals at $W$ becomes this property at $t_*$, and let $E$ be its actual extension. A rigid property has
+      as its extension at each arrow the image of its actual extension: it holds of the members of the image by
+      persistence, and of nothing else, since a single tuple can be left out at a single $t_n$ or at $t_*$. So $E$ is the set of
+      even numbers, and its extension at $t_n$ is the set of even numbers with $2n$ replaced by $2n+1$. These sets are not constant from any
+      point on, so there is no such property. Now take the property of properties that holds of everything at every arrow,
+      except that at $t_*$ it does not hold of being an even number. Every rigid property at $W$ necessarily has it,
+      but at $t_*$ some rigid property lacks it. So being rigid is not weakly inextensible, and hence not rigid.
+  - id: bounded-catalogue
+    choice: uses
+    when:
+      sinks: stone
+    holds:
+      - forcing-possibilism
+    writeup: pair-switching-fan
+    text: >-
+      The ordinals used to define smallness have a bound that depends only on the individuals of $W$ and on
+      the entities at the $t_n$ and $t_*$: at $W$ what they say depends only on extensions, and at the
+      Stone sinks they are constant. The size below which every complete Boolean algebra is a factor is chosen above this bound. So every
+      small complete Boolean algebra is the algebra of the propositions that entail a certain one, that
+      true at just the sinks of the corresponding factor.
