@@ -27,7 +27,7 @@ direction see [[models|Choosing a construction]].
   [[c5-scalar-countable-joins|alternating differences of finite prefixes]]
   let countable joins at $t$ supply countable joins at all relational types.
 
-For the limit of the first argument, compare [[extensions-of-the-two-stack-construction|the two-stack models]].
+For the limit of the first argument, compare [[two-stack-realizability|the two-stack models]].
 Even necessary Barcan together with necessary Modalized Relational Choice can coexist
 with necessary failure of Transversal Choice.
 

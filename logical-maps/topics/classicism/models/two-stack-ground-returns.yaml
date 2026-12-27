@@ -1,0 +1,155 @@
+id: two-stack-ground-returns
+name: Two stacks with a return to the ground
+group: two-stack-realizability
+settings:
+  construction: atom
+parameters:
+  construction:
+    text: When two later entities are the same, and whether there is an intermediate point.
+    generate: true
+    values:
+      atom:
+        label: tables compared necessarily, starting values at one atom
+        text: >-
+          Two entities at $B$ are the same if their tables necessarily agree on related arguments and
+          their starting values agree at the chosen atom.
+      full:
+        label: tables compared necessarily, starting values entirely
+        text: >-
+          Two entities at $B$ are the same if their tables necessarily agree on related arguments and
+          their starting values are equal.
+      current:
+        label: tables compared at a point only
+        text: >-
+          Two entities at $B$ are the same if their tables agree there on related arguments and
+          their starting values are equal.
+      indexed:
+        label: tables compared at a point only, with an intermediate point
+        text: >-
+          Two entities at $B$ are the same if their tables agree there on related arguments and
+          their starting values are equal. There is also a point $C$ between $A$ and $B$, with a map to $B$ for each code $z$; codes of the
+          same bounded set give the same map. A relational entity at $C$ consists of a table, a
+          table for $B$ for each code, the same for codes of the same set, and a starting value. An entity
+          at $A$ has a table for $C$ too, and its table for $B$ is the same whatever the code.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two stacks with a return to the ground, 26 December 2026.
+- Branden Fitelson, with Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI), the two-stack
+  construction and the obstruction to a definable transversal, 23 December 2026.
+source_names:
+- Astra via Kodsi, 26 Dec
+- Fitelson, 23 Dec
+references:
+- paper: fitelson-rc-without-tc
+  role: background
+  locator: Theorem 1
+- paper: fitelson-mrc-without-tc
+  role: background
+  locator: Theorem 2
+sigma_scope: any Σ
+purpose: >-
+  Separates choice principles from their necessitations. Transversal Choice and Well-Ordering hold but are not
+  necessary, together with Modalized Relational Choice and either Gallin Extensional Comprehension or
+  Functional Choice; or with Functional Choice and Intensional Choice, which in one version is necessary
+  although Relational Choice is not.
+definition: >-
+  There is a starting point $A$ and a later point $B$ for each way of interpreting the realizability
+  model of [[realizability-two-stack-bottoms]]. That model is first changed so that one program can run any given sequence
+  of standard programs, choosing between them by a number, and the ordinals used in it are enlarged to match.
+  One of the two atoms of its four-element Boolean algebra is also chosen.
+
+
+  At $B$ the individuals are the codes for bounded sets. A relational entity there consists of a table giving a
+  truth test for each tuple of arguments, and an entity at $A$, its *starting value*. At $A$ there is one individual. A relational entity at $A$
+  consists of any set of tuples, which is its extension, and a table for $B$; going from $A$ to $B$ takes it to this
+  table, with the entity itself as starting value. {{construction}}
+
+
+  Constants of Σ denote the individual at $A$ and the top element of their types. Evaluation point: $A$. It is a
+  model in the general sense, not an [[action-model|action model]].
+meets:
+  full-actual-extensions: An entity at $A$ may have any set of tuples of entities at $A$ as its extension.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+arguments:
+- id: countable-joins
+  choice: uses
+  holds: [countable-boolean-completeness-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    A countable family at $A$, in the sense of the model, is really countable. The join of the family has the union of the
+    extensions as its extension. In its table for $B$, the instruction that runs a sequence of programs
+    combines the countably many proofs that members of the family entail a given upper bound into one.
+- id: distinct-values-remain-distinct
+  choice: free
+  holds: [distinctness-necessary-r, modal-dot-three]
+  writeup: two-stack-ground-returns
+  text: >-
+    Distinct entities at $A$ are distinct starting values, and remain so at every atom, so what they become
+    at later points is distinct. So for $p$ other than $\top$, $\Box p$ is necessarily false, and $\Box(\Box p\to q)$. If
+    $p$ and $q$ are both $\top$ then $\Box q\to p$ is necessary.
+- id: individuals-at-later-points
+  by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+  date: '2026-12-27'
+  choice: free
+  holds: [possible-infinity-e]
+  fails: [axiom-of-infinity-e]
+  writeup: two-stack-ground-returns
+  text: >-
+    There is one individual at $A$. At $B$ the individuals are the codes for bounded sets. A one-to-one map
+    from the set of codes into itself that misses some code gives a relation at $B$, since every definable relation on
+    the individuals there is the extension of an entity. So no finite cardinality holds of the property of being self-identical there.
+- id: canonical-input
+  choice: uses
+  when: {construction: [atom, full]}
+  holds: [modalized-relational-choice-r]
+  fails: [necessary-transversal-choice-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    When tables are compared necessarily, each entity at $B$ has a least representative that can be defined,
+    as in [[realizability-two-stack-bottoms]], and with it a selector there. Pair this selector, as a table for $B$, with any choice at $A$. But the relation that
+    codes for the same bounded set stand in is an equivalence relation on the individuals at $B$, and a
+    transversal for it would contradict the argument given there.
+- id: one-atom
+  choice: uses
+  when: {construction: atom}
+  holds: [gallin-extensional-comprehension-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    Given a set $X$ of tuples at $A$, take the entity whose extension is $X$ and whose table for $B$ says that the
+    starting values of the arguments form a tuple in $X$ at the chosen atom. For each tuple at $B$
+    it is settled once and for all whether this is so.
+- id: whole-tag
+  choice: uses
+  when: {construction: [full, current, indexed]}
+  holds: [functional-choice-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    For any function on entities at $A$, take the entity whose table for $B$ applies to each argument the table of the
+    value that the function has at the argument's starting value. Its value at each entity at $A$ is exactly the prescribed one.
+- id: single-property
+  choice: uses
+  when: {construction: current}
+  holds: [necessary-intensional-choice-r]
+  fails: [necessary-relational-choice-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    For one property that necessarily has an instance, a property with exactly one of its instances can be
+    defined at each point, and at $B$ the solution for its starting value can be used as the new starting value.
+    But a relation at $B$ that chose a member of each class of codes for the same bounded set, the classes being given
+    by properties, would yield a forbidden transversal.
+- id: all-classes
+  choice: uses
+  when: {construction: indexed}
+  holds: [intensional-choice-r]
+  fails: [necessary-intensional-choice-r]
+  writeup: two-stack-ground-returns
+  text: >-
+    A property at $A$ has the same table for $B$ whatever the code, so the previous argument still applies to it.
+    But at $C$ there is a property whose instances, after the map for $z$, are the codes for the same bounded
+    set as $z$. It necessarily has an instance. A property with necessarily exactly one of its instances would choose one code for
+    each bounded set.
