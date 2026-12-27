@@ -138,3 +138,15 @@ Two other devices occur in a few records. Some models are obtained as *limits*, 
 over the ultraproduct of the categories, and a sentence is true in it just when it is true in almost all the factors. In others an entity has, besides its extensions, a *coordinate* that is a closed term of
 some language, counted up to provable identity in C. Such a coordinate decides only what is identical with what. It stands for arrows to all the models of that language, which are usually left out of
 the description.
+
+Models got by *realizability*, finally, were first described by saying what entities there are at one point, with necessity explained by what programs can do.
+Here nothing is identified at almost all of anything, and the other worlds are easily supplied.
+
+::: theorem {#realizability-models-as-action-models}
+title: realizability models as action models
+credit: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 27 December 2026
+writeup: realizability-models-as-action-models
+---
+[[realizability-two-stack-bottoms]], [[two-stack-words]] and [[two-stack-henkin-exits]] are action models. Their worlds are the models $M$ of the sentences that some program realizes; the arrows from $M$ to $N$ are the functions
+that turn the truth of $\Box A$ into the truth of $A$. In the second an arrow also has a word, and in the third there are further arrows, to arbitrary models of C.
+:::

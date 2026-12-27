@@ -1,7 +1,7 @@
 # Models
 
 Most of the map's models are *action models*, the models of C introduced in *Classicism*, §3.5
-(pp. 58–61), with the variations described in its Appendices D and E. This page states the
+(pp. 58–61), with the variations described in its Appendices D and E. A smaller number, in which entities are compared only after *almost all* of infinitely many moves, are [[large-set-model|large-set models]]; they have a page of their own. This page states the
 definition in the form the model records use, and fixes the vocabulary their descriptions share.
 A model's or group's description that uses one of the terms defined here links to it.
 
