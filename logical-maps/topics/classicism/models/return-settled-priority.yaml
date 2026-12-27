@@ -1,9 +1,28 @@
+# The version `individuals: unpaired` was a model of its own, `return-settled-unpaired`, until 27 December 2026.
 id: return-settled-priority
 name: Settlement by returns
 group: letters-undone-by-returns
 settings:
+  individuals: digits
   presentation: glued
 parameters:
+  individuals:
+    text: The individuals, and any further moves that act on them.
+    generate: true
+    values:
+      digits:
+        label: digits
+        text: >-
+          An individual is given by a table of the same kind that assigns a binary digit, in place of an extension,
+          to each sequence of moves.
+      unpaired:
+        label: paired and unpaired
+        text: >-
+          The individuals are infinitely many disjoint pairs and infinitely many unpaired individuals, one of
+          them called $s$. There are further moves: every function on the individuals that fixes $s$ and takes
+          two individuals to the members of a pair only if they form a pair. An entity must also be [[pinning|finitely
+          pinned]] with respect to these, and becomes constant after the move that takes every individual to $s$.
+          A reset may in addition apply any function that fixes $s$.
   presentation:
     text: The group of permutations and the interpretation of the constants of Σ.
     generate: true
@@ -45,7 +64,11 @@ purpose: >-
   A version of [[marked-paired-priority]] with a single object, in which every proposition can be settled
   for good. It shows that McKinsey and Finite Weak Inextensibility can be necessary, and the numbers infinite,
   together with Logical Necessity, while Relational Choice, Intensional Choice and Transversal all fail.
-  Taking the group of permutations to be trivial gives Modal Well-Ordering instead.
+  Taking the group of permutations to be trivial gives Modal Well-Ordering instead. With paired and unpaired individuals
+  Finite Weak Rigidity is still necessary, although Finite
+  Inextensibility fails: an unpaired individual can be moved to
+  any other, so the property of being unpaired is infinite and inextensible; but no infinite relation
+  is weakly rigid, because arrows cannot create pairs.
 definition: >-
   There is one object. The moves are finite sequences of letters: $H_{i,n}$ and $R_i$ for natural numbers
   $i$ and $n$, where $H_{i,n}$ followed by $R_i$ undoes itself; a cut $S_L$ for each finite set $L$ of
@@ -57,16 +80,20 @@ definition: >-
   give the same entity, and a proposition is necessary, if they agree, or it is true, throughout a tree
   of sequences in which each member can be continued by every letter, except finitely many of the $H_{i,n}$
   for each $i$. So this is not literally an [[action-model|action model]]. Evaluate at the empty sequence.
-  An individual is given by a table of the same kind that assigns a binary digit, in place of an extension,
-  to each sequence of moves. {{presentation}}
+  {{individuals}} {{presentation}}
 meets:
-  omission-after-fresh-moves: >-
-    By the return $R_j$, with $j$ above the bounds involved and greater than 0. One marker lists the supports
-    of all the $b_n$, and $X$ is full once that marker is erased; a given tuple has only finitely many
-    images under cuts, so it still becomes some $b_n$ for only finitely many $n$. $X$ is also full after
-    a reset and after a return that is not matched, so it settles as required.
+  omission-after-fresh-moves:
+    when:
+      individuals: digits
+    text: >-
+      By the return $R_j$, with $j$ above the bounds involved and greater than 0. One marker lists the supports
+      of all the $b_n$, and $X$ is full once that marker is erased; a given tuple has only finitely many
+      images under cuts, so it still becomes some $b_n$ for only finitely many $n$. $X$ is also full after
+      a reset and after a return that is not matched, so it settles as required.
 arguments:
   - id: shared-construction
+    when:
+      individuals: digits
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
@@ -86,6 +113,7 @@ arguments:
       The omission stacks and the test for loss followed by recovery still operate before settlement.
   - id: case-glued-full
     when:
+      individuals: digits
       presentation:
         - glued
         - full
@@ -135,7 +163,7 @@ arguments:
       - independence-signature-r
     text: >-
       The constants keep one value throughout: the relational constants denote the top elements, and the
-      individual constants the individual whose digit is always $0$. Every move leaves these unchanged,
+      individual constants the individual whose digit is always $0$ (or $s$). Every move leaves these unchanged,
       and there is one object, so a closed sentence of Σ has the same truth value after every sequence
       of moves. So No Contingency holds. A relational constant is identical to a closed pure term for
       the top element, so Independence fails. .2 fails, as in the other versions. Take $j<k$, consider
@@ -182,4 +210,68 @@ arguments:
       not been undone, with $n$ in $C$. The group fixes all the $p_C$, and there are continuum many, so
       with every relation on them they carry a real number structure. But one that was necessarily a real
       number structure would have a rigid infinite property of being one of its numbers, and Finite Weak
-      Inextensibility excludes that.
+      Inextensibility (or, where there are paired individuals, Finite Weak Rigidity) excludes that.
+  - id: paired-and-unpaired-individuals
+    when:
+      individuals: unpaired
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - necessary-atomlessness
+      - necessary-axiom-of-infinity-t
+      - necessary-axiom-of-infinity-e
+      - necessary-atoms-are-strong-atoms-r
+      - necessary-self-atoms-are-strong-atoms-r
+      - necessity-of-arithmetic
+      - necessity-of-second-order-analysis
+      - necessary-mckinsey
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - countable-boolean-completeness-t
+      - analytic-necessitism
+      - two-hat-implies-nd-necessity
+      - modal-dot-two
+      - vicinity
+      - irrecoverability
+      - finite-inextensibility-r
+    text: >-
+      *Finite Inextensibility fails.* Let $P$ hold of the unpaired individuals until there is a reset,
+      or a letter $R_0$ that does not undo an earlier $H_{0,n}$, and of nothing after that. Let $X$ necessarily
+      hold of every instance of $P$, and take an unpaired individual $x\ne s$ outside a finite pin of
+      $X$. In a tree that shows that $X$ necessarily holds of $x$, consider a sequence of moves after
+      which $P$ still has instances. It contains no reset, and its maps of individuals can be composed
+      into one map $g$. For any unpaired $y$ the map that differs from $g$ only in sending $x$ to $y$
+      is again allowed, because $y$ is unpaired. $X$ has the same extension after either, so it holds
+      of $y$. So $P$ entails $X$. The same holds after any moves, so $P$ is inextensible, and it is infinite.
+      *Finite Weak Rigidity* is necessary, for this reason. No map in $M$ can make a pair out of individuals
+      that were not paired. So if an instance $y$ of a weakly rigid relation $F$ depended on a paired
+      individual $b$ outside a finite pin of $F$, closed under pairing, there would be a relation that
+      fails of $y$ just where an unpaired individual has been sent to the partner of $b$; it would necessarily
+      hold of every instance of $F$ without being entailed by $F$. It follows that the instances of $F$
+      depend only on individuals in such a pin. If there were infinitely many, the letters $H_{j,n}$,
+      for one sufficiently large $j$, would give a relation that fails after $H_{j,n}$ of an instance
+      $b_n$ of $F$, for different $b_n$, and yet necessarily holds of each instance, as in the other versions.
+      The write-up gives the details. *The other verdicts* are proved as in the other versions,
+      by relations and propositions on which the maps of individuals have no effect. Analytic Necessitism
+      fails because there is a real number structure among the relations, while by Finite Weak Rigidity
+      its universe, being infinite, is not rigid.
+  - id: glued-individual-constants
+    when:
+      individuals: unpaired
+      presentation:
+        - glued
+        - full
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: return-settled-unpaired
+    holds:
+      - logical-necessity-r
+    text: >-
+      As in the versions where individuals are given by digits, each pattern that can be satisfied is satisfied after a first reset for each sentence $B$ of that pattern, by the values chosen for the
+      relational constants. The individual constants denote distinct individuals other than $s$, and the reset may in
+      addition apply any function that fixes $s$; so there is a first move that takes them to the individuals
+      of the chosen assignment. As there is only one object, a sentence of Σ is possible just in case its pattern is satisfiable, which is
+      Logical Necessity.
