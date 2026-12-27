@@ -125,6 +125,11 @@ meets:
   truth-regained-after-losses: >-
     Take $p$ to say that there have been an even number of switches. After one more switch the truth that
     there had been no more than there were is lost for good, and after another $p$ is true again.
+  two-index-test: By the construction. There are no markers, and the condition on heights concerns only the moves before the next switch.
+  two-index-test-everywhere:
+    when:
+      exits: double
+    text: Both objects are of the kind $R$.
 arguments:
   - id: one-individual-lost-and-regained
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
@@ -170,13 +175,10 @@ arguments:
     writeup: recurrent-ordinal-switches
     holds:
       - necessary-atomlessness
-      - necessary-finite-weak-inextensibility-r
     text: >-
       Both objects are of the kind $R$. *Atomlessness*: two resets of index at least the height of a proposition
       leave it unchanged, together with its values after later switches, and some other proposition is
-      made necessary by one of them and impossible by the other. *Finite Weak Inextensibility*: use the
-      test of [[ordinal-portal-3]] on the moves made before the first switch, and let the tester hold
-      of everything after any switch. The same applies at each object, so both principles are necessary.
+      made necessary by one of them and impossible by the other. The same applies at each object, so the principle is necessary.
   - id: case-mixed
     when:
       exits: mixed
@@ -184,14 +186,10 @@ arguments:
     date: '2026-12-24'
     choice: uses
     writeup: recurrent-ordinal-switches
-    holds:
-      - finite-weak-inextensibility-r
     fails:
       - necessary-tame-rigidity-r
       - necessary-rigid-power-r
     text: >-
-      At $R$ the test for Finite Weak Inextensibility is as with two objects. Now consider the other two.
-
       At $L$ use the weakly rigid property of propositions that refutes Tame Rigidity in [[hidden-limit-discrete]],
       and let its only instance after a switch be bottom. The propositions that are its instances before
       a switch are all bottom after one, so it is still weakly rigid; and after the move $\omega$ it is

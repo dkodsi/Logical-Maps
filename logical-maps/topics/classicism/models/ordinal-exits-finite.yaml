@@ -104,6 +104,14 @@ meets:
   finite-types-somewhere: >-
     After any exit to the full action model of the monoid $\{1,a\}$ with one individual every type is
     finite, there being two arrows; and what is necessary is true at almost all of these exits.
+  two-index-test: By the construction; one marker lists the supports of all the $b_n$.
+  two-index-test-everywhere:
+    when:
+      target: finite
+    text: >-
+      The only other object is the action model on $\{1,a\}$ with one individual, where every type is finite.
+  markers-and-cuts: >-
+    By the construction. The values allowed at the exits include the empty and the full extension at every arrow.
 arguments:
   - id: case-finite
     when:
@@ -113,13 +121,9 @@ arguments:
     choice: uses
     writeup: ordinal-exits
     holds:
-      - necessary-finite-weak-inextensibility-r
       - necessary-grz
       - possibly-witnessed-possibility-r
     text: >-
-      *Finite Weak Inextensibility.* At the source use the test of [[ordinal-resets]], with top at every
-      exit. The target has finitely many entities of each type, so the principle holds there too.
-
       *Grz.* In the target it holds: after $a$ every proposition is settled, and at the identity a truth
       is either necessary or, once lost, lost for good. For the source write $T(p)$ for $p\land\Box(\neg
       p\to\Box\neg p)$, and show by induction on the height of its state that a true $p$ has $T(p)$ possible.
@@ -153,12 +157,6 @@ arguments:
       - necessary-atoms-are-strong-atoms-t
       - self-atoms-are-atoms-t
       - self-atoms-are-strong-atoms-t
-      - analytic-necessitism
-      - modal-dot-two
-      - countable-boolean-completeness-t
-      - transversal-r
-      - relational-choice-r
-      - intensional-choice-r
     text: >-
       Terms use the old state products and evaluate the exit coordinates in their own full domains. The
       exit images are closed under those evaluations. A necessary assertion must hold throughout the appropriate
@@ -172,7 +170,6 @@ arguments:
     writeup: ordinal-exits
     holds:
       - grz
-      - finite-weak-inextensibility-r
       - witnessed-possibility-r
     fails:
       - possibly-witnessed-possibility-r
@@ -182,8 +179,7 @@ arguments:
       - necessary-finite-rigidity-r
       - necessary-five-implies-two-hat-necessity
     text: >-
-      *At the source.* The test for Finite Weak Inextensibility and the resets are those of [[ordinal-resets]],
-      with top at every exit for the first. For Grz argue by induction on the height as in the finite
+      *At the source.* The resets are those of [[ordinal-resets]]. For Grz argue by induction on the height as in the finite
       case; the values at the other two targets that a proposition of the source can have are settled
       there, being constant.
 
