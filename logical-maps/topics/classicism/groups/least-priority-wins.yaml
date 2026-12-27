@@ -1,13 +1,15 @@
 id: least-priority-wins
 name: Of several moves, the one of least priority counts
 about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]]. A relation is given by a table, compared with others only at almost all of the moves that carry a [[forecasts|priority]].
+
+
   At some object of each of these models the arrows are made up of moves that carry a *priority*, taken
   from an ordered set, and a *column*, a natural number. When several moves are made one after another,
   the first of those that have least priority decides the result. A relation is given by a table, which
   says what extension it has after each move. It is unaffected by moves above some priority, and two tables
   give the same relation when, for each priority separately, they agree in almost all columns, in the
-  sense of the cofinite filter or of an ultrafilter. So a single move acts on tables but not on relations,
-  and none of these is literally an [[action-model|action model]].
+  sense of the cofinite filter or of an ultrafilter. So a single move acts on tables but not on relations.
 
 
   This is a way of challenging an infinite relation one tuple at a time. Given infinitely many tuples,

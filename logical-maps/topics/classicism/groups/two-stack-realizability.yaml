@@ -1,10 +1,20 @@
 id: two-stack-realizability
 name: Realizability models without Transversal Choice
 about: >-
-  Fitelson's [[realizability-two-stack-bottoms]] satisfies □Modalized Relational Choice, although Transversal
-  Choice and Transversal fail at every type. It is a realizability model: a proposition is necessary when
-  some program realizes it, and entities are ground objects counted as identical when they are necessarily
-  equivalent. In every class of ground objects identified in this way a least member can be defined, since
+  These models use *realizability*, a method due to Kleene and developed for set theory by Krivine. It judges a sentence by programs instead
+  of by truth values. A *program* here is a term of the $\lambda$-calculus with some additional constants. It is run on a *stack*, a list of further
+  programs, and certain runs count as successful. Each sentence is assigned a set of stacks, its *tests*, and a program *realizes* the
+  sentence if it succeeds on all of them. A test of $A\to B$ is a test of $B$ with a realizer of $A$ put on top; so a program that realizes $A\to B$ can
+  make use of any realizer of $A$. The tests of $\forall x\,A(x)$ are those of all its instances; so a program that realizes it must succeed whatever $x$ is, without being told.
+
+
+  Countably many of the programs are called *standard*, and a sentence is *valid* if a standard program realizes it. The valid sentences are closed under classical logic and are consistent, so they
+  have models in the ordinary sense, though the sets one began with are usually not among them. These models are the worlds. A sentence can say of another, $A$, that some standard program realizes it. This is the meaning of $\Box A$, and it obeys the laws of S4. An arrow
+  is a function from one model to another that turns the truth of $\Box A$ into that of $A$.
+
+
+  Fitelson's [[realizability-two-stack-bottoms]] satisfies □Modalized Relational Choice, although Transversal Choice and Transversal fail
+  at every type. Its entities are elements of the model, counted as identical when they are necessarily equivalent. In every class of elements identified in this way a least member can be defined, since
   only countably many programs could show members to be equivalent, and these can be searched. For an
   arbitrary equivalence relation there need be no such search, and this is why Transversal Choice fails.
 
@@ -15,7 +25,11 @@ about: >-
   this gives □Finite Weak Inextensibility. In [[two-stack-henkin-exits]] it has a further coordinate valued
   in another model, or in a sequence of finite ones. In [[two-stack-ground-returns]] the realizability model is
   seen from a starting point where every set of tuples is an extension, so that choice principles
-  hold there although their necessitations fail. None of these is an [[action-model|action model]].
+  hold there although their necessitations fail.
+
+
+  The first model, [[two-stack-words]] and [[two-stack-henkin-exits]] are [[action-model|action models]]. In [[common-end-priorities]] entities are
+  compared as in a [[large-set-model|large-set model]], so it is not literally one. [[two-stack-ground-returns]] is described as a model in the general sense only.
 parameters: {}
 order:
   - realizability-two-stack-bottoms

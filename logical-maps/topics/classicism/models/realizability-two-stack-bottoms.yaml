@@ -65,20 +65,29 @@ references:
     locator: §3.1, Definition 3.1
     note: The definition of a BBK-model.
 definition: >-
-  A BBK-model, built in ZFC from a realizability model in the style of Krivine. Programs are closed $\lambda$-terms
+  An [[action-model|action model]] whose worlds are first-order models of a theory got by realizability, in the style of Krivine;
+  the group's description introduces the method. Programs are closed $\lambda$-terms
   with constants for control and for search along $W=\omega_1+1$, and countably many of them are called
   standard. They run on stacks that end in one of two bottoms $b_0,b_1$. Every process in which both bottoms
   occur succeeds, and a constant $h_l$ succeeds on every stack in which $b_l$ occurs. A formula over the
   ground sets, with names for all ground functions and a predicate $\mathbf T$ on sets of stacks, is called
-  valid if one standard program realizes it at all arguments. Let $M$ be any first-order model of the
-  valid sentences. In $M$, $\Box A$ says that some standard program realizes $A$. The ground sets are
+  valid if one standard program realizes it at all arguments. Among the formulas is one, $\Box A$, that says that some standard
+  program realizes $A$.
+
+
+  The worlds are the first-order models of the valid sentences, up to a fixed size. An arrow from $M$ to $N$ is a function
+  $f$ from the elements of $M$ to those of $N$ such that whenever $\Box A$ is true in $M$ of some elements, $A$ is true in $N$ of
+  their images. It can be shown that $\Box A$ is true in $M$ of some elements just when $A$ is true of their images after every arrow. The ground sets are
   the functions from ordinals below $\omega_2$ to sets of stacks at type $e$, the sets of stacks at type
   $t$, and all functions at the other types. Let $\approx$ be necessary identity at $e$ and necessary
   equivalence under $\mathbf T$ at $t$, and let $f\approx g$ at $\sigma\tau$ say that necessarily $f$
-  and $g$ take related arguments to related values. The domain of type $\sigma$ consists of the elements
-  $x$ of $M$ of that type with $x\approx x$, modulo $\approx$. Truth is given by $\mathbf T$ in $M$. Each
+  and $g$ take related arguments to related values. The domain of type $\sigma$ at $M$ consists of the elements $x$ of $M$ of that type with $x\approx x$, modulo $\approx$;
+  an arrow $f$ takes the class of $x$ to that of $f(x)$. Truth is given by $\mathbf T$ in $M$. (Strictly, a relational entity is replaced by the set of
+  tuples it has after each arrow.) The evaluation point may be any world. Each
   constant of Σ of relational type denotes the top element of its type, and those of type $e$ denote one
-  fixed individual. The write-up gives the details in sections 1–7 and 10.
+  fixed individual. Fitelson's proof describes what is found at a single $M$, as a BBK-model; that the models $M$ are the worlds of an action
+  model is shown in [a separate note](realizability-models-as-action-models.html). The Lean verification uses another action model of this kind, whose
+  worlds are built in a special way. The write-up gives the details in sections 1–7 and 10.
 purpose: >-
   Refutes [[relational-choice-r-implies-transversal-choice-r]]. Even [[necessary-modalized-relational-choice-r]]
   is compatible with the failure of [[transversal-choice-r]] at every type.

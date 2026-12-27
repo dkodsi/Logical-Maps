@@ -1,6 +1,9 @@
 id: front-stages-with-constant-forecasts
 name: A first stage whose entities look the same after every entrance
 about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]].
+
+
   Each of these models puts a new stage in front of a model in which entities have *forecasts*: a relation
   specifies its extensions after infinitely many entrances, and only what happens at almost all of them
   counts. An entity of the new stage has a constant forecast, so that it looks the same after every entrance,
@@ -12,8 +15,7 @@ about: >-
   [[constant-forecasts-with-a-free-symbol]] starts from [[reduced-power-retraction]] and adds a component
   of terms, which gives Possibility+. [[stack-retract-with-finite-exits]] starts from a version of [[reduced-power-stack]]
   with a fixed ultrafilter and adds sinks with finite domains, at which there are only finitely many propositions.
-  Since forecasts count only up to agreement at almost all entrances, neither is literally an [[action-model|action
-  model]].
+  Forecasts count only up to agreement at almost all entrances.
 parameters: {}
 order:
 - constant-forecasts-with-a-free-symbol

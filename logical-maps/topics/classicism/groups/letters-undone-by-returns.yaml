@@ -1,14 +1,16 @@
 id: letters-undone-by-returns
 name: Moves that a matching return undoes
 about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]]. Tables are compared throughout a [[broad-trees|broad tree]] of sequences of moves.
+
+
   The moves in these models are letters of two kinds, *entrances* $H_{i,n}$, with a *priority* $i$ and
   a *column* $n$, and *returns* $R_i$. A return $R_i$ undoes an entrance $H_{i,n}$ made just before it,
   so a word of moves works like a stack, where in the models of [[least-priority-wins]] a move of low
   priority cancels all that came before it. A relation is given by a table, which assigns an extension
   to each word. It ignores letters of high enough priority, and two tables give the same relation if they
   agree throughout a *broad tree* of words, which at each of its words may leave out finitely many columns
-  of each priority and nothing else. None of these is literally an
-  [[action-model|action model]].
+  of each priority and nothing else.
 
 
   Given infinitely many tuples, a property can use an entrance of a fresh priority to omit the $n$-th

@@ -88,9 +88,9 @@ definition: >-
   {{construction}}
 
 
-  Start from the realizability model $M$ of [[realizability-two-stack-bottoms]], with a few more program
-  constants, and fix one of the two atoms of its four-element Boolean algebra. Write $\Box_0$ for necessity
-  in $M$ given this choice. A *word* is a finite sequence of letters. A letter consists of a countable
+  Start from the models $M$ of the valid sentences in [[realizability-two-stack-bottoms]], with a few more program
+  constants. A world is such an $M$ together with one of the two atoms of its four-element Boolean algebra. Write $\Box_0$ for necessity
+  there given this choice. A *word* is a finite sequence of letters. A letter consists of a countable
   ordinal, its *level*; a number; a code for one of the bounded sets used there; and a condition, which
   is a truth test of $M$. A letter may be added at the end of a word only if its condition is true when
   it is added.
@@ -105,8 +105,10 @@ definition: >-
 
 
   A formula is evaluated at the empty word, and at another word by first shifting its parameters by that
-  word. A proposition is necessary if it is true throughout. It is a model in the general sense, not
-  an [[action-model|action model]].
+  word. An arrow from $M$ to $N$ is a function $f$ from the elements of $M$ to those of $N$ together with a word $k$ of $N$,
+  such that whatever holds throughout of some elements of $M$ holds at $k$ of their images in $N$. It takes an entity to the image under $f$ of its table, read from
+  the word $k$ on. So a proposition is necessary if it is true throughout, and this is an [[action-model|action model]]; see
+  [the proof](realizability-models-as-action-models.html). The evaluation point is a world chosen by compactness.
 
 meets:
   pure-named-constant:
