@@ -1,6 +1,7 @@
 // Run with Node and jsdom available (e.g. NODE_PATH=/path/to/node_modules).
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -53,7 +54,7 @@ assert.equal(cd.getElementById('graph-warning').hidden,true);
 cd.getElementById('background-reset').click();assert.ok(cd.querySelector('#graph .edge.conjectured'));
 assert.equal(c.window.eval("baseE.fails.get('m').has('d')"),false);
 // Check the actual migrated topic, including source-filtered proofs and singular popups.
-const data=JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8'));
+const data=siteData('unbounded-utility');
 for(const id of ['dtu-refutes-archimedean-gambles','dominance-refutes-antitonic-sum']){
  assert.equal(data.results.find(r=>r.id===id)?.conclusion,'false');
 }

@@ -6,6 +6,7 @@
 // the real topics in every graph mode.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -197,9 +198,9 @@ try{
 
   // Real topics, every graph mode.
   for(const t of ['unbounded-utility','intuitionisticism']){
-    const file=path.join(root,'build',t,'data.json');
+    const file=path.join(root,'build',t,'data.json.gz');
     if(!fs.existsSync(file)) continue;
-    const data=JSON.parse(fs.readFileSync(file,'utf8'));
+    const data=siteData(t);
     const modes=[['default',''],['no background','?assume='],['DTU',"addBackgroundPreset('dtu')"],['conjectures',"document.getElementById('show-conj').click()"],
       ['conjectures only',"document.getElementById('conjecture-only').click()"],['negatives',"state.negativeShown=new Set(ids);refreshPrincipleControls();renderAll(true)"],['reduction off',"document.getElementById('reduce-arrows').click()"],['trivial',"document.getElementById('trivial-arrows').click()"]];
     for(const [label,setup] of modes){

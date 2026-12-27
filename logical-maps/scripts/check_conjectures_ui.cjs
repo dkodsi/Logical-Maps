@@ -1,8 +1,9 @@
 // Run with Node and jsdom available (e.g. NODE_PATH=/path/to/node_modules).
-// Rebuild the maps first; the final checks use their current data.json.
+// Rebuild the maps first; the final checks use their current data.json.gz.
 // The Conjectures tab renders the rankings pmap.py stores at build time; the fixture carries them.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -187,7 +188,7 @@ try {
   // comonotonic extension of the CDF-area preorder, was refuted on 3 October 2026 by the St
   // Petersburg result, so under DU and DTU it is settled: it waits for Show resolved and is then
   // listed, unranked, as refuted. An open recorded conjecture sits at its rank.
-  const data=JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8'));
+  const data=siteData('unbounded-utility');
   const historical=['symmetric-dtu-refutes-independent-sum-candidate','conjectured-total-independent-sum-extension','conjectured-dtu-cancellation-implies-preservation'];
   for(const id of historical) {
     const entry=[...data.results,...data.models].find(x=>x.id===id);
@@ -250,7 +251,7 @@ try {
   // Real Classicism: hide the principle each of Central Questions and Automatically Generated
   // Conjectures asks about first, then restore them. (Chosen from the data, since new records move
   // the rankings: this once used the two Distinctness Maximalisms.)
-  const classicData=JSON.parse(fs.readFileSync(path.join(root,'build/classicism/data.json'),'utf8'));
+  const classicData=siteData('classicism');
   const classic=page(classicData);
   const cd=classic.window.document;
   const signatureButtons=[...cd.querySelectorAll('#pr-filters [data-category="signature"] [data-show-positive]')];

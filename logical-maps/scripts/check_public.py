@@ -1,11 +1,13 @@
-"""Check public files and nested ZIPs; optionally check every reachable Git revision."""
+"""Check public files and nested archives; optionally check every reachable Git revision."""
 import argparse
 from fnmatch import fnmatch
+import gzip
 import io
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 FORBIDDEN = ('.private', '.git', '.env', '.env.*', '*.bundle', '_pmap_audit_*.lean',
@@ -37,6 +39,13 @@ def inspect(data, label, failures):
                         inspect(archive.read(entry), location, failures)
         except (zipfile.BadZipFile, RuntimeError) as error:
             failures.add(label + ': unreadable ZIP (' + type(error).__name__ + ')')
+    elif data.startswith(b'\x1f\x8b'):
+        try:
+            inner = gzip.decompress(data)
+        except (OSError, EOFError, zlib.error) as error:
+            failures.add(label + ': unreadable gzip (' + type(error).__name__ + ')')
+        else:
+            inspect(inner, label + '!', failures)
     elif CREDENTIAL.search(data):
         failures.add(label + ': possible credential')
 

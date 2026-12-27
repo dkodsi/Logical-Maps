@@ -3,6 +3,7 @@
 // set for both equivalence and relation inspection. No evidence is fabricated.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..'), template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const pages = [], errors = [];
 const certificate = {source_id: 'paper', lean: 'none'};
@@ -82,7 +83,7 @@ try {
   conjecture.document.getElementById('show-conj').click();
   assert.ok(!conjecture.eval("layout.byId.get('j:abc').parent"));
   // The exact background from Cian's example.
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'build/unbounded-utility/data.json'), 'utf8'));
+  const data = siteData('unbounded-utility');
   const real = page(data, '?assume=archimedean-outcomes,expected-utility,independence,rich-outcomes,simple-eu,statewise-dominance,stochastic-dominance,stochastic-equivalence,totality').window;
   assert.ok(real.eval("layout.visible.some(j=>j.kind==='junction'&&j.premises.includes('shift-invariance')&&j.premises.includes('scale-invariance')&&layout.byId.get(j.parent)?.members.includes('positive-affine-invariance'))"), 'Positive Affine Invariance encloses Shift ∧ Scale');
   assert.deepEqual(errors.map(String), []);

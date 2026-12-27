@@ -4379,7 +4379,7 @@ function renderLynchpins() {
     const below = cut !== null && (rows.length < 30 || rows.some(r => (key === 'auto' ? r.auto_rank : r.rank) > cut));
     if (below && unstored === null) unstored = unstoredQuestions(rep, shown);
     const bundle = (DATA.downloads || {}).bundle;
-    const truncated = below && unstored ? `Open questions truncated: ${unstored.toLocaleString('en-US')} more among the shown principles, ranked after ${cut.toLocaleString('en-US')}, ${unstored === 1 ? 'is' : 'are'} not stored on this page.${bundle ? ` The <a href="${esc(bundle)}">content bundle</a> has the full ranking.` : ''}` : '';
+    const truncated = below && unstored ? `Open questions truncated: ${unstored.toLocaleString('en-US')} more among the shown principles, ranked after ${cut.toLocaleString('en-US')}, ${unstored === 1 ? 'is' : 'are'} not stored on this page.${bundle ? ` The <a href="${esc(bundle)}">content bundle</a> can write out the full ranking.` : ''}` : '';
     if (!rows.length && truncated) { body.innerHTML = `<p class="note truncated">${truncated}</p>`; continue; }
     if (!rows.length) {
       body.innerHTML = `<p class="note">${eligible.length ? 'No questions match the shown principles.' : key !== 'recorded' ? 'Nothing is open.' : (rep.recorded || []).length ? 'Every recorded conjecture is settled; Show resolved lists them.' : 'No conjectures have been recorded.'}</p>`;

@@ -1,6 +1,7 @@
 // NODE_PATH=/path/to/node_modules node scripts/check_graph_modes_ui.cjs
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const rule=(id,premises,conclusion,source_id,status='proved')=>({id,premises,conclusion,status,certificate:{source_id,lean:'none'},sources:['Fixture'],source_names:['Fixture']});
@@ -44,7 +45,7 @@ try{
  assert.ok(graph(dom).edges.length>0);toggle('conjecture-only');
  assert.equal(d.getElementById('show-conj').checked,true);
  assert.equal(w.eval('JSON.stringify([...state.allowed])'),selectedSources);
- const data=JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8'));
+ const data=siteData('unbounded-utility');
  const real=page(data,'https://maps.example/');real.window.addBackgroundPreset('dtu');
  real.window.document.getElementById('conjecture-only').click();
  assert.ok(graph(real).edges.every(conjectural));

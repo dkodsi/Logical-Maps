@@ -3,8 +3,9 @@
 // a write-up also opens as a page of its own (#writeup/<id>).
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'build/unbounded-utility/data.json')));
+const data = siteData('unbounded-utility');
 const template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const errors = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(e));
 function page(withFetch) {

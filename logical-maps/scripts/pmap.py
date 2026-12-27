@@ -3,11 +3,12 @@
 
 Subcommands
   validate [TOPIC ...]      schema + reference + consistency checks
-  build    [TOPIC ...]      write build/<topic>/ (viewer, data.json, source.zip, AI bundle, write-ups)
+  build    [TOPIC ...]      write build/<topic>/ (viewer, data.json.gz, source.zip, AI bundle, write-ups)
   lean     [TOPIC ...]      regenerate the Lean statements from the records
   lean-check [TOPIC ...]    build the Lean library and verify every lean: claim
   bundle   [TOPIC ...]      write build/<topic>/<topic>-map.zip only: a self-contained
                             working copy (MAP.md, OPEN-QUESTIONS.md, README, records, tooling)
+  data     [TOPIC ...]      write <topic>-data.json here: every record, with the full rankings, as plain JSON
   status   [TOPIC ...]      print a text summary (counts, open pairs, redundancies)
   lynchpins [TOPIC ...]     rank open questions by what each answer would settle
   history  [TOPIC ...]      add the days of the published branch's history to the settled-count ledger
@@ -2065,7 +2066,7 @@ def lean_checked(data: dict) -> dict | None:
 # The settled counts over time, for the chart on the Changes tab: one point for each day on which
 # the published site changed, for the whole map under the topic background alone. The site is
 # deployed from the committed build, so a day counts when a commit of the published branch's
-# first-parent history changed the topic's data.json, and its point is the last such commit that
+# first-parent history changed the topic's data file (site_data_files), and its point is the last such commit that
 # day. Days with source changes only did not go live; neither did commits a fast-forward brought
 # into the first-parent history with their own earlier dates (as on 6 December 2026). The Changes
 # tab's publication ledger dates records the same way. Each commit is loaded by its own pmap.py, which knows its record
@@ -2098,6 +2099,27 @@ json.dump({"topic": {"id": d["topic"].get("id"), "background": d["topic"].get("b
            "lean_axioms": lean_axioms(pmap.TOPICS / sys.argv[1], d["topic"])},
           open(sys.argv[2], "w"))
 """
+
+
+def site_data_files(topic_id: str) -> list[str]:
+    """The topic's data file on the site, as paths in the repository: today's, then the plain
+    data.json that builds wrote before late December 2026."""
+    where = (BUILD / topic_id).relative_to(ROOT.parent)
+    return [(where / name).as_posix() for name in ("data.json.gz", "data.json")]
+
+
+def read_site_data(blob: bytes) -> dict:
+    """The payload in a topic's data file, gzipped or plain, still in the viewer's encoding."""
+    import gzip
+    return json.loads(gzip.decompress(blob) if blob[:2] == b"\x1f\x8b" else blob)
+
+
+def write_site_data(payload: dict, outdir: Path) -> None:
+    """Write data.json.gz, the same bytes for the same payload, and remove a plain data.json."""
+    import gzip
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    (outdir / "data.json.gz").write_bytes(gzip.compress(text.encode("utf-8"), 9, mtime=0))
+    (outdir / "data.json").unlink(missing_ok=True)
 
 
 def history_path(topic_id: str) -> Path:
@@ -2152,8 +2174,7 @@ def update_history(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = False)
     path = history_path(topic_id)
     old = json.loads(path.read_text()) if path.exists() else {}
     known = {} if rebuild or old.get("version") != HISTORY_VERSION else {x["commit"]: x for x in old.get("points", [])}
-    file = (BUILD / topic_id / "data.json").relative_to(ROOT.parent).as_posix()
-    log = subprocess.run(["git", "log", ref, "--first-parent", "--format=%H %cd", "--date=short", "--", file],
+    log = subprocess.run(["git", "log", ref, "--first-parent", "--format=%H %cd", "--date=short", "--", *site_data_files(topic_id)],
                          cwd=ROOT.parent, capture_output=True, text=True, check=True).stdout.split("\n")
     last = {}
     for line in reversed([x for x in log if x.strip()]):   # oldest first; a later commit that day replaces an earlier one
@@ -2185,7 +2206,8 @@ def history_export(topic_id: str, data: dict) -> dict | None:
 
 # When a record went live. The Changes tab dates a row by the day it first appeared on the
 # published site, not by the date its author gave it: a record written on the 22nd and pushed on
-# the 25th is news on the 25th. The site's own history says when. `build/<topic>/data.json` at
+# the 25th is news on the 25th. The site's own history says when. The topic's data file
+# (`build/<topic>/data.json.gz`, before late December 2026 `data.json`) at
 # the last commit of each day of the published branch is what was live that day, and `pmap.py
 # history` (or `published`) reads those and keeps, in topics/<topic>/published.json, the first day
 # each record, change, argument and revision was seen. A build gives every one that day as
@@ -2271,16 +2293,17 @@ def update_published(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = Fals
     for line in reversed([x for x in log if x.strip()]):   # oldest first; a later commit that day replaces an earlier one
         commit, day = line.split()
         last[day] = commit
-    file = (BUILD / topic_id / "data.json").relative_to(ROOT.parent).as_posix()
     for day, commit in sorted(last.items()):
         if days.get(day) == commit[:8]:
             continue
-        blob = subprocess.run(["git", "show", f"{commit}:{file}"], cwd=ROOT.parent, capture_output=True)
-        if blob.returncode:
+        blobs = (subprocess.run(["git", "show", f"{commit}:{file}"], cwd=ROOT.parent, capture_output=True)
+                 for file in site_data_files(topic_id))
+        blob = next((b.stdout for b in blobs if not b.returncode), None)
+        if blob is None:
             continue   # no build of this topic that day
         try:
-            payload = json.loads(blob.stdout)
-        except ValueError:
+            payload = read_site_data(blob)
+        except (ValueError, OSError, EOFError):
             continue
         new = 0
         for key, _ in published_items(payload):
@@ -3463,7 +3486,7 @@ def _background_item_meta(item: dict) -> list[str]:
 
 
 def background_item_md(item: dict) -> str:
-    """An item as plain Markdown, for the bundle and the downloaded data.json."""
+    """An item as plain Markdown, for the downloaded data."""
     lines = [f'<a id="{item["id"]}"></a>**{background_item_label(item)}.** `{item["id"]}`', "", item["body"], ""]
     meta = _background_item_meta(item) + ([f"*Lean:* " + ", ".join(f"`{n}`" for n in item["lean"])] if item.get("lean") else [])
     return "\n".join(lines + ([" ".join(meta), ""] if meta else []))
@@ -3511,7 +3534,7 @@ def render_background(bg: dict, payload: dict, literature: bool = True) -> dict:
 
 
 def enriched_payload(topic_id: str, downloads: dict, *, base: dict | None = None) -> dict:
-    """export_json plus the topic's prose, so a downloaded data.json is self-explaining. With `base`,
+    """export_json plus the topic's prose, so the downloaded data is self-explaining. With `base`,
     an export already made, a deep copy of it is enriched instead of a fresh export."""
     import copy
     payload = copy.deepcopy(base) if base is not None else export_json(topic_id)
@@ -4038,7 +4061,7 @@ LYNCHPIN_ID_FIELDS = ("premises", "premise_sets", "conclusion", "conclusions", "
 
 
 def compact_viewer_payload(payload: dict) -> dict:
-    """The payload as the viewer receives it (data.json and the page), encoded to fit the website
+    """The payload as the viewer receives it (data.json.gz and the page), encoded to fit the website
     host's 25 MiB limit per file; `decodePayload` in viewer/template.html restores it exactly.
 
     - Each lynchpin report's `rows` become a table, `{"fields": [...], "data": [[...], ...]}`, a
@@ -4193,14 +4216,13 @@ VIEWER_PAYLOAD_TARGET = 20 * 2 ** 20  # bytes: what the page's data is cut to wh
 RANKING_LISTED = 30                   # the rows the viewer lists from a ranking
 # Parts of the viewer payload that the page loads only when first needed, each from its own
 # script beside the page (a script, not a fetch, so that a copy opened from disk works too).
-# data.json keeps them inline. Each part's keys are those its viewer code alone reads.
+# data.json.gz keeps them inline. Each part's keys are those its viewer code alone reads.
 PAGE_CHUNKS = {"conjectures": ("lynchpins", "progress")}
 
 
 def _viewer_json(viewer_payload: dict) -> str:
-    """Serialize the private viewer copy. Only above the host limit, shorten its
-    encoded ranking tables and share identical variant fields with the base model.
-    The page and the download use the same layout."""
+    """Serialize the page's payload. Only above the host limit, shorten its
+    encoded ranking tables and share identical variant fields with the base model."""
     def dump():
         return json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":"))
 
@@ -4296,7 +4318,7 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
     n its rows before the cut. Every kept row keeps its ranks and scores, so the viewer's lists are
     exact down to `cut`; below it they list what is stored, and the viewer, which counts the open
     questions among the shown principles from the status table (`progress.selection`), ends such a
-    list with the number of questions it leaves out. The bundle's data.json keeps every row.
+    list with the number of questions it leaves out. `pmap.py data` writes every row.
     The input is not modified."""
     lp = payload.get("lynchpins")
     if not (isinstance(lp, dict) and lp.get("reports")):
@@ -4352,7 +4374,7 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
 
 
 def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = False, starter_archive: Path | None = None) -> Path:
-    """Build build/<topic>/ : index.html (viewer), data.json, source.zip, <topic>-map.zip, writeups/, sources/, lean/.
+    """Build build/<topic>/ : index.html (viewer), data.json.gz, source.zip, <topic>-map.zip, writeups/, sources/, lean/.
     With --out, write only the viewer HTML to that path (fragment=True omits the page skeleton)."""
     import shutil
     if not validate_topic(topic_id, quiet=True):
@@ -4378,7 +4400,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
         shutil.copytree(sources_dir, outdir / "sources",
                         ignore=shutil.ignore_patterns(*IGNORE))
     lean_dir = TOPICS / topic_id / "lean"
-    downloads = {"bundle": f"{topic_id}-map.zip", "json": "data.json", "zip": "source.zip"}
+    downloads = {"bundle": f"{topic_id}-map.zip", "json": "data.json.gz", "zip": "source.zip"}
     if starter_archive:
         shutil.copy2(starter_archive, outdir / starter_archive.name)
         downloads["starter"] = starter_archive.name
@@ -4450,15 +4472,16 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
                 if isinstance(a, dict) and a.get("lean") and (a.get("general") or a.get("group")):
                     a["lean"] = mark(a["lean"], a["general"] if a.get("general") else f"{a['group']}/{a.get('id')}")
     # Compact: the website host serves no file over 25 MiB, and indentation alone added half again.
-    # The rankings of open questions are cut first when the page would still come too near it.
-    viewer_payload = compact_viewer_payload(truncate_rankings(payload))
+    # The rankings of open questions, a file of their own (PAGE_CHUNKS), are cut when that comes too near it.
+    ranked = truncate_rankings({k: payload[k] for k in ("topic", "principles", *PAGE_CHUNKS["conjectures"]) if k in payload})
+    viewer_payload = compact_viewer_payload({**payload, **{k: ranked[k] for k in PAGE_CHUNKS["conjectures"] if k in ranked}})
     if len(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > VIEWER_PAYLOAD_TARGET:
         viewer_payload = share_repeats(viewer_payload)
-    (outdir / "data.json").write_text(_viewer_json(viewer_payload), encoding="utf-8")
-    bundle_topic(topic_id, data=data, an=an, base=base)
+    write_site_data(viewer_payload, outdir)
+    bundle_topic(topic_id, data=data, an=an)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
     page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent)
-    blob = json.dumps(page_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    blob = _viewer_json(page_payload).replace("</", "<\\/")
     html = html.replace("/*__PMAP_DATA__*/null", blob)
     html = html.replace("__PMAP_TITLE__", payload["topic"]["title"])
     if not fragment:
@@ -4471,7 +4494,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     out.write_text(html, encoding="utf-8")
     if out == page:
         chunk_files = [outdir / f for f in (page_payload.get("chunks") or {}).values()]
-        for f in (page, outdir / "data.json", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
+        for f in (page, outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
             if f.exists() and f.stat().st_size > HOST_FILE_LIMIT:
                 print(f"WARNING: {f.relative_to(ROOT)} is {f.stat().st_size / 2 ** 20:.1f} MiB; "
                       "the website host serves no file over 25 MiB", file=sys.stderr)
@@ -5293,7 +5316,6 @@ def lean_check(topic_id: str, update: bool = False) -> bool:
 #   AGENTS.md / CLAUDE.md the same rules in imperative form, auto-read by agents
 #   MAP.md                every principle, proof, model and derived verdict
 #   OPEN-QUESTIONS.md     everything the map does not settle, and how to settle it
-#   data.json             the same records structured
 #   scripts/ schema/ viewer/ topics/ Makefile requirements.txt
 # so that `python3 scripts/pmap.py validate` works straight after unzipping.
 
@@ -5787,12 +5809,12 @@ def bundle_readme_md(topic_id: str, data: dict, an: dict) -> str:
          f"3. **`topics/{topic_id}/extraction.md`** — how the records were read out of the sources, "
          "which transcription decisions were made, and what was deliberately left out.",
          f"4. **`topics/{topic_id}/sources/`** — the original papers.", "",
-         "`data.json` holds the same records structured (a shared argument's text once, under `general_arguments` "
-         "or its group, and not on each model that has it), if you would rather compute over them than "
-         "read them; `scripts.pmap.Engine` recomputes the derived verdicts.", "",
+         f"To compute over the records rather than read them, `python3 scripts/pmap.py data` writes them all to "
+         f"`{topic_id}-data.json`, with the full rankings of the open questions (a shared argument's text once, under "
+         "`general_arguments` or its group, and not on each model that has it); `scripts.pmap.Engine` recomputes "
+         "the derived verdicts.", "",
          "## Layout", "", "```",
          f"MAP.md OPEN-QUESTIONS.md      the map as prose",
-         f"data.json                    the records, structured",
          f"topics/{topic_id}/",
          f"  topic.yaml                  title, source catalog, categories, viewer packages",
          f"  background/<page>.md        the framework in full, one topic per page" if (TOPICS / topic_id / "background").is_dir()
@@ -6008,7 +6030,7 @@ def bundle_agents_md(topic_id: str, data: dict) -> str:
 
 
 def cite_shared_arguments(payload: dict) -> dict:
-    """The bundle's records, with the text and revisions of a shared argument given only on the
+    """The records as `pmap.py data` writes them, with the text and revisions of a shared argument given only on the
     argument itself, under `general_arguments` or its group. A model's copy that differs keeps its
     own; every copy keeps its verdicts, its conditions' reasons, and the ids that lead to the text."""
     source = {("general", a["id"]): a for a in payload.get("general_arguments") or []}
@@ -6024,9 +6046,18 @@ def cite_shared_arguments(payload: dict) -> dict:
     return payload
 
 
-def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = None, base: dict | None = None) -> Path:
-    """Write build/<topic>/<topic>-map.zip — a self-contained working copy. A build passes its data,
-    analysis and export so that nothing is analysed or ranked a second time."""
+def write_records(topic_id: str, out: Path | None = None) -> Path:
+    """Write a topic's records, prose and full rankings as one plain JSON file. It is far too large
+    for the website, and the bundle leaves it out because it can be written from what is there."""
+    out = out or Path(f"{topic_id}-data.json")
+    out.write_text(json.dumps(cite_shared_arguments(enriched_payload(topic_id, {})),
+                              indent=1, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = None) -> Path:
+    """Write build/<topic>/<topic>-map.zip — a self-contained working copy. A build passes its data
+    and analysis so that nothing is analysed or ranked a second time."""
     import shutil, tempfile
     data = data if data is not None else load_topic(topic_id)
     an = an if an is not None else analyse(data)
@@ -6063,9 +6094,6 @@ def bundle_topic(topic_id: str, *, data: dict | None = None, an: dict | None = N
             "and [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) for what is unsettled.\n", encoding="utf-8")
         (root / "MAP.md").write_text(bundle_map_md(topic_id, data, an), encoding="utf-8")
         (root / "OPEN-QUESTIONS.md").write_text(bundle_open_md(topic_id, data, an, lynch), encoding="utf-8")
-        (root / "data.json").write_text(json.dumps(
-            cite_shared_arguments(enriched_payload(topic_id, {"json": "data.json"}, base=base)),
-            indent=1, ensure_ascii=False), encoding="utf-8")
         (root / "Makefile").write_text(
             "PY ?= python3\n.PHONY: validate status build checks lean\n"
             "validate: ; $(PY) scripts/pmap.py validate\n"
@@ -6966,7 +6994,7 @@ def selftest():
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="pmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("validate", "build", "status", "bundle", "lean", "lean-check", "lynchpins", "history", "published"):
+    for name in ("validate", "build", "status", "bundle", "lean", "lean-check", "lynchpins", "history", "published", "data"):
         s = sub.add_parser(name)
         s.add_argument("topics", nargs="*")
         if name in ("history", "published"):
@@ -6980,6 +7008,8 @@ def main(argv=None):
             s.add_argument("--model", help="print only this model's coverage report (argument format)")
         if name == "lean-check":
             s.add_argument("--update", action="store_true", help="persist stated/verified certificates after a successful audit")
+        if name == "data":
+            s.add_argument("--out", help="output path (single topic only; default: <topic>-data.json in this directory)")
         if name == "build":
             s.add_argument("--out", help="output HTML path (single topic only)")
             s.add_argument("--fragment", action="store_true", help="omit the <html>/<head>/<body> wrapper")
@@ -7036,6 +7066,8 @@ def main(argv=None):
             print(f"wrote {path.relative_to(ROOT)}" if path else f"{t}: no Lean library configured")
         elif a.cmd == "lean-check":
             ok &= lean_check(t, update=a.update)
+        elif a.cmd == "data":
+            print(f"wrote {write_records(t, Path(a.out) if a.out else None)}")
         elif a.cmd == "bundle":
             z = bundle_topic(t)
             print(f"wrote {z.relative_to(ROOT)}")

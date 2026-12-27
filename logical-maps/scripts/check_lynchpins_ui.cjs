@@ -4,6 +4,7 @@
 // that scripts/pmap.py stores at build time (Lynchpins.rank); nothing is scored here.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -449,7 +450,7 @@ try {
   // default principle filters and star that model's actual central checks.
   // It runs on whichever such conjecture the classicism data currently records (the first, Base 1's
   // Transversal, was settled on 1 October 2026), and is skipped while there is none.
-  const classicism=JSON.parse(fs.readFileSync(path.join(root,'build/classicism/data.json'),'utf8'));
+  const classicism=siteData('classicism');
   const named=classicism.models.find(m=>m.status==='conjectured'&&m.model_check&&m.tier);
   if(named) {
   const real=page(classicism),rd=real.window.document;

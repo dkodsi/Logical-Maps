@@ -6,6 +6,7 @@
 // more than the engine knows.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const siteData = require('./site_data.cjs');
 const root=path.resolve(__dirname,'..');
 const template=fs.readFileSync(path.join(root,'viewer/template.html'),'utf8');
 const pages=[],errors=[];
@@ -226,7 +227,7 @@ try{
   fixedKeys(cd);
 
   // The reported real-map selection keeps the same legend and False shading.
-  const real=page(JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8'))).window;
+  const real=page(siteData('unbounded-utility')).window;
   real.addBackgroundPreset('dtu');
   real.select({type:'principle',id:'folded-expectation'});
   fixedKeys(real.document);

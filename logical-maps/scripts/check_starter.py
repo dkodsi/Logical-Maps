@@ -73,7 +73,7 @@ def main():
         run('scripts/pmap.py', 'build', cwd=root)
         check_links(root / 'build')
         for topic in ['my-map', 'example']:
-            payload = json.loads((root / 'build' / topic / 'data.json').read_text())
+            payload = pmap.read_site_data((root / 'build' / topic / 'data.json.gz').read_bytes())
             assert payload['downloads']['starter'] == 'logical-maps-starter.zip'
             assert 'Create your own logical map' in payload['contribute_html']
             assert (root / 'build' / topic / payload['downloads']['starter']).exists()
@@ -83,6 +83,10 @@ def main():
             bundle = temp / 'bundles' / f'{topic}-map'
             run('scripts/pmap.py', 'validate', cwd=bundle)
             run('scripts/pmap.py', 'build', '--no-starter', cwd=bundle)
+            # The records as JSON are written on demand, not shipped.
+            assert not (bundle / 'data.json').exists()
+            run('scripts/pmap.py', 'data', cwd=bundle)
+            assert json.loads((bundle / f'{topic}-data.json').read_text())['topic']['id'] == topic
             check_links(bundle / 'build')
             assert 'checks/countermodels.py' not in (bundle / 'README.md').read_text()
         # Exercise public scaffolding, including the omitted-status fallback.
@@ -107,7 +111,7 @@ def main():
             file.write_text(yaml.safe_dump(record, sort_keys=False))
         run('scripts/pmap.py', 'validate', 'scratch', cwd=root)
         run('scripts/pmap.py', 'build', 'scratch', '--no-starter', cwd=root)
-        payload = json.loads((root / 'build/scratch/data.json').read_text())
+        payload = pmap.read_site_data((root / 'build/scratch/data.json.gz').read_bytes())
         assert all(r['status'] == 'conjectured' for r in payload['results'] + payload['models'])
         # Existing records must never be overwritten by repeated scaffolding.
         before = record_paths[0].read_bytes()

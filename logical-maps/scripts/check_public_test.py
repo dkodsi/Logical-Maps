@@ -1,4 +1,5 @@
 """Regression checks for private-file exclusions and stale download cleanup."""
+import gzip
 import io
 from pathlib import Path
 import tempfile
@@ -27,6 +28,10 @@ def main():
     # Assemble a synthetic token to check detection without storing a credential.
     check_public.inspect(b'ghp_' + b'x' * 36, 'credential.txt', failures)
     assert failures == {'credential.txt: possible credential'}
+    failures.clear()
+    check_public.inspect(gzip.compress(b'ghp_' + b'x' * 36), 'data.json.gz', failures)
+    check_public.inspect(gzip.compress(b'public')[:-6], 'cut.gz', failures)
+    assert failures == {'data.json.gz!: possible credential', 'cut.gz: unreadable gzip (EOFError)'}, failures
     assert check_public.forbidden('lean/_pmap_audit_temporary.lean')
     assert not check_public.forbidden('lean/VERIFICATION.md')
 
@@ -50,6 +55,7 @@ def main():
              patch.object(pmap, 'bundle_topic'):
             pmap.build_topic('sample')
             build = root / 'build/sample'
+            assert pmap.read_site_data((build / 'data.json.gz').read_bytes())['topic']['id'] == 'sample'
             assert (build / 'sources/paper.txt').exists()
             assert (build / 'lean/Proof.lean').exists()
             assert not list(build.rglob('.private'))
@@ -60,11 +66,13 @@ def main():
             # disappear on the next build, including when a source dir is gone.
             (topic / 'sources/paper.txt').unlink()
             (build / 'sources/stale-private.txt').write_text('removed draft')
+            (build / 'data.json').write_text('{}')   # what builds wrote before the file was compressed
             (build / 'lean/stale.lean').write_text('-- removed proof')
             pmap.build_topic('sample')
             assert not (build / 'sources/paper.txt').exists()
             assert not (build / 'sources/stale-private.txt').exists()
             assert not (build / 'lean/stale.lean').exists()
+            assert not (build / 'data.json').exists()
     print('PASS: nested ZIP audit, credential detection, private build exclusions, and removed download cleanup.')
 
 

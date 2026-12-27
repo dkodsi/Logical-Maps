@@ -3,6 +3,7 @@
 // proved equivalence evidence, selection, and full-conjunction relation shading.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..'), template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const pages = [], errors = [];
 const certificate = {source_id: 'paper', lean: 'none'};
@@ -83,7 +84,7 @@ try {
   const independent = page({...fixture, models: [...fixture.models, model('joint', ['z','p','q'], ['x'])]});
   independent.select({type:'principle',id:'z'});
   assert.ok(box(independent,junction(independent,['p','q'])).classList.contains('rel-independent'), 'A joint positive witness and a failed conjunct witness independence');
-  const real = page(JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8')));
+  const real = page(siteData('unbounded-utility'));
   real.addBackgroundPreset('dtu');
   const affine = 'negative-affine-anti-invariance';
   const relative = junction(real,[affine,'relative-expectation']), continuity = junction(real,[affine,'l1-continuity']);

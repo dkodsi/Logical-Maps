@@ -57,12 +57,12 @@ topics/<topic>/papers.yaml           source-paper catalogue and external links
 topics/<topic>/ratings.yaml          optional interest ratings (0–3 stars) for models and results
 topics/<topic>/sources/              documents authorised for redistribution
 schema/                               JSON schemas
-scripts/pmap.py                       validate · build · bundle · status · lynchpins · new-topic · new-principle · new-result · new-model · selftest
+scripts/pmap.py                       validate · build · bundle · data · status · lynchpins · new-topic · new-principle · new-result · new-model · selftest
 viewer/template.html                  the map; data embedded at build
 topics/<topic>/writeups/<id>.md       optional hand-written write-up (LaTeX math ok); otherwise generated from the record
 topics/<topic>/lean/                  Lean sources, copied into the build when present
 topics/<topic>/verification/          standalone replay packages (their own Lake projects and proof data); kept in the repository, left out of the site's downloads
-build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens; data.json has it inline), data.json, source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
+build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens), data.json.gz (all of the viewer's data), source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
 ```
 
 ```
@@ -144,13 +144,12 @@ produces it too, and the viewer offers it as the first download. Unpack it anywh
   OPEN-QUESTIONS.md   conjectures, open pairs, unknown model verdicts, and how to record an answer
   README.md           the semantics, the record formats, and the sourcing rules
   AGENTS.md CLAUDE.md the same rules in imperative form, picked up automatically by coding agents
-  data.json           the records, with the background and extraction prose included
   topics/<topic>/     the editable YAML tree, write-ups, checks, and the source documents
   scripts/ schema/ viewer/ Makefile requirements.txt
 ```
 
-`python3 scripts/pmap.py validate`, `status` and `build` all run inside the unpacked
-bundle, so an editor can add a record and check it without the rest of this repo.
+`python3 scripts/pmap.py validate`, `status`, `build` and `data` (all the records as one
+JSON file) run inside the unpacked bundle, so an editor can add a record and check it without the rest of this repo.
 The topic folder is portable: copy `topics/<topic>/` back over this repo's copy.
 
 ## Lean

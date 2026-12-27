@@ -2,6 +2,7 @@
 // Resolved historical questions must not re-enter graph arrows or deductions.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const siteData = require('./site_data.cjs');
 const root = path.resolve(__dirname, '..'), template = fs.readFileSync(path.join(root, 'viewer/template.html'), 'utf8');
 const pages = [], errors = [], certificate = {source_id: 'paper', lean: 'none'};
 const rule = (id, premises, conclusion, status = 'conjectured') => ({id, premises, conclusion, status, certificate});
@@ -42,7 +43,7 @@ try {
   d.querySelector('[data-tab="open"]').click();
   assert.ok(d.getElementById('open-recorded'),'The Conjectures tab keeps its recorded-conjectures section');
   assert.equal(w.eval("byRid.get('refuted').status"),'conjectured','Resolution preserves question history');
-  const real = page(JSON.parse(fs.readFileSync(path.join(root,'build/unbounded-utility/data.json'),'utf8')));
+  const real = page(siteData('unbounded-utility'));
   const shift = 'conjectured-dtu-shift-implies-transfer';
   real.addBackgroundPreset('dtu'); real.document.getElementById('show-conj').click();
   assert.equal(real.eval(`allEvidenceE.resolveConjecture(byRid.get('${shift}')).status`),'refuted'); absent(real,shift);

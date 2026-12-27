@@ -58,21 +58,19 @@ and reports unless it is asked for by name.
   processes (`PMAP_JOBS=1` for serial), and reading the rankings back from
   `.cache/rankings/` when the records' logical content and `pmap.py` are unchanged
   since the last build; it also regenerates
-  `data.json`, write-ups, and downloadable topic files. The viewer's payload (the page and
-  `build/<topic>/data.json`) is size-encoded by `compact_viewer_payload` to stay under the
+  `data.json.gz`, write-ups, and downloadable topic files. The viewer's payload (the page and
+  `build/<topic>/data.json.gz`, which has every part of it inline) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
   change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
-  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python). The
-  bundle's `data.json` is not encoded, but gives a shared argument's text only on the argument
-  itself, as `MAP.md` does. When the encoded payload
-  would still exceed the target, `truncate_rankings` cuts the stored
-  rankings first, every report to one common rank: whole above it, and below it only the core
+  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python). The rankings are a file of their own
+  (`PAGE_CHUNKS`), and when that would exceed the target, `truncate_rankings` cuts the stored
+  rankings, every report to one common rank: whole above it, and below it only the core
   questions, model checks, recorded conjectures and the first thirty rows among each category's
   and each named view's principles. A cut report is marked `truncated`; a list in the viewer
   that reaches below the cut ends with "Open questions truncated" and the number of open
   questions among the shown principles that the page does not store (`unstoredQuestions`,
-  counted from the status table, so the settled share and counts are unaffected). The
-  bundle's `data.json` keeps every row. `build` warns when a file it writes exceeds the host's
+  counted from the status table, so the settled share and counts are unaffected). `pmap.py
+  data` writes every row. `build` warns when a file it writes exceeds the host's
   limit. A topic's `verification/` directory (standalone replay packages) stays in the
   repository and is left out of `source.zip` and the bundle.
 - `python3 scripts/pmap.py status` — counts, open pairs, redundancies.
@@ -92,7 +90,7 @@ and reports unless it is asked for by name.
   questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows) and
   "Conjectures". `Lynchpins`
   in `scripts/pmap.py` is the only implementation: `build` stores its full rankings and
-  settled share per background preset in `data.json` (also `derived.json` and the
+  settled share per background preset in `data.json.gz` (also the
   bundle's OPEN-QUESTIONS.md §2, which skip a sparse map with over three quarters of
   its questions open), and the viewer's Conjectures tab only looks them up, so an
   ad-hoc background shows none. The viewer filters by shown principles before
@@ -117,7 +115,7 @@ and reports unless it is asked for by name.
   argument with verdicts on an older model ½, revisions nothing).
 - `python3 scripts/pmap.py published` — the publication ledger, `topics/<topic>/published.json`:
   the first day each record, change, argument and revision appeared in the published
-  `build/<topic>/data.json`, read from the last commit of each day of `origin/main`'s
+  `build/<topic>/data.json.gz` (plain `data.json` before late December 2026), read from the last commit of each day of `origin/main`'s
   first-parent history (`published_items` gives the keys; `--rebuild` rereads every day).
   `history` runs it too, so the step after a merge covers both ledgers. A build gives each of
   them that day as `published` (`apply_published`), or the build's own day when the ledger has
@@ -136,9 +134,12 @@ and reports unless it is asked for by name.
   `--python /path/to/venv/bin/python` tests a clean requirements-only environment.
 - `python3 scripts/pmap.py bundle` — writes `build/<topic>/<topic>-map.zip`, the
   self-contained working copy handed to a person or an AI (MAP.md, OPEN-QUESTIONS.md,
-  README/AGENTS rules, data.json, derived.json, the YAML tree, and the tooling).
+  README/AGENTS rules, the YAML tree, and the tooling).
   `build` runs it too. Regenerate it after changing records, and never hand-edit
   its generated Markdown — the generators live in `scripts/pmap.py`.
+- `python3 scripts/pmap.py data` — writes `<topic>-data.json` in the current directory: the
+  records, prose and full rankings as plain JSON, a shared argument's text given only on the
+  argument itself, as in `MAP.md`. It is too large to publish; the bundle's README points to it.
 - `python3 scripts/pmap.py lean` — regenerate `<lib>/Statements.lean` from the records.
   `build` runs it too. Never edit that file by hand.
 - `python3 scripts/pmap.py lean-check` — build the topic's Lean library and audit every
