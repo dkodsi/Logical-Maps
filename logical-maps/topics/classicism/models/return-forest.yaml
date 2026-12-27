@@ -332,6 +332,15 @@ meets:
       Take $p$ to say that the number of letters over a fixed point $b_0$ used at the root is even. After
       one more the truth that there had been no more than there were is lost for good, and after another
       $p$ is true again.
+  exact-lifts:
+    when:
+      domains:
+        - full
+        - symmetric
+    text: >-
+      To obtain a given entity after the loop $i$, or after the entrance for $i$ and $s$, use a table that has the required part after the first occurrence of $i$ in a word, and is unchanged by all
+      other loops. For the entrance also prescribe the extensions at the initial segments of $s$, one after another; this changes each forecast concerned beyond a single entrance only, so not
+      as an entity. In the symmetric version the table has a countable support, and the condition on flips can be met below and above the index of $i$.
 arguments:
   - id: basic-construction-over-a-saturated-order
     when:
@@ -452,7 +461,6 @@ arguments:
     choice: uses
     writeup: return-forest
     holds:
-      - barcan-r
       - necessary-finite-inextensibility-r
       - necessary-axiom-of-infinity-t
       - necessity-of-second-order-analysis
@@ -473,9 +481,8 @@ arguments:
       - self-atoms-are-atoms-t
       - functional-choice-r
     text: >-
-      The exact data at the root realize the full suffix of any prescribed positive-height observation.
-      For each tuple a first-layer observation can be chosen whose return fixes that tuple. These two
-      features yield Barcan at the root and exclude infinite inextensible relations at every height.
+      In the stack, omitting one tuple after each entrance shows that inextensible relations are finite. For a given entity of the root there is an entrance after which the
+      return gives back that entity unchanged; so its inextensible relations are finite too.
   - id: case-full
     when:
       domains: full
