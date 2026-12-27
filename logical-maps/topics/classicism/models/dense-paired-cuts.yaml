@@ -81,24 +81,29 @@ meets:
     symmetries respects them. So the arrow-by-arrow union of countably many admitted entities is admitted.
     The numerals are fixed by every arrow and symmetry, so some property has them as its extension. Entailment
     is inclusion of extensions at every arrow.
+  comparable-cuts: >-
+    On any countable set of blocks an arrow that keeps fewer pairs can be reproduced after one that keeps more, since every countable prescription that keeps the order
+    of the surviving pairs extends to an arrow.
+  pins-recovered-at-w: >-
+    Pins are countable, and every countable set of pairs has a strict upper bound. An arrow to $W$ that keeps the pairs of a countable pin distinct
+    keeps their order, so it agrees on them with a symmetry of $W$, under which propositions are invariant.
 arguments:
   - id: construction
     choice: uses
     holds:
-      - necessary-modal-dot-three
       - necessary-boolean-completeness-t
       - necessary-countable-boolean-completeness-r
       - necessary-axiom-of-infinity-t
       - second-order-analytic-necessitism
       - forcing-possibilism
-      - two-hat-implies-nd-necessity
     fails:
-      - five-implies-two-hat-necessity
       - well-ordering-r
     writeup: dense-paired-cuts
     text: >-
-      Compare the cuts by their surviving initial segments. A move off a countable pin destroys a test
-      required for Vicinity.
+      *Boolean Completeness*: a countable partial isomorphism between orders of pairs extends, so two arrows that agree on the pin of a
+      property of propositions can be made to agree on the pins of an upper bound and of any one of its instances; so the union of the instances, corrected on that pin, is the least upper bound.
+      *Well-Ordering* fails at $W$: a symmetry that fixes the countable pin of a supposed well-order moves some pair through an infinite orbit, unbounded on both sides, and the propositions that say
+      that the pairs of that orbit are kept distinct have no least member in it.
   - id: truths-and-five-necessity
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
     date: '2026-12-26'

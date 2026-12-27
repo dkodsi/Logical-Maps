@@ -26,8 +26,9 @@ about: >-
   at almost all the tags of some cut. A property can then fail of one tuple after each tagged copy
   without failing of any fixed tuple after almost all copies. This keeps weakly inextensible
   extensions finite, giving [[necessary-finite-weak-inextensibility-r]] although there are infinitely
-  many individuals. [[paired-cuts-with-hidden-real-coordinates]] varies this with extensions that take
-  values in a complete Boolean algebra. These two are not [[action-model|action models]]; the others
+  many individuals. In [[delayed-labels]] a cut also has one of two labels, which can be exchanged undetected, so
+  that choice principles fail; one of its versions has a single object and no index points. [[paired-cuts-with-hidden-real-coordinates]] varies this with extensions that take
+  values in a complete Boolean algebra. These three are not [[action-model|action models]]; the others
   are.
 definition: >-
   {{points}}
@@ -53,5 +54,57 @@ order:
   - dense-paired-cuts
   - initial-segment-arrows-with-endpoint
   - tagged-prefix-cuts
+  - delayed-labels
   - paired-cuts-with-hidden-real-coordinates
-arguments: []
+conditions:
+  - id: comparable-cuts
+    text: >-
+      Of two cuts from one object, the one that preserves fewer pairs can be reproduced after the other, exactly or on any
+      set of index points allowed as a pin. If cuts have tags, it can be reproduced after almost every tagged copy of the other; and of two cuts at one place with the same
+      tag, either can be reproduced after the other.
+  - id: pins-recovered-at-w
+    text: >-
+      Evaluation is at $W$, where all index points come in pairs, and entities have pins of a limited size. A cut can be placed beyond the
+      points of any two pins, and beyond any bounds on which the entities depend. An arrow to $W$
+      that keeps the pairs of a pin distinct agrees on that pin with the identity, or with a symmetry that the entities respect. No arrow
+      leads from an object other than $W$ and $V$ to either of them.
+arguments:
+  - id: comparable-prefixes
+    requires:
+      - comparable-cuts
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    holds:
+      - necessary-modal-dot-three
+    writeup: paired-prefix-cuts
+    text: >-
+      Suppose that after one arrow $p$ is necessary and $q$ false, and that after another $q$ is necessary and $p$ false. Take the one that
+      preserves fewer pairs, and reproduce it after the other, on the pin of the proposition that is false there. That
+      proposition is then both true and false. The arrows to other objects can be reproduced after any arrow between $W$ and $V$, and are comparable among themselves.
+  - id: inclusion-at-w
+    requires:
+      - pins-recovered-at-w
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI) via Codex and the API, prompted by Daniel Kodsi
+    date: '2026-12-24'
+    holds:
+      - two-hat-implies-nd-necessity
+    fails:
+      - five-implies-two-hat-necessity
+    writeup: paired-prefix-cuts
+    text: >-
+      For a true proposition $z$ at $W$, let $u_z$ say that the arrow goes to $W$ and keeps distinct the pairs of a pin of $z$, enlarged to whole
+      pairs. (If entities also depend on a bound, include a pair at the bound.) Suppose $u_z$ is possible after an arrow $a$. Then $a$ keeps those pairs distinct. Let $r$ be true at the
+      target of $a$, and follow $a$ by a cut to $W$ beyond all the pairs concerned. This makes $z$ true; and a further cut, back to $V$ if that is the target of $a$, makes $r$ true again. So $z$ is
+      ND-possible wherever $u_z$ is possible.
+
+
+      *Two hats.* So if $z$ witnesses that a proposition is two-hat necessary, then $u_z$ witnesses that it is ND-necessary.
+
+
+      *5-necessity.* Let $Y$ be the property that holds of every proposition at $W$ and at the exits, and at $V$ of exactly the propositions
+      with a pin that consists of paired points. That an extra point of $V$ goes to an extra point does not have $Y$. So the proposition $P$ that every proposition has $Y$ is false
+      exactly at the arrows to $V$. For each $z$ at $W$ (true or not), wherever $u_z$ is possible the pin of $z$ has gone to paired points, so $z$ has $Y$; so $Yz$ is ND-necessary, and hence 5-necessary. Since the Barcan principle holds for
+      5-necessity, $P$ is 5-necessary. But it is not two-hat necessary: every $u_z$ is possible after the inclusion $W\to V$, so every truth $z$ is ND-possible
+      there, though $P$ is false.

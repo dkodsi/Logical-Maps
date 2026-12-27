@@ -84,24 +84,23 @@ meets:
     them. So the arrow-by-arrow union of countably many admitted entities is admitted. The numerals are
     fixed by every arrow and symmetry, so some property has them as its extension. Entailment is inclusion
     of extensions at every arrow.
+  comparable-cuts: >-
+    A cut at $i\le k$ is the cut at $k$ followed by one at $i$ with the same output.
+  pins-recovered-at-w: >-
+    Pins are countable, and every countable set of indices has a strict upper bound. The cuts fix the pairs that they keep.
 arguments:
   - id: construction
     choice: uses
     holds:
-      - necessary-modal-dot-three
       - necessary-mckinsey
       - mckinsey
       - necessary-atomlessness
       - modal-well-ordering-r
-      - two-hat-implies-nd-necessity
       - necessary-countable-boolean-completeness-r
-    fails:
-      - five-implies-two-hat-necessity
     writeup: return-series-comparisons
     text: >-
-      Arrows compare by factorization and the threshold tail settles each proposition. A small change
-      splits each occupied row. Countable unions of supports give joins. Recovery of complete pairs gives
-      the local implication to ND, while the added site defeats the implication from 5 to two hats.
+      Arrows into $L$ of large index settle each proposition. Moving a cut slightly
+      splits any proposition true at it. Countable unions of supports give joins.
   - id: truths-and-five-necessity
     by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
     date: '2026-12-26'

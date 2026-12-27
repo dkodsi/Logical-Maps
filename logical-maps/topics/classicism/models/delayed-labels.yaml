@@ -1,8 +1,13 @@
 id: delayed-labels
 name: Delayed labels on ordered thresholds
-group: least-priority-wins
+# Until 27 December 2026 this was a member of the group `least-priority-wins`.
+group: cuts-with-a-fresh-point
 settings:
   sites: paired
+  points:
+    text: >-
+      This is a variant of [[tagged-prefix-cuts]], in which each cut has in addition one of two labels. In all but one of its versions there are two main
+      objects, $W$ and $V$, with [[words-and-coefficients|index points]], as there.
 parameters:
   sites:
     text: The objects, and the evaluation point.
@@ -111,12 +116,23 @@ meets:
       the threshold is at or below every $c_k$ or has first coordinate some $c_{2k+1}$. From a $p$-world
       go to a lower $c_{2k+1}$: the truth that the threshold is still above it is lost for good, and $p$
       can be regained at $c_{2k+2}$.
+  comparable-cuts: >-
+    Of two arrows with different thresholds the lower one is the other followed by a copy of itself. At the same threshold and with columns, take a column common to the two sets concerned: either
+    arrow is the other followed by one with the label, output and target required. In the version with one object there are no index points, and the reasoning is the same.
+  pins-recovered-at-w:
+    when:
+      sites:
+        - paired
+        - recurrent
+    text: >-
+      Pins are finite, every countable set of thresholds has an upper bound, and no table may ignore an arrow without a column. Include in each pin the pair at the bound. The propositions used do not
+      depend on labels, and that a proposition has a pin of paired points is unaffected by the symmetries. Nothing leads back from the exit, if there is one.
 arguments:
   - id: shared-construction
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     holds:
       - necessary-finite-weak-inextensibility-r
       - necessary-axiom-of-infinity-t
@@ -124,63 +140,71 @@ arguments:
       - necessary-modal-dot-three
       - necessary-atomicity-r
       - necessary-truth-implies-five-necessity
+    fails:
+      - self-atomicity-t
+      - analytic-necessitism
+    text: >-
+      Write *plain* for arrows without a column. *□Finite Weak Inextensibility.* Given distinct
+      instances $x_0,x_1,\dots$ of $F$, choose thresholds $k<j$ above everything on which $F$ and the
+      $x_n$ depend, and let $X$ hold of everything except of $x_n$ after an arrow with threshold $j$ and
+      column $n$. If $a$ becomes $x_n$ after this arrow, it does so after the plain arrow with threshold
+      $k$ too, which does not change $x_n$; so this happens for at most one $n$, and everything
+      necessarily has $X$, though $F$ is not included in it. *□.3.* Of two arrows from one object, the
+      one of lower threshold can be reproduced after the other; at the same threshold and column, either
+      can be reproduced after the other; and there is just one exit. *□Atomicity.* Take an arrow, or
+      almost all columns of one threshold, at which the given entity has an instance, and keep just the
+      images of one instance under exchanges of the labels that make no difference there. *Truths and
+      5-necessities* are treated as in [[tagged-prefix-cuts]], the labels playing no part. *Infinity and
+      analysis.* There is one individual, and there are infinitely many propositions. Countably many
+      entities have a common support, so the finite cardinalities are the standard ones and all
+      relations on the numbers and reals of a real number structure are actual extensions. Such
+      structures exist, on propositions, but no infinite property is rigid. *Self-Atomicity (type $t$).*
+      A proposition that is true at $W$ or $V$ is true at every plain arrow of high threshold from that
+      object to itself that leaves the points it depends on alone, so it is divided by the proposition
+      true at just one of these; and one that is true at the exit is true at every arrow there, and is
+      divided in the same way. So nothing is an atom where it is true.
+  - id: labels-exchanged
+    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: delayed-labels
+    holds:
       - forcing-possibilism
     fails:
       - possible-infinity-e
       - intensional-choice-r
       - relational-choice-r
       - transversal-r
-      - self-atomicity-t
-      - analytic-necessitism
     text: >-
       Write *plain* for arrows without a column. *Choice principles.* For $b$ in $I$, $c>b$ and a label
       $d$ of $b$ let $q_{c,d}$ be the proposition true just at the plain arrow with threshold $(c,b)$
       and label $d$, and let $U_d$ be the set of the $q_{c,d}$ for all $c>b$. Exchanging the two labels
-      of $b$ exchanges the two sets $U_d$. Suppose $Z$ is fixed by the automorphisms of $I$ that fix everything
-      up to $b$. If $Z$ has extension $U_d$ now, it has it after plain arrows of high threshold $(c,b)$,
-      hence, by an automorphism, also after ones with $c$ close to $b$; but there the sets of a table
-      are not changed by exchanging the labels of $b$. So no such $Z$ has extension $U_d$. A property
-      that picks out exactly one property from each coextension class has a countable support, and for
-      $b$ above it would pick out such a $Z$: so Transversal fails. A functional relation that chooses
-      one from each pair $q_{c,d},q_{c,d^{\prime}}$ is ruled out in the same way: so Relational Choice
-      fails. The property that holds of all the $q_{c,d}$ at every arrow to $W$ or $V$ (or from the one
-      object to itself), and of everything at an exit, is necessarily instantiated, but after an arrow
-      of least threshold every extension is unchanged by all exchanges of labels, so none contains exactly
-      one of them: so Intensional Choice fails. *□Finite Weak Inextensibility.* Given distinct instances
-      $x_0,x_1,\dots$ of $F$, choose thresholds $k<j$ above everything on which $F$ and the $x_n$ depend,
-      and let $X$ hold of everything except of $x_n$ after an arrow with threshold $j$ and column $n$.
-      If $a$ becomes $x_n$ after this arrow, it does so after the plain arrow with threshold $k$ too,
-      which does not change $x_n$; so this happens for at most one $n$, and everything necessarily has
-      $X$, though $F$ is not included in it. *□.3.* Of two arrows from one object, the one of lower threshold
-      can be reproduced after the other; at the same threshold and column, either can be reproduced after
-      the other; and there is just one exit. *□Atomicity.* Take an arrow, or almost all columns of one
-      threshold, at which the given entity has an instance, and keep just the images of one instance under
-      exchanges of the labels that make no difference there. *Truths and 5-necessities* are treated as
-      in [[tagged-prefix-cuts]], the labels playing no part. *Infinity, analysis, Mathematical Possibilism.*
-      There is one individual, and there are infinitely many propositions. Countably many entities have
-      a common support, so the finite cardinalities are the standard ones and all relations on the numbers
-      and reals of a real number structure are actual extensions. Such structures exist, on propositions,
-      but no infinite property is rigid. For Mathematical Possibilism, only a few ordinals can be defined
-      on one individual, and every finite Boolean algebra is found below a join of atoms. *Self-Atomicity
-      (type $t$).* A proposition that is true at $W$ or $V$ is true at every plain arrow of high threshold
-      from that object to itself that leaves the points it depends on alone, so it is divided by the proposition
-      true at just one of these; and one that is true at the exit is true at every arrow there, and is
-      divided in the same way. So nothing is an atom where it is true.
-  - id: case-paired-line-singleton
+      of $b$ exchanges the two sets $U_d$. Suppose $Z$ is fixed by the automorphisms of $I$ that fix
+      everything up to $b$. If $Z$ has extension $U_d$ now, it has it after plain arrows of high
+      threshold $(c,b)$, hence, by an automorphism, also after ones with $c$ close to $b$; but there the
+      sets of a table are not changed by exchanging the labels of $b$. So no such $Z$ has extension
+      $U_d$. A property that picks out exactly one property from each coextension class has a countable
+      support, and for $b$ above it would pick out such a $Z$: so Transversal fails. A functional
+      relation that chooses one from each pair $q_{c,d},q_{c,d^{\prime}}$ is ruled out in the same way:
+      so Relational Choice fails. The property that holds of all the $q_{c,d}$ at every arrow to $W$ or
+      $V$ (or from the one object to itself), and of everything at an exit, is necessarily instantiated,
+      but after an arrow of least threshold every extension is unchanged by all exchanges of labels, so
+      none contains exactly one of them: so Intensional Choice fails. *Mathematical Possibilism.* There
+      is one individual. Only a few ordinals can be defined on one individual, and every finite Boolean
+      algebra is found below a join of atoms.
+  - id: settled-at-the-exit
     when:
       sites:
         - paired
-        - line
         - singleton
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     holds:
       - necessary-mckinsey
     text: >-
-      *One object.* Composing any arrow with the arrow of least threshold gives the same arrow, so after
-      it every proposition is settled for good. *With an exit.* An entity that comes from $W$ or $V$ has
+      An entity that comes from $W$ or $V$ has
       the same extension at every arrow of the model to which the exit leads. So at the exit every proposition
       of $W$ or $V$ is settled for good. In the model itself McKinsey holds necessarily, since Grz does.
   - id: case-line
@@ -191,6 +215,7 @@ arguments:
     choice: uses
     writeup: delayed-labels
     holds:
+      - necessary-mckinsey
       - no-contingency-signature-r
       - everything-entails-its-nd-necessity
       - necessary-countable-boolean-completeness-t
@@ -198,6 +223,8 @@ arguments:
       - independence-signature-r
       - boolean-completeness-t
     text: >-
+      *□McKinsey.* Composing any arrow with the arrow of least threshold gives the same arrow, so after
+      it every proposition is settled for good.
       *No Contingency (signature Σ).* There is one object, and the constants denote entities that no arrow
       changes, so a true closed sentence is true at every arrow. *Independence (signature Σ)* fails, since
       a relational constant denotes the top of its type. *Everything entails its ND-necessity.* Let $p$
@@ -222,7 +249,7 @@ arguments:
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     holds:
       - signature-b-r
     fails:
@@ -239,7 +266,7 @@ arguments:
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     holds:
       - truth-implies-two-hat-necessity
     fails:
@@ -268,7 +295,7 @@ arguments:
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     fails:
       - countable-boolean-completeness-t
       - irrecoverability
@@ -291,38 +318,13 @@ arguments:
     by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
     date: '2026-12-24'
     choice: uses
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     fails:
       - pure-b-r
     text: >-
       By the failure of Countable Boolean Completeness (type $t$) at $W$ and $V$, the negation of some
       instance is a true closed pure sentence. In the model to which the exit leads, every instance holds,
       and nothing leads out of that model. So at the exit the sentence is not even possible.
-  - id: case-paired-recurrent
-    when:
-      sites:
-        - paired
-        - recurrent
-    by: OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026
-    date: '2026-12-24'
-    choice: uses
-    writeup: delayed-labels
-    fails:
-      - five-implies-two-hat-necessity
-    text: >-
-      At $W$ let $Y$ be the property that holds of every proposition at $W$ and at the exit, if there
-      is one, and at $V$ of exactly the propositions that can be given without reference to $*$. That
-      $*$ goes to $*$ cannot, so the proposition $P$ that every proposition has $Y$ is false exactly at
-      the arrows to $V$. *$P$ is 5-necessary.* Let $z$ be a proposition at $W$, choose finitely many whole
-      pairs that include the points on which it depends and a pair at or above its bound, and let $q$
-      say that the arrow goes to $W$ or $V$ and fixes them. Then $q$ is true. If it is possible after
-      an arrow, that arrow fixes those pairs, so $z$ still does not depend on $*$, and has $Y$. So $Yz$
-      is ND-necessary, hence 5-necessary, for every $z$; and the Barcan principle holds for 5-necessity.
-      *$P$ is not two-hat necessary.* Let $q$ be true at $W$, let $h:W\to V$ keep every point fixed, and
-      let $r$ be true at $V$. Choose a threshold above everything on which $q$ and $r$ depend. Follow
-      $h$ by an arrow to $W$ of that threshold that sends the later points to a point of a pair: $q$ is
-      true there. Following that by an arrow to $V$ of the same threshold that sends them to $*$ makes
-      $r$ true again. So $q$ is ND-possible at $h$, where $P$ is false.
   - id: truths-at-the-two-objects
     when:
       sites: recurrent
@@ -333,11 +335,10 @@ arguments:
     choice: free
     fails:
       - no-pure-contingency-r
-    writeup: delayed-labels
+    writeup: tagged-prefix-cuts
     text: >-
-      Consider the pure sentence that every truth is two-hat necessary. At $W$ it is false: every truth
-      is 5-necessary there, but some 5-necessary proposition, and so some truth, is not two-hat necessary.
-      At $V$ it is true. For let $p$ be true at the identity of $V$, let $N$ consist of $*$ and finitely
+      Consider the pure sentence that every truth is two-hat necessary. It is true at $V$ but false at $W$, since
+      there every truth is 5-necessary and some 5-necessary proposition is not two-hat necessary. For the first, let $p$ be true at the identity of $V$, let $N$ consist of $*$ and finitely
       many whole pairs of points that include those on which $p$ depends and a pair at or above its bound,
       and let $q$ say that the arrow goes to $V$ and fixes $N$. Suppose $q$ is ND-possible after an arrow
       $a$: for every proposition $r$ true there, some later arrow makes $q$ true and leaves $r$ possible.
