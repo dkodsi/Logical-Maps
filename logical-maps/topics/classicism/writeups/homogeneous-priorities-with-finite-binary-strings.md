@@ -10,7 +10,7 @@ of Infinity at both $e$ and $t$.
 
 ## One support for the whole profile
 
-Use [[homogeneous-priority-tables]].
+Use Least-priority tables with optional exits.
 Keep the priority order $I=\omega_1\times\mathbb Q$, its order
 automorphisms with initial-segment stabilizers $G_c$, and the free
 ultrafilter $U$ on $\omega$. A word reduces to the first letter

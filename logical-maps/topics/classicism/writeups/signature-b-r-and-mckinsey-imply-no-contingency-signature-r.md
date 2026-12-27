@@ -19,7 +19,7 @@ Use a single varying relational constant c, of any type other than e as availabl
 
 ## Pure maximalism
 
-In the pure reduct of [[priority-profiles-maximalist-exit|priority profiles with a maximalist exit]], interpret a single relational symbol c as top. The pure principles Possibility+ and Finite Weak Inextensibility are preserved by definition of a symbol by a closed pure term. Independence fails, since c equals that term. Use the one-symbol signature for this record. It suffices to refute the uniform implication.
+In the pure reduct of priority profiles with a maximalist exit, interpret a single relational symbol c as top. The pure principles Possibility+ and Finite Weak Inextensibility are preserved by definition of a symbol by a closed pure term. Independence fails, since c equals that term. Use the one-symbol signature for this record. It suffices to refute the uniform implication.
 
 For the definitions see [[models|full action models]], [[signatures|the signature conventions]] and [[rigidity|rigidity]].
 

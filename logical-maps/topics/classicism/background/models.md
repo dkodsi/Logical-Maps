@@ -34,23 +34,23 @@ These examples mark the main changes of method.
 |---|---|---|
 | Which observations merge | [[full-action-models]] | Equations between arrows alone, with all tables available |
 | Which choices are possible | [[externally-supported-action-models]] | The stabilizer of a world, even with identity transport |
-| Independent witnesses | [[roots-with-a-free-choice-of-parameters]] | Which coordinates of a name can be prescribed independently |
+| Independent witnesses | Roots with a free choice of parameters | Which coordinates of a name can be prescribed independently |
 | Simultaneous possibility | [[finite-witness-trees]] | Assignments on disjoint branches of one tree |
-| Recovery on return | [[forks-and-split-returns]] | Whether a section has one inverse or several |
+| Recovery on return | Split returns | Whether a section has one inverse or several |
 | Newly available arguments | [[integer-stages]] | Which individuals appear as the stage changes |
 | Finiteness of rigid relations | [[finite-matchings]] | Restricted maps reflect the relation of being paired, while free maps allow additional identifications |
 | Lifting rigid relations | [[fans-with-a-limit-arrow]] | Each individual eventually stops moving, while a whole extension can keep changing |
-| Joins and atoms | [[entities-supported-by-clopen-partitions]] | Whether observations split inside a clopen cell |
+| Joins and atoms | Entities supported by clopen partitions | Whether observations split inside a clopen cell |
 | Persistence over time | [[shifted-ordinal-cuts]] | How a move truncates an ordered history |
-| Which move wins | [[least-priority-wins]] | The first move of least priority in a word |
+| Which move wins | Of several moves, the one of least priority counts | The first move of least priority in a word |
 | Which move can be undone | [[letters-undone-by-returns]] | A matching return restores an earlier state, even with moving markers |
 | Agreement without a uniform bound | [[reduced-power-retractions]] | The large set of correct indices can depend on the argument |
 | Joins after a change of universe | [[principal-entrances-with-lifted-returns]] | Whether a return can encode a sequence chosen in the extension |
 | Change of arithmetic | [[roots-over-internal-hierarchies]] | Which arithmetic components can be compared at the same point |
-| Arithmetic without a return | [[priority-models-with-an-exit]] | Whether an entrance transmits every value or only shift-invariant ones |
+| Arithmetic without a return | Least priority wins, with exits to other models | Whether an entrance transmits every value or only shift-invariant ones |
 | Arithmetic with returns | [[recurrent-worlds-with-changing-arithmetic]] | What can be read on new arguments and what must be recovered on return |
 | Preserving propositional completeness | [[full-boolean-valued]] | Which regular open sets are present after forcing |
-| New sets and their names | [[versions-of-symmetric-cohen-hierarchies-with-an-arithmetic-exit]] | Support and interpretation of names after forcing |
+| New sets and their names | Boolean-valued hierarchies without real number structures | Support and interpretation of names after forcing |
 | Choice without transversals | [[realizability-two-stack-bottoms]] | A realizability interpretation in place of arrow tables |
 | Different forms of Choice | [[two-stack-realizability]] | Whether a choice depends on the whole returned value, on just one projection of it, or on the extension at the point of evaluation |
 

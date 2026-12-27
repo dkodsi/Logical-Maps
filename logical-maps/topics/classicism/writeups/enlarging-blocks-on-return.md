@@ -2,7 +2,7 @@
 
 GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026.
 
-Here are two ZFC applications of one change to [[invariant-tags-over-elementary-returns]]. Between two occurrences of the recurring site we keep track of **which labels were just added**. The next recurring site treats the enlarged stock as a single block. Renaming on finitely supported objects gives the return map.
+Here are two ZFC applications of one change to Invariant tags over elementary returns. Between two occurrences of the recurring site we keep track of **which labels were just added**. The next recurring site treats the enlarged stock as a single block. Renaming on finitely supported objects gives the return map.
 
 * With permuted individuals, Gallin Extensional Comprehension and Second-Order Analytic Necessitism hold while Tame Rigidity fails.
 * With Cohen coordinates, Plenitude and Gallin Extensional Comprehension hold together with local Atomicity at all types and necessary propositional Atomicity and Boolean Completeness, but Rigid Power fails.

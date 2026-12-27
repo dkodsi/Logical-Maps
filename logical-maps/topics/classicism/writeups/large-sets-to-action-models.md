@@ -30,7 +30,7 @@ Comments.
 4. *Type e* is unrestricted: no analogue of (Id) is needed, and distinct individuals may have the same residual at every move. Individuals given by classes of tables are allowed.
 5. *Constants of Σ* are closed terms, so (Com) covers them.
 6. *Exact moves.* A return, loop, reset, cut or exit that acts exactly is a move that belongs to every large set. "Truth on a broad tree containing every return" is a filter on words of this kind. A principal ultrafilter at such a move gives an exact arrow.
-7. *Coherence is not needed.* For broad trees one has: if $T\in F_u$ then $\{v:T/v\in F_{t(v)}\}\in F_u$. For some records ([[ordered-cuts-with-paired-special-classes]], [[ordered-defect-many]]: a separate large set of columns for each of infinitely many cut shapes) this fails for arbitrary $T$, and holds only for the sets that arise from entities, because of the pins. The proof below never uses it. That $\Box p\to\Box\Box p$ follows from (Com) for $\top$.
+7. *Coherence is not needed.* For broad trees one has: if $T\in F_u$ then $\{v:T/v\in F_{t(v)}\}\in F_u$. For some records (Ordered cuts with paired special classes, Ordered cuts with finite exceptions and countably many exits: a separate large set of columns for each of infinitely many cut shapes) this fails for arbitrary $T$, and holds only for the sets that arise from entities, because of the pins. The proof below never uses it. That $\Box p\to\Box\Box p$ follows from (Com) for $\top$.
 
 ## 2. The theorem
 
