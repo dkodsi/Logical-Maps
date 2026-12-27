@@ -1,0 +1,60 @@
+id: bounded-reals-and-finite-positive-conditions
+name: Finite positive decisions on bounded-stage reals
+group: full-boolean-valued
+settings:
+  algebra:
+    text: >-
+      Let $P$ consist of the pairs of a finite set of reals to include and a countable
+      set, disjoint from it, of reals to exclude, ordered by enlarging both sets, and let $A$ be the algebra of its regular open
+      subsets.
+  evaluation: atom
+  individuals:
+    text: The individuals are the natural numbers together with the reals of $W$.
+  signature: mixed
+  universe: bounded
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 26 December 2026
+  checked_by:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent checks of the ground and its CH argument, and of the product forcing and Boolean interpretation, 26 December 2026
+  date: '2026-12-26'
+sources:
+- GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Changing CH while preserving propositional completeness and necessary distinctness, 26 December 2026.
+- Andrew Bacon, Could the truths of mathematics have been different?, online appendix §B.2, for the Boolean-valued interpretation.
+source_names:
+- Astra via Kodsi, 26 Dec
+- Bacon, Boolean-valued models
+references:
+- paper: bacon-mathematical-contingency
+  role: background
+  locator: Online appendix §B.2, Lemmas B.1–B.4
+purpose: >-
+  Shows that CH can be contingent when Boolean Completeness at type $t$ and Distinctness Necessary are
+  necessary and Analytic Necessitism is true. The reals stay the same; what may appear is a new infinite set of them with no countably infinite subset.
+sigma_scope: >-
+  Every fixed set-sized signature Σ. CH changes at each type. The full hierarchy is
+  computed in a ZF ground obtained by forcing over ZFC.
+meets:
+  bounded-positives: This is the forcing described.
+  infinitely-many-individuals: The natural numbers are among the individuals.
+  preserves-regular-opens: >-
+    For any sequence of regular open sets, of $P$ or of pairs of conditions, there is a countable set of reals
+    such that settling which of its members to include settles them all. Applied to the truth values of
+    the bits of a name, this shows that no reals are added; applied to pairs, that no regular open sets
+    are. The propositions that a given real is included, for different reals, are different. If the reals of $W$ had a
+    well-order, the new infinite set of reals would have a countably infinite subset, and it has none.
+arguments:
+- id: change-of-ch
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2026-12-26'
+  choice: free
+  holds: [analytic-necessitism]
+  fails: [non-contingency-of-ch]
+  writeup: bounded-reals-and-finite-positive-conditions
+  text: >-
+    In $W$ every uncountable set of reals contains a copy of the set of all reals, so CH holds at the
+    atom. The forcing adds no reals, so one rigid real number structure serves throughout, at each type.
+    It adds an infinite set of reals which has only finitely many members in any countable set belonging to $W$.
+    As all sequences of reals are in $W$, this set is neither countable nor as large as the set of all reals, so CH
+    fails after the forcing.

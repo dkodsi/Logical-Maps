@@ -8,7 +8,7 @@ Use a countable transitive ground $M$ with the requisite finite-type set constru
 
 In $M$ put $\lambda=2^{\aleph_0}$ and let $P$ be the countable partial functions from $\omega_1$ to $\lambda$, ordered by extension. A countable descending sequence has its union as a lower bound. Deciding successive entries of a name shows that $P$ adds no countable sequences of ground elements. It preserves $\omega_1$ and the reals, and its generic union maps $\omega_1$ onto the old continuum. So CH holds after this entrance.
 
-The [two Boolean coordinates](two-atomless-forcings-with-the-same-analysis-and-different-ch.html) use the same collapse. Here we put a name for an extension at the entrance in the ground data and retain a ground value for the return.
+The [two atomless coordinates](two-atomless-coordinates-without-new-reals.html) use the same collapse. Here we put a name for an extension at the entrance in the ground data and retain a ground value for the return.
 
 ## Profile towers with returns
 
