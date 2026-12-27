@@ -20,5 +20,5 @@ In the same way, B carries each of the following from type $t$ to all relational
 Self-Atomicity; and Strong Atomicity. For the last two, given $X\ne\bot$, apply the lemma to a self-atom or a
 strong atom that entails $\exists X$.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

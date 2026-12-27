@@ -131,5 +131,5 @@ $\varphi(Q)$ agrees with $\hat R$, and hence $\varphi(\hat R)$. $\square$
 With (d′) for atomic formulas and (e′) for quantifiers, the induction for (2) extends to second-order
 sentences. $\square$
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

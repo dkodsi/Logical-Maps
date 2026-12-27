@@ -12,11 +12,6 @@ What changes across the three cases is how the site compares return values.
 | [Independent coordinates](countable-exceptions-on-return.html#independent-returns) | Complete **atomic** propositional orders without Rigid Power or Intensional Choice |
 | [Functions of a Cohen real](cohen-return-with-countable-readings.html) | Countable joins at every relational type at both points, with a change of analysis |
 
-With an additional [embedding hypothesis](elementary-returns.html) the
-same section and abstraction equations give complete orders at **all**
-relational types at every point. The embedding can add an individual on
-return. This is enough to defeat Inextensible Comprehension.
-
 ## The domains
 
 Work in a ground universe of ZFC at $R$ and in a set forcing extension at $S$.

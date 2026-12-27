@@ -27,9 +27,9 @@ direction see [[models|Choosing a construction]].
   [[c5-scalar-countable-joins|alternating differences of finite prefixes]]
   let countable joins at $t$ supply countable joins at all relational types.
 
-For the limit of the first argument, compare [[extensions-of-the-two-stack-construction|the two-stack models]].
-Even necessary Barcan together with necessary Modalized Relational Choice can coexist
-with necessary failure of Transversal Choice.
+For the limit of the first argument, compare [[two-stack-realizability|the two-stack models]].
+In [[two-stack-words]] the Barcan Formula and Modalized Relational Choice are both necessary, while
+Transversal Choice necessarily fails.
 
 ## Atoms, rigidity and finiteness
 
@@ -37,7 +37,7 @@ with necessary failure of Transversal Choice.
   [[self-atomicity-t-and-self-atoms-are-atoms-t-imply-modal-dot-three|every propositional self-atom being an atom]].
   The [[modal-dot-three-implies-self-atoms-are-atoms-r|forward implication]] holds at all relational types
   without Self-Atomicity.
-* **Testing equality.** A proposition deciding equality of each pair of current
+* **Testing equality.** A proposition deciding identity for each pair of actual
   instances lets [[vicinity-and-finite-rigidity-imply-finite-inextensibility|Finite Rigidity bound an inextensible relation]]
   wherever that proposition holds. Vicinity and
   [[dot-three-and-finite-rigidity-imply-finite-inextensibility|.3]] supply a true proposition.
@@ -56,13 +56,13 @@ with necessary failure of Transversal Choice.
   identifies where Barcan is needed to cover propositions available later.
 * **Moving witnesses.** [[barcan-r-and-witnessed-possibility-r-imply-possibly-witnessed-possibility-r|Moving existentials out of possibility]]
   uses Barcan at the types of the requested names. In
-  [[trees-for-simultaneous-witnessing|trees with separate branches for witnesses]],
+  [[finite-witness-trees|trees with separate branches for witnesses]],
   the distinction between individual and relational names matters.
 * **Finding an infinite domain.** Under necessary Finite Rigidity,
   [[necessary-finite-rigidity-and-potential-infinity-t-imply-possible-infinity-t|order atoms by drops in the number of propositions]].
   Under Possibly Witnessed Possibility and Pure B, use a
   [[possibly-witnessed-possibility-and-pure-b-imply-axiom-of-infinity-t|pure description of the last alternation]]
-  to prove infinity at the current point.
+  to prove that there are infinitely many propositions, and not only that there could be.
 
 ## Analysis
 

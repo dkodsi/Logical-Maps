@@ -31,5 +31,5 @@ $A\lor B$. $\square$
 One relational constant is enough for this argument. With two names for propositions there is a shorter one, in the last section of the write-up for
 [[possible-witnessing-and-strong-self-atoms]].
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

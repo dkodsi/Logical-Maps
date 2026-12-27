@@ -131,5 +131,5 @@ A relation variable occurs in an analytical sentence only applied to such tuples
 induction for (2) extends to them, $R^+$ being good. The comparison with $\mathfrak R$ extends too, since relations can be carried along the two bijections by
 abstraction. This gives the Necessity of Second-Order Analysis. $\square$
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

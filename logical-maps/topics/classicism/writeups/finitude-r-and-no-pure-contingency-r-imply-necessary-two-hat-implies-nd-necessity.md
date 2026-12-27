@@ -74,5 +74,5 @@ $\operatorname{Suc}n$ holds of $B$ with $x$ added.
 So Potential Infinity holds at type $t$, contrary to Finitude
 ([[finitude-and-potential-infinity-t-incompatible]]). Hence $\neg\Diamond D$, that is, $\Box Q$. $\square$
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

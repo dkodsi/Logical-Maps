@@ -69,11 +69,11 @@ $$
 This family is available by abstraction. Boolean Completeness gives its
 join by duality.
 
-Apply the [singleton join calculation](necessary-boolean-completeness-and-rigid-power-imply-necessity-of-second-order-analysis.html#recording-a-selection)
-with the guard constantly true. For $X\in F$ satisfying $X[\bar z]$, its
-singleton lies below $D$, giving $\Box DX$. For $X\in F$ failing
-$X[\bar z]$, every generating $Y$ stays distinct from $X$ by (2), so the
-exclusion gives $\Box\neg DX$. Only answers on $F$ matter. No later
+$D$ records the answers of $F$. Let $X\in F$. If $X[\bar z]$, then the
+singleton of $X$ entails $D$, so $\Box DX$. If $\neg X[\bar z]$, then every
+$Y\in F$ with $Y[\bar z]$ is different from $X$, and so by (2) $\Box(Y\ne X)$.
+Hence $\lambda V^\rho.\,V\ne X$ is an upper bound of the family. So $D$ entails
+it, and $\Box\neg DX$. Only answers on $F$ matter. No later
 point needs to compute the same join.
 
 By (3) each local $H\in P$ has some $X\in F$ for which $k(HX)$ disagrees with

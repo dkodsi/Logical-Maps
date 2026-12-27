@@ -72,5 +72,5 @@ $\Diamond u$, then the $C$ of (4) makes $P_C$ true. $\square$
 
 It is not claimed that the partition in (4) is one of those that $G$ holds of actually.
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language, with references to results
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language, with references to results
 already on the map, by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026.

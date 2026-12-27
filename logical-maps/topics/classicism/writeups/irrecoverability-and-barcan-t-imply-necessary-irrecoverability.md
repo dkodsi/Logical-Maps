@@ -74,5 +74,5 @@ Two other results obtain $\Theta$ from Irrecoverability, using
 [[witnessing-excludes-the-second-hat-gap|Witnessed Possibility]] and
 [[irrecoverability-excludes-recurrent-splitting|a true strong atom]].
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026; common proof using (1) and (2), 25 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026; common proof using (1) and (2), 25 December 2026.
 Restated in the object language by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 26 December 2026.

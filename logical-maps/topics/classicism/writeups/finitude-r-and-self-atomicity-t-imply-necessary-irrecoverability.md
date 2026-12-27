@@ -62,5 +62,5 @@ Take $\nu=\nu_\sigma$. Then $\mathbb N_\sigma$ is finite. But by Potential Infin
 $\mathbb N_\sigma$ and omits zero ([[potential-infinity-forms]]), contrary to
 [[finite-subrelations-and-minimal-instances]]. $\square$
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language, with references to
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language, with references to
 results already on the map, by Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 25 December 2026.

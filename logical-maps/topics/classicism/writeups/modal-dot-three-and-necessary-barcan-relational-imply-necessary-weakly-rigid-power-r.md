@@ -118,5 +118,5 @@ $\Diamond(s\land\Box\neg v(U))$, a contradiction.
 
 So $\mathcal RY$, and $\Diamond s$ gives $\Diamond(s\land Y=X)$, as required. $\square$
 
-OpenAI Codex, prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026. Restated in the object language by Claude Opus 5.6
 (Anthropic), prompted by Cian Dorr, 25 December 2026.

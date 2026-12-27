@@ -9,7 +9,26 @@ A model's or group's description that uses one of the terms defined here links t
 
 The catalogue starts with the freedom to prescribe tables, then varies what an observation
 can remember. A useful first question is whether one needs to restrict the arrows, the
-available tables, or both. These examples mark the main changes of method.
+available tables, or both. Within each method the simpler examples generally
+come first, and a stronger variant stays with the construction it modifies.
+
+To recognize a family, ask how a relation of the next type is built, and why
+abstraction does not lead outside the proposed domain. In [[full-action-models]]
+every table is available, even when the arrows change the individuals.
+In [[finite-support-one-object]] the extension of a relation at an arrow is determined
+by where the arrow sends the relation's [[pinning|pin]]. In [[symmetric-ideally-full]]
+the extensions must also respect the symmetries of the arrow's target. The number of
+objects, the choice of index points and the interpretation of the constants can all vary
+within a family.
+
+When two methods are combined, look for the part that does the work in
+the shared proofs. For instance, most models of [[paired-sites-with-absorbing-exits]]
+distinguish the modalities by the same tests, which use arrows that collapse pairs,
+whatever is added at the exits. A Stone catalogue of [[terminals|sinks]] can be
+added there without affecting these tests, whereas in [[stone-terminal-roots]] it is the
+Stone catalogue itself that supplies the common argument.
+
+These examples mark the main changes of method.
 
 | To control | Start with | What varies |
 |---|---|---|
@@ -19,18 +38,49 @@ available tables, or both. These examples mark the main changes of method.
 | Simultaneous possibility | [[finite-witness-trees]] | Assignments on disjoint branches of one tree |
 | Recovery on return | [[forks-and-split-returns]] | Whether a section has one inverse or several |
 | Newly available arguments | [[integer-stages]] | Which individuals appear as the stage changes |
+| Finiteness of rigid relations | [[finite-matchings]] | Restricted maps reflect the relation of being paired, while free maps allow additional identifications |
+| Lifting rigid relations | [[fans-with-a-limit-arrow]] | Each individual eventually stops moving, while a whole extension can keep changing |
 | Joins and atoms | [[entities-supported-by-clopen-partitions]] | Whether observations split inside a clopen cell |
-| Persistence over time | [[letters-undone-by-returns]] | How a move truncates an ordered history |
+| Persistence over time | [[shifted-ordinal-cuts]] | How a move truncates an ordered history |
 | Which move wins | [[least-priority-wins]] | The first move of least priority in a word |
+| Which move can be undone | [[letters-undone-by-returns]] | A matching return restores an earlier state, even with moving markers |
 | Agreement without a uniform bound | [[reduced-power-retractions]] | The large set of correct indices can depend on the argument |
+| Joins after a change of universe | [[principal-entrances-with-lifted-returns]] | Whether a return can encode a sequence chosen in the extension |
 | Change of arithmetic | [[roots-over-internal-hierarchies]] | Which arithmetic components can be compared at the same point |
+| Arithmetic without a return | [[priority-models-with-an-exit]] | Whether an entrance transmits every value or only shift-invariant ones |
+| Arithmetic with returns | [[recurrent-worlds-with-changing-arithmetic]] | What can be read on new arguments and what must be recovered on return |
+| Preserving propositional completeness | [[full-boolean-valued]] | Which regular open sets are present after forcing |
 | New sets and their names | [[versions-of-symmetric-cohen-hierarchies-with-an-arithmetic-exit]] | Support and interpretation of names after forcing |
 | Choice without transversals | [[realizability-two-stack-bottoms]] | A realizability interpretation in place of arrow tables |
+| Different forms of Choice | [[two-stack-realizability]] | Whether a choice depends on the whole returned value, on just one projection of it, or on the extension at the point of evaluation |
+
+The [[reduced-power-stack]] illustrates three ways of varying
+a construction. In it an entrance adds a layer and a return removes it.
+[[reduced-power-stack-with-cantor-loops]] adds a loop for each point of Cantor space.
+[[index-symmetric-stack-base]] restricts which entities are available at the base.
+[[baire-property-reduced-power-stack]]
+keeps the stack itself and changes the set theory used to interpret it.
 
 The same device can occur in several families. For example, a return may recover
 each old tuple exactly, or it may recover each tuple on a large set depending on
 the tuple. The latter does not justify interchanging a universal quantifier with
 the large-set test. For each variant the arguments describe which form is available.
+
+Two models which begin with the constructible universe, the *ground*, and lead to its extension
+by a new real, a Cohen real, show what a difference this makes. Both change the truth value of the
+sentence that every real is constructible. In [[cardinal-ideal-retraction-with-cohen-returns]]
+the new real selects a subfamily of a disjoint sequence of propositions of the ground. A least
+upper bound of this subfamily would allow the real to be recovered in the ground, so there is none.
+In [[principal-entrances-with-lifted-returns]], in the version whose return values are functions
+of the Cohen real, a function in the ground can give the least upper bound separately for each value
+the real might have, and this works for every new countable family. In [[reverse-cohen-entrances]]
+the model begins with the extension and leads to the ground. A table in the ground can represent a
+new choice function, because it need only give the right output for each input at a large set
+of indices, which may depend on the input. There are only finitely many propositions at
+each object, although both analysis and CH change.
+
+See [[proofs|Proofs to read together]] for the complementary arguments, which derive
+one principle from another.
 
 ## Action models
 
