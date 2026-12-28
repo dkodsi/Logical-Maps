@@ -3703,6 +3703,8 @@ const liveDate = (o, own) => String(o?.published || own || '');
 // the arguments it gained that day and the revisions of its arguments, each dated after everything
 // in the record's history. An argument that many models share, a general argument or a group's,
 // reaches each of them as one of its own, marked with where it comes from.
+// What a record already held when it went live is part of the new record, not a change to it.
+const wentLiveWith = (x, date) => !!x.published && date <= x.published;
 function argumentEvents(x) {
   if (!x.arguments || x.companion_of) return [];
   const since = [x.certificate.date || '', ...(x.history || []).map(ch => String(ch.date || ''))].sort().pop();
@@ -3712,7 +3714,8 @@ function argumentEvents(x) {
   return x.arguments.flatMap(a => [
     { own: String(a.date || x.certificate.date || ''), by: a.by || x.certificate.produced_by, a, shared: shared(a), added: true },
     ...(a.revisions || []).map(r => ({ own: String(r.date || ''), by: r.by, a, shared: shared(a), note: r.note, r }))
-  ]).filter(ev => ev.own > since).map(ev => ({ ...ev, date: liveDate(ev.added ? ev.a : ev.r, ev.own) }));
+  ]).filter(ev => ev.own > since).map(ev => ({ ...ev, date: liveDate(ev.added ? ev.a : ev.r, ev.own) }))
+    .filter(ev => !wentLiveWith(x, ev.date));
 }
 // One change a model a day: how many verdicts its new arguments record that none of its earlier
 // ones does, and which; its own conjectured arguments; and the revisions of its own arguments.
@@ -3779,7 +3782,8 @@ function changesRows() {
   // Rebuilt at each render, since a record's revisions can grow while the page is open; it is
   // the per-record search text and the drawing that cost, not this.
   return [...P, ...R, ...MODELS]
-    .flatMap(x => [{ date: liveDate(x, dateOf(x)), x }, ...[...(x.changes || []), ...(x.history || []), ...laterArguments(x)].map(change => ({ date: liveDate(change, change.date), x, change }))])
+    .flatMap(x => [{ date: liveDate(x, dateOf(x)), x }, ...[...(x.changes || []), ...(x.history || []), ...laterArguments(x)]
+      .map(change => ({ date: liveDate(change, change.date), x, change })).filter(row => !wentLiveWith(x, row.date))])
     .concat(sharedArgumentRows())
     .sort((a, b) => b.date.localeCompare(a.date));
 }
