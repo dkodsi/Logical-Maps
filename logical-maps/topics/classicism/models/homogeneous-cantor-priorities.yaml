@@ -1,0 +1,168 @@
+id: homogeneous-cantor-priorities
+name: Homogeneous priorities with a Cantor coordinate
+group: least-priority-wins
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Atomless homogeneous priorities with complete scalar rows,
+    24 December 2026.
+source_names:
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Varies [[homogeneous-priority-tables]] by giving each letter, besides its column, a point of the Cantor
+  space. This replaces □Atomicity by □Atomlessness at every type, while □Boolean Completeness (type t),
+  □Finite Weak Inextensibility and both forms of □Axiom of Infinity are kept.
+sigma_scope: any Σ
+definition: >-
+  There is one object. The priorities are the pairs of a countable ordinal and a rational number, ordered
+  lexicographically. An arrow is a finite sequence of letters $(i,x,n)$, with $i$ a priority, $x$ a point
+  of the Cantor space $2^\omega$ and $n$ a natural number; a nonempty sequence has the same effect as
+  its first letter of least priority. The individuals are the natural numbers, and no arrow moves them.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities.
+  The set at the identity is the actual extension, and above some priority the set at $(i,x,n)$ must be
+  that same set. At each priority $i$ there must be a dense open set of points $x$ on which the whole
+  sequence of sets at $(i,x,0),(i,x,1),\dots$ is locally constant in $x$. Two tables give the same entity
+  when they agree at the identity and when, for each priority $i$ and each $x$ in some dense open set,
+  they agree at $(i,x,n)$ for almost all $n$ according to a fixed nonprincipal ultrafilter. So a proposition
+  amounts to its truth value together with a regular open subset of the Cantor space for each priority,
+  and this is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+
+
+  Each set in a table must also be [[external-support|supported]]: fixed by all the symmetries that leave
+  alone the letters up to some priority, where a symmetry consists of an order automorphism of the priorities
+  and an independent homeomorphism of the Cantor space at each of them. The evaluation point is the identity.
+  Relational constants denote top, and individual constants denote $0$.
+meets:
+  finite-extension-properties-everywhere: >-
+    The set of properties with finite actual extension is fixed by all the symmetries, so at every object
+    it is an actual extension; singletons are actual extensions, so identity is literal.
+  infinitely-many-individuals-everywhere: There is one object, whose individuals are the natural numbers.
+  infinitely-many-propositions-everywhere: >-
+    Checked for tables compared in almost all columns: for each priority, the proposition true at the
+    letters of that priority only is not the same as any other of these.
+  no-atoms-anywhere: >-
+    Checked for tables compared at almost all columns on dense open sets. At some priority a nonempty
+    proposition is true throughout an open set of points, in almost all columns. Two disjoint open subsets
+    of it give two nonempty parts.
+  crossing-persistent-propositions: >-
+    Checked for tables compared at almost all columns on dense open sets. Fix a priority $i$ and disjoint
+    nonempty clopen sets $U_1$ and $U_2$. Let $p_k$ be true at every letter of priority below $i$, and
+    at $(i,x,n)$ when $x\in U_k$, and nowhere else. A letter at which it is true leaves only letters of
+    priority below $i$ to change anything, so $p_k$ is persistent; and neither includes the other.
+  split-proposition: >-
+    Checked for tables compared at almost all columns on dense open sets. Let $p$ be true at the priorities
+    $(0,-n)$ for even natural numbers $n$, and false at all others. Whatever has happened, a letter of
+    low enough priority $(0,-n)$ makes $p$ true, and another makes it false.
+  full-continuum-everywhere: >-
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions true just at
+    the priorities in a subset of a fixed countable set of priorities (and false at any exit). One bound
+    serves for all of them, and the symmetries that leave alone the priorities up to it fix them all;
+    so every set of $k$-tuples from $D$ is an actual extension.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. Above some priority $\beta$ its extensions are its actual one. Let $q$ be true at
+    the identity and at the moves of priority above $\beta$, and false at those of priority up to $\beta$,
+    for all points of the Cantor space and all columns. It is locally constant and is fixed by the symmetries
+    that leave alone the letters up to $\beta$. It entails $p$. A composite has the least priority met,
+    so once $q$ is false no move makes it true again. There is one object.
+  movable-outputs: >-
+    The extension of $S$ is fixed by the order automorphisms that fix all priorities up to some bound
+    $j$. For a priority $i$ let $p_i$ be the proposition true at the identity and at all letters except
+    those of priority $i$ (and false at any exit). Let $U$ relate $p_i$ to $p_k$ when $i<k$, and everything
+    else to $\bot$: it is fixed by all order automorphisms, so a constant table gives it. Let $x$ be $p_i$
+    for some $i\ge j$. For each $k>i$ an order automorphism fixes everything up to $i$ and moves $k$.
+  omission-after-fresh-moves: >-
+    Lower priority; here $h_n$ is the family of the moves $(j,x,n)$ for all points $x$ of the Cantor space,
+    and $X$ omits $b_n$ after each of them, so that $X$ does not depend on $x$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  constant-tables-form-a-transversal-everywhere: >-
+    A constant table satisfies every condition on tables, and the set of entities with constant tables
+    is mapped to itself by every symmetry. There is one object.
+  real-number-structure-with-finite-rigidity: >-
+    The type is $et$. The individuals are the natural numbers, fixed by all arrows and symmetries, and
+    for each set $A$ of them there is the property with the extension $A$ at every arrow. These properties
+    are fixed by every symmetry, so every set of tuples of them is an actual extension. Finite Rigidity
+    follows from [[necessary-finite-weak-inextensibility-r]], which is proved separately for this model.
+  compatible-futures-everywhere: All worlds see the letters of low enough priority, in the same way.
+  truth-regained-after-losses: >-
+    Let $x_0>x_1>\dots$ be priorities with none below them all, and $p$ false exactly at the $x_{2k+1}$.
+    From a $p$-world go to a lower $x_{2k+1}$: the truth that the priority is still above it is lost for
+    good, and $p$ can be regained at $x_{2k+2}$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - necessary-atomlessness
+      - necessary-boolean-completeness-t
+      - necessary-axiom-of-infinity-e
+      - no-contingency-signature-r
+    writeup: homogeneous-cantor-priorities
+    text: >-
+      Use complete scalar rows and split occupied rows along the Cantor coordinate. Further shifts distinguish
+      the proposed rigid copies.
+  - id: low-priorities
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-dot-two
+    text: >-
+      Suppose that $\Box p$ is possible and $\Box\neg p$ is possible. After a letter of priority $i$ the
+      table of $p$ below $i$ is unchanged, and necessity tests it. So $p$ is true throughout a dense open
+      set of points, in almost all columns, at every priority below some $i$, and false in the same sense
+      at every priority below some $i^{\prime}$. There is no least priority, so some priority is below
+      both, which is impossible. So .2 holds.
+  - id: alternating-priorities
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - irrecoverability
+    text: >-
+      Let $p$ be false at the priorities $(0,-n)$ for odd natural numbers $n$, and true at the identity
+      and at all other priorities. Take any arrow at which $p$ is true, and let $i$ be the least priority
+      of its letters, if it has any. Choose odd $m$ and even $m^{\prime}>m$ with $(0,-m)$ below $i$. Let
+      $q$ be true at the identity and at the priorities above $(0,-m)$ and false at the others; it is
+      true now. A letter of priority $(0,-m)$ makes $p$ false, and makes $q$ impossible, since only letters
+      of lower priority can then change anything. A further letter of priority $(0,-m^{\prime})$ makes
+      $p$ true again, while $q$ is still impossible. So there is no way for $p$ to be true of the kind
+      that Irrecoverability requires.
+  - id: constant-tables
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - transversal-r
+    text: >-
+      The entities whose tables have the same set at every arrow form a set fixed by all the symmetries,
+      so it is an actual extension. Every actual extension is that of exactly one of them.
+  - id: one-instance-on-each-patch
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - intensional-choice-r
+    text: >-
+      Let $F$ be necessarily instantiated, with bound $c$. Choose one actual instance $a$ of $F$, and
+      let the set at the identity and at every priority above $c$ and above the bound for $a$ be $\{a\}$.
+      For each of the countably many priorities $i$ up to that point, choose countably many disjoint clopen
+      sets of points, with dense union, on each of which the sequence of the sets of $F$ at $(i,x,0),(i,x,1),\dots$
+      is constant. For each of these clopen sets and each $n$ for which the set is not empty, choose one
+      member, and let the new set at $(i,x,n)$ contain it alone for all $x$ in the clopen set; let all
+      other sets be empty. Only countably many choices have been made, so all the members chosen are fixed
+      by the symmetries that leave alone everything up to some priority, and the result is admitted. It
+      entails $F$ and has exactly one instance at the identity and, at each priority, for $x$ in a dense
+      open set, in almost all columns.

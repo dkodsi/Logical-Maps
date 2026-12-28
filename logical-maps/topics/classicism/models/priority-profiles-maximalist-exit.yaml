@@ -1,0 +1,430 @@
+id: priority-profiles-maximalist-exit
+name: Priority profiles with two kinds of return
+group: priority-models-with-an-exit
+settings:
+  terms: signature
+parameters:
+  terms:
+    text: The extra data of an entity, the individuals, and what the constants of Σ denote.
+    generate: true
+    values:
+      signature:
+        label: signature terms
+        text: >-
+          Extra data: a closed term of the signature enlarged by infinitely many new individual constants,
+          two terms counting as the same if Classicism proves them identical. The individuals are the
+          individual constants of the enlarged signature, and each constant of Σ has itself as its extra
+          data.
+      signature-top:
+        label: signature terms, constant denoting top
+        sigma_scope: One relational constant.
+        text: >-
+          Extra data: a closed term of the signature enlarged by infinitely many new individual constants,
+          two terms counting as the same if Classicism proves them identical. The individuals are the
+          individual constants of the enlarged signature. Σ consists of one relational constant, which
+          denotes the top element of its type instead of an entity with itself as extra data.
+      cantor:
+        label: Cantor families
+        text: >-
+          Extra data: a locally constant function from Cantor space to the closed terms of the signature
+          enlarged by infinitely many new individual constants, identified when Classicism proves them
+          identical. A constant of Σ has the constant function with itself as value. The individuals are
+          the individual constants of the enlarged signature and two more, which have the same new constant
+          as their extra data.
+      bare:
+        label: no extra data
+        text: There are no extra data, and there is a single individual.
+      terminals:
+        label: finite terminals
+        text: >-
+          There is a single individual. Extra data: for each natural number, an entity of the full one-world
+          model on one individual. These are the values at countably many [[terminals|extensionalist sinks]]
+          that can be seen from everywhere. The constants of relational type denote top.
+      mates:
+        label: paired and unpaired individuals at the exit
+        text: >-
+          There is a single individual. Extra data: an entity of the model of the write-up *Priority profiles
+          with paired and unpaired individuals*, whose arrows act on countably many pairs and countably
+          many unpaired points, never sending points of different pairs, or an unpaired point and another
+          point, to the two members of a pair. This is the value at an exit to that model, which sends
+          the individual to a fixed unpaired point. The constants of relational type denote top.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the version whose constant
+      denotes top, 24 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Priority cuts with two kinds of return, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Filtered cuts and a term coordinate and Universal
+    Henkin coordinates on paired priority profiles, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Paired priority profiles, Priority profiles with finite terminals,
+    with a maximalist exit and with an exit to paired and unpaired individuals, 24 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Cantor families of priority profiles, the two-hat
+    comparisons and the Barcan test, 24 December 2026.
+  - >-
+    The omission method of [[priority-profiles]] and the singleton bound for [[forcing-possibilism]].
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, One observation about B and four reinterpretations, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 24 Dec
+  - Astra via Kodsi, 24 Dec
+  - Priority omissions and the singleton bound
+  - OpenAI via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Combines the omission argument of [[priority-profiles]] with two objects that have a marked point, one
+  of which can recover the mark and one of which cannot. Truths are then 5-necessary, but not everything
+  5-necessary is two-hat necessary, nor everything two-hat necessary ND-necessary. Finite Weak Inextensibility
+  holds together with Possibility+ (signature Σ), which the closed terms attached to entities provide.
+  In the version whose one constant denotes top, Finite Weak Inextensibility and Possibility+ (pure) are
+  kept, since they do not concern Σ, but Independence (signature Σ) fails.
+sigma_scope: any Σ
+definition: >-
+  There are three objects: the main object $W$, the set of countable ordinals, and $V$ and $U$, each with
+  one further point $s$. The arrows are functions generated by the inclusions of $W$ in $V$ and in $U$;
+  at each object the projections, for $0<\alpha<\omega_1$, that send every ordinal from $\alpha$ on to
+  $0$ and fix the rest; maps from $V$ and from $U$ to $W$ doing the same and sending $s$ to $\alpha$;
+  and maps from $W$ to $V$ (but not to $U$) that send $\alpha$ to $s$, the larger ordinals to $0$, and
+  fix the smaller ones.
+
+
+  Each arrow, between any two of the objects, also has a *grade*: the unit, or a pair of a priority $0<j<\omega_1$
+  and a column $n\in\mathbb N$. The grade of a composite is the first grade of least priority, the unit
+  counting as larger than all others.
+
+
+  The individuals are the same at every object and are fixed by the arrows. An entity of relational type
+  has *extra data*, which no arrow changes, and an extension at each graded arrow. For some countable
+  bound $c$, that extension is unaffected by first projecting at $c$, and is the one for the unit grade
+  whenever $j>c$. Two entities are the same if they have the same extra data, agree at the unit grade
+  and, for each $j$, agree at all but finitely many columns for all functions at once. The constants of
+  relational type have every tuple in their extensions.
+
+
+  {{terms}}
+meets:
+  no-atoms-anywhere:
+    when:
+      terms: bare
+    text: >-
+      There are no extra data, so a proposition that is not bottom is true, at some priority, in infinitely
+      many columns; dividing these into two infinite sets divides the proposition into two that are not
+      bottom. This holds at each of the three objects.
+  one-individual:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: There is a single individual at each object, and at each sink that provides extra data.
+  finite-reachable-object:
+    when:
+      terms: terminals
+    text: >-
+      Every type is finite at a sink. At $W$ take, for each $0<j<\omega_1$, the proposition true just
+      at the priority $j$, with bottom extra data. Those with $j$ finite serve as numbers, and for each
+      set $A$ of positive integers the proposition true just at the priorities $\omega+j$ with $j\in A$
+      serves as a real; every set of tuples of entities is an actual extension, so this gives a real number
+      structure.
+  full-actual-extensions-everywhere:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: >-
+      The extension at the unit grade may be any set of tuples, at each of the three objects; the extra
+      data, if any, are arbitrary entities of full one-world models.
+  uniform-well-orders:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: >-
+      For each type, the constant table: at every arrow, one fixed well-order of the domain at the arrow's
+      target. It is unaffected by projections and does not depend on the grade.
+  full-actual-extensions: >-
+    The extension at the unit grade may be any set of tuples; the extra data put no limit on it.
+  omission-after-fresh-moves:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: >-
+      At $W$, $V$ and $U$ countably many entities are unaffected by what happens above some countable
+      ordinal $c$. The moves are the maps of a fixed cut above $c$ in the $n$th column, taken with every
+      map that fixes the ordinals below $c$ (and $s$, if present); $X$ omits $b_n$ there. A cut at a lower
+      ordinal above $c$ forgets the column. In the version with terminals, every type at a terminal is
+      finite, and $X$ is top there.
+  omission-after-fresh-moves-here:
+    when:
+      terms:
+        - signature
+        - cantor
+        - mates
+        - signature-top
+    text: >-
+      At $W$ countably many entities are unaffected by what happens above some countable ordinal $c$.
+      The moves are a cut above $c$ in the $n$th column, taken with every map that fixes the ordinals
+      below $c$; $X$ omits $b_n$ there and is top at the exits. A cut at a lower ordinal above $c$ forgets
+      the column.
+  pure-named-constant:
+    when:
+      terms:
+        - terminals
+        - mates
+    text: Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: >-
+      An entity with the same extension at every graded arrow to its own object, and the empty extension
+      at arrows to the other objects, is admitted, whatever that extension and the extra data are; and
+      the sinks of the setting with terminals are full. Take the universe itself, and a trivial group,
+      at each object.
+  finite-types-somewhere:
+    when:
+      terms: terminals
+    text: >-
+      There is an arrow to an extensionalist sink with one individual and full domains, where every type
+      is finite.
+  real-number-structure-with-finite-rigidity:
+    when:
+      terms:
+        - bare
+        - terminals
+        - mates
+    text: >-
+      The type is $t$. For each set $A$ of positive natural numbers there is the proposition true at just
+      the arrows whose grade has its priority in $A$; it is unaffected by projections, and above the bound
+      $\omega$ it is false, as at the unit grade. The entity with the same extension at every arrow is
+      admitted, so every set of tuples is an actual extension. Finite Rigidity follows from [[finite-inextensibility-r]],
+      which is proved separately for this model.
+  disjoint-persistent-propositions:
+    when:
+      terms:
+        - bare
+        - terminals
+    text: >-
+      In the version `bare`: The propositions $\Box p$ and $\Box\neg p$, for the following proposition
+      $p$. The proposition true at the grades of priority 1 with an even column: an arrow of priority
+      1 settles it, one way or the other, since later grades of priority 1 or more have no effect. In
+      the version `terminals`: The propositions $\Box p$ and $\Box\neg p$, for the following proposition
+      $p$. The proposition true at one sink and false at another.
+  pure-truths-recur:
+    when:
+      terms: bare
+    text: From $V$ and from $U$ there are maps to $W$.
+  split-proposition:
+    when:
+      terms: bare
+    text: >-
+      The proposition true at the arrows ending at $W$ and false at those ending at $V$ or $U$: there
+      are arrows from $W$ to $V$, and from $V$ and $U$ to $W$.
+  propositions-settle-everywhere:
+    when:
+      terms: terminals
+    text: Every world outside the sinks sees all the sinks, and at a sink nothing can change.
+  sigma-top:
+    when:
+      terms: signature-top
+    text: The one constant of Σ is relational and denotes the top element of its type.
+arguments:
+  - id: two-priorities
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+      - finite-inextensibility-r
+    fails:
+      - necessary-barcan-relational
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      At one high priority omit a different member of an infinite extension in each column. A lower priority
+      restores the omitted members but erases the column, so a fixed tuple can miss the test in at most
+      one column. Applied to the universal property at $t$ this refutes even the local Barcan instance.
+  - id: returns
+    choice: free
+    holds:
+      - truth-implies-five-necessity
+    fails:
+      - five-implies-two-hat-necessity
+      - two-hat-implies-nd-necessity
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      A truth surviving the inclusion into $V$ is two-hat necessary. At $V$ the marked point forces every
+      S5 operator to accept the proposition that the site has a mark. B then gives 5-necessity of every
+      truth at $W$. A return from either marked site restores any one truth at $W$, but only at $V$ can
+      the return preserve the possibility of each given local truth.
+  - id: columns
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      Partition a priority row into infinite blocks. From any upper bound of their indicators remove one
+      accepted column per block. This makes a strict change but preserves every separate upper-bound test.
+  - id: terms
+    when:
+      terms:
+        - signature
+        - cantor
+    choice: uses
+    holds:
+      - distinctness-signature-r
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: A syntactic coordinate distinguishes every unprovable closed identity.
+  - id: fresh-names
+    when:
+      terms: signature
+    choice: uses
+    holds:
+      - possibility-plus-signature-r
+      - possibility-plus-r
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      An eligible tuple supplies distinct names absent from the formula. Generalizing them would turn
+      a syntactic proof of impossibility into a refutation of the given consistent formula.
+  - id: coalescence
+    when:
+      terms: cantor
+    choice: uses
+    holds:
+      - atomlessness
+    fails:
+      - possibility-plus-r
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      An occupied row splits by columns and a nonzero family splits on a cylinder. Two spare individuals
+      coincide in all extra data. So they cannot possibly be distinct where a propositional atom exists.
+  - id: finite-or-absent
+    when:
+      terms:
+        - bare
+        - terminals
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - axiom-of-infinity-t
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      Each type at a terminal is finite. Thus the omission argument on the ordinary sites gives the boxed
+      bound. Distinct rows give infinitely many propositions at every ordinary site.
+  - id: naked-rows
+    when:
+      terms: bare
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-t
+      - self-atoms-are-strong-atoms-t
+      - necessary-atomlessness
+    fails:
+      - infinity-e
+      - potential-infinity-e
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      Only ordinary sites occur. Each has one individual and infinitely many propositions. Every occupied
+      row splits, so no self-atom exists.
+  - id: terminal-intervals
+    when:
+      terms: terminals
+    choice: uses
+    holds:
+      - forcing-possibilism
+      - arithmetic-necessitism
+      - atoms-are-self-atoms-t
+    fails:
+      - necessary-potential-infinity-t
+    writeup: filtered-cuts-with-a-signature-term-coordinate
+    text: >-
+      Terminal bits are the only atoms and are self-atoms. Their finite intervals represent the algebras
+      allowed by the singleton ordinal bound. Finite terminals defeat the boxed Peano guard and have only
+      two propositions, so the third numeral cannot be instantiated there.
+  - id: unpaired-exit
+    when:
+      terms: mates
+    choice: uses
+    holds:
+      - necessary-finite-weak-rigidity-r
+    fails:
+      - necessary-finite-inextensibility-r
+    writeup: paired-and-unpaired-priorities
+    text: >-
+      The exit forces one finite pin for all members of each weakly rigid relation. Priority omissions
+      there give the finite bound, yet the unpaired individuals form an infinite inextensible property.
+      The whole exit coordinate transfers both conclusions to the box tests.
+  - id: kind-of-object
+    when:
+      terms: bare
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    fails:
+      - mckinsey
+      - analytic-necessitism
+      - modal-dot-two
+    text: >-
+      Let $p$ say that one is at a world of kind $W$: it is true at every arrow into $W$, whatever its
+      grade. There are arrows from each of the three objects to $W$ and to $V$. So $p$ is necessarily
+      possible and nowhere necessary, and the McKinsey axiom fails.
+
+
+      Priority $1$ is the least. Let $p$ be true at the grades $H_{1,n}$ with $n$ even, and false at every
+      other grade. After $H_{1,n}$ no later move changes the grade, so $p$ is then necessary if $n$ is
+      even and impossible if $n$ is odd. There are infinitely many columns of each kind, so $p$ is possibly
+      necessary and possibly impossible, contrary to .2.
+
+
+      At $W$ there is a real number structure of propositions. Its numbers can be the propositions true
+      at one finite priority only, and its reals the propositions true just at the priorities $\omega+j$
+      for $j$ in some set of positive integers, every set of tuples of entities being an actual extension.
+      But every weakly inextensible relation is finite ([[necessary-finite-weak-inextensibility-r|□Finite
+      Weak Inextensibility]]), so no infinite property is rigid, and there is no rigid real number structure.
+      So Analytic Necessitism fails at type $t$.
+  - id: two-sinks
+    when:
+      terms: terminals
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - modal-dot-two
+      - modal-dot-three
+    text: >-
+      Every world sees every sink, and a sink sees only itself. The proposition whose extra data are top
+      at the first sink and bottom at the second is therefore possibly necessary and possibly impossible,
+      contrary to .2.
+
+
+      For .3, priority $1$ is the least. Let $p$ be true at the grades $H_{1,n}$ with $n$ even and $q$
+      at those with $n$ odd, both false at all other grades and top at every sink. After $H_{1,n}$ no
+      later move changes the grade. So if $n$ is even $p$ is then necessary and $q$ is false, and if $n$
+      is odd it is the other way round. There are infinitely many columns of each kind, so neither $\Box(\Box
+      p\to q)$ nor $\Box(\Box q\to p)$ is true.
+  - id: constant-denoting-top
+    when:
+      terms: signature-top
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-24'
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+      - possibility-plus-r
+    fails:
+      - independence-signature-r
+    writeup: signature-b-r-and-mckinsey-imply-no-contingency-signature-r
+    text: >-
+      The pure principles hold in the same reduct, while the constant equals a pure term, refuting Independence.

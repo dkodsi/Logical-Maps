@@ -1,0 +1,120 @@
+id: atomic-returns-with-terminal
+name: Atomic returns with a common sink
+group: continuations-that-agree-after-an-entrance
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnesses, vicinity and split returns, 24 December
+    2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds to [[atomic-two-returns]] a sink reached from every object and infinitely many individuals. This
+  gives □McKinsey, □Atomicity and □Axiom of Infinity (type e) in addition to Self-Atomicity, while □Strong
+  Actuality still fails: at a later object two retractions split the only true atom.
+sigma_scope: any Σ
+definition: >-
+  The objects are $Z$, $r$, $s$ and a [[terminals|sink]] $d$. The generating arrows are $e:Z\to s$, $h:r\to
+  s$, $j_0,j_1:s\to r$ and $L:s\to s$, with $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$; and each
+  object has exactly one arrow to $d$. The individuals at every object are the natural numbers, fixed
+  by every arrow. The domains at $r$, $s$ and $d$ are full. An intension at $Z$ is admitted when its transport
+  $a$ along $e$ satisfies two conditions: $j_0$ and $j_1$ carry $a$ to the same entity $x$ at $r$, and
+  for all sufficiently large $n$ the extension of $a$ at $L^n$ is the actual extension of the transport
+  of $x$ along $h$. So no entity of $Z$ distinguishes the two returns, although entities of $s$ do. The
+  actual extension at $Z$, and the extension at the arrow to $d$, are arbitrary. Evaluation is at $1_Z$.
+  The constants of Σ may denote any admitted entities, since the recorded verdicts do not concern them.
+meets:
+  codomain-intensions: >-
+    The domains at $r$, $s$ and $d$ are full. At $Z$ the two conditions compare the extensions of an intension
+    only at arrows with the same target: at $j_0\circ e$ and $j_1\circ e$, and what follows them; and
+    at $L^n\circ e$ and $h\circ j_0\circ e$. If the extension at an arrow depends only on the arrow's
+    target, both are satisfied.
+  finite-extension-properties-everywhere: >-
+    The domains at $r$, $s$ and $d$ are full. At $Z$ the two conditions compare the extensions of an intension
+    only at arrows with the same target: at $j_0\circ e$ and $j_1\circ e$, and what follows them; and
+    at $L^n\circ e$ and $h\circ j_0\circ e$. If the extension at an arrow depends only on the arrow's
+    target, both are satisfied.
+  extensionally-full: The domains at $r$, $s$ and $d$ are full, and at $Z$ the actual extension is arbitrary.
+  infinitely-many-individuals: The natural numbers.
+  infinitely-many-individuals-everywhere: The natural numbers, at every object.
+  fixed-infinite-individuals: The natural numbers at every object, fixed by every arrow.
+  dead-end-arrow: The arrow from each object to the sink, whose only arrow is its identity.
+  dead-end-arrows-everywhere: The arrow from each object to the sink, whose only arrow is its identity.
+  directed-arrows: >-
+    Each object has exactly one arrow to the sink, so any two arrows out of one object, followed by the
+    arrows to the sink, give the same arrow.
+  directed-arrows-everywhere: >-
+    Each object has exactly one arrow to the sink, so any two arrows out of one object, followed by the
+    arrows to the sink, give the same arrow.
+  finitely-many-propositions-somewhere: The sink, whose only arrow is its identity, has two propositions.
+  boundedly-many-propositions-somewhere: The sink, whose only arrow is its identity, has two propositions.
+  finitely-many-propositions-after-an-arrow: The arrow from $Z$ to the sink, where there are two propositions.
+  fewer-propositions-after: >-
+    The sink has two propositions and sees only itself, and $Z$ has infinitely many propositions.
+  infinitely-many-propositions: For each $n$ the proposition true at just $L^n\circ e$ is admitted at
+    $Z$.
+  real-number-structure-of-propositions-possible: >-
+    At $s$ the domains are full, and there are infinitely many arrows $L^n$, so the sets of natural numbers
+    inject into the propositions.
+  identity-singletons: >-
+    The transport of $\{1_Z\}$ along $e$ is $\bot$, which satisfies both conditions; the domains at the
+    other objects are full.
+  recurrent-proposition: >-
+    At $Z$, true at $1_Z$ and at the arrows into $r$, namely $j_0\circ e$ and $j_1\circ e$. It is admitted,
+    since it is true at both of these and at no arrow into $s$. From $1_Z$ go to $s$ and on to $r$; from
+    $r$ go to $s$ and back.
+  actual-world-isolated: $\{1_Z\}$ is admitted, and no arrow leads back to $Z$.
+  trivial-isomorphisms-everywhere: >-
+    The relations are $j_b\circ h=1_r$, $L\circ h=h$ and $j_b\circ L=j_b$, and $d$ is a sink. No composite
+    is $1_s$ or $1_Z$ except trivially, so only identities are invertible.
+  returning-arrow-outside-a-truth-somewhere: >-
+    At $r$, the arrow $h$ has a retraction, and the proposition true at $1_r$ alone is false there; it
+    is admitted, since the domains at $r$ and $s$ are full.
+  separated-retractions-somewhere: >-
+    At $r$, the arrow $h$ has the two retractions $j_0$ and $j_1$, and the proposition true at the first
+    alone is admitted, since the domains at $r$ and $s$ are full.
+  noninvertible-retracted-arrow-somewhere: At $r$, the arrow $h$ has the retractions $j_0$ and $j_1$,
+    but $h\circ j_b\neq1_s$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-axiom-of-infinity-e
+      - necessary-atomicity-r
+      - self-atomicity-r
+      - necessary-mckinsey
+    fails:
+      - necessary-strong-actuality
+    writeup: free-witnesses-with-splitting-returns
+    text: >-
+      The construction verifies □Axiom of Infinity (type e), □Atomicity, Self-Atomicity, □McKinsey. It
+      refutes □Strong Actuality.
+  - id: comparable-up-to-the-returns
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - modal-dot-three
+    text: >-
+      By the first condition on admission, $j_0\circ e$ and $j_1\circ e$ carry each entity of $Z$ to the
+      same entity of $r$. So $h\circ j_0\circ e$ and $h\circ j_1\circ e$ also carry it to the same entity
+      of $s$, and a formula whose parameters are entities of $Z$ has the same truth value at the two arrows
+      of either pair. Count the arrows of each pair as one. Then the arrows out of $Z$ are $1_Z$; $e,\
+      L\circ e,\ L^2\circ e,\ldots$, each of which is followed by the next; $j_0\circ e$ and $h\circ j_0\circ
+      e$, which follow all of these (since $j_0\circ L^n=j_0$) and each other; and last the arrow to the
+      sink. So of any two of them one follows the other. Now let $p$ and $q$ be propositions at $Z$ with
+      $\Box p\land\neg q$ true at $k$ and $\Box q\land\neg p$ true at $k^{\prime}$. If $k^{\prime}$ follows
+      $k$, then $p$ is true at $k^{\prime}$, and if $k$ follows $k^{\prime}$, then $q$ is true at $k$,
+      a contradiction either way. So .3 holds.

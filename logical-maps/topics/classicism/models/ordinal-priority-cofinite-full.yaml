@@ -1,0 +1,317 @@
+id: ordinal-priority-cofinite-full
+name: Well-ordered priorities
+group: least-priority-wins
+settings:
+  columns: cofinite-full
+parameters:
+  columns:
+    text: The filter on the columns, and any restriction on the sets in a table.
+    generate: true
+    values:
+      cofinite-full:
+        label: cofinite filter, all extensions
+        text: >-
+          The filter consists of the cofinite sets of columns. Every set of tuples may occur in a table.
+      ultra-full:
+        label: ultrafilter, all extensions
+        text: >-
+          The filter is a nonprincipal ultrafilter on the columns. Every set of tuples may occur in a
+          table.
+      cofinite-supported:
+        label: cofinite filter, supported extensions
+        text: >-
+          The filter consists of the cofinite sets of columns. There are uncountably many individuals,
+          and each set in a table must be [[external-support|supported]] by a countable set of individuals:
+          every permutation of the individuals that fixes the members of that countable set must map the
+          set in the table to itself.
+      ultra-supported:
+        label: ultrafilter, supported extensions
+        text: >-
+          The filter is a nonprincipal ultrafilter on the columns. There are uncountably many individuals,
+          and each set in a table must be [[external-support|supported]] by a countable set of individuals:
+          every permutation of the individuals that fixes the members of that countable set must map the
+          set in the table to itself.
+      markers:
+        label: cofinite filter, marker cuts
+        text: >-
+          The filter consists of the cofinite sets of columns. There are also uncountably many copies
+          of the integers, whose members are called labels and are not individuals. A *marker* is an infinite
+          sequence of labels. There is a further arrow for each finite set $L$ of markers, the *cut* to
+          $L$; it composes with other cuts by intersection and commutes with the letters. A table assigns
+          a set to each pair of a letter (or the identity) and a cut (or no cut); this set may depend
+          only on which members of some finite set of markers, the same for the whole table, survive the
+          cut. It must be mapped to itself by every permutation of the labels that permutes the copies,
+          translates each copy, and fixes the labels occurring in the surviving markers. Every cut counts
+          in testing whether a proposition is necessary.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+  checked_by:
+    - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+sigma_scope: any Σ
+purpose: >-
+  Takes the comparison of columns from [[homogeneous-priority-tables]], but with the countable ordinals
+  as priorities. Designed to combine □Grz with □Finite Weak Inextensibility and both forms of □Axiom of
+  Infinity: any truth can be followed to the least priority at which it can still be true, after which
+  it cannot be lost and regained. The variants replace Atomlessness by Atomicity (an ultrafilter on the
+  columns), make Relational Choice fail (supported extensions), or make Transversal and Intensional Choice
+  fail as well (marker cuts).
+definition: >-
+  There is one object. An arrow is a finite sequence of letters $(i,n)$, where the *priority* $i$ is a
+  countable ordinal and the *column* $n$ is a natural number. A nonempty sequence has the same effect
+  as its first letter of least priority; the empty sequence is the identity. The individuals form an infinite
+  set, and no arrow moves them.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities
+  of the appropriate types. The set assigned to the identity is the actual extension, and from some countable
+  ordinal on the set assigned to $(i,n)$ must be that same set. Transport along $(i,n)$ puts the set at
+  $(i,n)$ at the identity and at every priority from $i$ on, and leaves the lower priorities alone. Two
+  tables give the same entity when they agree at the identity and, for each priority $i$ separately, at
+  $(i,n)$ for all $n$ in some member of a fixed filter on the columns. So a proposition is necessary when
+  it is true at the identity and, at each priority, in filter-many columns. Since tables that differ in
+  a few columns are identified, a single arrow acts on tables but not on entities, and the model is a [[large-set-model|large-set model]], not literally an [[action-model|action model]].
+
+
+  {{columns}}
+
+
+  The evaluation point is the identity. Every relational constant denotes the top element of its type,
+  and every individual constant denotes one fixed individual.
+meets:
+  finite-extension-properties-everywhere: >-
+    The set of properties with finite actual extension is fixed by all the symmetries, so at every object
+    it is an actual extension; singletons are actual extensions, so identity is literal.
+  infinitely-many-individuals-everywhere: There is one object, with infinitely many individuals.
+  infinitely-many-propositions-everywhere: >-
+    Checked for tables compared in almost all columns: for each priority, the proposition true at the
+    letters of that priority only is not the same as any other of these.
+  full-continuum-everywhere: >-
+    Checked for tables compared in almost all columns. Let $D$ consist of the propositions true just at
+    the priorities in a subset of a fixed countable set of priorities (and false at any exit). One bound
+    serves for all of them, and the symmetries that leave alone the priorities up to it fix them all;
+    so every set of $k$-tuples from $D$ is an actual extension.
+  no-atoms-anywhere:
+    when:
+      columns:
+        - cofinite-full
+        - cofinite-supported
+        - markers
+    text: >-
+      Checked for tables compared in cofinitely many columns. A nonempty proposition is true at infinitely
+      many columns of some priority, its actual truth value being repeated at high priorities. Splitting
+      those columns into two infinite sets gives two nonempty parts, compared in the same way.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved. Countably many bounds have a countable bound. In the versions with supports or markers,
+    one countable support (or one marker that lists the supports of all the $b_n$) serves for $X$, and
+    $X$ is full once that marker is erased; a given tuple has only finitely many images under cuts, so
+    it still becomes some $b_n$ for only finitely many $n$.
+  countable-family-without-join:
+    when:
+      columns:
+        - cofinite-full
+        - cofinite-supported
+        - markers
+    text: >-
+      Divide the numbers $n$ of the moves of priority $0$ into infinitely many infinite sets $D_0,D_1,\dots$,
+      and let $p_k$ be true immediately after those numbered by members of $D_k$ and false elsewhere.
+      A proposition $z$ entailed by every $p_k$ is true after all but finitely many of those in each $D_k$;
+      choose the least such $d_k$ in each $D_k$ and let $r$ be true immediately after those numbered $d_0,d_1,\dots$.
+      Then $r$ is compatible with $z$, and is incompatible with $p_k$, since they overlap at one number
+      only and tables that agree at all but finitely many numbers are identified. With markers, these
+      propositions ignore them. The symmetries and the restrictions on tables do not affect these propositions,
+      so the property that holds of just the $p$'s, and the pairing with numerals, continued unchanged
+      wherever those restrictions require, are admitted.
+arguments:
+  - id: shared-construction
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    holds:
+      - necessary-grz
+      - necessary-finite-weak-inextensibility-r
+      - necessary-axiom-of-infinity-t
+      - necessary-axiom-of-infinity-e
+      - necessity-of-second-order-analysis
+      - no-contingency-signature-r
+      - necessary-self-atoms-are-strong-atoms-r
+    fails:
+      - independence-signature-r
+      - analytic-necessitism
+      - boolean-completeness-t
+    text: >-
+      *□Grz.* Let $p$ be true, and let $i$ be the least priority at which $p$ is true in columns that
+      no member of the filter excludes; there is one, since the actual truth value is repeated at high
+      priorities. After such a letter $p$ is true, and at each lower priority it is false in filter-many
+      columns; after a letter of lower priority at which it is false, it is false for good. (With marker
+      cuts, take first a cut that leaves as few markers as possible for which there is such a priority.)
+      *□Finite Weak Inextensibility.* Let $F$ have distinct instances $b_0,b_1,\dots$. Choose priorities
+      $k<j$ above the bounds for $F$ and for all the $b_n$, and let $X$ hold of everything, except that
+      at $(j,n)$ it does not hold of $b_n$. If $a$ becomes $b_n$ after $(j,n)$, then it becomes $b_n$
+      after $(k,m)$ for filter-many $m$, since the lower priority decides and does not change $b_n$. So
+      this happens for at most one $n$, and everything necessarily has $X$; but $F$ still holds of $b_n$
+      after $(j,n)$. *Infinity and analysis.* The set of standard numerals is an actual extension, so
+      the finite cardinalities are the standard ones; there are infinitely many individuals, and infinitely
+      many propositions, one for each priority. In a real number structure the numbers and the reals are
+      all fixed by the symmetries that fix the structure, so every relation on them is an actual extension,
+      and second-order sentences about them have their usual truth values. The propositions true just
+      at the priorities in a set of natural numbers carry such a structure; a rigid one would have infinitely
+      many numbers, against Finite Weak Inextensibility. *The signature.* The constants denote entities
+      that no arrow changes, so true closed sentences are necessary; and a relational constant denotes
+      the top of its type, against Independence. *Boolean Completeness.* Take the propositions true at
+      one successor ordinal only. An upper bound is true at all priorities from some point on, and remains
+      one if made false at one limit ordinal beyond it. *Self-atoms.* An instantiated entity is still
+      instantiated after letters of every high priority, so it can be divided by a single one of these;
+      so nothing is an atom where it is instantiated, and there are no self-atoms.
+  - id: case-cofinite-full-ultra-full-cofinite-supported-ultra-supported
+    when:
+      columns:
+        - cofinite-full
+        - ultra-full
+        - cofinite-supported
+        - ultra-supported
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    holds:
+      - necessary-transversal-r
+      - necessary-intensional-choice-r
+    text: >-
+      *□Transversal.* The entities whose tables have the same set at every arrow form a set fixed by all
+      permutations of the individuals, and every actual extension is that of exactly one of them. *□Intensional
+      Choice.* Let $F$ be necessarily instantiated. Choose one actual instance, and use it alone at the
+      identity and at every priority above the bounds for $F$ and for it. At each of the countably many
+      lower priorities keep one instance in each column where there is one. The instances kept are countably
+      many, so together they have a countable support; the result entails $F$ and necessarily has exactly
+      one instance.
+  - id: case-cofinite-full-cofinite-supported-markers
+    when:
+      columns:
+        - cofinite-full
+        - cofinite-supported
+        - markers
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    holds:
+      - necessary-atomlessness
+      - necessary-atoms-are-strong-atoms-r
+    fails:
+      - countable-boolean-completeness-t
+      - modal-dot-two
+    text: >-
+      *No atoms.* An entity of relational type other than $\bot$ has instances, at some priority, in infinitely
+      many columns. Split these columns into two infinite sets; the parts of the entity in the two are
+      both different from $\bot$. (With markers one can also split by whether a fresh marker survives.)
+      So Atomlessness holds and all atoms are strong atoms, there being none. *.2.* Let $p$ be true at
+      priority $0$ in the even columns and false in the odd ones. After a letter of priority $0$ nothing
+      can change, so $p$ may become necessary and may become impossible. *Countable Boolean Completeness
+      (type $t$).* Divide the columns into infinitely many infinite sets $B_k$, and let $p_k$ be true
+      at $(0,n)$ for $n\in B_k$. An upper bound of the $p_k$ is true at $(0,n)$ for all but finitely many
+      $n$ in each $B_k$. Make it false at one such column for each $k$: the result is an upper bound strictly
+      below it. (With markers, do so only where all the markers on which the bound depends survive.)
+  - id: case-cofinite-full-ultra-full
+    when:
+      columns:
+        - cofinite-full
+        - ultra-full
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    holds:
+      - modal-well-ordering-r
+    text: >-
+      Every set of tuples may occur in a table. So choose a well-order of the domain of each type, and
+      use it at every arrow. The resulting relation is necessarily a well-order.
+  - id: case-ultra-full-ultra-supported
+    when:
+      columns:
+        - ultra-full
+        - ultra-supported
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    holds:
+      - necessary-modal-dot-three
+      - necessary-atomicity-r
+      - necessary-countable-boolean-completeness-t
+    fails:
+      - self-atomicity-t
+      - countable-boolean-completeness-r
+    text: >-
+      The ultrafilter decides, for each priority, whether a proposition is true in almost all columns
+      or false in almost all. So a proposition amounts to one truth value for each priority, constant
+      from some point on and equal from there on to its actual truth value. *□.3.* Put the actual position
+      after all the priorities. At each position necessity tests just that position and the earlier ones,
+      so of two positions the later sees everything the earlier sees. *□Atomicity.* An entity other than
+      $\bot$ has instances, at some priority, in almost all columns. Keep one in each of these columns
+      and nothing else; the ultrafilter decides whether an entity below the result keeps almost all of
+      these or almost none, so it is an atom. *□Countable Boolean Completeness (type $t$).* The bounds
+      of countably many propositions have a common bound, so their union is admitted. *Self-Atomicity
+      (type $t$)* fails, there being no self-atoms. *Countable Boolean Completeness* fails at type $et$.
+      Let $d_0,d_1,\dots$ be distinct individuals, and let $F_k$ hold of $d_k$ alone, at the letters of
+      priority $0$ and nowhere else. If $Z$ is an upper bound, then at $(0,n)$ let $k(n)\le n$ be the
+      greatest $k$ such that $Z$ holds there of all of $d_0,\dots,d_k$, if there is one. For each $k$,
+      $k(n)$ exceeds $k$ in almost all columns. Remove $d_{k(n)}$ from the set of $Z$ at $(0,n)$ for each
+      $n$: the result is an upper bound strictly below $Z$.
+  - id: case-cofinite-supported-ultra-supported-markers
+    when:
+      columns:
+        - cofinite-supported
+        - ultra-supported
+        - markers
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    fails:
+      - relational-choice-r
+    text: >-
+      *Supported extensions.* Let $R$ relate each instantiated property of individuals to its actual instances,
+      and every other property to everything. It is fixed by all permutations of the individuals, and
+      it is serial. A functional relation included in it would be fixed by all permutations that fix some
+      countable set. Take two individuals outside this set and the property that holds of just these two
+      at every arrow. Exchanging them fixes the property but neither of them, so the relation would relate
+      it to both or to neither. *Marker cuts.* Use in the same way, for two copies of the integers outside
+      the support, the pair of propositions that the constant marker with value zero in the one, or in
+      the other, survives; some permutation of the labels exchanges these two copies.
+  - id: case-markers
+    when:
+      columns: markers
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 24 December 2026
+    date: '2026-12-24'
+    choice: uses
+    writeup: ordinal-priority
+    fails:
+      - transversal-r
+      - intensional-choice-r
+    text: >-
+      For a copy $b$ of the integers and an integer $k$, let $q_{b,k}$ be the proposition that the constant
+      marker with value $k$ in $b$ survives. *Intensional Choice.* The property that holds at every arrow
+      of all the $q_{b,k}$ is fixed by all the permutations in question and is necessarily instantiated.
+      After the cut that deletes every marker, the extension of any entity is fixed by all these permutations,
+      so it is not a set with exactly one $q_{b,k}$. *Transversal.* Let $U_b$ be the set of the $q_{b,k}$
+      for all integers $k$. If $Z$ has $U_b$ as its actual extension, then $Z$ is not fixed by the translation
+      of $b$ by one. For suppose it is, and let it depend on the finite set $E$ of markers. Then it also
+      depends only on the markers in $E$ and in the translate of $E$ by $n$, for every $n$; for large
+      $n$ no marker with a label in $b$ is in both. So $Z$ is fixed by some permutation that exchanges
+      $b$ with another copy, which moves $U_b$. But a property picking out exactly one property from each
+      coextension class would be fixed by all permutations that fix some countable set of labels, and
+      for a copy $b$ that contains none of these labels the property it picks out with extension $U_b$
+      would be fixed by the translation of $b$.

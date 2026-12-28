@@ -1,0 +1,100 @@
+id: surjective-substitutions-with-label-forgetting-exits
+name: Surjective substitutions with label-forgetting exits
+group: doubled-passages
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Self-atoms, invisible passages, and witnessed possibility,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Combines the surjections of [[symmetric-surjections-free-words-glued]], with their finitely pinned symmetric
+  entities, with exits to a two-object model in which a self-atom splits. The root is atomless and has
+  no self-atoms, so Self-atoms are strong atoms holds there vacuously. Its necessitation fails, although
+  □Boolean Completeness, □Inextensible Comprehension and Witnessed Possibility hold.
+sigma_scope: Every set-sized signature Σ; all relational types simultaneously.
+definition: >-
+  Let $J$ be a countably infinite set disjoint from $\{0,1\}$. There are three objects, $r$, $b$ and $l$.
+  The loops of $r$ are the functions from $J\cup\{0,1\}$ onto itself that fix $0$ and $1$. The objects
+  $b$ and $l$ have two loops each, the identity and one that is its own inverse, and there are two copies
+  of this pair as arrows from $b$ to $l$. The arrows from $r$ to $b$, and those from $r$ to $l$, are the
+  functions from $J$ to $\{0,1\}$. Followed by any arrow of $b$ or $l$, such an arrow keeps the same function.
+  There is one individual.
+
+
+  At $b$ and $l$ every intension is admitted. An entity at $r$ must be [[pinning|finitely pinned]], its
+  extension at arrows to any one object depending on their values at finitely many members of $J$, and
+  [[symmetry-constraint|symmetric]] under the permutations of $J$. The model is evaluated at $r$.
+
+
+  Any finite list of instances of Witnessed Possibility holds here under a suitable interpretation of
+  Σ. The model recorded is a Henkin ultraproduct over such lists. Like any ultraproduct of action
+  models, it is an action model.
+meets:
+  bounded-terminal: >-
+    At the last site there are exactly two loops and no exits, so its full propositional domain has four
+    elements at every continuation. The pure sentence asserting a possible point with that necessary upper
+    bound holds before taking the Henkin ultraproduct and transfers by Łoś's theorem.
+  one-individual: There is one individual at every object of each factor, so also in the ultraproduct.
+  dead-end-arrow: 'Any arrow from $r$ to $l$: the loops of $l$ leave its function unchanged.'
+  split-proposition-somewhere: 'At $l$: the proposition true just at the identity.'
+  isomorphism-changes-a-truth-somewhere: >-
+    At $b$ there is a loop that is its own inverse, and every intension is admitted. This is so whatever
+    the constants denote, and is expressed by sentences, so it holds in the ultraproduct.
+  moved-instances: >-
+    $F$ holds, at every loop, of the propositions that $y$ goes to $0$, for $y\in J$, and at the arrows
+    to $b$ and $l$ of everything. Given $N$, let $h$ be a loop that sends all of $N$ to $0$. The permutations
+    of $J$ fix $0$ and $1$ and move every member of $J$. This holds in each factor of the ultraproduct.
+  supported-extensions-in-agreeing-universes: >-
+    The model is an ultraproduct of models that differ only in the interpretation of $\Sigma$; for $M_v$
+    take the ultrapower of the universe at every object, and argue in it. At $b$ and $l$ every set of
+    tuples is an actual extension. At $r$ the group is that of the permutations of $J$, extended by fixing
+    $0$ and $1$, with the subgroups fixing finitely many members of $J$; a set $E$ fixed by those that
+    fix each member of $N$ is the actual extension of the entity whose extension is $gE$ at a loop agreeing
+    on $N$ with such a permutation $g$, and is empty elsewhere.
+  finite-types-somewhere: >-
+    At $b$ and $l$ there is one individual, finitely many arrows go out, and every intension is admitted,
+    so every type is finite.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - atomlessness
+      - necessary-boolean-completeness-r
+      - necessary-inextensible-comprehension-r
+      - self-atoms-are-strong-atoms-r
+      - witnessed-possibility-r
+    fails:
+      - necessary-self-atoms-are-atoms-r
+    writeup: surjective-substitutions-with-label-forgetting-exits
+    text: >-
+      Fresh indices give atomlessness and regularized joins, while invisible exit labels prevent any root
+      self-atom despite the existence of split self-atoms at an exit.
+  - id: finite-pins
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - grz
+    text: >-
+      Let $p$ be a true proposition at $r$, depending on the values of an arrow at a finite set $N$ of
+      members of $J$. By symmetry its truth at an arrow to $r$ depends only on which members of $N$ are
+      identified with one another and which are sent to $0$ or to $1$. Each of these, once so, stays so
+      at later arrows to $r$, so along any path through $r$ they change only finitely often. An arrow
+      to $b$ or $l$ has only the values $0$ and $1$, which later arrows leave as they are, so after it
+      the transport of $p$ depends only on whether one is at $b$ or $l$; there it changes at most once
+      more. So there is an occurrence of $p$ after which, if it is lost, it is never regained: this is
+      Grz. It holds in every factor, and so in the ultraproduct.

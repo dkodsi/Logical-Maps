@@ -1,0 +1,43 @@
+id: doubled-passages
+name: Doubled passages
+about: >-
+  Each model has a root $r$, a last object $l$ whose loops form a group, and (except in one version)
+  an object $b$ between them with two copies of its arrows to $l$. Which copy was taken can be told
+  from $b$ but not from $r$. So at $b$ there is a self-atom that is not an atom, true at one arrow
+  of each copy, while at the root all self-atoms are atoms, or there are none.
+
+
+  The members differ in the loops of the root and in which entities are admitted there, and so in
+  what else holds. In [[surjective-substitutions-with-label-forgetting-exits]] the loops are
+  surjections, and entities at the root are symmetric and depend on finitely many points; □Boolean
+  Completeness and Witnessed Possibility hold. In [[linear-cylinders-with-a-doubled-passage]] every
+  object has loops labelled by finite binary sequences, with symmetry under linear changes of
+  coordinates; .3 and Second-Order Analytic Necessitism hold. In [[one-name-visible-pair]] the loops
+  are words, and Witnessed Possibility holds although the only constant is one of type $t$. The
+  first is an ultraproduct and not itself an [[action-model|action model]]; the others are action
+  models.
+parameters: {}
+order:
+  - linear-cylinders-with-a-doubled-passage
+  - surjective-substitutions-with-label-forgetting-exits
+  - one-name-visible-pair
+conditions:
+  - id: bounded-terminal
+    text: There is a possible point at which necessarily there are at most four propositions.
+arguments:
+  - id: fifth-numeral
+    members:
+      - surjective-substitutions-with-label-forgetting-exits
+      - one-name-visible-pair
+    requires:
+      - bounded-terminal
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: free
+    fails:
+      - necessary-potential-infinity-t
+    text: >-
+      At the indicated point the fifth successor of zero at type $t$ belongs to every inductive property.
+      An instance of it requires five distinct propositions by the successor definition, deleting one
+      member at each step. The fixed numeral is the same closed term at every continuation. Hence it cannot
+      possibly have an instance there.

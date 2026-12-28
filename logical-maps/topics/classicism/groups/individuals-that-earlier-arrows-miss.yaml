@@ -1,0 +1,128 @@
+id: individuals-that-earlier-arrows-miss
+name: An individual that earlier arrows miss
+# Split off from symmetric-ideally-full on 27 December 2026 (Claude Opus 5.6, prompted by Cian Dorr). The
+# members came with the frame value finite-pins-as-given of that group, or with a frame of their own; the
+# conditions they met there through the group are met here for the same reasons.
+about: >-
+  In these models an object has one or more marked points that arrows into it from an earlier object miss,
+  while later arrows send them to ordinary points. Usually the points are the individuals, so that a marked
+  point is an individual that nothing at the earlier object becomes. Every entity is
+  [[symmetry-constraint|symmetric]] and [[pinning|pinned down]] by a small set of points, and on such a set
+  going to the later object and coming back looks just like a symmetry of the earlier one.
+
+
+  Suppose then that a property at the earlier object holds of all the individuals there and is
+  inextensible. It cannot hold of the marked individual at the later object, since another property
+  necessarily holds of all the earlier individuals and not of that one. For a similar reason it cannot hold
+  of the individual that the marked one becomes on going back. But on its pin the whole journey looks like a
+  symmetry, so it holds of every individual there. This refutes
+  [[inextensible-comprehension-r|Inextensible Comprehension]] at the earlier object. When the marked
+  individual becomes ordinary only at a third object, a similar argument refutes
+  [[tame-rigidity-r|Tame Rigidity]] instead.
+
+
+  The simplest cases are in [[symmetric-ideally-full]]: [[symmetric-old-new-individuals]], with infinitely
+  many marked individuals, [[one-new-individual-upper-point]], with one, and
+  [[injective-entrances-to-old-and-new-individuals]], with an object placed in front. The members of this
+  group vary them in what comes before and after the marked individual. In [[symmetric-entrances]] and
+  [[isolated-singleton-entrance]] a [[roots-and-entrances|root]] comes first; [[invariant-old-new-r]] adds a
+  sink as well. In [[binary-observations-of-a-marked-point]] there is a single individual, and arrows into a
+  sink turn the points into propositions. In [[counted-random-graph-returns]] the points are the vertices of
+  a graph. In [[witnessed-entrances-with-a-terminal-detector]] words on the arrows give the constants of Σ
+  new values. In [[split-entrances-and-an-intermediate-marker]] and [[moving-marker]] the marked point
+  belongs to the second of three objects and is ordinary at the third.
+
+
+  The last three members have an infinite sequence of marked points, which arrows shift along the
+  sequence, turning the first few of them into ordinary points:
+  [[marked-tail-shifts-with-universal-exits]], [[a-predecessor-blind-to-marked-tail-shifts]] and
+  [[the-anterior-site-of-the-shifting-markers]]. The first of these also has arrows into models built from
+  the terms of a language, and so is not itself a symmetric ideally-full model.
+definition: >-
+  {{frame}}
+
+
+  {{category}}
+
+
+  {{individuals}}
+
+
+  {{sigma}}
+parameters:
+  frame:
+    text: The size of the pinning sets and whether a symmetry condition is imposed.
+    values:
+      finite-pins-as-given:
+        text: >-
+          A [[symmetry-constraint|symmetric ideally-full]] model with finite pinning sets: each object carries
+          a group of arrows to itself, its symmetries, the arrows act on points, and the relational domains hold
+          exactly the symmetric entities [[pinning|pinned down]] by a finite set of points.
+        label: finite pins
+        brief: symmetric ideally-full, finite pinning sets
+        meets:
+          ideally-full-action-model: This is the construction.
+          symmetric-domains: >-
+            The relational domains hold exactly the symmetric entities pinned down by a finite set of points.
+          finitely-pinned-domains: >-
+            The domains hold exactly the symmetric entities pinned down by a finite set of points; arrows
+            agreeing on such a set transport the entity alike, since they still agree on it after any further
+            arrow.
+          finite-extension-properties-everywhere: >-
+            Every object's domains hold the symmetric intensions pinned down by a finite set. The intension
+            holding at each arrow, into $U$, of exactly the entities of type $\sigma t$ at $U$ with finite extension
+            at $1_U$ depends only on the codomain and is preserved by the symmetries, which preserve finiteness,
+            so it is symmetric and pinned down by $\emptyset$; the haecceity of an entity is symmetric and pinned
+            down by the set pinning the entity, so identity is literal.
+  category:
+    text: The objects, the arrows, the points they act on and the symmetry groups.
+  individuals:
+    text: What the individuals are.
+    values:
+      base:
+        text: The individuals at each object are its points, and the arrows act on them as on the points.
+        label: individuals the points
+        brief: the individuals are the points, moved by the arrows
+        meets:
+          infinitely-many-individuals: The points at the evaluation object are infinitely many.
+          construction-individuals: The individuals are the points, acted on as the construction says.
+  sigma:
+    text: The interpretation of Σ.
+    values:
+      top:
+        sigma_scope: "any Σ all of whose constants are relational"
+        text: Every constant of Σ is relational, and each denotes the top element of its type.
+        label: Σ top
+        brief: every constant of Σ denotes the top element of its type
+        meets:
+          sigma-top: This is the interpretation.
+meets:
+  invariant-codomain-intensions:
+    requires: [ideally-full-action-model]
+    text: >-
+      Every pinning ideal contains $\varnothing$, and an intension whose value at an arrow depends only on
+      the arrow's codomain is pinned down by $\varnothing$; if its value at each arrow into $U$ is closed
+      under transport by the symmetries of $U$ it is symmetric, so it is in the domain at every object. The
+      haecceity $j\mapsto\{j\cdot x\}$ of an entity of any type is symmetric and pinned down by the set
+      pinning $x$, and two entities are identical at an identity arrow only if equal, so identity is literal
+      there.
+conditions:
+- id: ideally-full-action-model
+  text: >-
+    The model is itself an action model in which, at every object, the relational domains hold exactly the
+    symmetric entities pinned down by a set in an ideal, except perhaps that further coordinates of the
+    arrows are left free: not a limit or an ultraproduct of such models, nor a model with arrows into models
+    of another kind.
+order:
+- isolated-singleton-entrance
+- binary-observations-of-a-marked-point
+- symmetric-entrances
+- invariant-old-new-r
+- split-entrances-and-an-intermediate-marker
+- witnessed-entrances-with-a-terminal-detector
+- moving-marker
+- counted-random-graph-returns
+- marked-tail-shifts-with-universal-exits
+- a-predecessor-blind-to-marked-tail-shifts
+- the-anterior-site-of-the-shifting-markers
+arguments: []

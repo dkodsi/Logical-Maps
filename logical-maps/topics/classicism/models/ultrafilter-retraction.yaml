@@ -85,7 +85,7 @@ parameters:
         label: singleton individuals with a Stone exit
         text: >-
           There is one individual at each stage. In addition
-          every relational entity has a further independent component, an entity of the model Stone retraction with an atomless intermediate algebra
+          every relational entity has a further independent component, an entity of the model [[stone-retract]]
           at its root, which no entrance or return changes. A proposition is necessary when it is necessary
           in the retraction and its component is top.
       complete:
@@ -140,7 +140,7 @@ purpose: >-
   and Finite Weak Rigidity necessary. The return recovers every root entity, so functions can be represented
   even where, as in the variants with symmetries, no choice of values can be. With reversible moves distinctness
   is also necessary, though no transversal for coextensive properties exists. The variant attached to
-  Stone retraction with an atomless intermediate algebra tests Rigid Power. With a suitable filter in place of the ultrafilter Boolean
+  [[stone-retract]] tests Rigid Power. With a suitable filter in place of the ultrafilter Boolean
   Completeness is still necessary at type $t$, but Atomicity fails there.
 sigma_scope: any Σ
 definition: >-
@@ -160,29 +160,29 @@ meets:
         - complete
     text: >-
       In these versions there is one individual at each stage; in the version with a Stone exit this
-      includes the stages of Stone retraction with an atomless intermediate algebra.
+      includes the stages of [[stone-retract]].
   dead-end-arrows-everywhere:
     when:
       construction: stone-exit
     text: >-
-      The last stage $T$ of Stone retraction with an atomless intermediate algebra sees only itself, and it can be reached from both stages
+      The last stage $T$ of [[stone-retract]] sees only itself, and it can be reached from both stages
       of the retraction, through the additional component, and from every stage of that model.
   fewer-propositions-after:
     when:
       construction: stone-exit
     text: >-
       The root has infinitely many propositions, by way of the additional component. The last stage $T$
-      of Stone retraction with an atomless intermediate algebra has two, and sees only itself.
+      of [[stone-retract]] has two, and sees only itself.
   boundedly-many-propositions-somewhere:
     when:
       construction: stone-exit
     text: >-
-      The last stage $T$ of Stone retraction with an atomless intermediate algebra has two propositions and sees only itself. Take $n=2$.
+      The last stage $T$ of [[stone-retract]] has two propositions and sees only itself. Take $n=2$.
   disjoint-persistent-propositions:
     when:
       construction: stone-exit
     text: >-
-      In the additional component, the arrows to the last stage $T$ of Stone retraction with an atomless intermediate algebra include isolated
+      In the additional component, the arrows to the last stage $T$ of [[stone-retract]] include isolated
       points $w_1$ and $w_2$ outside the closed subspace $Z$, whose points are the arrows that pass through
       $S$. Take the proposition true only after $w_1$ and the proposition true only after $w_2$. The stage
       $T$ sees only itself.
@@ -571,7 +571,7 @@ arguments:
     holds:
       - axiom-of-infinity-t
     text: >-
-      The root has infinitely many propositions, by way of the component in Stone retraction with an atomless intermediate algebra. Every set
+      The root has infinitely many propositions, by way of the component in [[stone-retract]]. Every set
       of properties of propositions is the actual extension of some entity, in particular the set of those
       with finite extension, and this separates every finite property of propositions from the property
       of being one. So the propositions are not finite in number.

@@ -1,0 +1,165 @@
+id: bicyclic-stages-with-branching-entrances
+name: Bicyclic stages with branching entrances
+group: entrances-to-bicyclic-actions
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Entrance constructions for atomicity, choice and
+    narrower modalities, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Modifies [[a-single-fixed-entrance-to-the-bicyclic-monoid]] by replacing the one entrance with a branching
+  family on which the loops at the target act. It is designed to have [[strong-atomicity-r]], [[necessary-inextensible-comprehension-r]]
+  and [[second-order-analytic-necessitism]] while [[necessary-five-implies-nd-necessity]] fails. Any extension
+  that a root entity has at some entrance it also has at an entrance reachable from each other one by
+  at most one loop, and this gives strong atoms.
+sigma_scope: any Σ
+definition: >-
+  The only loop at $R$ is the identity. An entrance is a pair of an integer and an infinite sequence
+  of natural numbers. The loop $a$ raises the integer by one and puts $0$ at the front of the
+  sequence; $b$ lowers the integer by one and removes the first term. A root entity may have any
+  actual extension. Its [[coalesced-sum|whole values]] at entrances must satisfy one condition: for
+  each integer $n$ and sequence $v$, the entrances $(n,kv)$ for $k=0,1,2,\dots$, which differ only in
+  their first term, have the same whole value as $(n,0v)$ from some $k$ on. Relational constants may
+  be taken to denote top.
+meets:
+  one-individual: There is one individual at each object.
+  finitely-many-individuals-everywhere: There is one individual at each object.
+  boundedly-many-individuals: One individual at each object, so the bound is 1.
+  codomain-intensions: >-
+    Such an assignment has the same whole value at every entrance, so it meets the condition on entrances.
+  extensionally-full: A root entity may have any actual extension, and at $B$ everything is admitted.
+  finite-extension-properties-everywhere: >-
+    Identity is literal. The property of properties that holds, at each arrow, of exactly the ones with
+    finite extension at the target depends only on the target, so it is admitted.
+  infinitely-many-propositions: For each integer $n$, the proposition that the arrow is an entrance with
+    integer $n$.
+  infinitely-many-propositions-everywhere: >-
+    At $R$, for each integer $n$, that the arrow is an entrance with integer $n$; at $B$ every set of
+    loops is a proposition.
+  split-proposition: >-
+    That the arrow is an entrance with an even integer. Its whole value at an entrance depends only on
+    the integer. The loops $a$ and $b$ change the integer by one.
+  disjoint-persistent-propositions: >-
+    That the sequence of the entrance is eventually $0$, and that it is eventually $1$. The loops at $B$
+    add or remove only terms at the front, so neither can be lost; the first term does not matter to either,
+    so both are admitted.
+  recurrent-arrow-colouring: >-
+    Let $f:\mathbb Z\to\mathbb N$ be onto; colour an entrance by $f$ of its integer and every other arrow
+    $0$. After any arrow there are entrances of every integer. The colour depends only on the integer,
+    and so does the transport of $d_A$ along an entrance; so all the entities required are admitted.
+  individuals-settled-for-analysis: 'Case (a): there is one individual at each object.'
+  actual-world-isolated: >-
+    The proposition true at the identity of the evaluation object alone is admitted, since the actual
+    extension there is arbitrary and the conditions on entities are met by empty extensions. No arrow
+    leads back to $R$.
+  identity-singletons: >-
+    At $B$ every assignment is admitted. At $R$ the proposition true at the identity alone is empty at
+    every entrance, as the condition there allows.
+  trivial-isomorphisms-everywhere: >-
+    The only loop at $R$ is its identity, and nothing leads back to $R$. Every element of the bicyclic
+    monoid is $a^m\circ b^n$, and only $1$ is invertible.
+  full-actual-extensions: >-
+    An entity at $R$ may have any actual extension; only its values at the entrances are restricted.
+  unattainable-images: >-
+    Let $v$ be the sequence that is constantly $1$. $E$ consists of $\bot$ and the propositions $\{(0,2k\,v)\}$
+    for $k\ge1$, where $k\,v$ is $v$ with $k$ put in front; $H$ is the set of entrances $(0,k\,v)$ with
+    $k\ge1$. Each such proposition is admitted: a loop that begins by removing the first term sends all
+    the entrances $(n,k'w)$ to the same place, and one that does not sends at most one of them to $(0,2k\,v)$,
+    and not $(n,0w)$. The transport of $\{(0,2k\,v)\}$ along $(0,k'v)$ is $\{1_B\}$ if $k'=2k$ and $\bot$
+    otherwise. So the transports of $E$ include $\{1_B\}$ just at the even members of $H$, while an admitted
+    extension is the same at $(0,k\,v)$ for all large $k$. A single tuple can be left out at a single
+    member of $H$, for the reason that makes the propositions admitted.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. An entity at $R$ may have any
+    actual extension, and the bottom element at every entrance satisfies the condition on entrances.
+  nonidentity-arrow: There is an arrow to another object.
+  countable-family-without-join: >-
+    Fix a sequence $v$ on which the entrances converge, and let $p_n$, for $n\ge1$, be true only at the
+    entrance with integer $0$ and label $(2n)v$. An admitted entity has the same extension at the entrance
+    labelled $iv$ for all but finitely many $i$, so a proposition entailed by every $p_n$ is true at the
+    one labelled $(2m+1)v$ for some $m$; let $r$ be true there only. Any set of tuples may be the actual
+    extension of an admitted entity here, so the property and the pairing with numerals are in the domain.
+  infinitely-many-propositional-atoms: >-
+    For each integer $n$ and each sequence $v$ whose first term is not $0$ there is the proposition true
+    at the entrance $(n,v)$ alone. The loops of $B$ that lead to it from an entrance $(m,ku)$ either remove
+    the first term, and then lead to it from $(m,0u)$ as well, or raise nothing and remove nothing, and
+    then lead to it for one value of $k$ only; so the condition is met.
+  countable-parts-of-infinite-extensions: Every set of tuples is an actual extension at the evaluation
+    object.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-inextensible-comprehension-r
+      - strong-atomicity-r
+      - second-order-analytic-necessitism
+    fails:
+      - necessary-five-implies-nd-necessity
+    writeup: bicyclic-stages-with-branching-entrances
+    text: >-
+      Dense entrances with unique factorizations yield strong atoms, while a proper split monomorphism
+      at the second object separates 5-necessity from ND-necessity.
+  - id: vanishing-actuality-lost
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - pure-b-r
+    text: >-
+      At $R$ the proposition true at the identity alone is true, entails every truth, and is impossible
+      at every other arrow, since none has a left inverse. So [[vanishing-actuality]], a closed pure sentence,
+      holds at $R$. At $B$ it fails: everything is admitted there, so the only truth that entails every
+      truth is the one true at the identity alone, and it is false but possible at $a$, since $b\circ
+      a=1$. Only $B$ can be reached from $B$, so at any entrance Vanishing Actuality is impossible, and
+      Pure B fails for it.
+  - id: truths-at-both-objects
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-truth-implies-two-hat-necessity
+    text: >-
+      At $R$ the proposition true at the identity alone is true, and impossible at every other arrow,
+      since none has a left inverse; so every truth is ND-necessary. At $B$ let $q$ be true at the identity
+      alone. If $q$ is ND-possible at a loop $g$, then, taking for $r$ the proposition true at the identity
+      alone there, some $k$ has $k\circ g=1$ and itself has a left inverse. In the bicyclic monoid the
+      elements with a left inverse are the $a^i$, and a left inverse of $a^i$ is $b^i$; so $i=0$ and $g=1$.
+      So every truth at $B$ is true wherever $q$ is ND-possible, and is two-hat necessary.
+  - id: no-join-of-siblings
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      For $k\ge1$ let $q_k$ be true at just the entrance with integer $0$ and sequence $k,0,0,0,\dots$.
+      By the write-up a proposition true at a single entrance whose sequence does not begin with $0$ is
+      admitted. Actual extensions are arbitrary at $R$, so there is a property whose instances are the
+      $q_k$ with $k$ even, and it is countable. Let $u$ be an upper bound. Its whole value at the entrance
+      with sequence $k,0,0,\dots$ is the same for all large $k$, so $u$ is true at all these entrances
+      from some $k$ on. Remove $q_k$ from $u$ for one large odd $k$. The result is an upper bound strictly
+      below $u$. So there is no least upper bound.
+  - id: atomicity-at-both-objects
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    holds:
+      - necessary-atomicity-r
+    text: >-
+      By the write-up every entity at $R$ other than $\bot$ has a strong atom below it. At $B$ every assignment
+      of extensions is admitted, so an entity other than $\bot$ has below it one with a single tuple at
+      a single arrow, which is an atom.

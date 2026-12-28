@@ -1,0 +1,49 @@
+id: clopen-exits
+name: Clopen exits
+about: >-
+  These models are built from [[large-set-model|large-set models]], or in one case from a realizability model, and none is literally an [[action-model|action model]].
+
+
+  Each of these models is made in two steps. First there is an infinite hierarchy: some given models,
+  the *bases*, and above them a level for each positive integer, from which arrows indexed by the
+  points of Cantor space lead to a copy of each base and of each earlier level. An entity must behave
+  in the same way along all the arrows of each of finitely many clopen sets. Only afterwards are the
+  constants of Σ interpreted. The witnesses that different formulas require are placed on disjoint
+  clopen sets of arrows, so that one interpretation can supply finitely many of them, and compactness
+  then gives a model that supplies them all.
+
+
+  This gives [[possibly-witnessed-possibility-r]], and closed pure sentences true at all the levels
+  are kept. The members differ in their bases, and in the actual extensions allowed at the later
+  levels. In [[clopen-exits-math-1]] the bases are two copies of [[ordinal-priority-cofinite-full]],
+  calculated in universes of sets that disagree about the Continuum Hypothesis, so that
+  [[non-contingency-of-ch]] fails while [[modal-well-ordering-r]] holds. In
+  [[clopen-exits-fitelson-free]] they are models of the kind of [[realizability-two-stack-bottoms]],
+  and [[necessary-modalized-relational-choice-r]] holds while Modal Well-Ordering fails; one of its versions adds [[forecasts|priorities]].
+definition: >-
+  Some models are given, the *bases*. Above them there is a level for each positive integer. A level
+  has an arrow to a copy of each base and of each earlier level for every point of Cantor space. The
+  transports of an entity along such a family of arrows must be locally constant: the same throughout
+  each of finitely many clopen sets. An individual consists of nothing but these transports; a
+  relational entity has in addition an extension at the arrows within its own level, chosen
+  independently of the transports.
+
+
+  Any finite list of instances of Possibly Witnessed Possibility holds at a high enough level under a
+  suitable interpretation of Σ: the constants act as the required witnesses on disjoint clopen sets of
+  arrows. The model is obtained by compactness. It satisfies all these instances, and every closed
+  pure sentence true at all the levels. It is
+  not itself an [[action-model|action model]], because the bases are not.
+parameters: {}
+order:
+  - clopen-exits-math-1
+  - clopen-exits-fitelson-free
+meets:
+  countable-family-without-join: >-
+    At each level above the bases take the family of arrows to the copies of one base, and let $p_n$ become
+    the top proposition along those whose point begins with exactly $2n$ zeros, and be false elsewhere.
+    Transports along the family are locally constant, so a proposition $z$ entailed by every $p_n$ becomes
+    top along all those whose point begins with $m$ zeros, for some $m$. Let $r$ become top along those
+    whose point begins with exactly $2m+1$ zeros, and be false elsewhere. Extensions within a level are
+    independent of the transports, so the property and the pairing with numerals are admitted.
+arguments: []

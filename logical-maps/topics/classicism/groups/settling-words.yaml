@@ -1,0 +1,79 @@
+id: settling-words
+name: Entities that settle
+about: >-
+  One object, whose arrows are usually words, sometimes combined with a coefficient or with other
+  moves. An entity must *settle*: along every infinite sequence of letters there is a finite stage
+  after which its extensions no longer change. The stage may differ from one sequence to another.
+  Settling gives □McKinsey, and with ordinary words □Grz; it still allows each letter to begin its
+  own interpretation of the constants, which gives Logical Necessity. This contrasts with full
+  models on free monoids such as [[full-free-monoid-glued-constants-singleton]], where propositions
+  need never settle.
+
+
+  [[settling-words-glued-constants]] is the basic model. The others with words add a coefficient
+  that separates Atomicity from Strong Atomicity ([[settling-doublet]]), a limit that separates weak
+  rigidity from rigidity ([[settling-words-with-a-composite-limit]]), or moves that can be undone
+  ([[settling-words-with-intervening-moves]]).
+
+
+  In [[hidden-limit-discrete]] the arrows are instead the ordinals up to $\omega+\omega$, and the
+  constants are not glued. An entity's extensions settle along the finite ordinals and again along
+  $\omega,\omega+1,\dots$, the second time to its extension at the last ordinal $\Omega$. From the
+  identity a value at $\Omega$ alone cannot be tested, because $\Omega$ is a limit of other arrows;
+  after moving to $\omega$ it can. So a weakly rigid relation may stop being weakly rigid, although
+  .3 holds necessarily and every proposition settles. Compare the limit entrance of
+  [[advances-and-labelled-jumps]] and the shifts of [[atomic-tail]].
+definition: >-
+  There is one object with one individual. {{arrows}} An entity of relational type assigns to each
+  arrow an extension, and transport is precomposition. {{settlement}} Individual constants denote
+  the one individual. Evaluate at the identity.
+parameters:
+  arrows:
+    text: The monoid of arrows.
+  settlement:
+    text: The condition an entity must satisfy, and the interpretation of Σ.
+    values:
+      letters:
+        label: along sequences of letters, Σ glued
+        text: >-
+          It is admitted when it *settles*: along every infinite sequence of successive letters
+          there is a finite initial word after which its extensions are the same whatever further
+          letters follow. Σ is [[gluing|glued]]: each sentence of $\mathcal L(\Sigma)$ true under
+          some interpretation in this domain has a letter of its own, and after an arrow whose first
+          letter it is (any moves before it being ignored), the constants have the values given by
+          that interpretation; at all other arrows the extensions of relational constants are empty.
+order:
+  - settling-words-glued-constants
+  - settling-doublet
+  - settling-words-with-a-composite-limit
+  - settling-words-with-intervening-moves
+  - hidden-limit-discrete
+arguments:
+  - id: settlement
+    members:
+      - settling-doublet
+      - settling-words-with-a-composite-limit
+      - settling-words-with-intervening-moves
+      - settling-words-glued-constants
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    text: >-
+      Logical Necessity: suppose a pure sentence $\exists\bar x\,P$ is true, and put constants $\bar c$
+      for the variables. Then $P[\bar c]$ is true under some interpretation, so it has a letter, and after
+      that letter the constants have the values this interpretation gives them; so $P[\bar c]$ is true
+      there, and hence possible. These values of the constants are admitted, since they settle along every
+      sequence beginning with that letter. So whatever is possible for some values of the constants is
+      possible, which is Logical Necessity, contraposed. □McKinsey: let a proposition be necessarily possible.
+      Follow any infinite sequence of letters until the proposition has settled; with a coefficient, take
+      also an arrow of coefficient $0$, after which the coefficient no longer changes. The proposition
+      then has the same truth value at all later arrows, and since it is still possible, it is necessary
+      there. As there is one object, McKinsey is necessary. Modal Well-Ordering: well-order the domain
+      of the type, and take the relation whose extension at every arrow is that order. It is admitted,
+      being the same at every arrow, and it is necessarily a well-order.
+    writeup: settling-words-glued-constants
+    holds:
+      - logical-necessity-r
+      - necessary-mckinsey
+      - mckinsey
+      - modal-well-ordering-r

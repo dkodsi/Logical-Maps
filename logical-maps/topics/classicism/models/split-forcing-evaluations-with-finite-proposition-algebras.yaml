@@ -1,0 +1,176 @@
+id: split-forcing-evaluations-with-finite-proposition-algebras
+name: Split forcing evaluations with finite proposition algebras
+group: a-ground-and-its-forcing-extension
+settings:
+  construction:
+    text: >-
+      There are two objects, the ground $r$ and its forcing extension $s$. Let $A$ be a complete Boolean
+      algebra that reverses the truth value of CH: if CH holds, use the forcing that adds $\aleph_2$ Cohen
+      reals, and if CH fails, the collapse of the continuum onto $\omega_1$ by countable partial functions.
+      In both cases the automorphisms of $A$ that are used fix only its zero and unit elements. There
+      are arrows $i:r\to s$ and $j:s\to r$ with $ji=1$, so that $ij$ is an idempotent loop at $s$. The
+      individuals at both objects are the members of an infinite ordinal $K$ with at least $|A^\omega|$
+      members, and both arrows fix them.
+
+
+      At $s$ everything is computed in the Boolean-valued universe $V^A$. A relational entity at $r$ consists
+      of an extension, which may be any set of tuples from $r$, and a name for its extension at $s$, which
+      may be any name for a set of tuples from $s$ that is invariant under the automorphisms of $A$. A
+      relational entity at $s$ consists of an entity from $r$, to which $j$ carries it, and an extension,
+      which may be any set of tuples from $s$. The arrow $i$ carries an entity of $r$ to that same entity
+      paired with the set that its name denotes. Thus there are four propositions at $r$ and eight at
+      $s$.
+
+
+      The model is evaluated at $r$. Constants of type $e$ denote zero, and relational constants denote
+      the top element of their type. Since truth at $s$ takes values in $A$, this is not literally an
+      [[action-model|action model]]. Carrying out the construction in a countable transitive model, with
+      one copy of $s$ for each generic filter, gives one.
+parameters:
+  construction:
+    text: The objects, the arrows and the relational entities.
+    generate: true
+    values:
+      constructible:
+        label: constructible ground
+        text: >-
+          As in the main version, but carried out in Gödel's $L$, where CH holds. The ground $r$ and its
+          extension $s$ by $\aleph_2$ Cohen reals are joined by arrows $i:r\to s$ and $j:s\to r$ with
+          $ji=1$. The individuals at both are the members of the same sufficiently large ordinal. An entity
+          at $r$ consists of an arbitrary extension there and a name, invariant under the automorphisms
+          of the forcing algebra, for its extension at $s$. An entity at $s$ consists of an entity from
+          $r$, to which $j$ carries it, and an arbitrary extension at $s$. Every real is constructible
+          at $r$ and not at $s$, so the two disagree about analysis as well as about CH.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Contingent CH with finite proposition algebras or
+    necessary distinctness, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Propositional atomicity and Plenitude with contingent
+    CH, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Reusing the analysis models, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds an arrow back to the ground to a model like those of [[stitched-forcing]], in which the ground
+  keeps only names that are invariant under the symmetries of the forcing. Since the forcing side remembers
+  the whole ground entity, Functional Choice holds; since the names are invariant, there are only finitely
+  many propositions. So Functional Choice, Boolean Completeness and □Atomicity($t$) are compatible with
+  contingency about CH.
+sigma_scope: any Σ
+definition: '{{construction}}'
+meets:
+  finitely-many-propositions-everywhere: There are four at $r$ and eight at $s$.
+  boundedly-many-propositions: There are at most eight at each object.
+  finite-extension-properties-everywhere: >-
+    At $r$, and at $s$ within its own universe, every set of tuples of arguments is the actual extension
+    of some entity, and finiteness is the same in both universes.
+  infinitely-many-individuals-everywhere: The members of the infinite ordinal $K$, at both objects.
+  comparable-arrows-everywhere: >-
+    Since $ji=1$, any arrow out of $r$ can be continued to any other arrow out of $r$. Of two arrows out
+    of $s$, the identity can be continued to every arrow, and $j$ and $ij$ can each be continued to the
+    other.
+  directed-arrows-everywhere: >-
+    Any two arrows out of $r$ can be continued to the identity of $r$, and any two arrows out of $s$ to
+    $j$.
+  identity-singletons: >-
+    At $r$, the proposition true there with the empty name, which is invariant. At $s$, the proposition
+    true there that $j$ carries to the impossible proposition.
+  unique-retractions-everywhere: The arrow $i$ has the one retraction $j$, and $j$ and $ij$ have none.
+  full-actual-extensions-everywhere: >-
+    The extension at $r$ may be any set of tuples from $r$, and at $s$ any set of tuples from $s$ in the
+    sense of $V^A$; only the extension at $s$ of an entity of $r$ must be invariant.
+  pure-named-constant:
+    when:
+      construction: own
+    text: Every relational constant denotes the top element of its type.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - functional-choice-r
+      - necessary-atomicity-t
+      - necessary-boolean-completeness-t
+      - possible-infinity-e
+    fails:
+      - non-contingency-of-ch
+    writeup: split-forcing-evaluations-with-finite-proposition-algebras
+    text: >-
+      Homogeneity makes both proposition algebras finite, while unrestricted local extensions give different
+      continuum hypotheses and the split transports permit Functional Choice at the ground evaluation.
+  - id: new-subsets
+    choice: uses
+    holds:
+      - plenitude-r
+    fails:
+      - atomicity-r
+    writeup: split-transport-with-homogeneous-future-extensions
+    text: >-
+      Use the split construction with ground ordinal $K$ of cardinality at least $\max(\aleph_2,2^{\aleph_0},|A^\omega|)$
+      for the Boolean completion $A$. Enlarging $K$ in the second proof preserves the embeddings of the
+      reals and the coding of new subsets. The future operation $i h r$ represents each ground function
+      $h$ with relational output. At $(et)t$ the future family of predicates whose extensions are new
+      subsets of $K$ has no atom below it. These arguments apply to the split domains only.
+  - id: invariant-unions
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    writeup: split-forcing-evaluations-with-finite-proposition-algebras
+    holds:
+      - boolean-completeness-r
+    text: >-
+      The two ground factors have joins computed by ordinary union and by forced union. Each symmetry
+      fixes the latter up to forced equality. Complementation gives the required meets.
+  - id: constructible-ground
+    when:
+      construction: constructible
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-26'
+    writeup: split-forcing-evaluations-with-finite-proposition-algebras
+    fails:
+      - necessity-of-analysis
+    text: >-
+      At $e$ the real structures already used to test CH disagree on whether every real is constructible.
+  - id: exact-images-under-the-return
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: uses
+    holds:
+      - necessary-inextensible-comprehension-r
+      - necessary-weakly-rigid-power-r
+    text: >-
+      Let $i$ carry $r$ to $s$ and $j$ return, with $ji=1$. For any set $E$ of tuples at $r$ let $R_E$
+      be the relation whose extension is $E$ and whose name denotes at $s$ the set of images of members
+      of $E$ along $i$; this name is invariant. At $s$, and at every later arrow, the relation holds of
+      just the images of members of $E$, so it is rigid. A weakly rigid relation at $r$ with extension
+      $E$ has at $i$ the images of members of $E$ and no others, so it is $R_E$. Now let $X$ be a weakly
+      rigid relation at $s$ with extension $T$. After $j$ its extension is the image $j[T]$: a tuple at
+      $r$ outside $j[T]$ is omitted by the property that holds of everything at $s$ and that $j$ carries
+      to the property of being different from it. So $j[T]$ is an actual extension at $r$. After $ij$
+      the extension is the image of $j[T]$, so $j$ carries $X$ to $R_{j[T]}$. Conversely, if $j[T]$ is
+      an actual extension at $r$, the relation with extension $T$ that $j$ carries to $R_{j[T]}$ is rigid.
+      So weakly rigid relations are rigid at both objects. For Rigid Power, let $F$ be rigid. A rigid
+      relation entailing $F$ after $i$ holds of images of tuples at $r$, and is the one to which $i$ carries
+      $R_A$ for some set $A$ of members of $F$. A rigid relation $R_B$ entailing $F$ after $j$ is the
+      one to which $j$ carries the rigid relation at $s$ whose extension is the set of members of $F$
+      that $j$ sends into $B$. So after every arrow the rigid relations entailing $F$ are the ones to
+      which the present ones are carried, and the property of being one of them is rigid. As the rigid
+      and the weakly rigid relations are the same, this gives Weakly Rigid Power at both objects. For
+      Inextensible Comprehension at $s$, take the relation with the given extension that $j$ carries to
+      the empty relation; it is empty after every arrow but the identity. At $r$ the relations $R_E$ serve.

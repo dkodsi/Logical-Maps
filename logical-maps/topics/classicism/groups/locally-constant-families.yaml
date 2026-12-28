@@ -1,0 +1,47 @@
+id: locally-constant-families
+name: Locally constant families
+about: >-
+  In each of these models some object has a family of arrows indexed by the points of Cantor space, or
+  of another space of the same kind, and an entity's behaviour along these arrows must be a locally
+  constant function of the point: the same throughout each of finitely many clopen sets. A proposition
+  then picks out a clopen set of the arrows, and unless this is a single isolated point it divides
+  further. Actual extensions are mostly unrestricted.
+
+
+  [[invariant-cantor]] places in front of such an object one at which entities must also be unchanged
+  by the translations of the space. [[stone-retract]] adds, before the object, arrows indexed by a
+  larger space with isolated points, which supply atoms. Two members contain the finite diagram $U\to
+  L\rightrightarrows V$, in which the two arrows out of $L$ have the same composite with the arrow
+  from $U$: a proposition true at that composite alone is an atom at $U$, but at $L$ it is true at two
+  arrows and so divides. In [[merger-with-a-common-return]] the Cantor family leads into this diagram
+  and every object leads back; in [[merger-with-possibility-cones]] Cantor families lead from $U$ to
+  models of whatever Possibility+ requires to be possible. In [[returning-fan-top]] each arrow of the
+  family is the limit of a sequence of isolated arrows, so that [[strong-atomicity-r]] holds at the
+  first object, which sees them all, while Atomicity fails at the second. In
+  [[profinite-loops-with-zero-continuations]] the loops at the evaluation object form a Cantor group,
+  and any two noninvertible steps lead to the same place; [[restricted-entrances-to-swapped-exits]] is
+  its companion, in which atoms among propositions are always [[self-atoms]] and only an atom of a
+  higher type is not.
+
+
+  The main use is to separate principles about atoms at one object from the same principles later on,
+  and [[strong-atoms|strong atoms]] from self-atoms. Compare
+  [[entities-supported-by-clopen-partitions]], where an extension may vary with the point within a
+  clopen cell, but only by the symmetries of the space.
+
+
+  [[free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet]] combines this idea with words
+  that begin with a letter reserved for each interpretation of the constants. It has one object, and
+  among its letters are the points of a very large Stone space, along which transports must be
+  locally constant.
+parameters: {}
+order:
+  - invariant-cantor
+  - stone-retract
+  - merger-with-a-common-return
+  - merger-with-possibility-cones
+  - returning-fan-top
+  - profinite-loops-with-zero-continuations
+  - restricted-entrances-to-swapped-exits
+  - free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet
+arguments: []

@@ -1,0 +1,192 @@
+id: nested-terminal-supports-on-a-four-site-chain
+name: A chain of four objects with increasingly fine distinctions
+group: later-objects-seen-only-up-to-symmetry
+settings:
+  construction: fixed
+parameters:
+  construction:
+    text: >-
+      The evaluation point.
+    generate: true
+    values:
+      fixed:
+        label: evaluated at the first object
+        text: >-
+          The evaluation point is the identity arrow of $R$.
+      movable:
+        label: evaluated at the second object
+        text: >-
+          The evaluation point is the identity arrow of $S$.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI) in separate sessions, prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A chain with progressively finer observations, 25 December
+    2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two entrances separating rigidity from necessary
+    tame rigidity, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A fixed entrance before removing finite supports, 25 December
+    2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Two entrance countermodels and a relational Barcan
+    theorem for tame rigidity, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Four action models separating local and necessary
+    atomicity principles, 25 December 2026.
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Atomicity, self-atoms and selection in two diagram
+    models, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A new construction on a chain of four objects, each allowed to make finer distinctions about the last
+  than its predecessor. At the third object Rigid Power fails and an atom can split; evaluated at the
+  first or second object, the model separates principles about atoms and rigid relations from their necessary
+  forms. At the first object Rigid Comprehension, Weakly Rigid Power and Tame Rigidity hold and Intensional
+  Choice fails; at the second Intensional Choice and Strong Atomicity hold and Tame Rigidity fails.
+sigma_scope: any Σ
+definition: >-
+  There are four objects $R,S,H,T$ with exactly one arrow from each to itself and to every later one.
+  The individuals at $T$ form countably many countably infinite blocks. One block, $L$, is ordered
+  like the rationals except that zero is replaced by two tied points; its other points are coloured
+  red and blue, with points of both colours in every interval. The individuals at $H$ are those
+  outside $L$ and the red points of $L$; at $S$ those outside $L$; and at $R$ a single point $d$
+  outside $L$. Arrows send each individual to itself.
+
+
+  An entity of relational type at $T$ must be unchanged by all permutations that carry blocks to
+  blocks and fix every point of some finite number of blocks. Entities at the other objects have
+  arbitrary extensions along the arrows to $R$, $S$ and $H$, but their extension along the arrow to
+  $T$ must be unchanged by certain of those permutations. From $R$ these are all that fix $d$. From
+  $S$ they are all that fix every point of some finite number of blocks other than $L$. From $H$ they
+  are those that, in addition, preserve the order and colours of $L$ and fix some finite number of red
+  points. So each object can draw finer distinctions at $T$ than the one before.
+
+
+  Relational constants of Σ denote the top elements of their types and individual constants denote
+  $d$. {{construction}}
+meets:
+  finite-extension-properties-everywhere: >-
+    At $R$, $S$ and $H$ the extension at the identity arrow is unrestricted. At $T$ the property of having
+    a finite extension is unchanged by all permutations, and the haecceity of an entity is unchanged by
+    the permutations that fix the entity.
+  actual-world-isolated: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no effect on truth
+    values, and no arrow leads back to an earlier object.
+  identity-singletons: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no effect on truth
+    values, and no arrow leads back to an earlier object.
+  unique-retractions-everywhere: >-
+    Every set of arrows is a proposition, permutations of the individuals at $T$ having no effect on truth
+    values, and no arrow leads back to an earlier object.
+  dead-end-arrow: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  dead-end-arrows-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  maximal-partial-order: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  maximal-partial-order-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  comparable-arrows: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  comparable-arrows-everywhere: >-
+    The objects form a finite chain with one arrow from each to itself and to each later one, ending in
+    $T$.
+  finitely-many-propositions-everywhere: At most four arrows lead out of any object, so it has at most
+    sixteen propositions.
+  boundedly-many-propositions: At most four arrows lead out of any object, so it has at most sixteen propositions.
+  infinitely-many-individuals-eventually-everywhere: $T$ has infinitely many individuals and can be reached
+    from every object.
+  finitely-many-individuals-somewhere:
+    when:
+      construction: fixed
+    text: $R$, the evaluation object, has one individual.
+  infinitely-many-individuals:
+    when:
+      construction: movable
+    text: Only $S$, $H$ and $T$ can be reached from $S$, and each has infinitely many individuals.
+  infinitely-many-individuals-everywhere:
+    when:
+      construction: movable
+    text: Only $S$, $H$ and $T$ can be reached from $S$, and each has infinitely many individuals.
+  actual-world-isolated-everywhere: >-
+    There is exactly one arrow from each object to itself and to each later one, and none back. The proposition
+    true at the identity alone is unchanged by all the permutations, which act on individuals only.
+  full-actual-extensions: >-
+    From the evaluation object, as from every object but $T$, the extension along the identity is arbitrary;
+    only the extension along the arrow to $T$ is restricted.
+  movable-outputs-somewhere: >-
+    At $T$: $S$ is unchanged by the permutations that carry blocks to blocks and fix the points of finitely
+    many blocks; exchange two points of another block.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At $R$, $S$ and $H$ every set of tuples is an actual extension,
+    only extensions at $T$ being restricted. At $T$ the group is that of the permutations carrying blocks
+    to blocks, with the subgroups fixing every point of finitely many blocks, and the entities are all
+    those with such a support.
+  finitely-many-propositional-atoms: >-
+    There are four arrows out of $R$ and three out of $S$, and a proposition is any set of these; so there
+    are four atoms, or three.
+arguments:
+  - id: chain
+    choice: uses
+    holds:
+      - necessary-strong-atomicity-t
+      - necessary-modal-dot-three
+      - necessary-barcan-t
+    fails:
+      - necessary-atomicity-r
+      - necessary-atoms-are-strong-atoms-r
+      - necessary-rigid-power-r
+      - necessary-tame-rigidity-r
+    writeup: nested-terminal-supports-on-a-four-site-chain
+    text: >-
+      Scalar rows are unrestricted. Weak rigidity fails to persist at S. At H a pair splits on transport,
+      the blue field contains no atom and the rigid red field acquires a new rigid part.
+  - id: fixed
+    when:
+      construction: fixed
+    choice: uses
+    holds:
+      - rigid-comprehension-r
+      - weakly-rigid-power-r
+      - tame-rigidity-r
+    fails:
+      - intensional-choice-r
+    writeup: nested-terminal-supports-on-a-four-site-chain
+    text: >-
+      Every terminal tuple image is fixed by the same subgroup. This gives all exact images and lifts
+      every part of such an image. No terminal witness outside the distinguished point’s block is fixed.
+  - id: movable
+    when:
+      construction: movable
+    choice: uses
+    holds:
+      - intensional-choice-r
+      - strong-atomicity-r
+    fails:
+      - tame-rigidity-r
+    writeup: nested-terminal-supports-on-a-four-site-chain
+    text: >-
+      Move the finite support of a terminal witness into ordinary blocks. This gives singleton subextensions.
+      But every terminal test from S containing all ordinary individuals contains the entire last domain.

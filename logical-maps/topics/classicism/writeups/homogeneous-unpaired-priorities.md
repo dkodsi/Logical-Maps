@@ -5,7 +5,7 @@ GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25 December 2026.
 In ZFC there is one model of C with necessary Boolean Completeness at
 $t$, necessary Finite Weak Rigidity at every relational type, and an
 infinite inextensible property of individuals. We combine
-Least-priority tables with optional exits with
+[[homogeneous-priority-tables]] with
 [the ordinary priority model on paired and unpaired individuals](paired-and-unpaired-priorities.html).
 The extra requirement that the rows respect target permutations makes
 each scalar row with a fixed finite pin range over only finitely many

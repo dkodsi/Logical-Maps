@@ -1,0 +1,300 @@
+id: homogeneous-priority-tables-with-maximalist-exits
+name: Homogeneous priorities with delayed labels and exits
+group: priority-models-with-an-exit
+settings:
+  construction: signature-exits
+parameters:
+  construction:
+    text: The arrows, the individuals, the entities of relational type, and the interpretation of Σ.
+    generate: true
+    values:
+      signature-exits:
+        label: Henkin exits for Σ
+        text: >-
+          The individuals are one for each individual constant and one more. There is an exit for each
+          formula $P$ and each tuple of individuals for which Possibility+ (signature Σ) demands that
+          $P$ be possible, leading to a countable Henkin model in which $P$ is true of the images of those
+          individuals. Each constant that occurs in $P$ is interpreted as in that model, and the other
+          constants arbitrarily. Individual constants denote distinct individuals.
+      pure-exits:
+        label: Henkin exits for pure formulas, one individual
+        sigma_scope: any Σ
+        text: >-
+          There is one individual. There is an exit for each pure formula that Possibility+ (pure) demands
+          be possible, leading to a Henkin model in which it is true. Relational constants denote top,
+          and every individual constant denotes the single individual, or its image at an exit.
+      one-proposition:
+        label: Henkin exits for one proposition, one individual
+        sigma_scope: Σ consisting of a single propositional constant
+        text: >-
+          There is one individual, and Σ has a single constant, of type $t$. There is an exit for each
+          formula that Possibility+ (signature Σ) demands be possible, leading to a Henkin model in which
+          it is true, the constant having there the value it has in that model.
+      single-destination:
+        label: a single exit to the labelled object
+        sigma_scope: any Σ
+        text: >-
+          There are two new objects. One, the labelled object, is as described below, with a countably
+          infinite set of individuals and no exits. The evaluation point is instead the identity at the
+          other. That object has one individual, the countable ordinals as priorities, no labels and no
+          symmetry condition, so that any set may be an actual extension. It has one exit, to the labelled
+          object, which sends its individual to a fixed individual; the component there may be any entity
+          of the labelled object, and the letters do not change it. Relational constants denote top.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review of the unlabelled
+      construction, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Relational Choice, maximalist exits and tagged returns,
+    25 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, A splitting priority atom, 25 December 2026.
+  - GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, delayed labels on priority rows, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec
+  - Astra via Kodsi, 25 Dec (labels)
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds two things to [[homogeneous-priority-tables]]: exits to Henkin models, which make possible every
+  consistent pure formula or formula of Σ, and pairs of labels whose exchange is undetectable below a
+  certain priority. Designed to show that Finite Weak Inextensibility together with Possibility+, even
+  for the signature Σ, implies neither Relational Choice nor Transversal. In the last variant a new evaluation
+  object without labels satisfies Transversal, while □Transversal fails.
+sigma_scope: any Σ
+definition: >-
+  {{construction}}
+
+
+  At the *labelled object*, which is the main object unless another is mentioned above, the priorities
+  are the pairs of a countable ordinal and a rational number, ordered lexicographically. An arrow is a
+  finite sequence of letters together with a bit. A letter has a priority $j$, a column $n$, and possibly
+  a label $(b,d)$, where $b$ is a priority below $j$ and $d$ is 0 or 1. The sequence has the same effect
+  as its first letter of least priority, and bits are added modulo 2. No arrow moves the individuals.
+
+
+  An entity of relational type is given by a table, which assigns to each arrow a set of tuples of entities;
+  for each bit, the set must be the same at the identity and at all letters above some priority. Two tables
+  give the same entity when they agree at the identity with each bit and, for each bit, priority and label
+  (or lack of one) separately, in almost all columns according to a fixed nonprincipal ultrafilter. Components
+  at exits are compared exactly.
+
+
+  The symmetries are the order automorphisms of the priorities and, for each priority $b$, the flip that
+  exchanges the labels $(b,0)$ and $(b,1)$. Each set in a table must be fixed by all symmetries that leave
+  alone the priorities up to some bound ([[external-support|support]]). In addition, for each $b$ there
+  must be a priority $v>b$ such that after any letter of priority at most $v$ the table is unchanged by
+  the flip at $b$. A choice between two entities distinguished only by such a pair of labels is therefore
+  impossible. The bit gives an arrow of order two, which serves only to make Truths are 5-necessary fail.
+meets:
+  finite-extension-properties-everywhere:
+    when:
+      construction: single-destination
+    text: >-
+      At the evaluation object every set of tuples is an actual extension. At the labelled object the
+      set of properties with finite actual extension is fixed by all the symmetries, so it is one. Singletons
+      are actual extensions, so identity is literal.
+  infinitely-many-propositions-everywhere:
+    when:
+      construction: single-destination
+    text: >-
+      Checked for tables compared in almost all columns. At both objects: for each priority, one true
+      just at the letters of that priority without a label.
+  infinitely-many-individuals-eventually-everywhere:
+    when:
+      construction: single-destination
+    text: Both objects have an arrow to the labelled object, which has infinitely many individuals.
+  full-continuum-everywhere:
+    when:
+      construction: single-destination
+    text: >-
+      Checked for tables compared in almost all columns. At either object let $D$ consist of the propositions
+      true just at the letters without a label whose priority is in a given subset of a fixed countable
+      set, and false at any exit. The symmetries that leave alone the priorities up to some bound fix
+      them all, and so does every exchange of labels; so every set of $k$-tuples from $D$ is an actual
+      extension.
+  omission-after-fresh-moves:
+    when:
+      construction: single-destination
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved at each of the two objects, using at the labelled object the letters with no label.
+      At the root $X$ is top at the exit.
+  omission-after-fresh-moves-here:
+    when:
+      construction:
+        - signature-exits
+        - pure-exits
+        - one-proposition
+    text: >-
+      Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the
+      bounds involved, using the letters with no label; $X$ is top at the exits.
+  pure-named-constant:
+    when:
+      construction:
+        - pure-exits
+        - single-destination
+    text: Every relational constant denotes the top element of its type.
+  real-number-structure-with-finite-rigidity:
+    when:
+      construction: single-destination
+    text: >-
+      The type is $t$. For each set $A$ of natural numbers there is the proposition false at the identity
+      and true at the letters of just the priorities in $A$, among the first infinitely many; it is constant
+      above a bound, as required. Every set of tuples of these propositions is an actual extension at
+      the evaluation object. Finite Rigidity follows from [[finite-weak-inextensibility-r]], which is
+      proved separately for this model.
+  truth-regained-after-losses:
+    when:
+      construction: single-destination
+    text: >-
+      At the labelled object let $x_0>x_1>\dots$ be priorities with none below them all. Take $p$ true
+      at the first object, and at the labelled object false exactly at the priorities $x_{2k+1}$. From
+      a $p$-world go to a lower $x_{2k+1}$: the truth that one is at an earlier object or at a priority
+      above $x_{2k+1}$ is lost for good, and $p$ can be regained at $x_{2k+2}$.
+  compatible-futures-everywhere:
+    when:
+      construction: single-destination
+    text: >-
+      Every world sees worlds of the labelled object, and the arrow from the first object leads to it
+      alone. Any two worlds, at either object, both see the letters of every priority below those already
+      used at the labelled object, with every label and either bit, and there is no least priority. What
+      is true after such a letter depends on the letter alone, or in the case of a proposition of the
+      first object on what it becomes at the exit. In almost every column of that priority either $p$
+      or $\neg p$ is true, so one of them is possible at both worlds.
+arguments:
+  - id: construction
+    when:
+      construction:
+        - signature-exits
+        - one-proposition
+    choice: uses
+    holds:
+      - possibility-plus-signature-r
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      The guard makes the prescribed images of the free tuple and named individuals compatible. Independent
+      exit coordinates secure signature Possibility+ already in the simpler unlabelled construction.
+  - id: countable-exits
+    when:
+      construction:
+        - signature-exits
+        - one-proposition
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    fails:
+      - forcing-possibilism
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      Use countable Henkin models in the vocabulary of each request. Every nonzero scalar has a nonzero
+      part with countable interval. The finite ordinal thresholds code the regular open algebra of Cantor
+      space, which passes the smallness test yet has no such part.
+  - id: pure
+    when:
+      construction:
+        - pure-exits
+        - one-proposition
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - possibility-plus-r
+    fails:
+      - infinity-e
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      With one individual only the empty and one-variable pure requests can meet the distinctness guard.
+      Both have witnesses at their exits.
+  - id: fresh-row
+    choice: uses
+    holds:
+      - finite-weak-inextensibility-r
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      Omit distinct current members on one fresh ordinary row. At a lower fresh priority every fixed tuple
+      forgets the column of entry, so it can meet only one omission. At a labelled site the omitted tuples
+      are supported below the row.
+  - id: later-priority
+    when:
+      construction:
+        - signature-exits
+        - pure-exits
+        - one-proposition
+    choice: uses
+    fails:
+      - relational-choice-r
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      On propositions marking a single ordinary priority, request a later one. Above any support, order
+      symmetries fixing the input can move every output. This works already without labels.
+  - id: split
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    fails:
+      - atoms-are-self-atoms-t
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      The ultrafilter makes a single ordinary row an atom, using just one group bit when there are two.
+      Shifting to its own row makes it true and divisible.
+  - id: labels
+    when:
+      construction:
+        - signature-exits
+        - pure-exits
+        - one-proposition
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    fails:
+      - transversal-r
+      - truth-implies-five-necessity
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      A transversal would supply an order-invariant name at a fresh base. Move a priority fixing the name
+      into its delay interval. This forces invariance under the flip that moves the named set. Testing
+      both group bits gives an S5 operator that rejects a current truth.
+  - id: single-destination
+    when:
+      construction: single-destination
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    choice: uses
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - well-ordering-r
+      - transversal-choice-r
+      - transversal-r
+      - possible-infinity-e
+    fails:
+      - infinity-e
+      - necessary-transversal-r
+    writeup: homogeneous-priority-tables-with-maximalist-exits
+    text: >-
+      All current relations are available at the singleton root, so actual well-orders and transversals
+      exist. The labelled exit has infinitely many individuals and no transversal. The omission argument
+      works at both sites.
+  - id: removable-priorities
+    when:
+      construction: single-destination
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - boolean-completeness-t
+    text: >-
+      Consider the property that holds of the propositions true at just one priority, a successor ordinal,
+      and false at the exit. Every set of propositions is an actual extension, so there is such a property.
+      An upper bound is true at every successor ordinal; being constant from some priority on, it is true
+      at all priorities from some countable ordinal on, and at the identity. Make it false at one limit
+      ordinal beyond that point. The result is admitted, is still an upper bound, and is strictly below
+      the first. So there is no least upper bound.

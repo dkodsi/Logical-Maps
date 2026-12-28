@@ -1,0 +1,46 @@
+id: priorities-with-maps-on-points
+name: Priorities with maps that create no pairs
+about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]]. They combine [[forecasts|priorities]] with functions on points.
+
+
+  These models combine the priorities of [[least-priority-wins]] (in some versions, the returns of [[letters-undone-by-returns]])
+  with functions that move points, some of which form pairs. A function may take two points to the members
+  of a pair only if they were already the members of a pair. This has two effects. The members of a weakly
+  rigid relation are all pinned down by one finite set of points, and then the priorities show that the
+  relation is finite. The points outside the pairs, on the other hand, are not pinned down by any common
+  finite set, and where the points are individuals they form an infinite inextensible property. So □Finite
+  Weak Rigidity holds, except in the version with Henkin exits, while □Finite Inextensibility fails.
+
+
+  One version of [[priority-rows-on-mate-reflecting-maps]] has the edges of a directed graph in place of pairs, and a second object with new
+  points from which no edge begins, and there matters are reversed. By sending such a point to the right place
+  one can test whether an inextensible relation depends on a given point. So □Finite Inextensibility holds. But
+  at the first object, which lacks such points, the individuals form an infinite weakly rigid property, and Finite
+  Weak Rigidity fails.
+
+
+  In [[priority-rows-on-mate-reflecting-maps]] the pairs are disjoint, and the functions are otherwise
+  arbitrary but for one fixed point; its other versions differ in the priorities and in the exits added. In
+  [[star-return-plain]] the points are well-ordered, a function never moves a point to a later one, and
+  the pairs are the centre of a three-point star with each of its tips. In the version with one object
+  and ordinary truth values □Grz holds as well; a further version is Boolean-valued. In the remaining
+  ones the model is evaluated at another object, with arrows to the object of the stars and an arrow back.
+definition: >-
+  There is a *main object*. An arrow from it to itself is a function $h$ on a fixed set of points together
+  with a word, a finite sequence of letters that each carry a *priority* $i$ and a *column* $n\in\mathbb
+  N$; functions and words are composed independently. Certain pairs of points are singled out (in one version, ordered pairs), and $h$
+  may send two points to the two members of such a pair only if they were themselves the two members of
+  one.
+
+
+  An entity of relational type at the main object is given by a table, which assigns to each arrow from
+  this object to itself a set of tuples of entities, the set at the identity being the actual extension.
+  It must be [[pinning|finitely pinned]]: for some finite set of points, the set assigned to a function
+  and a word depends only on the word and on the values of the function on those points. Tables are compared
+  only in almost all columns, as said below, so this is not literally an [[action-model|action model]].
+parameters: {}
+order:
+  - priority-rows-on-mate-reflecting-maps
+  - star-return-plain
+arguments: []

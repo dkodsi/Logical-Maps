@@ -1,0 +1,176 @@
+id: a-predecessor-blind-to-marked-tail-shifts
+name: A predecessor blind to marked-tail shifts
+group: individuals-that-earlier-arrows-miss
+settings:
+  frame: finite-pins-as-given
+  category: >-
+    The object $W$ has as points a neutral point $c$; for each integer $n$ an infinite set $A_n$, all of
+    the same size; and for each $n\ge0$ a marked point $b_n$. An arrow $W\to W$ has a kind $(k,t)$, where
+    $k$ and $t$ are integers and $t\ge\max(0,-k)$: it is an injection that fixes $c$, sends each $A_n$
+    into $A_{n+k}$, sends $b_n$ to $b_{n+k}$ when $n\ge t$, and sends $b_n$ into $A_{n+k}$ when $n<t$. All
+    such injections are arrows, and they compose as functions. The symmetries of $W$ are the permutations
+    that fix $c$ and every marked point and map each $A_n$ onto itself. A second object $R$ has the single
+    point $c$ and no symmetry but the identity. There is one arrow $R\to W$, sending $c$ to $c$, and no
+    arrow from $W$ to $R$. So an entity at $R$ consists of an arbitrary actual extension and one symmetric
+    extension at the arrow to $W$. Evaluate at $R$.
+  individuals:
+    text: >-
+      The individuals at each object are its points, and the arrows act on them as functions.
+  sigma:
+    text: >-
+      Individual constants of Σ denote $c$, and relational constants denote the top element of their type.
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Finite-pin countermodels with universal exits and
+    a blind predecessor, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Puts an object with a single individual in front of the shift object of [[marked-tail-shifts-with-universal-exits]],
+  and drops that model's entrances to further models. A proposition at the new object has one truth value
+  there and one throughout the shift object, so Grz holds, with necessary Strong Actuality. Still, Inextensible
+  Comprehension is not necessary: at the shift object, a move up by one slot followed by a move back is
+  indistinguishable, on any finite set, from a permutation, although it takes the first marked individual
+  to an unmarked one.
+sigma_scope: any Σ
+meets:
+  comparable-arrows: The only arrows out of $R$ are its identity and one arrow to $W$, which comes after
+    it.
+  actual-world-isolated: >-
+    The proposition true at the identity of $R$ alone is admitted, and no arrow leads back to $R$.
+  split-proposition-somewhere: >-
+    At $W$: the proposition true at the arrows that move every slot an even number of places. It is pinned
+    down by one unmarked individual other than $c$, symmetries keeping each slot, and any arrow can be
+    followed by one that moves every slot one place up.
+  moved-instances: >-
+    Let $F$ hold, at the arrow to $W$, of the unmarked individuals other than $c$, and at the identity
+    of $c$. The symmetries of $W$ leave that arrow unchanged and fix $c$, and each member of $F$ is moved
+    by one of them.
+  finitely-many-individuals-somewhere: $R$ has one individual.
+  finitely-many-propositions-somewhere: '$R$ has four propositions: a truth value for its identity and
+    one for the arrow to $W$.'
+  infinitely-many-individuals-eventually-everywhere: Both objects see $W$, which has infinitely many individuals.
+  infinitely-many-propositions-eventually-everywhere: >-
+    Both objects see $W$, where the propositions about the number of places by which an arrow moves the
+    slots are infinitely many.
+  no-real-number-structure-of-propositions: $R$ has four propositions.
+  real-number-structure-of-propositions-possible: >-
+    At $W$ let $p_A$ be true at the arrows that move every slot by a number of places in $A$, for each
+    set $A$ of natural numbers. These are continuum many propositions and the symmetries fix each of them,
+    so every set of $k$-tuples of them is the extension of an admitted relation. With the $p_{\{n\}}$
+    as numbers and all the $p_A$ as reals this is a real number structure.
+  full-continuum-everywhere: >-
+    For a set $S$ of natural numbers let $p_S$ be the property of properties of individuals that holds,
+    at every arrow to an object with infinitely many individuals, of those with exactly $n$ instances
+    for some $n$ in $S$, and at other arrows of nothing. Every finite set of individuals is the extension
+    of an admitted property, so at both objects the $p_S$ are continuum many. Each depends only on the
+    target and is fixed by the symmetries, so every set of $k$-tuples of them is the extension of an admitted
+    relation.
+  comparable-on-finite-sets-everywhere: >-
+    Every proposition is symmetric and finitely pinned. From $R$ there are only the identity and one arrow
+    to $W$. Let two arrows from $W$ have kinds $(k,t)$ and $(l,u)$, and let $N$ be a finite set of individuals.
+    Suppose first that $u\ge t$. Following the first arrow by one of kind $(l-k,s)$ gives the kind $(l,\max(t,s-k))$,
+    so the kind $(l,u)$ if $s=u+k$, which is allowed: $s\ge0$ and $s\ge k-l$ because $u\ge t\ge-k$ and
+    $u\ge-l$. Two arrows of one kind agree on $N$ up to a symmetry, since both keep the same marked individuals,
+    sending them to the same places, and send the rest one-to-one to unmarked ones in the same slots.
+    If $u<t$ exchange the two arrows.
+  full-actual-extensions: >-
+    The only arrow from $R$ to itself is the identity, and no symmetry acts there, so an entity at $R$
+    has an arbitrary extension at the identity.
+  movable-outputs-somewhere: >-
+    At $W$: exchange two individuals of $A_0$ outside the finite set that pins the relation down.
+  missed-entity-somewhere: >-
+    Take $W$ of the model for both $V$ and $W$, and $b=b_0$; $i$ has kind $(1,0)$ and $m$ kind $(-1,1)$,
+    and they can be chosen so that $m\circ i$ is the identity on a finite set $N$. The first property
+    omits $b_0$ after the arrows of kind $(k,t)$ with $k\ge1$, where $b_0$ is not the image of anything.
+    The second is that of not being the image of $b_0$, which at $m$ fails of $m(b_0)$.
+  pure-named-constant: Every relational constant denotes the top element of its type.
+  isolated-free-root: >-
+    There are no arrows back to the root, whose only loop is its identity. An entity at $R$ is an arbitrary
+    extension together with one symmetric extension at the arrow to $W$, which may be empty.
+  nonidentity-arrow: There is an arrow to another object.
+  haecceity-disjunctions-here: >-
+    $W$ is entered by one arrow, which its symmetries leave unchanged, so what it carries over from $R$
+    is symmetric and $h\cdot E$ is admitted.
+  union-closed-domains-here: >-
+    An entity at $R$ is any extension there with any symmetric extension at the one arrow to $W$; unions
+    of symmetric extensions are symmetric.
+  homogeneous-refinements: >-
+    Pins are finite, and contain a marked individual $b_n$ with $n$ large enough to fix the kind of the
+    arrow, on enlarging $N'$. Given $f$ of kind $(k,t)$, and $N$ and $Q$, choose $f'$ of the same kind,
+    agreeing with $f$ on $N$, that takes some member of the right set $A_n$ to each member of $Q$ not
+    already reached; let $N'$ consist of $N$, the individuals taken into $Q$, and $b_{t-1}$ and $b_t$,
+    which settle the kind. An arrow agreeing with $f'$ on $N'$ sends nothing else into $Q$ apart from
+    marked individuals sent to marked ones as $f'$ sends them, so on any finite set the two differ by
+    a permutation of each $A_n$ that fixes $Q$. From $R$ there is one arrow to $W$.
+  supported-extensions-in-agreeing-universes: >-
+    At $R$ every set of tuples is an actual extension. Take the universe itself at each object. At $W$
+    the group is that of the designated permutations, and the subgroups are those fixing finitely many
+    individuals: a set $E$ of tuples fixed by the permutations that fix each member of $N$ is the actual
+    extension of the entity whose extension is $gE$ at an arrow agreeing on $N$ with a designated permutation
+    $g$, and is empty at other arrows.
+  finitely-many-actual-individuals: $R$ has the single individual $c$.
+  finitely-many-actual-propositions: >-
+    A proposition at the evaluation object is given by its truth value there and one at the only arrow
+    to $W$, so there are four.
+  infinitely-many-individuals-somewhere: >-
+    $W$ has infinitely many individuals. The entity whose extension at every arrow is the set of properties
+    with finite actual extension at its target is symmetric and needs no pin.
+  nested-futures: >-
+    A proposition of $R$ has just two truth values, one at $R$ and one at $W$, whatever the arrows taken
+    there; and $R$ sees $W$.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - grz
+      - necessary-strong-actuality
+    fails:
+      - necessary-inextensible-comprehension-r
+    writeup: marked-tail-shifts-with-universal-exits
+    text: >-
+      *Grz.* Every arrow from $W$ to itself, preceded by the arrow from $R$, gives that same arrow. So
+      a proposition of $R$ has one truth value at $R$ and one throughout $W$. If $p$ is false at $R$,
+      then $p\to\Box p$ is true at $R$ and at every later world, so $\Box(p\to\Box p)$ is true and $p$
+      is false. This is what Grz requires. *Strong Actuality.* At $R$ the proposition true at the identity
+      alone is true, and after the arrow to $W$ it is impossible; so it is a strong atom. At $W$ let $w$
+      be true at the arrows of kind $(0,0)$ alone. It entails every truth, since each such arrow agrees
+      on any finite set with a symmetry. After an arrow of kind $(k,0)$ it is true at the arrows of kind
+      $(-k,k)$ alone, and any two of these agree on any finite set up to a symmetry, so it is still an
+      atom. After any other arrow it is impossible. *Necessary Inextensible Comprehension fails*, as Inextensible
+      Comprehension fails at $W$. Suppose $Y$ is inextensible and holds of all individuals of $W$. No
+      arrow that moves the slots up has $b_0$ as a value, so the property that holds at those arrows of
+      everything but $b_0$, and at all others of everything, necessarily holds of each individual. So
+      $Y$ entails it, and does not hold of $b_0$ at an arrow $f$ of kind $(1,0)$. The property that holds,
+      at each arrow $h$ from the target of $f$, of everything but $h(b_0)$ necessarily holds of each individual
+      other than $b_0$, arrows being one-to-one. So $Y$ entails it after $f$, and at $h\circ f$, with
+      $h$ of kind $(-1,1)$, $Y$ does not hold of $h(b_0)$. But $h\circ f$ has kind $(0,0)$, so it agrees
+      with a symmetry on a pin of $Y$, and there $Y$ holds of every individual.
+  - id: upper-truths
+    choice: free
+    writeup: marked-tail-shifts-with-universal-exits
+    holds:
+      - necessary-truth-implies-two-hat-necessity
+    text: >-
+      At $R$ every truth is ND-necessary: the proposition true at the identity alone cannot become true
+      again. At $W$ two arrows of the same kind agree on any finite set up to a symmetry. Let $w$ be true
+      at the arrows of kind $(0,0)$ alone; it is pinned down by $b_0$, being the proposition that $b_0$
+      is not moved, and it entails every truth $p$ of $W$. So $p$ is two-hat necessary if $w$ is ND-possible
+      only where $w$ is true, that is, if at every other arrow $f$ some truth $r$ is impossible wherever
+      $w$ is true again. If an arrow of kind $(k,t)$ can be followed by one making the kind $(0,0)$, then
+      $t=0$, so $k\ge0$. For $k>0$ let $r$ be true at the arrows of kind $(0,0)$ out of the target of
+      $f$. The arrow that makes $w$ true again moves every slot down by $k$ places, and so sends $b_0$
+      to an unmarked individual; after it $r$ is impossible. So $w$ is not ND-possible at $f$. This is
+      the argument of the write-up for the model with exits, which are not used in it.

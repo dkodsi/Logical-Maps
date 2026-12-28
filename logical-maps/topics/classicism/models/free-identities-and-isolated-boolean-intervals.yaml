@@ -1,0 +1,88 @@
+id: free-identities-and-isolated-boolean-intervals
+name: Free identities and isolated Boolean intervals
+group: exits-for-every-consistent-description
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Witnesses, recurrence and Boolean intervals in C,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A new construction with a single world, in which each entity has, besides its actual extension, extra
+  coordinates that decide what is necessary: one a term and the others from Boolean-valued models. The
+  terms give Maximalism (signature Σ), and the Boolean-valued models give Mathematical Possibilism. Possibility+
+  (pure) fails, since three individuals are treated alike by all the coordinates.
+definition: >-
+  There is one world of evaluation. The individuals are three distinguished ones and one for each individual
+  constant of Σ. An entity of relational type consists of an arbitrary actual extension and one *coordinate*
+  of each of the following kinds.
+
+
+  One coordinate is a term of the language of Σ, two terms counting as the same if C(Σ) proves them identical.
+  For each nontrivial complete Boolean algebra smaller than a certain strong limit cardinal, up to isomorphism,
+  there is another: an entity of the full model with one individual whose truth values are the members
+  of that algebra.
+
+
+  Actual truth is calculated from actual extensions, and the coordinates of a complex term from those
+  of its parts. In the first coordinate the three distinguished individuals are all represented by the
+  same new constant, and the others by their own constants. Two entities are identical if they have the
+  same actual extension and the same coordinates. So a proposition is necessary if it is true and each
+  of its coordinates is that of the tautology. The model is a model of C in the general sense, not literally
+  an [[action-model|action model]].
+
+
+  Each constant of Σ has itself as its first coordinate. Relational constants have the top element in
+  the others and any actual extension.
+sigma_scope: >-
+  Any set-sized Σ; both Distinctness schemas and Forcing Possibilism at every admitted carrier type.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - distinctness-signature-r
+      - forcing-possibilism
+    fails:
+      - possibility-plus-r
+    writeup: free-identities-and-isolated-boolean-intervals
+    text: >-
+      The free coordinate separates all unprovable closed identities, while a cardinal bound on the ordinal
+      benchmark permits the required Boolean intervals without preserving distinctness of arbitrary individual
+      parameters.
+  - id: isolated-root
+    choice: free
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - vanishing-actuality
+      - inextensible-comprehension-r
+    text: >-
+      Any actual extension may be combined with the bottom element in every coordinate. The proposition
+      that is actually true and has the bottom element in every coordinate entails every truth, and is
+      necessarily impossible or true, since in no coordinate is it possible; this gives Vanishing Actuality.
+      Given any relation, the entity with its actual extension, and $\bot$ in every coordinate, is coextensive
+      with it and is inextensible, since nothing has it in any coordinate.
+  - id: well-orders-at-the-root
+    choice: uses
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    holds:
+      - well-ordering-r
+    text: >-
+      An entity may have any set of tuples as its actual extension, with the bottom element in every coordinate.
+      Take a well-ordering of the domain of the type in question as the actual extension.
+meets:
+  full-actual-extensions: The actual extension is arbitrary, whatever the coordinates.

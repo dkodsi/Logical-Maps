@@ -1,0 +1,134 @@
+id: priorities-with-sentence-resets
+name: Priorities with sentence resets
+group: least-priority-wins
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Splitting atoms at a priority with resets, 25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Adds to the ultrafilter version of [[ordinal-priority-cofinite-full]] a reset for each sentence of the
+  signature, much as [[ordinal-resets]] does for the cofinite filter. Resets give Logical Necessity, and
+  the ultrafilter gives □Atomicity, alongside □Finite Weak Inextensibility and Modal Well-Ordering. Atoms
+  are self-atoms fails: a proposition true at just one priority is an atom, but once true it can be split.
+sigma_scope: any Σ
+definition: >-
+  There is one object and one individual. The moves are $H_{i,n}$, for $i<\omega_1$ (its *priority*) and
+  $n\in\mathbb N$ (its *column*), and a *reset* $K_a$ for each closed sentence $a$ of the signature. Worlds
+  are finite words in these moves, where a run of moves $H$ with no reset between them is replaced by
+  its first member of least priority. An entity of relational type is given by a *table*, an arbitrary
+  extension at each word, such that after each word $w$ there is a countable ordinal beyond which no move
+  $H_{i,n}$ changes the table as it continues from $w$. Two tables give the same entity if they agree
+  at every word of some tree that contains the empty word and, at each of its words, keeps every reset
+  and, for each $i$, the moves $H_{i,n}$ for $U$-almost all $n$, where $U$ is a fixed free ultrafilter
+  on $\mathbb N$. So something is necessary if it is true throughout such a tree. Evaluation is at the
+  empty word. This is a [[large-set-model|large-set model]], not literally an [[action-model|action model]]:
+  a single $H_{i,n}$ acts on tables, but not on entities. For each sentence that some interpretation of
+  the constants makes true, one such interpretation is chosen. Before any reset a constant has a fixed
+  default extension; after a first reset $K_a$ it behaves as the interpretation chosen for $a$ says ([[gluing|glued
+  constants]]).
+meets:
+  one-individual: There is a single individual, fixed by every move.
+  truths-with-lasting-guards-everywhere: >-
+    Let $p$ be true. By the condition on tables there is a countable ordinal $\beta$ beyond which no move
+    $H_{i,n}$ changes $p$. Let $q$ be true at the empty word and at the moves $H_{i,n}$ with $i>\beta$,
+    and false at every other word. It satisfies the same condition and entails $p$. A run of moves $H$
+    reduces to its first of least priority, and nothing undoes a reset, so once $q$ is false it stays
+    false. There is one object.
+  omission-after-fresh-moves: >-
+    Lower priority, with $X$ omitting $b_n$ after the $n$th move of a single priority above all the bounds
+    involved. The omission is made only before any reset, and $X$ is full after one; after a word that
+    begins with a reset, a tuple meets no omission.
+  countable-family-without-join: >-
+    Fix a sentence $a$. Let $p_k$ be true exactly at the words that begin with a run whose effect is that
+    of some $H_{0,n}$ and contain exactly $k+1$ resets, all of them $K_a$; moves $H_{i,m}$ made after
+    the first reset are ignored, as they must be from some countable ordinal on. Let $z$ be entailed by
+    every $p_k$. For each $n$ let $k(n)$ be the greatest $k\le n$ such that, beyond the entrance numbered
+    $n$, $z$ is true wherever $p_0,\dots,p_k$ are, as the model compares tables (if there is none, let
+    $r$ be false there); $k(n)$ exceeds any given number for almost all $n$. Let $r$ be true, beyond the
+    entrance numbered $n$, exactly where $p_{k(n)}$ is. Then $r$ is compatible with $z$, being true after
+    almost every entrance only where $z$ is, and incompatible with each $p_k$, since $k(n)\ne k$ for almost
+    all $n$. Here the entrance numbered $n$ is $H_{0,n}$. Any set of tuples may be the actual extension
+    of an admitted entity here, so the property and the pairing with numerals are in the domain.
+  split-proposition: The proposition that there have been an even number of resets.
+  truth-regained-after-losses: >-
+    Take $p$ to say that there have been an even number of resets. After one more reset the truth that
+    there had been no more than there were is lost for good, and after another $p$ is true again.
+arguments:
+  - id: priority
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-finite-weak-inextensibility-r
+      - modal-well-ordering-r
+      - logical-necessity-r
+    writeup: priorities-with-sentence-resets
+    text: >-
+      The two-priority test uses only the initial block. The first reset can prescribe arbitrary interpretations
+      for a sentence.
+  - id: columns
+    choice: uses
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    date: '2026-12-25'
+    holds:
+      - necessary-atomicity-r
+    fails:
+      - atoms-are-self-atoms-t
+      - atomlessness
+    writeup: priorities-with-sentence-resets
+    text: >-
+      A singleton row or an atom beyond a reset lifts through a single priority. If both are impossible
+      the table is zero on a broad tree.
+  - id: parity-of-resets
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - mckinsey
+      - grz
+      - irrecoverability
+    text: >-
+      Let $p$ be true at a word just when the number of resets in it is even. No move $H_{i,n}$ affects
+      it, so it is given by an admitted table, and a reset always reverses its truth value. A necessary
+      truth is true throughout some tree that keeps every reset. So $p$ is necessarily possible but nowhere
+      necessary, and the McKinsey axiom fails. Wherever $p$ is true, one reset makes it false and a second
+      makes it true again, so it is never necessarily impossible if false, and the Grzegorczyk axiom fails.
+      And at any world where $p$ is true let $q$ be the proposition that no reset has occurred since.
+      It is true, and after two resets $p$ is true again while $q$ is impossible. So Irrecoverability
+      fails for $p$.
+  - id: counting-resets
+    by: Claude Opus 5.6 (Anthropic), prompted by Cian Dorr
+    date: '2026-12-26'
+    choice: free
+    fails:
+      - countable-boolean-completeness-t
+    text: >-
+      For each natural number $k$ let $c_k$ be true at a word just when it begins with a run of moves
+      $H$ whose winner has priority $0$ and contains exactly $k+1$ resets. This is an admitted table:
+      a move $H_{i,n}$ with $i>0$ does not change it at the empty word, and once a reset has occurred,
+      or a move of priority $0$ has been made, no move $H_{i,n}$ changes it. Every set of propositions
+      is the extension of a property here, and every relation between propositions is available, so the
+      property of being one of the $c_k$ is countable.
+
+
+      Let $Z$ be an upper bound of the $c_k$. For each $k$, for $U$-almost all $n$, $Z$ is still entailed
+      by $c_k$ after the move $H_{0,n}$. When this holds for $k=0$, let $k(n)$ be the largest $k\le n$
+      such that after $H_{0,n}$ all of $c_0,\dots,c_k$ entail $Z$. For each $m$, $k(n)>m$ for $U$-almost
+      all $n$. Let $Z'$ be like $Z$, except that it is false at the words that begin with a run won by
+      $H_{0,n}$ and contain exactly $k(n)+1$ resets. This is an admitted table. For each $m$ it differs
+      from $Z$ on the worlds where $c_m$ is true only after $U$-few of the moves $H_{0,n}$, so $c_m$ entails
+      it. So $Z'$ is an upper bound. But for $U$-almost all $n$ it is false after $H_{0,n}$ at worlds
+      where $c_{k(n)}$, and so $Z$, is true. Hence $Z$ does not entail $Z'$, and is not a least upper
+      bound.

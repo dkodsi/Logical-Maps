@@ -1,0 +1,43 @@
+id: least-priority-wins
+name: Of several moves, the one of least priority counts
+about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]]. A relation is given by a table, compared with others only at almost all of the moves that carry a [[forecasts|priority]].
+
+
+  At some object of each of these models the arrows are made up of moves that carry a *priority*, taken
+  from an ordered set, and a *column*, a natural number. When several moves are made one after another,
+  the first of those that have least priority decides the result. A relation is given by a table, which
+  says what extension it has after each move. It is unaffected by moves above some priority, and two tables
+  give the same relation when, for each priority separately, they agree in almost all columns, in the
+  sense of the cofinite filter or of an ultrafilter. So a single move acts on tables but not on relations.
+
+
+  This is a way of challenging an infinite relation one tuple at a time. Given infinitely many tuples,
+  choose a priority above everything used to describe them, and let a property omit the $n$-th tuple after
+  the move in column $n$. Any fixed tuple meets its omission in at most one column, so it necessarily
+  has the property, although after every one of these moves some tuple lacks it. So at such an object
+  no infinite relation is weakly inextensible.
+
+
+  [[ordinal-priority-cofinite-full]] is the simplest: its priorities are the countable ordinals. In [[homogeneous-priority-tables]]
+  the priorities are densely ordered and tables must respect their symmetries, which gives □Boolean Completeness
+  (type t); some of its versions have exits to other models. [[homogeneous-cantor-priorities]] adds a
+  point of the Cantor space to each move, so that there are no atoms. [[return-from-homogeneous-priorities]] and
+  [[exact-entrance-to-homogeneous-priorities]] put other worlds in front of homogeneous priorities, with
+  arrows there and back. [[ranked-ultrafilter-cuts-with-a-finite-sink]] gives well-ordered priorities
+  a second object to return to, and a sink. In [[priorities-with-sentence-resets]] a further kind of move
+  starts a new run of priorities, which allows Logical Necessity. In [[ordered-defect-many]] and [[ordered-cuts-with-paired-special-classes]]
+  the priorities are levels at which labels stand: a move is a map that respects the labels below its
+  level and keeps only finitely many of the others.
+parameters: {}
+order:
+  - ordinal-priority-cofinite-full
+  - homogeneous-priority-tables
+  - homogeneous-cantor-priorities
+  - return-from-homogeneous-priorities
+  - exact-entrance-to-homogeneous-priorities
+  - ranked-ultrafilter-cuts-with-a-finite-sink
+  - priorities-with-sentence-resets
+  - ordered-defect-many
+  - ordered-cuts-with-paired-special-classes
+arguments: []

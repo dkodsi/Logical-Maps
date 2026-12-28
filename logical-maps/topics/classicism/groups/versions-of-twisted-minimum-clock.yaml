@@ -1,0 +1,19 @@
+id: versions-of-twisted-minimum-clock
+name: A clock that can be stopped, with and without a root
+about: >-
+  The arrows of the basic model stop a clock at some time, and compose by taking the earlier time.
+  Individuals and relations are sequences, eventually constant, with a term for each time; stopping
+  the clock at a time repeats the term for that time ever after. The symmetries, which are not arrows,
+  are sequences too, so stopping the clock also changes how they act.
+
+
+  The first version is the clock alone, where [[transversal-r]] and [[relational-choice-r]] fail. The
+  other two put a [[roots-and-entrances|root]] in front of it, with a single entrance that no later
+  arrow changes. An entity of the root may be carried to any sequence that is constant (the free
+  entrance), or only to one that is also unchanged by all the symmetries (the invariant entrance). In
+  both, [[transversal-choice-r]] holds at the root but not necessarily; with the invariant entrance
+  [[boolean-completeness-r]] holds as well, and [[intensional-choice-r]] fails.
+parameters: {}
+order:
+  - twisted-minimum-clock
+arguments: []

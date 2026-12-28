@@ -1,0 +1,82 @@
+id: free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet
+name: Free substitutions with a fixed entrance and a Stone alphabet
+group: locally-constant-families
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 25 December 2026
+  date: '2026-12-25'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Intensional selection at free and split entrances,
+    25 December 2026.
+source_names:
+  - Astra via Kodsi, 25 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  Combines the free-word construction of [[full-free-monoid-glued-constants]] with the locally constant
+  Stone families of [[stone-terminal-root]], in a model with one object. The two parts are designed to
+  give Logical Necessity and Forcing Possibilism respectively. The letters $s$ and $a$ add failure of
+  Intensional Choice: a selection made after $a$ must be fixed by $s$, which exchanges the candidates.
+sigma_scope: any set-sized Σ
+definition: >-
+  There is one object, with infinitely many individuals. Its arrows are the words in these letters: $s$,
+  with $ss=1$; $a$, with $sa=a$; one letter for each point of the Stone space of a product of complete
+  Boolean algebras, representing all those below a chosen cardinal; and letters $b_{j,d}$, where $d$ is
+  any map of individuals to individuals and $j$ any of a sufficiently large set of indices. There are
+  no other identifications of words. The letter $b_{j,d}$ acts on individuals by $d$ and the rest leave
+  them fixed. A relation is any assignment of extensions to words satisfying two conditions: following
+  a word by $s$ transports the extension along $s$, a [[symmetry-constraint|symmetry constraint]]; and
+  for each word, the transport along that word followed by a letter of the Stone space is a locally constant
+  function of the point. The constants of Σ are [[gluing|glued]]: their extensions at words beginning
+  with the various $b_{j,d}$ realize the possibilities required by Logical Necessity.
+meets:
+  one-object-action-model: The arrows are the words in the letters, all from the one object to itself.
+  extensionally-full: >-
+    At every object the actual extension of an entity is unrestricted; only its extensions at other arrows
+    are constrained.
+  infinitely-many-individuals-everywhere: There are infinitely many at the one object.
+  infinitely-many-propositions-everywhere: >-
+    For each letter $b=b_{j,d}$ the proposition true just at the words $b$ and $sb$; there are infinitely
+    many such letters.
+  invariant-codomain-intensions: >-
+    There is one object, and an assignment that is constant and invariant under $s$ is admitted.
+  disjoint-persistent-propositions: The words whose first step is one free letter, and those whose first
+    step is another.
+  recurrent-proposition: The words with an even number of occurrences of a given free letter.
+  split-proposition: The words with an even number of occurrences of a given letter $b_{j,d}$.
+  full-actual-extensions-everywhere: >-
+    There is one object. For any set $E$ of tuples, the assignment with extension $E$ at the empty word,
+    $s\cdot E$ at the word $s$, and the empty set at every other word respects both conditions.
+  countable-family-without-join: >-
+    Let $C_0,C_1,\dots$ be infinitely many pairwise disjoint nonempty clopen subsets of the Stone space
+    and $b_0,b_1,\dots$ distinct letters among the $b_{j,d}$. Let $p_i$ be true at the words consisting
+    of the letter for a point of $C_i$, then $b_i$, then possibly $s$. Let $z$ be entailed by every $p_i$.
+    The transport of $z$ along the letter for a point is a locally constant function of the point, so
+    it has only finitely many values; so for some distinct $i,j$ it has the same value at some point of
+    $C_i$ and some point of $C_j$. So $z$ is true at the letter for some point $x$ of $C_j$ followed by
+    $b_i$, and at the same words for all points in a clopen set $C\subseteq C_j$ containing $x$. Let $r$
+    be true at the words consisting of the letter for a point of $C$, then $b_i$, then possibly $s$. It
+    is incompatible with $p_j$, whose words continue with $b_j$, and with the others. Any set of tuples
+    may be the actual extension of an admitted entity here, so the property and the pairing with numerals
+    are in the domain.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - forcing-possibilism
+      - logical-necessity-r
+      - necessary-axiom-of-infinity-e
+    fails:
+      - necessary-intensional-choice-r
+    writeup: free-substitutions-with-a-fixed-entrance-and-a-stone-alphabet
+    text: >-
+      Free cones realize the matching-constant schema, Stone letters provide the required Boolean intervals,
+      and an entrance fixed by the involution prevents intensional selection.

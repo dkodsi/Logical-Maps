@@ -1,0 +1,111 @@
+id: asymmetric-support-retraction
+name: Retraction with asymmetric support
+group: forks-and-split-returns
+settings: {}
+certificate:
+  source_id: misc
+  produced_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  recorded_by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  checked_by:
+    - >-
+      GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, independent mathematical review, 24 December 2026
+  date: '2026-12-24'
+sources:
+  - >-
+    GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, Classifying current truth and transferring scalar
+    atomicity, 24 December 2026.
+source_names:
+  - Astra via Kodsi, 24 Dec
+references:
+  - paper: bacon-dorr-classicism
+    role: background
+    locator: §1.3, the definition of C
+purpose: >-
+  A two-object model with one retraction (compare [[full-two-object-retract]]) in which finite support
+  is required of what is said at the first object but not at the second. Rigid Comprehension, Gallin Extensional
+  Comprehension, □Boolean Completeness (type t) and Atomicity (type t) hold at the evaluation point, while
+  Atomicity fails for properties of individuals and □Rigid Comprehension fails.
+sigma_scope: any Σ
+definition: >-
+  The objects are $R$ and $T$, with arrows $h:R\to T$ and $j:T\to R$ such that $j\circ h=1_R$. The only
+  individual at $R$ is $0$. The individuals at $T$ are $0$ and the infinite subsets of $\mathbb N$ whose
+  complements are infinite; $h$ sends $0$ to $0$ and $j$ sends everything to $0$. Permutations of $\mathbb
+  N$ act on the individuals at $T$ and so on entities of every type. An intension at $R$, which has an
+  extension at $1_R$ and one at $h$, is admitted when it has finite [[external-support|support]]: some
+  finite set of numbers is such that every permutation fixing each of them fixes both extensions. An intension
+  at $T$ is admitted when its transport along $j$ is admitted at $R$; its actual extension is arbitrary.
+  Evaluation is at $1_R$. Individual constants denote $0$ and relational constants the intension that
+  is true everywhere.
+meets:
+  finitely-many-individuals-somewhere: $R$ has one individual.
+  infinitely-many-individuals-eventually-everywhere: $T$ can be reached from both objects, and has infinitely
+    many individuals.
+  finite-extension-properties-everywhere: >-
+    At $R$ the property that holds, at every arrow, of just those properties whose extension is finite
+    is fixed by every permutation of $\mathbb N$, and the property of being a given entity has the support
+    of that entity. At $T$ actual extensions are unrestricted.
+  identity-singletons: >-
+    $\{1_R\}$ is fixed by every permutation of $\mathbb N$. At $T$ actual extensions are unrestricted,
+    and $\{1_T\}$ has the transport $\bot$ along $j$.
+  finitely-many-propositions: There are two arrows out of $R$, and so four propositions.
+  finitely-many-propositions-somewhere: There are two arrows out of $R$, and so four propositions.
+  finitely-many-propositions-everywhere: >-
+    There are two arrows out of $R$ and three out of $T$, so $R$ has four propositions and $T$ at most
+    eight.
+  boundedly-many-propositions: >-
+    There are two arrows out of $R$ and three out of $T$, so $R$ has four propositions and $T$ at most
+    eight.
+  nonidentity-arrow: $h$.
+  returning-arrow: $h$, since $j\circ h=1_R$.
+  noninvertible-retracted-arrow: $h$, since $j\circ h=1_R$ but $h\circ j\ne1_T$.
+  retractions: $j\circ h=1_R$.
+  unique-retractions-everywhere: >-
+    The left inverse of $h$ is $j$, the only arrow from $T$ to $R$; and $j$ and $h\circ j$ have none.
+  directed-arrows: The arrows out of $R$ are $1_R$ and $h$, and each follows the other.
+  comparable-arrows: The arrows out of $R$ are $1_R$ and $h$, and each follows the other.
+  directed-arrows-everywhere: >-
+    From $R$ there are $1_R$ and $h$, each of which follows the other. From $T$ there are $1_T$ and, after
+    it, $j$ and $h\circ j$, each of which follows the other.
+  comparable-arrows-everywhere: >-
+    From $R$ there are $1_R$ and $h$, each of which follows the other. From $T$ there are $1_T$ and, after
+    it, $j$ and $h\circ j$, each of which follows the other.
+  recurrent-proposition: '$\{1_R\}$: go along $h$ and return by $j$.'
+  split-proposition: '$\{1_R\}$: after either arrow one can return to $1_R$, and then go along $h$.'
+  split-proposition-somewhere: $\{1_R\}$ at $R$.
+  trivial-isomorphisms-everywhere: $j\circ h=1_R$, but $h\circ j\neq1_T$.
+  movable-outputs: >-
+    Let the finite set $J$ of numbers support $S$ and exchange two numbers $m,n$ outside it. This moves
+    the property at $R$ that is empty at $1_R$ and holds, at $h$, of the individuals containing $m$ to
+    the same property for $n$.
+  pure-named-constant: >-
+    Every relational constant denotes the universal relation of its type, which is the top element.
+  arrows-back-fixing-names: $j\circ h=1_R$, and every arrow from $R$ to $T$ is $h$.
+  supported-extensions-in-agreeing-universes: >-
+    Take the universe itself at each object. At $T$ every set of tuples is an actual extension. At $R$
+    the group is that of the permutations of $\mathbb N$, with the subgroups fixing finitely many numbers,
+    and a set of tuples with such a support is the actual extension of the intension that is empty at
+    $h$.
+  finitely-many-actual-individuals: The only individual at $R$ is $0$.
+  infinitely-many-individuals-somewhere: >-
+    At $T$ the individuals include all infinite subsets of $\mathbb N$ with infinite complements, and
+    every set of tuples is an actual extension.
+  real-number-structures-come-and-go: >-
+    The type is $e$. At $T$ the individuals include all infinite subsets of $\mathbb N$ with infinite
+    complements, continuum many, and every set of tuples is an actual extension, so some of them make
+    up a real number structure. At $R$ there is one individual.
+  finitely-many-actual-propositions: There are two arrows out of $R$, and so four propositions.
+arguments:
+  - id: construction
+    choice: uses
+    holds:
+      - necessary-boolean-completeness-t
+      - rigid-comprehension-r
+      - gallin-extensional-comprehension-r
+      - atomicity-t
+    fails:
+      - atomicity-r
+      - necessary-rigid-comprehension-r
+    writeup: plenitude-and-necessary-rigid-comprehension-imply-scalar-atomicity
+    text: >-
+      The construction verifies □Boolean Completeness (type t), Rigid Comprehension, Gallin Extensional
+      Comprehension, Atomicity (type t). It refutes Atomicity, □Rigid Comprehension.

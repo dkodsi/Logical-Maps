@@ -1,0 +1,67 @@
+id: priority-models-with-an-exit
+name: Least priority wins, with exits to other models
+about: >-
+  These are [[large-set-model|large-set models]], not literally [[action-model|action models]]. They are models with [[forecasts|priorities]], to which an arrow into another model has been added.
+
+
+  At one object the arrows carry a *priority* and a *column*, and of several made one after another only
+  the first one of least priority decides the column, as in [[least-priority-wins]]. Since relations are
+  compared only in almost all columns, a property can omit the members of an infinite relation one at
+  a time, and Finite Weak Inextensibility holds at this object, where every model of the group is evaluated.
+  What the group adds is an *exit*: an arrow into another model, any of whose entities (or any of a restricted
+  kind) can be combined with what a relation does at the first object. So a pure principle that fails
+  in the other model is not necessary here, even if the priorities make it true.
+
+
+  In [[priority-handoff]] the exit leads to one of several models in which some law that the priorities
+  enforce fails, or there are several exits. In [[shrinking-priorities]] it leads to a copy of the first
+  object with only one individual, so that the Axiom of Infinity (type e) holds without □Potential Infinity
+  (type e). In [[ordinal-join-fixed-ch]], [[homogeneous-classical-exit]] and [[constant-projection-discrete]]
+  it leads to a model built inside another model of set theory; which of arithmetic, analysis and the
+  continuum hypothesis are necessary depends on how the two universes of sets compare. [[homogeneous-priority-tables-with-maximalist-exits]]
+  has an exit to a Henkin model for each formula that has to be possible, and labels that defeat choice
+  principles. [[priority-exits]] adds infinitely many finite sinks to two objects that see each other
+  and disagree about arithmetic.
+
+
+  [[priority-profiles-maximalist-exit]] has three objects, and is built to separate 5-necessity, two-hat
+  necessity and ND-necessity. There an entity carries *extra data* that no arrow changes. In some versions
+  these are its components at exits; in others they are closed terms, which give Possibility+, or there
+  are none.
+
+
+  In [[cantor-fork]], a version of [[homogeneous-cantor-priorities]], the exit leads to a small finite diagram that forks, and
+  the component there may vary from one part of a Cantor space to another. So there are no atoms at the evaluation
+  point, although there are later, some of which are divided where they are true.
+
+
+  In [[cluster-exit-ultra]] the exit leads to a countable model whose arrows form a group and which
+  is wrong about an arithmetical statement of consistency, and only countably many priorities matter
+  to any one entity.
+definition: >-
+  The model is evaluated at its *main object*. Some of the arrows from this object to itself, the *moves*,
+  carry a *priority* $i$, taken from an ordered set, and a *column* $n\in\mathbb N$. A composite has the
+  priority and the column of the first of its moves that has least priority. An entity of relational type
+  has a table, which assigns to each arrow from the main object to itself a set of tuples of entities,
+  its extension there; the set at the identity is the actual extension, and above some bound the priority
+  and column make no difference. Two tables count as the same when they agree at the arrows that are not
+  moves and, for each priority separately, in almost all columns, in a sense of "almost all" given below.
+  So a single move acts on tables but not on entities, and this is not literally an [[action-model|action
+  model]].
+
+
+  An *exit* is an arrow from the main object into another model. Where there is one, an entity has beside
+  its table a component there, which the moves do not change.
+parameters: {}
+order:
+  - shrinking-priorities
+  - homogeneous-classical-exit
+  - priority-handoff
+  - constant-projection-discrete
+  - homogeneous-priority-tables-with-maximalist-exits
+  - cantor-fork
+  - ordinal-join-fixed-ch
+  - cluster-exit-ultra
+  - priority-exits
+  - priority-profiles-maximalist-exit
+arguments: []

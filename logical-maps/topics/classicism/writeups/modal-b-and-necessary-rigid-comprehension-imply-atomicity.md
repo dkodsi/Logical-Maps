@@ -100,9 +100,9 @@ transport, for the last application to $u\to H\ne D$. Thus the
 still falls under the theorem.
 
 Each of the three stated premises matters. The
-Cantor loops omit B.
+[[cantor-loops-with-a-full-terminal-action|Cantor loops]] omit B.
 The [[counted-random-graph-returns-construction-auxiliary|random graph with a marker]] omits
 local Rigid Comprehension. The
-retraction with asymmetric support omits
+[[asymmetric-support-retraction|retraction with asymmetric support]] omits
 necessary Boolean Completeness. Each satisfies the other two and fails
 Atomicity.
