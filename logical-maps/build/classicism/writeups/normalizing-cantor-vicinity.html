@@ -1,0 +1,657 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two nonselection models over a Maximalist point</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Two nonselection models over a Maximalist point</h1></header><p>Use the public model <a
+href="partial-class-isomorphisms-with-atomless-maximalist-exits.html">Partial
+class isomorphisms with a Cantor family of pinned-substitution
+entrances</a>. Write <span class="math inline">N</span> for its
+intensional algebra with evaluation, including the interpretations of
+the fixed signature. We use its signature Possibility+ and its
+individual domain. An algebra coordinate below always specifies a whole
+entity, not merely its current extension.</p>
+<h2 id="isolated-enlargement-coordinates">Isolated enlargement
+coordinates</h2>
+<p>First prepend a single isolated point to <span
+class="math inline">N</span>. Keep its individuals; at each relational
+type take an arbitrary extension on the new argument domains and an
+independent entity of the corresponding type of <span
+class="math inline">N</span>. Application, abstraction and
+quantification use the full current domains at the isolated point and
+the old operations at the projection. Equality here is literal equality,
+and at the projection is old equality. Necessary coextension is
+consequently equality. Boolean operations are componentwise. This is the
+one-point absorbing-projection construction, with no nonidentity core
+transports. Give relational names empty current extensions and their
+specified projections.</p>
+<p>Call this evaluated algebra <span class="math inline">M_0</span>. It
+has a proposition <span class="math inline">a</span> with true current
+value and bottom projection. Thus <span class="math inline">a</span> is
+true and <span class="math inline">a\le q</span> for every currently
+true <span class="math inline">q</span>. This isolation property will be
+important even for identities that are only contingently false.</p>
+<p>Let <span class="math inline">M_{j+1}</span> be a nonprincipal
+ultrapower of <span class="math inline">M_j</span> over the natural
+numbers, with diagonal embedding <span class="math inline">d_j</span>.
+Take the many-sorted structure including evaluation, <span
+class="math inline">a</span>, and the operations interpreting terms with
+parameters. Write <span class="math inline">d_{kl}</span> for the
+composite embeddings. Elementarity preserves isolation and the
+interpretation laws. In particular, if a relation in <span
+class="math inline">M_j</span> has infinitely many current tuples, its
+diagonal image contains a current tuple outside the diagonal range, by
+taking a sequence of distinct tuples.</p>
+<h2 id="disjoint-blocks-and-marked-paths">Disjoint blocks and marked
+paths</h2>
+<p>Partition a countable site set <span class="math inline">I</span>
+into countably many infinite classes. An arrow <span
+class="math inline">s</span> consists of pairwise disjoint finite blocks
+<span class="math inline">B_s(i)</span>, possibly empty, and a partial
+injection <span class="math inline">m_s</span> with <span
+class="math inline">m_s(i)\in B_s(i)</span> whenever defined. A
+permutation of classes carries each input class to the class containing
+its output blocks. Require the main range to be cofinite in each output
+class. A block may be nonempty with no main site.</p>
+<p>Composition is</p>
+<p><span class="math display">B_{hs}(i)=\bigcup_{j\in
+B_s(i)}B_h(j),\qquad m_{hs}=m_h\circ m_s.</span></p>
+<p>In particular, death of a main path does not discard surviving
+secondary paths. Both laws are associative, and the composite main range
+is cofinite classwise: beyond the omissions of <span
+class="math inline">m_h</span>, only images of the finitely many
+omissions of <span class="math inline">m_s</span> in the relevant class
+can be missing. The identity has marked singleton blocks. Use the class
+automorphisms as units.</p>
+<p>At every finite injective string <span class="math inline">v</span>
+of sites, including the empty string, assign a coordinate in <span
+class="math inline">M_{|v|}</span>. A section with finite pin <span
+class="math inline">A</span> satisfies</p>
+<p><span class="math display">b_v=d_{k,|v|}b_{v|k},</span></p>
+<p>where <span class="math inline">k</span> is the greatest length of an
+initial segment contained in <span class="math inline">A</span>.
+Individuals are the individuals of <span class="math inline">M_0</span>
+with default diagonal sections, fixed by the arrows.</p>
+<p>Inductively, a relation consists of such a section and a table of
+extensions <span class="math inline">E_s</span> on the constructed
+argument domains. Require a common finite pin <span
+class="math inline">A</span>: the table depends only on the blocks and
+markings on <span class="math inline">A</span>, and <span
+class="math inline">E_{us}=uE_s</span> for every unit <span
+class="math inline">u</span>, acting componentwise on arguments. The two
+coordinates are otherwise independent.</p>
+<p>Transport by <span class="math inline">s</span> shifts the table to
+<span class="math inline">h\mapsto E_{hs}</span>. At string <span
+class="math inline">v</span> pull back the longest initial segment in
+the range of <span class="math inline">m_s</span> by its inverse, read
+the section at that string, and embed to depth <span
+class="math inline">|v|</span>. This transport composes, since inverse
+main paths stop at their first failure. A new pin is <span
+class="math inline">\bigcup_{i\in A}B_s(i)</span>. Indeed, the section
+needs only the initial segment with inverse values in <span
+class="math inline">A</span>, since subsequent values are default. Thus
+agreement of arrows on a pin gives equality of transported entities, not
+just current coextension.</p>
+<p>Here are the interpretation checks. At arrow <span
+class="math inline">s</span> an abstraction has the extension obtained
+by evaluating its matrix on all current arguments with the parameters
+transported by <span class="math inline">s</span>. At <span
+class="math inline">v</span> use the corresponding abstraction of <span
+class="math inline">M_{|v|}</span> on the parameter sections. The union
+of the parameter pins works: the preceding transport observation gives
+table dependence, change of variables by units gives equivariance, and
+elementarity gives the default rule. These checks apply also to
+quantification over the entire respective domains. Application reads the
+table or uses coordinate application; partial application uses the
+transported supplied arguments in each remaining table. Identity at
+<span class="math inline">s</span> is equality of transported entities
+and at <span class="math inline">v</span> is coordinate identity. These
+clauses commute with transport, including stopped main paths, by
+elementarity. Necessary coextension detects exactly equality of all
+table entries and all coordinate entities. Boolean order is inclusion at
+all arrows and coordinate order at every string. This verifies the
+action-profile interpretation of C without requiring surjective
+transports. Relational names have empty core tables and default sections
+from <span class="math inline">M_0</span>; individual names retain their
+values.</p>
+<p>Evaluate at the identity. The empty-string projection followed by the
+projection to <span class="math inline">N</span> preserves the named
+interpretations and individual parameters. Hence every required pure
+possibility is nonbottom. Further, if a closed signature identity is not
+provable, its negation is consistent and is possible in <span
+class="math inline">N</span> by signature Possibility+. The two old
+entities differ, so their new entities differ literally. This proves
+both maximalist assertions.</p>
+<h2 id="common-pins-and-finite-images">Common pins and finite
+images</h2>
+<p>We use the disjointness test for weak inextensibility: a test
+necessarily missing each present tuple cannot possibly overlap the
+relation. Weak persistence gives necessary membership of each present
+tuple. For the converse rigidity checks below we use exact image tables
+and finite disjunctions of tuple identities. Such descriptions give
+persistence and the full inextensibility test: any test holding
+necessarily of every present tuple holds throughout the relation, by
+image inclusion at arrows and finite disjunction elimination at
+coordinates. The argument also works with a propositional bound on the
+test, by adjoining its negation to the test. The descriptions will
+persist under transport.</p>
+<p>Let <span class="math inline">F</span> be weakly inextensible, pinned
+by <span class="math inline">A</span>, with present extension <span
+class="math inline">D</span>. <strong>Every component of every tuple of
+<span class="math inline">D</span> has pin <span
+class="math inline">A</span>.</strong> To see this, take sites <span
+class="math inline">i,j</span> of one class outside <span
+class="math inline">A</span>. Choose an arrow fixing <span
+class="math inline">A</span> in marked singleton blocks, with <span
+class="math inline">i,j</span> secondary sites of one block at a fresh
+input <span class="math inline">b</span>. Complete the main map by a
+classwise bijection onto the complement of <span
+class="math inline">\{i,j\}</span> respecting the prescribed fixed
+sites. At this arrow <span class="math inline">F</span> is
+unchanged.</p>
+<p>Use the test with bottom section whose table at <span
+class="math inline">s</span> detects tuples moved by some interchange of
+two secondary sites of <span class="math inline">B_s(b)</span>. It is
+equivariant and pinned by <span class="math inline">b</span>. Every
+transported tuple misses it, since each such interchange fixes <span
+class="math inline">s</span> by left composition. Thus no tuple in <span
+class="math inline">D</span> is moved by the interchange of <span
+class="math inline">i,j</span>.</p>
+<p>For a component with pin <span class="math inline">B</span>, these
+interchanges supply a second pin <span class="math inline">B&#39;</span>
+disjoint from <span class="math inline">B</span> outside <span
+class="math inline">A</span>. Two pins can be intersected: for tables,
+given arrows agreeing on the intersection, compare each with an arrow
+agreeing on <span class="math inline">B</span> and killing <span
+class="math inline">B&#39;\setminus B</span>. The intermediate arrows
+agree on <span class="math inline">B&#39;</span>. These finite
+prescriptions extend by completing the main maps classwise; if the
+intersection does not constrain a class permutation, the killed blocks
+impose no constraint on it. For sections the two default rules give the
+intersection rule directly. Enlarging the resulting pin to <span
+class="math inline">A</span> proves the claim.</p>
+<p>Suppose now that <span class="math inline">F</span> is also weakly
+persistent. Write <span class="math inline">D_v</span> for the set of
+coordinate images of <span class="math inline">D</span>. Each belongs to
+the current extension of <span class="math inline">F_v</span>.
+<strong>Each <span class="math inline">D_v</span> is finite.</strong>
+Otherwise choose <span class="math inline">i</span> outside <span
+class="math inline">A</span> and <span class="math inline">v</span>, and
+put <span class="math inline">k=|v|</span>. At <span
+class="math inline">vi</span> the relation is <span
+class="math inline">d_kF_v</span>, and all images of present tuples are
+diagonal by the common-pin result. Choose a nondiagonal tuple <span
+class="math inline">z</span> in the current extension of <span
+class="math inline">d_kF_v</span>. Use at <span
+class="math inline">vi</span> the test</p>
+<p><span class="math display">a\land(\bar x=z),</span></p>
+<p>with <span class="math inline">a</span> the isolating proposition of
+<span class="math inline">M_{k+1}</span>. It necessarily misses every
+diagonal tuple: the inequality to each such tuple is currently true,
+hence entailed by <span class="math inline">a</span>. Give the test
+empty core tables, bottom outside the subtree of <span
+class="math inline">vi</span>, and default embeddings below <span
+class="math inline">vi</span>. This is admitted with the sites of <span
+class="math inline">vi</span> as pin. Below <span
+class="math inline">vi</span> the present tuples continue diagonally, so
+elementarity preserves the necessary exclusions. The test nevertheless
+overlaps <span class="math inline">F</span> at <span
+class="math inline">vi</span>, contradicting weak inextensibility. The
+coordinate quantifier here ranges over all tuples of the enlargement,
+not just images of core tuples.</p>
+<h2 id="lifting-subfamilies-and-taking-powers">Lifting subfamilies and
+taking powers</h2>
+<p>For any <span class="math inline">B\subseteq D</span> form <span
+class="math inline">J(B)</span> with table <span
+class="math inline">sB</span> at <span class="math inline">s</span> and
+section</p>
+<p><span class="math display">J(B)_v=\bigvee_{z\in B_v}(\bar
+x=z).</span></p>
+<p>The common pin gives table dependence and equivariance; finiteness
+gives actual coordinate entities, and the default rule follows by
+embedding the finite disjunctions. Transport gives <span
+class="math inline">sJ(B)=J(sB)</span> by the section pullback law. Thus
+these are rigid by the image and finite-disjunction checks above,
+including after transport. We have <span
+class="math inline">F=J(D)</span>: persistence gives one inclusion, and
+the complement of <span class="math inline">J(D)</span> is a necessarily
+missing test for the other. The same reasoning applies to any weakly
+rigid relation at the core.</p>
+<p>Let <span class="math inline">R</span> denote either rigidity
+predicate, and suppose <span class="math inline">R(F)</span>. At any
+arrow <span class="math inline">s</span>, the current extension of the
+power property in question is exactly</p>
+<p><span class="math display">\{sJ(B):B\subseteq D\}.</span></p>
+<p>Indeed each listed relation qualifies. Conversely a qualifying
+relation has extension <span class="math inline">C\subseteq sD</span>
+and equals <span class="math inline">J(C)</span> by the preceding
+result. Take <span class="math inline">B=\{d\in D:sd\in C\}</span>.</p>
+<p>At a string <span class="math inline">v</span>, the power property is
+literally the finite disjunction of identities to the subdisjunctions of
+<span class="math inline">J(D)_v</span>. For clarity, the finite-list
+calculation is internal to C: a weakly rigid subrelation of a finite
+disjunction of tuple identities equals the disjunction of the entries
+presently satisfying it. Persistence gives inclusion in the subrelation,
+and the complement of the chosen disjunction gives the reverse inclusion
+by inextensibility. Conversely every subdisjunction is rigid. This
+argument holds necessarily, with arbitrary list parameters, and so gives
+equality of entities, not merely current coextension. It needs no
+necessary distinctness of entries. Every sublist image is realized by
+some <span class="math inline">B\subseteq D</span> by taking its inverse
+image under coordinate projection.</p>
+<p>Consequently the power property itself has the exact image and
+finite-coordinate descriptions for its present extension. They persist
+under transport, and hence give rigidity, in particular the required
+weak rigidity in the weak case. This covers nullary relations as well,
+using the empty tuple and the empty disjunction.</p>
+<h2 id="failure-of-selection-in-the-block-model">Failure of selection in
+the block model</h2>
+<p>For each site <span class="math inline">i</span> let <span
+class="math inline">p_i</span> be the scalar with bottom section testing
+whether <span class="math inline">m_s(i)</span> is defined. These
+scalars are distinct, as single inputs can be killed. If a transversal
+has pin <span class="math inline">A</span>, choose a class <span
+class="math inline">L</span> disjoint from <span
+class="math inline">A</span>. The extension <span
+class="math inline">\{p_i:i\in L\}</span> is available: pin a site <span
+class="math inline">b\in L</span>, take bottom section, and at <span
+class="math inline">s</span> use all the codes of the class of <span
+class="math inline">m_s(b)</span> when defined, otherwise the empty
+extension.</p>
+<p>Its selected representative must be fixed by every unit fixing <span
+class="math inline">A</span> pointwise and preserving <span
+class="math inline">L</span> setwise. Within-class permutations
+therefore move any additional finite pin off itself outside <span
+class="math inline">A</span>. Pin intersection makes <span
+class="math inline">A</span> a pin of the representative. But a
+permutation exchanging <span class="math inline">L</span> with another
+fresh class fixes <span class="math inline">A</span> and changes the
+extension. This contradicts literal uniqueness.</p>
+<h2 id="a-cantor-vicinity">A Cantor vicinity</h2>
+<p>For the second model use <span class="math inline">K=2^{\mathbb
+N}</span>. Let <span class="math inline">G</span> consist of
+permutations of a finite initial prefix, followed on the remaining tail
+by addition of a fixed binary sequence modulo two, uniformly in the
+prefix. Let <span class="math inline">G_n</span> act diagonally by <span
+class="math inline">G</span> on the tails after the first <span
+class="math inline">n</span> bits, fixing those bits. These are
+decreasing groups. Each <span class="math inline">g\in G</span>
+normalizes every sufficiently deep <span class="math inline">G_m</span>:
+at such a level it permutes prefixes and translates all tails alike.
+Each <span class="math inline">G_n</span> is transitive on every
+length-<span class="math inline">n</span> cylinder.</p>
+<p>Keep the individuals of <span class="math inline">N</span>, fixed by
+the groups. A relation has an independent <span
+class="math inline">N</span>-entity and a table <span
+class="math inline">E_w</span> on the current arguments satisfying <span
+class="math inline">E_{gw}=gE_w</span> for all <span
+class="math inline">g\in G_n</span> for some <span
+class="math inline">n</span>. The group acts by moving worlds and
+arguments together, fixing the old coordinate. Inductively this is a
+genuine action on the admitted domains: conjugation by any group element
+preserves sufficiently deep supporting groups. Every fixed tuple’s
+membership fibre is clopen, by taking a common support of the tuple and
+table and using cylinder transitivity.</p>
+<p>Core transports are identities, with the common absorbing projection
+to <span class="math inline">N</span>. Abstraction and quantification
+are equivariant under a common parameter support, by bijective change of
+bound variables on the whole domains. Thus their fibres too are clopen,
+without any closure assumption about infinite intersections. At the
+projection use the old operations. Application is pointwise, identity
+throughout the core is literal equality, and necessary coextension
+detects the table and old entity exactly. These clauses verify C as
+before. Names project to their old values with empty relational core
+tables. The same projection argument gives both maximalist
+assertions.</p>
+<p>Evaluate at <span class="math inline">x=000\ldots</span>. The scalar
+with full core and bottom projection witnesses Vicinity: every truth at
+<span class="math inline">x</span> is possible at every core point,
+since the accessible proposition algebra is the same throughout the
+core.</p>
+<p>For Transversal restrict the action to the finite prefix permutations
+of the <a href="supported-diagonal-tail-permutations.html">diagonal tail
+argument</a>. Its <span class="math inline">K_n</span> lies in <span
+class="math inline">G_n</span>, so the same levels support all the
+required entities. The core traces include every Cantor clopen with
+bottom projection. For a bit flip <span class="math inline">g</span> the
+table testing the trace at <span class="math inline">g(w)</span> on
+input <span class="math inline">p</span> at world <span
+class="math inline">w</span> also has bottom projection. It is supported
+even in the larger group, since each <span
+class="math inline">G_m</span> beyond that bit acts identically on the
+tails in the two exchanged cylinders. Thus Transversal fails at <span
+class="math inline">x</span>.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

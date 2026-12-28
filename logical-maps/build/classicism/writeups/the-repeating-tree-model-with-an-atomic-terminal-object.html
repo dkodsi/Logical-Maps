@@ -1,0 +1,650 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boolean completeness on a repeating tree</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Boolean completeness on a repeating tree</h1></header><p>The construction uses the action semantics of <em>Classicism</em>,
+§3.5, with restricted root domains. The important feature is that the
+restriction applies both to the repetition of an intension and to the
+symmetries of its current extension. Neither arbitrary sets of root
+entities nor arbitrary intersections of root intensions are presumed
+available.</p>
+<h2 id="arrows-and-tree-symmetries">1. Arrows and tree symmetries</h2>
+<p>Let <span class="math inline">I</span> be countably infinite and
+<span class="math inline">W=I^*</span>, writing paths in traversal
+order, with empty path <span class="math inline">o</span>. At object
+<span class="math inline">A</span> the loops are words, composed by
+appending paths. At object <span class="math inline">B</span> the loops
+form the monoid</p>
+<p><span class="math display">H=(\mathbb R,+)\times\{1,d\},\qquad
+d^2=d.</span></p>
+<p>Write <span class="math inline">1_H=(0,1)</span>. Arrows from <span
+class="math inline">A</span> to <span class="math inline">B</span> are
+pairs <span class="math inline">(w,h)</span>: traverse <span
+class="math inline">w</span>, cross to <span
+class="math inline">B</span>, then apply <span
+class="math inline">h</span>. Preceding such an arrow by <span
+class="math inline">v</span> gives <span
+class="math inline">(vw,h)</span>; following it by <span
+class="math inline">k\in H</span> gives <span
+class="math inline">(w,kh)</span>. There are no arrows back. These rules
+are associative, with identities <span
+class="math inline">o,1_H</span>.</p>
+<p>For a rooted tree automorphism <span class="math inline">g</span>
+write <span class="math inline">g_w</span> for its section at <span
+class="math inline">w</span>, so <span
+class="math inline">g(wv)=g(w)g_w(v)</span>, and <span
+class="math inline">\pi_w^g</span> for the first-letter permutation of
+that section. Use the group <span class="math inline">G</span> of
+automorphisms satisfying</p>
+<p><span class="math display">g_{wi}=g_w\quad\text{for cofinitely many
+}i\text{ at each }w.</span></p>
+<p>The section formula for products, <span
+class="math inline">(gf)_w=g_{f(w)}f_w</span>, and the corresponding
+inverse formula verify the group condition. Extend <span
+class="math inline">g</span> to crossing paths by leaving their <span
+class="math inline">H</span>-labels unchanged.</p>
+<p>A <strong>template</strong> <span class="math inline">T</span>
+assigns finite subsets of <span class="math inline">I</span> to words.
+Writing <span class="math inline">T_w(v)=T(wv)</span>, require</p>
+<p><span class="math display">T_{wi}=T_w\qquad(i\notin T(w)).</span></p>
+<p>Call such letters ordinary at <span class="math inline">w</span>, and
+the others exceptional. Finite pointwise unions of templates are
+templates. Let <span class="math inline">K_T</span> consist of the <span
+class="math inline">g\in G</span> whose permutation at every <span
+class="math inline">w</span> fixes <span class="math inline">T(w)</span>
+pointwise. Such maps preserve the template, indeed <span
+class="math inline">T_{g(w)}=T_w</span> by induction, so this is a
+subgroup.</p>
+<p>We record three support facts.</p>
+<ul>
+<li>At a vertex, any two ordinary children can be exchanged with
+identity sections at those children. At the root use the transposition,
+identity sections there and at exceptional children, and repeat the
+whole automorphism at the remaining children. This recursive
+prescription defines a tree automorphism level by level.</li>
+<li>Every member of <span class="math inline">K_{T_w}</span> occurs as
+the section at <span class="math inline">w</span> of a member of <span
+class="math inline">K_T</span> fixing <span
+class="math inline">w</span>. For a one-letter lift use the identity
+root permutation, the prescribed section at that letter, identity at
+other exceptional children, and repeat the lift at the remaining
+children. Iterate along the path. In particular the preceding exchanges
+can be made below any fixed vertex.</li>
+<li>For <span class="math inline">g\in G</span>, the conjugate <span
+class="math inline">gK_Tg^{-1}</span> contains some <span
+class="math inline">K_U</span>. Enlarge <span
+class="math inline">T</span> by the template <span
+class="math inline">D(w)=\{i:g_{wi}\ne g_w\}</span>, obtaining <span
+class="math inline">V</span>. Put <span
+class="math inline">U(g(w))=\pi_w^g[V(w)]</span>. This is a template
+because outside <span class="math inline">V(w)</span> both the section
+and the template repeat. For <span class="math inline">f\in K_V</span>,
+induction gives <span class="math inline">g_{f(w)}=g_w</span>:
+exceptional letters are fixed and ordinary sections repeat. Thus
+conjugation carries <span class="math inline">K_V</span> into <span
+class="math inline">K_U</span>. Conversely, for <span
+class="math inline">b\in K_U</span>, induction on depth gives that <span
+class="math inline">f=g^{-1}bg</span> fixes the prescribed letters of
+<span class="math inline">V</span> and <span
+class="math inline">g_{f(w)}=g_w</span>: given the section equality at
+<span class="math inline">w</span>, the local permutation of <span
+class="math inline">f</span> is the conjugate of that of <span
+class="math inline">b</span> by the local permutation of <span
+class="math inline">g</span>, and the equality propagates to the
+children. Hence <span class="math inline">K_U=gK_Vg^{-1}</span>.</li>
+</ul>
+<h2 id="domains-and-comprehension">2. Domains and comprehension</h2>
+<p>Use one individual at each object, with the unique transports. At
+<span class="math inline">B</span> take full action domains. Recursively
+in relational type, an ambient intension <span
+class="math inline">a</span> at <span class="math inline">A</span>
+assigns to each outgoing arrow an extension on the admitted argument
+domains at its target. Write <span class="math inline">a_w</span> for
+the residual array after <span class="math inline">w</span>, obtained by
+prefixing <span class="math inline">w</span> to paths; crossing
+residuals are obtained by composition as above. For propositions
+extensions are truth values.</p>
+<p>The action of <span class="math inline">g</span> on arrays sends the
+extension at <span class="math inline">w</span> to its direct image
+under <span class="math inline">g_w</span> on argument tuples at <span
+class="math inline">g(w)</span>, and copies the extension at <span
+class="math inline">(w,h)</span> to <span
+class="math inline">(g(w),h)</span>. This is a group action by induction
+on type. In particular</p>
+<p><span class="math display">(ga)_{g(w)}=g_w(a_w).</span></p>
+<p>Admit <span class="math inline">a</span> iff some template <span
+class="math inline">T</span> satisfies both</p>
+<p><span class="math display">K_T\text{ fixes }a,\qquad
+a_{wi}=a_w\quad(i\notin T(w)).\tag{1}</span></p>
+<p>These conditions are preserved by enlargement of the template. The
+conjugation construction above, using <span class="math inline">V</span>
+and <span class="math inline">U</span>, preserves both conditions under
+<span class="math inline">g</span>: outside <span
+class="math inline">V(w)</span> the section of <span
+class="math inline">g</span> repeats as well as the residual of <span
+class="math inline">a</span>. Thus the argument actions used in the
+recursion really are bijections of admitted domains. Word residuals
+satisfy (1) with <span class="math inline">T_w</span>, by the lifting
+fact; crossing residuals are admitted by fullness. Identities and
+composition of transports follow from prefixing and the category
+laws.</p>
+<p>For clarity, lambda closure follows by the usual simultaneous term
+and formula induction. Evaluate a lambda array at an arrow by evaluating
+its body at the target with transported parameters and the indicated
+local arguments. Residuals therefore evaluate the same expression with
+residual parameters. Evaluation is equivariant: at a word use the
+section on the assignment, and at a crossing use the unchanged terminal
+assignment. Application uses the direct-image rule, equality uses
+bijectivity, quantifiers range over the entire admitted domains permuted
+by these bijections, and modal evaluation uses the bijection of
+continuations given by the section. Abstraction consequently has the
+stated array action. For a finite parameter tuple take the union of its
+templates. Its stabilizer fixes the resulting array, and at every
+ordinary child all parameters have exactly the same residuals as at the
+parent, giving the second condition of (1). This verifies the
+abstraction step, including propositional abstraction. At <span
+class="math inline">B</span> closure is unrestricted. Identity is
+literal equality of intensions, not equality of current extensions; the
+transported singleton test of any parameter is also admitted by (1).
+Interpret all relational constants by empty arrays. This gives a model
+of C at <span class="math inline">A</span> with the specified
+signature.</p>
+<h2 id="boolean-completeness">3. Boolean completeness</h2>
+<p>Order is inclusion at every arrow and tuple. Let <span
+class="math inline">E</span> be the current extension of an admitted
+property at <span class="math inline">A</span>, with template <span
+class="math inline">T</span>. Let <span class="math inline">L</span> be
+the set of all admitted lower bounds of <span
+class="math inline">E</span>, and form the ambient pointwise union <span
+class="math inline">U=\bigcup L</span>. Both <span
+class="math inline">E</span> and <span class="math inline">L</span> are
+invariant under <span class="math inline">K_T</span>, so <span
+class="math inline">U</span> is fixed by <span
+class="math inline">K_T</span>. We prove its repetition condition; this
+is needed before using it as a bound in the model.</p>
+<p>For a family <span class="math inline">F</span> write <span
+class="math inline">F(w)=\{a_w:a\in F\}</span>. For <span
+class="math inline">F=E,L</span>, exchanges below <span
+class="math inline">w</span> with identity sections show that <span
+class="math inline">F(wi)</span> is the same for all ordinary <span
+class="math inline">i</span>. Each individual member repeats at
+cofinitely many children, whence</p>
+<p><span class="math display">F(w)\subseteq F(wi)\qquad(i\notin
+T(w)).</span></p>
+<p>It follows that <span class="math inline">U_w\le U_{wi}</span> and
+that <span class="math inline">U_{wi}</span> lies below every member of
+<span class="math inline">E(w)</span>.</p>
+<p>Prove <span class="math inline">U_{wi}\le U_w</span> for ordinary
+<span class="math inline">i</span> by induction on <span
+class="math inline">|w|</span>. If <span class="math inline">w</span>
+contains an ordinary step, delete its first such step. The induction
+hypothesis at its parent identifies the entire residual arrays before
+and after that step, and the templates repeat there too. The assertion
+reduces to a shorter word.</p>
+<p>Otherwise write <span class="math inline">w</span> as a sequence of
+exceptional steps. Let <span class="math inline">P</span> consist of
+paths obtained by inserting any finite runs of ordinary steps before
+each successive exceptional step of <span class="math inline">w</span>,
+ending immediately after the last prescribed step. For <span
+class="math inline">w=o</span> take <span
+class="math inline">P=\{o\}</span>. These paths are prefix-free.
+Deleting the inserted steps from left to right, using the induction
+hypothesis at the successive proper prefixes of <span
+class="math inline">w</span>, gives <span
+class="math inline">U_v=U_w</span> and <span
+class="math inline">T_v=T_w</span> for every <span
+class="math inline">v\in P</span>.</p>
+<p>Fix <span class="math inline">b\in L</span> and put <span
+class="math inline">a=b_{wi}</span>. For every <span
+class="math inline">v\in P</span> we have</p>
+<p><span class="math display">a\le U_{wi}=U_{vi}\le x_v\qquad(x\in
+E).</span></p>
+<p>Paste a copy of <span class="math inline">a</span> at each path in
+<span class="math inline">P</span>, with empty extensions everywhere
+outside those subtrees, including crossings before a match. The
+resulting array is admitted. Indeed, while awaiting a prescribed
+exceptional step use the finite exceptional set at the corresponding
+prefix of <span class="math inline">w</span>; ordinary steps repeat this
+state, the prescribed step advances it, and other exceptional steps
+enter a permanently empty state. At a completed match use a template of
+<span class="math inline">a</span>, and in the empty state use the empty
+template. This defines a template and gives repetition. Its stabilizer
+preserves the matching states and acts at each completed match by a
+section fixing <span class="math inline">a</span>, giving invariance.
+The pasted array is a lower bound by the displayed inequality. Its
+residual at <span class="math inline">w</span> is <span
+class="math inline">a</span>, so <span class="math inline">b_{wi}\le
+U_w</span>. Taking the union proves the induction step, including the
+empty-word case.</p>
+<p>Thus <span class="math inline">U</span> satisfies (1) and is the
+required GLB. At <span class="math inline">B</span> pointwise
+intersections suffice. This proves necessary Boolean completeness at
+every relational type. Complementing the members via lambda abstraction
+and complementing their GLB gives LUBs for all admitted properties,
+hence every countable instance without any restriction on the counting
+type.</p>
+<h2 id="inextensible-comprehension">4. Inextensible comprehension</h2>
+<p>Let <span class="math inline">E</span> now be the current extension
+of any relation with template <span class="math inline">T</span>, and
+put <span class="math inline">S=T(o)</span>. For each <span
+class="math inline">i\notin S</span>,</p>
+<p><span class="math display">E\subseteq i\cdot E,</span></p>
+<p>where the right side is the direct image under tuple transport.
+Indeed for <span class="math inline">a\in E</span> choose a different
+ordinary <span class="math inline">j</span> at which the tuple repeats.
+Exchange <span class="math inline">j</span> and <span
+class="math inline">i</span> with identity sections there. The
+transformed tuple belongs to <span class="math inline">E</span> by
+invariance and its residual at <span class="math inline">i</span> is
+<span class="math inline">a</span>. Iteration gives the same inclusion
+for any word avoiding <span class="math inline">S</span>.</p>
+<p>Define <span class="math inline">Y</span> to have extension <span
+class="math inline">E</span> at words avoiding <span
+class="math inline">S</span>, and empty extension elsewhere, including
+all crossings. It satisfies (1) with <span class="math inline">T</span>:
+along surviving paths the template repeats, and their sections preserve
+<span class="math inline">E</span>. Its surviving residuals are <span
+class="math inline">Y</span> itself; the others are bottom. At each
+residual the extension at every continuation is contained in the direct
+image of the current extension. Consequently any admitted test necessary
+on all current instances contains the relation at all continuations.
+This proves inextensibility with its leading box, not merely weak
+inextensibility. At <span class="math inline">B</span> the direct-image
+array of any current extension works by fullness. Both comprehension
+schemas therefore hold necessarily.</p>
+<h2 id="rigid-analysis">5. Rigid analysis</h2>
+<p>At type <span class="math inline">t</span> use codes <span
+class="math inline">p_r</span>, <span class="math inline">r\in\mathbb
+R</span>, false on words and true at <span
+class="math inline">(w,h)</span> exactly when the real coordinate of
+<span class="math inline">h</span> is <span
+class="math inline">r</span>. They are fixed by <span
+class="math inline">G</span> and all word transports. Terminal transport
+translates the coordinate tests, preserving pairwise distinctness at
+every continuation. At any other relational type use the whole or empty
+tuple extension according to the same tests. All argument domains are
+nonempty, so these codes too remain distinct.</p>
+<p>On these codes place disjoint copies of the standard numbers and
+reals with their successor and membership relations. For each component
+use the array of direct images of its chosen extension at every arrow.
+These arrays are admitted: the codes are symmetry-fixed and unchanged
+along words, and the terminal domains are full. Direct images compose,
+so at every residual these relations are persistent and inextensible.
+The transported structures are isomorphic to the original. Every subset
+of every finite power of the codes likewise has an admitted direct-image
+array, so the standard structure satisfies the real-structure
+requirements with the full range of tests on its carrier at every
+arrow.</p>
+<p>For each positive arity take the property whose initial extension
+consists of all these corresponding direct-image relations on the
+carrier, itself extended by direct images. Its members are
+symmetry-fixed and word-invariant, so the property is admitted and
+rigid. At each continuation the carrier transport is bijective onto the
+transported carrier; pulling back the restriction of any local relation
+gives a subset represented by one of these members. This proves
+represented power simultaneously at all finite arities. At the singleton
+individual type no real structure is possible. Both analytic schemas
+follow.</p>
+<h2 id="atoms">6. Atoms</h2>
+<p>Root propositions can distinguish words by testing their projections
+onto any finite alphabet, and can separately test crossing labels. Such
+tests satisfy (1) with the constant template given by that alphabet.
+Every nonempty admitted proposition contains two distinguishable paths:
+from a path with word part <span class="math inline">w</span>, insert an
+ordinary repeating letter immediately after <span
+class="math inline">w</span>, before the crossing if present. Repetition
+preserves truth, and a finite-alphabet projection distinguishes the two
+paths. Intersecting with a separating test gives a nonzero proper part.
+This is the displayed atomlessness sentence.</p>
+<p>Now let <span class="math inline">p</span> hold precisely at
+crossings <span class="math inline">(w,1_H)</span>. It is admitted with
+empty template. Wherever true its residual is the singleton <span
+class="math inline">\{1_H\}</span> in the full terminal algebra, hence
+an atom. It is therefore a self-atom but not an atom at the root. This
+refutes both the local and the necessary relational self-atom-to-atom
+schemas.</p>
+<p>Finally at <span class="math inline">B</span> the singleton <span
+class="math inline">\{z\}</span> for <span
+class="math inline">z=(0,d)</span> is an atom. Along <span
+class="math inline">z</span> it becomes <span
+class="math inline">\{k:kz=z\}</span>, containing both <span
+class="math inline">1_H</span> and <span class="math inline">z</span>.
+It is then true and not an atom. Thus this terminal atom is not a
+self-atom. Since <span class="math inline">B</span> is reachable from
+<span class="math inline">A</span>, both necessary atom-to-self-atom
+schemas fail. All verdicts hold in the same interpretation.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

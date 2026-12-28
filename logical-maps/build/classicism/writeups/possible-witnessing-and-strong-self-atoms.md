@@ -38,7 +38,7 @@ Any nonzero $Z\le Q$ has the same existential closure. Thus wherever $Q$
 is instantiated, $Z$ is nonzero and $Q$ is an atom, so $Z=Q$ there.
 Consequently $Q\le Z$ and $Q$ is an atom.
 
-Surjective substitutions
+[[surjective-substitutions-with-label-forgetting-exits|Surjective substitutions]]
 show why Witnessed Possibility alone does not suffice.
 
 ## Paper references

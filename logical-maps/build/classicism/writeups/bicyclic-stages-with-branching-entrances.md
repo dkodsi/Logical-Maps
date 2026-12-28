@@ -73,3 +73,7 @@ At $R$ direct images give rigid coextensions. At $B$ let $E$ be the current exte
 To check inextensibility after $h$, suppose a tester $Z$ necessarily accepts all present members of $hY$. For an occurrence $ta\in Y_{gh}$ with witness $C$, all objects involved must be $B$ and $h$ embeds $N$. Extend $h|_N$ to an injection on $C$ using fresh points outside $h[N]$ and a pin of $Z$, then to a pointed map $u$. Thus $ua\in Y_h$. Modify $g$ on the fresh points alone to obtain $g'u=t$ on $C$. Then $g'ua=ta$ and $Z_{g'}=Z_g$, proving acceptance. Occurrences through the singleton are impossible by the size of $N$. This verifies necessary Inextensible Comprehension.
 
 Finally any true proposition at $B$ has a finite pin. A pointed endomap fixing it can collapse two distinct fresh nonbasepoints. The true proposition testing distinctness of their images is admitted and becomes impossible after that map. No true proposition witnesses vicinity at $B$, as required.
+
+## Paper references
+
+- **Background: Classicism.** Bacon, Andrew, and Cian Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds), Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map was built from the draft dated 16 May 2023, 87 pages, which does not differ materially from the published version; all page, proposition and footnote locators in this map refer to that draft's numbering. — §1.3, the definition of C

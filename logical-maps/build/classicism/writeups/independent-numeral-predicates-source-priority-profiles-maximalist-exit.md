@@ -11,7 +11,7 @@
 
 ## Definition
 
-Use Priority profiles with two kinds of return. Use [[infinity-t]] for distinct Frege numerals counted at $t$. Preserve the complete pure theory of its designated point. In the numerical cases adjoin one relation constant of type $\nu_\sigma t$ and take a compactness model of the pure theory and the numerical conditions described in the shared proof. In the two finite [[roots-and-entrances|entrance]] cases take the rooted category of arrows from the source and name the haecceity of the root individual.
+Use [[priority-profiles-maximalist-exit]]. Use [[infinity-t]] for distinct Frege numerals counted at $t$. Preserve the complete pure theory of its designated point. In the numerical cases adjoin one relation constant of type $\nu_\sigma t$ and take a compactness model of the pure theory and the numerical conditions described in the shared proof. In the two finite [[roots-and-entrances|entrance]] cases take the rooted category of arrows from the source and name the haecceity of the root individual.
 
 *A member of the group Expansions and reinterpretations of pure reducts, which supplies this definition with the record's settings, and the arguments marked as shared.*
 

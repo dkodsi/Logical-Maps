@@ -92,7 +92,7 @@ At any object that can be reached: suppose .3 fails for $p$ and $q$: some world 
 
 No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}_e$ holds of the universal property at type $e$ at every world.
 
-*General argument `arguments/one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of Stone retraction with an atomless intermediate algebra. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-02.*
+*General argument `arguments/one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of [[stone-retract]]. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-02.*
 
 *Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic.
 
@@ -100,7 +100,7 @@ No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}
 
 The numeral $\operatorname{Suc}_e\operatorname{Suc}_e\mathbf{0}_e$, a finite cardinality, holds of no property at any world: a property it holds of has two distinct instances, and no two individuals are distinct. So Potential Infinity (type $e$) fails, at that number. This is the strongest of the failures of infinity at type $e$ in such a model, the Axiom of Infinity and Possible Infinity each implying Potential Infinity.
 
-*General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of Stone retraction with an atomless intermediate algebra. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+*General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of [[stone-retract]]. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
 
 ### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
 

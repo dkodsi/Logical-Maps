@@ -33,7 +33,7 @@
 
 Work in the universe of sets. Two kinds of [[core-and-stages|stage]] alternate, roots and sites: an [[roots-and-entrances|entrance]] leads from a root to a site, and a [[loops-and-returns|return]] from a site to a root. The entrance indices are the natural numbers. A fixed free ultrafilter on them takes the place of the filter of cofinite sets used in [[reduced-power-retraction]]. An entity of relational type at the root is a pair. One part is its actual extension, a set of tuples of root entities. The other is a sequence of extensions at the site, two sequences being identified when they agree for almost all indices, in the sense of the ultrafilter ([[reduced-returns]]). There are loops at the root in one version only. An entity at the site is a pair too: an extension there together with a root entity, which the return gives back. The entrance at $n$ takes a root entity $x$ to the $n$th member of its sequence together with $x$. This structure, with one root and one site, evaluated as it stands, is a [[large-set-model|large-set model]], not an [[action-model|action model]]. There is no forcing entrance. No Cohen reals are added. Nothing else is entered, except in the version with a Stone exit. The individuals are the natural numbers at both stages, unaffected by all moves, unless the version says otherwise. The designated point is the initial root. Relational constants denote top.
 
-There is one individual at each stage. In addition every relational entity has a further independent component, an entity of the model Stone retraction with an atomless intermediate algebra at its root, which no entrance or return changes. A proposition is necessary when it is necessary in the retraction and its component is top.
+There is one individual at each stage. In addition every relational entity has a further independent component, an entity of the model [[stone-retract]] at its root, which no entrance or return changes. A proposition is necessary when it is necessary in the retraction and its component is top.
 
 Where a version has more moves, an entity has an extension after each finite sequence of moves, and two tables are identified when they agree along a tree of such sequences in which each member is continued by every return, every loop and almost every entrance. All entities of the kind described are admitted unless a restriction is stated.
 
@@ -55,7 +55,7 @@ A truth confined to the actual extension stays atomic on return. The extra coord
 
 ### Holds Axiom of Infinity (type t).
 
-The root has infinitely many propositions, by way of the component in Stone retraction with an atomless intermediate algebra. Every set of properties of propositions is the actual extension of some entity, in particular the set of those with finite extension, and this separates every finite property of propositions from the property of being one. So the propositions are not finite in number.
+The root has infinitely many propositions, by way of the component in [[stone-retract]]. Every set of properties of propositions is the actual extension of some entity, in particular the set of those with finite extension, and this separates every finite property of propositions from the property of being one. So the propositions are not finite in number.
 
 *Address: `ultrafilter-retraction-construction-stone-exit#infinitely-many-stone-components`. By Claude Opus 5.6 (Anthropic), prompted by Cian Dorr, 2026-12-26.*
 
@@ -63,25 +63,25 @@ The root has infinitely many propositions, by way of the component in Stone retr
 
 As for individuals (the argument boundedly-many-individuals-somewhere), at type $t$. With $v$ and $n$ as the condition says, the numeral $\operatorname{Suc}^{n+1}_t\mathbf 0_t$ is a finite cardinality at $v$ and holds of no property of propositions at the identity arrow of any object reachable from $v$, so Potential Infinity (type $t$) fails at the identity arrow of $v$, and at the arrow into $v$; its necessitation fails at the evaluation point. No choice is used.
 
-*General argument `arguments/boundedly-many-propositions-somewhere`. It requires that There are an object $v$ reachable from the evaluation point and a natural number $n$ such that every object reachable from $v$ has at most $n$ propositions. Here: The last stage $T$ of Stone retraction with an atomless intermediate algebra has two propositions and sees only itself. Take $n=2$. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+*General argument `arguments/boundedly-many-propositions-somewhere`. It requires that There are an object $v$ reachable from the evaluation point and a natural number $n$ such that every object reachable from $v$ has at most $n$ propositions. Here: The last stage $T$ of [[stone-retract]] has two propositions and sees only itself. Take $n=2$. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
 
 ### Holds □McKinsey, McKinsey.
 
 The argument dead-end-mckinsey at the identity of every reachable object gives McKinsey there; a closed sentence holds at an arrow out of the evaluation object just when it holds at the identity of the arrow's target, so McKinsey is necessary, and in particular true.
 
-*General argument `arguments/dead-end-necessary-mckinsey`. It requires that Out of every object reachable from the evaluation point there is a dead-end arrow $h$, with $m\circ h=h$ for every arrow $m$ out of its target. Here: The last stage $T$ of Stone retraction with an atomless intermediate algebra sees only itself, and it can be reached from both stages of the retraction, through the additional component, and from every stage of that model. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
+*General argument `arguments/dead-end-necessary-mckinsey`. It requires that Out of every object reachable from the evaluation point there is a dead-end arrow $h$, with $m\circ h=h$ for every arrow $m$ out of its target. Here: The last stage $T$ of [[stone-retract]] sees only itself, and it can be reached from both stages of the retraction, through the additional component, and from every stage of that model. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-09.*
 
 ### Fails .2.
 
 At a world $h$ in $p$ every later world is in $p$, so $\Box p$ holds there; at a world $h^{\prime}$ in $q$ every later world is in $q$ and so outside $p$, so $\Box\neg p$ holds there. So $\Diamond\Box p\land\Diamond\Box\neg p$ holds at the evaluation point, against .2. This is undirected-dot-two without fullness: in a full model the sets of worlds after two arrows with no common later world are such propositions.
 
-*General argument `arguments/disjoint-persistent-dot-two`. It requires that Two nonempty propositions $p,q$ at the evaluation object are disjoint and persistent: $h\in p$ implies $m\circ h\in p$ for every arrow $m$ out of the target of $h$, and likewise for $q$. Here: In the additional component, the arrows to the last stage $T$ of Stone retraction with an atomless intermediate algebra include isolated points $w_1$ and $w_2$ outside the closed subspace $Z$, whose points are the arrows that pass through $S$. Take the proposition true only after $w_1$ and the proposition true only after $w_2$. The stage $T$ sees only itself. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
+*General argument `arguments/disjoint-persistent-dot-two`. It requires that Two nonempty propositions $p,q$ at the evaluation object are disjoint and persistent: $h\in p$ implies $m\circ h\in p$ for every arrow $m$ out of the target of $h$, and likewise for $q$. Here: In the additional component, the arrows to the last stage $T$ of [[stone-retract]] include isolated points $w_1$ and $w_2$ outside the closed subspace $Z$, whose points are the arrows that pass through $S$. Take the proposition true only after $w_1$ and the proposition true only after $w_2$. The stage $T$ sees only itself. By Claude Opus 5.5 (Anthropic), prompted by Cian Dorr, 2026-12-11.*
 
 ### Fails B for pure sentences.
 
 The pure sentence $\exists p_1\ldots p_n\bigwedge_{i<j}p_i\ne p_j$ is true at the evaluation object and false at the world $V$ after it and at every world after $V$; so $\Diamond$ of it is false at $V$, and $\Box\Diamond$ of it false at the evaluation object. (The chain's own argument of 25 September, stated once.)
 
-*General argument `arguments/fewer-propositions-after`. It requires that For some $n$, the evaluation object has $n$ distinct propositions, while some world after it, and every world after that one, has fewer. Here: The root has infinitely many propositions, by way of the additional component. The last stage $T$ of Stone retraction with an atomless intermediate algebra has two, and sees only itself. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
+*General argument `arguments/fewer-propositions-after`. It requires that For some $n$, the evaluation object has $n$ distinct propositions, while some world after it, and every world after that one, has fewer. Here: The root has infinitely many propositions, by way of the additional component. The last stage $T$ of [[stone-retract]] has two, and sees only itself. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-06.*
 
 ### Holds Finite Inextensibility, Finite Weak Rigidity.
 
@@ -97,7 +97,7 @@ Let $B_m$ be a set in the filter, included in $D_m$, for whose members $i$ this 
 
 No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}_e$ holds of the universal property at type $e$ at every world.
 
-*General argument `arguments/one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of Stone retraction with an atomless intermediate algebra. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-02.*
+*General argument `arguments/one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of [[stone-retract]]. By Claude Opus 5.5 (Anthropic), at Cian Dorr's direction, 2026-10-02.*
 
 *Revised 2026-10-02 by Claude Opus 5.5 (Anthropic), at Cian Dorr's direction:* Moved from the group finite-support-one-object to the topic.
 
@@ -105,7 +105,7 @@ No two individuals are distinct, and the numeral $\operatorname{Suc}_e\mathbf{0}
 
 The numeral $\operatorname{Suc}_e\operatorname{Suc}_e\mathbf{0}_e$, a finite cardinality, holds of no property at any world: a property it holds of has two distinct instances, and no two individuals are distinct. So Potential Infinity (type $e$) fails, at that number. This is the strongest of the failures of infinity at type $e$ in such a model, the Axiom of Infinity and Possible Infinity each implying Potential Infinity.
 
-*General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of Stone retraction with an atomless intermediate algebra. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
+*General argument `arguments/potential-infinity-one-individual`. It requires that There is exactly one individual, at every world. Here: In these versions there is one individual at each stage; in the version with a Stone exit this includes the stages of [[stone-retract]]. By Claude Fable 5.2 (Anthropic), prompted by Zachary Goodsell, 2026-11-24.*
 
 ### Fails Independence (signature Σ), Witnessed Possibility, Separated Structure, Maximalism (signature Σ).
 

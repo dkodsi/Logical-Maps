@@ -1,0 +1,580 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Witnessed entrances with a terminal detector</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Witnessed entrances with a terminal detector</h1></header><p>The two Strong Atomicity implications with Witnessed Possibility have
+a common countermodel. We modify the construction of <em>Injective
+entrances with root permutations</em> in three respects. Words provide
+independent places for writing witnesses, countable pins allow all the
+required writings in a single constant, and a terminal marked site makes
+the moving coordinates observable as propositions. The last modification
+allows the genuine individual domain to be used independently for
+interpreting individual names.</p>
+<h2 id="sites-and-arrows">Sites and arrows</h2>
+<p>Work in ZFC. Take four sites <span
+class="math inline">R,E,O,D</span>, each equipped with an auxiliary set
+<span class="math inline">U_V</span> of cardinality <span
+class="math inline">\aleph_1</span>. Mark one point <span
+class="math inline">*</span> at <span class="math inline">O</span> and
+one point <span class="math inline">\dagger</span> at <span
+class="math inline">D</span>. These sets are not the individual domains.
+Use the following coordinate maps:</p>
+<ul>
+<li>At <span class="math inline">R</span> use permutations, and from
+<span class="math inline">R</span> to each other site use all
+injections.</li>
+<li>From <span class="math inline">E,O</span> to <span
+class="math inline">E</span> use all injections, and from <span
+class="math inline">E,O</span> to <span class="math inline">O</span> use
+all injections missing <span class="math inline">*</span>, together with
+the permutations at <span class="math inline">O</span> fixing <span
+class="math inline">*</span>.</li>
+<li>From <span class="math inline">E,O</span> to <span
+class="math inline">D</span> use all injections. At <span
+class="math inline">D</span> use just permutations fixing <span
+class="math inline">\dagger</span>.</li>
+</ul>
+<p>There are no other coordinate maps. The list is closed under
+composition. The designated symmetry groups are the full permutation
+groups at <span class="math inline">R,E</span> and the marked-point
+stabilizers at <span class="math inline">O,D</span>.</p>
+<p>Take a common nonempty individual set <span
+class="math inline">I</span> large enough to give the individual
+constants distinct initial values. Let <span
+class="math inline">K</span> index all syntactic requirements <span
+class="math inline">(P,\bar x,\bar c)</span> of Witnessed Possibility.
+Take the free monoid on <span class="math inline">K\times I^I</span>,
+adjoining a spare generator if necessary. Every coordinate map is
+allowed with every word label. Labels concatenate in traversal order; on
+individuals a letter <span class="math inline">(k,d)</span> acts by
+<span class="math inline">d</span>, the spare letter by the identity,
+and words by successive application. Identities and designated
+symmetries have empty label. Thus individual transport is functorial,
+with no injectivity requirement on the individual action.</p>
+<h2 id="typed-interpretation">Typed interpretation</h2>
+<p>At each relational type take tables on outgoing arrows, whose rows
+are arbitrary subsets of the full target argument product, subject to
+the following two conditions. At <span class="math inline">t</span> the
+rows are bits.</p>
+<ol type="1">
+<li>Some countable source pin <span class="math inline">S\subseteq
+U_V</span> determines the rows: equal target, equal label and agreement
+on <span class="math inline">S</span> suffice for equality of rows.</li>
+<li>Postcomposition by a designated target symmetry carries the row to
+its direct image under that symmetry.</li>
+</ol>
+<p>Transport of tables is precomposition. The image of a pin pins the
+residual. Moreover, arrows agreeing on a pin with the same label and
+target transport the entire object identically, by considering all
+further compositions. Individual objects require no coordinate pins.</p>
+<p>We use repeatedly that a countable partial bijection between
+auxiliary sets extends to a bijection, and that countable injections
+with prescribed old range extend to injections with old range. Indeed
+the unused sets have cardinality <span
+class="math inline">\aleph_1</span>. At a marked source enlarge pins to
+include the mark.</p>
+<p>Every current extension is invariant under the stabilizer of a
+countable pin. Conversely any such invariant extension is available.
+Propagate it on the empty-label designated group by direct image, using
+empty rows elsewhere, except at <span class="math inline">E</span>,
+where it must also be propagated on empty-label endomorphisms by
+completing their restrictions on the pin to permutations. Invariance
+makes the answer independent of completion. At <span
+class="math inline">O</span> the marked source pin distinguishes
+permutations from old-range endomorphisms. This proves the converse, and
+in particular gives current singleton tests at all types.</p>
+<p>For clarity, the interpretation of terms uses current classical
+evaluation on the transported assignments at every arrow. Application
+takes sections and abstraction assembles the whole local argument table.
+The union of the finitely many parameter pins suffices: agreement gives
+identical transported assignments, including the same individual action
+because the labels agree. Equivariance follows by bijective relabelling
+of the target domains, including all quantified domains. Composition
+gives transport and substitution, and sections and assembly give both
+conversions. Singleton tests separate literally distinct objects.
+Current classical evaluation validates H; H-equivalences give identical
+abstract tables at all transported assignments, validating C. In
+particular native entailment is rowwise inclusion. These checks do not
+require auxiliary coordinates to be individuals of the language.</p>
+<h2 id="joins-and-weakly-inextensible-coextensions">Joins and weakly
+inextensible coextensions</h2>
+<p>Here is a common interpolation argument at every site. For a current
+tuple family <span class="math inline">A</span> invariant on a countable
+pin <span class="math inline">S</span>, write <span
+class="math inline">k\sim_S f</span> for agreement on <span
+class="math inline">S</span> with equal target and label. Put</p>
+<p><span class="math display">Y(f)=\{kx:x\in A,\ k\sim_S f\}.</span></p>
+<p>This table is pinned and equivariant. Its identity row is <span
+class="math inline">A</span>: at <span class="math inline">E</span>
+complete the relevant countable restriction, including a pin of <span
+class="math inline">x</span>, to a permutation fixing <span
+class="math inline">S</span>; elsewhere the identity class already uses
+symmetries fixing <span class="math inline">S</span>. Every current
+member is necessarily accepted.</p>
+<p>Suppose <span class="math inline">L</span> necessarily accepts those
+members. Given a contributor <span class="math inline">kx</span>,
+enlarge a pin <span class="math inline">T</span> of <span
+class="math inline">L</span> and a pin <span
+class="math inline">U</span> of <span class="math inline">x</span> to
+contain <span class="math inline">S</span>. There are a source symmetry
+<span class="math inline">\pi</span> fixing <span
+class="math inline">S</span> and an arrow <span
+class="math inline">a</span> of the prescribed target and label such
+that</p>
+<p><span class="math display">a|_T=f|_T,\qquad a\pi|_U=k|_U.</span></p>
+<p>Indeed, match each element of <span class="math inline">U</span>
+whose <span class="math inline">k</span>-image lies in <span
+class="math inline">f[T]</span> to its corresponding preimage in <span
+class="math inline">T</span>. Send the unmatched elements outside <span
+class="math inline">T</span> and complete to a permutation. The combined
+prescriptions for <span class="math inline">a</span> are injective and
+extend to the required map. At a marked source the mark belongs to <span
+class="math inline">S</span>, so the prescriptions respect the
+distinction between group and old-range arrows. At a marked target
+requiring old range both prescriptions already avoid the mark. For group
+arrows use permutation completion. The labels cause no additional
+constraint since <span class="math inline">\pi</span> has empty
+label.</p>
+<p>Consequently <span class="math inline">kx=a(\pi x)\in
+L(a)=L(f)</span>. This proves weak inextensibility of <span
+class="math inline">Y</span>. For a current family <span
+class="math inline">A</span> of relations the same calculation gives the
+join</p>
+<p><span class="math display">J(f)=\bigcup\{P(k):P\in A,\ k\sim_S
+f\}.</span></p>
+<p>It is an admitted upper bound; for any upper bound <span
+class="math inline">L</span> the interpolation with a pin of <span
+class="math inline">P</span> gives <span class="math inline">P(k)=(\pi
+P)(a)\subseteq L(a)=L(f)</span>. Complements give meets. Both arguments
+apply at every reachable site and in every arity.</p>
+<h2 id="strong-atoms-and-barcan-at-the-root">Strong atoms and Barcan at
+the root</h2>
+<p>Take a nonempty row of a root relation and a tuple in it. Replace its
+coordinate map off the relation’s pin by a bijection to the same target,
+keeping the label. Enlarge the pin by the preimages of a countable tuple
+pin and of the target mark, if present. On the orbit of this enlarged
+restriction under target symmetries use the corresponding transported
+singleton, and elsewhere use empty rows. This is well-defined by tuple
+pinning and lies below the original relation.</p>
+<p>After any prefix, two occupied continuations have the same target and
+the same remaining word, by left cancellation. They align on any
+additional countable pin by a target symmetry: at a marked target both
+send the same specified coordinate of the intermediate source to the
+mark. Include the image of the enlarged root pin in the alignment. Thus
+a nonempty admitted subrelation of the residual contains every occupied
+singleton, using its own pin in this alignment. Every residual is
+therefore bottom or an atom. This proves Strong Atomicity in all
+relational types, hence also scalar Strong Atomicity and
+Self-Atomicity.</p>
+<p>For propositional Barcan, a possible failure of a universal property
+can be retained while replacing the witnessing arrow from <span
+class="math inline">R</span> by a coordinate bijection <span
+class="math inline">b</span> agreeing on the property’s pin, with
+unchanged label. Every target scalar <span class="math inline">Q</span>
+lifts along <span class="math inline">b</span>. Pull its pin back along
+the coordinate bijection; on a root arrow use <span
+class="math inline">Q(g)</span> if a composite <span
+class="math inline">gb</span> agrees with that arrow on the pulled-back
+pin and has its target and label, and use false otherwise. Cancellation
+and pinning give independence of <span class="math inline">g</span>; the
+prescription is equivariant and pinned. Its <span
+class="math inline">b</span>-residual is exactly <span
+class="math inline">Q</span>. Hence the counterexample would already
+contradict the universal necessary premise at <span
+class="math inline">R</span>.</p>
+<h2 id="simultaneous-signature-witnesses">Simultaneous signature
+witnesses</h2>
+<p>Construct the domains before assigning the signature. For each pure
+formula and ordered variable tuple admitting witnesses at <span
+class="math inline">R</span>, choose one witnessing tuple there. Up to
+renaming variables there are only countably many such pure syntactic
+patterns in the simple type language. Reuse the chosen tuples for every
+matching list of constants. All their relational entries together have a
+countable union of pins.</p>
+<p>For each satisfiable requirement <span class="math inline">k</span>
+choose its letter <span class="math inline">(k,d)</span> so that <span
+class="math inline">d</span> sends the initial values of its individual
+names to the required individual entries. Distinctness of the names and
+their initial values ensures that such a function exists. For a
+relational name occurring in the requirement, prescribe its table on
+words beginning with that letter as follows: remove the initial letter
+and use the chosen entry’s row at the remaining word with the same
+coordinate map and target. On all unprescribed rows use empty
+extensions. These prescriptions are disjoint, equivariant and countably
+pinned, even when the signature is uncountable, by the reuse of
+witnesses.</p>
+<p>Along the root identity coordinate map with the selected one-letter
+label, each prescribed constant consequently transports to its chosen
+entry as a literal object. Individual values transport as prescribed as
+well. Purity makes the original witness choices independent of this
+signature assignment. The full Witnessed Possibility schema follows.</p>
+<h2 id="failure-of-comprehension-at-e">Failure of comprehension at
+E</h2>
+<p>For <span class="math inline">V=E,O</span> and <span
+class="math inline">u\in U_V</span> let <span
+class="math inline">p_u^V</span> be the scalar true exactly on arrows to
+<span class="math inline">D</span> sending <span
+class="math inline">u</span> to <span
+class="math inline">\dagger</span>, with no label restriction. These
+scalars are admitted and pairwise distinct at each source, since
+injections into <span class="math inline">D</span> are unrestricted.
+Along any arrow <span class="math inline">f</span> between <span
+class="math inline">E,O</span> they transport to <span
+class="math inline">p_{f(u)}^{\mathrm{target}(f)}</span>.</p>
+<p>Apply the <a
+href="one-new-individual-upper-point.html#missing-marker-lemma">missing-marker
+lemma</a> to <span class="math inline">A=\{p_u^E:u\in U_E\}</span>,
+available by symmetry invariance. With empty labels use an entrance
+<span class="math inline">i:E\to O</span> and return <span
+class="math inline">m:O\to E</span>. Their composite agrees on each
+countable pin with a permutation preserving <span
+class="math inline">A</span>. The first tester permits just old codes
+<span class="math inline">p_v^O</span> on empty-label entrances into
+<span class="math inline">O</span>. The second omits <span
+class="math inline">p_{m(\ast)}^E</span> on each empty-label return
+<span class="math inline">m</span>. Give both tests full rows elsewhere,
+including at the detector. They are equivariant with pins <span
+class="math inline">\varnothing</span> and <span
+class="math inline">\{\ast\}</span> respectively. Injectivity and
+distinctness ensure that the second accepts all old codes yet omits a
+member of <span class="math inline">A</span> on return.</p>
+<p>The failure is at type <span class="math inline">tt</span> at the
+accessible site <span class="math inline">E</span>, and therefore
+refutes necessary Inextensible Comprehension at the root. The
+construction establishes both separations without restricting the supply
+of individual or relational names.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

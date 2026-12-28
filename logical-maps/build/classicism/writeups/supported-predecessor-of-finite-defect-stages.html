@@ -1,0 +1,670 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrances and returns at paired stages</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Entrances and returns at paired stages</h1></header><p>The three constructions use the same ordinary arrows and the same
+tests at stage 0. First vary the support of a predecessor. Finally leave
+out the predecessor and attach a returning tree to each stage. Work in
+ZFC.</p>
+<p>Use the ordinary three-stage model of <a
+href="paired-terminal.html">paired sites with finitely many defective
+blocks</a> before the terminal is added. In the first construction take
+natural numbers for individuals with identity transport, and in the
+other two take one individual. Keep the countable pins, finite-defect
+arrows and full pinned equivariant tables. Write <span
+class="math inline">f_*</span> for transport, also acting componentwise
+on tuples.</p>
+<h2 id="the-predecessor-with-movable-support">The predecessor with
+movable support</h2>
+<p>Add R with its own copy of the auxiliary blocks of stage 0. Its only
+incoming arrow is its identity. The arrows R→i are indexed by
+<em>all</em> ordinary arrows 0→i, with their ordinary postcomposition.
+In particular the entrance indexed by the identity of 0 is not the
+identity of R. Let G be the block symmetry group of the copy of 0.</p>
+<p>Individuals at R are again the natural numbers with identity
+transport. Recursively, a relation at R has an independent current field
+E on the R tuple domain and rows on the entrances. For some countable
+block pin N containing the source singletons require:</p>
+<ul>
+<li>E is invariant under G fixing N pointwise;</li>
+<li>the entrance rows depend only on destination and restriction to N,
+and are equivariant under target symmetries.</li>
+</ul>
+<p>Take all such tables. The action of π∈G on a table sends E to π[E]
+and gives it entrance row F(fπ) at f. Individuals are fixed. This
+defines the action inductively at every type, and fixing a pin fixes the
+whole entity. Transport along an entrance uses F(gf) at every
+continuation g. Thus <span class="math inline">f_*(\pi
+a)=(f\pi)_*a</span>. Propositions use the empty tuple convention.</p>
+<p>These are admitted ordinary transports, pinned by the image of a
+source pin. Agreement of entrances on a parameter pin gives equality of
+its entire transports. At R term evaluation is equivariant for G: the
+action permutes the current domains bijectively and reindexes the
+entrances, with the displayed transport equation. Consequently an
+abstract’s current field is supported by the union of the parameter
+pins. Its entrance rows satisfy both conditions by ordinary target
+equivariance and equality of transported parameters, including for
+quantification over whole target domains. Application and substitution
+commute with transport by composition. Current singletons are admitted
+using empty entrance rows. Thus the term, equality and conversion
+argument of the ordinary construction applies, with unrestricted
+identity evaluation replaced by supported current fields. Use zero and
+top for names. This gives C. None of the ordinary domains or their
+future evaluations changes.</p>
+<h2 id="rigid-comprehension">Rigid comprehension</h2>
+<p>For a supported current field E at R define <span
+class="math inline">B_N</span>(E) to have current field E and entrance
+row</p>
+<p><span class="math inline">B_N(E)(f)=\{t_*a:a\in E,\ t\text{ agrees
+with } f\text{ on }N\text{ and has the same destination}\}</span>.</p>
+<p>This is admitted and persistent by composition. We verify the weak
+inextensibility test: any admitted tester Z necessarily accepting each
+current member must contain the table at every row.</p>
+<p>Enlarge the tester pin T to contain N. Given a contributor <span
+class="math inline">t_*a</span> at f, take a common countable block pin
+U for the entire tuple a, containing N. Apply the amalgamation lemma of
+the ordinary construction, section ‘Amalgamation and Boolean
+Completeness’, to the underlying ordinary arrows f,t and pins N,T,U. It
+gives a symmetry π fixing N and an entrance b agreeing with f on T, with
+bπ agreeing with t on U. Indeed the common good image doublets of the
+two restrictions are matched by identifying their preimage doublets,
+keeping N fixed. Unmatched blocks of U go outside T. Only finitely many
+exceptional image blocks can cause defects. This is a single
+amalgamation for all tuple components. Since πa∈E,</p>
+<p><span class="math inline">t_*a=b_*(\pi a)\in Z(b)=Z(f)</span>.</p>
+<p>The identity test is immediate.</p>
+<p>After any entrance h use the factorization lemma in the same source,
+section ‘Factorization and inextensibility’. For a contributor <span
+class="math inline">t_*a</span> at gh, take C containing N and a common
+pin of a, and P a pin of the intermediate tester. Since t agrees with gh
+on N, there are u agreeing with h on N and v agreeing with g on P with
+vu agreeing with t on C. Here u is read as an entrance. All underlying
+maps are precisely those of the lemma. Now <span
+class="math inline">u_*a</span> belongs to <span
+class="math inline">B_N</span>(E)(h), and v carries it to <span
+class="math inline">t_*a</span>. This proves the residual test. Hence
+<span class="math inline">B_N</span>(E) is rigid.</p>
+<p>Every weakly rigid F at R with pin N and field E equals <span
+class="math inline">B_N</span>(E): weak persistence and pinning give
+<span class="math inline">B_N</span>(E)≤F, and weak inextensibility
+gives the reverse. Thus R has Rigid Comprehension and every weakly rigid
+relation there is rigid. The latter coincidence already holds at
+ordinary stages by the source’s rigidity calculation.</p>
+<h2 id="lifting-whole-target-relations">Lifting whole target
+relations</h2>
+<p>We prove weak rigidity of the property W of being weakly rigid, at R
+and at every ordinary stage. Persistence follows from the coincidence
+just proved and persistence of rigidity. Let Z necessarily accept each
+current W-member. Given an arrow h to an ordinary stage and any weakly
+rigid X there, choose a split epimorphism j agreeing with h on a block
+pin of Z, by ‘Choice, splitting and surjective extensions’ of the
+ordinary construction. For R this means an entrance whose underlying
+ordinary map has section s.</p>
+<p>Crucially <span class="math inline">j_*</span> is onto at every type
+even from R. For any target table y take the R table with empty current
+field and entrance rows y(ks) at k. It is pinned by the s-image of a pin
+of y, equivariant, and transports along j to y since js is the identity.
+Individuals cause no exception. From an ordinary source surjectivity
+follows directly by the section.</p>
+<p>Let E′ be X’s current field. Choose a target block pin D for X
+containing every defective image block of j and all target singletons,
+and put C=j⁻¹[D]. This is a countable block pin including the source
+singletons, and j is a block isomorphism on the complements. Put <span
+class="math inline">A=(j_*)^{-1}[E&#39;]</span> on source tuples.</p>
+<p>At R, A is supported by C: for π fixing C, jπ=vj with v the symmetry
+conjugated on the complements and identity on D. Since v fixes X, it
+preserves E′. At an ordinary source A is even closed under endomaps
+fixing C, using the same equation with v defined off D by v(jx)=j(πx),
+and persistence of X. This is an allowed finite-defect map, as in the
+complement calculation of the source’s ‘Rigidity and powers’ section.
+Thus <span class="math inline">B_C</span>(A) is rigid by our R
+construction or the ordinary hull lemma respectively.</p>
+<p>Its row at j is exactly E′. Surjectivity gives inclusion of E′.
+Conversely any k agreeing with j on C factors as vj, with v identity on
+D and defined by k on the uniquely invertible complement. This is an
+allowed arrow: collisions into D are already collisions of k with
+k[C]=D, hence exceptional only finitely often. Pinning gives <span
+class="math inline">v_*X=X</span>, so persistence gives <span
+class="math inline">v_*[E&#39;]\subseteq E&#39;</span>. This proves the
+reverse inclusion. The j-transport of <span
+class="math inline">B_C</span>(A) and X are therefore literally
+identical by mutual weak-inextensibility testing, not just currently
+coextensive. Consequently X∈Z(j)=Z(h). The identity at R is immediate.
+This proves the W test everywhere, at every relational type, including
+propositions.</p>
+<p>The proposition true only at the identity of R witnesses Vanishing
+Actuality. The predecessor has Inextensible Comprehension by rigidity,
+as do the ordinary sites by <a href="paired-terminal.html">factorization
+on the paired sites</a>.</p>
+<h2 id="one-support-for-all-incoming-objects">One support for all
+incoming objects</h2>
+<p>Use just one entrance to stage 0, again followed by all ordinary
+continuations. Introduce free word loops at R. A relation at R gives for
+each finite word <span class="math inline">w</span> an arbitrary current
+row on R arguments and one stage-0 object <span
+class="math inline">a_w</span>. Require <strong>every</strong> <span
+class="math inline">a_w</span>, for all relations and words, to be
+pinned by the same countable set <span class="math inline">B</span> of
+whole blocks containing the singleton and infinitely many doublets of
+each coordinate. A word acts by prefixing. An exit after <span
+class="math inline">w</span> takes <span class="math inline">a_w</span>
+and then uses ordinary transport.</p>
+<p>These profiles are closed under term evaluation. The current word
+rows are unrestricted and stage-0 evaluation on <span
+class="math inline">B</span>-pinned parameters gives a <span
+class="math inline">B</span>-pinned object by the ordinary term
+calculation, including quantification over all local arguments. The
+checks of transport, conversion and separation above now use word shifts
+and disjoint entrance components. In particular the current-only
+singleton at the empty word is available.</p>
+<p>For a current field <span class="math inline">E</span> take its exact
+images at each word. At the exit after that word let <span
+class="math inline">A</span> be its tuple image. Each tuple in <span
+class="math inline">A</span> has the same pin <span
+class="math inline">B</span>, so the table prescribing <span
+class="math inline">f_*[A]</span> at every ordinary <span
+class="math inline">f</span> is pinned by <span
+class="math inline">B</span> and target-equivariant. This proves Rigid
+Comprehension by the <a
+href="nested-terminal-supports-on-a-four-site-chain.html">exact-image
+test</a>. The same common pin permits <strong>every</strong> subset of
+<span class="math inline">A</span> to have its exact spelling, including
+after ordinary transport where <span class="math inline">f[B]</span> is
+a common pin. At a word the analogous assertion uses the root
+calculation. Thus at any observation every weakly rigid subrelation of
+the exact copy is itself exact by mutual testing. It lifts by taking the
+preimage inside <span class="math inline">E</span> and its exact
+spelling. Conversely each original weakly rigid part stays rigid. This
+makes the weakly rigid power itself exact, so it is rigid. The ordinary
+sites have Weakly Rigid Power and Inextensible Comprehension by the <a
+href="paired-terminal.html">paired calculations</a>, giving the
+necessary assertions at R.</p>
+<p>For Barcan use the test full at all words and after all but the
+immediate exit. At that exit take the stage-0 predicate with current
+field all <span class="math inline">B</span>-pinned scalars. On endomaps
+agreeing on <span class="math inline">B</span> with a symmetry <span
+class="math inline">\pi</span> use the translate of this field by <span
+class="math inline">\pi</span>, and elsewhere use full rows. This is a
+<span class="math inline">B</span>-pinned table since agreement on <span
+class="math inline">B</span> suffices for the entire transport of each
+such scalar. All transported scalars pass, but the current test misses
+the scalar testing survival of a fresh doublet. Thus Barcan fails at
+<span class="math inline">t</span>.</p>
+<h3 id="simultaneous-witnesses">Simultaneous witnesses</h3>
+<p>Use an alphabet of size <span
+class="math inline">\max(\aleph_0,|\Sigma|)</span>. First work in the
+pure model and choose one witness per demand of Possibly Witnessed
+Possibility having a true antecedent, as in the <a
+href="nested-terminal-supports-on-a-four-site-chain.html">free-word
+construction</a>. Assign distinct one-letter prefixes to the demands. A
+witness at a word can be realized by prescribing the whole tuple there,
+occupying only that prefix cone.</p>
+<p>For a witness at an ordinary site <span class="math inline">i</span>,
+one exit to 0 suffices. There is a split epimorphism <span
+class="math inline">j:0\to i</span> by the ordinary extension argument.
+Lift the tuple by its section. A stage-0 symmetry <span
+class="math inline">\pi</span> moves its joint countable pin into <span
+class="math inline">B</span>, by extending injections of countably many
+doublets to permutations. Prescribe this moved tuple at the exit after
+the private letter, then use the continuation <span
+class="math inline">j\pi^{-1}</span> to recover the witness exactly. All
+these assignments are disjoint, with arbitrary remaining rows filled by
+bottom and the unique individual throughout. Purity preserves each
+witness. Thus one assignment works for the whole signature.</p>
+<h2 id="returning-trees">Returning trees</h2>
+<p>Instead of adding R, attach to each ordinary stage <span
+class="math inline">D</span> levels <span
+class="math inline">(D,l)</span> for positive integers <span
+class="math inline">l</span>, with <span class="math inline">D</span> at
+level zero. These are the <a href="return-forest.html">broad trees of
+the return forest</a> starting already at each ordinary arrow. The
+changes needed in that construction are as follows.</p>
+<ul>
+<li>At a positive height use a parent at the preceding level, a current
+extension, and a forecast on nonempty finite words of naturals. Each
+entry is an extension on the local tuple domain at the indicated height,
+supported under the group of <span class="math inline">D</span> by
+countably many blocks. The group acts also on the parent, stopping at
+ordinary transport at height zero. A whole positive value has countable
+support, by taking the union over countably many nodes and its
+parent.</li>
+<li>At height zero attach to the ordinary row at <strong>each</strong>
+<span class="math inline">f:C\to D</span> a forecast of this same kind
+at <span class="math inline">D</span>. Pin the row and forecast class
+together by one countable source pin. Postcomposition by a symmetry
+relabels both, including all tuple arguments. Ordinary transport
+precomposes them together.</li>
+<li>Compare forecasts separately at each ordinary arrow by equality of
+whole labels on a prefix-closed tree with cofinitely many children at
+every retained node. At height zero rise using the forecast at the
+identity. At positive height use the current forecast. One step along
+<span class="math inline">n</span> adds the current label there and the
+residual forecast, keeping the entire previous value as parent. Return
+deletes the last layer. This convention also works with any fixed free
+ultrafilter in place of the cofinite filter.</li>
+</ul>
+<p>In particular an entrance index need not act on classes. Agreement on
+a broad tree gives equal <strong>whole</strong> lifted parameters at
+every retained node, since their residual trees agree on the
+corresponding broad subtrees and the same holds at earlier prefixes.
+Compute an abstract at ordinary arrows and upward nodes by evaluating
+the body on those transported parameters and all local tuples. For its
+parent at positive height use the calculation on returned parameters,
+inductively in height. Changes of representatives are harmless by the
+common-tree calculation just given, even for an entire extension at a
+binder. Symmetries preserve computation since they permute the bound
+domains. Each upward label therefore has countable support, and
+agreement on the ordinary parameter pins identifies whole transported
+parameters, so the resulting ordinary row and forecast have the required
+pin and equivariance. This verifies closure. Restricting the computed
+labels to a child gives the child computation with the chosen
+representatives, including the prescribed parent. Hence calculation
+commutes with rises modulo broad agreement, as well as with returns and
+ordinary transport. This gives substitution and both conversions exactly
+as in the forest. Ordinary singleton tests take empty forecasts and the
+ordinary supported spelling. Higher singleton tests occupy only the
+current label. They give separation. Equality of abstract bodies on all
+assignments gives identical labels, verifying Logical Equivalence.
+Necessity tests all ordinary observations and broad agreement above
+each, with the same test after return.</p>
+<h3 id="weak-inextensibility-and-finite-weak-rigidity">Weak
+inextensibility and finite weak rigidity</h3>
+<p>For Weakly Inextensible Comprehension use just the current row at
+positive height. At height zero use the ordinary inextensible spelling
+with empty forecasts. Explicitly, at <span class="math inline">f</span>
+take all <span class="math inline">t_*a</span> with <span
+class="math inline">a\in E</span>, <span class="math inline">t</span>
+agreeing with <span class="math inline">f</span> on a support <span
+class="math inline">N</span> of <span class="math inline">E</span>, and
+<span class="math inline">t</span> embedding some countable block pin of
+<span class="math inline">a</span> containing <span
+class="math inline">N</span>. At identity the embedding extends on that
+pin to a symmetry fixing <span class="math inline">N</span>, giving
+exactly <span class="math inline">E</span>. The <a
+href="#rigid-comprehension">amalgamation above</a> applies to these
+ordinary rows verbatim, since pins still control the whole transports.
+There is no further inclusion to check on empty forecasts.</p>
+<p>For Finite Weak Rigidity apply the <a
+href="descending-star-returns.html">varying omission test</a>. At
+positive height use full lower data and delete from each selected first
+child the entire fibre returning to its assigned omitted tuple, leaving
+deeper rows full. This uses only countably many supports. At an ordinary
+site carry out the same construction first at the identity. Take a
+countable pin <span class="math inline">S</span> for all the omitted
+tuples. Use full ordinary rows, with the indicated forecast translated
+by <span class="math inline">\pi</span> at every endomap agreeing with a
+symmetry <span class="math inline">\pi</span> on <span
+class="math inline">S</span>, and full forecasts elsewhere. This is well
+defined, pinned and equivariant. For a fixed original tuple and each
+such endomap its ordinary image is fixed, so the immediate return
+prevents a hit except on a small set of indices at that map. The
+inclusion failure at the identity remains. No one exceptional set for
+all maps is required. Finite extensions are Frege finite by finite
+adjunction. These tests work at every stage and height, giving both
+necessary assertions.</p>
+<h2 id="the-common-modal-comparison">The common modal comparison</h2>
+<p>Apply the <a href="paired-terminal.html">stage-0 comparison</a>
+before any terminal is added. In the tree case use <strong>full
+forecasts</strong> for the universal test <span
+class="math inline">Y</span> accepting at stage 1 just scalars with a
+pin omitting its new singleton, and <strong>empty forecasts</strong> for
+the ordinary injectivity guard on the pin of each scalar <span
+class="math inline">z</span> at 0. Thus <span
+class="math inline">Yz</span> holds at every upward observation. At an
+ordinary arrow still able to recover the guard there must be an ordinary
+continuation witnessing it. Injectivity on the pin therefore puts its
+coordinate-1 doublets into doublets, missing the new singleton. The pin
+controls the full forecast too. Hence <span
+class="math inline">Yz</span> is ND-necessary for each <span
+class="math inline">z</span>, and Barcan for 5 gives 5-necessity of the
+universal closure. At the inclusion to 1 this closure fails, as the
+ordinary test on the new singleton with empty forecast still has no such
+pin. For any true guard at 0 and any true test at 1 the return sending
+the new singleton into a doublet outside the test pin restores the
+guard. Collapsing that doublet back restores the test. These ordinary
+moves suffice even for guards with forecasts. Thus each guard is
+ND-possible at the inclusion and two-hat necessity fails.</p>
+<p>At 0 collapse a doublet outside any proposed vicinity witness’s pin.
+This preserves the witness but permanently loses the initially true
+scalar testing injectivity on that doublet, with empty forecasts if
+present. So Vicinity fails as well. These failures are local at 0 and
+refute the corresponding necessities at either added predecessor.</p>
+<p>Supported predecessor by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi, 24 December 2026. Fixed pins, branching excursions and common
+comparisons by GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 25
+December 2026.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>

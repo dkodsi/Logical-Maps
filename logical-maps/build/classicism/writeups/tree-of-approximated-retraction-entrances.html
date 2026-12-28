@@ -1,0 +1,672 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two finite-observation countermodels for necessary inextensible comprehension</title><link rel="icon" type="image/png" href="../favicon.png">
+<style>/* Fixed forest palette, adapted from the supplied style example.
+   Semantic and source hues retain their meaning in both modes. */
+:root {
+  --bg: #f3f1e8;
+  --panel: #f8f7f0;
+  --panel-2: #e9ecdf;
+  --line: #d4d9c9;
+  --line-strong: #a2ae97;
+  --ink: #283c28;
+  --ink-2: #4f604b;
+  --ink-3: #5f6d58;
+  --accent: #356044;
+  --link-hover: #914b30;
+  --human: #3e7052;
+  --assisted: #746044;
+  --ai: #a35b36;
+  --derived: #7b8271;
+  --indep: #a0483a;
+  --open: #e2e5d9;
+  --open-ink: #65705f;
+  --conj: #896b27;
+  --star-new: #b07a12;
+  --star-lit: #3b67a0;
+  --node-fill: #f8f7f0;
+  --node-stroke: #98a68b;
+  --junction: #52634b;
+  --hl: #e0e7cd;
+  --focus: #914b30;
+  --badge-ink: #ffffff;
+  --warning-bg: #f4e6dc;
+  --source-forest: #3e7052;
+  --source-rust: #a25336;
+  --source-ochre: #896b27;
+  --source-slate: #4c7279;
+  --source-berry: #80556d;
+  --source-olive: #69753c;
+  --source-misc: #696d61;
+  --shadow: 0 4px 24px rgb(40 60 40 / 12%);
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1912;
+  --panel: #142018;
+  --panel-2: #1d2b20;
+  --line: #304332;
+  --line-strong: #596e51;
+  --ink: #d7dfca;
+  --ink-2: #b3c1a7;
+  --ink-3: #96aa8d;
+  --accent: #a6c699;
+  --link-hover: #dfab89;
+  --human: #94bc95;
+  --assisted: #c1ad8d;
+  --ai: #dca17b;
+  --derived: #83937c;
+  --indep: #e09b86;
+  --open: #243327;
+  --open-ink: #a2b398;
+  --conj: #d0b36b;
+  --star-new: #e0b24e;
+  --star-lit: #93b6e2;
+  --node-fill: #19261c;
+  --node-stroke: #627957;
+  --junction: #b3c1a7;
+  --hl: #30422a;
+  --focus: #dfab89;
+  --badge-ink: #0e1912;
+  --warning-bg: #32251f;
+  --source-forest: #94bc95;
+  --source-rust: #dca17b;
+  --source-ochre: #d0b36b;
+  --source-slate: #95bcc1;
+  --source-berry: #c5a0b7;
+  --source-olive: #b6c383;
+  --source-misc: #a9b09c;
+  --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--hl); color: var(--ink); }
+.theme-toggle { border: 0; padding: 6px 0; background: transparent; color: var(--ink-2); cursor: pointer; font: 13px var(--sans); white-space: nowrap; }
+.theme-toggle:hover { color: var(--link-hover); }
+.display-toggles { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; }
+.theme-toggle[aria-pressed="true"] { color: var(--accent); }
+
+/* A prismatic name: one rainbow wheel around a point in the word, spinning;
+   --prism-x and --prism-y move that point off the middle.
+   Pure spectral stops, turned by a registered angle rather than a hue
+   filter, which would muddy them. */
+@property --prism { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.prismatic { font-weight: 600; color: transparent; background: conic-gradient(from var(--prism) at var(--prism-x, 50%) var(--prism-y, 50%), #ff1a1a, #ff8a00, #ffd000, #22c33a, #00a8f0, #3d4bff, #b026ff, #ff1a1a); -webkit-background-clip: text; background-clip: text; animation: prism-spin 6s linear infinite; }
+/* As a link it keeps the gradient on hover, under an accent underline. */
+a.prismatic, a.prismatic:hover { color: transparent; }
+a.prismatic:hover { text-decoration-color: var(--accent); }
+@keyframes prism-spin { to { --prism: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .prismatic { animation: none; } }
+
+/* Standalone write-ups use the same quiet, ruled typography as the map. */
+html:has(body.writeup-page) { background: var(--bg); }
+body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; font: 16px/1.7 var(--sans); overflow-wrap: anywhere; }
+.writeup-nav { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; font-size: 13px; }
+.writeup-page h1 { font-size: 1.4em; line-height: 1.4; margin: 0 0 20px; color: var(--ink); }
+.writeup-page h2 { font-size: 1.15em; line-height: 1.4; margin: 1.8em 0 .5em; padding-top: 14px; border-top: 1px solid var(--line); }
+.writeup-page h3 { font-size: 1em; }
+.writeup-page p { margin: 0 0 12px; }
+.writeup-page .cert { color: var(--ink-2); font-size: .85em; }
+.writeup-page code, .writeup-page pre { font: .85em/1.6 var(--mono); color: var(--ink); }
+.writeup-page pre { padding: 14px; background: var(--panel-2); overflow-x: auto; }
+.writeup-page blockquote { color: var(--ink-2); border-left: 2px solid var(--line-strong); margin-left: 0; padding-left: 20px; }
+.writeup-page math[display="block"] { display: block; overflow-x: auto; padding: 8px 0; }
+.writeup-page table { display: block; overflow-x: auto; border-collapse: collapse; }
+.writeup-page th, .writeup-page td { border-bottom: 1px solid var(--line); padding: 8px 12px; }
+@media (max-width: 600px) {
+  body.writeup-page { margin: 1.5em auto; padding: 0 1em 2em; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: white; --ink: #283c28; --ink-2: #4f604b; --accent: #356044; --line: #d4d9c9; color-scheme: light; }
+  .writeup-nav { display: none; }
+  body.writeup-page { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Teal-grey, muted rust, deep teal and warm stone. Screen-only overrides
+   preserve print styling. */
+@media screen {
+  :root {
+    --bg: #ebf1f1;
+    --panel: #e1eae9;
+    --panel-2: #d0dfde;
+    --line: #c0cecd;
+    --line-strong: #849997;
+    --ink: #303b3a;
+    --ink-2: #4a5a59;
+    --ink-3: #526160;
+    --accent: #884932;
+    --link-hover: #6f3827;
+    --derived: #6f8180;
+    --open: #d6e2e1;
+    --open-ink: #526160;
+    --node-fill: #f1f6f6;
+    --node-stroke: #7f9391;
+    --junction: #596b6a;
+    --human: #2f6b66;
+    --source-forest: #2f6b66;
+    --hl: #e6ddd0;
+    --focus: #884932;
+    --shadow: 0 4px 24px rgb(48 59 58 / 10%);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171e1d;
+    --panel: #202a29;
+    --panel-2: #2b3736;
+    --line: #3d4b4a;
+    --line-strong: #6b817f;
+    --ink: #dbe8e7;
+    --ink-2: #b9cbca;
+    --ink-3: #a6bdbb;
+    --accent: #e2ad92;
+    --link-hover: #f0c3aa;
+    --derived: #87a09e;
+    --open: #303d3c;
+    --open-ink: #aec6c4;
+    --node-fill: #263130;
+    --node-stroke: #738d8b;
+    --junction: #b3cbc9;
+    --human: #86c0b6;
+    --source-forest: #86c0b6;
+    --hl: #463f37;
+    --focus: #e2ad92;
+    --badge-ink: #171e1a;
+    --shadow: 0 4px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Shared Okabe–Ito palette: https://jfly.uni-koeln.de/color/#pallet
+   Loaded after topic themes. Sky blue and orange distinguish positive and
+   negative relations; darker inks keep small labels readable in light mode.
+   Neutral surfaces are identical across maps. Print uses the shared theme. */
+@media screen {
+  :root[data-palette="colourblind"] {
+    --bg: #f4f5f6;
+    --panel: #ffffff;
+    --panel-2: #e9edf0;
+    --line: #d0d6da;
+    --line-strong: #87949d;
+    --ink: #202930;
+    --ink-2: #45535d;
+    --ink-3: #586670;
+    --accent: #0072b2;
+    --link-hover: #925f00;
+    --human: #0072b2;
+    --assisted: #80506a;
+    --ai: #a44500;
+    --derived: #687780;
+    --indep: #925f00;
+    --open: #e9edf0;
+    --open-ink: #586670;
+    --conj: #80506a;
+    --node-fill: #ffffff;
+    --node-stroke: #7a8b96;
+    --junction: #45535d;
+    --hl: #dce4ea;
+    --focus: #0072b2;
+    --badge-ink: #ffffff;
+    --warning-bg: #fff0ce;
+    --source-forest: #56b4e9;
+    --source-rust: #e69f00;
+    --source-ochre: #d55e00;
+    --source-slate: #0072b2;
+    --source-berry: #cc79a7;
+    --source-olive: #009e73;
+    --source-misc: #687780;
+    --rel-positive: #56b4e9;
+    --rel-negative: #e69f00;
+    --shadow: 0 4px 24px rgb(32 41 48 / 12%);
+  }
+  :root[data-palette="colourblind"][data-theme="dark"] {
+    --bg: #111820;
+    --panel: #18222b;
+    --panel-2: #23303b;
+    --line: #354550;
+    --line-strong: #718492;
+    --ink: #edf2f5;
+    --ink-2: #c1ced7;
+    --ink-3: #a5b5c1;
+    --accent: #56b4e9;
+    --link-hover: #e69f00;
+    --human: #56b4e9;
+    --assisted: #cc79a7;
+    --ai: #e69f00;
+    --derived: #91a1ad;
+    --indep: #e69f00;
+    --open: #23303b;
+    --open-ink: #a5b5c1;
+    --conj: #cc79a7;
+    --node-fill: #1c2933;
+    --node-stroke: #8094a3;
+    --junction: #c1ced7;
+    --hl: #354654;
+    --focus: #56b4e9;
+    --badge-ink: #111820;
+    --warning-bg: #352b18;
+    --source-misc: #91a1ad;
+    --shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  }
+  /* Source swatches use the unmodified palette; outlined badges allow their
+     text to keep the normal contrast on both light and dark surfaces. */
+  :root[data-palette="colourblind"] .badge.source {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--source-color);
+    border-left-width: 4px;
+  }
+}
+</style>
+<script>/* Apply before paint; share the preference between every map and write-up. */
+(() => {
+  const key = 'pmap-theme';
+  const paletteKey = 'pmap-palette';
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let preference;
+  let palette;
+  try { preference = localStorage.getItem(key); } catch (_) {}
+  try { palette = localStorage.getItem(paletteKey); } catch (_) {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  if (palette !== 'colourblind') palette = 'default';
+  function apply(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = theme === 'dark' ? '[Light mode]' : '[Dark mode]';
+      button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+    });
+  }
+  function applyPalette() {
+    document.documentElement.dataset.palette = palette;
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.setAttribute('aria-pressed', String(palette === 'colourblind'));
+      button.textContent = `[Colourblind mode: ${palette === 'colourblind' ? 'on' : 'off'}]`;
+    });
+  }
+  const initial = () => preference || (system?.matches ? 'dark' : 'light');
+  apply(initial());
+  applyPalette();
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(initial());
+    applyPalette();
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem(key, preference); } catch (_) {}
+      });
+    });
+    document.querySelectorAll('[data-colourblind-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        palette = palette === 'colourblind' ? 'default' : 'colourblind';
+        applyPalette();
+        try { localStorage.setItem(paletteKey, palette); } catch (_) {}
+      });
+    });
+  });
+  system?.addEventListener('change', () => { if (!preference) apply(initial()); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+      apply(initial());
+    }
+    if (event.key === paletteKey || event.key === null) {
+      palette = event.newValue === 'colourblind' ? 'colourblind' : 'default';
+      applyPalette();
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="../math/katex.min.css">
+<script defer src="../math/katex.min.js"></script>
+<script defer src="../math/contrib/auto-render.min.js"></script>
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>Two finite-observation countermodels for necessary inextensible comprehension</h1></header><h2 id="finite-observation-and-a-common-left-inverse">Finite observation
+and a common left inverse</h2>
+<p>We give two action models. The obstruction in both is that
+inextensibility, unlike weak inextensibility, can require the
+simultaneous transport of an entire infinite extension along a family of
+sections.</p>
+<h3 id="action-model-conventions">Action-model conventions</h3>
+<p>We use the typed action semantics of <em>Classicism</em>, §§3.4–3.5.
+Write arrows in composition order <span class="math inline">gf</span>,
+with <span class="math inline">f</span> traversed first. At a site <span
+class="math inline">v</span>, a relational entity of type <span
+class="math inline">\bar\sigma t</span> has extension tables <span
+class="math display">
+F_f\subseteq\prod_l D_{\sigma_l}(w)\qquad(f:v\to w).
+</span> Transport along <span class="math inline">f</span> reindexes the
+tables by <span class="math inline">g\mapsto gf</span>. The current
+extension is <span class="math inline">F_1</span>. Equality is equality
+of entities, and the relational order is inclusion at every arrow. The
+empty tuple gives the propositional case. In particular, a table at
+<span class="math inline">f</span> is a test on <strong>all</strong>
+arguments at its target, not just arguments transported from <span
+class="math inline">v</span>.</p>
+<p>We specify the admissibility conditions on these tables below. For
+clarity, the corresponding construction at general function types uses
+natural applicative families: a function has values <span
+class="math inline">F_f(x)</span> at all arrows and target arguments,
+with <span class="math inline">g(F_f(x))=F_{gf}(gx)</span>. Use the same
+restrictions on transported families as on relational entities. This
+gives the usual curried reading of the extension tables. We verify the
+closure conditions explicitly.</p>
+<h3 id="the-retraction-cone">The retraction cone</h3>
+<p>Let <span class="math inline">C</span> be a set of cardinality <span
+class="math inline">2^{\aleph_0}</span>. Take two sites <span
+class="math inline">r,s</span>, with individual domains <span
+class="math display">
+D_e(r)=C\sqcup\mathbb N,\qquad D_e(s)=C\sqcup(\mathbb N\times C).
+</span> There is a return <span class="math inline">j:s\to r</span>
+projecting the second summand, and an entrance <span
+class="math inline">i_a:r\to s</span> for each <span
+class="math inline">a\in C^{\mathbb N}</span>, sending <span
+class="math inline">m</span> to <span
+class="math inline">(m,a(m))</span>. All these arrows fix <span
+class="math inline">C</span>. Impose <span
+class="math inline">ji_a=1_r</span>. The remaining nonidentity arrows
+are <span class="math inline">i_a j:s\to s</span>, with composition
+determined by this equation. In particular these are actual retractions
+on the carriers, not identifications of <span
+class="math inline">1_s</span> with <span class="math inline">i_a
+j</span>.</p>
+<p>At each relational type the two domains are, inductively, <span
+class="math display">
+D(r)=\{(X,(U_a)_a): X\subseteq A_r,\ U_a\subseteq A_s,\ a\mapsto
+U_a\text{ has finite coordinate support}\},
+\qquad D(s)=\mathcal P(A_s)\times D(r),
+</span> where <span class="math inline">A_v</span> is the product of the
+argument domains at <span class="math inline">v</span>. Finite
+coordinate support means that agreement on one finite subset of <span
+class="math inline">\mathbb N</span> suffices for equality of the entire
+tables. The transports are <span class="math inline">j(V,F)=F</span> and
+<span class="math inline">i_aF=(U_a,F)</span>. Thus all the composite
+equations hold. At general function types require <span
+class="math inline">a\mapsto i_a F</span> to have finite coordinate
+support at <span class="math inline">r</span> and require the return
+family to be admitted at <span class="math inline">s</span>.</p>
+<p>The current extension <span class="math inline">\mathbb N</span> at
+<span class="math inline">r</span> is available with empty entrance
+rows. Use the section case of the <a
+href="one-new-individual-upper-point.html#missing-marker-lemma">missing-marker
+lemma</a>, as in <a
+href="finite-support-sections-and-projection.html">Sections and
+projection</a>. If <span class="math inline">Y</span> is an inextensible
+spelling, then at each entrance <span class="math display">
+U_a=Y_{i_a}=i_a[\mathbb N].
+</span> For the first tests omit <span class="math inline">C</span>
+throughout and, separately for each <span class="math inline">m</span>,
+take a tester with current extension <span class="math inline">\mathbb
+N</span> permitting all pairs on entrance <span
+class="math inline">b</span> except <span
+class="math inline">(m,z)</span> with <span class="math inline">z\ne
+b(m)</span>. It has support <span class="math inline">\{m\}</span>.
+These tests accept all current members and bound <span
+class="math inline">U_a</span> by <span class="math inline">i_a[\mathbb
+N]</span>. At <span class="math inline">s</span> use the tester with
+current extension <span class="math inline">U_a</span> and return entity
+with current extension <span class="math inline">j[U_a]</span> and full
+entrance rows. It accepts <span class="math inline">U_a</span> on all
+continuations. Since <span class="math inline">ji_a=1_r</span>, the
+lemma gives equality. Varying <span class="math inline">a</span> at one
+unpinned coordinate changes this image, contrary to finite coordinate
+support. Thus Inextensible Comprehension fails at <span
+class="math inline">r</span>.</p>
+<h2 id="a-tree-with-approximating-entrances">A tree with approximating
+entrances</h2>
+<p>Take the tree <span class="math inline">\mathbb
+N^{&lt;\omega}</span>, with a unique arrow from each node to each
+descendant. At every node <span class="math inline">v</span> attach a
+separate copy of the preceding cone, with an arrow <span
+class="math inline">b_v:v\to r_v</span> and arrows <span
+class="math inline">d_{v,a,n}:v\to s_v</span> for <span
+class="math inline">n\in\mathbb N</span>, imposing <span
+class="math display">
+j d_{v,a,n}=b_v.
+</span> The arrows <span class="math inline">i_a b_v</span> are distinct
+from these additional arrows. All proper continuations of <span
+class="math inline">d_{v,a,n}</span> factor through its return. Take the
+indicated composites also from every ancestor, with no other arrows. At
+tree nodes use <span class="math inline">D_e(r)</span>, identity
+transports down the tree and along <span class="math inline">b_v</span>,
+and the individual map <span class="math inline">i_a</span> along <span
+class="math inline">d_{v,a,n}</span>.</p>
+<p>At a node admit arbitrary current tables at all descendant nodes, an
+arbitrary admitted <span class="math inline">r_v</span>-entity at each
+exit <span class="math inline">b_v</span>, and arbitrary current tables
+at the extra entrances subject to the following condition, separately
+for each <span class="math inline">v,a</span>: <span
+class="math display">
+d_{v,a,n}F=i_a b_vF\quad\text{for cofinitely many }n.
+</span> Here and below the notation at a descendant includes the initial
+tree arrow. The return coordinate of every extra entrance is prescribed
+to be <span class="math inline">b_vF</span>. Equivalently one can choose
+its current table freely subject to eventual agreement with the table at
+<span class="math inline">i_a b_v</span>. The entire family is the
+entity; there is no quotient by eventual agreement. Use the displayed
+eventual equality of transported families at general function types
+too.</p>
+<h3 id="domain-and-term-closure">Domain and term closure</h3>
+<p>Use <a
+href="countably-pinned-one-hot-sections.html#pinning-by-observations">pinning
+by observations</a>. For the cone, observe finitely many coordinates of
+<span class="math inline">a</span> in the sections <span
+class="math inline">i_a</span> and the endomorphisms <span
+class="math inline">i_a j</span>, distinguishing the identity
+separately. The return forgets the section and postcomposing by a new
+section after return overwrites its label.</p>
+<p>At a tree source choose independently one finite coordinate set per
+descendant <span class="math inline">v</span> and a finite exception set
+for each <span class="math inline">v,a</span>. To the target <span
+class="math inline">s_v</span> keep each exceptional arrow distinct and
+otherwise read just the selected coordinates of <span
+class="math inline">a</span>, equally for ordinary and extra entrances.
+All other targets have unique arrows. These tests separate arrows,
+determine individual images after adding the coordinate of any given
+number, and refine by pointwise union. They give exactly the tables
+above. Postcomposition through <span class="math inline">j</span>
+forgets the entrance. Precomposition by a tree path restricts the
+choices to a subtree. After entering the cone the chosen coordinates for
+that node suffice since the only further nonidentity moves from <span
+class="math inline">s_v</span> factor through <span
+class="math inline">j</span>. This verifies both pin laws. At general
+function types use the same tests for the natural applicative families.
+A common refinement for the parameters works on the entire target
+domains, so the closure proof applies there too.</p>
+<h3 id="the-root-principles">The root principles</h3>
+<p>The proposition supported just at the root identity is an admitted
+true proposition entailing every truth; it is impossible at every proper
+continuation. This proves Vanishing Actuality.</p>
+<p>For Self-Atomicity, any nonzero root proposition has a true
+observation of one of the following kinds:</p>
+<ul>
+<li>A tree-node observation. Its isolated singleton is admitted and
+becomes the current-only atom there.</li>
+<li>An <span class="math inline">r_v</span> observation. Use the
+proposition with just that current <span class="math inline">r_v</span>
+bit, empty ordinary entrance tables and zero extra entrance bits, and no
+other nonzero coordinates. Its only true images are the current-only
+atom at <span class="math inline">r_v</span>, including after
+returns.</li>
+<li>An extra entrance observation. Its singleton has zero return and
+becomes the current-only atom at <span
+class="math inline">s_v</span>.</li>
+<li>An ordinary entrance observation. Eventual agreement supplies a true
+extra entrance observation.</li>
+</ul>
+<p>Each indicated proposition lies below the original one, by checking
+all the coordinates and their reindexings. In each case every true image
+entails every truth at its site. This proves the self-atom requirement
+without identifying a root atom with an atom at all its images.</p>
+<p>For Witnessed Possibility, every child subtree with its exits is a
+copy of the entire rooted pure model. Enumerate the countably many
+schema instances with true pure existential antecedent, and reserve a
+different child for each. In its copy choose witnesses and prescribe
+them as the values of the matching names. This is possible
+simultaneously: a node relational entity can have independently
+prescribed restrictions on all the child subtrees, with arbitrary
+admissible data at the node’s own exits. The pure substitution lemma
+gives the required possibilities. Additional children can realize two
+different values of each name with all the other names held fixed,
+ensuring Independence as well. This construction uses arbitrary
+relational names, not a restriction to propositional witnesses.</p>
+<h3 id="rigid-structures-and-represented-powers">Rigid structures and
+represented powers</h3>
+<p>At every type there is a continuum-sized family of root entities
+which remains pairwise distinct throughout, and whose ordinary entrance
+images, as a whole indexed family, depend on a single common finite set
+of coordinates. The extra entrance images can be chosen to agree exactly
+with the corresponding ordinary ones.</p>
+<p>At <span class="math inline">e</span> use <span
+class="math inline">C</span>. At <span class="math inline">t</span> use
+tags indexed by distinct subsets <span class="math inline">B\subseteq
+C</span>, choosing continuum many of them: at each <span
+class="math inline">r_v</span> give the tag current bit zero and
+entrance bit <span class="math inline">[a(0)\in B]</span>. At <span
+class="math inline">s_v</span> the return remembers the entire tag. At
+tree nodes use zero current bits and the stipulated cone data.
+Distinctness follows at nodes by looking at an exit, at <span
+class="math inline">r_v</span> by varying <span
+class="math inline">a(0)</span>, and at <span
+class="math inline">s_v</span> by return. At function types lift the
+family at the result type by constant functions. Nonempty argument
+domains preserve distinctness, and transport preserves these constant
+functions.</p>
+<p>For any fixed relation on the indices of such a family, form its
+table at each arrow by taking exactly the corresponding tuples of
+transported family members. These are admitted tables: the whole indexed
+family has common finite support at ordinary entrances and exact
+agreement at extra entrances. They are rigid. Indeed their extensions at
+every continuation are exactly the direct images of their current
+extensions. This implies persistence, and any tester necessarily
+accepting the current members must contain every one of those images,
+giving inextensibility at each site.</p>
+<p>Use disjoint indices for the standard natural numbers and their full
+powerset, with the usual successor and membership tables. The copies
+remain distinct and the structures are real structures throughout: all
+subsets and relations on the distinguished copies are available by the
+same table construction. For each finite arity take all the rigid tables
+on the distinguished indices just constructed. Their indexed family
+again has common support, since the entire input family does, and has
+exact extra-entrance agreement. The property consisting of exactly their
+transported images is therefore itself an admitted rigid table. Every
+relation at any target agrees on the distinguished copies with one of
+these tables, by reading off its current extension there. This supplies
+the represented powers simultaneously for every required finite list of
+arities, proving Second-Order Analytic Necessitism and its first-order
+counterpart.</p>
+<p>Each <span class="math inline">b_v</span> reaches the already
+established failure of Inextensible Comprehension. This completes the
+first model.</p>
+<h2 id="fixed-entrances-into-a-section-monoid">Fixed entrances into a
+section monoid</h2>
+<p>For the second model take a single old site <span
+class="math inline">u</span>. Its arrow monoid has generators <span
+class="math inline">j,i_a</span> for <span class="math inline">a\in
+2^L</span>, where <span class="math inline">L</span> is the set of
+finite binary words, and relations <span
+class="math inline">ji_a=1</span>. Every arrow has a unique reduced form
+consisting of a string of sections followed by a power of <span
+class="math inline">j</span>: reduction cancels adjacent <span
+class="math inline">ji_a</span>, with no overlapping redexes. On
+individuals <span class="math inline">L</span> let <span
+class="math inline">i_a(x)</span> append the bit <span
+class="math inline">a(x)</span> and let <span
+class="math inline">j</span> delete the last bit, fixing the empty
+word.</p>
+<p>For finite <span class="math inline">K\subseteq L</span> declare two
+reduced forms equivalent when their shapes coincide and their
+corresponding section labels agree on <span
+class="math inline">K</span>. This is a monoid congruence: the
+cancellations at a concatenation boundary depend only on the shapes. For
+each shape require a finite <span class="math inline">K</span> such that
+arrows <span class="math inline">h</span> of that shape agreeing on
+<span class="math inline">K</span> give identical whole transported
+entities <span class="math inline">hF</span>. The set <span
+class="math inline">K</span> may depend on the shape. At function types
+also require naturality.</p>
+<p>This condition concerns the entire transported family, including
+everything needed to evaluate on subsequent arrows. It is preserved by
+reindexing by the same multiplication argument. Individuals satisfy it
+by following the finitely many possible successive binary choices for
+the fixed shape and fixed starting word. For abstraction the entire
+evaluation on transported parameters agrees on the union of their
+supports for that shape. Application, quantifiers and the other
+operations obey the identical argument. In particular this gives the
+strong, whole-family closure condition used in the first construction.
+Tables with one uniform finite support over all shapes are admitted by
+the congruence calculation.</p>
+<p>The identity-only table with any prescribed current extension has
+empty uniform support. It witnesses Weakly Inextensible Comprehension at
+every relational type, since inclusion in a tester reduces to the
+current test. The identity-only truth also gives Vicinity.</p>
+<p>Apply the <a
+href="one-new-individual-upper-point.html#missing-marker-lemma">section
+argument</a> again, now with current extension <span
+class="math inline">L</span>. For each <span
+class="math inline">x</span> use a tester excluding on every
+single-section row <span class="math inline">i_a</span> the word
+obtained by appending <span class="math inline">1-a(x)</span> to <span
+class="math inline">x</span>, full elsewhere. Its uniform support is
+<span class="math inline">\{x\}</span>. Another test excludes the empty
+word on that shape. These accepting tests bound <span
+class="math inline">U_a=Y_{i_a}</span> by <span
+class="math inline">i_a[L]</span> for any inextensible spelling <span
+class="math inline">Y</span>. The second test is full except at <span
+class="math inline">j</span>, with row <span
+class="math inline">j[U_a]</span> there. It has empty uniform support
+and accepts <span class="math inline">U_a</span>. Thus <span
+class="math inline">ji_a=1</span> again forces <span
+class="math inline">U_a=i_a[L]</span>, impossible since changing one bit
+off the single-section pin changes this image. Inextensible
+Comprehension fails.</p>
+<p>Finally adjoin a root <span class="math inline">o</span> with
+countably many arrows <span class="math inline">b_n:o\to u</span>
+satisfying <span class="math inline">h b_n=b_n</span> for every old
+arrow <span class="math inline">h</span>. To provide fixed individual
+images, enlarge the old individual carrier by one point <span
+class="math inline">*</span> fixed by all generators, and take the root
+individual carrier to be <span class="math inline">\{*\}</span>. The
+preceding failure uses the extension <span class="math inline">L</span>
+rather than the enlarged universal extension; the tester excluding <span
+class="math inline">*</span> throughout and the same single-section and
+return tests give exactly the preceding argument. All support and
+closure checks are unchanged.</p>
+<p>At <span class="math inline">o</span> allow an arbitrary current
+relational table and independently at each <span
+class="math inline">b_n</span> an arbitrary old entity fixed by every
+old arrow. At general function types use natural families with these
+fixed exit values. These prescriptions are closed under terms:
+evaluation on fixed parameters is fixed by naturality, and the current
+table of an abstraction is its evaluation on the full current domains.
+Current-only tables again prove weak inextensible comprehension and
+vicinity. Together with the old-site results these give both boxed
+schemas. A propositional name can be chosen outside the countably many
+pure closed denotations, since its exit bits are arbitrary.</p>
+<p>Every transported root proposition at an exit is either old top or
+old bottom, by fixedness. Thus for every root proposition <span
+class="math inline">p</span> we have <span class="math inline">\Box(\neg
+p\to\Box\neg p)</span> whenever <span class="math inline">p</span> is
+currently true. This proves Grz using the identity possibility. At the
+root the identity-only truth guards ND-necessity of every current truth;
+at any proper continuation a true transported root proposition is top
+and can use top as guard. Hence <span class="math inline">\forall
+p\,p\le\Box_{\ne}p</span> holds. The old failure at any <span
+class="math inline">b_n</span> refutes necessary inextensible
+comprehension, as required.</p>
+<h2 id="paper-references">Paper references</h2>
+<ul>
+<li><strong>Background: Classicism.</strong> Bacon, Andrew, and Cian
+Dorr (2024). Classicism. In Peter Fritz and Nicholas K. Jones (eds),
+Higher-Order Metaphysics, Oxford University Press, pp. 109–190. The map
+was built from the draft dated 16 May 2023, 87 pages, which does not
+differ materially from the published version; all page, proposition and
+footnote locators in this map refer to that draft’s numbering. — §1.3,
+the definition of C</li>
+</ul>
+</body></html>
