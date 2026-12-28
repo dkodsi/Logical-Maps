@@ -66,13 +66,12 @@ def main():
             # disappear on the next build, including when a source dir is gone.
             (topic / 'sources/paper.txt').unlink()
             (build / 'sources/stale-private.txt').write_text('removed draft')
-            (build / 'data.json').write_text('{}')   # what builds wrote before the file was compressed
             (build / 'lean/stale.lean').write_text('-- removed proof')
             pmap.build_topic('sample')
             assert not (build / 'sources/paper.txt').exists()
             assert not (build / 'sources/stale-private.txt').exists()
             assert not (build / 'lean/stale.lean').exists()
-            assert not (build / 'data.json').exists()
+            assert (build / 'data.json').read_bytes() == gzip.decompress((build / 'data.json.gz').read_bytes())
     print('PASS: nested ZIP audit, credential detection, private build exclusions, and removed download cleanup.')
 
 

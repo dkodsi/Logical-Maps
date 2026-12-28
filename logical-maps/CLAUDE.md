@@ -59,7 +59,8 @@ and reports unless it is asked for by name.
   `.cache/rankings/` when the records' logical content and `pmap.py` are unchanged
   since the last build; it also regenerates
   `data.json.gz`, write-ups, and downloadable topic files. The viewer's payload (the page and
-  `build/<topic>/data.json.gz`, which has every part of it inline) is size-encoded by `compact_viewer_payload` to stay under the
+  `build/<topic>/data.json.gz`, which has every part of it inline; `data.json` is the same file
+  uncompressed, kept in case the website's importer needs it) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
   change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
   every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python). The rankings are a file of their own

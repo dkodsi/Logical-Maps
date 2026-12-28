@@ -2115,11 +2115,12 @@ def read_site_data(blob: bytes) -> dict:
 
 
 def write_site_data(payload: dict, outdir: Path) -> None:
-    """Write data.json.gz, the same bytes for the same payload, and remove a plain data.json."""
+    """Write data.json.gz, the same bytes for the same payload, and the plain data.json, which the
+    website's importer may expect (28 December 2026); it can go once that is known not to."""
     import gzip
-    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    (outdir / "data.json.gz").write_bytes(gzip.compress(text.encode("utf-8"), 9, mtime=0))
-    (outdir / "data.json").unlink(missing_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    (outdir / "data.json.gz").write_bytes(gzip.compress(text, 9, mtime=0))
+    (outdir / "data.json").write_bytes(text)
 
 
 def history_path(topic_id: str) -> Path:
@@ -4494,7 +4495,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     out.write_text(html, encoding="utf-8")
     if out == page:
         chunk_files = [outdir / f for f in (page_payload.get("chunks") or {}).values()]
-        for f in (page, outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
+        for f in (page, outdir / "data.json", outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
             if f.exists() and f.stat().st_size > HOST_FILE_LIMIT:
                 print(f"WARNING: {f.relative_to(ROOT)} is {f.stat().st_size / 2 ** 20:.1f} MiB; "
                       "the website host serves no file over 25 MiB", file=sys.stderr)
