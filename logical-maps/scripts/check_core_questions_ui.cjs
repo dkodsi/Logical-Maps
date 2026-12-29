@@ -1,7 +1,8 @@
 // NODE_PATH=/path/to/node_modules node scripts/check_core_questions_ui.cjs
 // The Conjectures tab's Core Questions: the ranked questions that pmap.py marks as core (no
 // premise or one; A ∧ B ⊢ ⊥; A ∧ B ⊢ C with C ⊢ A and C ⊢ B established), in their core order with their
-// core scores, under the High-Value Questions, with their own settled share.
+// core scores, above the High-Value Questions, with their own settled share. The Interesting Questions
+// follow the High-Value ones, in their stored order.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
 const root=path.resolve(__dirname,'..');
@@ -37,7 +38,9 @@ try{
   const hv=d.getElementById('lynchpins'),core=d.getElementById('open-core');
   assert.equal(hv.querySelector('summary').textContent.trim(),'High-Value Questions','renamed');
   assert.equal(core.querySelector('summary').textContent.trim(),'Core Questions');
-  assert.equal(hv.nextElementSibling,core,'immediately below the High-Value Questions');
+  assert.equal(core.nextElementSibling,hv,'immediately above the High-Value Questions');
+  assert.equal(hv.nextElementSibling,d.getElementById('open-interesting'),'then the Interesting Questions');
+  assert.equal(d.getElementById('open-interesting').hidden,true,'hidden on a map without that list');
   assert.match(core.querySelector('.hint').textContent,/^Core Questions correspond to implications of the form \(a\) ⊢ C, with no premises; \(b\) A ⊢ C.*\(c\) A ∧ B ⊢ ⊥.*\(d\) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established\. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no/);
   assert.equal(core.open,false,'starts collapsed');
   assert.equal(d.getElementById('open-core-progress').textContent,'5 (41.7%) of 12 Core Questions are open.','its own settled share, from the core masks');
@@ -55,6 +58,32 @@ try{
   assert.equal(d.getElementById('open-core-progress').textContent,'1 (20.0%) of 5 Core Questions are open.');
   assert.deepEqual(errors.map(String),[]);
 }finally{w.close();}
+// The Interesting Questions: the stored order and scores, up to four premises, thirty rows after the
+// shown principles filter, and a question put in many ways shown in its shortest form.
+{
+  const many=[['a','b','d'],['a','c','d'],['b','c','d'],['a','d']];
+  const interesting=[row({premises:['a','b','c','d'],conclusion:'false',yes:0,no:7,score:5.25,rank:1}),
+    row({premises:['a','d'],premise_sets:[['a','d'],...many.slice(0,3)],conclusion:'c',yes:4,no:2,score:2.5,rank:2}),
+    ...Array.from({length:32},(_,i)=>row({premises:['a'],conclusion:'b',yes:0,no:0,score:0,rank:i+3}))];
+  const data3={...data,lynchpins:{...data.lynchpins,reports:[{...data.lynchpins.reports[0],interesting}]}};
+  const errs=[],vc3=new VirtualConsole();vc3.on('jsdomError',e=>errs.push(e));
+  const dom3=new JSDOM(template.replace('/*__PMAP_DATA__*/null',()=>JSON.stringify(data3)),{url:'http://localhost/?assume=',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc3});
+  try{
+    const w3=dom3.window,d3=w3.document,el=()=>d3.getElementById('open-interesting');d3.querySelector('[data-tab="open"]').click();
+    assert.equal(el().querySelector('summary').textContent.trim(),'Interesting Questions');
+    assert.equal(el().hidden,false);assert.equal(el().open,false,'starts collapsed');
+    el().open=true;el().dispatchEvent(new w3.Event('toggle'));
+    const trs=()=>[...el().querySelectorAll('tbody tr')];
+    assert.equal(trs().length,30);
+    assert.deepEqual([...trs()[0].children].map(td=>td.textContent),['1','A ∧ B ∧ C ∧ D ⊢ ⊥','0','7']);
+    assert.equal(trs()[1].querySelector('.stmt').textContent,'A ∧ D (or 3 equivalent combinations) ⊢ C');
+    assert.equal(d3.getElementById('open-interesting-count').textContent,'34 questions are on the list; the first 30 are shown.');
+    w3.eval(`state.openExcluded.add("b"); renderLynchpins()`);
+    assert.deepEqual(trs().map(tr=>tr.dataset.lynchpin),['q|a+d|c'],'only questions about the shown principles');
+    assert.equal(d3.getElementById('open-interesting-count').textContent,'1 question is on the list.');
+    assert.deepEqual(errs.map(String),[]);
+  }finally{dom3.window.close();}
+}
 // With a Lean index each group also carries what the Lean-checked evidence alone settles, and both
 // counts add the questions it leaves open.
 {
@@ -71,4 +100,4 @@ try{
     assert.deepEqual(errs.map(String),[]);
   }finally{dom2.window.close();}
 }
-console.log('PASS: Core Questions sit below the renamed High-Value Questions, list only core questions in core order with core scores, and count their open ones over the shown principles, and with a Lean index the ones Lean-checked work alone leaves open.');
+console.log('PASS: Core Questions sit above the High-Value Questions and the Interesting Questions below them, list only core questions in core order with core scores, and count their open ones over the shown principles, and with a Lean index the ones Lean-checked work alone leaves open.');

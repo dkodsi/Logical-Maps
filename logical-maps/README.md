@@ -754,12 +754,14 @@ double-click or press Enter to reset. The height is remembered. Opening or closi
 details does not cover or resize the graph. The panel lists selected principles with expandable
 definitions and individual remove buttons.
 
-The Conjectures tab shares the background controls. Its sections collapse:
+The Conjectures tab shares the background controls. Its sections collapse. In order they are
+**Core Questions**, **High-Value Questions**, **Interesting Questions**, **Conjectures** and
+**Automatically Generated Conjectures**:
 **High-Value Questions** ranks open questions by the harmonic mean of what the
 two answers would settle. If each answer is as likely as the map leaves room
 for it, inversely to how much it would settle, that is the number of other
 questions an answer is expected to settle, so a question that only matters if
-it comes out the implausible way sinks. **Core Questions**, below it, keeps only
+it comes out the implausible way sinks. **Core Questions**, above it, keeps only
 the implications of the form ⊢ C (no premises), A ⊢ C (one premise, C a principle or ⊥), A ∧ B ⊢ ⊥,
 or A ∧ B ⊢ C where C ⊢ A and C ⊢ B are already established (whether C is
 equivalent to A ∧ B), with no model checks; it ranks them by the geometric mean of how many core
@@ -767,6 +769,21 @@ questions each answer would settle, the question itself included, so that a
 question one of whose answers would settle much still rises; and it says how many
 of them are open, with the share to a tenth of a percent. Both descriptions use
 the full width, with their counts on a line of their own. A group of equivalent questions is core when one of its forms is.
+**Interesting Questions** goes beyond two premises: open questions with up to four whose
+principles are related, in that they tend to occur in the same results. Two principles are as
+related as the cosine similarity of their rows in the table of how many proved results mention
+each pair, and a question as its least related pair. A three-premise question is listed when it
+is at least as related as the bar 75% of the recorded results with two or more premises clear
+(each scored without itself); a four-premise one at the bar 50% clear, and only if every
+question left by dropping a premise is refuted; a one- or two-premise one always, unless there
+are over 1000 of them, when they need the first bar. The open strengthenings of a recorded result by one change
+are listed too: a premise dropped or replaced by a weaker principle, or a stronger conclusion.
+Each answer is scored by the other questions on the list it would settle, and the question by
+the arithmetic mean with "if no" weighted three to one, which favours weaker and so likelier
+implications. The rows are then chosen one at a time, a question counting half as much for each
+earlier row that would settle it, and no principle (its boxed form and other types counted with it) occurs
+more than five times in each run of thirty. A map with fewer than twenty such results, or with
+over a quarter of its questions open, has no such list. `Lynchpins.interesting` makes it.
 **Automatically Generated Conjectures**
 lists the same questions by their larger side, each stated as the answer to
 expect: ⊢ when a refutation would settle more, ⊬ when a proof would, with "if

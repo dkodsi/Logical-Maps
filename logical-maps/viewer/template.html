@@ -378,9 +378,9 @@
   .list h3:first-child { margin-top: 0; }
   .list p.hint { color: var(--ink-3); font-size: 12.5px; max-width: 65ch; margin: 0 0 12px; }
   /* The question lists' descriptions use the full width; their counts sit on a line of their own. */
-  #lynchpins > p.hint, #open-core > p.hint { max-width: none; }
-  #open-progress, #open-core-progress { display: block; margin-top: 2px; }
-  #open-progress[hidden], #open-core-progress[hidden] { display: none; }
+  #lynchpins > p.hint, #open-core > p.hint, #open-interesting > p.hint { max-width: none; }
+  #open-progress, #open-core-progress, #open-interesting-count { display: block; margin-top: 2px; }
+  #open-progress[hidden], #open-core-progress[hidden], #open-interesting-count[hidden] { display: none; }
 
   /* badges */
   .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font: 500 11px var(--sans); letter-spacing: .02em; color: var(--badge-ink); white-space: nowrap; }
@@ -1095,9 +1095,10 @@ function decodeLynchpins(LP) {
   const ID_FIELDS = new Set(['premises', 'premise_sets', 'conclusion', 'conclusions', 'principle', 'model']);
   const dec = v => Array.isArray(v) ? v.map(dec) : typeof v === 'number' ? S[v] : v;
   for (const rep of (LP && LP.reports) || []) {
-    const t = rep.rows;
-    if (t && !Array.isArray(t) && t.fields) {
-      rep.rows = t.data.map(a => {
+    for (const list of ['rows', 'interesting']) {
+      const t = rep[list];
+      if (!t || Array.isArray(t) || !t.fields) continue;
+      rep[list] = t.data.map(a => {
         const r = {};
         // A row may omit trailing nulls for absent fields.
         a.forEach((v, i) => {
@@ -1508,7 +1509,7 @@ const sourceColor = s => {
   return `var(--source-${sourceHues[s.id] || sourcePalette[hash % sourcePalette.length]})`;
 };
 const sourceMarker = s => 'source-' + sourceCatalog.indexOf(s);
-const state = { allowed: new Set(sourceCatalog.map(s => s.id)), showMinor: false, showShared: false, leanOnly: false, showConj: false, conjectureOnly: false, unpublishedOnly: false, reduced: true, trivial: false, focus: null, showResolved: backgroundParams.get('resolved') === '1', lynchpins: false, core: false, recorded: false, auto: false, showIso: true, selected: null, modelId: null, groupId: null, openGroups: new Set(), variantsOpen: new Map(), tab: 'graph', search: '', excluded: new Set(), negativeShown: new Set(), collapsed: new Set(), flipped: false };
+const state = { allowed: new Set(sourceCatalog.map(s => s.id)), showMinor: false, showShared: false, leanOnly: false, showConj: false, conjectureOnly: false, unpublishedOnly: false, reduced: true, trivial: false, focus: null, showResolved: backgroundParams.get('resolved') === '1', lynchpins: false, core: false, interesting: false, recorded: false, auto: false, showIso: true, selected: null, modelId: null, groupId: null, openGroups: new Set(), variantsOpen: new Map(), tab: 'graph', search: '', excluded: new Set(), negativeShown: new Set(), collapsed: new Set(), flipped: false };
 // The theory explorer keeps its own assumptions, apart from the graph's
 // background, so trying out a theory there leaves the graph as it was.
 const theoryParam = (key, fallback) => backgroundParams.has(key) ? (backgroundParams.get(key) || '').split(',').filter(id => byPid.has(id)) : fallback;
@@ -4184,8 +4185,10 @@ function renderOpen() {
   warning.hidden = !inconsistent && !allConflict;
   warning.innerHTML = inconsistent ? `<h2>Background is inconsistent</h2><p>These assumptions cannot all hold together. Conjecture resolutions are unavailable until the conflicting assumptions are removed.</p>${conjectureEvidence({via: backgroundConflicts[0].via, models: []})}<p>This check uses proved results under the current evidence filters.</p>` : allConflict ? `<h2>Additional evidence shows the background is inconsistent</h2><p>Verdicts from the selected evidence cannot establish which questions remain open with all recorded evidence.</p>${conjectureEvidence({via: allConflict.via, models: []}, allEvidenceBaseE, 'Background conflict with all recorded evidence')}` : '';
   wire(warning);
-  let h = `<details id="lynchpins"${state.lynchpins ? ' open' : ''}><summary>High-Value Questions</summary><p class="hint">Open questions ranked by how much both answers would settle, the harmonic mean of if yes and if no. <span id="open-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
-  h += `<details id="open-core"${state.core ? ' open' : ''}><summary>Core Questions</summary><p class="hint">Core Questions correspond to implications of the form (a) ⊢ C, with no premises; (b) A ⊢ C, with a single premise (C a principle or ⊥); (c) A ∧ B ⊢ ⊥; or (d) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no. <span id="open-core-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
+  let h = `<details id="open-core"${state.core ? ' open' : ''}><summary>Core Questions</summary><p class="hint">Core Questions correspond to implications of the form (a) ⊢ C, with no premises; (b) A ⊢ C, with a single premise (C a principle or ⊥); (c) A ∧ B ⊢ ⊥; or (d) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no. <span id="open-core-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
+  h += `<details id="lynchpins"${state.lynchpins ? ' open' : ''}><summary>High-Value Questions</summary><p class="hint">Open questions ranked by how much both answers would settle, the harmonic mean of if yes and if no. <span id="open-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
+  // Only for a map settled enough to have the list (Lynchpins.interesting in scripts/pmap.py).
+  h += `<details id="open-interesting"${state.interesting ? ' open' : ''}><summary>Interesting Questions</summary><p class="hint">Open questions with up to four premises about related principles, ones that tend to occur in the same results. They are ranked by how many questions on this list each answer would settle, with “if no” counting three times as much as “if yes”: this favors weaker implications, which are likelier to be true. Close variants of a question higher up are moved down, and no principle takes up more than five of the top thirty places. <span id="open-interesting-count" hidden></span></p><div class="lynchpin-body"></div></details>`;
   h += `<details id="open-recorded"${state.recorded ? ' open' : ''}><summary>Conjectures</summary><label class="conj-scope" title="All the conjectures the map has recorded, whatever the background and the shown principles: those still open, those since proved (from other results, or by a proof added to the record), and those refuted by a model, with a link to the proof or the refuting model."><input type="checkbox" id="show-resolved"${state.showResolved ? ' checked' : ''}> Show all recorded conjectures, including those since proved or refuted</label><div class="lynchpin-body"></div></details>`;
   h += `<details id="open-auto"${state.auto ? ' open' : ''}><summary>Automatically Generated Conjectures</summary><p class="hint">Questions ranked by how many questions would be settled by a negative result.</p><div class="lynchpin-body"></div></details>`;
   const el = document.getElementById('open'); el.innerHTML = h;
@@ -4199,7 +4202,7 @@ function renderOpen() {
     } catch { /* Local-file viewers may not allow history updates. */ }
     renderLynchpins();
   });
-  for (const [id, key] of [['lynchpins', 'lynchpins'], ['open-core', 'core'], ['open-auto', 'auto'], ['open-recorded', 'recorded']]) {
+  for (const [id, key] of [['lynchpins', 'lynchpins'], ['open-core', 'core'], ['open-interesting', 'interesting'], ['open-auto', 'auto'], ['open-recorded', 'recorded']]) {
     const det = document.getElementById(id);
     det.addEventListener('toggle', () => { state[key] = det.open; renderLynchpins(); });
   }
@@ -4288,7 +4291,11 @@ function rankedTable(rep, rows, mode = 'questions', tail = '') {
   const denies = r => mode === 'recorded' ? r.claim === 'not' : mode === 'auto' ? r.auto_claim === 'not' : false;
   const rankOf = r => mode === 'auto' ? r.auto_rank : mode === 'core' ? r.core_rank : r.rank;
   const premiseText = S => S.map(pb).join(' ∧ ') || esc(name(TRUE));
-  const premises = r => r.premise_sets?.length > 1
+  // The longer questions can be put in a dozen ways: beyond three, the shortest form stands for them all.
+  const plainNames = S => S.map(id => name(id)).join(' ∧ ') || name(TRUE);
+  const premises = r => mode === 'interesting' && r.premise_sets?.length > 3
+    ? `${premiseText(r.premises)} <span class="equivalent-premises dim" title="${esc(r.premise_sets.slice(1).map(plainNames).join('\n'))}">(or ${r.premise_sets.length - 1} equivalent combinations)</span>`
+    : r.premise_sets?.length > 1
     ? `<span class="equivalent-premises" title="Equivalent under the background">${r.premise_sets.map(S => S.length > 1 ? `(${premiseText(S)})` : premiseText(S)).join(' or ')}</span>`
     : premiseText(r.premises);
   const conclusions = r => r.conclusions?.length > 1
@@ -4336,7 +4343,7 @@ function renderLynchpins() {
     if (progress) progress.hidden = true;
     if (coreProgress) coreProgress.hidden = true;
     const note = pending === 'failed' ? 'The conjectures data could not be loaded.' : 'Loading…';
-    for (const id of ['lynchpins', 'open-core', 'open-auto', 'open-recorded']) {
+    for (const id of ['lynchpins', 'open-core', 'open-interesting', 'open-auto', 'open-recorded']) {
       const el = document.getElementById(id), body = el && el.querySelector('.lynchpin-body');
       if (body) body.innerHTML = el.open ? `<p class="note">${note}</p>` : '';
     }
@@ -4360,9 +4367,13 @@ function renderLynchpins() {
     return conclusions.length ? {...r, premises: premise_sets[0], premise_sets, conclusion: conclusions[0], conclusions} : null;
   };
   let unstored = null;   // counted once, and only when a list reaches below the cut
-  for (const [id, key] of [['lynchpins', 'rows'], ['open-core', 'core'], ['open-auto', 'auto'], ['open-recorded', 'recorded']]) {
+  for (const [id, key] of [['lynchpins', 'rows'], ['open-core', 'core'], ['open-interesting', 'interesting'], ['open-auto', 'auto'], ['open-recorded', 'recorded']]) {
     const el = document.getElementById(id); if (!el) continue;
     const body = el.querySelector('.lynchpin-body');
+    if (key === 'interesting') {
+      el.hidden = !(stored.reports || []).some(r => r.interesting?.length);
+      document.getElementById('open-interesting-count').hidden = true;
+    }
     if (!el.open || state.tab !== 'open') { body.innerHTML = ''; continue; }
     if (key === 'recorded' && state.showResolved) { body.innerHTML = conjectureCatalogue(); wire(body); continue; }
     if (inconsistent) { body.innerHTML = '<p class="note">Unavailable while the background is inconsistent.</p>'; continue; }
@@ -4379,6 +4390,11 @@ function renderLynchpins() {
     // Keep the full rankings in the export: hidden principles must not consume
     // any of the 30 places. Recorded conjectures remain an uncapped catalogue.
     const rows = key === 'recorded' ? matching : matching.slice(0, 30);
+    if (key === 'interesting' && rows.length) {
+      const count = document.getElementById('open-interesting-count');
+      count.textContent = `${matching.length.toLocaleString('en-US')} question${matching.length === 1 ? ' is' : 's are'} on the list${matching.length > 30 ? '; the first 30 are shown' : ''}.`;
+      count.hidden = false;
+    }
     // A cut ranking is whole down to rank rep.truncated.rank and partial below it. A list that
     // reaches below ends with the number of open questions the page does not store.
     const cut = (key === 'rows' || key === 'auto') && rep.truncated ? rep.truncated.rank : null;

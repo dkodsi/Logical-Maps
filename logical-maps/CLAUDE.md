@@ -67,7 +67,7 @@ and reports unless it is asked for by name.
   (`PAGE_CHUNKS`), and when that would exceed the target, `truncate_rankings` cuts the stored
   rankings, every report to one common rank: whole above it, and below it only the core
   questions, model checks, recorded conjectures and the first thirty rows among each category's
-  and each named view's principles. A cut report is marked `truncated`; a list in the viewer
+  and each named view's principles; the interesting questions are kept whole. A cut report is marked `truncated`; a list in the viewer
   that reaches below the cut ends with "Open questions truncated" and the number of open
   questions among the shown principles that the page does not store (`unstoredQuestions`,
   counted from the status table, so the settled share and counts are unaffected). `pmap.py
@@ -86,16 +86,17 @@ and reports unless it is asked for by name.
   an exclusion or a fitting model; a model check is scored the same way. A row that a
   recorded conjecture asks about carries that record (a bronze star and a details
   link; silver or gold when the record sets `tier`). The viewer's sections are
-  "High-Value Questions", "Core Questions" (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
+  "Core Questions", "High-Value Questions", "Interesting Questions" (up to four premises about related
+  principles, `Lynchpins.interesting`, stored as each report's `interesting`; the `INTERESTING_*`
+  constants set its bars, weighting and variety), and "Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
   with C ⇒ A and C ⇒ B established; ranked by the geometric mean of the core
-  questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows) and
-  "Conjectures". `Lynchpins`
+  questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows). `Lynchpins`
   in `scripts/pmap.py` is the only implementation: `build` stores its full rankings and
   settled share per background preset in `data.json.gz` (also the
   bundle's OPEN-QUESTIONS.md §2, which skip a sparse map with over three quarters of
   its questions open), and the viewer's Conjectures tab only looks them up, so an
   ad-hoc background shows none. The viewer filters by shown principles before
-  taking the top 30 high-value questions, core questions and automatic conjectures; recorded
+  taking the top 30 of each list of questions; recorded
   conjectures are uncapped. Premise combinations provably equivalent under the
   background, and consequents equivalent given those premises, share one ranked
   row, displayed with “or”. Hidden alternatives are omitted; a group remains if

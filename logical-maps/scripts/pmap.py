@@ -1274,6 +1274,15 @@ def analyse(data: dict, *, include_conjectures=False) -> dict:
 # against full rebuilds in selftest.
 
 
+# The Interesting Questions (Lynchpins.interesting).
+INTERESTING_SHARES = {3: 0.75, 4: 0.5}  # premises: the share of recorded results the relatedness bar lets through
+INTERESTING_MIN_RESULTS = 20  # with fewer results to set the bar, no such list is made
+INTERESTING_SHORT = 1000  # up to this many open questions with at most two premises all join the list
+INTERESTING_MAX_OPEN = 0.25  # nor for a map with more of its questions open: there strong claims are still worth asking first
+INTERESTING_NO = 3  # "if no" counts this many times as much as "if yes"
+INTERESTING_CAP, INTERESTING_LISTED = 5, 30  # at most 5 uses of a principle in each run of 30 rows
+
+
 class Lynchpins:
     """The open questions of a topic, relative to a background, scored by what either answer settles.
 
@@ -1328,7 +1337,7 @@ class Lynchpins:
         self.proper = [a for a in self.reps if a not in self.trivial]
         self.unknown = {m["id"]: [c for c in ids if c not in E.holds[m["id"]] and c not in E.fails[m["id"]]]
                         for m in self.witnesses}
-        self._rows = self._ranked = self._auto = self._recorded_rows = None
+        self._rows = self._ranked = self._auto = self._recorded_rows = self._interesting = None
         self._universe()
 
     def _index(self):
@@ -1925,6 +1934,270 @@ class Lynchpins:
             row["tier"] = max(tiers, key=LYNCHPIN_TIERS.index)
         return row
 
+    # -- interesting questions ------------------------------------------------
+    def interesting(self) -> dict:
+        """Open questions with up to four premises about principles that belong together, in an
+        order that favours weak, and so likelier, implications and varies its principles.
+
+        Two principles are related as far as they keep the same company: the cosine similarity of
+        their rows in the table counting, for each pair, the proved results that mention both. A
+        question is as related as its least related pair (False aside), and the recorded results
+        with at least two premises, each scored without itself, set the bar. The list has
+        - every open question with up to two premises, or, when there are more than
+          INTERESTING_SHORT of them, those clearing the three-premise bar;
+        - the three-premise questions that INTERESTING_SHARES[3] of those results would clear;
+        - the four-premise ones at the higher bar INTERESTING_SHARES[4], if every question left by
+          dropping a premise is refuted, so that all four are needed;
+        - the open strengthenings of a recorded result by one change, whatever their score: a
+          premise dropped or replaced by a weaker principle, or the conclusion by a stronger one.
+        As elsewhere a question is asked only where no smaller premise set proves or excludes the
+        conclusion, and equivalent questions share a row.
+
+        An answer is scored by the other questions on the list it settles, and a question by the arithmetic mean of the two scores, three parts "if no" to one
+        part "if yes": the number it is expected to settle if one question in four is true. The
+        rows are then picked one at a time. A question counts half as much each time a row already
+        picked would settle it, and in each run of INTERESTING_LISTED rows no principle, its boxed
+        form and its versions at other types counted as one, occurs more than INTERESTING_CAP times
+        while another question is left."""
+        from itertools import combinations
+        ids, proper, bit, BAD = self.ids, self.proper, self.bit, self.BAD
+        if self.inconsistent or _open_share(self.progress()) > INTERESTING_MAX_OPEN:
+            return {"rows": []}
+        rep_of = {x: cls[0] for cls in self.classes for x in cls}
+        index = {a: i for i, a in enumerate(proper)}
+        n = len(proper)
+        # Which principles each proved result mentions, and how often each pair is mentioned together.
+        recorded = []
+        co = [[0] * n for _ in range(n)]
+        for r in self.results:
+            P = sorted({index[rep_of[x]] for x in r["premises"] if rep_of.get(x) in index})
+            c = r["conclusion"] if r["conclusion"] == FALSE else rep_of.get(r["conclusion"])
+            if c != FALSE and c not in index:
+                continue
+            Z = sorted({*P, *([] if c == FALSE else [index[c]])})
+            recorded.append((P, c, Z))
+            for x in Z:
+                for y in Z:
+                    co[x][y] += 1
+
+        def company(Z, out=()):
+            """The rows of Z in the table, scaled for how often each principle occurs and to length
+            one; `out` names the principles of a result to leave out."""
+            deg = [max(co[i][i] - (i in out), 1) for i in range(n)]
+            rows = {}
+            for x in Z:
+                v = [1.0 if y == x else (co[x][y] - (x in out and y in out)) / (deg[x] * deg[y]) ** 0.5 for y in range(n)]
+                norm = sum(a * a for a in v) ** 0.5
+                rows[x] = [a / norm for a in v]
+            return rows
+        dot = lambda v, w: sum(a * b for a, b in zip(v, w))
+
+        def alone(Z):
+            """How related the principles of a recorded result are by the other results alone."""
+            rows = company(Z, set(Z))
+            return min((dot(rows[x], rows[y]) for x, y in combinations(Z, 2)), default=1.0)
+        marks = sorted((alone(Z) for P, c, Z in recorded if len(P) >= 2 and len(Z) == len(P) + (c != FALSE)), reverse=True)
+        if len(marks) < INTERESTING_MIN_RESULTS:
+            return {"rows": []}
+        bar = {k: max(marks[min(len(marks) - 1, int(share * len(marks)))], 1e-9) for k, share in INTERESTING_SHARES.items()}
+        rel = [[1.0] * n for _ in range(n)]
+        rows = company(range(n))
+        for x, y in combinations(range(n), 2):
+            rel[x][y] = rel[y][x] = dot(rows[x], rows[y])
+        near = lambda k: [{y for y in range(n) if y != x and rel[x][y] >= bar[k]} for x in range(n)]
+
+        ext, closures = self._ext, {(): self._cl(())}
+
+        def cl(S):
+            F = closures.get(S)
+            if F is None:
+                F = closures[S] = ext(cl(S[:-1]), S[-1])
+            return F
+        holds, fails = {a: 0 for a in proper}, {a: 0 for a in proper}
+        for i, (H, Fm) in enumerate(self.wit):
+            for a in proper:
+                if H & bit[a]:
+                    holds[a] |= 1 << i
+                elif Fm & bit[a]:
+                    fails[a] |= 1 << i
+        everywhere = (1 << len(self.wit)) - 1
+
+        def models_of(S):
+            m = everywhere
+            for x in S:
+                m &= holds[x]
+            return m
+        refuted = lambda S, c: bool(models_of(S) & (everywhere if c == FALSE else fails[c]))
+        smaller = lambda S: [S[:i] + S[i + 1:] for i in range(len(S))]
+        independent = lambda S: all(not cl(T) & (bit[x] | BAD) for x, T in zip(S, smaller(S)))
+
+        def is_open(S, c):
+            """An open question, asked where no smaller premise set proves or excludes c; S independent."""
+            F = cl(S)
+            if F & BAD or refuted(S, c):
+                return False
+            if c == FALSE:
+                return True
+            return not F & bit[c] and not ext(F, c) & BAD   # so no smaller set settles it either
+
+        found = {}   # (closure of S, closure with c) -> the ways of asking it
+        score_of = lambda S, c: min((rel[x][y] for x, y in combinations([index[a] for a in (S if c == FALSE else (*S, c))], 2)), default=1.0)
+
+        def add(S, c):
+            F = cl(S)
+            found.setdefault((F, F | bit[FALSE] if c == FALSE else ext(F, c)), set()).add((S, c))
+        short = self.open_questions()
+        few = len(short) <= INTERESTING_SHORT
+        for S, c in short:
+            if few or score_of(S, c) >= bar[3]:
+                add(tuple(sorted(S, key=index.get)), c)
+        for k in INTERESTING_SHARES:
+            adj = near(k)
+
+            def cliques(S, candidates):
+                if len(S) == k:
+                    yield tuple(proper[x] for x in S), candidates
+                    return
+                for x in sorted(candidates):
+                    if (not S or x > S[-1]) and independent((*(proper[y] for y in S), proper[x])):
+                        yield from cliques((*S, x), candidates & adj[x])
+            for S, candidates in cliques((), set(range(n))):
+                if cl(S) & BAD:
+                    continue
+                # With four premises, every question left by dropping one has to be refuted.
+                parts = [models_of(T) for T in smaller(S)] if k > 3 else []
+                for c in [FALSE, *(proper[x] for x in sorted(candidates))]:
+                    if all(m & (everywhere if c == FALSE else fails[c]) for m in parts) and is_open(S, c):
+                        add(S, c)
+        # The strengthenings of the recorded results by one change.
+        above = {p: [q for q in proper if q != p and cl((p,)) & bit[q]] for p in proper if not cl((p,)) & BAD}   # weaker
+        below = {c: [d for d in above if d != c and cl((d,)) & bit[c]] for c in proper}                          # stronger
+        for P, c, _ in recorded:
+            P = [proper[x] for x in P]
+            if any(p not in above for p in P):
+                continue
+            tries = [([y for y in P if y != x] + more, c) for x in P for more in ([], *([q] for q in above[x]))]
+            tries += [(P, d) for d in (below[c] if c != FALSE else ())]
+            for S, d in tries:
+                S = set(S)
+                S = tuple(sorted((x for x in S if not any(y != x and cl((y,)) & bit[x] for y in S)), key=index.get))
+                if d not in S and len(S) <= max(INTERESTING_SHARES) and is_open(S, d):
+                    add(S, d)
+
+        # One row for each question, headed by its shortest and most related form.
+        order = lambda q: (len(q[0]), -round(score_of(*q), 9), [index[x] for x in q[0]], index.get(q[1], n))
+        questions = sorted(((key, sorted(forms, key=order)) for key, forms in found.items()), key=lambda item: order(item[1][0]))
+        N = len(questions)
+        by_yes, by_no = [set() for _ in range(N)], [set() for _ in range(N)]   # what each answer to i settles
+        by_conclusion = {}
+        for i, (_, forms) in enumerate(questions):
+            by_conclusion.setdefault(forms[0][1], []).append((i, self._mask(forms[0][0])))
+        for j, ((F, X), forms) in enumerate(questions):
+            cb = bit[forms[0][1]]
+            for c, asked in by_conclusion.items():
+                Z = W = None
+                for i, pm in asked:
+                    if i == j:
+                        continue
+                    if not pm & ~F:
+                        Z = ext(F, c) if Z is None else Z
+                        if Z & (cb | BAD):   # i entails j: yes to i proves j, and no to j refutes i
+                            by_yes[i].add(j)
+                            by_no[j].add(i)
+                            continue
+                    if not cb & BAD and not pm & ~X:
+                        W = ext(X, c) if W is None else W
+                        if W & BAD:          # yes to i makes j's premises incompatible with its conclusion
+                            by_yes[i].add(j)
+        # A rule also adds to what the recorded models hold and fail, as in with_rule.
+        mentions, concluding = {a: 0 for a in proper}, {}   # the questions with a premise, and with a conclusion
+        for i, (_, forms) in enumerate(questions):
+            S, c = forms[0]
+            for x in S:
+                mentions[x] |= 1 << i
+            concluding[c] = concluding.get(c, 0) | 1 << i
+        ALL, id_of, everything = self.ALL, self.id_of, (1 << N) - 1
+
+        def held_by(H):
+            out = everything
+            for low in self._bits(ALL & ~H):
+                out &= ~mentions[id_of[low]]
+            return out
+
+        def concluded(M):
+            out = 0
+            for low in self._bits(M):
+                out |= concluding.get(id_of[low], 0)
+            return out
+        failing = [(held_by(H), concluded(Fm), ALL & ~H & ~Fm) for H, Fm in self.wit]
+        for i, (_, forms) in enumerate(questions):
+            S, c = forms[0]
+            pm, new = self._mask(S), 0
+            for w, ((H, Fm), (base, failed, undecided)) in enumerate(zip(self.wit, failing)):
+                D, grew = undecided, not pm & ~H
+                for x in S:
+                    D &= self.trig[w][x]
+                if not D and not (grew and c != FALSE and not H & bit[c]):
+                    continue
+                H2, NF = self._witness_under(w, c)
+                NF = concluded(NF & (undecided if grew else D))
+                if grew and H2 != H:
+                    new |= held_by(H2) & (failed | NF | concluding.get(FALSE, 0))
+                elif NF:
+                    new |= base & NF
+            by_yes[i].update(low.bit_length() - 1 for low in self._bits(new & ~(1 << i)))
+        settlers = [[] for _ in range(N)]    # settlers[j]: (i, the part an answer to i that settles j plays in i's score)
+        for i in range(N):
+            for j in by_yes[i]:
+                settlers[j].append((i, 1))
+            for j in by_no[i]:
+                settlers[j].append((i, INTERESTING_NO))
+        plain = [INTERESTING_NO * len(by_no[i]) + len(by_yes[i]) for i in range(N)]
+        # In whole numbers, so that the order cannot depend on rounding.
+        weight = [1 << 20] * N
+        value = [(plain[i] + INTERESTING_NO + 1) << 20 for i in range(N)]
+        family = [{self._principle_family(x) for x in (*forms[0][0], forms[0][1]) if x != FALSE} for _, forms in questions]
+        left, order, used = set(range(N)), [], {}
+        while left:
+            if len(order) % INTERESTING_LISTED == 0:
+                used = {}
+            free = [i for i in left if all(used.get(f, 0) < INTERESTING_CAP for f in family[i])] or left
+            i = max(free, key=lambda i: (value[i] * weight[i], plain[i], -i))
+            left.discard(i)
+            order.append(i)
+            for f in family[i]:
+                used[f] = used.get(f, 0) + 1
+            for j in {i} | by_yes[i] | by_no[i]:
+                lost = weight[j] - max(weight[j] >> 1, 1)
+                weight[j] -= lost
+                for k, part in settlers[j]:
+                    value[k] -= part * lost
+        asked = {}
+        for r in self._recorded_rows or []:
+            if r["kind"] == "question":
+                asked[tuple(r["premises"]), r["conclusion"]] = r
+        rows = []
+        for rank, i in enumerate(order, 1):
+            forms = questions[i][1]
+            (S, c), size = forms[0], len(forms[0][0])
+            row = {"kind": "question", "premises": list(S), "conclusion": c, "yes": len(by_yes[i]), "no": len(by_no[i]),
+                   "score": round(plain[i] / (INTERESTING_NO + 1), 2), "rank": rank}
+            # As in the other lists: the ways of putting the premises, and the conclusions, all interchangeable.
+            sets, conclusions = list(dict.fromkeys(T for T, _ in forms)), list(dict.fromkeys(d for _, d in forms))
+            if len(sets) > 1:
+                row["premise_sets"] = [list(T) for T in sets]
+            if len(conclusions) > 1:
+                row["conclusions"] = conclusions
+            records = {(e["kind"], e["id"]): e for T, d in forms for e in asked.get((tuple(sorted(T, key=proper.index)), d), {}).get("conjectures", [])}
+            if records:
+                row["conjectures"] = list(records.values())
+            rows.append(row)
+        return {"rows": rows, "bars": {str(k): round(v, 4) for k, v in bar.items()}}
+
+    def _principle_family(self, x):
+        """The principle's name without its boxes and type, which its variants share."""
+        return _re.sub(r"\s*\([^()]*\)$", "", self.names[x].lstrip("□ ")).strip()
+
     def rank(self, top: int | None = 50, score_all: bool = True) -> dict:
         """The open questions and model checks scored for both answers, in two orders, and the
         questions recorded conjectures ask. Equivalent premise sets and conditionally equivalent
@@ -1940,7 +2213,8 @@ class Lynchpins:
         """
         full = getattr(self, "_full_rank", None)   # ranked already, in a worker process
         if full is not None and score_all:
-            return full if top is None else {**full, "rows": full["rows"][:top], "auto": full["auto"][:top]}
+            return full if top is None else {**full, "rows": full["rows"][:top], "auto": full["auto"][:top],
+                                             "interesting": full["interesting"][:top]}
         if self._rows is None:
             self._rows = self._question_rows()
         rows = self._rows
@@ -1981,11 +2255,14 @@ class Lynchpins:
             r.setdefault("rank", None)
             if r.get("status", "open") == "open" and "yes" not in r:
                 self._score(r)
+        if score_all and self._interesting is None:
+            self._interesting = self.interesting()["rows"]
         p = self.progress()
         return {"inconsistent_background": self.inconsistent, "classes": self.classes, "trivial": self.trivial,
                 "fitting_models": [m["id"] for m in self.witnesses], "progress": p, "open": p["open"],
                 "rows": [self._group_summary(g) for g in self._ranked[:top]] if self._ranked is not None else [],
-                "auto": [self._group_summary(g) for g in self._auto[:top]] if self._auto is not None else [], "recorded": recorded}
+                "auto": [self._group_summary(g) for g in self._auto[:top]] if self._auto is not None else [],
+                "interesting": (self._interesting or [])[:top], "recorded": recorded}
 
 LYNCHPIN_MAX_OPEN = 0.75  # bundles skip a map in which more of its implication questions than this are open
 PROGRESS_PREMISES = 2  # the settled share counts implication questions with up to this many premises
@@ -2511,6 +2788,9 @@ def lynchpin_text(report: dict, names: dict, top: int = 10) -> list[str]:
     if report["auto"]:
         o += ["automatically generated conjectures: questions ranked by how many questions would be settled by a negative result (“if no” rank, if yes / if no):"]
         o += [f"#{r['auto_rank']:<6d}{lynchpin_auto_scores(r)[0]:5d} /{lynchpin_auto_scores(r)[1]:4d}   {lynchpin_row_text(r, nm, auto=True)}" for r in report["auto"][:top]]
+    if report["interesting"]:
+        o += ["interesting questions, with up to four premises about related principles, weak implications and varied principles first (rank, if yes / if no, among the questions on this list):"]
+        o += [f"#{r['rank']:<6d}{r['yes']:5d} /{r['no']:4d}   {lynchpin_row_text(r, nm)}" for r in report["interesting"][:top]]
     return o
 
 
@@ -2584,6 +2864,14 @@ def lynchpin_md(lynch: dict, data: dict, topic_id: str, top: int = 5) -> list[st
             o += ["Automatically generated conjectures: questions ranked by how many questions would be settled by a negative result.", "",
                   "| “If no” rank | Conjecture | if yes | if no |", "|---:|---|---:|---:|"]
             o += [f"| {r['auto_rank']} | {lynchpin_row_text(r, nm, auto=True)} | {lynchpin_auto_scores(r)[0]} | {lynchpin_auto_scores(r)[1]} |" for r in rep["auto"][:top]]
+            o += [""]
+        if rep["interesting"]:
+            o += ["Interesting questions: open questions with up to four premises whose principles tend to occur in the same "
+                  "results. Each answer is scored by the other questions on this list it would settle, with if no counting "
+                  f"{INTERESTING_NO} times as much as if yes, since weaker implications are likelier to be true; variants of "
+                  "a question higher up are moved down.", "",
+                  "| Rank | Question | if yes | if no |", "|---:|---|---:|---:|"]
+            o += [f"| {r['rank']} | {lynchpin_row_text(r, nm)} | {r['yes']} | {r['no']} |" for r in rep["interesting"][:top]]
             o += [""]
     return o
 
@@ -4065,7 +4353,7 @@ def compact_viewer_payload(payload: dict) -> dict:
     """The payload as the viewer receives it (data.json.gz and the page), encoded to fit the website
     host's 25 MiB limit per file; `decodePayload` in viewer/template.html restores it exactly.
 
-    - Each lynchpin report's `rows` become a table, `{"fields": [...], "data": [[...], ...]}`, a
+    - Each lynchpin report's `rows`, and its `interesting` questions, become a table, `{"fields": [...], "data": [[...], ...]}`, a
       missing field null (no row stores a null), with ids dictionary-encoded in `lynchpins.strings`.
     - `auto` is dropped when it is exactly `rows` ordered by `auto_rank`, as `build` makes it; the
       report is marked `auto_from_rows` and the viewer rebuilds it.
@@ -4105,6 +4393,11 @@ def compact_viewer_payload(payload: dict) -> dict:
                 return index[v]
             return v
 
+        def table(rows):
+            fields = sorted({k for r in rows for k in r})
+            return {"fields": fields, "data": [
+                [enc(r[f]) if f in LYNCHPIN_ID_FIELDS and f in r else r.get(f) for f in fields] for r in rows]}
+
         reports = []
         for rep in lp["reports"]:
             rep = dict(rep)
@@ -4114,10 +4407,9 @@ def compact_viewer_payload(payload: dict) -> dict:
                                              key=lambda r: r["auto_rank"]):
                     del rep["auto"]
                     rep["auto_from_rows"] = True
-                fields = sorted({k for r in rows for k in r})
-                rep["rows"] = {"fields": fields, "data": [
-                    [enc(r[f]) if f in LYNCHPIN_ID_FIELDS and f in r else r.get(f) for f in fields]
-                    for r in rows]}
+                rep["rows"] = table(rows)
+            if rep.get("interesting"):
+                rep["interesting"] = table(rep["interesting"])
             reports.append(rep)
         out["lynchpins"] = {**lp, "reports": reports, "strings": strings}
     seen: dict[str, int] = {}
@@ -4313,7 +4605,8 @@ def truncate_rankings(payload: dict, target: int = VIEWER_PAYLOAD_TARGET) -> dic
     rows are seen only under a narrow filter. A cut report keeps
     - every row to rank `cut` of the high-value questions, and to `cut` of the automatic conjectures;
     - every core question, every model check, and every row a recorded conjecture asks about;
-    - the first thirty rows, in either order, among the principles of each category and each named view.
+    - the first thirty rows, in either order, among the principles of each category and each named view;
+    - the whole list of interesting questions, which is short.
     `cut` is the same in every report, a multiple of 1000, and the largest for which the encoded
     payload fits `target`. A report that lost rows is marked `truncated: {"rank": cut, "rows": n}`,
     n its rows before the cut. Every kept row keeps its ranks and scores, so the viewer's lists are
@@ -6923,6 +7216,40 @@ def selftest():
     assert Lb.trivial == ["p", "q"] and Lb.reps == ["p", "r", "s"] and Lb.witnesses == [ly["models"][0]], (Lb.trivial, Lb.reps)
     assert sorted(Lb.open_questions()) == [((), "r"), (("r",), FALSE), (("r",), "s"), (("r", "s"), FALSE), (("s",), FALSE), (("s",), "r")], Lb.open_questions()
     agree(Lb)
+    # Interesting questions: scores by full engine rebuilds, the stated membership and the variety of the order.
+    import random as _random
+    rng = _random.Random(7)
+    names, seen_rules = [f"{b}P{i}{t}" for i in range(4) for b, t in (("", ""), ("□", ""), ("", " (type t)"))], set()
+    while len(seen_rules) < 26:
+        *prem, concl = rng.sample(range(12), rng.choice([3, 3, 4]))
+        seen_rules.add((tuple(sorted(prem)), concl))
+    iq_models = [M(f"m{i}", [names[k] for k in rng.sample(range(12), 5)], []) for i in range(200)]
+    iq_rules = [R(f"r{i}", [names[x] for x in pr], names[c]) for i, (pr, c) in enumerate(sorted(seen_rules))]
+    E0 = Engine(names, iq_rules, [], [])
+    for m in iq_models:   # each fails most of what it is not forced to hold
+        m["violates"] = [x for x in names if x not in E0.cl(m["satisfies"])[0] and rng.random() < 0.9]
+    Li = Lynchpins({"topic": ly["topic"], "principles": [P(x) for x in names], "results": iq_rules, "models": iq_models})
+    iq = Li.interesting()["rows"]
+    assert len(iq) > INTERESTING_LISTED and {len(r["premises"]) for r in iq} >= {2, 3, 4}, "the fixture has a list to test"
+    def answered(L, qs, results, models):
+        E = Engine(L.ids, results, models, L.background, L.negative)
+        wit = [(E.holds[m["id"]], E.fails[m["id"]]) for m in E.models if m["id"] not in E.model_conflicts]
+        yes = lambda S, c: E.conflict(S) is not None or (c != FALSE and (c in E.cl(S)[0] or E.conflict([*S, c]) is not None))
+        return sum(1 for S, c in qs if yes(S, c) or any(set(S) <= H and (c == FALSE or c in F) for H, F in wit))
+    asks = [(r["premises"], r["conclusion"]) for r in iq]
+    assert not answered(Li, asks, Li.results, Li.models), "every listed question is open"
+    for r in iq[:12] + iq[-12:]:
+        S, c = r["premises"], r["conclusion"]
+        others = [q for q in asks if q != (S, c)]
+        assert r["yes"] == answered(Li, others, [*Li.results, R("h", S, c)], Li.models), (S, c, "if yes")
+        assert r["no"] == answered(Li, others, Li.results, [*Li.models, M("h", S, [c] if c != FALSE else [])]), (S, c, "if no")
+    shorts = {(frozenset(S), c) for r in iq for S in r.get("premise_sets", [r["premises"]]) for c in r.get("conclusions", [r["conclusion"]])}
+    assert all((frozenset(S), c) in shorts for S, c in Li.open_questions()), "every short open question is listed"
+    assert Li._principle_family("□P1") == Li._principle_family("P1 (type t)") == "P1", "boxes and types do not make a new principle"
+    assert [r["rank"] for r in iq] == list(range(1, len(iq) + 1)) and INTERESTING_NO * iq[0]["no"] + iq[0]["yes"] == max(INTERESTING_NO * r["no"] + r["yes"] for r in iq), "the best score comes first"
+    assert not Lynchpins(ly).interesting()["rows"], "too few results to tell which principles are related"
+    enc_iq = compact_viewer_payload({"topic": {}, "lynchpins": {"reports": [{"trivial": [], "rows": [], "auto": [], "interesting": iq}]}})
+    assert len(enc_iq["lynchpins"]["reports"][0]["interesting"]["data"]) == len(iq)
     # The page's rankings are cut only when the payload would outgrow it, and then to a common rank:
     # whole above it, and below it the core questions, model checks, recorded conjectures and the
     # first rows among each category's principles. The stored rows of a ranking account for its
