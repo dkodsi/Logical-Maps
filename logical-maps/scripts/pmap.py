@@ -4263,10 +4263,20 @@ def _viewer_json(viewer_payload: dict) -> str:
 
 def split_model_details(page: dict) -> tuple[dict, dict]:
     """Keep the verdicts, source and change history on the page. Defer the prose
-    used on model/group pages and by full-text search. Both files need their own
-    dictionary of repeated values, since either may contain most of a model."""
+    used on model/group pages and by full-text search. Each group opens with
+    one request, including its variants and their shared arguments."""
+    import hashlib
     page = restore_repeats(page)
     details = []
+    # General arguments and conditions already appear on the page. Reuse their
+    # text by position only for exact matches, preserving model-specific edits.
+    texts = {x["text"]: i for i, x in enumerate(page.get("general_arguments", []) + page.get("conditions", []))
+             if "text" in x}
+
+    def compact_text(obj):
+        if isinstance(obj, dict) and obj.get("text") in texts:
+            return {**obj, "text": texts[obj["text"]]}
+        return obj
 
     def defer(record, fields):
         body = {k: record[k] for k in fields if k in record}
@@ -4274,28 +4284,53 @@ def split_model_details(page: dict) -> tuple[dict, dict]:
             return record
         row = {k: v for k, v in record.items() if k not in body}
         row["$detail"] = len(details)
-        details.append(body)
-        # Background and principle pages list referring records on first visit.
+        # Collect backlinks before replacing any condition text with its index.
         refs = sorted(set(CROSS_REF.findall(_prose_text(body))))
         if refs:
             row["$refs"] = refs
+        if body.get("conditions"):
+            body["conditions"] = [compact_text(c) for c in body["conditions"]]
+        details.append(compact_text(body))
         return row
 
     def argument(a):
         # A conjectured addition quotes its text in Changes.
         return a if a.get("standing") == "conjectured" else defer(a, ("text", "conditions", "lean", "notes"))
 
-    def model(m):
-        row = defer(m, ("definition", "met", "meets", "purpose", "notes", "description", "sigma_scope"))
+    def record(m, fields):
+        row = defer(m, fields)
         if m.get("arguments"):
             row = {**row, "arguments": [argument(a) for a in m["arguments"]]}
         return row
 
-    page = {**page, "models": [model(m) for m in page["models"]]}
+    model_fields = ("definition", "met", "meets", "purpose", "notes", "description", "sigma_scope")
+    group_fields = ("definition", "meets", "about", "notes", "conditions")
+    page["models"] = [record(m, model_fields) for m in page["models"]]
+    if "groups" in page:
+        page["groups"] = [record(g, group_fields) for g in page["groups"]]
     if "shared_arguments" in page:
         page["shared_arguments"] = [argument(a) for a in page["shared_arguments"]]
-    part = share_repeats({"model_details": details}) if details else {}
-    return share_repeats(page), part
+
+    # Limit full-text search to eight parallel files. A shared argument used
+    # across groups travels once per file that needs it, always at the same index.
+    chunks, batches = {}, {}
+
+    def collect(group, row):
+        for x in (row, *row.get("arguments", [])):
+            if "$ref" in x:
+                x = page["shared_arguments"][x["$ref"]]
+            if "$detail" in x:
+                if group not in chunks:
+                    chunks[group] = f"model-details-{hashlib.sha256(group.encode()).digest()[0] % 8}"
+                i = x["$detail"]
+                batches.setdefault(chunks[group], {})[i] = details[i]
+
+    for g in page.get("groups", []):
+        collect(g["id"], g)
+    for m in page["models"]:
+        collect(m.get("group") or "", m)
+    page["model_chunks"] = chunks
+    return share_repeats(page), {k: share_repeats({"model_details": v}) for k, v in batches.items()}
 
 
 def model_verdicts(engine: Engine) -> dict[str, str]:
@@ -4315,17 +4350,18 @@ def write_page_chunks(payload: dict, where: Path, engine: Engine) -> dict:
     files = {}
     parts = {name: {k: page.pop(k) for k in keys if k in page} for name, keys in PAGE_CHUNKS.items()}
     # Only split model details on maps already large enough to need share_repeats.
-    parts["model-details"] = {}
     if page.get("shared_values") and page.get("models"):
-        page, parts["model-details"] = split_model_details(page)
+        page, models = split_model_details(page)
+        parts.update(models)
         page["server_analysis"] = {"conjectures": page["server_analysis"]["conjectures"],
                                    "verdicts": model_verdicts(engine)}
         # Readers see the rendered versions. Keep the Markdown sources in data.json and downloads.
         for key in ("background_md", "extraction_md", "contribute_md"):
             page.pop(key, None)
-    for name, part in parts.items():
+    for name in (*PAGE_CHUNKS, "model-details"):
         for old in where.glob(f"{name}-*.js"):
             old.unlink()
+    for name, part in parts.items():
         if not part:
             continue
         text = json.dumps(part, ensure_ascii=False, separators=(",", ":"))

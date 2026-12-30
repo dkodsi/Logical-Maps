@@ -1522,12 +1522,18 @@ function needChunk(name) {
       restoreLeanUrls(part);
       if (part.model_details) {
         // Keep the objects already indexed by the engines, changes and explorer.
+        const texts = [...GENERAL, ...TOPIC_CONDITIONS];
+        const expand = x => { if (Number.isInteger(x.text)) x.text = texts[x.text].text; };
+        for (const body of Object.values(part.model_details)) {
+          expand(body);
+          (body.conditions || []).forEach(expand);
+        }
         const fill = x => {
-          if (x.$detail === undefined) return;
+          if (!part.model_details[x.$detail]) return;
           Object.assign(x, part.model_details[x.$detail]);
           delete x.$detail; delete x.$refs;
         };
-        for (const m of MODELS) { fill(m); (m.arguments || []).forEach(fill); }
+        for (const m of [...MODELS, ...GROUPS]) { fill(m); (m.arguments || []).forEach(fill); }
       } else Object.assign(DATA, part);
       done('loaded');
     };
@@ -1536,25 +1542,32 @@ function needChunk(name) {
   }
   return chunkStatus[name];
 }
+const modelChunks = new Map(Object.entries(DATA.model_chunks || {}));
+const allModelChunks = [...new Set(modelChunks.values())];
+function pageChunk(sel) {
+  if (sel?.type === 'group') return modelChunks.get(sel.id);
+  if (sel?.type === 'model') return modelChunks.get(byMid.get(sel.id)?.group || '');
+}
 function onChunkLoaded(name) {
   if (name === 'conjectures' && state.tab === 'open') renderLynchpins();
-  if (name === 'model-details') {
-    if (state.page && ['model', 'group'].includes(state.page.type)) renderPage(state.page);
-    if (state.search) renderResults();
+  if (allModelChunks.includes(name)) {
+    if (pageChunk(state.page) === name) renderPage(state.page);
+    if (state.search && !allModelChunks.some(k => chunkStatus[k] === 'loading')) renderResults();
   }
 }
 // Only full records and full-text searches need the longer model arguments.
 // If the reader leaves while loading, onChunkLoaded respects the new selection.
-function waitingForModels(el, back = false) {
-  const status = needChunk('model-details');
-  if (!status) return false;
-  el.innerHTML = (back ? '<button class="btn small" id="page-back">← back</button>' : '')
-    + (status === 'loading' ? '<p role="status">Loading model details…</p>'
+function waitingForModels(el, sel = null) {
+  const names = sel ? [pageChunk(sel)].filter(Boolean) : allModelChunks;
+  const pending = names.map(needChunk).filter(Boolean);
+  if (!pending.length) return false;
+  el.innerHTML = (sel ? '<button class="btn small" id="page-back">← back</button>' : '')
+    + (pending.includes('loading') ? '<p role="status">Loading model details…</p>'
       : '<p role="alert">Could not load model details. <button class="lnk" data-retry>Retry</button></p>');
   el.querySelector('#page-back')?.addEventListener('click', pageBack);
   el.querySelector('[data-retry]')?.addEventListener('click', () => {
-    delete chunkStatus['model-details'];
-    waitingForModels(el, back);
+    for (const k of names) if (chunkStatus[k] === 'failed') delete chunkStatus[k];
+    waitingForModels(el, sel);
   });
   return true;
 }
@@ -4223,10 +4236,27 @@ function changesRows() {
     .concat(sharedArgumentRows())
     .sort((a, b) => b.date.localeCompare(a.date));
 }
-function changesText(x) {
+function changesText(x, words) {
   let text = changesView.text.get(x);
   if (text === undefined) {
-    text = findText(JSON.stringify(x) + ' ' + (x.premises ? resultStmt(x, false) : x.satisfies ? modelStmt(x, false) : ''));
+    // JSON punctuation separates words. Normalize repeated keys, proof text
+    // and condition names once per search, retaining JSON's string escapes.
+    const parts = [];
+    const append = value => {
+      if (!words.has(value)) words.set(value, findText(JSON.stringify(value)));
+      const part = words.get(value);
+      if (part) parts.push(part);
+    };
+    const visit = value => {
+      if (!value || typeof value !== 'object') append(value);
+      else if (Array.isArray(value)) value.forEach(visit);
+      else for (const key of Object.keys(value)) { append(key); visit(value[key]); }
+    };
+    visit(x);
+    if (x.premises) parts.push(findText(resultStmt(x, false)));
+    else if (x.satisfies) parts.push(findText(modelStmt(x, false)));
+    // A modal symbol can also occur at the end of a field.
+    text = parts.join(' ').replace(/([□◇¬]) /g, '$1').trim();
     changesView.text.set(x, text);
   }
   return text;
@@ -4280,7 +4310,8 @@ function renderResults() {
   const all = changesRows();
   const range = changesView.range;
   const dated = range ? all.filter(r => r.date > range.after && r.date <= range.through) : all;
-  const matching = qf ? dated.filter(r => changesText(r.argument ? r.argument.a : r.x).includes(qf)) : dated;
+  const words = new Map();
+  const matching = qf ? dated.filter(r => changesText(r.argument ? r.argument.a : r.x, words).includes(qf)) : dated;
   const minor = matching.filter(r => r.change?.minor).length;
   const perModel = matching.filter(r => r.change?.shared).length;
   const rows = matching.filter(r => (state.showMinor || !r.change?.minor) && (state.showShared || !r.change?.shared));
@@ -5460,7 +5491,7 @@ function historyHtml(x) {
 }
 function renderPage(sel) {
   const el = document.getElementById('page');
-  if (['model', 'group'].includes(sel.type) && waitingForModels(el, true)) return;
+  if (waitingForModels(el, sel)) return;
   let h = `<button class="btn small" id="page-back">← back</button>`;
   if (sel.type === 'falsity') {
     h += '<h1>⊥</h1><p>An implication to False says that its premises cannot all hold together. False is a logical constant, not another optional principle.</p>';
