@@ -63,7 +63,14 @@ and reports unless it is asked for by name.
   uncompressed, kept in case the website's importer needs it) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
   change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
-  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python). The rankings are a file of their own
+  every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python).
+  On these large maps, publish all generated `model-details-*.js` files alongside `index.html`.
+  A model or group page loads one of them. A full-text Changes search loads any remaining
+  files. Keep the order of general arguments and conditions in sync with `split_model_details`,
+  which refers to their text by index. Only the
+  unfiltered proved base uses the build's model verdicts. Both JSON downloads stay complete.
+  Run `node scripts/check_model_details_ui.cjs` to check loading, retry and links.
+  The rankings are a file of their own
   (`PAGE_CHUNKS`), and when that would exceed the target, `truncate_rankings` cuts the stored
   rankings, every report to one common rank: whole above it, and below it only the core
   questions, model checks, recorded conjectures and the first thirty rows among each category's

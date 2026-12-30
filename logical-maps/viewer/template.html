@@ -1187,9 +1187,24 @@ function needChunk(name) {
       const part = (window.PMAP_CHUNKS || {})[name];
       if (!part) return done('failed');
       delete window.PMAP_CHUNKS[name];
+      restoreRepeats(part);
       decodeLynchpins(part.lynchpins);
       restoreLeanUrls(part);
-      Object.assign(DATA, part);
+      if (part.model_details) {
+        // Keep the objects already indexed by the engines, changes and explorer.
+        const texts = [...GENERAL, ...TOPIC_CONDITIONS];
+        const expand = x => { if (Number.isInteger(x.text)) x.text = texts[x.text].text; };
+        for (const body of Object.values(part.model_details)) {
+          expand(body);
+          (body.conditions || []).forEach(expand);
+        }
+        const fill = x => {
+          if (!part.model_details[x.$detail]) return;
+          Object.assign(x, part.model_details[x.$detail]);
+          delete x.$detail; delete x.$refs;
+        };
+        for (const m of [...MODELS, ...GROUPS]) { fill(m); (m.arguments || []).forEach(fill); }
+      } else Object.assign(DATA, part);
       done('loaded');
     };
     el.onerror = () => done('failed');
@@ -1197,8 +1212,34 @@ function needChunk(name) {
   }
   return chunkStatus[name];
 }
+const modelChunks = new Map(Object.entries(DATA.model_chunks || {}));
+const allModelChunks = [...new Set(modelChunks.values())];
+function pageChunk(sel) {
+  if (sel?.type === 'group') return modelChunks.get(sel.id);
+  if (sel?.type === 'model') return modelChunks.get(byMid.get(sel.id)?.group || '');
+}
 function onChunkLoaded(name) {
   if (name === 'conjectures' && state.tab === 'open') renderLynchpins();
+  if (allModelChunks.includes(name)) {
+    if (pageChunk(state.page) === name) renderPage(state.page);
+    if (state.search && !allModelChunks.some(k => chunkStatus[k] === 'loading')) renderResults();
+  }
+}
+// Only full records and full-text searches need the longer model arguments.
+// If the reader leaves while loading, onChunkLoaded respects the new selection.
+function waitingForModels(el, sel = null) {
+  const names = sel ? [pageChunk(sel)].filter(Boolean) : allModelChunks;
+  const pending = names.map(needChunk).filter(Boolean);
+  if (!pending.length) return false;
+  el.innerHTML = (sel ? '<button class="btn small" id="page-back">← back</button>' : '')
+    + (pending.includes('loading') ? '<p role="status">Loading model details…</p>'
+      : '<p role="alert">Could not load model details. <button class="lnk" data-retry>Retry</button></p>');
+  el.querySelector('#page-back')?.addEventListener('click', pageBack);
+  el.querySelector('[data-retry]')?.addEventListener('click', () => {
+    for (const k of names) if (chunkStatus[k] === 'failed') delete chunkStatus[k];
+    waitingForModels(el, sel);
+  });
+  return true;
 }
 const FALSE = "false";
 const TRUE = "⊤"; // Display-only ID, outside the record ID alphabet.
@@ -1275,21 +1316,69 @@ class FailChains {
     return this.made.get(c);
   }
 }
+// Check all single-principle additions to a model together. Bit i of a fact's mask
+// says that adding ids[i] derives that fact. A rule intersects its premise masks;
+// alternative derivations contribute their union. Iterate to closure, then collect
+// the additions deriving False or a forbidden fact. FailChains still constructs
+// proofs on demand with the ordinary, ordered closure.
+function modelFailures(ids, rules, negativeBackground) {
+  const index = new Map(ids.map((id, i) => [id, i]));
+  index.set(FALSE, ids.length);
+  const bits = ids.map((_, i) => 1n << BigInt(i));
+  const all = (1n << BigInt(ids.length)) - 1n;
+  const compiled = rules.map(r => ({to: index.get(r.conclusion), from: r.premises.map(p => index.get(p))}));
+  return (facts, violates) => {
+    const masks = [...bits, 0n];
+    for (const p of facts) masks[index.get(p)] = all;
+    let changed;
+    do {
+      changed = false;
+      for (const {to, from} of compiled) {
+        if (masks[to] === all) continue;
+        let mask = all;
+        for (const i of from) {
+          mask &= masks[i];
+          if (!mask) break;
+        }
+        const next = masks[to] | mask;
+        if (next !== masks[to]) { masks[to] = next; changed = true; }
+      }
+    } while (changed);
+    let bad = masks[index.get(FALSE)];
+    for (const p of negativeBackground) bad |= masks[index.get(p)];
+    for (const p of violates) bad |= masks[index.get(p)];
+    return ids.filter((_, i) => bad & bits[i]);
+  };
+}
 class Engine {
-  constructor(ids, results, models, background = [], negativeBackground = []) {
+  constructor(ids, results, models, background = [], negativeBackground = [], verdicts = null) {
     this.negativeBackground = negativeBackground;
     this.ids = ids; this.background = background; this.rules = Object.freeze([...results]); this.byId = new Map(results.map(r => [r.id, r])); this.models = models;
     this.cache = new Map(); this.across = new Map(); this.holds = new Map(); this.fails = new Map(); this.failWhy = new Map(); this.modelConflicts = new Map();
-    this.failedBy = new Map(); // principle -> the consistent models failing it, in model order
+    // Preserve model order while indexing each sign for witness queries.
+    this.heldBy = new Map(); this.failedBy = new Map();
+    let failures;
     for (const m of models) {
-      this.holds.set(m.id, new Set([...this.cl(m.satisfies).facts].filter(c => c !== FALSE)));
-      const conflict = this.conflict(m.satisfies, m.violates);
-      if (conflict) this.modelConflicts.set(m.id, conflict);
-      const f = new Set();
-      if (!conflict) for (const c of ids) if (this.reaches(m.satisfies, c, m.violates)) {
-        f.add(c);
-        if (!this.failedBy.has(c)) this.failedBy.set(c, []);
-        this.failedBy.get(c).push(m);
+      // Only the unfiltered base engine gets the build's verdicts. Background
+      // and source changes use the rules below. Proofs always use cl() on demand.
+      const row = verdicts?.[m.id];
+      let held, f;
+      if (typeof row === 'string' && row.length === ids.length) {
+        held = new Set(ids.filter((_, i) => row[i] === '+'));
+        f = new Set(ids.filter((_, i) => row[i] === '-'));
+      } else {
+        held = new Set([...this.cl(m.satisfies).facts].filter(c => c !== FALSE));
+        const conflict = this.conflict(m.satisfies, m.violates);
+        if (conflict) this.modelConflicts.set(m.id, conflict);
+        failures ||= modelFailures(ids, this.rules, negativeBackground);
+        f = new Set(conflict ? [] : failures(held, m.violates));
+      }
+      this.holds.set(m.id, held);
+      if (!this.modelConflicts.has(m.id)) for (const [index, facts] of [[this.heldBy, held], [this.failedBy, f]]) {
+        for (const c of facts) {
+          if (!index.has(c)) index.set(c, []);
+          index.get(c).push(m);
+        }
       }
       this.fails.set(m.id, f); this.failWhy.set(m.id, new FailChains(this, m, f));
     }
@@ -1586,29 +1675,48 @@ function recompute() {
   const backgroundProofs = new Set([...automatic.facts].flatMap(p => chain(p, automatic.why, graphBackgroundE.byId)));
   graphInferenceE = new Engine(ids, R.filter(r => r.status === 'proved' && (graphRuleVisible(r) || backgroundProofs.has(r.id))), [], [...background], [...new Set([...negativeBackground, ...graphBackgroundExcluded.keys()])]);
   const models = MODELS.filter(m => m.status === 'proved' && passes(m));
-  baseE = new Engine(ids, rules, models, topicBackground);
+  // The unfiltered and selected evidence usually coincide. Reuse an engine only
+  // for the same ordered rules and models, so witness and proof choices agree.
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  allEvidenceBaseE ||= new Engine(ids, R.filter(r => r.status === 'proved'), MODELS.filter(m => m.status === 'proved'),
+    topicBackground, [], DATA.server_analysis?.verdicts);
+  const matches = (e, rules, models) => e && same(e.rules, rules) && same(e.models, models);
+  if (!matches(baseE, rules, models)) baseE = matches(allEvidenceBaseE, rules, models) ? allEvidenceBaseE : new Engine(ids, rules, models, topicBackground);
   // A model with unknown or false background assumptions is not a witness
   // for the restricted theory. Never manufacture its missing assumptions.
   const fits = engine => engine.models.filter(m => !engine.modelConflicts.has(m.id) && [...background].every(p => engine.holds.get(m.id).has(p)) && [...negativeBackground].every(p => engine.fails.get(m.id).has(p)));
   // Compare the selected evidence with the complete recorded proved evidence,
   // under exactly the same background. Missing sources do not reopen a question.
-  allEvidenceBaseE ||= new Engine(ids, R.filter(r => r.status === 'proved'), MODELS.filter(m => m.status === 'proved'), topicBackground);
-  allEvidenceE = new Engine(ids, allEvidenceBaseE.rules, fits(allEvidenceBaseE), [...background], [...negativeBackground]);
+  const restricted = engine => {
+    const selected = fits(engine);
+    if (selected.length === engine.models.length && same([...background], topicBackground) && !negativeBackground.size) return engine;
+    return new Engine(ids, engine.rules, selected, [...background], [...negativeBackground]);
+  };
+  allEvidenceE = restricted(allEvidenceBaseE);
   // Historical conjecture records remain available in the question list, but
   // resolved questions cannot supply graph arrows or conjectural deductions.
   openGraphConjectures = new Set(R.filter(r => r.status === 'conjectured' && allEvidenceE.resolveConjecture(r).status === 'open').map(r => r.id));
   const conjecturalRules = R.filter(r => passes(r) && (r.status === 'proved' || openGraphConjectures.has(r.id)));
-  baseEC = new Engine(ids, conjecturalRules, MODELS.filter(passes), topicBackground);
-  E = new Engine(ids, rules, fits(baseE), [...background], [...negativeBackground]);
+  // With the overlay off the related-principles list still needs conjectural
+  // proofs, but only the overlay ever asks for conjectural countermodels.
+  const conjecturalModels = state.showConj ? MODELS.filter(passes) : [];
+  if (!matches(baseEC, conjecturalRules, conjecturalModels)) baseEC = matches(baseE, conjecturalRules, conjecturalModels) ? baseE : new Engine(ids, conjecturalRules, conjecturalModels, topicBackground);
+  E = baseE === allEvidenceBaseE ? allEvidenceE : restricted(baseE);
   const conflict = E.conflict([]);
   backgroundConflicts = conflict ? [conflict] : [];
   backgroundExcluded = new Map(conflict ? [] : ids.map(id => [id, E.excludes([], id)]).filter(([,proof]) => proof));
-  EC = new Engine(ids, conjecturalRules, fits(baseEC), [...background], [...negativeBackground]);
+  EC = baseEC === baseE ? E : restricted(baseEC);
   recomputeTheory();
-  const pair = new Map(); for (const a of ids) for (const b of ids) if (a !== b) pair.set(a + '|' + b, E.pair(a, b));
+  // Equivalence only needs mutual implication, not witnesses or proof chains
+  // for every ordered pair. An inconsistent premise never implies by explosion.
+  const consequences = new Map(ids.map(id => [id, E.conflict([id]) ? new Set() : E.cl([id]).facts]));
   const classes = [], seen = new Set();
-  for (const a of ids) { if (seen.has(a)) continue; const cls = [a, ...ids.filter(b => b !== a && pair.get(a + '|' + b).status === 'implies' && pair.get(b + '|' + a).status === 'implies')]; cls.forEach(x => seen.add(x)); classes.push(cls); }
-  A = { pair, classes };
+  for (const a of ids) {
+    if (seen.has(a)) continue;
+    const cls = [a, ...ids.filter(b => b !== a && consequences.get(a).has(b) && consequences.get(b).has(a))];
+    cls.forEach(x => seen.add(x)); classes.push(cls);
+  }
+  A = { pair: new Map(), classes };
 }
 // The explorer's counterpart of E's background readouts, under its own
 // assumptions and the same source-filtered proved rules.
@@ -1640,7 +1748,9 @@ function assumptionSettled(id, sign, without = null) {
 }
 function pairStatus(a, b) {
   if (isNegative(a) || isNegative(b)) return literalPair(a, b);
-  const base = A.pair.get(a + '|' + b);
+  const key = a + '|' + b;
+  if (!A.pair.has(key)) A.pair.set(key, E.pair(a, b));
+  const base = A.pair.get(key);
   if (base.status !== 'open' || !state.showConj) return base;
   const c = EC.pair(a, b); return c.status !== 'open' ? { ...c, status: c.status + '?' } : base;
 }
@@ -1711,9 +1821,11 @@ function referencedBy(id) {
   if (!crossRefIndex) {
     crossRefIndex = new Map();
     const text = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(text).join('\n') : v && typeof v === 'object' ? Object.values(v).map(text).join('\n') : '';
-    for (const x of [...R, ...P, ...MODELS.filter(m => !m.companion_of), ...GROUPS, ...GENERAL, ...BG_ITEMS])
-      for (const ref of new Set([...text(x).matchAll(CROSS_REF)].map(m => m[1])))
-        if (ref !== x.id) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), x.id]);
+    for (const x of [...R, ...P, ...MODELS.filter(m => !m.companion_of), ...GROUPS, ...GENERAL, ...BG_ITEMS]) {
+      const refs = new Set([...text(x).matchAll(CROSS_REF)].map(m => m[1]));
+      for (const part of [x, ...(x.arguments || [])]) for (const id of part.$refs || []) refs.add(id);
+      for (const ref of refs) if (ref !== x.id) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), x.id]);
+    }
     // A Background page's own prose, outside its items, as the build lists it.
     for (const p of BG_PAGES) for (const ref of p.refs || []) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), p.id]);
   }
@@ -1760,14 +1872,18 @@ function literalFollows(literal) {
 // and exclusions come from the selected evidence E, exactly as in the theory
 // explorer. A missing model or proof never becomes a verdict.
 function modelsSatisfying(literals, engine = E) {
-  const positive = literals.filter(l => !isNegative(l)), negative = literals.filter(isNegative).map(baseId);
-  return engine.models.filter(m => !engine.modelConflicts.has(m.id) && positive.every(p => engine.holds.get(m.id).has(p)) && negative.every(p => engine.fails.get(m.id).has(p)));
+  if (!literals.length) return engine.models.filter(m => !engine.modelConflicts.has(m.id));
+  const lists = literals.map(l => (isNegative(l) ? engine.failedBy : engine.heldBy).get(baseId(l)) || []);
+  const candidates = lists.reduce((a, b) => a.length <= b.length ? a : b);
+  if (!candidates.length || literals.length === 1) return candidates;
+  const {positive, negative} = splitLiterals(literals);
+  return candidates.filter(m => positive.every(p => engine.holds.get(m.id).has(p)) && negative.every(p => engine.fails.get(m.id).has(p)));
 }
 // Witnesses from the selected evidence, else from all recorded proved
 // evidence under the same background, flagged as outside the selection.
 function witnesses(literals) {
   const selected = modelsSatisfying(literals);
-  if (selected.length) return {models: selected.map(m => m.id), limited: false};
+  if (selected.length || E === allEvidenceE) return {models: selected.map(m => m.id), limited: false};
   const all = modelsSatisfying(literals, allEvidenceE);
   return {models: all.map(m => m.id), limited: all.length > 0};
 }
@@ -3790,10 +3906,27 @@ function changesRows() {
     .concat(sharedArgumentRows())
     .sort((a, b) => b.date.localeCompare(a.date));
 }
-function changesText(x) {
+function changesText(x, words) {
   let text = changesView.text.get(x);
   if (text === undefined) {
-    text = findText(JSON.stringify(x) + ' ' + (x.premises ? resultStmt(x, false) : x.satisfies ? modelStmt(x, false) : ''));
+    // JSON punctuation separates words. Normalize repeated keys, proof text
+    // and condition names once per search, retaining JSON's string escapes.
+    const parts = [];
+    const append = value => {
+      if (!words.has(value)) words.set(value, findText(JSON.stringify(value)));
+      const part = words.get(value);
+      if (part) parts.push(part);
+    };
+    const visit = value => {
+      if (!value || typeof value !== 'object') append(value);
+      else if (Array.isArray(value)) value.forEach(visit);
+      else for (const key of Object.keys(value)) { append(key); visit(value[key]); }
+    };
+    visit(x);
+    if (x.premises) parts.push(findText(resultStmt(x, false)));
+    else if (x.satisfies) parts.push(findText(modelStmt(x, false)));
+    // A modal symbol can also occur at the end of a field.
+    text = parts.join(' ').replace(/([□◇¬]) /g, '$1').trim();
     changesView.text.set(x, text);
   }
   return text;
@@ -3840,10 +3973,15 @@ function flushChanges() {
 function renderResults() {
   if (!changesView.limit) changesView.limit = CHANGES_PAGE;
   const qf = findText(state.search);
+  if (qf && waitingForModels(document.getElementById('results'))) {
+    document.getElementById('changes-summary').textContent = '';
+    return;
+  }
   const all = changesRows();
   const range = changesView.range;
   const dated = range ? all.filter(r => r.date > range.after && r.date <= range.through) : all;
-  const matching = qf ? dated.filter(r => changesText(r.argument ? r.argument.a : r.x).includes(qf)) : dated;
+  const words = new Map();
+  const matching = qf ? dated.filter(r => changesText(r.argument ? r.argument.a : r.x, words).includes(qf)) : dated;
   const minor = matching.filter(r => r.change?.minor).length;
   const perModel = matching.filter(r => r.change?.shared).length;
   const rows = matching.filter(r => (state.showMinor || !r.change?.minor) && (state.showShared || !r.change?.shared));
@@ -4649,8 +4787,9 @@ function renderPapers() {
 function openPaper(id) {
   if (!byPaperId.has(id)) return;
   state.selected = null; document.getElementById('pop').hidden = true;
+  showTab('background');
   document.getElementById('paper-search').value = '';
-  renderPapers(); showTab('background');
+  renderPapers();
   if (byBgPage.has('literature')) showBackgroundPage('literature');
   const target = document.getElementById('paper-' + id);
   target.scrollIntoView({block: 'start'}); target.focus({preventScroll: true});
@@ -5073,6 +5212,7 @@ function historyHtml(x) {
 }
 function renderPage(sel) {
   const el = document.getElementById('page');
+  if (waitingForModels(el, sel)) return;
   let h = `<button class="btn small" id="page-back">← back</button>`;
   if (sel.type === 'falsity') {
     h += '<h1>⊥</h1><p>An implication to False says that its premises cannot all hold together. False is a logical constant, not another optional principle.</p>';
@@ -5258,7 +5398,9 @@ function showTab(tab) {
   document.querySelectorAll('.pane').forEach(p => p.dataset.active = (p.id === 'pane-' + tab));
   document.getElementById('pop').hidden = true;
   placeDetail();
-  if (tab === 'graph') fitInitial();
+  if (tab === 'graph') { if (!layout) renderGraph(); fitInitial(); }
+  if (tab === 'background') ensureBackground();
+  if (tab === 'models' && !document.getElementById('models').firstElementChild) renderModels();
   if (tab === 'lattice') { renderLattice(); latticeFitInitial(); }
   if (tab === 'open') renderLynchpins();
   if (tab === 'theorems') renderTheorems();
@@ -6106,6 +6248,16 @@ function renderAll(refit) {
   document.querySelector('[data-tab="contribute"]').hidden = !DATA.contribute_html;
   document.getElementById('contribute').innerHTML = DATA.contribute_html || '';
   renderSubscripts(document.getElementById('contribute'));
+  // Avoid building hidden diagrams, lists and paginated notes on first load.
+  // Keep previously opened views in sync as the user changes the evidence.
+  if (!BG_PAGES.length || state.tab === 'background') ensureBackground();
+  if (state.tab === 'graph' || layout) { renderGraph(); if (refit) fitInitial(); }
+  if (state.tab === 'models' || document.getElementById('models').firstElementChild) renderModels();
+  renderResults(); renderOpen();
+  if (state.tab === 'theorems') renderTheorems();
+  if (state.tab === 'lattice') { renderLatticeFilters(); renderLattice(); }
+}
+function ensureBackground() {
   const backgroundPage = document.getElementById('background');
   if (!backgroundPage.dataset.ready) {
     if (BG_PAGES.length) renderBackgroundPages(backgroundPage);
@@ -6114,8 +6266,6 @@ function renderAll(refit) {
     mountPaperCatalogue(); backgroundPage.dataset.ready = 'true';
     if (BG_PAGES.length) showBackgroundPage(bgRoute().page || BG_PAGES[0].id, bgRoute().item, false);
   }
-  renderGraph(); if (refit) fitInitial(); renderModels(); renderResults(); renderOpen(); renderTheorems();
-  if (state.tab === 'lattice' && typeof renderLattice === 'function') { renderLatticeFilters(); renderLattice(); }
 }
 function resetBackground() {
   for (const id of [...background]) if (!topicBackground.includes(id)) background.delete(id);
@@ -6323,7 +6473,8 @@ for (const box of searchBoxes()) {
 function toggleFlip() {
   state.flipped = !state.flipped;
   for (const id of ['graph-flip', 'lat-flip']) document.getElementById(id)?.setAttribute('aria-pressed', String(state.flipped));
-  renderGraph(); renderLattice();
+  if (layout || !onLattice()) renderGraph();
+  renderLattice();
   if (onLattice()) latticeFit(); else fit();
 }
 for (const id of ['graph-flip', 'lat-flip']) document.getElementById(id)?.addEventListener('click', toggleFlip);
@@ -7217,12 +7368,13 @@ function applyLatticeView(id, render = true) {
   if (lat) viewChoice.lattice = null;
   refreshPrincipleControls();  // the sidebar's ticks and counts were drawn before the view applied
 })();
+// Choose the opening diagram before laying out either view.
+const firstTab = T.default_tab && document.querySelector(`.tab[data-tab="${T.default_tab}"]:not([hidden])`);
+if (firstTab) state.tab = firstTab.dataset.tab;
 renderAll(true);
-renderLattice();
-requestAnimationFrame(fit);
-// A topic may open on another tab than the graph (topic.yaml default_tab).
+if (state.tab === 'graph') requestAnimationFrame(fit);
 for (const id of ['pr-filters', 'lat-filters', 'models', 'open', 'pop', 'graph-related', 'lat-related']) wirePreviews(document.getElementById(id));
-if (T.default_tab && T.default_tab !== 'graph') document.querySelector(`.tab[data-tab="${T.default_tab}"]:not([hidden])`)?.click();
+if (firstTab && state.tab !== 'graph') showTab(state.tab);
 // A link to a Background page or item, #background/<page>[/<item>], opens it.
 if (BG_PAGES.length && /^#background(\/|$)/.test(window.location.hash || '')) { showTab('background'); showBackgroundPage(bgRoute().page, bgRoute().item, false); }
 // A link to a record page, #model/<id> (or result, principle, group), opens it.

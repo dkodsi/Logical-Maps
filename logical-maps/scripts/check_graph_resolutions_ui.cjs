@@ -20,6 +20,26 @@ function page(data) {
 }
 const absent = (w, id) => assert.ok(w.eval(`!buildGraph().edges.some(e=>e.r?.id===${JSON.stringify(id)}||e.via?.includes(${JSON.stringify(id)}))`), id + ' supplies neither arrows nor derived paths');
 try {
+  // Classicism opens on the lattice. Changing evidence there must also affect
+  // the first graph and explorer the reader opens, with no hidden layout.
+  {
+    const w = page({...data, topic:{...data.topic, default_tab:'lattice'}}), d = w.document;
+    assert.ok(d.querySelector('#pane-lattice[data-active="true"] .lat-node'));
+    assert.equal(d.querySelector('#graph .node, #models .ex, #theorems .theorems-list'), null);
+    assert.equal(w.eval("witnesses(['a','!b']).limited"), false);
+    d.querySelector('[data-source-filter="witness"]').click();
+    assert.equal(w.eval("witnesses(['a','!b']).limited"), true);
+    assert.equal(w.eval('layout'), null);
+    d.querySelector('[data-tab="graph"]').click();
+    assert.ok(d.querySelector('#graph .node'));
+    assert.equal(w.eval("pairStatus('a','b').status"), 'open');
+    d.querySelector('[data-tab="models"]').click();
+    assert.ok(d.querySelector('#models .ex'));
+    assert.equal(d.querySelector('#models [data-ex-inspect][data-id="counterexample"]'), null);
+    d.querySelector('[data-tab="graph"]').click();
+    d.querySelector('[data-source-filter="witness"]').click();
+    assert.equal(w.eval("pairStatus('a','b').status"), 'independent');
+  }
   const w = page(data), d = w.document;
   d.getElementById('show-conj').click();
   for (const id of ['refuted','resolved']) absent(w,id);
