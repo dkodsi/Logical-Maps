@@ -755,8 +755,11 @@ details does not cover or resize the graph. The panel lists selected principles 
 definitions and individual remove buttons.
 
 The Conjectures tab shares the background controls. Its sections collapse. In order they are
-**Core Questions**, **High-Value Questions**, **Interesting Questions**, **Conjectures** and
-**Automatically Generated Conjectures**:
+**Conjectures**, **Core Questions**, **High-Value Questions**, **Interesting Questions** and
+**Automatically Generated Conjectures**. Equivalent premise combinations share a line, with their
+common premises stated once: A ∧ (B or C ∧ D). The ⊢ (or ⊬) in each question opens it in the
+Theory Explorer, which then assumes the background, the premises (of every equivalent combination)
+and the denial of the conclusion (of every equivalent one), and lists the models that fit.
 **High-Value Questions** ranks open questions by the harmonic mean of what the
 two answers would settle. If each answer is as likely as the map leaves room
 for it, inversely to how much it would settle, that is the number of other

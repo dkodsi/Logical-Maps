@@ -2727,6 +2727,33 @@ LYNCHPIN_VERDICTS = {"proved": {"entails": "proved", "not": "refuted"}, "refuted
                      "consistent": {"entails": "refuted", "not": "proved"}}
 
 
+def factor_premises(sets: list) -> list:
+    """Equivalent premise combinations with what they share taken out, as (common premises, choices)
+    groups, a choice being a list of alternative conjunctions: A ∧ C or A ∧ D is A ∧ (C or D), and
+    every pairing of A or B with C or D is (A or B) ∧ (C or D). Without anything shared by all, they are
+    grouped by the premise most of them share. (factorPremises in viewer/template.html does the same.)"""
+    common = [x for x in sets[0] if all(x in S for S in sets)]
+    rests = [[x for x in S if x not in common] for S in sets]
+    if len(sets) == 1:
+        return [(common, [])]
+    if all(rests):
+        if len(rests) > 3 and all(len(S) == 2 for S in rests):
+            names = list(dict.fromkeys(x for S in rests for x in S))
+            right = [x for x in names[1:] if any(x in S and names[0] in S for S in rests)]
+            left = [x for x in names if x not in right]
+            if (len(left) > 1 and len(right) > 1 and len(left) * len(right) == len(rests)
+                    and all(any(x in left for x in S) and any(x in right for x in S) for S in rests)):
+                return [(common, [[[x] for x in side] for side in (left, right)])]
+        if common:
+            return [(common, [rests])]
+    count = {x: sum(x in S for S in sets) for S in sets for x in S}
+    most = max(count.values())
+    if common or most < 2:
+        return [(list(S), []) for S in sets]
+    pivot = next(x for S in sets for x in S if count[x] == most)
+    return [*factor_premises([S for S in sets if pivot in S]), *factor_premises([S for S in sets if pivot not in S])]
+
+
 def lynchpin_row_text(r: dict, nm, conjecture: bool = False, auto: bool = False) -> str:
     """S ⊢ c for a question, model: principle for a model check; a starred tier marks a recorded
     conjecture. As a recorded conjecture, ⊬ when the record denies the entailment; as an automatically
@@ -2737,10 +2764,13 @@ def lynchpin_row_text(r: dict, nm, conjecture: bool = False, auto: bool = False)
         return f"{r['model']}: {'¬' if claim == 'not' else ''}{nm(r['principle'])}{star}"
     turnstile = "⊬" if claim == "not" else "⊢"
     premise_sets = r.get("premise_sets", [r["premises"]])
+    groups = factor_premises(premise_sets)
     antecedents = []
-    for S in premise_sets:
-        text = ' ∧ '.join(nm(x) for x in S) or '⊤'
-        antecedents.append(f"({text})" if len(premise_sets) > 1 and len(S) > 1 else text)
+    for common, choices in groups:
+        parts = [nm(x) for x in common]
+        parts += [f"({' or '.join(' ∧ '.join(nm(x) for x in S) for S in choice)})" for choice in choices]
+        text = ' ∧ '.join(parts) or '⊤'
+        antecedents.append(f"({text})" if len(groups) > 1 and len(parts) > 1 else text)
     conclusions = ' or '.join(nm(c) for c in r.get("conclusions", [r["conclusion"]]))
     return f"{' or '.join(antecedents)} {turnstile} {conclusions}{star}"
 
@@ -7247,6 +7277,9 @@ def selftest():
     assert all((frozenset(S), c) in shorts for S, c in Li.open_questions()), "every short open question is listed"
     assert Li._principle_family("□P1") == Li._principle_family("P1 (type t)") == "P1", "boxes and types do not make a new principle"
     assert [r["rank"] for r in iq] == list(range(1, len(iq) + 1)) and INTERESTING_NO * iq[0]["no"] + iq[0]["yes"] == max(INTERESTING_NO * r["no"] + r["yes"] for r in iq), "the best score comes first"
+    for sets, text in [([["a", "b", "c"], ["a", "d"]], "a ∧ (b ∧ c or d)"), ([["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"]], "(a or b) ∧ (c or d)"),
+                       ([["a", "b"], ["a", "c"], ["d"]], "(a ∧ (b or c)) or d"), ([["a", "b"], ["c", "d"]], "(a ∧ b) or (c ∧ d)")]:
+        assert lynchpin_row_text({"kind": "question", "premises": sets[0], "premise_sets": sets, "conclusion": "z"}, str) == text + " ⊢ z"
     assert not Lynchpins(ly).interesting()["rows"], "too few results to tell which principles are related"
     enc_iq = compact_viewer_payload({"topic": {}, "lynchpins": {"reports": [{"trivial": [], "rows": [], "auto": [], "interesting": iq}]}})
     assert len(enc_iq["lynchpins"]["reports"][0]["interesting"]["data"]) == len(iq)

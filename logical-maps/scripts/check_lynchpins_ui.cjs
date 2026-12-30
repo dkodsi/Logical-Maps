@@ -120,8 +120,8 @@ try {
   assert.equal(det().querySelector('summary').textContent.trim(),'High-Value Questions');
   assert.equal(auto().querySelector('summary').textContent.trim(),'Automatically Generated Conjectures');
   assert.equal(recorded().querySelector('summary').textContent.trim(),'Conjectures','no count on the dropdown');
-  assert.ok(det().compareDocumentPosition(recorded())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'central questions, then the conjectures');
-  assert.ok(recorded().compareDocumentPosition(auto())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'then the generated ones');
+  assert.ok(recorded().compareDocumentPosition(det())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'conjectures, then the central questions');
+  assert.ok(det().compareDocumentPosition(auto())&dom.window.Node.DOCUMENT_POSITION_FOLLOWING,'then the generated ones');
   assert.equal(recorded().open,false); assert.equal(auto().open,false);
   assert.equal(body('open-recorded').innerHTML,''); assert.equal(body('open-auto').innerHTML,'');
   show(dom,'open');

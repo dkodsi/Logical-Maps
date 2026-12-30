@@ -86,9 +86,9 @@ and reports unless it is asked for by name.
   an exclusion or a fitting model; a model check is scored the same way. A row that a
   recorded conjecture asks about carries that record (a bronze star and a details
   link; silver or gold when the record sets `tier`). The viewer's sections are
-  "Core Questions", "High-Value Questions", "Interesting Questions" (up to four premises about related
+  "Conjectures" (first), "Core Questions", "High-Value Questions", "Interesting Questions" (up to four premises about related
   principles, `Lynchpins.interesting`, stored as each report's `interesting`; the `INTERESTING_*`
-  constants set its bars, weighting and variety), and "Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
+  constants set its bars, weighting and variety), and "Automatically Generated Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
   with C ⇒ A and C ⇒ B established; ranked by the geometric mean of the core
   questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows). `Lynchpins`
   in `scripts/pmap.py` is the only implementation: `build` stores its full rankings and

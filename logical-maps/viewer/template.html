@@ -452,6 +452,8 @@
   .dim { color: var(--ink-3); font-size: 11px; }
   .lnk { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; text-align: left; font: inherit; }
   .lnk:hover { text-decoration: underline; }
+  .lnk.turnstile { padding: 0 6px; margin: 0 -3px; border-radius: 3px; }
+  .lnk.turnstile:hover, .lnk.turnstile:focus-visible { background: var(--accent); color: var(--panel); text-decoration: none; }
   .conjunction-abbreviation { font-weight: 600; white-space: nowrap; }
   .full-conjunction { margin: 8px 0; font: 13px/1.45 var(--sans); }
   .full-conjunction summary { color: var(--accent); cursor: pointer; }
@@ -4185,11 +4187,12 @@ function renderOpen() {
   warning.hidden = !inconsistent && !allConflict;
   warning.innerHTML = inconsistent ? `<h2>Background is inconsistent</h2><p>These assumptions cannot all hold together. Conjecture resolutions are unavailable until the conflicting assumptions are removed.</p>${conjectureEvidence({via: backgroundConflicts[0].via, models: []})}<p>This check uses proved results under the current evidence filters.</p>` : allConflict ? `<h2>Additional evidence shows the background is inconsistent</h2><p>Verdicts from the selected evidence cannot establish which questions remain open with all recorded evidence.</p>${conjectureEvidence({via: allConflict.via, models: []}, allEvidenceBaseE, 'Background conflict with all recorded evidence')}` : '';
   wire(warning);
-  let h = `<details id="open-core"${state.core ? ' open' : ''}><summary>Core Questions</summary><p class="hint">Core Questions correspond to implications of the form (a) ⊢ C, with no premises; (b) A ⊢ C, with a single premise (C a principle or ⊥); (c) A ∧ B ⊢ ⊥; or (d) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no. <span id="open-core-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
+  let h = '<p class="hint explore-hint">Click ⊢ in any line to open the question in the Theory Explorer, with its premises assumed and its conclusion denied.</p>';
+  h += `<details id="open-recorded"${state.recorded ? ' open' : ''}><summary>Conjectures</summary><label class="conj-scope" title="All the conjectures the map has recorded, whatever the background and the shown principles: those still open, those since proved (from other results, or by a proof added to the record), and those refuted by a model, with a link to the proof or the refuting model."><input type="checkbox" id="show-resolved"${state.showResolved ? ' checked' : ''}> Show all recorded conjectures, including those since proved or refuted</label><div class="lynchpin-body"></div></details>`;
+  h += `<details id="open-core"${state.core ? ' open' : ''}><summary>Core Questions</summary><p class="hint">Core Questions correspond to implications of the form (a) ⊢ C, with no premises; (b) A ⊢ C, with a single premise (C a principle or ⊥); (c) A ∧ B ⊢ ⊥; or (d) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no. <span id="open-core-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
   h += `<details id="lynchpins"${state.lynchpins ? ' open' : ''}><summary>High-Value Questions</summary><p class="hint">Open questions ranked by how much both answers would settle, the harmonic mean of if yes and if no. <span id="open-progress" hidden></span></p><div class="lynchpin-body"></div></details>`;
   // Only for a map settled enough to have the list (Lynchpins.interesting in scripts/pmap.py).
   h += `<details id="open-interesting"${state.interesting ? ' open' : ''}><summary>Interesting Questions</summary><p class="hint">Open questions with up to four premises about related principles, ones that tend to occur in the same results. They are ranked by how many questions on this list each answer would settle, with “if no” counting three times as much as “if yes”: this favors weaker implications, which are likelier to be true. Close variants of a question higher up are moved down, and no principle takes up more than five of the top thirty places. <span id="open-interesting-count" hidden></span></p><div class="lynchpin-body"></div></details>`;
-  h += `<details id="open-recorded"${state.recorded ? ' open' : ''}><summary>Conjectures</summary><label class="conj-scope" title="All the conjectures the map has recorded, whatever the background and the shown principles: those still open, those since proved (from other results, or by a proof added to the record), and those refuted by a model, with a link to the proof or the refuting model."><input type="checkbox" id="show-resolved"${state.showResolved ? ' checked' : ''}> Show all recorded conjectures, including those since proved or refuted</label><div class="lynchpin-body"></div></details>`;
   h += `<details id="open-auto"${state.auto ? ' open' : ''}><summary>Automatically Generated Conjectures</summary><p class="hint">Questions ranked by how many questions would be settled by a negative result.</p><div class="lynchpin-body"></div></details>`;
   const el = document.getElementById('open'); el.innerHTML = h;
   wire(el);
@@ -4278,6 +4281,30 @@ function openShare(c) {
   const share = 100 * c.open / c.questions;
   return c.open && share < 0.1 ? '<0.1' : c.open < c.questions && share > 99.9 ? '>99.9' : share === 100 ? '100' : share.toFixed(1);
 }
+// Equivalent premise combinations, with what they share taken out: A ∧ C or A ∧ D is A ∧ (C or D), and
+// every pairing of A or B with C or D is (A or B) ∧ (C or D). Each group is its common premises and
+// its choices, each a list of alternative conjunctions; without anything shared by all, the
+// combinations are grouped by the premise most of them share. (factor_premises in scripts/pmap.py
+// does the same.)
+function factorPremises(sets) {
+  const common = sets[0].filter(id => sets.every(S => S.includes(id)));
+  const rests = sets.map(S => S.filter(id => !common.includes(id)));
+  if (sets.length === 1) return [{ common, choices: [] }];
+  if (rests.every(S => S.length)) {
+    if (rests.length > 3 && rests.every(S => S.length === 2)) {
+      const all = [...new Set(rests.flat())], right = all.filter(id => rests.some(S => S.includes(id) && S.includes(all[0]) && id !== all[0]));
+      const left = all.filter(id => !right.includes(id));
+      if (left.length > 1 && right.length > 1 && left.length * right.length === rests.length
+        && rests.every(S => S.some(id => left.includes(id)) && S.some(id => right.includes(id)))) return [{ common, choices: [left, right].map(side => side.map(id => [id])) }];
+    }
+    if (common.length) return [{ common, choices: [rests] }];
+  }
+  const count = id => sets.filter(S => S.includes(id)).length;
+  const most = Math.max(...sets.flat().map(count));
+  if (common.length || most < 2) return sets.map(S => ({ common: S, choices: [] }));
+  const pivot = sets.flat().find(id => count(id) === most);
+  return [...factorPremises(sets.filter(S => S.includes(pivot))), ...factorPremises(sets.filter(S => !S.includes(pivot)))];
+}
 const SETTLED = new Set(['proved', 'refuted', 'excluded', 'consistent', 'inconsistent']);
 function rankedTable(rep, rows, mode = 'questions', tail = '') {
   // The class of theorems is shown as True, as elsewhere in the viewer.
@@ -4291,19 +4318,30 @@ function rankedTable(rep, rows, mode = 'questions', tail = '') {
   const denies = r => mode === 'recorded' ? r.claim === 'not' : mode === 'auto' ? r.auto_claim === 'not' : false;
   const rankOf = r => mode === 'auto' ? r.auto_rank : mode === 'core' ? r.core_rank : r.rank;
   const premiseText = S => S.map(pb).join(' ∧ ') || esc(name(TRUE));
-  // The longer questions can be put in a dozen ways: beyond three, the shortest form stands for them all.
+  // The longer questions can be put in a dozen ways: when they would name more than eight
+  // principles even with the common premises taken out, the shortest form stands for them all.
   const plainNames = S => S.map(id => name(id)).join(' ∧ ') || name(TRUE);
-  const premises = r => mode === 'interesting' && r.premise_sets?.length > 3
+  const alternatives = sets => sets.map(premiseText).join(' or ');
+  const premisesText = groups => groups.map(g => {
+    const parts = [...g.common.map(pb), ...g.choices.map(c => `(${alternatives(c)})`)];
+    return groups.length > 1 && parts.length > 1 ? `(${parts.join(' ∧ ')})` : parts.join(' ∧ ') || esc(name(TRUE));
+  }).join(' or ');
+  const longPremises = groups => groups.reduce((n, g) => n + g.common.length + g.choices.flat(2).length, 0) > 8;
+  const premises = r => mode === 'interesting' && r.premise_sets?.length > 3 && longPremises(factorPremises(r.premise_sets))
     ? `${premiseText(r.premises)} <span class="equivalent-premises dim" title="${esc(r.premise_sets.slice(1).map(plainNames).join('\n'))}">(or ${r.premise_sets.length - 1} equivalent combinations)</span>`
     : r.premise_sets?.length > 1
-    ? `<span class="equivalent-premises" title="Equivalent under the background">${r.premise_sets.map(S => S.length > 1 ? `(${premiseText(S)})` : premiseText(S)).join(' or ')}</span>`
+    ? `<span class="equivalent-premises" title="Equivalent under the background">${premisesText(factorPremises(r.premise_sets))}</span>`
     : premiseText(r.premises);
   const conclusions = r => r.conclusions?.length > 1
     ? `<span class="equivalent-conclusions" title="Equivalent under these premises and the background">${r.conclusions.map(pb).join(' or ')}</span>`
     : pb(r.conclusion);
+  // The turnstile takes the question to the Theory Explorer. Equivalent premise combinations are
+  // all assumed there and equivalent conclusions all denied.
+  const listed = xs => esc([...new Set(xs)].filter(id => id !== FALSE && !trivial.has(id)).join(' '));
+  const turnstile = r => `<button class="lnk turnstile" data-explore-assume="${listed((r.premise_sets || [r.premises]).flat())}" data-explore-deny="${listed(r.conclusions || [r.conclusion])}" title="Open in the Theory Explorer, with the premises assumed and the conclusion denied">${denies(r) ? '⊬' : '⊢'}</button>`;
   const stmt = r => r.kind === 'check'
     ? `<button class="lnk" data-model="${esc(r.model)}">${esc(byMid.get(r.model)?.name || r.model)}</button>: ${denies(r) ? '¬' : ''}${pb(r.principle)}`
-    : `${premises(r)} ${denies(r) ? '⊬' : '⊢'} ${conclusions(r)}`;
+    : `${premises(r)} ${turnstile(r)} ${conclusions(r)}`;
   const key = r => r.kind === 'check' ? `check|${r.model}|${r.principle}` : `q|${r.premises.join('+')}|${r.conclusion}`;
   // A recorded conjecture that asks the row's question travels with it, with its interest
   // stars (the best of them, when several ask it) and a link to the record.
@@ -5250,6 +5288,7 @@ function wire(el) {
   el.querySelectorAll('button[data-open-model]').forEach(b => b.addEventListener('click', () => openPage({ type: 'model', id: b.dataset.openModel })));
   el.querySelectorAll('button[data-open-group]').forEach(b => b.addEventListener('click', () => openPage({ type: 'group', id: b.dataset.openGroup })));
   el.querySelectorAll('button[data-explore]').forEach(b => b.addEventListener('click', () => exploreTheory(b.dataset.explore, b.dataset.exploreSign)));
+  el.querySelectorAll('button[data-explore-assume]').forEach(b => b.addEventListener('click', () => exploreQuestion(b.dataset.exploreAssume.split(' ').filter(Boolean), b.dataset.exploreDeny.split(' ').filter(Boolean))));
   el.querySelectorAll('button[data-open-argument]').forEach(b => b.addEventListener('click', () => openPage({ type: 'argument', id: b.dataset.openArgument })));
   el.querySelectorAll('button[data-open-result]').forEach(b => b.addEventListener('click', () => openPage({ type: 'result', id: b.dataset.openResult })));
   el.querySelectorAll('button[data-open-background]').forEach(b => b.addEventListener('click', () => openBackground(b.dataset.openBackground)));
@@ -5991,6 +6030,14 @@ function exploreTheory(id, sign) {
   state.modelId = null; state.groupId = null;
   showTab('models');
   setTheoryAssumption(id, sign);
+}
+// A question opens it with the background it was asked under, its premises, and the denial of its conclusion.
+function exploreQuestion(assume, deny) {
+  theory.positive = new Set([...topicBackground, ...background, ...assume]);
+  theory.negative = new Set([...negativeBackground, ...deny].filter(id => !theory.positive.has(id)));
+  state.modelId = null; state.groupId = null;
+  showTab('models');
+  rerenderTheory();
 }
 function resetTheory() {
   for (const id of [...theory.positive]) if (!topicBackground.includes(id)) theory.positive.delete(id);
