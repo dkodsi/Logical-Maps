@@ -1543,18 +1543,21 @@ class Lynchpins:
         out += [(S, FALSE) for (S, _, _), st in zip(self.sets, self.qfalse) if st == "open"]
         return out
 
-    def settled_by(self, data: dict) -> list:
+    def settled_by(self, data: dict, groups=None) -> list:
         """These questions as a part of the evidence settles them: data's results and models
         (a subset of this map's, such as the Lean-checked part) under the same background. Per
         premise set, (settled conclusions, consistency status), in the terms of `settled` and
-        `qfalse`. The questions stay this map's, so the counts are comparable."""
+        `qfalse`. The questions stay this map's, so the counts are comparable. `groups` gives other
+        questions than those with up to two premises: (premise ids, conclusion mask, whether consistency is asked)."""
         other = Lynchpins(data, self.background[len(data["topic"].get("background", [])):], self.negative, universe=False)
         assert other.ids == self.ids
         out = []
-        for (S, pm, _), g, st in zip(self.sets, self.qmask, self.qfalse):
-            F = other._cl(S)
+        if groups is None:
+            groups = ((S, g, st is not None) for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse))
+        for S, g, consistency in groups:
+            pm, F = self._mask(S), other._cl(S)
             if F & other.BAD:
-                out.append((g, None if st is None else "proved")); continue
+                out.append((g, "proved" if consistency else None)); continue
             held = [Fm for H, Fm in other.wit if H & pm == pm]
             refuted = 0
             for Fm in held:
@@ -1563,7 +1566,7 @@ class Lynchpins:
             for low in self._bits(g & ~s):
                 if other._ext(F, self.id_of[low]) & other.BAD:
                     s |= low
-            out.append((s, None if st is None else "refuted" if held else "open"))
+            out.append((s, None if not consistency else "refuted" if held else "open"))
         return out
 
     def progress(self, *, include_selection: bool = False, lean: dict | None = None) -> dict:
@@ -1959,131 +1962,11 @@ class Lynchpins:
         picked would settle it, and in each run of INTERESTING_LISTED rows no principle, its boxed
         form and its versions at other types counted as one, occurs more than INTERESTING_CAP times
         while another question is left."""
-        from itertools import combinations
-        ids, proper, bit, BAD = self.ids, self.proper, self.bit, self.BAD
-        if self.inconsistent or _open_share(self.progress()) > INTERESTING_MAX_OPEN:
+        pool = self._interesting_pool()
+        if pool is None:
             return {"rows": []}
-        rep_of = {x: cls[0] for cls in self.classes for x in cls}
-        index = {a: i for i, a in enumerate(proper)}
-        n = len(proper)
-        # Which principles each proved result mentions, and how often each pair is mentioned together.
-        recorded = []
-        co = [[0] * n for _ in range(n)]
-        for r in self.results:
-            P = sorted({index[rep_of[x]] for x in r["premises"] if rep_of.get(x) in index})
-            c = r["conclusion"] if r["conclusion"] == FALSE else rep_of.get(r["conclusion"])
-            if c != FALSE and c not in index:
-                continue
-            Z = sorted({*P, *([] if c == FALSE else [index[c]])})
-            recorded.append((P, c, Z))
-            for x in Z:
-                for y in Z:
-                    co[x][y] += 1
-
-        def company(Z, out=()):
-            """The rows of Z in the table, scaled for how often each principle occurs and to length
-            one; `out` names the principles of a result to leave out."""
-            deg = [max(co[i][i] - (i in out), 1) for i in range(n)]
-            rows = {}
-            for x in Z:
-                v = [1.0 if y == x else (co[x][y] - (x in out and y in out)) / (deg[x] * deg[y]) ** 0.5 for y in range(n)]
-                norm = sum(a * a for a in v) ** 0.5
-                rows[x] = [a / norm for a in v]
-            return rows
-        dot = lambda v, w: sum(a * b for a, b in zip(v, w))
-
-        def alone(Z):
-            """How related the principles of a recorded result are by the other results alone."""
-            rows = company(Z, set(Z))
-            return min((dot(rows[x], rows[y]) for x, y in combinations(Z, 2)), default=1.0)
-        marks = sorted((alone(Z) for P, c, Z in recorded if len(P) >= 2 and len(Z) == len(P) + (c != FALSE)), reverse=True)
-        if len(marks) < INTERESTING_MIN_RESULTS:
-            return {"rows": []}
-        bar = {k: max(marks[min(len(marks) - 1, int(share * len(marks)))], 1e-9) for k, share in INTERESTING_SHARES.items()}
-        rel = [[1.0] * n for _ in range(n)]
-        rows = company(range(n))
-        for x, y in combinations(range(n), 2):
-            rel[x][y] = rel[y][x] = dot(rows[x], rows[y])
-        near = lambda k: [{y for y in range(n) if y != x and rel[x][y] >= bar[k]} for x in range(n)]
-
-        ext, closures = self._ext, {(): self._cl(())}
-
-        def cl(S):
-            F = closures.get(S)
-            if F is None:
-                F = closures[S] = ext(cl(S[:-1]), S[-1])
-            return F
-        holds, fails = {a: 0 for a in proper}, {a: 0 for a in proper}
-        for i, (H, Fm) in enumerate(self.wit):
-            for a in proper:
-                if H & bit[a]:
-                    holds[a] |= 1 << i
-                elif Fm & bit[a]:
-                    fails[a] |= 1 << i
-        everywhere = (1 << len(self.wit)) - 1
-
-        def models_of(S):
-            m = everywhere
-            for x in S:
-                m &= holds[x]
-            return m
-        refuted = lambda S, c: bool(models_of(S) & (everywhere if c == FALSE else fails[c]))
-        smaller = lambda S: [S[:i] + S[i + 1:] for i in range(len(S))]
-        independent = lambda S: all(not cl(T) & (bit[x] | BAD) for x, T in zip(S, smaller(S)))
-
-        def is_open(S, c):
-            """An open question, asked where no smaller premise set proves or excludes c; S independent."""
-            F = cl(S)
-            if F & BAD or refuted(S, c):
-                return False
-            if c == FALSE:
-                return True
-            return not F & bit[c] and not ext(F, c) & BAD   # so no smaller set settles it either
-
-        found = {}   # (closure of S, closure with c) -> the ways of asking it
-        score_of = lambda S, c: min((rel[x][y] for x, y in combinations([index[a] for a in (S if c == FALSE else (*S, c))], 2)), default=1.0)
-
-        def add(S, c):
-            F = cl(S)
-            found.setdefault((F, F | bit[FALSE] if c == FALSE else ext(F, c)), set()).add((S, c))
-        short = self.open_questions()
-        few = len(short) <= INTERESTING_SHORT
-        for S, c in short:
-            if few or score_of(S, c) >= bar[3]:
-                add(tuple(sorted(S, key=index.get)), c)
-        for k in INTERESTING_SHARES:
-            adj = near(k)
-
-            def cliques(S, candidates):
-                if len(S) == k:
-                    yield tuple(proper[x] for x in S), candidates
-                    return
-                for x in sorted(candidates):
-                    if (not S or x > S[-1]) and independent((*(proper[y] for y in S), proper[x])):
-                        yield from cliques((*S, x), candidates & adj[x])
-            for S, candidates in cliques((), set(range(n))):
-                if cl(S) & BAD:
-                    continue
-                # With four premises, every question left by dropping one has to be refuted.
-                parts = [models_of(T) for T in smaller(S)] if k > 3 else []
-                for c in [FALSE, *(proper[x] for x in sorted(candidates))]:
-                    if all(m & (everywhere if c == FALSE else fails[c]) for m in parts) and is_open(S, c):
-                        add(S, c)
-        # The strengthenings of the recorded results by one change.
-        above = {p: [q for q in proper if q != p and cl((p,)) & bit[q]] for p in proper if not cl((p,)) & BAD}   # weaker
-        below = {c: [d for d in above if d != c and cl((d,)) & bit[c]] for c in proper}                          # stronger
-        for P, c, _ in recorded:
-            P = [proper[x] for x in P]
-            if any(p not in above for p in P):
-                continue
-            tries = [([y for y in P if y != x] + more, c) for x in P for more in ([], *([q] for q in above[x]))]
-            tries += [(P, d) for d in (below[c] if c != FALSE else ())]
-            for S, d in tries:
-                S = set(S)
-                S = tuple(sorted((x for x in S if not any(y != x and cl((y,)) & bit[x] for y in S)), key=index.get))
-                if d not in S and len(S) <= max(INTERESTING_SHARES) and is_open(S, d):
-                    add(S, d)
-
+        found, bar, index, score_of = pool["found"], pool["bar"], pool["index"], pool["score_of"]
+        ids, proper, bit, BAD, ext, n = self.ids, self.proper, self.bit, self.BAD, self._ext, len(self.proper)
         # One row for each question, headed by its shortest and most related form.
         order = lambda q: (len(q[0]), -round(score_of(*q), 9), [index[x] for x in q[0]], index.get(q[1], n))
         questions = sorted(((key, sorted(forms, key=order)) for key, forms in found.items()), key=lambda item: order(item[1][0]))
@@ -2194,6 +2077,197 @@ class Lynchpins:
             rows.append(row)
         return {"rows": rows, "bars": {str(k): round(v, 4) for k, v in bar.items()}}
 
+    def _interesting_pool(self) -> dict | None:
+        """The questions that qualify for the list (see `interesting`), or None for a map without it:
+        the open ones in `found`, by what makes them equivalent, and in `asked` the settled ones too,
+        for counting (without those with up to two premises when `short`: then all of them qualify)."""
+        if getattr(self, "_pool", None) is None:
+            self._pool = (self._find_interesting(),)
+        return self._pool[0]
+
+    def _find_interesting(self) -> dict | None:
+        from itertools import combinations
+        proper, bit, BAD = self.proper, self.bit, self.BAD
+        if self.inconsistent or _open_share(self.progress()) > INTERESTING_MAX_OPEN:
+            return None
+        rep_of = {x: cls[0] for cls in self.classes for x in cls}
+        index = {a: i for i, a in enumerate(proper)}
+        n = len(proper)
+        # Which principles each proved result mentions, and how often each pair is mentioned together.
+        recorded = []
+        co = [[0] * n for _ in range(n)]
+        for r in self.results:
+            P = sorted({index[rep_of[x]] for x in r["premises"] if rep_of.get(x) in index})
+            c = r["conclusion"] if r["conclusion"] == FALSE else rep_of.get(r["conclusion"])
+            if c != FALSE and c not in index:
+                continue
+            Z = sorted({*P, *([] if c == FALSE else [index[c]])})
+            recorded.append((P, c, Z))
+            for x in Z:
+                for y in Z:
+                    co[x][y] += 1
+
+        def company(Z, out=()):
+            """The rows of Z in the table, scaled for how often each principle occurs and to length
+            one; `out` names the principles of a result to leave out."""
+            deg = [max(co[i][i] - (i in out), 1) for i in range(n)]
+            rows = {}
+            for x in Z:
+                v = [1.0 if y == x else (co[x][y] - (x in out and y in out)) / (deg[x] * deg[y]) ** 0.5 for y in range(n)]
+                norm = sum(a * a for a in v) ** 0.5
+                rows[x] = [a / norm for a in v]
+            return rows
+        dot = lambda v, w: sum(a * b for a, b in zip(v, w))
+
+        def alone(Z):
+            """How related the principles of a recorded result are by the other results alone."""
+            rows = company(Z, set(Z))
+            return min((dot(rows[x], rows[y]) for x, y in combinations(Z, 2)), default=1.0)
+        marks = sorted((alone(Z) for P, c, Z in recorded if len(P) >= 2 and len(Z) == len(P) + (c != FALSE)), reverse=True)
+        if len(marks) < INTERESTING_MIN_RESULTS:
+            return None
+        bar = {k: max(marks[min(len(marks) - 1, int(share * len(marks)))], 1e-9) for k, share in INTERESTING_SHARES.items()}
+        rel = [[1.0] * n for _ in range(n)]
+        rows = company(range(n))
+        for x, y in combinations(range(n), 2):
+            rel[x][y] = rel[y][x] = dot(rows[x], rows[y])
+        near = lambda k: [{y for y in range(n) if y != x and rel[x][y] >= bar[k]} for x in range(n)]
+
+        ext, closures = self._ext, {(): self._cl(())}
+
+        def cl(S):
+            F = closures.get(S)
+            if F is None:
+                F = closures[S] = ext(cl(S[:-1]), S[-1])
+            return F
+        holds, fails = {a: 0 for a in proper}, {a: 0 for a in proper}
+        for i, (H, Fm) in enumerate(self.wit):
+            for a in proper:
+                if H & bit[a]:
+                    holds[a] |= 1 << i
+                elif Fm & bit[a]:
+                    fails[a] |= 1 << i
+        everywhere = (1 << len(self.wit)) - 1
+
+        def models_of(S):
+            m = everywhere
+            for x in S:
+                m &= holds[x]
+            return m
+        refuted = lambda S, c: bool(models_of(S) & (everywhere if c == FALSE else fails[c]))
+        smaller = lambda S: [S[:i] + S[i + 1:] for i in range(len(S))]
+        independent = lambda S: all(not cl(T) & (bit[x] | BAD) for x, T in zip(S, smaller(S)))
+
+        def is_open(S, c):
+            """An open question, asked where no smaller premise set proves or excludes c; S independent."""
+            F = cl(S)
+            if F & BAD or refuted(S, c):
+                return False
+            if c == FALSE:
+                return True
+            return not F & bit[c] and not ext(F, c) & BAD   # so no smaller set settles it either
+
+        found = {}   # (closure of S, closure with c) -> the ways of asking it
+        score_of = lambda S, c: min((rel[x][y] for x, y in combinations([index[a] for a in (S if c == FALSE else (*S, c))], 2)), default=1.0)
+
+        def add(S, c):
+            F = cl(S)
+            found.setdefault((F, F | bit[FALSE] if c == FALSE else ext(F, c)), set()).add((S, c))
+        asked = {}   # premises -> [the conclusions asked about, those still open], as masks: settled questions too
+
+        def ask(S, c):
+            """Count S ⊢ c, for S independent, if it is a question: no smaller premise set proves or excludes c."""
+            F = cl(S)
+            if c == FALSE:
+                settled = F & BAD or models_of(S)
+            elif F & BAD:
+                return
+            elif F & bit[c] or ext(F, c) & BAD:
+                if any(cl(T) & bit[c] or ext(cl(T), c) & BAD for T in smaller(S)):
+                    return
+                settled = True
+            else:
+                settled = refuted(S, c)
+            masks = asked.setdefault(S, [0, 0])
+            masks[0] |= bit[c]
+            if not settled:
+                masks[1] |= bit[c]
+        short = self.open_questions()
+        few = len(short) <= INTERESTING_SHORT
+        for S, c in short:
+            if few or score_of(S, c) >= bar[3]:
+                add(tuple(sorted(S, key=index.get)), c)
+        if not few:   # otherwise all of them count, as in `progress`
+            for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse):
+                S = tuple(sorted(S, key=index.get))
+                for c in [*(self.id_of[low] for low in self._bits(g)), *([FALSE] if st else [])]:
+                    if score_of(S, c) >= bar[3]:
+                        ask(S, c)
+        for k in INTERESTING_SHARES:
+            adj = near(k)
+
+            def cliques(S, candidates):
+                if len(S) == k:
+                    yield tuple(proper[x] for x in S), candidates
+                    return
+                for x in sorted(candidates):
+                    if (not S or x > S[-1]) and independent((*(proper[y] for y in S), proper[x])):
+                        yield from cliques((*S, x), candidates & adj[x])
+            for S, candidates in cliques((), set(range(n))):
+                # With four premises, every question left by dropping one has to be refuted.
+                parts = [models_of(T) for T in smaller(S)] if k > 3 else []
+                for c in [FALSE, *(proper[x] for x in sorted(candidates))]:
+                    if all(m & (everywhere if c == FALSE else fails[c]) for m in parts):
+                        ask(S, c)
+                        if is_open(S, c):
+                            add(S, c)
+        # The strengthenings of the recorded results by one change.
+        above = {p: [q for q in proper if q != p and cl((p,)) & bit[q]] for p in proper if not cl((p,)) & BAD}   # weaker
+        below = {c: [d for d in above if d != c and cl((d,)) & bit[c]] for c in proper}                          # stronger
+        for P, c, _ in recorded:
+            P = [proper[x] for x in P]
+            if any(p not in above for p in P):
+                continue
+            tries = [([y for y in P if y != x] + more, c) for x in P for more in ([], *([q] for q in above[x]))]
+            tries += [(P, d) for d in (below[c] if c != FALSE else ())]
+            for S, d in tries:
+                S = set(S)
+                S = tuple(sorted((x for x in S if not any(y != x and cl((y,)) & bit[x] for y in S)), key=index.get))
+                if d not in S and len(S) <= max(INTERESTING_SHARES) and independent(S):
+                    if len(S) > 2 or not few:
+                        ask(S, d)
+                    if is_open(S, d):
+                        add(S, d)
+        return {"found": found, "asked": asked, "short": few, "bar": bar, "index": index, "score_of": score_of}
+
+    def interesting_progress(self, lean: dict | None = None) -> dict | None:
+        """How many of the questions that qualify for the Interesting Questions, settled or not, are
+        open; None without that list. Equivalent questions count separately, as in `progress`. When
+        `short`, every question with up to two premises qualifies, and the viewer adds them from
+        `progress`: `groups` has the others. A group is the number of premises, the premises, and for
+        each conclusion three times its index (one past the last principle is False) plus 0 if it is settled
+        by Lean-checked evidence alone (or lean is not given), 1 if by other evidence, 2 if open."""
+        pool = self._interesting_pool()
+        if pool is None:
+            return None
+        at, no = {x: i for i, x in enumerate([*self.ids, FALSE])}, self.bit[FALSE]
+        rows = [(S, g, o) for S, (g, o) in pool["asked"].items()]
+        part = self.settled_by(lean, [(S, g & ~no, bool(g & no)) for S, g, _ in rows]) if lean is not None else [(g, "proved") for _, g, _ in rows]
+        groups, counts = [], [0, 0, 0]
+        for (S, g, o), (s, st) in zip(rows, part):
+            s = s & ~no | (no if st in ("proved", "refuted") else 0)
+            codes = []
+            for low in self._bits(g):
+                k = 2 if o & low else 0 if s & low else 1
+                counts[k] += 1
+                codes.append(3 * at[self.id_of[low]] + k)
+            groups.append([len(S), *(at[x] for x in S), *codes])
+        p = self.progress(lean=lean) if pool["short"] else {"questions": 0, "open": 0, "lean": {"settled": 0}}
+        out = {"questions": p["questions"] + sum(counts), "open": p["open"] + counts[2], "short": pool["short"], "groups": groups}
+        if lean is not None:
+            out["lean_open"] = p["questions"] - p["lean"]["settled"] + counts[1] + counts[2]
+        return out
+
     def _principle_family(self, x):
         """The principle's name without its boxes and type, which its variants share."""
         return _re.sub(r"\s*\([^()]*\)$", "", self.names[x].lstrip("□ ")).strip()
@@ -2299,9 +2373,13 @@ def _open_share(p: dict) -> float:
 
 def progress_report(data: dict) -> list[dict]:
     """The settled share under the topic background and under each preset; see Lynchpins.progress."""
-    lean = lean_checked(data)
-    return [{"background": bid, "name": name, "principles": L.background, "negative": [], **L.progress(include_selection=True, lean=lean)}
-            for bid, name, L in _engines(data)]
+    lean, out = lean_checked(data), []
+    for bid, name, L in _engines(data):
+        out.append({"background": bid, "name": name, "principles": L.background, "negative": [], **L.progress(include_selection=True, lean=lean)})
+        share = L.interesting_progress(lean)
+        if share:
+            out[-1]["interesting"] = share
+    return out
 
 
 def lean_index_axioms(topic_dir: Path, topic: dict) -> dict:
@@ -2392,12 +2470,12 @@ def read_site_data(blob: bytes) -> dict:
 
 
 def write_site_data(payload: dict, outdir: Path) -> None:
-    """Write data.json.gz, the same bytes for the same payload, and the plain data.json, which the
-    website's importer may expect (28 December 2026); it can go once that is known not to."""
+    """Write data.json.gz, the same bytes for the same payload, and drop the plain data.json that
+    builds left beside it before 30 December 2026."""
     import gzip
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     (outdir / "data.json.gz").write_bytes(gzip.compress(text, 9, mtime=0))
-    (outdir / "data.json").write_bytes(text)
+    (outdir / "data.json").unlink(missing_ok=True)
 
 
 def history_path(topic_id: str) -> Path:
@@ -4908,7 +4986,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     out.write_text(html, encoding="utf-8")
     if out == page:
         chunk_files = [outdir / f for f in (page_payload.get("chunks") or {}).values()]
-        for f in (page, outdir / "data.json", outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
+        for f in (page, outdir / "data.json.gz", outdir / "source.zip", outdir / f"{topic_id}-map.zip", *chunk_files):
             if f.exists() and f.stat().st_size > HOST_FILE_LIMIT:
                 print(f"WARNING: {f.relative_to(ROOT)} is {f.stat().st_size / 2 ** 20:.1f} MiB; "
                       "the website host serves no file over 25 MiB", file=sys.stderr)
@@ -7370,6 +7448,23 @@ def selftest():
     for sets, text in [([["a", "b", "c"], ["a", "d"]], "a ∧ (b ∧ c or d)"), ([["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"]], "(a or b) ∧ (c or d)"),
                        ([["a", "b"], ["a", "c"], ["d"]], "(a ∧ (b or c)) or d"), ([["a", "b"], ["c", "d"]], "(a ∧ b) or (c ∧ d)")]:
         assert lynchpin_row_text({"kind": "question", "premises": sets[0], "premise_sets": sets, "conclusion": "z"}, str) == text + " ⊢ z"
+    # Its settled share: every question that qualifies, checked against the definition one by one.
+    pool, holds = Li._interesting_pool(), lambda S: [m for m in Li.witnesses if set(S) <= Li.E.holds[m["id"]]]
+    def verdict(S, c):
+        if Li.E.conflict(set(S) | ({c} - {FALSE})) is not None or c != FALSE and Li.E.entails(set(S), c)[0]:
+            return "settled"
+        return "settled" if any(c == FALSE or c in Li.E.fails[m["id"]] for m in holds(S)) else "open"
+    counted = {(S, c): "open" if o & Li.bit[c] else "settled" for S, (g, o) in pool["asked"].items() for c in map(Li.id_of.get, Li._bits(g))}
+    assert len(set(counted.values())) == 2 and all(verdict(*q) == st for q, st in counted.items()), "each status is right"
+    assert all(Li.E.conflict(T) is None and (c == FALSE or not Li.E.entails(set(T), c)[0] and Li.E.conflict({*T, c}) is None)
+               for S, c in counted for T in ([x for x in S if x != y] for y in S)), "no smaller premise set settles it"
+    share, plainp = Li.interesting_progress(), Li.progress()
+    base = (plainp["questions"], plainp["open"]) if share["short"] else (0, 0)
+    assert (share["questions"], share["open"]) == (base[0] + len(counted), base[1] + sum(st == "open" for st in counted.values()))
+    assert share["open"] == sum(len(forms) for forms in pool["found"].values()), "what is open is what the list holds"
+    whole = {"topic": ly["topic"], "principles": [P(x) for x in names], "results": iq_rules, "models": iq_models}
+    assert Li.interesting_progress(whole)["lean_open"] == share["open"] and Li.interesting_progress({**whole, "results": [], "models": []})["lean_open"] == share["questions"]
+    assert Lynchpins(ly).interesting_progress() is None
     assert not Lynchpins(ly).interesting()["rows"], "too few results to tell which principles are related"
     enc_iq = compact_viewer_payload({"topic": {}, "lynchpins": {"reports": [{"trivial": [], "rows": [], "auto": [], "interesting": iq}]}})
     assert len(enc_iq["lynchpins"]["reports"][0]["interesting"]["data"]) == len(iq)

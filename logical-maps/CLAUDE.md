@@ -59,8 +59,7 @@ and reports unless it is asked for by name.
   `.cache/rankings/` when the records' logical content and `pmap.py` are unchanged
   since the last build; it also regenerates
   `data.json.gz`, write-ups, and downloadable topic files. The viewer's payload (the page and
-  `build/<topic>/data.json.gz`, which has every part of it inline; `data.json` is the same file
-  uncompressed, kept in case the website's importer needs it) is size-encoded by `compact_viewer_payload` to stay under the
+  `build/<topic>/data.json.gz`, which has every part of it inline) is size-encoded by `compact_viewer_payload` to stay under the
   host's 25 MiB per file, and `decodePayload` in `viewer/template.html` restores it exactly;
   change the two together. Above `VIEWER_PAYLOAD_TARGET` (20 MiB) `share_repeats` also stores
   every repeated value once (`restoreRepeats` in the page, `restore_repeats` in Python).
@@ -95,7 +94,8 @@ and reports unless it is asked for by name.
   link; silver or gold when the record sets `tier`). The viewer's sections are
   "Conjectures" (first), "Core Questions", "High-Value Questions", "Interesting Questions" (up to four premises about related
   principles, `Lynchpins.interesting`, stored as each report's `interesting`; the `INTERESTING_*`
-  constants set its bars, weighting and variety), and "Automatically Generated Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
+  constants set its bars, weighting and variety; its share of open questions is each progress entry's
+  `interesting`, from `Lynchpins.interesting_progress`), and "Automatically Generated Conjectures"; core means (no premise or one; A ∧ B ⇒ ⊥; A ∧ B ⇒ C
   with C ⇒ A and C ⇒ B established; ranked by the geometric mean of the core
   questions each answer settles, itself included, as `core_rank`, `core_yes`, `core_no` on the stored rows). `Lynchpins`
   in `scripts/pmap.py` is the only implementation: `build` stores its full rankings and

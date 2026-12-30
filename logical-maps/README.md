@@ -62,7 +62,7 @@ viewer/template.html                  the map; data embedded at build
 topics/<topic>/writeups/<id>.md       optional hand-written write-up (LaTeX math ok); otherwise generated from the record
 topics/<topic>/lean/                  Lean sources, copied into the build when present
 topics/<topic>/verification/          standalone replay packages (their own Lake projects and proof data); kept in the repository, left out of the site's downloads
-build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens), data.json.gz (all of the viewer's data), source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
+build/<topic>/                        index.html (viewer), conjectures-<hash>.js (the Conjectures tab's data, loaded when the tab opens), model-details-<n>-<hash>.js (on a large map, the text of its models and groups, loaded with their pages), data.json.gz (all of the viewer's data), source.zip, <topic>-map.zip, writeups/<id>.{md,html}, sources/, lean/, math/, favicon.png
 ```
 
 ```
@@ -787,6 +787,8 @@ implications. The rows are then chosen one at a time, a question counting half a
 earlier row that would settle it, and no principle (its boxed form and other types counted with it) occurs
 more than five times in each run of thirty. A map with fewer than twenty such results, or with
 over a quarter of its questions open, has no such list. `Lynchpins.interesting` makes it.
+The line above it counts every question that qualifies, settled or open; equivalent ones, which
+share a row, count separately, as in the other two shares.
 **Automatically Generated Conjectures**
 lists the same questions by their larger side, each stated as the answer to
 expect: ⊢ when a refutation would settle more, ⊬ when a proof would, with "if

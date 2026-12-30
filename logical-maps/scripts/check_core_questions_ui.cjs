@@ -82,7 +82,11 @@ try{
     row({premises:['a','b'],premise_sets:[['a','b'],['a','d']],conclusion:'c',yes:0,no:0,score:0,rank:3}),
     row({premises:['a','c'],premise_sets:pairs.slice(0,4),conclusion:'false',yes:0,no:0,score:0,rank:4}),
     ...Array.from({length:30},(_,i)=>row({premises:['a'],conclusion:'b',yes:0,no:0,score:0,rank:i+5}))];
-  const data3={...data,lynchpins:{...data.lynchpins,reports:[{...data.lynchpins.reports[0],interesting}]}};
+  // Groups: [number of premises, the premises, 3 × conclusion + state], ⊥ after the last principle;
+  // state 0 settled with Lean-checked work alone, 1 by other work, 2 open. Added to the 15 short questions.
+  const share={questions:20,open:9,lean_open:13,short:true,groups:[[3,0,1,3,6,13],[4,0,1,2,3,14],[3,0,2,3,3,14]]};
+  const prog3={...progress,selection:{...selection,groups:selection.groups.map(g=>[...g,g[2],g[3]])},lean:{settled:0,core_settled:0},interesting:share};
+  const data3={...data,progress:[prog3],lynchpins:{...data.lynchpins,reports:[{...data.lynchpins.reports[0],interesting}]}};
   const errs=[],vc3=new VirtualConsole();vc3.on('jsdomError',e=>errs.push(e));
   const dom3=new JSDOM(template.replace('/*__PMAP_DATA__*/null',()=>JSON.stringify(data3)),{url:'http://localhost/?assume=',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc3});
   try{
@@ -97,10 +101,14 @@ try{
     assert.equal(trs()[1].querySelector('.turnstile').dataset.exploreAssume,'a b c d','the explorer is given every combination');
     assert.equal(trs()[2].querySelector('.stmt').textContent,'A ∧ (B or D) ⊢ C','common premises are taken out');
     assert.equal(trs()[3].querySelector('.stmt').textContent,'(A or B) ∧ (C or D) ⊢ ⊥');
-    assert.equal(d3.getElementById('open-interesting-count').textContent,'34 questions are on the list; the first 30 are shown.');
+    const line=()=>d3.getElementById('open-interesting-progress').textContent;
+    assert.equal(line(),'9 (45.0%) of 20 Interesting Questions are open. With Lean-checked work only, 10 (50.0%).');
     w3.eval(`state.openExcluded.add("b"); renderLynchpins()`);
     assert.deepEqual(trs().map(tr=>tr.dataset.lynchpin),['q|a+c|false','q|a+d|c','q|a+c|false'],'only questions about the shown principles');
-    assert.equal(d3.getElementById('open-interesting-count').textContent,'3 questions are on the list.');
+    const short=Number(d3.getElementById('open-progress').textContent.match(/of (\d+)/)[1]),shortOpen=parseInt(d3.getElementById('open-progress').textContent);
+    assert.ok(line().startsWith(`${shortOpen+1} (`)&&line().includes(` of ${short+1} Interesting Questions are open.`),'only the group and conclusion without B are added: '+line());
+    w3.eval(`state.openExcluded.delete("b"); state.openExcluded.add("a"); renderLynchpins()`);
+    assert.ok(line().includes(` of ${d3.getElementById('open-progress').textContent.match(/of (\d+)/)[1]} `),'every longer question mentions A');
     assert.deepEqual(errs.map(String),[]);
   }finally{dom3.window.close();}
 }

@@ -67,11 +67,12 @@ def main():
             (topic / 'sources/paper.txt').unlink()
             (build / 'sources/stale-private.txt').write_text('removed draft')
             (build / 'lean/stale.lean').write_text('-- removed proof')
+            (build / 'data.json').write_text('{}')
             pmap.build_topic('sample')
             assert not (build / 'sources/paper.txt').exists()
             assert not (build / 'sources/stale-private.txt').exists()
             assert not (build / 'lean/stale.lean').exists()
-            assert (build / 'data.json').read_bytes() == gzip.decompress((build / 'data.json.gz').read_bytes())
+            assert (build / 'data.json.gz').exists() and not (build / 'data.json').exists()
     print('PASS: nested ZIP audit, credential detection, private build exclusions, and removed download cleanup.')
 
 
