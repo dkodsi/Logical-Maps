@@ -1184,9 +1184,18 @@ function needChunk(name) {
       const part = (window.PMAP_CHUNKS || {})[name];
       if (!part) return done('failed');
       delete window.PMAP_CHUNKS[name];
+      restoreRepeats(part);
       decodeLynchpins(part.lynchpins);
       restoreLeanUrls(part);
-      Object.assign(DATA, part);
+      if (part.model_details) {
+        // Keep the objects already indexed by the engines, changes and explorer.
+        const fill = x => {
+          if (x.$detail === undefined) return;
+          Object.assign(x, part.model_details[x.$detail]);
+          delete x.$detail; delete x.$refs;
+        };
+        for (const m of MODELS) { fill(m); (m.arguments || []).forEach(fill); }
+      } else Object.assign(DATA, part);
       done('loaded');
     };
     el.onerror = () => done('failed');
@@ -1196,6 +1205,25 @@ function needChunk(name) {
 }
 function onChunkLoaded(name) {
   if (name === 'conjectures' && state.tab === 'open') renderLynchpins();
+  if (name === 'model-details') {
+    if (state.page && ['model', 'group'].includes(state.page.type)) renderPage(state.page);
+    if (state.search) renderResults();
+  }
+}
+// Only full records and full-text searches need the longer model arguments.
+// If the reader leaves while loading, onChunkLoaded respects the new selection.
+function waitingForModels(el, back = false) {
+  const status = needChunk('model-details');
+  if (!status) return false;
+  el.innerHTML = (back ? '<button class="btn small" id="page-back">← back</button>' : '')
+    + (status === 'loading' ? '<p role="status">Loading model details…</p>'
+      : '<p role="alert">Could not load model details. <button class="lnk" data-retry>Retry</button></p>');
+  el.querySelector('#page-back')?.addEventListener('click', pageBack);
+  el.querySelector('[data-retry]')?.addEventListener('click', () => {
+    delete chunkStatus['model-details'];
+    waitingForModels(el, back);
+  });
+  return true;
 }
 const FALSE = "false";
 const TRUE = "⊤"; // Display-only ID, outside the record ID alphabet.
@@ -1307,19 +1335,30 @@ function modelFailures(ids, rules, negativeBackground) {
   };
 }
 class Engine {
-  constructor(ids, results, models, background = [], negativeBackground = []) {
+  constructor(ids, results, models, background = [], negativeBackground = [], verdicts = null) {
     this.negativeBackground = negativeBackground;
     this.ids = ids; this.background = background; this.rules = Object.freeze([...results]); this.byId = new Map(results.map(r => [r.id, r])); this.models = models;
     this.cache = new Map(); this.across = new Map(); this.holds = new Map(); this.fails = new Map(); this.failWhy = new Map(); this.modelConflicts = new Map();
     // Preserve model order while indexing each sign for witness queries.
     this.heldBy = new Map(); this.failedBy = new Map();
-    const failures = models.length && modelFailures(ids, this.rules, negativeBackground);
+    let failures;
     for (const m of models) {
-      this.holds.set(m.id, new Set([...this.cl(m.satisfies).facts].filter(c => c !== FALSE)));
-      const conflict = this.conflict(m.satisfies, m.violates);
-      if (conflict) this.modelConflicts.set(m.id, conflict);
-      const f = new Set(conflict ? [] : failures(this.holds.get(m.id), m.violates));
-      if (!conflict) for (const [index, facts] of [[this.heldBy, this.holds.get(m.id)], [this.failedBy, f]]) {
+      // Only the unfiltered base engine gets the build's verdicts. Background
+      // and source changes use the rules below. Proofs always use cl() on demand.
+      const row = verdicts?.[m.id];
+      let held, f;
+      if (typeof row === 'string' && row.length === ids.length) {
+        held = new Set(ids.filter((_, i) => row[i] === '+'));
+        f = new Set(ids.filter((_, i) => row[i] === '-'));
+      } else {
+        held = new Set([...this.cl(m.satisfies).facts].filter(c => c !== FALSE));
+        const conflict = this.conflict(m.satisfies, m.violates);
+        if (conflict) this.modelConflicts.set(m.id, conflict);
+        failures ||= modelFailures(ids, this.rules, negativeBackground);
+        f = new Set(conflict ? [] : failures(held, m.violates));
+      }
+      this.holds.set(m.id, held);
+      if (!this.modelConflicts.has(m.id)) for (const [index, facts] of [[this.heldBy, held], [this.failedBy, f]]) {
         for (const c of facts) {
           if (!index.has(c)) index.set(c, []);
           index.get(c).push(m);
@@ -1623,7 +1662,8 @@ function recompute() {
   // The unfiltered and selected evidence usually coincide. Reuse an engine only
   // for the same ordered rules and models, so witness and proof choices agree.
   const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
-  allEvidenceBaseE ||= new Engine(ids, R.filter(r => r.status === 'proved'), MODELS.filter(m => m.status === 'proved'), topicBackground);
+  allEvidenceBaseE ||= new Engine(ids, R.filter(r => r.status === 'proved'), MODELS.filter(m => m.status === 'proved'),
+    topicBackground, [], DATA.server_analysis?.verdicts);
   const matches = (e, rules, models) => e && same(e.rules, rules) && same(e.models, models);
   if (!matches(baseE, rules, models)) baseE = matches(allEvidenceBaseE, rules, models) ? allEvidenceBaseE : new Engine(ids, rules, models, topicBackground);
   // A model with unknown or false background assumptions is not a witness
@@ -1765,9 +1805,11 @@ function referencedBy(id) {
   if (!crossRefIndex) {
     crossRefIndex = new Map();
     const text = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(text).join('\n') : v && typeof v === 'object' ? Object.values(v).map(text).join('\n') : '';
-    for (const x of [...R, ...P, ...MODELS.filter(m => !m.companion_of), ...GROUPS, ...GENERAL, ...BG_ITEMS])
-      for (const ref of new Set([...text(x).matchAll(CROSS_REF)].map(m => m[1])))
-        if (ref !== x.id) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), x.id]);
+    for (const x of [...R, ...P, ...MODELS.filter(m => !m.companion_of), ...GROUPS, ...GENERAL, ...BG_ITEMS]) {
+      const refs = new Set([...text(x).matchAll(CROSS_REF)].map(m => m[1]));
+      for (const part of [x, ...(x.arguments || [])]) for (const id of part.$refs || []) refs.add(id);
+      for (const ref of refs) if (ref !== x.id) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), x.id]);
+    }
     // A Background page's own prose, outside its items, as the build lists it.
     for (const p of BG_PAGES) for (const ref of p.refs || []) crossRefIndex.set(ref, [...(crossRefIndex.get(ref) || []), p.id]);
   }
@@ -3898,6 +3940,10 @@ function flushChanges() {
 function renderResults() {
   if (!changesView.limit) changesView.limit = CHANGES_PAGE;
   const qf = findText(state.search);
+  if (qf && waitingForModels(document.getElementById('results'))) {
+    document.getElementById('changes-summary').textContent = '';
+    return;
+  }
   const all = changesRows();
   const range = changesView.range;
   const dated = range ? all.filter(r => r.date > range.after && r.date <= range.through) : all;
@@ -5081,6 +5127,7 @@ function historyHtml(x) {
 }
 function renderPage(sel) {
   const el = document.getElementById('page');
+  if (['model', 'group'].includes(sel.type) && waitingForModels(el, true)) return;
   let h = `<button class="btn small" id="page-back">← back</button>`;
   if (sel.type === 'falsity') {
     h += '<h1>⊥</h1><p>An implication to False says that its premises cannot all hold together. False is a logical constant, not another optional principle.</p>';

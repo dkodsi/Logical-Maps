@@ -4138,7 +4138,7 @@ def compact_viewer_payload(payload: dict) -> dict:
 
 
 # The parts of the viewer payload in which `share_repeats` stores a repeated value once.
-SHARED_VALUE_PARTS = ("models", "shared_arguments", "general_arguments", "groups", "conditions", "results", "principles")
+SHARED_VALUE_PARTS = ("models", "model_details", "shared_arguments", "general_arguments", "groups", "conditions", "results", "principles")
 
 
 def share_repeats(payload: dict, shortest: int = 60) -> dict:
@@ -4261,15 +4261,69 @@ def _viewer_json(viewer_payload: dict) -> str:
     return dump()
 
 
-def write_page_chunks(payload: dict, where: Path) -> dict:
-    """The page's payload: `payload` without the PAGE_CHUNKS keys, which go to scripts
+def split_model_details(page: dict) -> tuple[dict, dict]:
+    """Keep the verdicts, source and change history on the page. Defer the prose
+    used on model/group pages and by full-text search. Both files need their own
+    dictionary of repeated values, since either may contain most of a model."""
+    page = restore_repeats(page)
+    details = []
+
+    def defer(record, fields):
+        body = {k: record[k] for k in fields if k in record}
+        if not body:
+            return record
+        row = {k: v for k, v in record.items() if k not in body}
+        row["$detail"] = len(details)
+        details.append(body)
+        # Background and principle pages list referring records on first visit.
+        refs = sorted(set(CROSS_REF.findall(_prose_text(body))))
+        if refs:
+            row["$refs"] = refs
+        return row
+
+    def argument(a):
+        # A conjectured addition quotes its text in Changes.
+        return a if a.get("standing") == "conjectured" else defer(a, ("text", "conditions", "lean", "notes"))
+
+    def model(m):
+        row = defer(m, ("definition", "met", "meets", "purpose", "notes", "description", "sigma_scope"))
+        if m.get("arguments"):
+            row = {**row, "arguments": [argument(a) for a in m["arguments"]]}
+        return row
+
+    page = {**page, "models": [model(m) for m in page["models"]]}
+    if "shared_arguments" in page:
+        page["shared_arguments"] = [argument(a) for a in page["shared_arguments"]]
+    part = share_repeats({"model_details": details}) if details else {}
+    return share_repeats(page), part
+
+
+def model_verdicts(engine: Engine) -> dict[str, str]:
+    """One explicit sign per principle for the proved, unfiltered base theory.
+    Leave conflicts to the viewer so it can reconstruct their proofs."""
+    return {mid: "".join("+" if p in held else "-" if p in engine.fails[mid] else "?"
+                         for p in engine.ids)
+            for mid, held in engine.holds.items() if mid not in engine.model_conflicts}
+
+
+def write_page_chunks(payload: dict, where: Path, engine: Engine) -> dict:
+    """Move on-demand data from the page to scripts
     `<name>-<hash>.js` in `where` that set `window.PMAP_CHUNKS[name]`; `chunks` maps each name to
     its file. Stale chunk scripts in `where` are removed. The input is not modified."""
     import hashlib
     page = dict(payload)
     files = {}
-    for name, keys in PAGE_CHUNKS.items():
-        part = {k: page.pop(k) for k in keys if k in page}
+    parts = {name: {k: page.pop(k) for k in keys if k in page} for name, keys in PAGE_CHUNKS.items()}
+    # Only split model details on maps already large enough to need share_repeats.
+    parts["model-details"] = {}
+    if page.get("shared_values") and page.get("models"):
+        page, parts["model-details"] = split_model_details(page)
+        page["server_analysis"] = {"conjectures": page["server_analysis"]["conjectures"],
+                                   "verdicts": model_verdicts(engine)}
+        # Readers see the rendered versions. Keep the Markdown sources in data.json and downloads.
+        for key in ("background_md", "extraction_md", "contribute_md"):
+            page.pop(key, None)
+    for name, part in parts.items():
         for old in where.glob(f"{name}-*.js"):
             old.unlink()
         if not part:
@@ -4481,7 +4535,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     write_site_data(viewer_payload, outdir)
     bundle_topic(topic_id, data=data, an=an)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
-    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent)
+    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"])
     blob = _viewer_json(page_payload).replace("</", "<\\/")
     html = html.replace("/*__PMAP_DATA__*/null", blob)
     html = html.replace("__PMAP_TITLE__", payload["topic"]["title"])
