@@ -15,6 +15,8 @@ const dom = new JSDOM(template.replace('/*__PMAP_DATA__*/null', ()=>JSON.stringi
 const w = dom.window, d = w.document;
 try {
   assert.equal(d.querySelector('[data-tab="papers"]'), null);
+  assert.equal(d.querySelector('#background #paper-catalogue'), null, 'The hidden catalogue waits for its first visit');
+  d.querySelector('[data-tab="background"]').click();
   assert.ok(d.querySelector('#background #paper-catalogue'));
   assert.ok(d.querySelector('#source-literature #paper-wilkinson-2025'));
   assert.ok(d.querySelector('#other-literature #paper-bartha-2016'));

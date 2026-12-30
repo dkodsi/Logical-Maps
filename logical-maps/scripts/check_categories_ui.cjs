@@ -27,6 +27,7 @@ try{
   // Eight principles over two categories: short enough to read whole.
   {
     const d=page(data(4)).window.document;
+    d.querySelector('.tab[data-tab="models"]').click();
     for (const [view,selector] of Object.entries(lists))
       assert.ok([...d.querySelectorAll(`${selector} details[data-category]`)].every(g=>g.open),`A short list opens in the ${view}`);
   }
@@ -40,6 +41,8 @@ try{
     'A topic with no categories of its own has nothing to choose between, so its one list stays open');
 
   const dom=page(data(10)),w=dom.window,d=w.document;
+  d.querySelector('.tab[data-tab="models"]').click();
+  d.querySelector('.tab[data-tab="graph"]').click();
   const state=view=>[...d.querySelectorAll(`${lists[view]} details[data-category]`)].map(g=>`${g.dataset.category}:${g.open?'open':'closed'}`);
   const summary=(view,category)=>d.querySelector(`${lists[view]} details[data-category="${category}"] > summary`);
 
