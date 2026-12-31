@@ -4,11 +4,14 @@
 
 ## Package
 
-- **□BF.** Necessarily, the Barcan Formula holds at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **Strong Atomicity.** At each relational type, every possible entity (one distinct from bottom) is entailed by a strong atom: a possible entity that necessarily entails every entity of the type or its negation. The right-to-left direction is a theorem of C; the principle records the substantive direction.
 - **□Self-Atomicity.** Necessarily, at each relational type, every possible entity (one distinct from bottom) is entailed by a self-atom: a possible entity that necessarily, if instantiated, is an atom.
+- **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
+- **□BF.** Necessarily, the Barcan Formula holds at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **□Boolean Completeness.** Necessarily, every property of entities of a relational type has a greatest lower bound in that type.
 - **□Atomicity.** Necessarily, every non-bottom entity of each relational type has an atom below it.
+- **□Weak Rigid Comprehension.** Necessarily, every relation, including a proposition, is coextensive with a weakly rigid one.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Infinity Schema (type t).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
@@ -28,25 +31,49 @@
 
 ## Definition
 
-Use a tree with one individual, evaluated at the root $o$. There are branches $o<s<w_c<t_c$ with a common $s$, and separate terminal children $d_{c,i}$ of $o$ for each $c$. Relational constants denote top. Use profiles of local extensions with restriction as transport. The terminal hierarchies are identical, full and finite at each type. Impose only the following restrictions.
+Start with a cone at $s$ and arrows $g_c:s\to t_c$. Add a root $o$ with $h:o\to s$ and separate replicas $d_{c,i}:o\to t_c$, retaining all continuations. Evaluate at $o$ unless a stage is prepended. There is one individual throughout and relational constants denote top.
 
-Take $c,i\in\mathbb N$. At $o$ the row at $t_c$ is the limit of the rows at $d_{c,i}$ along a fixed free ultrafilter on the indices $i$. These restrictions survive abstraction since at a terminal the row is the whole value. Finitely many parameters agree simultaneously on a common neighbourhood or large set, giving equality on all arguments.
+Use profiles of extensions with restriction along arrows. At $o$ allow any current extension, any value $A$ at $h$ and values at $d_{c,i}$ agreeing with $g_c A$ for large sets of $i$ separately for each $c$. Agreement is of whole values. Thus finitely many parameters agree simultaneously on a large set, giving identical abstracts there even on new arguments. Use full profiles in the original cone unless specified otherwise.
+
+Use branches $s<w_c<t_c$ with terminal $t_c$ and $g_c$ the composite. Take $c,i\in\mathbb N$ and a free ultrafilter on the indices $i$.
 
 *A member of the group Fans with a limit arrow, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
-### Holds □BF, Strong Atomicity, □Self-Atomicity.
+### Holds Strong Atomicity.
 
-Each immediate projection is onto. Extend a prescribed terminal row constantly across the family, copy any $s$ profile to the root or change one replica freely. At the root each nonzero relation contains a single tuple on one free row, since an occupied $t_c$ has occupied replicas. This is a strong atom by uniqueness of paths. At $s$ one may have to keep a terminal tuple on a whole clopen patch. This gives a self-atom since it is instantiated only at terminals. The other sites have full profiles.
+An occupied row through $g_c h$ has occupied replicas. Thus every nonzero relation at $o$ contains a singleton tuple on one free row. It is a strong atom since from any intermediate arrow at most one continuation gives that row, using right cancellation on the central entrance target.
 
-Rigidity is equivalent to exact images of the current field throughout the cone. Test weak inextensibility by deleting one tuple on an immediate child, whose row is free, and iterate using rigidity there. Conversely exact images compose.
+*Address: `replicated-leaves#lifting`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
 
-*Address: `replicated-leaves#lifting`. By OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.*
+### Holds □Self-Atomicity, Modal Well-Ordering.
 
-### Holds □Boolean Completeness, □Atomicity. Fails Rigid Power.
+At $o$ every nonzero profile contains a singleton on a free row, since an occupied limit has occupied replicas. In the finite cones single rows give self-atoms since instantiation leaves just the tuple at the identity. For Cantor space one may have to keep the tuple on a clopen patch of terminals, again a self-atom. The central entrance already has strong atomicity throughout. At the optional earlier stage $a$ all terminal rows count as one coordinate, instantiated only at terminals. Repeat one well-order per type per object on all rows with that target.
 
-At $o$ inclusion is the product order on the free rows, since ultralimits preserve inclusion. Take unions there and recompute the limits. Single tuples on free rows give atoms. Later profiles are full.
+Rigidity is equivalent to exact images of the current field. Test weak inextensibility by deleting a tuple at $h$ or one replica, then use rigidity there. The same test works on immediate children in the branches, and on every row of the full cones. For the central entrance use its exactness lemma. Conversely direct images compose.
+
+*Address: `replicated-leaves#rows`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
+
+### Holds BF.
+
+Projection at $h$ is onto by copying, and at each replica by one exception. This includes replica continuations by right cancellation on full profiles. A test necessarily accepting every current value is therefore full on these rows and hence through each $g_c h$ by agreement. On the branches one may prescribe any value at $w_c$ by extending its terminal row constantly.
+
+*Address: `replicated-leaves#projection`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
+
+### Holds □BF.
+
+In the branches every immediate projection is onto.
+
+*Address: `replicated-leaves#branches`. By OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.*
+
+### Holds □Boolean Completeness, □Atomicity, □Weak Rigid Comprehension.
+
+Terminal domains are finite at each type. Take unions on the free rows and recompute the ultralimits at $g_c h$. Monotonicity gives leastness. For Weak Rigid Comprehension take direct images on the free rows and recompute. Each tuple's image persists by agreement. Any necessary test of the members contains the free rows and hence the limits. Later profiles are full. At the optional $a$ take unions and direct images on the free coordinates, counting all terminal rows as one.
+
+*Address: `replicated-leaves#limits`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
+
+### Fails Rigid Power.
 
 Let $x_n$ be true just at $w_n,d_{0,n}$ and $z$ just at $t_0$ and all $d_{0,i}$. The exact property of $\{x_n:n\in\mathbb N\}\cup\{z\}$ is admitted, since its images at $t_0$ and each $d_{0,i}$ contain both truth values. At $s$ keep only the images of the $x_n$ and take their exact property. A rigid lift below the original must keep precisely the $x_n$, as the images at $s$ are distinct. This would give both values at each $d_{0,i}$ but only false at $t_0$. Thus the rigid power lacks exact images.
 
@@ -138,5 +165,6 @@ Take any object reachable from the evaluation point. For an equivalence relation
 ## Sources
 
 - **Codex via Kodsi, 30 Dec** — OpenAI Codex (GPT-6), prompted by Daniel Kodsi, lifting rigid subrelations through replicated leaves, 30 December 2026.
+- **Astra via Kodsi, 30 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, replicas over two further cones, 30 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/replicated-leaves.yaml</code></p>

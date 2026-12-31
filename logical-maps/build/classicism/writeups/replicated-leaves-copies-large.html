@@ -333,9 +333,6 @@ Kodsi.
 </p>
 <h2 id="package">Package</h2>
 <ul>
-<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
-type. The predicate formulation closes the formula schema using lambda
-abstraction.</li>
 <li><strong>Strong Atomicity.</strong> At each relational type, every
 possible entity (one distinct from bottom) is entailed by a strong atom:
 a possible entity that necessarily entails every entity of the type or
@@ -345,6 +342,13 @@ principle records the substantive direction.</li>
 type, every possible entity (one distinct from bottom) is entailed by a
 self-atom: a possible entity that necessarily, if instantiated, is an
 atom.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>BF.</strong> The Barcan Formula at every type. The predicate
+formulation closes the formula schema using lambda abstraction.</li>
+<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
+type. The predicate formulation closes the formula schema using lambda
+abstraction.</li>
 <li><strong>□Rigid Power.</strong> Necessarily, if a relation is rigid,
 so is the property of being a rigid relation that entails it.</li>
 <li><strong>Arithmetic Necessitism.</strong> Given that necessarily zero
@@ -407,70 +411,115 @@ counted at type <span class="math inline">e</span> possibly holds of
 some property of individuals.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Use a tree with one individual, evaluated at the root <span
-class="math inline">o</span>. There are branches <span
-class="math inline">o&lt;s&lt;w_c&lt;t_c</span> with a common <span
-class="math inline">s</span>, and separate terminal children <span
-class="math inline">d_{c,i}</span> of <span class="math inline">o</span>
-for each <span class="math inline">c</span>. Relational constants denote
-top. Use profiles of local extensions with restriction as transport. The
-terminal hierarchies are identical, full and finite at each type. Impose
-only the following restrictions.</p>
-<p>Take <span class="math inline">c</span> in Cantor space. At <span
-class="math inline">s</span> the rows at <span
-class="math inline">t_c</span> are locally constant in <span
-class="math inline">c</span>. Choose an infinite cardinal <span
-class="math inline">\kappa</span> bounding the sizes of all type domains
-at <span class="math inline">s</span>. At <span
-class="math inline">o</span> use any admitted profile on the cone of
-<span class="math inline">s</span> and require for each <span
-class="math inline">c</span> that the rows at <span
-class="math inline">d_{c,i}</span>, <span
-class="math inline">i&lt;\kappa^+</span>, agree with the row at <span
-class="math inline">t_c</span> except on at most <span
-class="math inline">\kappa</span> indices. These restrictions survive
-abstraction since at a terminal the row is the whole value. Finitely
-many parameters agree simultaneously on a common neighbourhood or large
-set, giving equality on all arguments.</p>
+<p>Start with a cone at <span class="math inline">s</span> and arrows
+<span class="math inline">g_c:s\to t_c</span>. Add a root <span
+class="math inline">o</span> with <span class="math inline">h:o\to
+s</span> and separate replicas <span class="math inline">d_{c,i}:o\to
+t_c</span>, retaining all continuations. Evaluate at <span
+class="math inline">o</span> unless a stage is prepended. There is one
+individual throughout and relational constants denote top.</p>
+<p>Use profiles of extensions with restriction along arrows. At <span
+class="math inline">o</span> allow any current extension, any value
+<span class="math inline">A</span> at <span class="math inline">h</span>
+and values at <span class="math inline">d_{c,i}</span> agreeing with
+<span class="math inline">g_c A</span> for large sets of <span
+class="math inline">i</span> separately for each <span
+class="math inline">c</span>. Agreement is of whole values. Thus
+finitely many parameters agree simultaneously on a large set, giving
+identical abstracts there even on new arguments. Use full profiles in
+the original cone unless specified otherwise.</p>
+<p>Use branches <span class="math inline">s&lt;w_c&lt;t_c</span> with
+terminal <span class="math inline">t_c</span> and <span
+class="math inline">g_c</span> the composite. Take <span
+class="math inline">c</span> in Cantor space. At <span
+class="math inline">s</span> require the rows at <span
+class="math inline">t_c</span> to be locally constant in <span
+class="math inline">c</span>. This survives abstraction by common
+neighbourhoods. Use <span class="math inline">\kappa^+</span> replicas
+per branch with at most <span class="math inline">\kappa</span>
+exceptions, for an infinite <span class="math inline">\kappa</span>
+bounding all type domains in the original cone.</p>
 <p><em>A member of the group Fans with a limit arrow, which supplies
 this definition with the record’s settings, and the arguments marked as
 shared.</em></p>
 <h2 id="arguments">Arguments</h2>
-<h3 id="holds-bf-strong-atomicity-self-atomicity.">Holds □BF, Strong
-Atomicity, □Self-Atomicity.</h3>
-<p>Each immediate projection is onto. Extend a prescribed terminal row
-constantly across the family, copy any <span
-class="math inline">s</span> profile to the root or change one replica
-freely. At the root each nonzero relation contains a single tuple on one
-free row, since an occupied <span class="math inline">t_c</span> has
-occupied replicas. This is a strong atom by uniqueness of paths. At
-<span class="math inline">s</span> one may have to keep a terminal tuple
-on a whole clopen patch. This gives a self-atom since it is instantiated
-only at terminals. The other sites have full profiles.</p>
-<p>Rigidity is equivalent to exact images of the current field
-throughout the cone. Test weak inextensibility by deleting one tuple on
-an immediate child, whose row is free, and iterate using rigidity there.
-Conversely exact images compose.</p>
+<h3 id="holds-strong-atomicity.">Holds Strong Atomicity.</h3>
+<p>An occupied row through <span class="math inline">g_c h</span> has
+occupied replicas. Thus every nonzero relation at <span
+class="math inline">o</span> contains a singleton tuple on one free row.
+It is a strong atom since from any intermediate arrow at most one
+continuation gives that row, using right cancellation on the central
+entrance target.</p>
 <p><em>Address: <code>replicated-leaves-copies-large#lifting</code>. By
+GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-self-atomicity-modal-well-ordering.">Holds
+□Self-Atomicity, Modal Well-Ordering.</h3>
+<p>At <span class="math inline">o</span> every nonzero profile contains
+a singleton on a free row, since an occupied limit has occupied
+replicas. In the finite cones single rows give self-atoms since
+instantiation leaves just the tuple at the identity. For Cantor space
+one may have to keep the tuple on a clopen patch of terminals, again a
+self-atom. The central entrance already has strong atomicity throughout.
+At the optional earlier stage <span class="math inline">a</span> all
+terminal rows count as one coordinate, instantiated only at terminals.
+Repeat one well-order per type per object on all rows with that
+target.</p>
+<p>Rigidity is equivalent to exact images of the current field. Test
+weak inextensibility by deleting a tuple at <span
+class="math inline">h</span> or one replica, then use rigidity there.
+The same test works on immediate children in the branches, and on every
+row of the full cones. For the central entrance use its exactness lemma.
+Conversely direct images compose.</p>
+<p><em>Address: <code>replicated-leaves-copies-large#rows</code>. By
+GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-bf.">Holds BF.</h3>
+<p>Projection at <span class="math inline">h</span> is onto by copying,
+and at each replica by one exception. This includes replica
+continuations by right cancellation on full profiles. A test necessarily
+accepting every current value is therefore full on these rows and hence
+through each <span class="math inline">g_c h</span> by agreement. On the
+branches one may prescribe any value at <span
+class="math inline">w_c</span> by extending its terminal row
+constantly.</p>
+<p><em>Address: <code>replicated-leaves-copies-large#projection</code>.
+By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-bf.-1">Holds □BF.</h3>
+<p>In the branches every immediate projection is onto.</p>
+<p><em>Address: <code>replicated-leaves-copies-large#branches</code>. By
 OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.</em></p>
-<h3 id="holds-rigid-power.-fails-atomicity-type-t.">Holds □Rigid Power.
-Fails □Atomicity (type t).</h3>
+<h3 id="holds-rigid-power.">Holds □Rigid Power.</h3>
+<p>To lift a rigid part of a transported rigid relation choose one
+preimage per member of its field. Take the exact profile of the
+selection. Within full cones this always works. In the central entrance
+every subset of a rigid field inherits its settling bound, as proved
+there. In the Cantor family a lift to <span class="math inline">s</span>
+from further down is finite, so local constancy holds by finite
+intersection of neighbourhoods.</p>
+<p>At <span class="math inline">o</span> the selected tuples agree
+through <span class="math inline">g_c h</span> and on the replicas
+simultaneously on a large set. There are finitely many for coalescing
+paths and at most <span class="math inline">\kappa</span> otherwise.
+Their exact profiles at <span class="math inline">h</span> and the
+replicas are admitted by the same arguments. In the one remaining case,
+an infinite lift from <span class="math inline">s</span> in the Cantor
+family, its profile at <span class="math inline">h</span> is the
+prescribed part itself. At the optional <span
+class="math inline">a</span> each tuple agrees on all replicas, hence so
+does every selection, even after transport to <span
+class="math inline">o</span>. Hence the rigid power has exact images
+throughout.</p>
+<p><em>Address:
+<code>replicated-leaves-copies-large#bounded-exceptions</code>. By
+GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="fails-atomicity-type-t.">Fails □Atomicity (type t).</h3>
 <p>At <span class="math inline">s</span> the proposition true just at
 the <span class="math inline">t_c</span> has no atom below it, since
 every nonempty clopen set splits.</p>
-<p>For a rigid relation and a rigid subrelation of its transport, lift
-one tuple per member of the latter field. Take the exact profile of the
-selection. For a finite target domain this is admitted by finite
-intersection of neighbourhoods and large sets. Only the step from <span
-class="math inline">o</span> to <span class="math inline">s</span> can
-require infinitely many lifts. Their images on that cone give the
-prescribed rigid subrelation, so local constancy holds. For each <span
-class="math inline">c</span> the union of at most <span
-class="math inline">\kappa</span> exception sets has size at most <span
-class="math inline">\kappa</span>. Thus the lift is admitted. This
-proves exact images for the rigid power at every site.</p>
-<p><em>Address:
-<code>replicated-leaves-copies-large#bounded-exceptions</code>. By
+<p><em>Address: <code>replicated-leaves-copies-large#clopen</code>. By
 OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.</em></p>
 <h3 id="holds-arithmetic-necessitism.">Holds Arithmetic
 Necessitism.</h3>
@@ -895,6 +944,9 @@ object, and so is the argument.</p>
 <li><strong>Codex via Kodsi, 30 Dec</strong> — OpenAI Codex (GPT-6),
 prompted by Daniel Kodsi, lifting rigid subrelations through replicated
 leaves, 30 December 2026.</li>
+<li><strong>Astra via Kodsi, 30 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, replicas over two further cones, 30 December
+2026.</li>
 </ul>
 <p class="cert">
 Record: <code>topics/classicism/models/replicated-leaves.yaml</code>

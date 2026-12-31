@@ -333,9 +333,6 @@ Kodsi.
 </p>
 <h2 id="package">Package</h2>
 <ul>
-<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
-type. The predicate formulation closes the formula schema using lambda
-abstraction.</li>
 <li><strong>Strong Atomicity.</strong> At each relational type, every
 possible entity (one distinct from bottom) is entailed by a strong atom:
 a possible entity that necessarily entails every entity of the type or
@@ -345,11 +342,21 @@ principle records the substantive direction.</li>
 type, every possible entity (one distinct from bottom) is entailed by a
 self-atom: a possible entity that necessarily, if instantiated, is an
 atom.</li>
+<li><strong>Modal Well-Ordering.</strong> Every type, including e, has a
+relation that is necessarily a well-order of it.</li>
+<li><strong>BF.</strong> The Barcan Formula at every type. The predicate
+formulation closes the formula schema using lambda abstraction.</li>
+<li><strong>□BF.</strong> Necessarily, the Barcan Formula holds at every
+type. The predicate formulation closes the formula schema using lambda
+abstraction.</li>
 <li><strong>□Boolean Completeness.</strong> Necessarily, every property
 of entities of a relational type has a greatest lower bound in that
 type.</li>
 <li><strong>□Atomicity.</strong> Necessarily, every non-bottom entity of
 each relational type has an atom below it.</li>
+<li><strong>□Weak Rigid Comprehension.</strong> Necessarily, every
+relation, including a proposition, is coextensive with a weakly rigid
+one.</li>
 <li><strong>Arithmetic Necessitism.</strong> Given that necessarily zero
 is not a successor and successor is injective on numbers, the numbers at
 <span class="math inline">\sigma</span> form a rigid property. One
@@ -410,50 +417,94 @@ counted at type <span class="math inline">e</span> possibly holds of
 some property of individuals.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Use a tree with one individual, evaluated at the root <span
-class="math inline">o</span>. There are branches <span
-class="math inline">o&lt;s&lt;w_c&lt;t_c</span> with a common <span
-class="math inline">s</span>, and separate terminal children <span
-class="math inline">d_{c,i}</span> of <span class="math inline">o</span>
-for each <span class="math inline">c</span>. Relational constants denote
-top. Use profiles of local extensions with restriction as transport. The
-terminal hierarchies are identical, full and finite at each type. Impose
-only the following restrictions.</p>
-<p>Take <span class="math inline">c,i\in\mathbb N</span>. At <span
-class="math inline">o</span> the row at <span
-class="math inline">t_c</span> is the limit of the rows at <span
-class="math inline">d_{c,i}</span> along a fixed free ultrafilter on the
-indices <span class="math inline">i</span>. These restrictions survive
-abstraction since at a terminal the row is the whole value. Finitely
-many parameters agree simultaneously on a common neighbourhood or large
-set, giving equality on all arguments.</p>
+<p>Start with a cone at <span class="math inline">s</span> and arrows
+<span class="math inline">g_c:s\to t_c</span>. Add a root <span
+class="math inline">o</span> with <span class="math inline">h:o\to
+s</span> and separate replicas <span class="math inline">d_{c,i}:o\to
+t_c</span>, retaining all continuations. Evaluate at <span
+class="math inline">o</span> unless a stage is prepended. There is one
+individual throughout and relational constants denote top.</p>
+<p>Use profiles of extensions with restriction along arrows. At <span
+class="math inline">o</span> allow any current extension, any value
+<span class="math inline">A</span> at <span class="math inline">h</span>
+and values at <span class="math inline">d_{c,i}</span> agreeing with
+<span class="math inline">g_c A</span> for large sets of <span
+class="math inline">i</span> separately for each <span
+class="math inline">c</span>. Agreement is of whole values. Thus
+finitely many parameters agree simultaneously on a large set, giving
+identical abstracts there even on new arguments. Use full profiles in
+the original cone unless specified otherwise.</p>
+<p>Use branches <span class="math inline">s&lt;w_c&lt;t_c</span> with
+terminal <span class="math inline">t_c</span> and <span
+class="math inline">g_c</span> the composite. Take <span
+class="math inline">c,i\in\mathbb N</span> and a free ultrafilter on the
+indices <span class="math inline">i</span>.</p>
 <p><em>A member of the group Fans with a limit arrow, which supplies
 this definition with the record’s settings, and the arguments marked as
 shared.</em></p>
 <h2 id="arguments">Arguments</h2>
-<h3 id="holds-bf-strong-atomicity-self-atomicity.">Holds □BF, Strong
-Atomicity, □Self-Atomicity.</h3>
-<p>Each immediate projection is onto. Extend a prescribed terminal row
-constantly across the family, copy any <span
-class="math inline">s</span> profile to the root or change one replica
-freely. At the root each nonzero relation contains a single tuple on one
-free row, since an occupied <span class="math inline">t_c</span> has
-occupied replicas. This is a strong atom by uniqueness of paths. At
-<span class="math inline">s</span> one may have to keep a terminal tuple
-on a whole clopen patch. This gives a self-atom since it is instantiated
-only at terminals. The other sites have full profiles.</p>
-<p>Rigidity is equivalent to exact images of the current field
-throughout the cone. Test weak inextensibility by deleting one tuple on
-an immediate child, whose row is free, and iterate using rigidity there.
-Conversely exact images compose.</p>
-<p><em>Address: <code>replicated-leaves#lifting</code>. By OpenAI Codex
+<h3 id="holds-strong-atomicity.">Holds Strong Atomicity.</h3>
+<p>An occupied row through <span class="math inline">g_c h</span> has
+occupied replicas. Thus every nonzero relation at <span
+class="math inline">o</span> contains a singleton tuple on one free row.
+It is a strong atom since from any intermediate arrow at most one
+continuation gives that row, using right cancellation on the central
+entrance target.</p>
+<p><em>Address: <code>replicated-leaves#lifting</code>. By GPT-6.3 Astra
+and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-self-atomicity-modal-well-ordering.">Holds
+□Self-Atomicity, Modal Well-Ordering.</h3>
+<p>At <span class="math inline">o</span> every nonzero profile contains
+a singleton on a free row, since an occupied limit has occupied
+replicas. In the finite cones single rows give self-atoms since
+instantiation leaves just the tuple at the identity. For Cantor space
+one may have to keep the tuple on a clopen patch of terminals, again a
+self-atom. The central entrance already has strong atomicity throughout.
+At the optional earlier stage <span class="math inline">a</span> all
+terminal rows count as one coordinate, instantiated only at terminals.
+Repeat one well-order per type per object on all rows with that
+target.</p>
+<p>Rigidity is equivalent to exact images of the current field. Test
+weak inextensibility by deleting a tuple at <span
+class="math inline">h</span> or one replica, then use rigidity there.
+The same test works on immediate children in the branches, and on every
+row of the full cones. For the central entrance use its exactness lemma.
+Conversely direct images compose.</p>
+<p><em>Address: <code>replicated-leaves#rows</code>. By GPT-6.3 Astra
+and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-bf.">Holds BF.</h3>
+<p>Projection at <span class="math inline">h</span> is onto by copying,
+and at each replica by one exception. This includes replica
+continuations by right cancellation on full profiles. A test necessarily
+accepting every current value is therefore full on these rows and hence
+through each <span class="math inline">g_c h</span> by agreement. On the
+branches one may prescribe any value at <span
+class="math inline">w_c</span> by extending its terminal row
+constantly.</p>
+<p><em>Address: <code>replicated-leaves#projection</code>. By GPT-6.3
+Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="holds-bf.-1">Holds □BF.</h3>
+<p>In the branches every immediate projection is onto.</p>
+<p><em>Address: <code>replicated-leaves#branches</code>. By OpenAI Codex
 (GPT-6), prompted by Daniel Kodsi, 2026-12-30.</em></p>
-<h3 id="holds-boolean-completeness-atomicity.-fails-rigid-power.">Holds
-□Boolean Completeness, □Atomicity. Fails Rigid Power.</h3>
-<p>At <span class="math inline">o</span> inclusion is the product order
-on the free rows, since ultralimits preserve inclusion. Take unions
-there and recompute the limits. Single tuples on free rows give atoms.
-Later profiles are full.</p>
+<h3
+id="holds-boolean-completeness-atomicity-weak-rigid-comprehension.">Holds
+□Boolean Completeness, □Atomicity, □Weak Rigid Comprehension.</h3>
+<p>Terminal domains are finite at each type. Take unions on the free
+rows and recompute the ultralimits at <span class="math inline">g_c
+h</span>. Monotonicity gives leastness. For Weak Rigid Comprehension
+take direct images on the free rows and recompute. Each tuple’s image
+persists by agreement. Any necessary test of the members contains the
+free rows and hence the limits. Later profiles are full. At the optional
+<span class="math inline">a</span> take unions and direct images on the
+free coordinates, counting all terminal rows as one.</p>
+<p><em>Address: <code>replicated-leaves#limits</code>. By GPT-6.3 Astra
+and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi,
+2026-12-30.</em></p>
+<h3 id="fails-rigid-power.">Fails Rigid Power.</h3>
 <p>Let <span class="math inline">x_n</span> be true just at <span
 class="math inline">w_n,d_{0,n}</span> and <span
 class="math inline">z</span> just at <span
@@ -895,6 +946,9 @@ object, and so is the argument.</p>
 <li><strong>Codex via Kodsi, 30 Dec</strong> — OpenAI Codex (GPT-6),
 prompted by Daniel Kodsi, lifting rigid subrelations through replicated
 leaves, 30 December 2026.</li>
+<li><strong>Astra via Kodsi, 30 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, replicas over two further cones, 30 December
+2026.</li>
 </ul>
 <p class="cert">
 Record: <code>topics/classicism/models/replicated-leaves.yaml</code>

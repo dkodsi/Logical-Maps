@@ -21,6 +21,8 @@ There is one arrow between accessible stages. Relabellings fix the stages and ac
 
 Admit a profile of extensions on local tuples if its stabilizer contains an allowed subgroup. The groups are abelian. Allowed subgroups are closed under finite intersection and remain sufficient at later stages. Thus restriction gives transport and the common stabilizer of finitely many parameters fixes their abstract, since relabelling preserves quantification and accessibility.
 
+On either integer line evaluate at zero. A copy of the integers indexed by $k$ appears just after stage $k$ and stays. Use the direct sum of the translation groups of the blocks, writing $H_i$ for the subgroup on coordinates $k\ge i$.
+
 At $0<1<2$ keep one fixed individual and add the integers at 2. Under translations require invariance at 0, finite orbit at 1 and nothing at 2. Evaluate at 0.
 
 *A member of the group Action models supported under an external group, which supplies this definition with the record's settings, and the arguments marked as shared.*
@@ -43,7 +45,7 @@ At a finite-orbit stage just before a new integer block appears, take the proper
 
 At 0 keep one orbit of tuples on one occupied row. It is invariant and has no proper nonempty invariant part.
 
-*Address: `changing-support-stages-three#invariant`. By OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.*
+*Address: `changing-support-stages-three#invariant`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
 
 ### Fails Possible Infinity (type t).
 
@@ -61,5 +63,6 @@ Suppose there are $m$ propositional atoms at the evaluation object, and let $k=m
 ## Sources
 
 - **Codex via Kodsi, 30 Dec** — OpenAI Codex (GPT-6), prompted by Daniel Kodsi, changing support, 30 December 2026.
+- **Astra via Kodsi, 30 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, invariant blocks, 30 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/changing-support.yaml</code></p>

@@ -20,6 +20,8 @@ There is one arrow between accessible stages. Relabellings fix the stages and ac
 
 Admit a profile of extensions on local tuples if its stabilizer contains an allowed subgroup. The groups are abelian. Allowed subgroups are closed under finite intersection and remain sufficient at later stages. Thus restriction gives transport and the common stabilizer of finitely many parameters fixes their abstract, since relabelling preserves quantification and accessibility.
 
+On either integer line evaluate at zero. A copy of the integers indexed by $k$ appears just after stage $k$ and stays. Use the direct sum of the translation groups of the blocks, writing $H_i$ for the subgroup on coordinates $k\ge i$.
+
 A root precedes one S5 cluster on $\omega_1$. The individuals throughout are $\omega_1\times\{0,1\}$, acted on by independent pair flips. In the cluster require invariance under flips outside a countable set of pairs. At the root take an arbitrary current extension and any one admitted cluster table. Evaluate at the root.
 
 *A member of the group Action models supported under an external group, which supplies this definition with the record's settings, and the arguments marked as shared.*
@@ -36,5 +38,6 @@ Each tuple has countable support, so single tuples on single rows give strong at
 ## Sources
 
 - **Codex via Kodsi, 30 Dec** — OpenAI Codex (GPT-6), prompted by Daniel Kodsi, changing support, 30 December 2026.
+- **Astra via Kodsi, 30 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, invariant blocks, 30 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/changing-support.yaml</code></p>

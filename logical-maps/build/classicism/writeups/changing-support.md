@@ -8,13 +8,15 @@
 - **□Strong Atomicity (type t).** Necessarily, every possible proposition is entailed by a strong atom, one that is possible and necessarily entails every proposition or its negation.
 - **□BF (type t).** Necessarily, if every proposition necessarily has a property, then necessarily every proposition has it.
 - **No Pure Contingency.** Each closed sentence of the pure language, if true, is necessary. This is a sentence schema, not a quantifier over propositions.
-- **Atoms are strong atoms.** At each relational type, every atom is a strong atom: it necessarily entails every entity of the type or its negation.
+- **□.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **.3.** The axiom .3: of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
+- **Atoms are strong atoms.** At each relational type, every atom is a strong atom: it necessarily entails every entity of the type or its negation.
 - **No Contingency (signature Σ).** Each closed sentence of the language of the fixed signature Sigma, if true, is necessary. A sentence schema, standing to No Pure Contingency as Possibility Maximalism (signature Σ) stands to Possibility Maximalism (pure).
 - **B for sentences of Σ.** The B instance for every closed sentence of the language of the fixed signature Sigma.
 - **¬ □Atomicity.** Necessarily, every non-bottom entity of each relational type has an atom below it.
 - **¬ □Rigid Power.** Necessarily, if a relation is rigid, so is the property of being a rigid relation that entails it.
 - **¬ BF (relational types).** The Barcan Formula at every relational type, that is, at every type other than e.
+- **¬ Intensional Choice.** If a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
 
 ## Definition
 
@@ -24,7 +26,9 @@ There is one arrow between accessible stages. Relabellings fix the stages and ac
 
 Admit a profile of extensions on local tuples if its stabilizer contains an allowed subgroup. The groups are abelian. Allowed subgroups are closed under finite intersection and remain sufficient at later stages. Thus restriction gives transport and the common stabilizer of finitely many parameters fixes their abstract, since relabelling preserves quantification and accessibility.
 
-Use the integers in their usual order, evaluated at zero. A copy of the integers indexed by $k$ appears just after stage $k$ and stays. The group is the direct sum of translations of these copies. At $i$ require finite orbit under $H_i$, the subgroup on coordinates $k\ge i$.
+On either integer line evaluate at zero. A copy of the integers indexed by $k$ appears just after stage $k$ and stays. Use the direct sum of the translation groups of the blocks, writing $H_i$ for the subgroup on coordinates $k\ge i$.
+
+At $i$ require finite orbit under $H_i$.
 
 *A member of the group Action models supported under an external group, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
@@ -42,9 +46,15 @@ At a finite-orbit stage just before a new integer block appears, take the proper
 
 *Address: `changing-support#periods`. By OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.*
 
-### Holds No Pure Contingency, Atoms are strong atoms, .3. Fails BF (relational types).
+### Holds No Pure Contingency, □.3, .3. Fails BF (relational types), Intensional Choice.
 
-Shifting stage and block indices identifies all cones, and the order gives .3. For BF at predicate type, let a test reject just the singletons of the new block at the next stage and accept everything elsewhere. The test is invariant and every old predicate necessarily passes, since none restricts to such a singleton. An atom has just one nonempty row, at some $j\ge i$, stabilized by a finite-index $K\le H_i$. For a tuple $x$ there, $H_i/\operatorname{Stab}(x)$ is finitely generated abelian since $H_j x$ is finite and only finitely many coordinates intervene. If $Kx$ is nonsingleton a finite quotient separating two points gives a proper nonempty suborbit of finite index, an admitted part. Thus the singleton is admitted and the atom consists of it alone. Restriction keeps it or gives bottom.
+Shifting stage and block indices identifies all cones, and linearity gives .3. At the next stage reject precisely the singleton predicates of the new block. Accept everything elsewhere. This invariant test necessarily accepts every old predicate since a singleton has infinite orbit. This refutes BF. For Intensional Choice require membership in that block there and allow all individuals elsewhere. A unique refinement would again select a singleton of infinite orbit.
+
+*Address: `changing-support#translations`. By GPT-6.3 Astra and Codex (GPT-6) (OpenAI), prompted by Daniel Kodsi, 2026-12-30.*
+
+### Holds Atoms are strong atoms.
+
+An atom has just one nonempty row, at some $j\ge i$, stabilized by a finite-index $K\le H_i$. For a tuple $x$ there, $H_i/\operatorname{Stab}(x)$ is finitely generated abelian since $H_j x$ is finite and only finitely many coordinates intervene. If $Kx$ is nonsingleton a finite quotient separating two points gives a proper nonempty suborbit of finite index, an admitted part. Thus the singleton is admitted and the atom consists of it alone. Restriction keeps it or gives bottom.
 
 *Address: `changing-support#line`. By OpenAI Codex (GPT-6), prompted by Daniel Kodsi, 2026-12-30.*
 
@@ -58,5 +68,6 @@ Let $P$ be a true closed sentence of the language of Σ. Replace each relational
 ## Sources
 
 - **Codex via Kodsi, 30 Dec** — OpenAI Codex (GPT-6), prompted by Daniel Kodsi, changing support, 30 December 2026.
+- **Astra via Kodsi, 30 Dec** — GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, invariant blocks, 30 December 2026.
 
 <p class='cert'>Record: <code>topics/classicism/models/changing-support.yaml</code></p>
