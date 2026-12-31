@@ -166,8 +166,19 @@
   .contribution-lists ol { margin: 6px 0; padding-left: 2em; font-size: 13px; }
   .contribution-lists li::marker { color: var(--ink-3); }
   .contribution-lists .lnk { text-align: left; white-space: normal; overflow-wrap: anywhere; }
-  .contribution-lists li .lnk { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 4px 0; }
-  .contribution-lists .n { white-space: nowrap; color: var(--ink); font: 12px var(--mono); }
+  .contribution-lists li > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 4px 0; }
+  .contribution-lists .n { white-space: nowrap; font: 12px var(--mono); text-decoration: underline dotted; text-underline-offset: 3px; padding: 5px 0 5px 6px; margin: -5px 0; }
+  .credit-dialog { width: min(660px, 94vw); max-height: 85dvh; border: 1px solid var(--line-strong); border-radius: 8px; padding: 16px; background: var(--panel); color: var(--ink); font: 14px/1.45 var(--sans); }
+  .credit-dialog[open] { display: flex; flex-direction: column; gap: 12px; }
+  .credit-dialog::backdrop { background: rgb(0 0 0 / .42); }
+  .credit-dialog > div, .credit-dialog li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .credit-dialog strong, .credit-dialog li { overflow-wrap: anywhere; }
+  .credit-dialog select { min-width: 0; padding: 5px; font: inherit; background: var(--bg); color: inherit; border: 1px solid var(--line-strong); border-radius: 4px; }
+  .credit-dialog select:first-child { flex: 1; }
+  .credit-dialog ul { overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; }
+  .credit-dialog li { border-top: 1px solid var(--line); padding: 7px 0; }
+  .credit-dialog small { color: var(--ink-3); white-space: nowrap; }
+  .credit-dialog button:disabled { color: var(--ink-3); cursor: default; text-decoration: none; }
   .theorems-group { margin: 10px 0; }
   .theorems-group > summary { cursor: pointer; font: 600 14px/1.5 var(--sans); padding: 4px 0; }
   .theorems-group > summary .n { font: 400 12px var(--mono); color: var(--ink-3); margin-left: 6px; }
@@ -1247,6 +1258,7 @@ function pageChunk(sel) {
 function onChunkLoaded(name) {
   if (name === 'conjectures' && state.tab === 'open') renderLynchpins();
   if (name === 'history-selection') renderHistory();
+  if (name === 'credit-questions') creditDialog?.render();
   if (allModelChunks.includes(name)) {
     if (pageChunk(state.page) === name) renderPage(state.page);
     if (state.search && !allModelChunks.some(k => chunkStatus[k] === 'loading')) renderResults();
@@ -4391,7 +4403,10 @@ function contributionLists(el) {
         let rank = 1;
         section.innerHTML = `<strong>${heading}</strong><ol>` + shown.map(({r, n}, i) => {
           if (i && n !== rows[i - 1].n) rank = i + 1;
-          return `<li value="${rank}"><button class="lnk" data-credit="${esc(r.id)}"><span>${label(r)}</span><span class="n">${n.toLocaleString()}</span></button></li>`;
+          const count = n.toLocaleString();
+          return `<li value="${rank}"><div><button class="lnk" data-credit="${esc(r.id)}">${label(r)}</button>
+            <button class="lnk n" data-credit-count="${esc(r.id)}" title="Show questions" aria-haspopup="dialog"
+              aria-label="Show ${count} questions for ${esc(r.name || r.id)}">${count}</button></div></li>`;
         }).join('') + '</ol>' + (rows.length > 10 ? `<button class="lnk" data-more>${all ? 'Show top 10' : 'Show all ' + rows.length}</button>` : '');
         renderSubscripts(section);
         section.querySelector('[data-more]')?.addEventListener('click', () => {
@@ -4402,12 +4417,107 @@ function contributionLists(el) {
       section.addEventListener('click', e => {
         const item = e.target.closest('[data-credit]');
         if (item) openPage({type, id: item.dataset.credit});
+        const score = e.target.closest('[data-credit-count]');
+        if (score) {
+          const {r} = rows.find(x => x.r.id === score.dataset.creditCount);
+          showCredit(type, r.id, label(r));
+        }
       });
       draw(false);
     };
     add('Proofs', 'result', R, scores.proofs, resultStmt);
     add('Countermodels', 'model', MODELS, scores.models, m => esc(m.name));
   }, {once: true});
+}
+// Positions in the same premise × conclusion table used for the ranking.
+// A negative proof position credits a derivation of incompatibility.
+function creditPositions(type, id, {rows, ids, stride, proofs}) {
+  if (type === 'result') {
+    let pos = 0;
+    return proofs[id].map(d => { pos += Math.abs(d); return d < 0 ? -pos : pos; });
+  }
+  const holds = allEvidenceBaseE.holds.get(id), fails = allEvidenceBaseE.fails.get(id);
+  let mask = 1n << BigInt(ids.length); // The last column asks for consistency.
+  ids.forEach((x, i) => { if (fails.has(x)) mask |= 1n << BigInt(i); });
+  const list = [];
+  rows.forEach(([prem, eligible], i) => {
+    if (!prem.every(j => holds.has(ids[j]))) return;
+    const bits = (BigInt(eligible) & mask).toString(2);
+    for (let j = bits.length - 1; j >= 0; j--)
+      if (bits[j] === '1') list.push(i * stride + bits.length - j);
+  });
+  return list;
+}
+
+let creditDialog;
+function showCredit(type, id, title) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'credit-dialog';
+  dialog.setAttribute('aria-labelledby', 'credit-title');
+  dialog.innerHTML = `<div><strong id="credit-title">${title}</strong><button class="lnk" autofocus>Close</button></div>
+    <section role="status">Loading questions…</section>`;
+  dialog.querySelector('button').onclick = () => dialog.close();
+  dialog.onclose = () => {
+    if (creditDialog === dialog) creditDialog = null;
+    dialog.remove();
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+  creditDialog = dialog;
+  dialog.render = () => {
+    const status = needChunk('credit-questions');
+    if (status === 'loading') return;
+    if (!DATA.credit_questions) {
+      const msg = dialog.querySelector('section');
+      msg.innerHTML = 'Questions unavailable. <button class="lnk">Retry</button>';
+      msg.querySelector('button').onclick = () => { delete chunkStatus['credit-questions']; dialog.render(); };
+      return;
+    }
+    const {ids, stride, rows} = DATA.credit_questions;
+    const list = creditPositions(type, id, DATA.credit_questions);
+    const premise = k => rows[Math.floor((Math.abs(k) - 1) / stride)][0];
+    const column = k => (Math.abs(k) - 1) % stride;
+    const verdict = k => column(k) === ids.length ? (type === 'model' ? 'Consistent' : 'Inconsistent')
+      : type === 'model' ? 'Refuted' : k < 0 ? 'Excluded' : 'Proved';
+    const outcomes = [...new Set(list.map(verdict))];
+    const options = ids.map((x, i) => [i, name(x)]).sort((a,b) => compareNames(a[1], b[1]));
+    dialog.querySelector('section').outerHTML = `<div>
+      <select aria-label="Filter by principle"><option value="">All principles</option>
+        ${options.map(([i,n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select>
+      <select aria-label="Filter by verdict" ${outcomes.length < 2 ? 'hidden' : ''}><option value="">All verdicts</option>
+        ${outcomes.map(x => `<option>${x}</option>`).join('')}</select></div>
+      <ul aria-label="Questions settled"></ul><div><button class="lnk">Previous</button>
+      <small role="status"></small><button class="lnk">Next</button></div>`;
+    const [principle, outcome] = dialog.querySelectorAll('select');
+    const [, prev, next] = dialog.querySelectorAll('button');
+    const ul = dialog.querySelector('ul'), size = 25;
+    let shown = list, first = 0;
+    function draw(start) {
+      first = start;
+      ul.innerHTML = shown.slice(first, first + size).map(k => {
+        const s = conjunctionStmt(premise(k).map(i => ids[i]), [], false);
+        const c = ids[column(k)];
+        return `<li><span>${s}${c ? ' ⇒ ' + esc(name(c)) : ''}</span><small>${verdict(k)}</small></li>`;
+      }).join('');
+      renderSubscripts(ul);
+      ul.scrollTop = 0;
+      const last = Math.min(first + size, shown.length);
+      dialog.querySelector('[role=status]').textContent = !last ? 'No questions'
+        : `${(first + 1).toLocaleString()}–${last.toLocaleString()} of ${shown.length.toLocaleString()}`;
+      prev.disabled = !first;
+      next.disabled = last === shown.length;
+    }
+    principle.onchange = outcome.onchange = () => {
+      const i = Number(principle.value);
+      shown = list.filter(k => (!principle.value || column(k) === i || premise(k).includes(i))
+        && (!outcome.value || verdict(k) === outcome.value));
+      draw(0);
+    };
+    prev.onclick = () => draw(first - size);
+    next.onclick = () => draw(first + size);
+    draw(0);
+  };
+  dialog.render();
 }
 // The search box and its suggestions are built once and kept: rebuilding them as the reader
 // types would close and reopen the suggestions at every keystroke. Typing redraws only the

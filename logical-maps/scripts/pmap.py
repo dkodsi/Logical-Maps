@@ -1569,7 +1569,7 @@ class Lynchpins:
             out.append((s, None if not consistency else "refuted" if held else "open"))
         return out
 
-    def contributions(self) -> tuple[dict, dict]:
+    def contributions(self, *, details=None) -> tuple[dict, dict]:
         """Overlapping credit for the current Progress questions under the topic background."""
         if self.inconsistent:
             return {}, {}
@@ -1581,6 +1581,15 @@ class Lynchpins:
         # To prove an exclusion start from S + c and aim for False. Consistency
         # questions with a proof of inconsistency aim for False directly.
         width = (len(self.bit) + 7) // 8
+
+        if details is not None:
+            # One shared set of eligible columns per premise row. A model needs only
+            # this and its existing verdicts, not a copy of every question it settles.
+            pos = {x: i for i, x in enumerate(self.ids)}
+            details.update(ids=self.ids, stride=8 * width, proofs={}, rows=[
+                ([pos[x] for x in prem], hex(mask | (self.bit[FALSE] if st is not None else 0)))
+                for (prem, _, _), mask, st in zip(self.sets, self.qmask, self.qfalse)])
+            positions = {}
 
         def pack(rows):
             return int.from_bytes(b"".join(row.to_bytes(width, "little") for row in rows), "little")
@@ -1624,8 +1633,21 @@ class Lynchpins:
                 used = new & wanted[head]
                 if used:
                     proofs[rid] += used.bit_count()
+                    if details is not None:
+                        # One-based positions so the sign can distinguish an exclusion.
+                        out = positions.setdefault(rid, [])
+                        for low in self._bits(used):
+                            k = i * width * 8 + low.bit_length()
+                            out.append(-k if low & negative else k)
                     for a in prem:
                         wanted[a] |= used
+        if details is not None:
+            for rid, values in positions.items():
+                last = 0
+                deltas = details["proofs"][rid] = []
+                for k in sorted(values, key=abs):
+                    deltas.append(k - last if k > 0 else k + last)
+                    last = abs(k)
         return proofs, models
 
     def progress(self, *, include_selection: bool = False, lean: dict | None = None) -> dict:
@@ -4838,7 +4860,7 @@ def model_verdicts(engine: Engine) -> dict[str, str]:
             for mid, held in engine.holds.items() if mid not in engine.model_conflicts}
 
 
-def write_page_chunks(payload: dict, where: Path, engine: Engine, history_masks=None) -> dict:
+def write_page_chunks(payload: dict, where: Path, engine: Engine, history_masks=None, credits=None) -> dict:
     """Move on-demand data from the page to scripts
     `<name>-<hash>.js` in `where` that set `window.PMAP_CHUNKS[name]`; `chunks` maps each name to
     its file. Stale chunk scripts in `where` are removed. The input is not modified."""
@@ -4857,7 +4879,9 @@ def write_page_chunks(payload: dict, where: Path, engine: Engine, history_masks=
             page.pop(key, None)
     if history_masks:
         parts["history-selection"] = {"history_selection": history_masks}
-    for name in (*PAGE_CHUNKS, "model-details", "history-selection"):
+    if credits:
+        parts["credit-questions"] = {"credit_questions": credits}
+    for name in (*PAGE_CHUNKS, "model-details", "history-selection", "credit-questions"):
         for old in where.glob(f"{name}-*.js"):
             old.unlink()
     for name, part in parts.items():
@@ -5068,8 +5092,9 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     viewer_payload = compact_viewer_payload({**payload, **{k: ranked[k] for k in PAGE_CHUNKS["conjectures"] if k in ranked}})
     if len(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > VIEWER_PAYLOAD_TARGET:
         viewer_payload = share_repeats(viewer_payload)
+    credits = {}
     if payload.get("progress"):
-        proofs, models = _engines(data)[0][2].contributions()
+        proofs, models = _engines(data)[0][2].contributions(details=credits)
         viewer_payload["contributions"] = {"proofs": [proofs.get(r["id"], 0) for r in payload["results"]],
                                          "models": [models.get(m["id"], 0) for m in payload["models"]]}
     write_site_data(viewer_payload, outdir)
@@ -5083,7 +5108,7 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
         if any(p["commit"] not in masks for p in payload["history"]["points"]):
             raise ValueError(f"{sidecar}: missing history point; rerun pmap.py history")
         masks["live"] = pack_history(payload["progress"][0]["selection"])
-    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"], masks)
+    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"], masks, credits)
     blob = _viewer_json(page_payload).replace("</", "<\\/")
     html = html.replace("/*__PMAP_DATA__*/null", blob)
     html = html.replace("__PMAP_TITLE__", payload["topic"]["title"])
@@ -7525,11 +7550,16 @@ def selftest():
     tied = {"topic": {}, "principles": [P(x) for x in "abc"],
             "results": [R("u", ["a"], "b"), R("v", ["a"], "b"), R("w", ["b"], "c")],
             "models": [M("m", ["b"], ["a"]), M("n", ["b"], ["a"])]}
-    scores, witnesses = Lynchpins(tied).contributions()
+    details = {}
+    scores, witnesses = Lynchpins(tied).contributions(details=details)
+    assert details["proofs"]["u"] == details["proofs"]["v"]
+    assert all(len(details["proofs"][k]) == n for k, n in scores.items())
+    assert details["proofs"]["u"][1] == 1  # adjacent conclusions b and c
     assert scores == {"u": 2, "v": 2, "w": 2}, scores
     assert witnesses == {"m": 5, "n": 5}, witnesses
     tied["results"] = [R("x", ["a", "b"], FALSE)]
-    assert Lynchpins(tied).contributions()[0] == {"x": 3}  # two exclusions and one inconsistency
+    assert Lynchpins(tied).contributions(details=details)[0] == {"x": 3}
+    assert all(d < 0 for d in details["proofs"]["x"])  # two exclusions and one inconsistency
     Lr = Lynchpins(rich)
     for Lx in (Lr, Lynchpins(rich, background=["c"]), Lynchpins(rich, negative_background=["d"])):
         same_share(Lx)
