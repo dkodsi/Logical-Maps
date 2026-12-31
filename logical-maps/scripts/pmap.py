@@ -1569,6 +1569,65 @@ class Lynchpins:
             out.append((s, None if not consistency else "refuted" if held else "open"))
         return out
 
+    def contributions(self) -> tuple[dict, dict]:
+        """Overlapping credit for the current Progress questions under the topic background."""
+        if self.inconsistent:
+            return {}, {}
+        models = {m["id"]: sum((fm & self.qmask[j]).bit_count() + (self.qfalse[j] is not None)
+                               for j in base)
+                  for m, (_, fm), base in zip(self.witnesses, self.wit, self.base)}
+        proofs = dict.fromkeys(self.E.rules_by_id, 0)
+        # One bit per question, grouped by premises. A proof of S ⇒ c starts from S.
+        # To prove an exclusion start from S + c and aim for False. Consistency
+        # questions with a proof of inconsistency aim for False directly.
+        width = (len(self.bit) + 7) // 8
+
+        def pack(rows):
+            return int.from_bytes(b"".join(row.to_bytes(width, "little") for row in rows), "little")
+
+        for i in range(0, len(self.sets), 1024):  # bound the size of the proof trace
+            batch = slice(i, i + 1024)
+            sets = self.sets[batch]
+            rows = [g | (self.bit[FALSE] if st == "proved" else 0)
+                    for g, st in zip(self.settled[batch], self.qfalse[batch])]
+            questions = pack(rows)
+            positive = pack(g & closure for g, (_, _, closure) in zip(self.settled[batch], sets))
+            negative = questions ^ positive
+            reached, wanted = {FALSE: 0}, {FALSE: negative}
+            first = pack([1] * len(sets))
+            for j, a in enumerate(self.ids):
+                col = first << j
+                given = questions if a in self.background else pack(
+                    g if a in prem else 0 for g, (prem, _, _) in zip(rows, sets))
+                reached[a] = given | (col & negative)
+                wanted[a] = col & positive
+
+            # Keep every tied first derivation in each round. Later circular
+            # derivations earn no credit. Trace back only from the requested goals.
+            trace = []
+            while True:
+                layer = []
+                for rid, prem, head in self.E.rules:
+                    new = questions ^ reached[head]
+                    for a in prem:
+                        new &= reached[a]
+                        if not new:
+                            break
+                    if new:
+                        layer.append((rid, prem, head, new))
+                if not layer:
+                    break
+                for _, _, head, new in layer:
+                    reached[head] |= new
+                trace.extend(layer)
+            for rid, prem, head, new in reversed(trace):
+                used = new & wanted[head]
+                if used:
+                    proofs[rid] += used.bit_count()
+                    for a in prem:
+                        wanted[a] |= used
+        return proofs, models
+
     def progress(self, *, include_selection: bool = False, lean: dict | None = None) -> dict:
         """Share of the questions settled; optionally include counts filterable by shown principles.
         With lean (the Lean-checked part of the evidence, see lean_checked), also how many of the
@@ -5009,6 +5068,10 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     viewer_payload = compact_viewer_payload({**payload, **{k: ranked[k] for k in PAGE_CHUNKS["conjectures"] if k in ranked}})
     if len(json.dumps(viewer_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > VIEWER_PAYLOAD_TARGET:
         viewer_payload = share_repeats(viewer_payload)
+    if payload.get("progress"):
+        proofs, models = _engines(data)[0][2].contributions()
+        viewer_payload["contributions"] = {"proofs": [proofs.get(r["id"], 0) for r in payload["results"]],
+                                         "models": [models.get(m["id"], 0) for m in payload["models"]]}
     write_site_data(viewer_payload, outdir)
     bundle_topic(topic_id, data=data, an=an)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
@@ -7458,6 +7521,15 @@ def selftest():
             "principles": [P(x) for x in "bg a b c d e f g".split()],
             "results": [R("r1", ["a"], "b"), R("r2", ["b"], "a"), R("r3", ["a", "c"], "d"), R("r6", ["e"], "c"), R("x", ["d", "e"], FALSE), R("g", ["g"], "e")],
             "models": [M("m1", ["a"], ["d"]), M("m2", ["b", "c"], ["e"]), M("m3", ["g"], [])]}
+    # a ⇒ b ⇒ c gives both proofs of a ⇒ b credit for both questions.
+    tied = {"topic": {}, "principles": [P(x) for x in "abc"],
+            "results": [R("u", ["a"], "b"), R("v", ["a"], "b"), R("w", ["b"], "c")],
+            "models": [M("m", ["b"], ["a"]), M("n", ["b"], ["a"])]}
+    scores, witnesses = Lynchpins(tied).contributions()
+    assert scores == {"u": 2, "v": 2, "w": 2}, scores
+    assert witnesses == {"m": 5, "n": 5}, witnesses
+    tied["results"] = [R("x", ["a", "b"], FALSE)]
+    assert Lynchpins(tied).contributions()[0] == {"x": 3}  # two exclusions and one inconsistency
     Lr = Lynchpins(rich)
     for Lx in (Lr, Lynchpins(rich, background=["c"]), Lynchpins(rich, negative_background=["d"])):
         same_share(Lx)

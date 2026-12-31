@@ -12,7 +12,7 @@ const data = {
   topic: {id: 'theorems', title: 'Results fixture', background: [], source_catalog: [{id: 'paper', name: 'A paper', kind: 'published-paper'}]},
   principles: [...'abce'].map(id => ({id, name: id.toUpperCase(), statement: `Principle ${id}`})),
   results: [rule('a-b', ['a'], 'b'), rule('b-c', ['b'], 'c'), rule('c-a', ['c'], 'a'), rule('ae-false', ['a', 'e'], 'false'), rule('guess', ['e'], 'c', 'conjectured')],
-  models: [],
+  models: [], contributions: {proofs: [8, 4, 8, 0, 0], models: []},
 };
 const vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(e));
 const dom = new JSDOM(template.replace('/*__PMAP_DATA__*/null', () => JSON.stringify(data)), {url: 'https://maps.example/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc});
@@ -27,6 +27,13 @@ try {
   $('#pr-all').click();
   assert.deepEqual(groups(), [['a', ['c-a']], ['b', ['a-b']], ['c', ['b-c']], ['false', ['ae-false']]], 'Proved results by conclusion, incompatibilities last; no conjecture');
   assert.match($('#theorems .theorems-count').textContent, /^4 results$/);
+
+  const ranking = $('#theorems details.contributions');
+  assert.equal(ranking.open, false);
+  ranking.open = true;
+  ranking.dispatchEvent(new w.Event('toggle'));
+  assert.deepEqual($$('[data-credit]').map(b => b.dataset.credit), ['a-b', 'c-a', 'b-c']);
+  assert.deepEqual($$('.contribution-lists li').map(li => li.value), [1, 1, 3], 'Give ties equal rank');
 
   // The sidebar's principles bound the list: a result is listed only among shown principles.
   $('#pr-filters [data-show-positive="a"]').click();

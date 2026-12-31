@@ -159,6 +159,15 @@
   .theorems-count { font: 400 12px var(--mono); color: var(--ink-3); }
   .theorems-hint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; white-space: nowrap; }
   .theorems-hint .lnk { font-size: 11px; }
+  .list-filters { display: none; }
+  .contributions { margin: 0 0 12px; }
+  .contributions summary { cursor: pointer; font: 600 14px/1.5 var(--sans); }
+  .contribution-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+  .contribution-lists ol { margin: 6px 0; padding-left: 2em; font-size: 13px; }
+  .contribution-lists li::marker { color: var(--ink-3); }
+  .contribution-lists .lnk { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .contribution-lists li .lnk { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 4px 0; }
+  .contribution-lists .n { white-space: nowrap; color: var(--ink); font: 12px var(--mono); }
   .theorems-group { margin: 10px 0; }
   .theorems-group > summary { cursor: pointer; font: 600 14px/1.5 var(--sans); padding: 4px 0; }
   .theorems-group > summary .n { font: 400 12px var(--mono); color: var(--ink-3); margin-left: 6px; }
@@ -939,6 +948,14 @@
   @media (prefers-reduced-motion: reduce) { .iridescent { animation: none; } }
   @media (max-width: 1000px) { .ex { gap: 24px; } }
   @media (max-width: 760px) {
+    /* Let the ranked lists and their shared sidebar each use the full phone width. */
+    #pane-theorems[data-active="true"], #pane-open[data-active="true"] {
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    }
+    .list-filters.lnk { display: block; padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .list-filters ~ #sidebar-divider, .list-filters[aria-expanded="false"] ~ #graph-sidebar,
+    .list-filters[aria-expanded="true"] ~ .open-content { display: none; }
+    .theorems-hint { white-space: normal; }
     .principle-line { font-size: 13px; line-height: 1.5; }
     .app { margin: 16px 0 0; height: calc(100vh - 16px); height: calc(100dvh - 16px); }
     header.top { gap: 8px 16px; padding: 0 16px 14px; }
@@ -4353,6 +4370,45 @@ function historyRange(after, p) {
 // statement (so a principle's name also finds the principles whose names contain it), or,
 // when the text names a principle, to the results concluding exactly it or using exactly it.
 const theoremsView = { query: '', role: 'either', closed: new Set(), timer: null };
+// Map-wide, independent of the sidebar. Only build the lists when first opened.
+function contributionLists(el) {
+  const scores = DATA.contributions;
+  if (!scores || ![...scores.proofs, ...scores.models].some(Boolean)) return;
+  const panel = document.createElement('details');
+  panel.className = 'contributions';
+  panel.innerHTML = `<summary>Most questions settled</summary>
+    <p class="hint">Each proof counts the implications and incompatibilities it helps derive, including ties at each step. Each model counts its refutations and consistency witnesses. Counts overlap and use the whole map’s current Progress questions.</p>
+    <div class="contribution-lists"></div>`;
+  el.prepend(panel);
+  panel.addEventListener('toggle', () => {
+    const add = (heading, type, records, counts, label) => {
+      const rows = records.map((r, i) => ({r, n: counts[i]})).filter(x => x.n).sort((a, b) => b.n - a.n);
+      if (!rows.length) return;
+      const section = document.createElement('div');
+      panel.querySelector('.contribution-lists').append(section);
+      function draw(all) {
+        const shown = all ? rows : rows.slice(0, 10);
+        let rank = 1;
+        section.innerHTML = `<strong>${heading}</strong><ol>` + shown.map(({r, n}, i) => {
+          if (i && n !== rows[i - 1].n) rank = i + 1;
+          return `<li value="${rank}"><button class="lnk" data-credit="${esc(r.id)}"><span>${label(r)}</span><span class="n">${n.toLocaleString()}</span></button></li>`;
+        }).join('') + '</ol>' + (rows.length > 10 ? `<button class="lnk" data-more>${all ? 'Show top 10' : 'Show all ' + rows.length}</button>` : '');
+        renderSubscripts(section);
+        section.querySelector('[data-more]')?.addEventListener('click', () => {
+          draw(!all);
+          if (all) section.scrollIntoView({block: 'start'});
+        });
+      }
+      section.addEventListener('click', e => {
+        const item = e.target.closest('[data-credit]');
+        if (item) openPage({type, id: item.dataset.credit});
+      });
+      draw(false);
+    };
+    add('Proofs', 'result', R, scores.proofs, resultStmt);
+    add('Countermodels', 'model', MODELS, scores.models, m => esc(m.name));
+  }, {once: true});
+}
 // The search box and its suggestions are built once and kept: rebuilding them as the reader
 // types would close and reopen the suggestions at every keystroke. Typing redraws only the
 // list, once the typing pauses.
@@ -4362,6 +4418,7 @@ function theoremsControls(el) {
   const roles = [['either', 'anywhere', 'Results whose statement contains the text, in any principle’s name.'], ['conclusion', 'concluding it', 'Results concluding exactly this principle.'], ['premise', 'using it', 'Results with exactly this principle among their premises.']];
   el.innerHTML = `<div class="theorems-controls"><input class="search" id="theorems-find" type="search" list="theorems-principles" placeholder="A principle, or words of a result…" aria-label="Find results" autocomplete="off" spellcheck="false" value="${esc(theoremsView.query)}"><datalist id="theorems-principles">${[...P].sort((a, b) => compareNames(a.name, b.name)).map(p => `<option value="${esc(p.name)}"></option>`).join('')}</datalist>`
     + `<span class="seg theorems-role" role="group" aria-label="How the text narrows the list">${roles.map(([k, l, t]) => `<button data-theorems-role="${k}" title="${esc(t)}">${l}</button>`).join('')}</span>${starSelect('results')}<span class="theorems-count"></span></div><div class="theorems-list"></div>`;
+  contributionLists(el);
   const input = el.querySelector('#theorems-find');
   input.addEventListener('input', () => { theoremsView.query = input.value; clearTimeout(theoremsView.timer); theoremsView.timer = setTimeout(flushTheorems, 200); });
   el.querySelectorAll('[data-theorems-role]').forEach(b => b.addEventListener('click', () => { theoremsView.role = b.dataset.theoremsRole; flushTheorems(); }));
@@ -4725,7 +4782,7 @@ function renderLynchpins() {
 // a non-implication) is listed too, confirmed when recorded models witness it. The fates come from the build's analysis on all the recorded evidence (CONJ_FATE), so
 // neither the background nor the shown principles filter this list.
 function conjectureCatalogue() {
-  const ORDER = { open: 0, 'since proved': 1, confirmed: 1, proved: 2, refuted: 3 };
+  const ORDER = { open: 0, 'since proved': 1, confirmed: 1, proved: 2, refuted: 3, incompatible: 4 };
   const modelConjectures = MODELS.filter(m => m.status === 'conjectured' && !m.model_check).map(m => {
     const a = CONJ_FATE[m.id] || {};
     return { r: m, a, model: true, fate: a.status === 'proved' ? 'confirmed' : a.status === 'refuted' ? 'refuted' : 'open' };
@@ -4749,15 +4806,16 @@ function conjectureCatalogue() {
   const settled = ({ r, a, fate }) =>
     fate === 'proved' ? `Proved in <button class="lnk" data-open-result="${esc(r.id)}">its own record</button>`
     : fate === 'since proved' ? `Follows from ${(a.via || []).map(resultLink).join('; ')}`
-    : fate === 'refuted' ? refuters(a.models || [])
+    : fate === 'incompatible' || (fate === 'refuted' && !a.models?.length) ? (a.via || []).map(resultLink).join('; ') || '—'
+    : fate === 'refuted' ? refuters(a.models)
     : fate === 'confirmed' ? refuters(a.models || [], 'Witnessed')
     : '—';
-  const label = { open: 'open', 'since proved': 'since proved', confirmed: 'confirmed', proved: 'proved', refuted: 'refuted' };
+  const label = { open: 'open', 'since proved': 'since proved', confirmed: 'confirmed', proved: 'proved', refuted: 'refuted', incompatible: 'incompatible premises' };
   // A model conjecture reads as the non-implication it claims: what holds ⇏ what fails.
   const stmtOf = x => x.model
     ? `<button class="lnk stmt" data-open-model="${esc(x.r.id)}">${conjunctionStmt(x.r.satisfies || [], [], false)} ⇏ ${(x.r.violates || []).map(v => esc(name(v))).join(' ∨ ')}</button>`
     : `<button class="lnk stmt" data-open-result="${esc(x.r.id)}">${resultStmt(x.r)}</button>`;
-  const counts = ['open', 'since proved', 'confirmed', 'proved', 'refuted'].map(f => [f, rows.filter(x => x.fate === f).length]).filter(([, n]) => n).map(([f, n]) => `${n} ${label[f]}`).join(', ');
+  const counts = Object.keys(ORDER).map(f => [f, rows.filter(x => x.fate === f).length]).filter(([, n]) => n).map(([f, n]) => `${n} ${label[f]}`).join(', ');
   return `<p class="hint">${rows.length} recorded conjectures: ${counts}. The list ignores the background and the shown principles.</p><table class="results conj-catalogue"><thead><tr>${RATED.results ? '<th></th>' : ''}<th>Conjecture</th><th>Fate</th><th>Proof or model</th></tr></thead><tbody>${
     rows.map(x => `<tr class="${x.fate === 'refuted' ? 'conj-refuted' : ''}">${starsCell(x.r)}<td>${stmtOf(x)}</td><td class="fate fate-${x.fate.replace(' ', '-')}">${label[x.fate]}</td><td class="settled">${settled(x)}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -5515,6 +5573,22 @@ function showTab(tab) {
     // click slots, scrolling and pane sizes are shared rather than duplicated.
     const pane = document.getElementById('pane-' + tab);
     pane.prepend(document.getElementById('graph-sidebar'), document.getElementById('sidebar-divider'));
+    if (tab === 'theorems' || tab === 'open') {
+      let toggle = pane.querySelector('.list-filters');
+      if (!toggle) {
+        toggle = document.createElement('button');
+        toggle.className = 'lnk list-filters';
+        toggle.setAttribute('aria-controls', 'graph-sidebar');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Show filters';
+        toggle.onclick = () => {
+          const show = toggle.getAttribute('aria-expanded') === 'false';
+          toggle.setAttribute('aria-expanded', String(show));
+          toggle.textContent = show ? 'Hide filters' : 'Show filters';
+        };
+      }
+      pane.prepend(toggle);
+    }
     // The details divider likewise, so the graph and lattice details share one size.
     const details = pane.querySelector('.graph-details');
     if (details) { const divider = document.getElementById('details-divider'); details.before(divider); divider.setAttribute('aria-controls', details.id); }
