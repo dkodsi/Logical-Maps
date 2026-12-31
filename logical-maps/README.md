@@ -775,11 +775,11 @@ the full width, with their counts on a line of their own. A group of equivalent 
 **Interesting Questions** goes beyond two premises: open questions with up to four whose
 principles are related, in that they tend to occur in the same results. Two principles are as
 related as the cosine similarity of their rows in the table of how many proved results mention
-each pair, and a question as its least related pair. A three-premise question is listed when it
-is at least as related as the bar 75% of the recorded results with two or more premises clear
-(each scored without itself); a four-premise one at the bar 50% clear, and only if every
-question left by dropping a premise is refuted; a one- or two-premise one always, unless there
-are over 1000 of them, when they need the first bar. The open strengthenings of a recorded result by one change
+each pair, and a question as its least related pair. A question about one or two principles (⊥
+aside) is always listed. One about three, four or five is listed when it is at least as related as
+the bar that 90%, 75% or 50% of the recorded results with two or more premises clear (each scored
+without itself); one with four premises only if also every question left by dropping a premise is
+refuted. The open strengthenings of a recorded result by one change
 are listed too: a premise dropped or replaced by a weaker principle, or a stronger conclusion.
 Each answer is scored by the other questions on the list it would settle, and the question by
 the arithmetic mean with "if no" weighted three to one, which favours weaker and so likelier

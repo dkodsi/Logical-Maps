@@ -4389,7 +4389,7 @@ function shownProgress(p) {
     }
   }
   const lean = p.lean ? { open: questions - leanS, questions } : undefined;
-  // The Interesting Questions: those above when `short`, and the groups (Lynchpins.interesting_progress).
+  // The Interesting Questions, by premise group (Lynchpins.interesting_progress).
   let interesting;
   if (p.interesting) {
     const ok = [...p.selection.principles.map(id => openShown(id)), true], n = [0, 0, 0];
@@ -4397,10 +4397,9 @@ function shownProgress(p) {
       if (!rest.slice(0, k).every(i => ok[i])) continue;
       for (let i = k; i < rest.length; i++) if (ok[Math.floor(rest[i] / 3)]) n[rest[i] % 3]++;
     }
-    const base = p.interesting.short ? { questions, open: questions - settled, lean: questions - leanS } : { questions: 0, open: 0, lean: 0 };
-    const total = base.questions + n[0] + n[1] + n[2];
-    interesting = { questions: total, open: base.open + n[2],
-      lean: p.interesting.lean_open === undefined ? undefined : { open: base.lean + n[1] + n[2], questions: total } };
+    const total = n[0] + n[1] + n[2];
+    interesting = { questions: total, open: n[2],
+      lean: p.interesting.lean_open === undefined ? undefined : { open: n[1] + n[2], questions: total } };
   }
   return {...p, questions, settled, open: questions - settled, lean, interesting,
     core: p.core ? {questions: coreQ, settled: coreS, open: coreQ - coreS, lean: p.lean ? { open: coreQ - coreLeanS, questions: coreQ } : undefined} : undefined};
