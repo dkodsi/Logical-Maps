@@ -1,0 +1,115 @@
+id: replicated-leaves
+name: Replicated leaves
+certificate:
+  source_id: misc
+  produced_by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  recorded_by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  checked_by: []
+  date: '2026-12-30'
+sources:
+- OpenAI Codex (GPT-6), prompted by Daniel Kodsi, lifting rigid subrelations through replicated leaves, 30 December 2026.
+source_names:
+- Codex via Kodsi, 30 Dec
+references: []
+group: fans-with-a-limit-arrow
+sigma_scope: any Σ
+purpose: >-
+  Every value lifts. Whether a rigid family lifts depends on how many exceptional
+  copies one can discard at once. Compare [[ultralimit-fork]], [[limit-fan]]
+  and [[replicated-entrances-to-graded-permutations]].
+settings:
+  fan:
+    text: >-
+      Use a tree with one individual, evaluated at the root $o$. There are branches
+      $o<s<w_c<t_c$ with a common $s$, and separate terminal children $d_{c,i}$ of
+      $o$ for each $c$. Relational constants denote top. Use profiles of local
+      extensions with restriction as transport. The terminal hierarchies are identical,
+      full and finite at each type. Impose only the following restrictions.
+  copies: countable
+parameters:
+  copies:
+    text: The terminal rows at $s$ and the copies at the root.
+    generate: true
+    values:
+      countable:
+        label: ultrafilter
+        text: >-
+          Take $c,i\in\mathbb N$. At $o$ the row at $t_c$ is the limit of the rows
+          at $d_{c,i}$ along a fixed free ultrafilter on the indices $i$.
+      large:
+        label: Cantor family
+        text: >-
+          Take $c$ in Cantor space. At $s$ the rows at $t_c$ are locally constant
+          in $c$. Choose an infinite cardinal $\kappa$ bounding the sizes of all
+          type domains at $s$. At $o$ use any admitted profile on the cone of $s$
+          and require for each $c$ that the rows at $d_{c,i}$, $i<\kappa^+$, agree
+          with the row at $t_c$ except on at most $\kappa$ indices.
+definition: >-
+  {{copies}} These restrictions survive abstraction since at a terminal the row
+  is the whole value. Finitely many parameters agree simultaneously on a common
+  neighbourhood or large set, giving equality on all arguments.
+meets:
+  one-individual: There is one individual throughout.
+  extensionally-full: Only rows away from the identity are constrained.
+  finite-types-somewhere: Each terminal has one individual and only its identity.
+  infinitely-many-propositions: Each replica has a singleton proposition.
+  infinitely-many-propositional-atoms: The replica singletons are atoms.
+  countable-parts-of-infinite-extensions: The root admits all current extensions.
+arguments:
+- id: lifting
+  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  date: '2026-12-30'
+  holds: [necessary-barcan-r, strong-atomicity-r, necessary-self-atomicity-r]
+  text: >-
+    Each immediate projection is onto. Extend a prescribed terminal row constantly
+    across the family, copy any $s$ profile to the root or change one replica freely.
+    At the root each nonzero relation contains a single tuple on one free row,
+    since an occupied $t_c$ has occupied replicas. This is a strong atom by uniqueness
+    of paths. At $s$ one may have to keep a terminal tuple on a whole clopen patch.
+    This gives a self-atom since it is instantiated only at terminals. The other sites
+    have full profiles.
+
+
+    Rigidity is equivalent to exact images of the current field throughout the cone.
+    Test weak inextensibility by deleting one tuple on an immediate child, whose row is
+    free, and iterate using rigidity there. Conversely exact images compose.
+- id: moving-exception
+  when: {copies: countable}
+  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  date: '2026-12-30'
+  choice: uses
+  holds: [necessary-boolean-completeness-r, necessary-atomicity-r]
+  fails: [rigid-power-r]
+  text: >-
+    At $o$ inclusion is the product order on the free rows, since ultralimits preserve
+    inclusion. Take unions there and recompute the limits. Single tuples on free rows
+    give atoms. Later profiles are full.
+
+
+    Let $x_n$ be true just at $w_n,d_{0,n}$ and $z$ just at $t_0$ and all $d_{0,i}$.
+    The exact property of $\{x_n:n\in\mathbb N\}\cup\{z\}$ is admitted, since its
+    images at $t_0$ and each $d_{0,i}$ contain both truth values. At $s$ keep only the
+    images of the $x_n$ and take their exact property. A rigid lift below the original
+    must keep precisely the $x_n$, as the images at $s$ are distinct. This would give
+    both values at each $d_{0,i}$ but only false at $t_0$. Thus the rigid power lacks
+    exact images.
+- id: bounded-exceptions
+  when: {copies: large}
+  by: OpenAI Codex (GPT-6), prompted by Daniel Kodsi
+  date: '2026-12-30'
+  choice: uses
+  holds: [necessary-rigid-power-r]
+  fails: [necessary-atomicity-t]
+  text: >-
+    At $s$ the proposition true just at the $t_c$ has no atom below it, since
+    every nonempty clopen set splits.
+
+
+    For a rigid relation and a rigid subrelation of its transport, lift one tuple
+    per member of the latter field. Take the exact profile of the selection. For a
+    finite target domain this is admitted by finite intersection of neighbourhoods
+    and large sets. Only the step from $o$ to $s$ can require infinitely many lifts.
+    Their images on that cone give the prescribed rigid subrelation, so local
+    constancy holds. For each $c$ the union of at most $\kappa$ exception sets
+    has size at most $\kappa$. Thus the lift is admitted. This proves exact
+    images for the rigid power at every site.

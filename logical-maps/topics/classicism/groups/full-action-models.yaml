@@ -235,6 +235,15 @@ parameters:
         requires: [numbered-returning-arrows]
         meets:
           countable-choice-reals-fails: An infinite Dedekind-finite set of reals gives a countable family of nonempty sets of reals with no choice function.
+      baire:
+        label: ZF + DC + BP
+        brief: countably many worlds in ZF with dependent choice and the Baire property for all sets of reals
+        text: >-
+          Take $W=\mathbb N$ in ZF with dependent choice and the Baire property for every set
+          of reals. As in [[baire-property-reduced-power-stack]], this is consistent relative
+          to ZF by Shelah's theorem.
+        choiceless: true
+        requires: [numbered-returning-arrows, countably-many-arrows, one-individual, sigma-top]
       sageev:
         text: >-
           Work in Sageev's 1975 model of ZF in which every infinite cardinal equals
