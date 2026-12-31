@@ -86,6 +86,15 @@
   /* Progress over time, above the Changes list: one step chart, four views. */
   .history-box { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
   .history-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px 0; }
+  #history-filter { font-size: 13px; }
+  #history-filter summary, #history-filter label { cursor: pointer; }
+  #history-filter > summary { padding: 4px 0; }
+  #history-filter[open] { flex-basis: 100%; order: 1; }
+  .history-options { max-height: 28vh; overflow: auto; padding: 4px 0; border-block: 1px solid var(--line); }
+  .history-options label { display: flex; gap: 5px; align-items: center; padding: 3px 0 3px 1em; }
+  .history-options details { margin-left: 1.5em; }
+  .history-options summary { padding: 5px 0; }
+  .history-options .history-category { float: left; margin: 7px 0 0; }
   .history-title { margin: 0 auto 0 0; font: 600 14px/1.4 var(--sans); color: var(--ink); }
   .history-controls .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
   .history-controls .seg button { width: auto; height: auto; min-height: 26px; padding: 2px 10px; border: 0; background: var(--panel); color: var(--ink-2); font-size: 13px; white-space: nowrap; cursor: pointer; }
@@ -1070,7 +1079,7 @@
         </div>
       </section>
       <section class="pane" id="pane-models"><div class="list" id="models"></div></section>
-      <section class="pane" id="pane-results"><div class="list"><section class="history-box" id="history" hidden><div class="history-controls"><h2 class="history-title">Progress over time</h2><span class="seg" role="group" aria-label="Questions"><button type="button" data-history-kind="two" aria-pressed="true">Two-premise</button><button type="button" data-history-kind="core" aria-pressed="false">Core</button></span><span class="seg" role="group" aria-label="View"><button type="button" data-history-measure="size" aria-pressed="true">Contributions</button><button type="button" data-history-measure="share" aria-pressed="false">Open share</button><button type="button" data-history-measure="counts" aria-pressed="false">Counts</button></span></div><div class="history-chart" id="history-chart"></div><p class="history-note" id="history-note"></p></section><div class="changes-filter" id="changes-filter" hidden></div><div class="changes-controls"><input class="search" id="search" type="search" placeholder="Filter" aria-label="Filter changes"><label class="minor-toggle" title="Housekeeping that leaves what a record says unchanged"><input type="checkbox" id="show-minor"> minor changes <span class="n" id="n-minor"></span></label><label class="minor-toggle" title="A verdict reached in several models at once has one row; this also lists each of those models"><input type="checkbox" id="show-shared"> list each model separately <span class="n" id="n-shared"></span></label></div><div class="changes-summary" id="changes-summary"></div><div id="results"></div></div></section>
+      <section class="pane" id="pane-results"><div class="list"><section class="history-box" id="history" hidden><div class="history-controls"><h2 class="history-title">Progress over time</h2><details id="history-filter" hidden><summary>All principles</summary></details><span class="seg" role="group" aria-label="Questions"><button type="button" data-history-kind="two" aria-pressed="true">Two-premise</button><button type="button" data-history-kind="core" aria-pressed="false">Core</button></span><span class="seg" role="group" aria-label="View"><button type="button" data-history-measure="size" aria-pressed="true">Contributions</button><button type="button" data-history-measure="share" aria-pressed="false">Open share</button><button type="button" data-history-measure="counts" aria-pressed="false">Counts</button></span></div><div class="history-chart" id="history-chart"></div><p class="history-note" id="history-note"></p></section><div class="changes-filter" id="changes-filter" hidden></div><div class="changes-controls"><input class="search" id="search" type="search" placeholder="Filter" aria-label="Filter changes"><label class="minor-toggle" title="Housekeeping that leaves what a record says unchanged"><input type="checkbox" id="show-minor"> minor changes <span class="n" id="n-minor"></span></label><label class="minor-toggle" title="A verdict reached in several models at once has one row; this also lists each of those models"><input type="checkbox" id="show-shared"> list each model separately <span class="n" id="n-shared"></span></label></div><div class="changes-summary" id="changes-summary"></div><div id="results"></div></div></section>
       <section class="pane" id="pane-theorems"><div class="open-content"><div class="list" id="theorems"></div></div></section>
       <section class="pane" id="pane-open"><div class="open-content"><div id="open-warning" class="graph-warning" role="alert" hidden></div><div class="list" id="open"></div></div></section>
       <section class="pane" id="pane-page"><div class="page" id="page"></div></section>
@@ -1220,6 +1229,7 @@ function pageChunk(sel) {
 }
 function onChunkLoaded(name) {
   if (name === 'conjectures' && state.tab === 'open') renderLynchpins();
+  if (name === 'history-selection') renderHistory();
   if (allModelChunks.includes(name)) {
     if (pageChunk(state.page) === name) renderPage(state.page);
     if (state.search && !allModelChunks.some(k => chunkStatus[k] === 'loading')) renderResults();
@@ -4016,8 +4026,8 @@ function renderResults() {
 // ---------------------------------------------------------------- progress over time
 // Two kinds of view. Contributions: the size of what went live each day, by the day the Changes
 // list files it under, from the records themselves. Open share and counts: the settled counts of the published branch,
-// one point a day (pmap.py history), and this build as a dashed last step: the whole map under the
-// topic background alone, whatever is shown.
+// one point a day (pmap.py history), and this build as a dashed last step. The picker filters
+// premises and conclusions, always under the topic background alone.
 const historyView = { kind: 'two', measure: 'size', width: 0, key: '' };
 // A new principle, result or model counts 1, and an argument bringing verdicts on a model already
 // on the map ½, once however many models share it; generated variants of a model count with it.
@@ -4052,21 +4062,58 @@ function contributionDays() {
   return [...days.values()].sort((a, b) => a.date.localeCompare(b.date))
     .map(d => ({ ...d, size: CONTRIBUTION_KINDS.reduce((n, [k, , , w]) => n + w * d[k], 0) }));
 }
-function historyPoints() {
+// IDs and bit positions can change every day. See pack_history in pmap.py.
+const historyHidden = new Set();
+const bitCounts = Uint8Array.from({length: 256}, (_, n) => n.toString(2).split('1').length - 1);
+function selectedHistory({ids, rows}) {
+  const bytes = (ids.length >> 3) + 1;
+  const shown = ids.map(id => byPid.has(id) && !historyHidden.has(id));
+  shown.push(true);  // missing premise and the consistency column
+  const mask = new Uint8Array(bytes), view = new DataView(rows.buffer);
+  shown.forEach((b, i) => { if (b) mask[i >> 3] |= 1 << (i & 7); });
+  let q = 0, s = 0, l = 0, cq = 0, cs = 0, cl = 0;
+  for (let i = 0; i < rows.length; i += 4 + 4 * bytes) {
+    if (!shown[view.getUint16(i, true)] || !shown[view.getUint16(i + 2, true)]) continue;
+    for (let j = 0; j < bytes; j++) {
+      const k = i + 4 + j, m = mask[j], c = m & rows[k + 2 * bytes];
+      q += bitCounts[m & rows[k]];
+      s += bitCounts[m & rows[k + bytes]];
+      l += bitCounts[m & rows[k + 3 * bytes]];
+      cq += bitCounts[c];
+      cs += bitCounts[c & rows[k + bytes]];
+      cl += bitCounts[c & rows[k + 3 * bytes]];
+    }
+  }
+  return {questions:q, settled:s, lean_settled:l, core_questions:cq, core_settled:cs, core_lean_settled:cl};
+}
+function loadHistorySelection() {
+  const pending = needChunk('history-selection');
+  if (pending || historyView.decode) return pending || historyView.decode;
+  historyView.decode = 'loading';
+  Promise.all(Object.values(DATA.history_selection).map(async day => {
+    const bytes = Uint8Array.from(atob(day.rows), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    day.rows = new Uint8Array(await new Response(stream).arrayBuffer());
+  })).then(() => { historyView.decode = 'ready'; renderHistory(); },
+          () => { historyView.decode = 'failed'; renderHistory(); });
+  return 'loading';
+}
+function historyPoints(filtered = false) {
   const h = DATA.history;
   if (!h) return [];
-  const pts = (h.points || []).map(p => ({ ...p }));
+  const point = p => filtered ? { ...p, hasLean: !!p.lean_settled, ...selectedHistory(DATA.history_selection[p.live ? 'live' : p.commit]) } : { ...p };
+  const pts = (h.points || []).map(point), live = h.live && point(h.live);
   const last = pts[pts.length - 1];
-  if (h.live && (!last || h.live.date > last.date || ['questions', 'settled', 'core_questions', 'core_settled', 'lean_settled', 'core_lean_settled'].some(k => h.live[k] !== last[k])))
-    pts.push({ ...h.live, date: last && h.live.date <= last.date ? last.date : h.live.date });
+  if (live && (!last || live.date > last.date || ['questions', 'settled', 'core_questions', 'core_settled', 'lean_settled', 'core_lean_settled'].some(k => live[k] !== last[k])))
+    pts.push({ ...live, date: last && live.date <= last.date ? last.date : live.date });
   return pts;
 }
 // lean: what the Lean-checked results and verdicts settle alone, of the same questions (pmap.py
 // lean_checked); null before the topic had a Lean index.
 function historyValue(p, kind) {
   const q = kind === 'core' ? p.core_questions : p.questions, s = kind === 'core' ? p.core_settled : p.settled;
-  const l = (kind === 'core' ? p.core_lean_settled : p.lean_settled) || null;
-  return { q, s, open: q - s, share: q ? 100 * (q - s) / q : 0, lean: l, leanOpen: l && q - l, leanShare: l && q ? 100 * (q - l) / q : null };
+  const l = (kind === 'core' ? p.core_lean_settled : p.lean_settled) || (p.hasLean ? 0 : null);
+  return { q, s, open: q - s, share: q ? 100 * (q - s) / q : 0, lean: l, leanOpen: l !== null ? q - l : null, leanShare: l !== null && q ? 100 * (q - l) / q : null };
 }
 const shortDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 function niceTicks(max, n = 4) {
@@ -4078,7 +4125,8 @@ function niceTicks(max, n = 4) {
 const compact = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
 function renderHistory() {
   const box = document.getElementById('history');
-  const pts = historyPoints(), work = contributionDays(), questions = pts.length >= 2;
+  let pts = historyPoints();
+  const work = contributionDays(), questions = pts.length >= 2;
   if (!questions) historyView.measure = 'size';
   box.hidden = !questions && !work.length;
   if (box.hidden) return;
@@ -4086,17 +4134,42 @@ function renderHistory() {
   box.querySelector('button[data-history-kind]').closest('.seg').hidden = historyView.measure === 'size';
   const el = document.getElementById('history-chart');
   const width = Math.max(280, el.clientWidth - 20), range = changesView.range?.day || '';
-  const key = [historyView.kind, historyView.measure, width, pts.length, work.length, work.reduce((n, d) => n + d.size, 0), range].join();
+  const picker = document.getElementById('history-filter');
+  picker.hidden = historyView.measure === 'size' || !DATA.chunks?.['history-selection'];
+  const filtered = !picker.hidden && historyHidden.size > 0;
+  if (filtered && historyHidden.size === ids.length) {
+    document.getElementById('history-note').textContent = '';
+    historyView.key = '';
+    el.innerHTML = '<p class="empty">Select a category or principle.</p>';
+    return;
+  }
+  const pending = filtered && loadHistorySelection();
+  const key = [historyView.kind, historyView.measure, pending, width, pts.length, work.length, work.reduce((n, d) => n + d.size, 0), range].join();
   if (key === historyView.key) return;
   historyView.key = key;
   if (historyView.measure === 'size') return renderContributions(el, width, work);
+  if (filtered) {
+    document.getElementById('history-note').textContent = '';
+    if (pending !== 'ready') {
+      if (pending === 'loading') el.innerHTML = '<p role="status">Loading question history…</p>';
+      else {
+        el.innerHTML = '<p role="alert">Could not load question history. <button type="button" class="lnk">Retry</button></p>';
+        el.querySelector('button').onclick = () => { delete chunkStatus['history-selection']; delete historyView.decode; renderHistory(); };
+      }
+      return;
+    }
+    pts = historyPoints(true);
+    const first = pts.findIndex(p => historyValue(p, historyView.kind).q);
+    if (first < 0) { el.innerHTML = '<p class="empty">No questions among these principles.</p>'; return; }
+    pts = pts.slice(first);
+  }
   const { kind, measure } = historyView, H = 220, m = { l: 46, r: 12, t: 10, b: 24 };
   const t = p => Date.parse(p.date + 'T00:00:00Z'), t0 = t(pts[0]), t1 = t(pts[pts.length - 1]) + 864e5;
   const x = v => m.l + (width - m.l - m.r) * (v - t0) / (t1 - t0);
   const vals = pts.map(p => historyValue(p, kind));
-  const leanFrom = vals.findIndex(v => v.lean);  // the Lean line starts with the topic's Lean index
+  const leanFrom = vals.findIndex(v => v.lean !== null);  // the Lean line starts with the topic's Lean index
   const top = measure === 'share' ? Math.max(...vals.map(v => Math.max(v.share, v.leanShare || 0))) : Math.max(...vals.map(v => v.q));
-  const ticks = niceTicks(top), ymax = ticks[ticks.length - 1];
+  const ticks = niceTicks(top || 1), ymax = ticks[ticks.length - 1];
   const y = v => m.t + (H - m.t - m.b) * (1 - v / ymax);
   // A value holds from its day until the next point's day.
   const step = (f, from = 0, to = pts.length) => {
@@ -4107,7 +4180,7 @@ function renderHistory() {
     }
     return d;
   };
-  const liveFrom = pts[pts.length - 1].live ? pts.length - 1 : pts.length;
+  const liveFrom = pts.length > 1 && pts[pts.length - 1].live ? pts.length - 1 : pts.length;
   // This build's step is dashed: from the published value, up or down to its own, to the end.
   const line = (f, cls, from = 0) => `<path class="${cls}" d="${step(f, from, liveFrom)}"/>` + (liveFrom < pts.length
     ? `<path class="${cls} live" d="M${x(t(pts[liveFrom]))},${y(f(vals[liveFrom - 1]))}L${x(t(pts[liveFrom]))},${y(f(vals[liveFrom]))}L${x(t1)},${y(f(vals[liveFrom]))}"/>` : '');
@@ -4151,7 +4224,7 @@ function renderHistory() {
     const counts = measure === 'counts', part = (n, q) => `${n.toLocaleString('en-US')} ${counts ? 'settled' : 'open'} (${openShare({ open: n, questions: q })}%)`;
     tip.innerHTML = `<b>${esc(shortDate(p.date))}</b>${p.live ? ' <span class="dim">(this build)</span>' : ''}<br>${part(counts ? v.s : v.open, v.q)} of ${v.q.toLocaleString('en-US')}`
       + (prev ? `<br><span class="dim">${sign(v.s - prev.s)} settled, ${sign(v.q - prev.q)} questions</span>` : '')
-      + (v.lean ? `<br>Lean-checked only: ${part(counts ? v.lean : v.leanOpen, v.q)}` + (prev?.lean && v.lean !== prev.lean ? ` <span class="dim">${sign(v.lean - prev.lean)} settled</span>` : '') : '')
+      + (v.lean !== null ? `<br>Lean-checked only: ${part(counts ? v.lean : v.leanOpen, v.q)}` + (prev?.lean != null && v.lean !== prev.lean ? ` <span class="dim">${sign(v.lean - prev.lean)} settled</span>` : '') : '')
       + (records ? `<br><span class="dim">${esc(records)}</span>` : '') + `<br><span class="dim">Click for the changes</span>`;
     tip.hidden = false;
     const r = svg.getBoundingClientRect(), px = xv * r.width / width + 10;
@@ -4167,7 +4240,7 @@ function renderHistory() {
     document.getElementById('changes-filter').scrollIntoView?.({ block: 'nearest' });
   });
   const src = DATA.history.ref || 'main';
-  document.getElementById('history-note').textContent = `Whole map, no background, whatever is shown; one point a day of ${src.replace(/^origin\//, '')}${liveFrom < pts.length ? ', then this build' : ''}.${hasLean ? ' Lean-checked work only: the results and model verdicts whose Lean certificates rest on the allowed axioms, settling the same questions.' : ''}`;
+  document.getElementById('history-note').textContent = `${filtered ? 'Selected premises and conclusions, no background' : 'Whole map, no background, whatever is shown'}; one point a day of ${src.replace(/^origin\//, '')}${liveFrom < pts.length ? ', then this build' : ''}.${hasLean ? ' Lean-checked work only: the results and model verdicts whose Lean certificates rest on the allowed axioms, settling the same questions.' : ''}`;
 }
 function renderContributions(el, width, days) {
   const H = 220, m = { l: 46, r: 12, t: 10, b: 24 };
@@ -4220,6 +4293,48 @@ function historyRange(after, p) {
   const first = new Date(Date.parse(after + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
   return first === p.date ? shortDate(p.date) : `${shortDate(first)}–${shortDate(p.date)}`;
 }
+(function wireHistoryFilter() {
+  const picker = document.getElementById('history-filter');
+  // Build the controls only if opened. Keep the whole-map chart as the default.
+  picker.addEventListener('toggle', () => {
+    if (!picker.open || picker.querySelector('div')) return;
+    const groups = principleGroups();
+    picker.insertAdjacentHTML('beforeend', `<div>
+      <button type="button" class="lnk" data-pick="all">All</button> ·
+      <button type="button" class="lnk" data-pick="none">None</button> ·
+      <button type="button" class="lnk" data-pick="open">Use Conjectures selection</button>
+      <div class="history-options">${groups.map(g => `<div>
+        <input type="checkbox" class="history-category" aria-label="${esc(g.name)}">
+        <details><summary>${esc(g.name)}</summary>${g.principles.map(p =>
+          `<label><input type="checkbox" value="${esc(p.id)}">${esc(p.name)}</label>`).join('')}</details>
+      </div>`).join('')}</div></div>`);
+    renderSubscripts(picker);
+    const cats = [...picker.querySelectorAll('.history-category')];
+    function refresh() {
+      cats.forEach((c, i) => {
+        const ps = groups[i].principles, count = ps.filter(p => !historyHidden.has(p.id)).length;
+        c.checked = count === ps.length;
+        c.indeterminate = count > 0 && !c.checked;
+      });
+      picker.querySelectorAll('label input').forEach(t => t.checked = !historyHidden.has(t.value));
+      picker.querySelector('summary').textContent = historyHidden.size ? `${ids.length - historyHidden.size} of ${ids.length} principles` : 'All principles';
+      historyView.key = '';
+      renderHistory();
+    }
+    const set = (id, show) => show ? historyHidden.delete(id) : historyHidden.add(id);
+    picker.addEventListener('change', ({target}) => {
+      const i = cats.indexOf(target);
+      if (i >= 0) groups[i].principles.forEach(p => set(p.id, target.checked));
+      else set(target.value, target.checked);
+      refresh();
+    });
+    picker.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+      for (const id of ids) set(id, b.dataset.pick === 'open' ? openShown(id) : b.dataset.pick === 'all');
+      refresh();
+    });
+    refresh();
+  });
+})();
 (function wireHistory() {
   const box = document.getElementById('history');
   box.querySelectorAll('button[data-history-kind], button[data-history-measure]').forEach(b => b.addEventListener('click', () => {
@@ -4437,6 +4552,7 @@ function renderProgress() {
 }
 // The open share, with a decimal: the share left is small, and it moves in small steps.
 function openShare(c) {
+  if (!c.questions) return '–';
   const share = 100 * c.open / c.questions;
   return c.open && share < 0.1 ? '<0.1' : c.open < c.questions && share > 99.9 ? '>99.9' : share === 100 ? '100' : share.toFixed(1);
 }

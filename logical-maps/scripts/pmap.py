@@ -2482,10 +2482,40 @@ def history_path(topic_id: str) -> Path:
     return TOPICS / topic_id / "history.json"
 
 
-def history_counts(data: dict) -> dict:
+def history_selection_path(topic_id: str) -> Path:
+    return TOPICS / topic_id / "history-selection.json"
+
+
+def pack_history(selection: dict) -> dict:
+    """Same rows as Conjectures, small enough to keep every day. Each row starts with two
+    little-endian uint16 premise indices (the extra index means no premise). Four bitsets
+    follow, with consistency in the extra column. See selectedHistory in the viewer."""
+    import base64, gzip, struct
+    ids = selection["principles"]
+    n = len(ids)
+    index = {v: i for i, v in enumerate(ids)}
+    rows = []
+    for premises, questions, settled, consistency, core, *lean in selection["groups"]:
+        a, b = [index[p] for p in premises] + [n] * (2 - len(premises))
+        row = bytearray(struct.pack("<HH", a, b))
+        checked, lean_status = lean or ("0", None)
+        asked = consistency is not None
+        for mask, extra in ((questions, asked), (settled, consistency in ("proved", "refuted")),
+                            (core, asked), (checked, lean_status in ("proved", "refuted"))):
+            row.extend((int(mask, 16) | (int(extra) << n)).to_bytes(n // 8 + 1, "little"))
+        rows.append(row)
+    # Similar verdicts together compress better. No ranking is used for counting.
+    rows.sort(key=lambda row: row[4:])
+    raw = gzip.compress(b"".join(rows), 6, mtime=0)
+    return {"ids": ids, "rows": base64.b64encode(raw).decode("ascii")}
+
+
+def history_counts(data: dict, *, selections=None, key=None) -> dict:
     """The counts one point of the history records, under the topic background alone."""
     lean = lean_checked(data)
-    p = Lynchpins(data).progress(lean=lean)
+    p = Lynchpins(data).progress(lean=lean, include_selection=selections is not None)
+    if selections is not None:
+        selections[key] = pack_history(p["selection"])
     part = p.get("lean") or {"settled": 0, "core_settled": 0}
     return {"principles": len(data["principles"]),
             "results": sum(r.get("status") == "proved" for r in data["results"]),
@@ -2529,6 +2559,9 @@ def update_history(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = False)
     import subprocess
     path = history_path(topic_id)
     old = json.loads(path.read_text()) if path.exists() else {}
+    sidecar = history_selection_path(topic_id)
+    saved = json.loads(sidecar.read_text()) if sidecar.exists() else {}
+    selections = {}
     known = {} if rebuild or old.get("version") != HISTORY_VERSION else {x["commit"]: x for x in old.get("points", [])}
     log = subprocess.run(["git", "log", ref, "--first-parent", "--format=%H %cd", "--date=short", "--", *site_data_files(topic_id)],
                          cwd=ROOT.parent, capture_output=True, text=True, check=True).stdout.split("\n")
@@ -2539,14 +2572,18 @@ def update_history(topic_id: str, ref: str = HISTORY_REF, rebuild: bool = False)
     points = []
     for day, commit in sorted(last.items()):
         short = commit[:8]
-        if short in known:
+        if short in known and short in saved:
+            selections[short] = saved[short]
             points.append(known[short]); continue
         inputs = _history_inputs(topic_id, commit)
         if inputs is None:
             continue
-        point = {"date": day, "commit": short, **history_counts(inputs)}
+        point = {"date": day, "commit": short, **history_counts(inputs, selections=selections, key=short)}
         print(f"{day} {short}: {point['settled']:,} of {point['questions']:,} settled ({point['lean_settled']:,} in Lean); core {point['core_settled']:,} of {point['core_questions']:,} ({point['core_lean_settled']:,})")
         points.append(point)
+    # One entry per line so adding a day doesn't repeat thousands of principle IDs in the diff.
+    entries = [json.dumps(k) + ":" + json.dumps(v, separators=(",", ":")) for k, v in selections.items()]
+    sidecar.write_text("{\n" + ",\n".join(entries) + "\n}\n", encoding="utf-8")
     path.write_text(json.dumps({"version": HISTORY_VERSION, "ref": ref, "points": points}, indent=1) + "\n", encoding="utf-8")
     return path
 
@@ -4730,7 +4767,8 @@ def split_model_details(page: dict) -> tuple[dict, dict]:
     for m in page["models"]:
         collect(m.get("group") or "", m)
     page["model_chunks"] = chunks
-    return share_repeats(page), {k: share_repeats({"model_details": v}) for k, v in batches.items()}
+    # Repeated principle ids are often shorter than a full sentence.
+    return share_repeats(page, shortest=18), {k: share_repeats({"model_details": v}) for k, v in batches.items()}
 
 
 def model_verdicts(engine: Engine) -> dict[str, str]:
@@ -4741,7 +4779,7 @@ def model_verdicts(engine: Engine) -> dict[str, str]:
             for mid, held in engine.holds.items() if mid not in engine.model_conflicts}
 
 
-def write_page_chunks(payload: dict, where: Path, engine: Engine) -> dict:
+def write_page_chunks(payload: dict, where: Path, engine: Engine, history_masks=None) -> dict:
     """Move on-demand data from the page to scripts
     `<name>-<hash>.js` in `where` that set `window.PMAP_CHUNKS[name]`; `chunks` maps each name to
     its file. Stale chunk scripts in `where` are removed. The input is not modified."""
@@ -4758,7 +4796,9 @@ def write_page_chunks(payload: dict, where: Path, engine: Engine) -> dict:
         # Readers see the rendered versions. Keep the Markdown sources in data.json and downloads.
         for key in ("background_md", "extraction_md", "contribute_md"):
             page.pop(key, None)
-    for name in (*PAGE_CHUNKS, "model-details"):
+    if history_masks:
+        parts["history-selection"] = {"history_selection": history_masks}
+    for name in (*PAGE_CHUNKS, "model-details", "history-selection"):
         for old in where.glob(f"{name}-*.js"):
             old.unlink()
     for name, part in parts.items():
@@ -4972,7 +5012,15 @@ def build_topic(topic_id: str, out: Path | None = None, *, fragment: bool = Fals
     write_site_data(viewer_payload, outdir)
     bundle_topic(topic_id, data=data, an=an)
     html = TEMPLATE.read_text(encoding="utf-8").replace("<!--__PMAP_THEME__-->", theme_head(topic_id, math_path=None if out else 'math'))
-    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"])
+    # Keep the daily masks out of the initial page and of the Conjectures download.
+    masks = None
+    sidecar = history_selection_path(topic_id)
+    if sidecar.exists() and payload.get("progress") and payload["history"]["points"]:
+        masks = json.loads(sidecar.read_text())
+        if any(p["commit"] not in masks for p in payload["history"]["points"]):
+            raise ValueError(f"{sidecar}: missing history point; rerun pmap.py history")
+        masks["live"] = pack_history(payload["progress"][0]["selection"])
+    page_payload = write_page_chunks(viewer_payload, (out or outdir / "index.html").parent, an["engine"], masks)
     blob = _viewer_json(page_payload).replace("</", "<\\/")
     html = html.replace("/*__PMAP_DATA__*/null", blob)
     html = html.replace("__PMAP_TITLE__", payload["topic"]["title"])
@@ -7378,6 +7426,15 @@ def selftest():
         p = L.progress()
         assert brute_progress(L) == (p["questions"], p["settled"]), (p, brute_progress(L))
         selection = L.progress(include_selection=True)["selection"]
+        import gzip, base64
+        packed = pack_history(selection)
+        rows = gzip.decompress(base64.b64decode(packed["rows"]))
+        width = len(packed["ids"]) // 8 + 1
+        stride = 4 + 4 * width
+        def bits(offset):
+            return sum(int.from_bytes(rows[i:i+width], "little").bit_count()
+                       for i in range(4 + offset * width, len(rows), stride))
+        assert (bits(0), bits(1), bits(2)) == (p["questions"], p["settled"], p["core"]["questions"])
         for shown in (set(L.ids), set(), set(L.ids[:1]), set(L.ids[::2]), set(L.ids) - {L.ids[-1]}):
             mask = sum(1 << i for i, pid in enumerate(selection["principles"]) if pid in shown)
             groups = [g for g in selection["groups"] if set(g[0]) <= shown]
