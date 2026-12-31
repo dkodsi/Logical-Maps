@@ -7,6 +7,7 @@
 - **B for sentences of Σ.** The B instance for every closed sentence of the language of the fixed signature Sigma.
 - **BF.** The Barcan Formula at every type. The predicate formulation closes the formula schema using lambda abstraction.
 - **□Finite Rigidity.** Necessarily, every rigid relation, including a proposition, is finite.
+- **5-necessities are two-hat necessary.** Whatever is 5-necessary is two-hat necessary.
 - **Axiom of Infinity (type t).** There are not finitely many propositions. No finite cardinality holds of the universal property, so the domain of the type cannot be exhausted by finitely many steps from the empty property.
 - **Infinity Schema (type t).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
 - **□Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
@@ -51,6 +52,10 @@ Every move fixes the individual $o$, and the constants denote $o$ and top. So th
 Approximating entrances supply Barcan despite the missing mates. At positive heights the members of a rigid relation have one common finite pin, so the omission test bounds that relation. One fresh unpaired point can reach every unpaired point without affecting a given tester, giving an infinite inextensible property.
 
 *Write-up: [return-forest-with-mates](return-forest-with-mates.html). Address: `return-forest-domains-unpaired#exit-unpaired`. By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-25.*
+
+### Holds 5-necessities are two-hat necessary.
+
+*Write-up: [proof-return-forest-domains-unpaired](proof-return-forest-domains-unpaired.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
 
 ### Fails Analytic Necessitism.
 
