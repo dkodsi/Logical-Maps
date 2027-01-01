@@ -2,7 +2,7 @@
 
 GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. 1 January 2027.
 
-In §1 of../[separates](proof-separated-observations.html) use the **cofinite ordinal priorities** of [ordinal priority](ordinal-priority.html) for the ordinary A moves. Use ω individuals, identity ordinary maps, no permutation restriction. At each type a representative consists of a current extension and one per (i,n) in ω₁ × ω, equal to the current one at all i above some countable cutoff. Compare whole extensions cofinitely in each row. A nonempty word retains the first letter of least ordinal. Keep F and Z and all D data exactly as before. Ordinary shifts preserve the two extra tables.
+In §1 of [Separating the observations from the returns](proof-separated-observations.html) use the **cofinite ordinal priorities** of [ordinal priority](ordinal-priority.html) for the ordinary A moves. Use ω individuals, identity ordinary maps, no permutation restriction. At each type a representative consists of a current extension and one per (i,n) in ω₁ × ω, equal to the current one at all i above some countable cutoff. Compare whole extensions cofinitely in each row. A nonempty word retains the first letter of least ordinal. Keep F and Z and all D data exactly as before. Ordinary shifts preserve the two extra tables.
 
 The residual calculation in [ordinal priority](ordinal-priority.html) applies. Agreement at a retained column together with the original agreements lower down gives equal entire shifted classes there. The maximum of the finitely many parameter cutoffs suffices at an abstraction. The reset calculations are unchanged since constant pairs meet this cutoff rule. Thus C holds.
 
