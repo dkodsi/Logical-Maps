@@ -1,13 +1,93 @@
 # One extra observation at each priority
 
-GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. 31 December 2026.
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 31 December 2026.
 
-Use the [least-priority calculation](homogeneous-priority-tables.html), without support restrictions, at r with priorities i below ω₁ and a free ultrafilter on the natural columns n. Include one more site s. At r take one individual, at s take the natural numbers, with entrance selecting zero and return the unique map. Use zero and top names.
+A return restores every input from the source, but can identify infinitely
+many individuals at the second site. This lets B for pure sentences hold
+alongside a failure of Converse Witnessed Possibility.
 
-At each relational type use at r a table with two sets per position w, one of tuples at r and one of tuples at s. Positions are the identity and letters (i,n), composed by taking the first letter of least priority in travel order. Require both sets to agree with the identity pair above one priority bound. Compare exactly at the identity and by agreement of the whole pair on an ultrafilter-large set of n separately per i. Current extension uses the r set at the identity. At s take any current extension at s and any r value for the return j.
+## Two tables per word
 
-At r use all the usual priority shifts by prefixing w, and after each such observation also the entrance h. This entrance takes as current extension the second set at the identity and puts the entire input in the return slot. In particular jh is identity. At s observe the current row and all r observations after j. These clauses are well defined using representatives exactly as in the priority calculation. In detail the shift at (i,n) leaves all lower priorities unchanged and replaces the rest and the identity by the selected pair. Equivalent representatives give identical shifted classes for almost all n at each i and hence also identical entered values there. Above the original bound a shift fixes the representative. Thus a common bound and finite intersections suffice to compute each term on shifted assignments, including the full set of fresh arguments at each abstraction. The entrance row computed from the entered parameters agrees with entering the output since the return component is the calculation on the original parameters. Projection to j commutes by definition, and the priority equations by concatenation. This yields substitution and the usual conversions. Current rows admit arbitrary extensions, and agreement on all assignments gives equality of abstract tables at both sites. This proves C.
+Use [Cohen classes on profiles with returns](cohen-classes-on-priority-profiles.html)
+with the same ground, Boolean values, label permutations, priority words
+and broad trees. There are two sites $R,S$, both with individuals $\mathbb N$.
+The priority letters at $R$ fix individuals. The entrance $h$ and return $j$ act by
+$$
+ h(n)=2n,\qquad j(2n)=n,\qquad j(2n+1)=0.
+$$
+Use zero and the top relations for the signature. Evaluate at $R$.
 
-For an infinite current field of F at r choose distinct b_n in it. Take k above all their priority bounds and that of F, and i above k. At r omit b_n on the first component of (i,n) only, using full sets everywhere else. Each fixed argument passes necessarily. Indeed a hit identifies its (i,n)-shift with b_n. Further shifting at (k,m) for almost all m gives its original (k,m)-shift equal to b_n. Two hits would identify two distinct b_n by intersection. But F is not included in this tester since F repeats its whole current field at i. Thus every weakly inextensible field is finite. Frege finiteness is ordinary by current fullness. Both sites have infinitely many scalars from the separate priority bits at r and the arbitrary return at s. Both sites see both, so every pure truth is necessarily possible.
+Work up the types. For tuple domains $U,V$ already constructed at $R,S$,
+a profile at $R$ now has a pair of Boolean tables at each word, one on
+$U$ and one on $V$. Require the three priority rules, one countable label
+support and broad agreement for equality, all on whole pairs. At $S$ use
+a supported table on $V$ and a whole $R$ value as tag. The first table
+at the empty word gives the current extension at $R$ through the generic
+filter. Entering takes the second table there and puts the input itself
+in the tag. Returning reads the tag. Thus $jh$ is the identity at every type.
 
-At s take the universal current individual field with return the haecceity of the r individual. This is rigid. Every s individual necessarily belongs since on return it becomes that individual. Any tester necessarily accepting each current member includes the whole current row and, on return, necessarily accepts the r individual. It therefore bounds its haecceity there. This gives weak inextensibility at s, and all observations after return give haecceities, which are rigid. The infinite field thus refutes necessary Finite Rigidity at r.
+At a word, compute the first table of a term on the residual parameters
+and the second on their images under $h$. For parameters at $S$, compute
+the current table there and the tag on their images under $j$. Application
+slices each table at its local argument. Abstraction uses the body's
+value at every tuple of the local domain. This recursion uses only current
+calculations on proper subterms to form the two tables at $R$, so the
+calculation of the tag is well founded. On entered inputs the tag is the
+original term by $jh=1$, even for terms with binders.
+
+The common-tree proof in the cited construction now applies to pairs.
+The maximum of the finitely many parameter cutoffs works for both tables.
+The two entrance identities hold componentwise. Equivalent representatives
+agree on one broad tree before any bound tuple is chosen. Concatenation
+gives the shift law, and the clauses for $h,j$ give it also for fresh
+arguments at $S$ that subsequently return. Equivariance, supported joins
+and generic evaluation are unchanged. This proves substitution and both
+conversions. Crisp singleton tests separate whole values. An H-provable
+equivalence holds at every assignment at every generic, hence gives
+identical Boolean entries in both tables and also in every return tag.
+This verifies Logical Equivalence and C.
+
+## What the return preserves
+
+A proposition at $R$ is top exactly when both entries are one on a broad
+tree. At $S$ it must have current entry one and top tag. A pure sentence
+true at $R$ has the same nonzero first entry at every word. Its possibility
+therefore has value one throughout, including at $S$ by return. This proves
+B for pure sentences. Yet
+$$
+ \exists x^e y^e\, .\, x\ne y\land\Diamond(x=y)
+$$
+is false at $R$, since $h$ is injective and $jh=1$, and true at $S$ by
+$0,1$. This refutes Converse Witnessed Possibility on the empty tuple.
+
+At $R$ the [priority diagonal](priority-profiles.html) (§§4–5) works on
+the infinite ground set of tuples having nonzero first entry for a given
+infinite field. Take a priority above the cutoff of the pair. The diagonal
+uses only exact matching returns and eventual agreement of entrance
+sequences, both valid on pairs. Put the stack tester in the first table
+and top throughout the second. Its sequence of omitted tuples has countable
+support. Each old tuple passes necessarily on its own tree, but at every
+first entrance of that priority a nonzero first entry is omitted. This
+proves Finite Weak Inextensibility.
+
+At $S$ take the crisp fibre $j^{-1}[\{0\}]$ with tag the haecceity of zero.
+Every member persists. A test necessarily covering each member covers
+the fibre with value one and its tag necessarily covers zero, hence bounds
+that haecceity. This gives weak inextensibility. After return the property
+is a haecceity at every observation, so it is rigid. Its infinite extension
+refutes necessary Finite Rigidity at $R$.
+
+## Supported values
+
+Both sites admit all supported current tables and their evaluation is
+equivariant. Thus the [arithmetic and fresh-class arguments](cohen-classes-on-priority-profiles.html)
+apply to each. The numeral range is standard. Every proposed real structure
+misses a trace from a fresh class, so both Analytic Necessitisms hold vacuously.
+
+For a nonzero scalar choose a label outside the common support of its
+entries, including the tag at $S$. Each nonzero Boolean entry meets
+both signs of the first bit of this label, by taking a fresh class over
+the support. Intersect the scalar with the two constant profiles for
+these signs. The positions with a nonzero entry are unchanged on either
+side, so neither part can vanish on a broad tree. The same argument works
+on the current entry and tag at $S$. This gives necessary Atomlessness.

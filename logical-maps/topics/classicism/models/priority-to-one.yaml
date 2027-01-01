@@ -73,3 +73,8 @@ arguments:
     case: [isolated-contraction]
   fails: [necessary-axiom-of-infinity-e]
   writeup: proof-priority-to-one
+- when: {case: priority-to-one}
+  fails: [atoms-are-self-atoms-t]
+  writeup: proof-priority-clopen-hand-off
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'

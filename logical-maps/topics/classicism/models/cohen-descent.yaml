@@ -35,3 +35,9 @@ arguments:
   holds: [necessary-atoms-are-strong-atoms-r, necessary-barcan-t, necessary-modal-dot-three, well-ordering-r]
   fails: [necessary-relational-choice-r]
   writeup: proof-cohen-descent
+- when: {case: cohen-descent}
+  holds: [necessary-self-atomicity-r, necessary-tame-rigidity-r]
+  fails: [necessary-weak-rigid-comprehension-r]
+  writeup: proof-cohen-middle-rows
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'

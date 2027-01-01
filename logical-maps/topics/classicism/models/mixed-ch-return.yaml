@@ -12,8 +12,19 @@ source_names: ['Astra via Kodsi, 31 Dec']
 references: []
 sigma_scope: any Σ
 definition: >-
-  Evaluate at the positive site after a countably closed collapse. Its forecasts are mixed definable rows over the previous universe and an ultrapower, and negative objects carry a return tag in that ultrapower.
+  Evaluate at the positive site after a countably closed collapse. Use countably many entrances. Its forecasts are mixed definable rows over the previous universe and an ultrapower, and negative objects carry a return tag in that ultrapower.
 arguments:
 - holds: [atomicity-r, countable-boolean-completeness-r, distinctness-necessary-r]
   fails: [non-contingency-of-ch]
   writeup: proof-mixed-ch-return
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: The countable version retains the original verdicts. Use the original calculation at each entrance, as detailed in the second argument.
+- holds: [finite-inextensibility-r, necessary-axiom-of-infinity-e, necessary-axiom-of-infinity-t]
+  fails: [plenitude-r]
+  writeup: proof-mixed-ch-return-combined
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'
+  text: Take countably many entrances in place of one. The omission argument uses one entrance at a time.
+    The linked calculation about terminal observations also rules out Plenitude.

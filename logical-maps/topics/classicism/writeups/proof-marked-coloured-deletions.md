@@ -2,7 +2,7 @@
 
 GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. 31 December 2026.
 
-Arithmetic Necessitism fails even with necessary scalar Boolean Completeness, necessary Infinity at $e$ and $t$, and both forms of Analytic Necessitism. The latter hold vacuously. We modify the exit-free [cofinite cuts](cohen-cuts.html). Assign an integer to each deletion and test the resulting marks modulo a free ultrafilter. Every present numeral passes necessarily, yet universal coverage fails. Finite pins still give joins of all admitted scalar families. We need an ultrafilter construction preserving the obstruction to real structures.
+Arithmetic Necessitism fails even with necessary scalar Boolean Completeness, necessary Infinity at $e$ and $t$, and both forms of Analytic Necessitism. The latter hold vacuously. We modify the exit-free [cofinite cuts](cohen-cuts.html). Use the nonnegative integers $\omega$ throughout for the marks and the ultrafilters. Assign a mark to each deletion and test the resulting marks modulo a free ultrafilter. Every present numeral passes necessarily, yet universal coverage fails. Finite pins still give joins of all admitted scalar families. We need an ultrafilter construction preserving the obstruction to real structures.
 
 ## Forcing
 
@@ -21,7 +21,7 @@ Write B for the ground completion of the combined forcing. Permutations of I act
 
 ## Tables
 
-As in cofinite cuts use ordinary individuals ω fixed by every move. Use the ground monoid of cofinite partial bijections onto A, now ordering the finitely many deleted labels (deaths) and giving each a natural-number mark. Compose chronologically, concatenating deaths after pulling back the later list through the earlier bijection. Restriction to a pin retains the order and marks of just its deaths and the map on survivors. The actual moves preserve f on survivors. Any finite prescription respecting this constraint extends, by infinite fibres.
+As in cofinite cuts use ordinary individuals ω fixed by every move. Use the ground monoid of cofinite partial bijections onto A, now ordering the finitely many deleted labels (deaths) and giving each a natural-number mark. Compose chronologically, concatenating deaths after pulling back the later list through the earlier bijection. Restriction to a pin retains the order and marks of just its deaths and the map on survivors. The actual moves preserve f on survivors. Any finite prescription respecting this constraint extends, by infinite fibres. These actual moves can be external to the ground universe. To read a table, match the restriction to its finite pin by a ground move. That ground move need not preserve f off the pin.
 
 As in cofinite cuts, at each relation type with lower tuple set D of ground names, take ground tables P with a Boolean row $P(h):D\to B$ for each marked move h. Include the empty tuple for propositions. One finite pin determines every row through the enriched restriction to it. Transport acts by precomposition, $(hP)(k)=P(kh)$. Keep equivariance under postcomposition with label permutations (no deaths), and also require invariance under index permutations acting on B and on arguments. Thus each row, as a whole function, is supported by the surviving pin images and invariant under index permutations. Shifts send the pin to its surviving images, and matching a finite restriction gives identical shifted tables. For this calculation the image under a permutation shift of a table is its relabelling.
 

@@ -20,8 +20,8 @@ group: periods-and-hidden-blocks
 settings:
   construction: >-
     At the evaluation site $T$ use integer sequences eventually equal to a dummy, shifted to the
-    left. Relations have ordinary rows eventually constant at a periodic extension, and an arbitrary
-    extension at the one-individual site $H$. The arrow to $H$ retains the latter extension and the
+    left. Relations have ordinary rows eventually constant at a periodic extension, and an
+    extension with the same period at the one-individual site $H$. The arrow to $H$ retains the latter extension and the
     periodic one. Returning repeats the periodic row. Use the dummy and top relations as names.
 arguments:
 - id: construction
@@ -30,10 +30,14 @@ arguments:
   - barcan-r
   - necessary-atomicity-t
   - necessary-self-atoms-are-atoms-r
-  - necessary-transversal-choice-r
   fails:
   - necessary-atomicity-r
   writeup: proof-ordered-periodic-retraction
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6 (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Impose joint periodicity for closure under abstraction. Withdraw necessary Transversal Choice.
   text: >-
     Each late observation repeats on an ordinary row, allowing witnesses to lift by padding. The
     ordinary singleton rows give strong atoms, while a periodic extension at $H$ on integer entries

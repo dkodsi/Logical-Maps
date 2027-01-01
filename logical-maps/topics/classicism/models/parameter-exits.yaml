@@ -13,8 +13,13 @@ references: []
 sigma_scope: any Σ
 group: orbits-and-blocks
 settings: {construction: Index exits by a natural number and a binary stream. Impose separate support conditions
-    on the two coordinates.}
+    on the two coordinates. At the terminal admit only hereditarily finitely supported relations.}
 arguments:
 - holds: [necessary-rigid-comprehension-r, necessary-atoms-are-strong-atoms-r, intensional-choice-r]
   fails: [necessary-intensional-choice-r]
   writeup: proof-profinite-infinite
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6 (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Require finite pair support recursively at the terminal so every witness chosen there has a finite support.

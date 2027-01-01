@@ -8,7 +8,7 @@ This uses the finite extension argument of [Random graph embeddings that miss on
 
 Take a countably infinite simple graph $A$ in which any prescription of adjacencies and nonadjacencies to finitely many vertices is realized by infinitely many other vertices. Construct it in finite stages by adjoining one vertex for each prescription on the preceding stage. Finite induced isomorphisms extend to automorphisms by back-and-forth. Likewise a finite induced embedding avoiding a finite set $C$ extends to an isomorphism onto $A\setminus C$.
 
-There is one site. An arrow $m=(w,C,\gamma)$ consists of a finite binary word, a finite list of distinct vertices and an induced embedding $A\to A$ missing the list. Read the list as outstanding markers, oldest first, and the word as unmatched returns in travel order. The identity has empty word and list and identity embedding.
+There is one site. An arrow $m=(w,C,\gamma)$ consists of a finite binary word, a finite list of distinct vertices and an induced embedding $A\to A$ whose image avoids all listed vertices and may also omit other vertices. Read the list as outstanding markers, oldest first, and the word as unmatched returns in travel order. The identity has empty word and list and identity embedding.
 
 To follow $m$ by $n=(v,D,\eta)$ cancel the first $\min(|v|,|C|)$ letters of $v$ against as many final entries of $C$. Append the remaining letters to $w$. Apply $\eta$ to the surviving markers and append $D$. The embedding is $\eta\gamma$. The resulting list is disjoint from the image and has no repetitions. Composition is associative. In a string of arrows, reducing adjacent marker-return pairs terminates and the reductions do not overlap. Each surviving marker is carried by all subsequent embeddings.
 

@@ -17,10 +17,8 @@ references:
   locator: §1.3, the definition of C
 sigma_scope: any Σ
 definition: >-
-  Use the two sites of [[free-generators-with-a-finite-return-site]], one individual and a tree of
-  pairs of extension rows over a sufficiently large alphabet. Away from an exceptional set of
-  letters at each node, each subtree constantly repeats the node's pair. Evaluate at the tree site.
-  Reserve a distinct first letter for each possible pure witness request on the names.
+  Use free words on a large alphabet with surjective actions on the individuals. There is
+  an independent present row at the side and a two-site packet. Evaluate at the tree site.
 arguments:
 - id: construction
   choice: uses
@@ -31,6 +29,17 @@ arguments:
   fails:
   - necessary-axiom-of-infinity-t
   writeup: proof-repeated-row-witnesses
-  text: >-
-    The whole value obtained on projecting and returning already occurs after a spare letter. This
-    gives Barcan at the tree site while preserving four propositions at the second site.
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: The eight-proposition side and surjective letters retain the original three verdicts. See the independent row calculation in the new proof.
+- holds: [atoms-are-self-atoms-r, axiom-of-infinity-t, necessary-axiom-of-infinity-e, necessary-five-implies-nd-necessity,
+    necessary-potential-infinity-e, necessary-potential-infinity-t, necessary-truths-are-nd-necessary,
+    self-atomicity-r]
+  fails: [necessary-barcan-t]
+  writeup: proof-repeated-row-witnesses-combined
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'
+  text: Use the independent side row and a two-site packet, hence eight side propositions, with the surjective
+    letters and infinite individual set in the first argument. These replace the four-proposition side
+    of the original example. The second argument specifies the packet semantics.

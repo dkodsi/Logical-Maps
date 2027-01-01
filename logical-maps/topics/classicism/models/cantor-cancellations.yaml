@@ -12,9 +12,21 @@ source_names: ['Astra via Kodsi, 31 Dec']
 references: []
 sigma_scope: any Σ
 group: witness-trees-and-markers
-settings: {construction: 'At one site with one individual, label the letters by binary streams. Decide cancellation
-    independently of these streams.'}
+settings:
+  construction: Use discrete compulsory returns R and S with continuous entrance labels.
+    The singleton words in the two returns supply the extra atoms.
 arguments:
 - holds: [necessary-actuality, necessary-atoms-are-self-atoms-t, no-contingency-signature-r]
   fails: [necessary-strong-actuality]
   writeup: proof-cantor-cancellations
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: Use the two discrete compulsory returns in the second proof. An atom at the identity is a self-atom and splits on entrance.
+- holds: [forcing-possibilism, modal-well-ordering-r, necessary-finite-inextensibility-r, necessary-finite-weak-rigidity-r]
+  fails: [atoms-are-strong-atoms-t, strong-actuality]
+  writeup: proof-discrete-returns
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'
+  text: Use discrete compulsory returns R and S with continuous entrance labels. The singleton words in
+    the two returns supply the extra atoms.

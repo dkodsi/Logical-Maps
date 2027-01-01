@@ -34,3 +34,8 @@ arguments:
     case: [split-entrances-veto]
   holds: [arithmetic-necessitism, axiom-of-infinity-e]
   writeup: proof-split-entrances-cohen
+- when: {case: split-entrances-cohen}
+  holds: [necessary-atomlessness]
+  writeup: proof-split-entrances-cohen-extension
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'

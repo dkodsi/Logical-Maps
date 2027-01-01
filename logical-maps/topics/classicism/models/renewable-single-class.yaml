@@ -12,9 +12,21 @@ source_names: ['Astra via Kodsi, 31 Dec']
 references: []
 sigma_scope: any Σ
 group: orbits-and-blocks
-settings: {construction: Use interchangeable labels with separate permutations in each sort. Take one class in
-    the renewable supply construction.}
+settings:
+  construction: Index each sort by lists of distinct individuals. The independent-list
+    version replaces the parent-dependent maps.
 arguments:
 - holds: [logical-necessity-r, necessary-intensional-choice-r, necessary-boolean-completeness-r, necessary-transversal-r,
     necessary-inextensible-comprehension-r, necessary-atomlessness]
   writeup: possible-self-atom
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+    note: Use the independent lists in the second proof for all verdicts. The required choices within a list do not constrain a different list.
+- holds: [necessary-weakly-rigid-power-r]
+  fails: [weak-rigid-comprehension-r]
+  writeup: proof-renewable-single-class
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'
+  text: Index each sort by lists of distinct individuals. The independent-list version replaces the parent-dependent
+    maps.

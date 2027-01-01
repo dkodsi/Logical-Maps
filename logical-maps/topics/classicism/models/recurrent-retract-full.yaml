@@ -50,3 +50,9 @@ arguments:
   holds: [barcan-r, forcing-possibilism]
   fails: [necessary-axiom-of-infinity-t, necessary-five-implies-nd-necessity]
   writeup: proof-recurrent-retract-full
+- when: {case: recurrent-retract-convergent}
+  holds: [necessary-inextensible-comprehension-r]
+  fails: [necessary-barcan-t]
+  writeup: barcan-on-a-linear-cone-by-an-nd-guard
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'

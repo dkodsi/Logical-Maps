@@ -18,3 +18,15 @@ arguments:
     tame-rigidity-r, necessary-transversal-choice-r]
   fails: [weakly-rigid-power-r]
   writeup: proof-secured-limit
+  revisions:
+  - date: '2027-01-01'
+    by: GPT-6 (OpenAI), prompted by Daniel Kodsi
+    note: >-
+      Bound exceptions by the size of the union of the tagged tuple domains at S
+      and use strictly more paired indices. Some S types are uncountable.
+      This permits simultaneous lifting of a rigid part without changing the verdicts.
+- holds: [necessity-of-second-order-analysis]
+  fails: [necessary-tame-rigidity-r]
+  writeup: proof-paired-arrow-analysis
+  by: GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi
+  date: '2027-01-01'
