@@ -1275,9 +1275,8 @@ def analyse(data: dict, *, include_conjectures=False) -> dict:
 
 
 # The Interesting Questions (Lynchpins.interesting).
-INTERESTING_SHARES = {3: 0.75, 4: 0.5}  # premises: the share of recorded results the relatedness bar lets through
+INTERESTING_SHARES = {3: 0.9, 4: 0.75, 5: 0.5}  # principles, False aside: the share of recorded results the relatedness bar lets through
 INTERESTING_MIN_RESULTS = 20  # with fewer results to set the bar, no such list is made
-INTERESTING_SHORT = 1000  # up to this many open questions with at most two premises all join the list
 INTERESTING_MAX_OPEN = 0.25  # nor for a map with more of its questions open: there strong claims are still worth asking first
 INTERESTING_NO = 3  # "if no" counts this many times as much as "if yes"
 INTERESTING_CAP, INTERESTING_LISTED = 5, 30  # at most 5 uses of a principle in each run of 30 rows
@@ -2026,12 +2025,12 @@ class Lynchpins:
         Two principles are related as far as they keep the same company: the cosine similarity of
         their rows in the table counting, for each pair, the proved results that mention both. A
         question is as related as its least related pair (False aside), and the recorded results
-        with at least two premises, each scored without itself, set the bar. The list has
-        - every open question with up to two premises, or, when there are more than
-          INTERESTING_SHORT of them, those clearing the three-premise bar;
-        - the three-premise questions that INTERESTING_SHARES[3] of those results would clear;
-        - the four-premise ones at the higher bar INTERESTING_SHARES[4], if every question left by
-          dropping a premise is refuted, so that all four are needed;
+        with at least two premises, each scored without itself, set the bars. With ⊥ not counted as
+        a principle, the list has
+        - every open question about one or two principles;
+        - those about k = 3, 4 or 5, with up to four premises, that a share INTERESTING_SHARES[k] of
+          those results would clear: the more principles, the higher the bar. With four premises,
+          every question left by dropping one must also be refuted, so that all four are needed;
         - the open strengthenings of a recorded result by one change, whatever their score: a
           premise dropped or replaced by a weaker principle, or the conclusion by a stronger one.
         As elsewhere a question is asked only where no smaller premise set proves or excludes the
@@ -2161,7 +2160,7 @@ class Lynchpins:
     def _interesting_pool(self) -> dict | None:
         """The questions that qualify for the list (see `interesting`), or None for a map without it:
         the open ones in `found`, by what makes them equivalent, and in `asked` the settled ones too,
-        for counting (without those with up to two premises when `short`: then all of them qualify)."""
+        for counting."""
         if getattr(self, "_pool", None) is None:
             self._pool = (self._find_interesting(),)
         return self._pool[0]
@@ -2273,19 +2272,18 @@ class Lynchpins:
             masks[0] |= bit[c]
             if not settled:
                 masks[1] |= bit[c]
-        short = self.open_questions()
-        few = len(short) <= INTERESTING_SHORT
-        for S, c in short:
-            if few or score_of(S, c) >= bar[3]:
-                add(tuple(sorted(S, key=index.get)), c)
-        if not few:   # otherwise all of them count, as in `progress`
-            for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse):
-                S = tuple(sorted(S, key=index.get))
-                for c in [*(self.id_of[low] for low in self._bits(g)), *([FALSE] if st else [])]:
-                    if score_of(S, c) >= bar[3]:
-                        ask(S, c)
-        for k in INTERESTING_SHARES:
-            adj = near(k)
+        clears = lambda S, c: len(S) + (c != FALSE) < 3 or score_of(S, c) >= bar[len(S) + (c != FALSE)]
+        for S, c in self.open_questions():
+            S = tuple(sorted(S, key=index.get))
+            if clears(S, c):
+                add(S, c)
+        for (S, _, _), g, st in zip(self.sets, self.qmask, self.qfalse):
+            S = tuple(sorted(S, key=index.get))
+            for c in [*(self.id_of[low] for low in self._bits(g)), *([FALSE] if st else [])]:
+                if clears(S, c):
+                    ask(S, c)
+        for k in (3, 4):   # premises; with a principle for a conclusion there is one principle more
+            adj, closer = near(k), near(k + 1)
 
             def cliques(S, candidates):
                 if len(S) == k:
@@ -2297,7 +2295,8 @@ class Lynchpins:
             for S, candidates in cliques((), set(range(n))):
                 # With four premises, every question left by dropping one has to be refuted.
                 parts = [models_of(T) for T in smaller(S)] if k > 3 else []
-                for c in [FALSE, *(proper[x] for x in sorted(candidates))]:
+                together = all(index[b] in closer[index[a]] for a, b in combinations(S, 2))
+                for c in [FALSE, *(proper[x] for x in sorted(candidates) if together and all(x in closer[index[a]] for a in S))]:
                     if all(m & (everywhere if c == FALSE else fails[c]) for m in parts):
                         ask(S, c)
                         if is_open(S, c):
@@ -2314,18 +2313,16 @@ class Lynchpins:
             for S, d in tries:
                 S = set(S)
                 S = tuple(sorted((x for x in S if not any(y != x and cl((y,)) & bit[x] for y in S)), key=index.get))
-                if d not in S and len(S) <= max(INTERESTING_SHARES) and independent(S):
-                    if len(S) > 2 or not few:
-                        ask(S, d)
+                if d not in S and len(S) <= 4 and independent(S):
+                    ask(S, d)
                     if is_open(S, d):
                         add(S, d)
-        return {"found": found, "asked": asked, "short": few, "bar": bar, "index": index, "score_of": score_of}
+        return {"found": found, "asked": asked, "bar": bar, "index": index, "score_of": score_of}
 
     def interesting_progress(self, lean: dict | None = None) -> dict | None:
         """How many of the questions that qualify for the Interesting Questions, settled or not, are
-        open; None without that list. Equivalent questions count separately, as in `progress`. When
-        `short`, every question with up to two premises qualifies, and the viewer adds them from
-        `progress`: `groups` has the others. A group is the number of premises, the premises, and for
+        open; None without that list. Equivalent questions count separately, as in `progress`. For the
+        viewer, which counts those about the shown principles, a group is the number of premises, the premises, and for
         each conclusion three times its index (one past the last principle is False) plus 0 if it is settled
         by Lean-checked evidence alone (or lean is not given), 1 if by other evidence, 2 if open."""
         pool = self._interesting_pool()
@@ -2343,10 +2340,9 @@ class Lynchpins:
                 counts[k] += 1
                 codes.append(3 * at[self.id_of[low]] + k)
             groups.append([len(S), *(at[x] for x in S), *codes])
-        p = self.progress(lean=lean) if pool["short"] else {"questions": 0, "open": 0, "lean": {"settled": 0}}
-        out = {"questions": p["questions"] + sum(counts), "open": p["open"] + counts[2], "short": pool["short"], "groups": groups}
+        out = {"questions": sum(counts), "open": counts[2], "groups": groups}
         if lean is not None:
-            out["lean_open"] = p["questions"] - p["lean"]["settled"] + counts[1] + counts[2]
+            out["lean_open"] = counts[1] + counts[2]
         return out
 
     def _principle_family(self, x):
@@ -7608,7 +7604,7 @@ def selftest():
         assert r["yes"] == answered(Li, others, [*Li.results, R("h", S, c)], Li.models), (S, c, "if yes")
         assert r["no"] == answered(Li, others, Li.results, [*Li.models, M("h", S, [c] if c != FALSE else [])]), (S, c, "if no")
     shorts = {(frozenset(S), c) for r in iq for S in r.get("premise_sets", [r["premises"]]) for c in r.get("conclusions", [r["conclusion"]])}
-    assert all((frozenset(S), c) in shorts for S, c in Li.open_questions()), "every short open question is listed"
+    assert all((frozenset(S), c) in shorts for S, c in Li.open_questions() if len(S) + (c != FALSE) < 3), "every open question about two principles is listed"
     assert Li._principle_family("□P1") == Li._principle_family("P1 (type t)") == "P1", "boxes and types do not make a new principle"
     assert [r["rank"] for r in iq] == list(range(1, len(iq) + 1)) and INTERESTING_NO * iq[0]["no"] + iq[0]["yes"] == max(INTERESTING_NO * r["no"] + r["yes"] for r in iq), "the best score comes first"
     for sets, text in [([["a", "b", "c"], ["a", "d"]], "a ∧ (b ∧ c or d)"), ([["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"]], "(a or b) ∧ (c or d)"),
@@ -7624,9 +7620,14 @@ def selftest():
     assert len(set(counted.values())) == 2 and all(verdict(*q) == st for q, st in counted.items()), "each status is right"
     assert all(Li.E.conflict(T) is None and (c == FALSE or not Li.E.entails(set(T), c)[0] and Li.E.conflict({*T, c}) is None)
                for S, c in counted for T in ([x for x in S if x != y] for y in S)), "no smaller premise set settles it"
-    share, plainp = Li.interesting_progress(), Li.progress()
-    base = (plainp["questions"], plainp["open"]) if share["short"] else (0, 0)
-    assert (share["questions"], share["open"]) == (base[0] + len(counted), base[1] + sum(st == "open" for st in counted.values()))
+    share = Li.interesting_progress()
+    assert (share["questions"], share["open"]) == (len(counted), sum(st == "open" for st in counted.values()))
+    # Which questions qualify: a principle more, a higher bar, and none for one or two principles.
+    size, cleared = lambda S, c: len(S) + (c != FALSE), lambda S, c: pool["score_of"](S, c) >= pool["bar"][len(S) + (c != FALSE)]
+    assert pool["bar"][3] <= pool["bar"][4] <= pool["bar"][5]
+    asked2 = [(tuple(sorted(S, key=pool["index"].get)), c) for (S, _, _), g, st in zip(Li.sets, Li.qmask, Li.qfalse)
+              for c in [*map(Li.id_of.get, Li._bits(g)), *([FALSE] if st else [])]]
+    assert all(q in counted for q in asked2 if size(*q) < 3 or cleared(*q)), "and every one that clears its bar"
     assert share["open"] == sum(len(forms) for forms in pool["found"].values()), "what is open is what the list holds"
     whole = {"topic": ly["topic"], "principles": [P(x) for x in names], "results": iq_rules, "models": iq_models}
     assert Li.interesting_progress(whole)["lean_open"] == share["open"] and Li.interesting_progress({**whole, "results": [], "models": []})["lean_open"] == share["questions"]

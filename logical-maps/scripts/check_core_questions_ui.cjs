@@ -44,7 +44,7 @@ try{
   assert.equal(core.nextElementSibling,hv,'immediately above the High-Value Questions');
   assert.equal(hv.nextElementSibling,d.getElementById('open-interesting'),'then the Interesting Questions');
   assert.equal(d.getElementById('open-interesting').hidden,true,'hidden on a map without that list');
-  assert.match(core.querySelector('.hint').textContent,/^Core Questions correspond to implications of the form \(a\) ⊢ C, with no premises; \(b\) A ⊢ C.*\(c\) A ∧ B ⊢ ⊥.*\(d\) A ∧ B ⊢ C, where C ⊢ A and C ⊢ B are already established\. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no/);
+  assert.match(core.querySelector('.hint').textContent,/^Core Questions are implications that either involve at most two named principles \(⊥ does not count\), or are of the form A ∧ B ⇒ C, where C ⇒ A and C ⇒ B are already established\. Open Core Questions are ranked by how many Core Questions both answers would settle, the geometric mean of if yes and if no/);
   assert.equal(core.open,false,'starts collapsed');
   assert.equal(d.getElementById('open-core-progress').textContent,'5 (41.7%) of 12 Core Questions are open.','its own settled share, from the core masks');
   assert.equal(d.getElementById('open-progress').textContent,'7 (46.7%) of 15 questions with up to two premises are open.');
@@ -83,8 +83,8 @@ try{
     row({premises:['a','c'],premise_sets:pairs.slice(0,4),conclusion:'false',yes:0,no:0,score:0,rank:4}),
     ...Array.from({length:30},(_,i)=>row({premises:['a'],conclusion:'b',yes:0,no:0,score:0,rank:i+5}))];
   // Groups: [number of premises, the premises, 3 × conclusion + state], ⊥ after the last principle;
-  // state 0 settled with Lean-checked work alone, 1 by other work, 2 open. Added to the 15 short questions.
-  const share={questions:20,open:9,lean_open:13,short:true,groups:[[3,0,1,3,6,13],[4,0,1,2,3,14],[3,0,2,3,3,14]]};
+  // state 0 settled with Lean-checked work alone, 1 by other work, 2 open.
+  const share={questions:5,open:2,lean_open:3,groups:[[3,0,1,3,6,13],[4,0,1,2,3,14],[3,0,2,3,3,14]]};
   const prog3={...progress,selection:{...selection,groups:selection.groups.map(g=>[...g,g[2],g[3]])},lean:{settled:0,core_settled:0},interesting:share};
   const data3={...data,progress:[prog3],lynchpins:{...data.lynchpins,reports:[{...data.lynchpins.reports[0],interesting}]}};
   const errs=[],vc3=new VirtualConsole();vc3.on('jsdomError',e=>errs.push(e));
@@ -102,13 +102,12 @@ try{
     assert.equal(trs()[2].querySelector('.stmt').textContent,'A ∧ (B or D) ⊢ C','common premises are taken out');
     assert.equal(trs()[3].querySelector('.stmt').textContent,'(A or B) ∧ (C or D) ⊢ ⊥');
     const line=()=>d3.getElementById('open-interesting-progress').textContent;
-    assert.equal(line(),'9 (45.0%) of 20 Interesting Questions are open. With Lean-checked work only, 10 (50.0%).');
+    assert.equal(line(),'2 (40.0%) of 5 Interesting Questions are open. With Lean-checked work only, 3 (60.0%).');
     w3.eval(`state.openExcluded.add("b"); renderLynchpins()`);
     assert.deepEqual(trs().map(tr=>tr.dataset.lynchpin),['q|a+c|false','q|a+d|c','q|a+c|false'],'only questions about the shown principles');
-    const short=Number(d3.getElementById('open-progress').textContent.match(/of (\d+)/)[1]),shortOpen=parseInt(d3.getElementById('open-progress').textContent);
-    assert.ok(line().startsWith(`${shortOpen+1} (`)&&line().includes(` of ${short+1} Interesting Questions are open.`),'only the group and conclusion without B are added: '+line());
+    assert.equal(line(),'1 (100%) of 1 Interesting Questions are open. With Lean-checked work only, 1 (100%).','only the group and conclusion without B');
     w3.eval(`state.openExcluded.delete("b"); state.openExcluded.add("a"); renderLynchpins()`);
-    assert.ok(line().includes(` of ${d3.getElementById('open-progress').textContent.match(/of (\d+)/)[1]} `),'every longer question mentions A');
+    assert.equal(line(),'0 Interesting Questions are shown.');
     assert.deepEqual(errs.map(String),[]);
   }finally{dom3.window.close();}
 }
