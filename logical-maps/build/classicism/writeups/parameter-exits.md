@@ -11,7 +11,7 @@
 
 ## Definition
 
-Index exits by a natural number and a binary stream. Impose separate support conditions on the two coordinates.
+Index exits by a natural number and a binary stream. Impose separate support conditions on the two coordinates. At the terminal admit only hereditarily finitely supported relations.
 
 *A member of the group Orbits, colours and pairs, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
@@ -20,6 +20,8 @@ Index exits by a natural number and a binary stream. Impose separate support con
 ### Holds □Rigid Comprehension, □Atoms are strong atoms, Intensional Choice. Fails □Intensional Choice.
 
 *Write-up: [proof-profinite-infinite](proof-profinite-infinite.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+*Revised 2027-01-01 by GPT-6 (OpenAI), prompted by Daniel Kodsi:* Require finite pair support recursively at the terminal so every witness chosen there has a finite support.
 
 
 ## Sources

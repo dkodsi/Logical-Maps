@@ -7,7 +7,12 @@
 - **Functional Choice.** Every serial binary relation admits a selecting operation. Its output type is relational, as required by the type system.
 - **Boolean Completeness (type t).** Every property of propositions has a greatest lower bound.
 - **Countable Boolean Completeness.** Every countable property of entities of a relational type has a least upper bound in that type, where a property is countable relative to a type $\sigma$ when it injects into the finite cardinalities of properties of type $\sigma$; one instance for each $\sigma$.
+- **Finite Inextensibility.** Every inextensible relation, including a proposition, is finite.
+- **Finite Rigidity.** Every rigid relation, including a proposition, is finite.
+- **□Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
+- **B for pure sentences.** The B instance for every closed sentence in the pure language.
 - **¬ Boolean Completeness.** Every property of entities of a relational type has a greatest lower bound in that type.
+- **¬ Weak Rigid Comprehension.** Every relation, including a proposition, is coextensive with a weakly rigid one, that is, with one that is weakly persistent and weakly inextensible.
 
 ## Definition
 
@@ -20,6 +25,10 @@ At the initial site allow every current row. At the other site use an ordinary t
 ### Holds Functional Choice, Boolean Completeness (type t), Countable Boolean Completeness. Fails Boolean Completeness.
 
 *Write-up: [proof-double-return](proof-double-return.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds Finite Inextensibility, Finite Rigidity, □Axiom of Infinity (type e), B for pure sentences. Fails Weak Rigid Comprehension.
+
+*Write-up: [proof-lottery-return](proof-lottery-return.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

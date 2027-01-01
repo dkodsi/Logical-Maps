@@ -10,7 +10,9 @@
 - **□Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
 - **Tame Rigidity.** Every weakly rigid relation, including a proposition, is rigid.
 - **□Transversal Choice.** Necessarily, every equivalence relation, at any type including e, has a transversal, that is, a property with exactly one instance in each of its cells.
+- **Necessity of Second-Order Analysis.** Every second-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each second-order analytical sentence.
 - **¬ Weakly Rigid Power.** If a relation is weakly rigid, so is the property of being a weakly rigid relation that entails it.
+- **¬ □Tame Rigidity.** Necessarily, every weakly rigid relation, including a proposition, is rigid.
 
 ## Definition
 
@@ -23,6 +25,12 @@ Duplicate the limit arrow in pairs. Add a site observing the limit rows.
 ### Holds □Rigid Power, □BF, □Strong Atomicity, □Intensional Choice, Tame Rigidity, □Transversal Choice. Fails Weakly Rigid Power.
 
 *Write-up: [proof-secured-limit](proof-secured-limit.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+*Revised 2027-01-01 by GPT-6 (OpenAI), prompted by Daniel Kodsi:* Bound exceptions by the size of the union of the tagged tuple domains at S and use strictly more paired indices. Some S types are uncountable. This permits simultaneous lifting of a rigid part without changing the verdicts.
+
+### Holds Necessity of Second-Order Analysis. Fails □Tame Rigidity.
+
+*Write-up: [proof-paired-arrow-analysis](proof-paired-arrow-analysis.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

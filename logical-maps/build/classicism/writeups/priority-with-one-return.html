@@ -335,33 +335,76 @@ Kodsi.
 <ul>
 <li><strong>Finite Weak Inextensibility.</strong> Every weakly
 inextensible relation, including a proposition, is finite.</li>
-<li><strong>□Axiom of Infinity (type t).</strong> Necessarily, there are
-not finitely many propositions.</li>
 <li><strong>B for pure sentences.</strong> The B instance for every
 closed sentence in the pure language.</li>
+<li><strong>Analytic Necessitism.</strong> If there could be a real
+number structure, there is a rigid one that is necessarily a real number
+structure: rigid numbers and reals, necessarily distinct, with rigid
+successor and membership. One sentence for each type <span
+class="math inline">\sigma</span>.</li>
+<li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
+not finitely many individuals.</li>
+<li><strong>Necessity of Arithmetic.</strong> Every arithmetical
+sentence is either necessarily true or necessarily false, given that
+possibly zero is not a successor and successor is injective on numbers,
+where the numbers are the finite cardinalities of properties of a type
+<span class="math inline">\sigma</span>. One sentence for each type
+<span class="math inline">\sigma</span> and each arithmetical sentence
+at <span class="math inline">\sigma</span>.</li>
+<li><strong>□Atomlessness.</strong> Necessarily, every possible
+proposition has a possible proposition strictly below it.</li>
 <li><strong>¬ □Finite Rigidity.</strong> Necessarily, every rigid
 relation, including a proposition, is finite.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>In the least-priority construction use one observation and a return
-at each priority, without support restrictions.</p>
+<p>Use
+<a class="xref" data-xref="cohen-classes-on-priority-profiles" data-default="1" href="cohen-classes-on-priority-profiles.html">Cohen
+classes on profiles with returns</a> at the source <span
+class="math inline">R</span>. At each word keep two tables, one for
+<span class="math inline">R</span> and one for a second site <span
+class="math inline">S</span>. At <span class="math inline">S</span> a
+relation has a current table and a whole <span
+class="math inline">R</span> value for the return. Entering <span
+class="math inline">S</span> reads the second table and retains the
+input for the return. Both sites have the natural numbers as
+individuals. The entrance doubles them and the return halves even
+numbers and sends odd numbers to zero. Letters at <span
+class="math inline">R</span> fix individuals. Name zero and the top
+relations.</p>
 <p><em>A member of the group Trees with exact entrances and returns,
 which supplies this definition with the record’s settings, and the
 arguments marked as shared.</em></p>
 <h2 id="arguments">Arguments</h2>
 <h3
-id="holds-finite-weak-inextensibility-axiom-of-infinity-type-t-b-for-pure-sentences.-fails-finite-rigidity.">Holds
-Finite Weak Inextensibility, □Axiom of Infinity (type t), B for pure
-sentences. Fails □Finite Rigidity.</h3>
+id="holds-finite-weak-inextensibility-b-for-pure-sentences.-fails-finite-rigidity.">Holds
+Finite Weak Inextensibility, B for pure sentences. Fails □Finite
+Rigidity.</h3>
+<p>A tester omits one tuple per entrance at a fresh priority. Every pure
+truth can be recovered by returning. At the second site the infinite
+fibre over zero is rigid.</p>
 <p><em>Write-up: <a
 href="proof-priority-with-one-return.html">proof-priority-with-one-return</a>.
-By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
-2026-12-31.</em></p>
+Address: <code>priority-with-one-return#one-return</code>. By GPT-6.3
+Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.</em></p>
+<h3
+id="holds-analytic-necessitism-axiom-of-infinity-type-e-necessity-of-arithmetic-atomlessness.">Holds
+Analytic Necessitism, □Axiom of Infinity (type e), Necessity of
+Arithmetic, □Atomlessness.</h3>
+<p>Both sites have ordinary arithmetic. A fresh label splits any
+possible proposition, and a fresh class gives a number property missing
+from any proposed real structure.</p>
+<p><em>Write-up: <a
+href="proof-priority-with-one-return.html">proof-priority-with-one-return</a>.
+Address: <code>priority-with-one-return#supported-tables</code>. By
+GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Astra via Kodsi, 31 Dec</strong> — GPT-6.3 Astra (OpenAI),
 prompted by Daniel Kodsi, One extra observation at each priority, 31
 December 2026.</li>
+<li><strong>Astra via Kodsi, 31 Dec</strong> — GPT-6.3 Astra (OpenAI),
+prompted by Daniel Kodsi, Two applications of Cohen classes on priority
+profiles, 31 December 2026.</li>
 </ul>
 <p class="cert">
 Record:

@@ -8,7 +8,11 @@
 - **□Intensional Choice.** Necessarily, if a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
 - **□Self-Atomicity.** Necessarily, at each relational type, every possible entity (one distinct from bottom) is entailed by a self-atom: a possible entity that necessarily, if instantiated, is an atom.
 - **Atomicity.** Every non-bottom entity of each relational type has an atom below it.
+- **.3.** The axiom .3: of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
+- **□Actuality.** Necessarily, there is a true proposition that entails every true proposition.
 - **¬ □Rigid Power.** Necessarily, if a relation is rigid, so is the property of being a rigid relation that entails it.
+- **¬ □Atomicity (type t).** Necessarily, every non-bottom proposition has an atom below it.
+- **¬ □.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 
 ## Definition
 
@@ -27,6 +31,10 @@ Constant terminal rows from the root.
 ### Holds □Self-Atomicity, Atomicity. Fails □Rigid Power.
 
 *Write-up: [intensional-choice-with-rigid-comprehension-lifts-necessary-atomicity](intensional-choice-with-rigid-comprehension-lifts-necessary-atomicity.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds .3, □Actuality. Fails □Atomicity (type t), □.3.
+
+*Write-up: [proof-common-terminal-observations](proof-common-terminal-observations.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

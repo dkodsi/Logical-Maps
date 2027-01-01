@@ -326,59 +326,108 @@ body.writeup-page { max-width: 82ch; margin: 3em auto; padding: 0 1.5em 3em; fon
 <link rel="stylesheet" href="../math/katex.min.css">
 <script defer src="../math/katex.min.js"></script>
 <script defer src="../math/contrib/auto-render.min.js"></script>
-<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>One extra observation at each priority</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi. 31 December
+<script defer src="../math/math.js"></script></head><body class="writeup-page"><nav class="writeup-nav" aria-label="Write-up navigation"><a href="../index.html">← Back to map</a><div class="display-toggles"><button type="button" class="theme-toggle" data-theme-toggle>[Dark mode]</button><button type="button" class="theme-toggle" data-colourblind-toggle aria-label="Colourblind mode" aria-pressed="false">[Colourblind mode: off]</button></div></nav><header id="title-block-header"><h1>One extra observation at each priority</h1></header><p>GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 31 December
 2026.</p>
-<p>Use the <a href="homogeneous-priority-tables.html">least-priority
-calculation</a>, without support restrictions, at r with priorities i
-below ω₁ and a free ultrafilter on the natural columns n. Include one
-more site s. At r take one individual, at s take the natural numbers,
-with entrance selecting zero and return the unique map. Use zero and top
-names.</p>
-<p>At each relational type use at r a table with two sets per position
-w, one of tuples at r and one of tuples at s. Positions are the identity
-and letters (i,n), composed by taking the first letter of least priority
-in travel order. Require both sets to agree with the identity pair above
-one priority bound. Compare exactly at the identity and by agreement of
-the whole pair on an ultrafilter-large set of n separately per i.
-Current extension uses the r set at the identity. At s take any current
-extension at s and any r value for the return j.</p>
-<p>At r use all the usual priority shifts by prefixing w, and after each
-such observation also the entrance h. This entrance takes as current
-extension the second set at the identity and puts the entire input in
-the return slot. In particular jh is identity. At s observe the current
-row and all r observations after j. These clauses are well defined using
-representatives exactly as in the priority calculation. In detail the
-shift at (i,n) leaves all lower priorities unchanged and replaces the
-rest and the identity by the selected pair. Equivalent representatives
-give identical shifted classes for almost all n at each i and hence also
-identical entered values there. Above the original bound a shift fixes
-the representative. Thus a common bound and finite intersections suffice
-to compute each term on shifted assignments, including the full set of
-fresh arguments at each abstraction. The entrance row computed from the
-entered parameters agrees with entering the output since the return
-component is the calculation on the original parameters. Projection to j
-commutes by definition, and the priority equations by concatenation.
-This yields substitution and the usual conversions. Current rows admit
-arbitrary extensions, and agreement on all assignments gives equality of
-abstract tables at both sites. This proves C.</p>
-<p>For an infinite current field of F at r choose distinct b_n in it.
-Take k above all their priority bounds and that of F, and i above k. At
-r omit b_n on the first component of (i,n) only, using full sets
-everywhere else. Each fixed argument passes necessarily. Indeed a hit
-identifies its (i,n)-shift with b_n. Further shifting at (k,m) for
-almost all m gives its original (k,m)-shift equal to b_n. Two hits would
-identify two distinct b_n by intersection. But F is not included in this
-tester since F repeats its whole current field at i. Thus every weakly
-inextensible field is finite. Frege finiteness is ordinary by current
-fullness. Both sites have infinitely many scalars from the separate
-priority bits at r and the arbitrary return at s. Both sites see both,
-so every pure truth is necessarily possible.</p>
-<p>At s take the universal current individual field with return the
-haecceity of the r individual. This is rigid. Every s individual
-necessarily belongs since on return it becomes that individual. Any
-tester necessarily accepting each current member includes the whole
-current row and, on return, necessarily accepts the r individual. It
-therefore bounds its haecceity there. This gives weak inextensibility at
-s, and all observations after return give haecceities, which are rigid.
-The infinite field thus refutes necessary Finite Rigidity at r.</p>
+<p>A return restores every input from the source, but can identify
+infinitely many individuals at the second site. This lets B for pure
+sentences hold alongside a failure of Converse Witnessed
+Possibility.</p>
+<h2 id="two-tables-per-word">Two tables per word</h2>
+<p>Use <a href="cohen-classes-on-priority-profiles.html">Cohen classes
+on profiles with returns</a> with the same ground, Boolean values, label
+permutations, priority words and broad trees. There are two sites <span
+class="math inline">R,S</span>, both with individuals <span
+class="math inline">\mathbb N</span>. The priority letters at <span
+class="math inline">R</span> fix individuals. The entrance <span
+class="math inline">h</span> and return <span
+class="math inline">j</span> act by <span
+class="math display">h(n)=2n,\qquad j(2n)=n,\qquad j(2n+1)=0.</span> Use
+zero and the top relations for the signature. Evaluate at <span
+class="math inline">R</span>.</p>
+<p>Work up the types. For tuple domains <span
+class="math inline">U,V</span> already constructed at <span
+class="math inline">R,S</span>, a profile at <span
+class="math inline">R</span> now has a pair of Boolean tables at each
+word, one on <span class="math inline">U</span> and one on <span
+class="math inline">V</span>. Require the three priority rules, one
+countable label support and broad agreement for equality, all on whole
+pairs. At <span class="math inline">S</span> use a supported table on
+<span class="math inline">V</span> and a whole <span
+class="math inline">R</span> value as tag. The first table at the empty
+word gives the current extension at <span class="math inline">R</span>
+through the generic filter. Entering takes the second table there and
+puts the input itself in the tag. Returning reads the tag. Thus <span
+class="math inline">jh</span> is the identity at every type.</p>
+<p>At a word, compute the first table of a term on the residual
+parameters and the second on their images under <span
+class="math inline">h</span>. For parameters at <span
+class="math inline">S</span>, compute the current table there and the
+tag on their images under <span class="math inline">j</span>.
+Application slices each table at its local argument. Abstraction uses
+the body’s value at every tuple of the local domain. This recursion uses
+only current calculations on proper subterms to form the two tables at
+<span class="math inline">R</span>, so the calculation of the tag is
+well founded. On entered inputs the tag is the original term by <span
+class="math inline">jh=1</span>, even for terms with binders.</p>
+<p>The common-tree proof in the cited construction now applies to pairs.
+The maximum of the finitely many parameter cutoffs works for both
+tables. The two entrance identities hold componentwise. Equivalent
+representatives agree on one broad tree before any bound tuple is
+chosen. Concatenation gives the shift law, and the clauses for <span
+class="math inline">h,j</span> give it also for fresh arguments at <span
+class="math inline">S</span> that subsequently return. Equivariance,
+supported joins and generic evaluation are unchanged. This proves
+substitution and both conversions. Crisp singleton tests separate whole
+values. An H-provable equivalence holds at every assignment at every
+generic, hence gives identical Boolean entries in both tables and also
+in every return tag. This verifies Logical Equivalence and C.</p>
+<h2 id="what-the-return-preserves">What the return preserves</h2>
+<p>A proposition at <span class="math inline">R</span> is top exactly
+when both entries are one on a broad tree. At <span
+class="math inline">S</span> it must have current entry one and top tag.
+A pure sentence true at <span class="math inline">R</span> has the same
+nonzero first entry at every word. Its possibility therefore has value
+one throughout, including at <span class="math inline">S</span> by
+return. This proves B for pure sentences. Yet <span
+class="math display">\exists x^e y^e\, .\, x\ne
+y\land\Diamond(x=y)</span> is false at <span
+class="math inline">R</span>, since <span class="math inline">h</span>
+is injective and <span class="math inline">jh=1</span>, and true at
+<span class="math inline">S</span> by <span
+class="math inline">0,1</span>. This refutes Converse Witnessed
+Possibility on the empty tuple.</p>
+<p>At <span class="math inline">R</span> the <a
+href="priority-profiles.html">priority diagonal</a> (§§4–5) works on the
+infinite ground set of tuples having nonzero first entry for a given
+infinite field. Take a priority above the cutoff of the pair. The
+diagonal uses only exact matching returns and eventual agreement of
+entrance sequences, both valid on pairs. Put the stack tester in the
+first table and top throughout the second. Its sequence of omitted
+tuples has countable support. Each old tuple passes necessarily on its
+own tree, but at every first entrance of that priority a nonzero first
+entry is omitted. This proves Finite Weak Inextensibility.</p>
+<p>At <span class="math inline">S</span> take the crisp fibre <span
+class="math inline">j^{-1}[\{0\}]</span> with tag the haecceity of zero.
+Every member persists. A test necessarily covering each member covers
+the fibre with value one and its tag necessarily covers zero, hence
+bounds that haecceity. This gives weak inextensibility. After return the
+property is a haecceity at every observation, so it is rigid. Its
+infinite extension refutes necessary Finite Rigidity at <span
+class="math inline">R</span>.</p>
+<h2 id="supported-values">Supported values</h2>
+<p>Both sites admit all supported current tables and their evaluation is
+equivariant. Thus the <a
+href="cohen-classes-on-priority-profiles.html">arithmetic and
+fresh-class arguments</a> apply to each. The numeral range is standard.
+Every proposed real structure misses a trace from a fresh class, so both
+Analytic Necessitisms hold vacuously.</p>
+<p>For a nonzero scalar choose a label outside the common support of its
+entries, including the tag at <span class="math inline">S</span>. Each
+nonzero Boolean entry meets both signs of the first bit of this label,
+by taking a fresh class over the support. Intersect the scalar with the
+two constant profiles for these signs. The positions with a nonzero
+entry are unchanged on either side, so neither part can vanish on a
+broad tree. The same argument works on the current entry and tag at
+<span class="math inline">S</span>. This gives necessary
+Atomlessness.</p>
 </body></html>

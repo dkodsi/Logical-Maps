@@ -9,8 +9,11 @@
 - **Rigid Comprehension.** Every relation, including a proposition, is coextensive with a rigid one.
 - **□Self-Atomicity.** Necessarily, at each relational type, every possible entity (one distinct from bottom) is entailed by a self-atom: a possible entity that necessarily, if instantiated, is an atom.
 - **Modal Well-Ordering.** Every type, including e, has a relation that is necessarily a well-order of it.
+- **.3.** The axiom .3: of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
+- **□Actuality.** Necessarily, there is a true proposition that entails every true proposition.
 - **¬ □Rigid Power.** Necessarily, if a relation is rigid, so is the property of being a rigid relation that entails it.
 - **¬ □Boolean Completeness.** Necessarily, every property of entities of a relational type has a greatest lower bound in that type.
+- **¬ □.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 
 ## Definition
 
@@ -23,6 +26,10 @@ Add numbered direct arrows from the second to the terminal site of a four-site c
 ### Holds □Atomicity, □Axiom of Infinity (type e), Rigid Comprehension, □Self-Atomicity, Modal Well-Ordering. Fails □Rigid Power, □Boolean Completeness.
 
 *Write-up: [proof-fixed-switch](proof-fixed-switch.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds .3, □Actuality. Fails □.3.
+
+*Write-up: [proof-common-terminal-observations](proof-common-terminal-observations.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

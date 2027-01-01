@@ -424,10 +424,14 @@ the available current inductive predicate, so external finite size is
 sufficient. This argument works for every tuple type throughout.</p>
 <p><strong>Atoms.</strong> In 1 every nonzero row has infinitely many
 occupied columns, with a nonzero current bit repeated high. Splitting
-these columns gives Atomlessness. In 3 one can retain one tuple per
-occupied column at a fixed r,i and trailing exponent on a large set.
-This is an atom by ultrafilter dichotomy. A nonzero bare entry repeats
-at high priorities. Setting 2 has singleton atoms directly.</p>
+these columns gives Atomlessness. In 3 a nonzero bare entry repeats at
+high priorities. Fix r,i with a large set of occupied columns. In each
+such column n keep one tuple at one occupied trailing exponent s(n) and
+set all other entries to zero. The exponent may depend on n. A subpart
+keeps the selected cells on a large set or omits them on a large set.
+Since comparison in each column is simultaneous over every exponent, the
+subpart equals the selection or zero. Setting 2 has singleton atoms
+directly.</p>
 <h2 id="the-two-hat-tests">The two hat tests</h2>
 <p>In 1 every current truth holds on all columns above its cutoff. A
 current truth restricted to just that final segment, including the

@@ -8,6 +8,7 @@
 - **□Finite Inextensibility.** Necessarily, every inextensible relation, including a proposition, is finite.
 - **□Finite Weak Rigidity.** Necessarily, every weakly rigid relation, including a proposition, is finite.
 - **□Weakly Inextensible Comprehension.** Necessarily, every relation, including a proposition, is coextensive with a weakly inextensible one.
+- **□Atomlessness.** Necessarily, every possible proposition has a possible proposition strictly below it.
 - **¬ 5-necessities are two-hat necessary.** Whatever is 5-necessary is two-hat necessary.
 
 ## Definition
@@ -21,6 +22,10 @@ Retain the moves until the next return, as in the delayed action construction.
 ### Holds No Contingency (signature Σ), □Finite Inextensibility, □Finite Weak Rigidity, □Weakly Inextensible Comprehension. Fails 5-necessities are two-hat necessary.
 
 *Write-up: [proof-held-pairs](proof-held-pairs.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds □Atomlessness.
+
+*Write-up: [proof-splitting-matchings](proof-splitting-matchings.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

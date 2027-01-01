@@ -9,6 +9,7 @@
 - **□Finite Weak Inextensibility.** Necessarily, every weakly inextensible relation, including a proposition, is finite.
 - **Necessity of Second-Order Analysis.** Every second-order analytical sentence is either true in every real number structure in every possible world or false in every real number structure in every possible world. One sentence for each type $\sigma$ and each second-order analytical sentence.
 - **Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
+- **¬ Atoms are self-atoms (type t).** Every atom is a self-atom: necessarily, if it is true, it is an atom.
 
 ## Definition
 
@@ -35,6 +36,10 @@ Priorities to a singleton.
 ### Holds Necessity of Second-Order Analysis, Arithmetic Necessitism.
 
 *Write-up: [proof-priority-to-one](proof-priority-to-one.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Fails Atoms are self-atoms (type t).
+
+*Write-up: [proof-priority-clopen-hand-off](proof-priority-clopen-hand-off.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

@@ -342,30 +342,67 @@ with free variables among a finite tuple x and distinct matching
 constants c, a possible witness to P entails that P at those constants
 is possible. Equivalently, P necessary at the constants is necessary
 universally.</li>
+<li><strong>Atoms are self-atoms.</strong> At each relational type,
+every atom is a self-atom: necessarily, if it is instantiated, it is an
+atom.</li>
+<li><strong>Axiom of Infinity (type t).</strong> There are not finitely
+many propositions. No finite cardinality holds of the universal
+property, so the domain of the type cannot be exhausted by finitely many
+steps from the empty property.</li>
+<li><strong>□Axiom of Infinity (type e).</strong> Necessarily, there are
+not finitely many individuals.</li>
+<li><strong>□5-necessities are ND-necessary.</strong> Necessarily,
+whatever is 5-necessary is ND-necessary. In C this is the identity <span
+class="math inline">\Box_5=\Box_{\ne}</span>.</li>
+<li><strong>□Potential Infinity (type e).</strong> Necessarily, for
+every natural number there could be at least that many individuals.</li>
+<li><strong>□Potential Infinity (type t).</strong> Necessarily, for
+every natural number there could be at least that many
+propositions.</li>
+<li><strong>□Truths are ND-necessary.</strong> Necessarily, every truth
+is ND-necessary. In C this is the identity <span
+class="math inline">\Box_{\ne}=\lambda p\, .\,p</span>.</li>
+<li><strong>Self-Atomicity.</strong> At each relational type, every
+possible entity (one distinct from bottom) is entailed by a self-atom: a
+possible entity that necessarily, if instantiated, is an atom.</li>
 <li><strong>¬ □Axiom of Infinity (type t).</strong> Necessarily, there
 are not finitely many propositions.</li>
+<li><strong>¬ □BF (type t).</strong> Necessarily, if every proposition
+necessarily has a property, then necessarily every proposition has
+it.</li>
 </ul>
 <h2 id="definition">Definition</h2>
-<p>Use the two sites of
-<a class="xref" data-xref="free-generators-with-a-finite-return-site" data-default="1" href="free-generators-with-a-finite-return-site.html">Free
-generators and an object with four propositions</a>, one individual and
-a tree of pairs of extension rows over a sufficiently large alphabet.
-Away from an exceptional set of letters at each node, each subtree
-constantly repeats the node’s pair. Evaluate at the tree site. Reserve a
-distinct first letter for each possible pure witness request on the
-names.</p>
+<p>Use free words on a large alphabet with surjective actions on the
+individuals. There is an independent present row at the side and a
+two-site packet. Evaluate at the tree site.</p>
 <h2 id="arguments">Arguments</h2>
 <h3
 id="holds-bf-b-for-pure-sentences-possibly-witnessed-possibility.-fails-axiom-of-infinity-type-t.">Holds
 BF, B for pure sentences, Possibly Witnessed Possibility. Fails □Axiom
 of Infinity (type t).</h3>
-<p>The whole value obtained on projecting and returning already occurs
-after a spare letter. This gives Barcan at the tree site while
-preserving four propositions at the second site.</p>
 <p><em>Write-up: <a
 href="proof-repeated-row-witnesses.html">proof-repeated-row-witnesses</a>.
 Address: <code>repeated-row-witnesses#construction</code>. By GPT-6.3
 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.</em></p>
+<p><em>Revised 2027-01-01 by GPT-6.3 Astra (OpenAI), prompted by Daniel
+Kodsi:</em> The eight-proposition side and surjective letters retain the
+original three verdicts. See the independent row calculation in the new
+proof.</p>
+<h3
+id="holds-atoms-are-self-atoms-axiom-of-infinity-type-t-axiom-of-infinity-type-e-5-necessities-are-nd-necessary-potential-infinity-type-e-potential-infinity-type-t-truths-are-nd-necessary-self-atomicity.-fails-bf-type-t.">Holds
+Atoms are self-atoms, Axiom of Infinity (type t), □Axiom of Infinity
+(type e), □5-necessities are ND-necessary, □Potential Infinity (type e),
+□Potential Infinity (type t), □Truths are ND-necessary, Self-Atomicity.
+Fails □BF (type t).</h3>
+<p>Use the independent side row and a two-site packet, hence eight side
+propositions, with the surjective letters and infinite individual set in
+the first argument. These replace the four-proposition side of the
+original example. The second argument specifies the packet
+semantics.</p>
+<p><em>Write-up: <a
+href="proof-repeated-row-witnesses-combined.html">proof-repeated-row-witnesses-combined</a>.
+By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi,
+2027-01-01.</em></p>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><strong>Astra via Kodsi, 31 Dec</strong> — GPT-6.3 Astra (OpenAI),

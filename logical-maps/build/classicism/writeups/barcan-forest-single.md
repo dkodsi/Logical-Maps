@@ -9,6 +9,7 @@
 - **Finite Inextensibility.** Every inextensible relation, including a proposition, is finite.
 - **Possibility+ (pure).** The strengthened Possibility Maximalism schema for pure C-consistent formulas whose only free variables are the displayed individual variables; include the empty tuple.
 - **¬ Infinity Schema (type e).** There are arbitrarily many pairwise distinct entities of this fixed type; one sentence for each positive integer n.
+- **¬ Witnessed Possibility.** For pure-formulas P with free variables among a finite tuple x, and distinct matching nonlogical constants c, a witness to P entails that P at those constants is possible.
 
 ## Definition
 
@@ -21,6 +22,10 @@ Give the return forest one ordinary individual and a maximalist exit.
 ### Holds Mathematical Possibilism, BF (type t), Finite Inextensibility, Possibility+ (pure). Fails Infinity Schema (type e).
 
 *Write-up: [proof-barcan-forest-single](proof-barcan-forest-single.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Fails Witnessed Possibility.
+
+*Write-up: [proof-forest-interpretations-full](proof-forest-interpretations-full.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

@@ -23,6 +23,8 @@ Take the ordinary paired stages and impose support at the preceding root.
 
 *Write-up: [proof-supported-paired-entrance](proof-supported-paired-entrance.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
 
+*Revised 2027-01-01 by GPT-6 (OpenAI), prompted by Daniel Kodsi:* Derive persistence of the join of singleton predicates from leastness separately from the proof of weak inextensibility.
+
 
 ## Sources
 

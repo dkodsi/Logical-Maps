@@ -2,7 +2,7 @@
 
 OpenAI Codex, prompted by Daniel Kodsi (forcing construction, finite bounds and set extraction, 26 December 2026). GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi (elementary returns and separated labels, 31 December 2026). Consolidated by GPT-6 (OpenAI), prompted by Daniel Kodsi.
 
-**Upper bound.** Assume in addition to ZFC that there are elementary maps of rank segments with arbitrarily many initial inaccessible critical iterates in the domain (§2). Two set models of Classicism refute the implications in §1. Both have necessary Boolean Completeness at all relational types. One changes the answer to the continuum hypothesis. In the other, every closed pure sentence has a settled answer, yet Inextensible Comprehension fails.
+**Upper bound.** Assume in addition to ZFC that there are elementary maps of rank segments with arbitrarily many initial inaccessible critical iterates in the domain (§2). We give conditional counterexamples to **85 implications**. Two set models of Classicism refute the implications in §1. Both have necessary Boolean Completeness at all relational types. One changes the answer to the continuum hypothesis. In the other, every closed pure sentence has a settled answer, yet Inextensible Comprehension fails. Section 14 adds 25 implications to the 60 in §1, including two concerning the relational Barcan formula. The lower bound applies to all 85.
 
 **Lower bound.** In ZFC, the existence of a set countermodel to **any one** of these implications yields a set model of ZFC with an ineffable cardinal. The lower bound concerns arbitrary countermodels, including ones built quite differently from either construction. In particular, if ZFC is consistent, ZFC cannot prove the existence of even one such countermodel. The optimal strength between these bounds remains open. The lower bound by itself proves no implication in C.
 
@@ -364,6 +364,85 @@ The argument is uniform over syntax. Equivalently, to refute a proposed $T$ deri
 
 If ZFC is consistent it cannot prove the existence of the given countermodel, since that would prove $\operatorname{Con}(\mathrm{ZFC})$. If $T$ is consistent even $T$ cannot prove that existence, by the second incompleteness theorem applied to $T$. In particular the latter also excludes a proof in ZFC of existence from $\operatorname{Con}(\mathrm{ZFC})$ alone, since $T$ proves $\operatorname{Con}(\mathrm{ZFC})$ by cutting at its inaccessible cardinal. None of this identifies an optimal upper bound.
 
+## 14. Further implications at the same bounds
+
+GPT-6.3 Astra and GPT-6 (OpenAI), prompted by Daniel Kodsi, 1 January 2027.
+
+Use the conventions of §1. ND means Necessary Distinctness at relational types. The last row uses Strong Atomicity at all relational types and the relational Barcan formula (BF).
+
+| Premises | Failed conclusions | Model | Count |
+|---|---|---|---:|
+| Rel, $\Box$BC and (At or $\mathrm{At}_t$ or $\Box$Actuality or RP) | IC | E | 4 |
+| $\Box\mathrm{At}_t$, $\Box$Rel and $\Box$BC | $\Box$IC | E | 1 |
+| CWP, Rel and $\Box$BC | IC, RC, $\Box$RC, TR | E | 4 |
+| ND, Rel and $\Box$BC | At, $\mathrm{At}_t$, IC, NSA, RC, RP, TR | F | 7 |
+| MRel, $\Box$BC and Plenitude | At, $\mathrm{At}_t$, NCH | F | 3 |
+| Rel, $\Box$BC and Plenitude | At, $\mathrm{At}_t$, NCH, TR | F | 4 |
+| CWP, Rel, Strong Atomicity and (BC or WRC) | BF | S | 2 |
+
+Model F has FC and MWO, hence Plenitude, ND and MRel as in §§1 and 5. For E, Strong Actuality implies Actuality, and the positive closed instances persist. The remaining new premise for E is RP. In fact RP holds necessarily.
+
+### Rigid Power in E
+
+Work on the bounded data for a finite fragment as in §2. Use the notation of §4, with critical point κ. For a tuple field X at the current reading put
+
+    f(m,0) = b^m,        f(m,n) = h_n b^m     (n>0),
+    K_X(m,n) = f(m,n)[X].
+
+Brackets denote direct image. At each relation type all such tables are available, on the current tuple domain A in column zero and on jA elsewhere. Current application uses the (0,0) row. The b and h maps transport terms as in §4, including formulas testing rigidity on arbitrary entries. The order is coordinatewise. Thus K_X is the unique weakly rigid relation with current extension X. Persistence requires all direct images and the tester K_X forces the opposite inclusion. The same calculation applies in the shifted interpretation by elementarity.
+
+**Claim.** The rigid relations are exactly the K_X with |X| < κ, at every tuple type.
+
+For necessity, after h₁ a rigid K_X must be weakly rigid. Its current field there is h₁[X]. Its (1,0) row must therefore be j(b)[h₁[X]] = j[X], whereas by construction this row is j(X). Equality fails if X admits an injection u from κ. Indeed j(u)(κ) belongs to j(X) and cannot equal j(x) for any x in X. Otherwise x lies in the range of u by elementarity, and j(u) would take the same value at κ and at a smaller index.
+
+Conversely suppose |X| < κ. We verify the **whole table** identity
+
+    f(m,n)(K_X) = K_{f(m,n)[X]}
+
+where K on the right is computed in the corresponding interpretation. This suffices for rigidity since each displayed image is weakly rigid and necessity tests precisely those rows. Returns alone give the identity by deleting lines. For an entrance h_l, l > 0, write Y for the field after any preceding returns. The following are the rows of h_l K_Y.
+
+* At (r,0) for r < l the row is h_{l-r}[Y], as required by cancellation.
+* At (r,d) for r < l and d > 0 it is L(h_{l-r+d}[Y]). Here L is the bounded image of j used in §4. Its critical point on the relevant ranks is jκ. This set is an image of fewer than κ tuples and hence L acts on it pointwise. The result is exactly the pointwise image of h_l[Y] under j(h_d) j(b)^r, by the concatenation law (E).
+* At (l+r,d) the row is j(f(r,d)[Y]). Again this is pointwise, since |Y| < κ. The required row is j(f(r,d))[j(b)^l[h_l[Y]]], which equals this set since j(b)^l h_l y = j(y).
+
+This proves the identity. Pointwise action here uses an enumeration of the particular small set by an ordinal below the relevant critical point. It does not assume the embeddings act pointwise on arbitrary sets of subsets.
+
+#### The power
+
+Let F = K_X be rigid. By the claim and coordinate order its current rigid parts are exactly
+
+    D = {K_Z : Z ⊆ X}.
+
+The field D has size less than κ by inaccessibility. At any row f the image of F is the weak copy of f[X] by the identity. Every rigid part there has current field W contained in f[X]. Take Z = X ∩ f⁻¹[W]. Then f[Z] = W and f(K_Z) is the weak copy of W, so equals the proposed part by uniqueness. Conversely each f(K_Z) is a rigid part there by persistence of rigidity and necessary inclusion. This works also on the rows where f collapses points.
+
+Consequently the predicate of rigid parts has exactly the table K_D, which is rigid by the claim. The closed pure instance holds necessarily by §4. The proof costs only the bounded images already used there, the power of one field and bounded graphs of the direct-image prescription. For each finite list of types and instances reserve sufficiently many critical steps before taking first-order compactness as in §2. The external smallness classification is used in those bounded calculations only.
+
+### Model S. A single advancing column
+
+Use the bounds in §2 and the notation of §4. Write j for the embedding, κ for the critical point, and L for j applied to sufficiently large bounded restrictions of j. Thus L(jx)=j(jx) and j(L)(Lz)=L(Lz), taking compatible bounded maps. The critical point of L is jκ. At e take κ, and on argument domain A take all tables X with row 0 an arbitrary subset of A and rows n>0 arbitrary subsets of jA. Current membership uses row zero. For n>0 enter the image domains by h_n, which sends individuals by j and tables by
+
+```
+(h_n X)_0 = X_n,          (h_n X)_k = L(X_{n+k})     (k>0).
+```
+
+Then j(h_k) h_n = L h_{n+k} for k,n>0, by the two identities. Give an abstract with current body test F(p,x) the current extension and on row n>0 the extension of j(F)(h_n p,z) over all z in jA. For a section use h_n on the supplied arguments there. Necessity reads all rows. This is the recursion on proper subterms of §4. For commutation with h_n the current calculation follows by definition, and an additional row k>0 follows from the displayed composition since j²(F)=L(jF). In particular the image of the entire extension at n+k is the entire extension at k on the shifted parameters. This gives the term equations. All rows detect equality, current singletons separate and an H-equivalence also holds in the elementary image, giving Logical Equivalence.
+
+Everything involves only bounded set functions as in §4. At each fixed finite fragment choose enough critical steps to form the domains by finite products, powersets and ω-lists, the required term operations and the displayed comparisons and their images. The countably many indices need only the one L and the one sequence of maps since ω is fixed. Include H derivations for the required logical equivalences. One may then use ordinary compactness as in §2.
+
+Pure sentences are constant by elementarity. With the signature interpretation of §4 this gives Converse Witnessed Possibility by the same existential closure argument. The order is rowwise and every occupied row admits a one-tuple restriction. Its images still occupy at most one row with one tuple, since L sends singletons to singletons. Hence Strong Atomicity, including at all relations. Scalar shifts are just deletion of a finite prefix and so are onto, giving scalar BF. Rowwise unions, singleton choices and well-orders give Boolean Completeness, Intensional Choice and Modal Well-Ordering. Current fullness gives Choice and Transversal Choice. Pure truths also hold necessarily.
+
+Yet BF fails on individual predicates. At the first entrance take an object in jD_et with first future row the singleton of jκ, which belongs to j²κ. No L(X₂) is that singleton since jκ is missed by L on jκ. A test excluding just this object at row one, otherwise full, necessarily holds on every original predicate but is not necessarily universal.
+
+For completeness, a weakly rigid field with current extension E has exactly h_n[E] on each row by testing against this table. Thus every field has such a copy. It is rigid iff all h_n[E] for n≥2 have size less than jκ. In fact a further k-step has direct image L applied pointwise to h_{n+k}[E], whereas the transported row is L of that whole set. Equality is equivalent to the size bound by enumerating the set, using the missed point of jκ for the converse. Only the bound from row **2** on is needed, since n,k are both positive. At each entrance exactness on all further rows is precisely weak inextensibility there plus persistence, so this is the rigidity test.
+
+For the last two implications only WRC is needed here. The direct-image calculation supplies it without the size test.
+
+### The converse bound
+
+The IC failures in the first three rows give (I) in §5, passing to a visit for the boxed conclusion. In the third row a local RC would persist by CWP and imply TR, so each of the other three failures gives (II). For the next three rows, ND or Plenitude gives precisely the distinctness used in §5, step 2. Any indicated failure again gives (I).
+
+For the final row assume RC. CWP gives No Pure Contingency, hence necessary RC. Strong Atomicity gives Atomicity, so [Atomicity with RC gives RP](atomicity-and-rigid-comprehension-imply-rigid-power.html). Now [Strong Atomicity, necessary RC and RP imply relational BF](strong-atomicity-necessary-rigid-comprehension-and-rigid-power-imply-bf-relational.html). Failure of BF therefore gives failure of RC. Rel together with BC (available also from WRC) gives Well-Ordering as in §5. This is (II). The extraction in §§6–13 applies in every case.
+
 ### Scope of the checks
 
-These are ordinary mathematical arguments. Focused independent checks covered the bounded embedding and forcing calculations, term recursion and finite-fragment passage for F, the term and return equations, omission, positive verdicts and finite bounds for E, and the lower-bound arguments on transfer, separated labels, size comparisons, internal coding, hulls and stationarity. The checks on F did not independently cover every verdict. No formal verification is claimed.
+For §§1–13, focused independent checks covered the bounded embedding and forcing calculations, term recursion and finite-fragment passage for F, the term and return equations, omission, positive verdicts and finite bounds for E, and the lower-bound arguments on transfer, separated labels, size comparisons, internal coding, hulls and stationarity. The checks on F did not independently cover every verdict. No formal verification is claimed. The additional calculations in §14 are ordinary mathematical arguments.

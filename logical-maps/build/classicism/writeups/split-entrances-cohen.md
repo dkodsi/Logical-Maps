@@ -9,6 +9,7 @@
 - **□.3.** Necessarily, of any two propositions, necessarily the first is false unless settled true, or necessarily the second is.
 - **□Finite Inextensibility.** Necessarily, every inextensible relation, including a proposition, is finite.
 - **Second-Order Analytic Necessitism.** If there could be a real number structure, there is a rigid one, necessarily a real number structure, together with represented powers of every arity up to $n$: rigid properties of rigid relations among the structure's numbers and reals that necessarily represent every relation on them. One sentence for each type $\sigma$ and each $n\ge1$.
+- **□Atomlessness.** Necessarily, every possible proposition has a possible proposition strictly below it.
 - **¬ Finite Weak Rigidity.** Every weakly rigid relation, including a proposition, is finite.
 
 ## Definition
@@ -28,6 +29,10 @@ No terminal exit.
 ### Holds □Finite Inextensibility, Second-Order Analytic Necessitism. Fails Finite Weak Rigidity.
 
 *Write-up: [proof-split-entrances-cohen](proof-split-entrances-cohen.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds □Atomlessness.
+
+*Write-up: [proof-split-entrances-cohen-extension](proof-split-entrances-cohen-extension.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources

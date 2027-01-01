@@ -30,6 +30,8 @@ Bicyclic tail.
 
 *Write-up: [proof-last-equal-priority](proof-last-equal-priority.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
 
+*Revised 2027-01-01 by GPT-6 (OpenAI), prompted by Daniel Kodsi:* Choose the trailing exponent separately in each occupied column of the ultrafilter setting.
+
 ### Holds □Rigid Comprehension, Mathematical Possibilism, □Transversal Choice.
 
 *Write-up: [proof-last-equal-priority](proof-last-equal-priority.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*

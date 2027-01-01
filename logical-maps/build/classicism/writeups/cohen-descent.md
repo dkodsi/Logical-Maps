@@ -9,8 +9,11 @@
 - **□Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
 - **□Actuality.** Necessarily, there is a true proposition that entails every true proposition.
 - **Rigid Comprehension.** Every relation, including a proposition, is coextensive with a rigid one.
+- **□Self-Atomicity.** Necessarily, at each relational type, every possible entity (one distinct from bottom) is entailed by a self-atom: a possible entity that necessarily, if instantiated, is an atom.
+- **□Tame Rigidity.** Necessarily, every weakly rigid relation, including a proposition, is rigid.
 - **¬ Rigid Power.** If a relation is rigid, so is the property of being a rigid relation that entails it.
 - **¬ □Countable Boolean Completeness.** Necessarily, every countable property of entities of a relational type has a least upper bound in that type, with countability relative to a type $\sigma$ as in Countable Boolean Completeness; one instance for each $\sigma$.
+- **¬ □Weak Rigid Comprehension.** Necessarily, every relation, including a proposition, is coextensive with a weakly rigid one.
 
 ## Definition
 
@@ -29,6 +32,10 @@ Unrestricted names.
 ### Holds □Axiom of Infinity (type e), □Actuality, Rigid Comprehension. Fails □Countable Boolean Completeness.
 
 *Write-up: [proof-cohen-descent](proof-cohen-descent.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds □Self-Atomicity, □Tame Rigidity. Fails □Weak Rigid Comprehension.
+
+*Write-up: [proof-cohen-middle-rows](proof-cohen-middle-rows.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2027-01-01.*
 
 
 ## Sources
