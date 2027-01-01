@@ -360,8 +360,9 @@ If b exceeds c anywhere, there is a C-element below b missed by c. Both
 are impossible. This argument also works for a K_n-action extended to G
 by forgetting the first n flips.</p>
 <h2 id="domains">Domains</h2>
-<p>Use the return with a <a href="ultrafilter-stack.html">fixed free
-ultrafilter U on ω</a> and a separate <a
+<p>Use the return with a <a href="ultrafilter-stack.html">filter U</a>,
+either a free ultrafilter on ω or the co-countable filter on ω₁, and a
+separate <a
 href="ground-forecasts-with-frozen-stack-returns.html">forcing
 forecast</a> without internal stack loops. The ground point A has
 individuals ω. The sample point S has ω and two extra individuals with
@@ -454,16 +455,16 @@ individual property full here and at V, with the pair of extras at every
 sample. No b-invariant subrow can select a singleton there.</p>
 <h2 id="the-size-bound-and-mathematical-possibilism">The size bound and
 Mathematical Possibilism</h2>
-<p>An infinite actual field contains tuples x_n in pairwise different
-G-orbits, since each orbit is finite. For weak rigidity each x_n must be
-present at U-almost every sampled entrance. At i take the greatest n≤i
-with h_i x_n present, when one exists. This index tends to infinity
-modulo U. Use the tester full at A and V, at i omitting all tuples
-returning to the orbit of that x_n, without omission if undefined. This
-sequence is G-invariant and b-invariant. Each fixed old member passes
-necessarily, since it belongs to at most one omitted orbit and return
-recovers it. Inclusion fails on a U-large set. Thus every weakly rigid
-field is externally finite.</p>
+<p><strong>Ultrafilter.</strong> An infinite actual field contains
+tuples x_n in pairwise different G-orbits, since each orbit is finite.
+For weak rigidity each x_n must be present at U-almost every sampled
+entrance. At i take the greatest n≤i with h_i x_n present, when one
+exists. This index tends to infinity modulo U. Use the tester full at A
+and V, at i omitting all tuples returning to the orbit of that x_n,
+without omission if undefined. This sequence is G-invariant and
+b-invariant. Each fixed old member passes necessarily, since it belongs
+to at most one omitted orbit and return recovers it. Inclusion fails on
+a U-large set. Thus every weakly rigid field is externally finite.</p>
 <p>The successive finite inexact thresholds now form an inductive field.
 They are individually fixed under G as pure terms, so the field is
 admitted. A rigid family contained in that field now has finite current
@@ -471,15 +472,41 @@ extension and literally equals the finite union of the corresponding
 singleton predicates by persistence and weak inextensibility. The limit
 therefore gives another such threshold (maximum, or zero for the empty
 family). In particular H is externally at most countable.</p>
-<p>Let C be any currently presented small complete algebra. Its size is
-&lt; μ. Otherwise, since there are only countably many pins and μ has
-uncountable cofinality, μ many elements share a pin. Take a field Y of
-that many, fixed pointwise by this pin group. Every subset of Y and
-every graph on Y is then admitted at A, simply using empty forecasts. H
-injects into Y by an admitted graph, with no converse. For any smaller
-subset of Y of size λ its power can be represented by a membership
-relation on fewer than μ code points of Y since 2^λ &lt; μ. Thus Y would
-be power-closed.</p>
+<p><strong>Co-countable filter.</strong> Every weakly rigid field has at
+most countable current extension. Otherwise take x_α, α &lt; ω₁, in
+pairwise different G-orbits from that extension. The entrance at i
+contains h_i x_α at all but countably many i for each fixed α, by
+persistence. Recursively choose distinct such i_α. Take a tester full at
+A and V, with the row at i_α omitting just the tuples returning to the
+orbit of x_α and full on the remaining rows. It is G-invariant and
+b-invariant. Each old member passes necessarily since only one row can
+omit it and return restores it. Inclusion fails on the uncountable set
+of chosen rows, contrary to weak inextensibility. Choosing the rows for
+the members in this order is important. We need failure on a positive
+set of rows, without prescribing the rows in advance.</p>
+<p>Close zero under successor and limits of actually available rigid
+families by external recursion through ω₁. Take unions at limits. Every
+generated threshold is fixed individually by G. Indeed if a rigid family
+has its entire current extension among fixed thresholds then each
+translate has the same current extension and is rigid. Rigid
+coextensions are identical, by persistence and weak inextensibility in
+both directions, so that family and its limit are fixed as well. Each
+stage has size at most the continuum, since there are at most continuum
+many countable subsets of such a stage, and a rigid family is determined
+by its current extension. The union has the same bound. This union is
+admitted with empty forecasts and is inductive, since each relevant
+family is countable and hence contained in one stage. Consequently the
+inexact ordinal benchmark H has size at most the continuum and is fixed
+pointwise.</p>
+<p><strong>Both filters.</strong> Let C be any currently presented small
+complete algebra. Its size is &lt; μ. Otherwise, since there are only
+countably many pins and μ has uncountable cofinality, μ many elements
+share a pin. Take a field Y of that many, fixed pointwise by this pin
+group. Every subset of Y and every graph on Y is then admitted at A,
+simply using empty forecasts. H injects into Y by an admitted graph,
+with no converse. For any smaller subset of Y of size λ its power can be
+represented by a membership relation on fewer than μ code points of Y
+since 2^λ &lt; μ. Thus Y would be power-closed.</p>
 <p>A common pin for the field and order of C makes the corresponding K_n
 act on C by automorphisms. Every K_m-supported subset for m≥n is an
 admitted current field, so has a join. Extend the action by forgetting
@@ -490,6 +517,26 @@ elements, since the other entries can be set to zero. Its isomorphism
 graph is supported by the same pin as the presentation and thus
 admitted. The trivial algebra uses the zero interval. This proves the
 full schema.</p>
+<h2 id="arithmetic-necessitism-for-the-co-countable-filter">Arithmetic
+Necessitism for the co-countable filter</h2>
+<p>At every counting type the Frege numbers at A, S and V are exactly
+the ordinary iterates of zero under successor. Their set is available
+with a blank continuation, since the iterates at A are individually
+fixed by G and the other current fields are unrestricted. Thus leastness
+and induction give the equality, even if the iterations repeat. In a
+forcing extension there are still only the ordinary finite indices.</p>
+<p>At A let T necessarily accept each present number. At each fixed
+finite index the term calculation gives acceptance at all but countably
+many sample rows, and forced acceptance at V. Countable intersection
+gives simultaneous coverage at the samples. At V the forcing theorem
+gives coverage for all finite indices. So inclusion holds necessarily.
+At S or V a test necessarily accepting each numeral has a tag
+necessarily accepting each corresponding ground numeral, since these are
+closed terms. Apply the A argument to that tag, and use the full local
+enumeration for the current row. The same reasoning works for arbitrary
+tests in each extension, including tests new to that extension. Thus
+weak inextensibility holds necessarily, and numeral persistence gives
+rigidity. This proves Arithmetic Necessitism.</p>
 <h2 id="infinity-and-ch">Infinity and CH</h2>
 <p>A, S and the forced V all have the infinite individual field. At A
 its ordinary successor is available. The ground scalar algebra contains

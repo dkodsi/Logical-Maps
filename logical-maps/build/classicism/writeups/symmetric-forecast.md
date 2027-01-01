@@ -14,13 +14,17 @@
 
 ## Definition
 
-Use a countable ground domain, a sample along a free ultrafilter and a forcing forecast. Require a finite pin for the independent flips.
+Combine a forcing forecast with an entrance that samples rows. Use finite pins for the independent flips.
 
 *A member of the group Changing the universe of sets, which supplies this definition with the record's settings, and the arguments marked as shared.*
 
 ## Arguments
 
-### Holds Plenitude, Mathematical Possibilism, □Axiom of Infinity (type e), Finite Weak Rigidity. Fails Non-contingency of the Continuum Hypothesis, Intensional Choice, Relational Choice.
+### Holds Plenitude, Mathematical Possibilism, □Axiom of Infinity (type e). Fails Non-contingency of the Continuum Hypothesis, Intensional Choice, Relational Choice.
+
+*Write-up: [proof-symmetric-forecast](proof-symmetric-forecast.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds Finite Weak Rigidity.
 
 *Write-up: [proof-symmetric-forecast](proof-symmetric-forecast.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
 

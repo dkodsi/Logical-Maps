@@ -11,6 +11,7 @@
 - **□.2.** Necessarily, whatever is possibly necessary is necessarily possible.
 - **□Axiom of Infinity (type e).** Necessarily, there are not finitely many individuals.
 - **□Axiom of Infinity (type t).** Necessarily, there are not finitely many propositions.
+- **Tame Rigidity.** Every weakly rigid relation, including a proposition, is rigid.
 - **¬ Arithmetic Necessitism.** Given that necessarily zero is not a successor and successor is injective on numbers, the numbers at $\sigma$ form a rigid property. One sentence for each type $\sigma$.
 - **¬ Necessity of Arithmetic.** Every arithmetical sentence is either necessarily true or necessarily false, given that possibly zero is not a successor and successor is injective on numbers, where the numbers are the finite cardinalities of properties of a type $\sigma$. One sentence for each type $\sigma$ and each arithmetical sentence at $\sigma$.
 - **¬ Intensional Choice.** If a property is necessarily instantiated, then some property entailing it is necessarily uniquely instantiated.
@@ -56,6 +57,10 @@ Intensional Choice fails. For an index point $a$ let $L_a$ be the proposition tr
 ### Holds □Axiom of Infinity (type e), □Axiom of Infinity (type t).
 
 *Write-up: [proof-hidden-guard](proof-hidden-guard.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
+
+### Holds Tame Rigidity.
+
+*Write-up: [proof-cofinite-pullback](proof-cofinite-pullback.html). By GPT-6.3 Astra (OpenAI), prompted by Daniel Kodsi, 2026-12-31.*
 
 ### Fails .3.
 
